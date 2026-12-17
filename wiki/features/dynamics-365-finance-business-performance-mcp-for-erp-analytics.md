@@ -105,15 +105,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 107 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 92
+  claims: 89
+  confirmed: 89
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -212,10 +214,10 @@ cost: Variable. Copilot Studio agents can consume Copilot Credits. Qualifying em
 impact: Low. Learn lists Business performance analytics and finance and operations roles as prerequisites, so the people who notice are makers building agents and analysts who hold those roles.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing / licensing: Finance Premium and Supply Chain Management Premium are exempt from the separate ERP MCP server's execution charge on clients other than Copilot Studio. | Found: The following premium licenses are exempt from the tool execution billing for agents built on clients other than Copilot Studio. Dynamics 365 Finance Premium Dynamics 365 Supply Chain Management Premium | Fix: After the premium-exemption sentence, add: 'Microsoft's December 10, 2026 announcement separately schedules ERP MCP tools to move to 0.1 Copilot Credits per call, including usage previously included with Premium or other qualifying licences, in the January 4-31, 2027 rollout phase.' Cite https://learn.microsoft.com/partner-center/announcements/2026-december#copilot-credit-billing-for-dynamics-365-agents-and-tools. Do not recast this as Analytics-specific pricing. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Business performance analytics > Administration > Set up user opens the user-setup route for access assignments. | Found: In Business performance analytics, on the Administration or Users page, select Set up user. | Fix: Keep the documented entry path and append to controls[1].note: 'The control is the role and dimension-group assignment on the next setup page.' The full procedure is Business performance analytics > Administration > Set up user, search for the user, select Next, then assign at least one role and one dimension group, as documented at https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security. | Source: https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security
-- [supported, minor] Governance controls / role: The first user who signs in to BPA becomes the BPA admin. | Found: The first user who signs in to the app is assigned the BPA admin role. | Fix: Replace the sentence with: 'The security setup page says the first user who signs in becomes BPA admin; the installation page separately says that, as of BPA version 2.5, installation does not create an admin by default and the current user must be set up as a BPA admin.' Cite https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/install-bpa, which states: 'As of Business performance analytics version 2.5, the installation process doesn't create Business performance analytics admin by default. You must set up your current user as a Business performance analytics admin.' | Source: https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security
+- [supported, minor] Cost and licensing / licensing: Finance Premium and Supply Chain Management Premium are exempt from the separate ERP server's execution charge on clients other than Copilot Studio. | Found: The following premium licenses are exempt from the tool execution billing for agents built on clients other than Copilot Studio. | Fix: After the exemption sentence add: 'Microsoft's December 10, 2026 announcement separately schedules ERP MCP tools to move to 0.1 Copilot Credits per call, including usage previously included with Dynamics 365 Premium or other qualifying licences, in the January 4 through January 31, 2027 phase.' Cite https://learn.microsoft.com/partner-center/announcements/2026-december#copilot-credit-billing-for-dynamics-365-agents-and-tools. Do not describe this as Analytics-specific pricing. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Business performance analytics > Administration > Set up user is the entry route for assigning user access. | Found: In Business performance analytics, on the Administration or Users page, select Set up user. | Fix: Keep the entry path and append to controls[1].note: 'The control is the role and dimension-group assignment on the next setup page.' The full procedure is Business performance analytics > Administration > Set up user, search for the user, select Next, then assign at least one role and one dimension group, as documented at https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security. | Source: https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security
+- [supported, minor] Governance controls / role: The first user who signs in to BPA becomes the BPA admin. | Found: The first user who signs in to the app is assigned the BPA admin role. | Fix: Replace the sentence with: 'The security setup page says the first user who signs in becomes BPA admin; the installation page separately says that, as of BPA version 2.5, installation does not create an admin by default and the current user must be set up as a BPA admin.' Cite https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/install-bpa, which says: 'As of Business performance analytics version 2.5, the installation process doesn't create Business performance analytics admin by default. You must set up your current user as a Business performance analytics admin.' | Source: https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security
 -->

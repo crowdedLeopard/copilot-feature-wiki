@@ -103,15 +103,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 87
+  claims: 91
+  confirmed: 91
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -219,11 +221,11 @@ cost: Variable. OCR is metered pay-as-you-go through an Azure subscription at $0
 impact: Low. Compliance and SharePoint admins configure it; end users would notice it where a policy matches text found in an image.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment; rationale: risk / applicability: Configured OCR extends existing insider risk policies to images. | Found: SharePoint sites | Data loss prevention Insider risk management ... Considers sensitive information types and trainable classifiers present in images for risk scoring. | Fix: Add: 'The insider risk setup page describes OCR settings as preview and supports Windows endpoint devices, SharePoint Online and Teams; Exchange Online and OneDrive are not supported for that preview.' Cite https://learn.microsoft.com/purview/insider-risk-management-configure#step-4-recommended-configure-prerequisites-for-policies. The general OCR page does not mark these settings preview. | Source: https://learn.microsoft.com/purview/ocr-learn-about
-- [supported, minor] controls[2].note; Risk assessment: Security & identity / role: Billing setup requires owner or contributor rights on the Azure subscription. | Found: You must have owner or contributor rights to the Azure subscription that you want to use for pay-as-you-go billing. | Fix: Add to the billing permissions sentence: 'The separate Microsoft 365 billing setup page also requires Owner or Contributor rights to the resource group.' Cite https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup, which states: 'You must have Owner or Contributor rights to the Azure subscription and resource group.' | Source: https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing
-- [supported, minor] Cost and licensing: Estimating; Governance guidance: Before rollout / behaviour: The preview OCR cost estimator projects costs before OCR is enabled. | Found: You can use the OCR cost estimator tool (preview) ... and projects how much OCR processing will cost before you enable it. | Fix: Qualify the estimator checklist sentence with: 'Use it only before OCR is enabled and if your tenant has not already used its one-time estimation opportunity; OCR and the estimator cannot run simultaneously, and the estimator cannot be re-enabled.' These restrictions are stated at https://learn.microsoft.com/purview/ocr-cost-estimator#limitations. | Source: https://learn.microsoft.com/purview/ocr-cost-estimator
-- [supported, minor] controls[1].ui; Governance controls: table / admin-path: The printed Microsoft 365 admin center site-selection path reaches Edit on the OCR panel. | Found: On the Optical character recognition panel, under Select the SharePoint libraries where you would like to enable optical character recognition, select Edit. | Fix: Append ' > Enable optical character recognition in Microsoft 365 > Selected sites (up to 100)' to controls[1].ui.path and its rendered table path. The preceding steps are correct but stop before the site-scope setting; that panel also offers All sites and No sites. Source: https://learn.microsoft.com/microsoft-365/documentprocessing/ocr. | Source: https://learn.microsoft.com/microsoft-365/documentprocessing/ocr
+- [supported, minor] What's changing; Risk assessment; rationale: risk / applicability: Configured OCR extends existing insider risk management policies to images. | Found: Microsoft Purview applies your existing policies for data loss prevention (DLP), records management, and insider risk management (IRM) to images and text-based content. | Fix: Add: 'The insider risk setup page describes OCR settings as preview and supports Windows endpoint devices, SharePoint Online and Teams; Exchange Online and OneDrive are not supported for that preview.' Cite https://learn.microsoft.com/purview/insider-risk-management-configure#step-4-recommended-configure-prerequisites-for-policies. The cited general OCR page does not mark the settings preview. | Source: https://learn.microsoft.com/purview/ocr-learn-about
+- [supported, minor] controls[2].note; Risk assessment: Security & identity / role: Billing setup requires owner or contributor rights on the Azure subscription. | Found: You must have owner or contributor rights to the Azure subscription that you want to use for pay-as-you-go billing. | Fix: Add: 'The separate Microsoft 365 billing setup page also requires Owner or Contributor rights to the resource group.' Cite https://learn.microsoft.com/microsoft-365/commerce/pay-as-you-go-setup, which states: 'You must have Owner or Contributor rights to the Azure subscription and resource group.' | Source: https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing
+- [supported, minor] Cost and licensing: Estimating; Governance guidance: Before rollout / behaviour: The preview OCR estimator projects costs before OCR enablement. | Found: The tool scans your selected locations—such as Exchange, SharePoint, OneDrive, Teams, and Endpoint—and projects how much OCR processing will cost before you enable it. | Fix: Qualify the estimator checklist sentence with: 'Use it only before OCR is enabled and if your tenant has not already used its one-time estimation opportunity; OCR and the estimator cannot run simultaneously, and the estimator cannot be re-enabled.' These limitations are stated at https://learn.microsoft.com/purview/ocr-cost-estimator#limitations. | Source: https://learn.microsoft.com/purview/ocr-cost-estimator
+- [supported, minor] controls[1].ui; Governance controls: second row / admin-path: The printed Microsoft 365 admin center site-selection path correctly reaches Edit on the OCR panel. | Found: On the Optical character recognition panel, under Select the SharePoint libraries where you would like to enable optical character recognition, select Edit. | Fix: Append ' > Enable optical character recognition in Microsoft 365 > Selected sites (up to 100)' to controls[1].ui.path and the corresponding rendered path. The current path stops early on the correct control panel; the panel also offers All sites and No sites. Source: https://learn.microsoft.com/microsoft-365/documentprocessing/ocr. | Source: https://learn.microsoft.com/microsoft-365/documentprocessing/ocr
 -->

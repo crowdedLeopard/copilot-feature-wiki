@@ -18,7 +18,7 @@ defaultState: "on"
 action: "act-now"
 licensing:
   model: "mixed"
-  notes: "Core features come with the user plans on Microsoft's Places licence page. Individual desks need MTSS or MTSS-SS for booking, autorelease and occupancy reports; rooms need MTR, MTSS or MTSS-SS for autorelease and occupancy reports. Teams Premium bought before April 1, 2026 keeps Places premium capabilities until renewal. Copilot room booking needs a Microsoft Copilot licence."
+  notes: "Core features come with the user plans on Microsoft's Places licence page. Individual desks need MTSS or MTSS-SS for booking and autorelease; rooms need MTR, MTSS or MTSS-SS for autorelease. Analytics needs Teams Premium bought before April 1, 2026 (until renewal) or an MTSS subscription and 10 licensed desks in the building. Copilot room booking needs a Microsoft Copilot licence."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["microsoft-places","outlook","teams","exchange","powershell","licensing","privacy","gcc-high"]
 sources:
@@ -114,7 +114,7 @@ controls:
     note: "The request body sets principalId and roleDefinitionId (the Places Administrator role). Global and Exchange Administrators can also manage all of Places."
 confidence: "medium"
 created: "2026-11-26"
-updated: "2026-11-26"
+updated: "2026-12-17"
 roadmapModified: "2026-11-24T00:13:11"
 changes:
   - date: "2026-11-26"
@@ -133,19 +133,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 113 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 107 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-17"
+    note: "Corrected: occupancy reports no longer described as needing a space licence on each room or desk; added the building-level Places analytics licence requirements."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 105 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-17"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 107
+  claims: 105
   confirmed: 105
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "68546a1fe46f129bc21c273212ce27a0"
+  contradicted: 0
+  attempts: 0
+  hash: "f882fac1f5d39e45b1c2cd6f86034750"
 ---
 
 ## What's changing
@@ -183,7 +187,9 @@ If nobody acts, the documented default means the Places app reaches every user, 
 
 **User licence.** Microsoft's [Places licence page](https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements) lists Microsoft 365 Business Basic, Standard and Premium; Microsoft 365 or Office 365 E1, E3 and E5; Education A1, A3 and A5; frontline F1 and F3; and Teams Enterprise, Essentials and standalone. Core features (work plans, workplace presence, room and workspace booking, Places finder, Places explorer, analytics with limitations) come with those plans. The page names no government plans, so which GCC High plans carry Places is not yet published.
 
-**Space licences.** As of April 1, 2026, individual desk booking, autorelease and occupancy reports moved to a per-space model: rooms need an MTR, MTSS or MTSS-SS licence, and individual desks an MTSS or MTSS-SS licence. Customers who purchased Teams Premium before April 1, 2026 can continue using Places premium capabilities until renewal. Microsoft says three free MTSS-SS licences come with each purchased MTSS licence, except where the MTSS licence is used on a common area phone.
+**Space licences.** As of April 1, 2026, individual desk booking and autorelease moved to a per-space model: rooms need an MTR, MTSS or MTSS-SS licence for autorelease, and individual desks need an MTSS or MTSS-SS licence for booking and autorelease. Customers who purchased Teams Premium before April 1, 2026 can continue using Places premium capabilities until renewal. Microsoft says three free MTSS-SS licences come with each purchased MTSS licence, except where the MTSS licence is used on a common area phone.
+
+**Places analytics.** Analytics requires Teams Premium purchased before April 1, 2026, until renewal, or a Microsoft Teams Shared Space subscription and at least 10 qualifying licensed individual desks in the building. When the building qualifies, occupancy reports cover all its rooms, desk pools and desks without a space licence on each room or desk ([Places analytics licence requirements](https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements#places-analytics-license-requirements)).
 
 **AI features.** Quick book and Copilot room booking need a Microsoft Copilot licence.
 
@@ -213,7 +219,7 @@ If nobody acts, the documented default means the Places app reaches every user, 
 
 ### After rollout
 - Limit `SpaceAnalyticsEnabled` to facilities managers who need occupancy data.
-- Buy space licences only for rooms and desks that need desk booking, autorelease or occupancy reports.
+- Buy space licences for individual desk booking and room or desk autorelease; assess analytics against the building-level requirements, not a licence on each room.
 
 ## Governance controls
 
@@ -246,11 +252,4 @@ Turning Places off for the whole organisation takes two steps, per Microsoft: se
 risk: Medium. Users who share their work location let colleagues see when they are in the office; the Places app setting is documented as on by default, and the switches that limit it are PowerShell-only settings an admin has to set.
 cost: Medium. Core Places features are included in the listed user plans, but individual desk booking, autorelease, occupancy reports and AI features can require additional licences. GCC High entitlement is not yet published.
 impact: Medium. Users may see the Places app in Outlook, Teams and the Microsoft 365 app, but buildings, Places finder and analytics are off until an admin configures them, so most of the change is felt by facilities teams and admins.
--->
-
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Space licences; Governance guidance: After rollout / licensing: Rooms need an MTR, MTSS or MTSS-SS licence for occupancy reports. | Found: When a building meets these requirements, occupancy reports work for all rooms, desk pools, and desks in that building. Rooms and desks don't need their own space license for occupancy reports. | Fix: Remove occupancy reports from the room space-licence requirement in licensing.notes and Cost and licensing. Say 'Rooms need MTR, MTSS or MTSS-SS for autorelease.' Replace the After rollout purchase bullet with 'Buy space licences for individual desk booking and room or desk autorelease; assess analytics against the building-level requirements, not a licence on each room.' Cite https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements#places-analytics-license-requirements. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Space licences; Governance guidance: After rollout / licensing: Each individual desk needs MTSS or MTSS-SS for occupancy reports. | Found: Your organization has a Microsoft Teams Shared Space subscription, and the building has at least 10 individual desks that are each assigned a qualifying license. ... Rooms and desks don't need their own space license for occupancy reports. | Fix: Remove occupancy reports from the individual-desk space-licence requirement in licensing.notes and Cost and licensing. Say 'Individual desks need MTSS or MTSS-SS for booking and autorelease. Analytics requires Teams Premium purchased before April 1, 2026 until renewal, or a Microsoft Teams Shared Space subscription and at least 10 qualifying licensed individual desks in the building. When the building qualifies, occupancy reports cover all its rooms, desk pools and desks without a space licence on each room or desk.' Cite https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements#places-analytics-license-requirements. Apply the same distinction to the After rollout purchase advice. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
 -->

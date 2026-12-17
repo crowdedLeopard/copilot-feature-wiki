@@ -47,7 +47,7 @@ controls:
     note: "Microsoft's notice MC1467357 states no action is required. Microsoft Learn documents no Teams admin center setting or PowerShell parameter for this layout at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-27"
-updated: "2026-11-27"
+updated: "2026-12-17"
 roadmapModified: "2026-10-22T22:58:40"
 changes:
   - date: "2026-11-27"
@@ -56,19 +56,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 36 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 36 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-17"
+    note: "Corrected the cost rationale: staff time is now given as the known indirect cost, not the only cost, and no separate charge for the redesign is published."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 36 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-17"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 36
-  confirmed: 35
-  unconfirmed: 1
+  confirmed: 36
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "fc86dbfc44a72d0f99056bf83187ba29"
+  attempts: 0
+  hash: "ffcf4e50f0f5c57b58511ea25ed813a4"
 ---
 
 ## What's changing
@@ -153,12 +157,6 @@ Microsoft documents this change as arriving for mobile users with no action requ
 
 <!-- rationale
 risk: Low. A layout change in the Teams mobile app: Microsoft's notice MC1467357 describes no new data access and identifies no compliance considerations.
-cost: Low. The mobile apps come with every supported Teams plan; the only cost is the time to update training, support documentation and help desk scripts.
+cost: Low. The mobile apps come with every supported Teams plan; the known indirect cost is time to update training, support documentation and help desk scripts; no separate charge for this redesign is published.
 impact: High. Every user who opens a chat or channel in Teams on iOS or Android sees the new header and dashboard once the rollout reaches them.
--->
-
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] rationale: cost / cost: The only cost of the redesign is staff time to update training, support documentation and help desk scripts. | Found: Searched: Teams mobile updated header dashboard pricing charge meter; Teams mobile dashboard license. Read Teams service description, roadmap and MC1467357; app entitlement is stated, but no passage guarantees staff time is the only cost of this redesign. | Fix: Replace 'the only cost is the time to update training, support documentation and help desk scripts' with 'the known indirect cost is time to update training, support documentation and help desk scripts; no separate charge for this redesign is published'. Keep the low cost rating.
 -->

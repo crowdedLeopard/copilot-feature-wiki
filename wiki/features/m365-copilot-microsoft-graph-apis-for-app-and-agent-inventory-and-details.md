@@ -100,10 +100,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -203,10 +205,10 @@ cost: Medium. Learn says access to the Package Management API requires a Microso
 impact: Low. Administrators and developers who script agent governance notice it; end users see no change from the read endpoints.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity / behaviour: An app with the application permission can read package information without a signed-in user. | Found: CopilotPackages.Read.All DisplayText | Read all packages information | Read all packages information Description | Allows the app to read packages information without a signed-in user. | Fix: Add https://learn.microsoft.com/graph/permissions-reference to sources for the statement about package access without a signed-in user. | Source: https://learn.microsoft.com/graph/permissions-reference
-- [supported, minor] front matter: licensing.model, cost; rationale: cost / licensing: Agent 365 can be added separately when not already held or included, supporting the add-on licensing model and medium cost. | Found: Microsoft Agent 365 is available as a stand-alone subscription for use with eligible Microsoft 365 subscriptions and is also included with Microsoft 365 E7. | Fix: Add https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365 to sources. Replace 'a tenant without either needs to add one' in the cost rationale with 'a tenant without either can add Agent 365 as a stand-alone subscription for use with an eligible Microsoft 365 subscription'. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
-- [supported, minor] Governance controls: delegated block execution / behaviour: A delegated-only block call acts on behalf of a signed-in administrator rather than through app-only access. | Found: Delegated permissions, also called scopes, work in the delegated access scenario. These permissions let the application act on behalf of a signed-in user. | Fix: Add https://learn.microsoft.com/graph/permissions-overview to sources for the statement about executing the delegated block operation with a signed-in administrator. | Source: https://learn.microsoft.com/graph/permissions-overview
+- [supported, minor] Risk assessment: Security & identity / behaviour: A registered application can use the documented application permission without a signed-in user. | Found: Application permissions, also called app roles, work in the app-only access scenario, without a signed-in user present. The application can access any data that the permission is associated with. | Fix: Add https://learn.microsoft.com/graph/permissions-overview to sources for the explanation that application permissions allow access without a signed-in user. | Source: https://learn.microsoft.com/graph/permissions-overview
+- [supported, minor] front matter: licensing.model and cost; rationale: cost / licensing: Agent 365 can be added when not already held or included, supporting the add-on model and medium cost. | Found: Microsoft Agent 365 is available as a stand-alone subscription for use with eligible Microsoft 365 subscriptions and is also included with Microsoft 365 E7. | Fix: Add https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365 to sources. Replace 'a tenant without either needs to add one' with 'a tenant without either can add Agent 365 as a stand-alone subscription for use with an eligible Microsoft 365 subscription'. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
+- [supported, minor] Governance controls: delegated block execution / behaviour: A delegated block call runs on behalf of a signed-in administrator rather than using app-only access. | Found: Delegated permissions, also called scopes, work in the delegated access scenario. These permissions let the application act on behalf of a signed-in user. | Fix: Add https://learn.microsoft.com/graph/permissions-overview to sources for the statement about running the delegated block operation with a signed-in administrator. | Source: https://learn.microsoft.com/graph/permissions-overview
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 576762,
   "title": "Dynamics 365 Finance: ERP Analytics MCP gives agents access to Business performance analytics data",
   "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "date": "2026-12-17",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,18 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 92,
-    "confirmed": 92,
+    "claims": 89,
+    "confirmed": 89,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 3
   },
-  "summary": "The roadmap facts, preview requirements, licensing qualifications and documented BPA controls are supported. Minor corrections should finish the user-setup instructions, acknowledge conflicting first-admin documentation and qualify the separate ERP server's premium exemption with Microsoft's announced early-2027 billing change.",
+  "summary": "The briefing's roadmap facts, preview requirements, data boundaries and licensing are supported. Minor corrections should flag the announced January change to the separate ERP server's Premium exemption, acknowledge conflicting BPA administrator setup guidance, and clarify where user access is assigned.",
   "claims": [
     {
       "n": 1,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap lists Microsoft Copilot (Microsoft 365) and Dynamics 365 Finance.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Finance\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
       "where": "front matter: status; What's changing; Governance guidance",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -36,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is December CY2026.",
@@ -47,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is January CY2026.",
@@ -58,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant) and no other cloud.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -69,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -80,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The release phases are General Availability and Preview.",
+      "claim": "The record lists General Availability and Preview release phases.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -91,32 +102,21 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap products are Microsoft Copilot (Microsoft 365) and Dynamics 365 Finance.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Finance\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 8,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-10-16T19:08:46.",
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope",
+      "type": "default",
+      "claim": "Default state on represents the roadmap's automatic enablement for admins, makers and marketers.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-16T19:08:46\"",
+      "quote": "Enabled for admins/makers/marketers automatically",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "What's changing; summary",
+      "where": "What's changing",
       "type": "record",
-      "claim": "Microsoft plans MCP access to structured ERP analytics data for AI agents.",
+      "claim": "The roadmap describes structured agent access to ERP analytics data.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "MCP for Analytics provides AI agents with structured access to ERP analytics data and tools.",
@@ -127,10 +127,10 @@
       "n": 10,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes access to key reporting metrics.",
+      "claim": "The roadmap describes access to key metrics.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Provides access to key metrics, dimensions, and relationships used in reporting.",
+      "quote": "Metrics and Dimensions: Provides access to key metrics, dimensions, and relationships used in reporting.",
       "severity": null,
       "fix": null
     },
@@ -138,10 +138,10 @@
       "n": 11,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes access to reporting dimensions.",
+      "claim": "The roadmap describes access to dimensions and relationships used in reporting.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Provides access to key metrics, dimensions, and relationships used in reporting.",
+      "quote": "Metrics and Dimensions: Provides access to key metrics, dimensions, and relationships used in reporting.",
       "severity": null,
       "fix": null
     },
@@ -149,18 +149,7 @@
       "n": 12,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes access to reporting relationships.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Provides access to key metrics, dimensions, and relationships used in reporting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes exposure of the full semantic model.",
+      "claim": "The roadmap says the full semantic model is exposed.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Semantic Model: Exposes the full semantic model to support consistent interpretation of data.",
@@ -168,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap mentions connecting agents to tools such as Power BI and Business Performance Analytics.",
+      "claim": "The roadmap mentions connections to tools such as Power BI and Business Performance Analytics.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Tool Access: Enables agents to connect with tools like Power BI and Business Performance Analytics.",
@@ -179,18 +168,7 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope",
-      "type": "default",
-      "claim": "The on default reports the roadmap's automatic enablement for admins, makers and marketers, separately from preview prerequisites.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enabled for admins/makers/marketers automatically",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Model Context Protocol is an open standard connecting AI agents to data systems.",
@@ -201,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 15,
       "where": "title; summary; What's changing",
       "type": "behaviour",
-      "claim": "ERP Analytics MCP lets agents access and analyse BPA data through natural language.",
+      "claim": "The Dynamics 365 ERP Analytics MCP server lets agents access and analyse BPA data through natural language.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-overview",
       "quote": "The Dynamics 365 ERP Analytics MCP server enables AI agents to access and analyze Business performance analytics data through natural language",
@@ -212,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 16,
       "where": "summary; What's changing; Risk assessment; Governance guidance",
       "type": "availability",
-      "claim": "Learn describes the Analytics MCP server as a public preview.",
+      "claim": "Learn describes the Analytics server as a public preview, unlike the record's In development status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-faq",
       "quote": "The ERP Analytics MCP server is currently in public preview.",
@@ -223,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn warns that preview features are not meant for production use.",
+      "claim": "Learn says preview features are not meant for production use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-overview",
       "quote": "Preview features aren't meant for production use and might have restricted functionality.",
@@ -234,43 +212,32 @@
       "fix": null
     },
     {
+      "n": 18,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "One Analytics tool retrieves the BPA schema, including tables, columns, measures and relationships.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-overview",
+      "quote": "get-bpa-dataset-schema | Retrieves the schema of dimensional models, including tables, columns, measures, and relationships from your Business performance analytics environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The other Analytics tool executes DAX queries against BPA data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-overview",
+      "quote": "execute-dax-query | Executes DAX (Data Analysis Expressions) queries against your Business performance analytics data with automatic row-level security enforcement.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 20,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
+      "where": "What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "Learn documents two analytical tools for this server.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-copilot-studio",
-      "quote": "You have access to two analytical tools:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The schema tool retrieves tables, columns, measures and relationships from BPA.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-overview",
-      "quote": "Retrieves the schema of dimensional models, including tables, columns, measures, and relationships from your Business performance analytics environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The query tool runs DAX queries against BPA data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-overview",
-      "quote": "Executes DAX (Data Analysis Expressions) queries against your Business performance analytics data with automatic row-level security enforcement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Data is returned to agents as JSON.",
+      "claim": "Data is returned as JSON to the agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-overview",
       "quote": "Data is returned as JSON that agents can analyze and present.",
@@ -278,21 +245,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap's more-info URL points to the build-agent page for the differently named Dynamics 365 ERP MCP server.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"moreInfoLink\": \"https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/copilot/build-agent-mcp\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The linked Dynamics 365 ERP MCP server performs data operations and accesses finance and operations business logic.",
+      "claim": "The roadmap's more-info destination describes the differently named ERP MCP server performing data operations and accessing business logic.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/build-agent-mcp",
       "quote": "The Dynamics 365 ERP MCP server provides a dynamic framework for agents to perform data operations and access the business logic of finance and operations apps.",
@@ -300,43 +256,43 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 22,
       "where": "Why it matters; Scope; rationale: risk",
       "type": "behaviour",
-      "claim": "BPA coverage exposed by Analytics MCP includes Record-to-Report financial data, P&L and budgets.",
+      "claim": "BPA coverage includes Record-to-Report financial data, P&L and budgets.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-technical-details",
-      "quote": "Record-to-Report - Financial data, P&L, budgets.",
+      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-overview",
+      "quote": "Record-to-Report - financial data, P&L, budgets.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
+      "n": 23,
       "where": "Why it matters; Scope; rationale: risk",
       "type": "behaviour",
-      "claim": "Coverage includes Procure-to-Pay purchase orders and vendor management.",
+      "claim": "BPA coverage includes Procure-to-Pay purchase orders and vendor information.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-technical-details",
-      "quote": "Procure-to-Pay - Purchase orders, vendor management.",
+      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-overview",
+      "quote": "Procure-to-Pay - purchase orders, vendor management.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 24,
       "where": "Why it matters; Scope",
       "type": "behaviour",
-      "claim": "Coverage includes Order-to-Cash sales orders, invoicing and receivables.",
+      "claim": "BPA coverage includes Order-to-Cash sales orders and receivables.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-technical-details",
-      "quote": "Order-to-Cash - Sales orders, invoicing, receivables.",
+      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-overview",
+      "quote": "Order-to-Cash - sales orders, invoicing, receivables.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Why it matters; Risk assessment: Security & identity; rationale: risk",
+      "n": 25,
+      "where": "Why it matters; Risk assessment; rationale: risk",
       "type": "applicability",
-      "claim": "The authenticated user's security role determines the data the agent can access.",
+      "claim": "The authenticated user's security role determines the data the Analytics agent can access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-overview",
       "quote": "The security role of the authenticated user determines which data the agent can access.",
@@ -344,32 +300,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[2].governs; Why it matters; Governance guidance; rationale: risk",
+      "n": 26,
+      "where": "Risk assessment; controls[2].note",
       "type": "applicability",
-      "claim": "BPA dimension-group assignments govern the data values visible to each user and agents acting for that user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security",
-      "quote": "A dimension group filters report data so that only the filtered values in a given dimension attribute are visible to users who are assigned that dimension group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[2].note; Why it matters; Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Analytics MCP respects the BPA environment's security configurations, including dimension-security restrictions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-faq",
-      "quote": "Users only see data they have permission to access in Business performance analytics. All security configurations from your Business performance analytics environment are respected.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[2].note; Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "Analytics MCP enforces row-level security based on user roles.",
+      "claim": "The Analytics server enforces row-level security based on user roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-technical-details",
       "quote": "Row-level security (RLS) is enforced based on user roles.",
@@ -377,54 +311,32 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risk assessment: Security & identity; Scope; rationale: impact",
-      "type": "role",
-      "claim": "Access requires a BPA user role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-technical-details",
-      "quote": "Business performance analytics user role for accessing analytical data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Security & identity; Scope; rationale: impact",
-      "type": "role",
-      "claim": "Access requires the Basic user role in the finance and operations environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-technical-details",
-      "quote": "Basic user role in Dynamics 365 finance and operations environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[0].note; summary; Why it matters; Governance controls",
+      "n": 27,
+      "where": "Why it matters; controls[1].governs; controls[2].governs; Risk assessment",
       "type": "applicability",
-      "claim": "Access is gated by permissions in both BPA and finance and operations.",
+      "claim": "BPA security configurations also constrain access through the Analytics MCP server.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-faq",
-      "quote": "Yes, access is controlled through Business performance analytics user roles and Dynamics 365 finance and operations security roles. Users must have appropriate permissions in both systems to access data through the MCP server.",
+      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-technical-details",
+      "quote": "The MCP server respects all security configurations defined in your Business performance analytics environment.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Security & identity",
-      "type": "default",
-      "claim": "BPA data access is disabled by default.",
+      "n": 28,
+      "where": "Why it matters; controls[2].governs; rationale: risk",
+      "type": "behaviour",
+      "claim": "Dimension groups filter the data visible to users assigned those groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security",
-      "quote": "In Business performance analytics, data access is disabled by default.",
+      "quote": "A dimension group filters report data so that only the filtered values in a given dimension attribute are visible to users who are assigned that dimension group.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[2].note; Risk assessment: Data exposure; Governance guidance",
-      "type": "applicability",
-      "claim": "If a dimension is not secured, all users can access its values.",
+      "n": 29,
+      "where": "controls[2].note; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "All users can access the values of an unsecured dimension.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security",
       "quote": "If you don't secure a dimension, all users can access the values in that dimension.",
@@ -432,32 +344,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Data exposure; Governance guidance",
-      "type": "behaviour",
-      "claim": "The preview query timeout is 120 seconds.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-technical-details",
-      "quote": "Query timeout - 120 seconds maximum execution time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Data exposure; Governance guidance",
-      "type": "behaviour",
-      "claim": "The preview returns approximately 10MB per query.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-technical-details",
-      "quote": "Data return limit - Approximately 10MB per query.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
+      "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Learn recommends Claude Sonnet 4.5 for Analytics MCP agents in Copilot Studio.",
+      "claim": "The Analytics Copilot Studio guide recommends Claude Sonnet 4.5.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-copilot-studio",
       "quote": "The recommended model for agents using the Dynamics 365 ERP Analytics MCP server is Claude Sonnet 4.5.",
@@ -465,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 31,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Learn describes Claude models as external models not hosted in Azure.",
+      "claim": "The guide describes Claude models as external models not hosted in Azure.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-copilot-studio",
       "quote": "Claude models are external models not hosted in Azure.",
@@ -476,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 32,
       "where": "Risk assessment: Data exposure",
       "type": "role",
-      "claim": "Tenant administrators must approve Claude models for tenant use.",
+      "claim": "Tenant administrators must approve these external models for tenant use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-copilot-studio",
       "quote": "Tenant administrators must approve them for use on the tenant.",
@@ -487,10 +377,65 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 33,
+      "where": "Risk assessment; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The documented query timeout is 120 seconds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-technical-details",
+      "quote": "Query timeout - 120 seconds maximum execution time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The documented data-return limit is approximately 10MB per query.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-technical-details",
+      "quote": "Data return limit - Approximately 10MB per query.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment; Scope; rationale: impact",
+      "type": "role",
+      "claim": "Learn requires the Basic user role in the finance and operations environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-technical-details",
+      "quote": "Basic user role in Dynamics 365 finance and operations environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "summary; Risk assessment; Scope; rationale: impact",
+      "type": "role",
+      "claim": "Learn requires a BPA user role for access to analytical data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-technical-details",
+      "quote": "Business performance analytics user role for accessing analytical data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "default",
+      "claim": "BPA data access is disabled by default, distinct from the roadmap's feature enablement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security",
+      "quote": "In Business performance analytics, data access is disabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The Analytics MCP preview currently requires Microsoft authentication clients.",
+      "claim": "The Analytics server currently requires Microsoft authentication clients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-technical-details",
       "quote": "Currently requires Microsoft authentication clients only.",
@@ -498,9 +443,9 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 39,
       "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
+      "type": "availability",
       "claim": "Direct access from non-Microsoft clients might not work during preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-technical-details",
@@ -509,10 +454,21 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 40,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
+      "type": "behaviour",
+      "claim": "Learn lists two Analytics tools, retrieving the schema and executing DAX queries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-copilot-studio",
+      "quote": "You have access to two analytical tools:\n- get-bpa-dataset-schema: Retrieves the schema of analytical data models, including tables, columns, measures, and relationships.\n- execute-dax-query: Executes DAX queries against Business performance analytics data with automatic security enforcement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "Risk assessment: Autonomy & actions; Governance guidance",
       "type": "behaviour",
-      "claim": "Microsoft describes combining Analytics MCP with ERP MCP to trigger finance and operations actions.",
+      "claim": "Learn describes combining Analytics MCP with ERP MCP to trigger finance and operations actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-overview",
       "quote": "Insights to action - Explore Business performance analytics data to identify issues, then trigger Dynamics 365 finance and operations actions through the Dynamics 365 ERP MCP server.",
@@ -520,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 42,
       "where": "Risk assessment: Autonomy & actions; Governance guidance",
       "type": "behaviour",
-      "claim": "The separate ERP MCP server has tools that create, update and delete records.",
+      "claim": "The separate ERP MCP server's data tools can create, update and delete application data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
       "quote": "Data tools: These tools enable the agent to perform standard data operations to create, read, update, and delete data in your finance and operations apps environment.",
@@ -531,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 43,
       "where": "Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "BPA data currently refreshes twice daily.",
+      "claim": "BPA data refreshes twice daily.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-technical-details",
       "quote": "Business performance analytics data refreshes twice daily (12-hour intervals).",
@@ -542,7 +498,7 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 44,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "BPA is included as part of the Dynamics 365 Finance licence.",
@@ -553,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 45,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The Copilot Studio build guide requires a Copilot Studio licence.",
+      "claim": "Building the agent in Copilot Studio requires Copilot Studio licensing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-copilot-studio",
       "quote": "Microsoft Copilot Studio access: License and permissions to create agents",
@@ -564,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 46,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "role",
-      "claim": "Building the agent in Copilot Studio requires permissions to create agents.",
+      "claim": "Building the agent in Copilot Studio requires permission to create agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-copilot-studio",
       "quote": "Microsoft Copilot Studio access: License and permissions to create agents",
@@ -575,7 +531,18 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 47,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "The Copilot Studio guide directs readers to technical details for environment and system prerequisites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-copilot-studio",
+      "quote": "For complete environment and system prerequisites, see ERP Analytics MCP Technical Details.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
       "where": "Cost and licensing",
       "type": "cost",
       "claim": "Copilot Credits are the unit measuring agent usage.",
@@ -586,7 +553,7 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 49,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
       "claim": "Copilot Studio agents can consume Copilot Credits.",
@@ -597,32 +564,32 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 50,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Employee-facing standard-harness agent usage is included in Microsoft 365 Copilot USL when the licensed user interacts under their authenticated identity.",
+      "claim": "Standard-harness employee-facing agent usage is included for Microsoft 365 Copilot licensed users when the agent uses their authenticated identity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-      "quote": "included in the Microsoft 365 Copilot user subscription license (USL) when the user of the agent is licensed with Microsoft 365 Copilot, and the agent operates using the authenticated Microsoft 365 Copilot USL user's identity.",
+      "quote": "are included in the Microsoft 365 Copilot user subscription license (USL) when the user of the agent is licensed with Microsoft 365 Copilot, and the agent operates using the authenticated Microsoft 365 Copilot USL user's identity.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
+      "n": 51,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "The Microsoft 365 Copilot inclusion is subject to fair usage limits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-      "quote": "Usage is limited to fair usage limits. Microsoft reserves the right to update the limits as the product evolves, and new usage patterns emerge.",
+      "quote": "Usage is limited to fair usage limits.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 52,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The inclusion does not apply to agents powered by the Microsoft Copilot harness.",
+      "claim": "This inclusion excludes Microsoft Copilot harness agents, which are billed differently.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
       "quote": "The \"No charge\" inclusion doesn't apply to agents powered by the Microsoft Copilot harness.",
@@ -630,54 +597,32 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Agents powered by the Microsoft Copilot harness are billed differently.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-      "quote": "Agents powered by the Microsoft Copilot harness are billed differently.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "Mixed licensing reflects the documented product licences together with possible consumption billing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-      "quote": "When you purchase a Copilot Studio license, you get a specific number of billed Copilot Credits. You pool this capacity across the entire tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The variable cost rating reflects metered Copilot Credit usage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-      "quote": "You calculate the total cost based on the sum of the Copilot Credits your organization uses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
+      "n": 53,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "No Analytics MCP server-specific execution rate, meter or price is published on the cited feature pages.",
+      "claim": "Microsoft has not published an execution rate, meter or price specifically for the Analytics MCP server.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"ERP Analytics MCP\" \"Copilot Credits\"; \"ERP Analytics MCP\" enable disable billing pricing monitor audit log. Opened Analytics overview, Copilot Studio guide, FAQ, technical details, Studio billing and December 2026 Partner Center announcements; no Analytics-specific execution rate found.",
+      "quote": "Searched: \"ERP Analytics MCP\" \"pricing\" \"credits\"; opened Analytics overview, Copilot Studio guide, FAQ, Studio billing, ERP MCP licensing and December announcements. None identifies Analytics-specific execution pricing.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 54,
+      "where": "Cost and licensing",
+      "type": "applicability",
+      "claim": "The cited ERP MCP licensing rules describe the separate ERP MCP server, not explicitly Analytics MCP execution pricing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
+      "quote": "When you use the Dynamics 365 ERP MCP server in an agent, you incur two types of costs:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The separate ERP MCP server ordinarily bills Copilot Studio usage at the Agent Action rate.",
+      "claim": "The separate ERP server's documentation bills Copilot Studio use through the Agent Action rate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
       "quote": "When you use the MCP server in Copilot Studio, the tool calls align with the Agent Action feature, which bills at a fixed rate per tool call.",
@@ -685,10 +630,10 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 56,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The ERP MCP page includes authenticated employee-facing use by a Copilot USL user without additional tool-call credit consumption, qualified here by the Studio harness rule.",
+      "claim": "The separate ERP server's documentation includes authenticated Business-to-Employee use by a Copilot USL licensed user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
       "quote": "Business to Employee usage of Copilot Studio agents is included in the Copilot USL when the user of that agent is licensed with Copilot and the agent operates by using the authenticated Copilot USL user's identity.",
@@ -696,10 +641,21 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 57,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "For standard user licences on other clients, the separate ERP MCP server charges 0.1 Copilot Credits per tool call.",
+      "claim": "Qualifying included Copilot Studio usage incurs no additional ERP MCP tool-call credit consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
+      "quote": "In these cases, the tool calls to the Dynamics 365 ERP MCP server don't incur additional credit consumption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The separate ERP server charges standard-licence users on other clients 0.1 Copilot Credits per tool call.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
       "quote": "For agents built on other agent clients, usage of the Dynamics 365 ERP MCP server incurs a cost of one copilot credit per 10 tool calls to the server (or 0.1 credits per tool call).",
@@ -707,21 +663,21 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 59,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Finance Premium and Supply Chain Management Premium are exempt from the separate ERP MCP server's execution charge on clients other than Copilot Studio.",
+      "claim": "Finance Premium and Supply Chain Management Premium are exempt from the separate ERP server's execution charge on clients other than Copilot Studio.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
-      "quote": "The following premium licenses are exempt from the tool execution billing for agents built on clients other than Copilot Studio.\nDynamics 365 Finance Premium\nDynamics 365 Supply Chain Management Premium",
+      "quote": "The following premium licenses are exempt from the tool execution billing for agents built on clients other than Copilot Studio.",
       "severity": "minor",
-      "fix": "After the premium-exemption sentence, add: 'Microsoft's December 10, 2026 announcement separately schedules ERP MCP tools to move to 0.1 Copilot Credits per call, including usage previously included with Premium or other qualifying licences, in the January 4-31, 2027 rollout phase.' Cite https://learn.microsoft.com/partner-center/announcements/2026-december#copilot-credit-billing-for-dynamics-365-agents-and-tools. Do not recast this as Analytics-specific pricing."
+      "fix": "After the exemption sentence add: 'Microsoft's December 10, 2026 announcement separately schedules ERP MCP tools to move to 0.1 Copilot Credits per call, including usage previously included with Dynamics 365 Premium or other qualifying licences, in the January 4 through January 31, 2027 phase.' Cite https://learn.microsoft.com/partner-center/announcements/2026-december#copilot-credit-billing-for-dynamics-365-agents-and-tools. Do not describe this as Analytics-specific pricing."
     },
     {
-      "n": 64,
-      "where": "Scope; Governance guidance",
-      "type": "behaviour",
-      "claim": "Learn requires finance and operations version 10.0.38 or higher for Analytics MCP.",
+      "n": 60,
+      "where": "Scope; Governance guidance: Before rollout",
+      "type": "availability",
+      "claim": "The Analytics server requires finance and operations version 10.0.38 or higher.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-technical-details",
       "quote": "Dynamics 365 finance and operations - Version 10.0.38 or higher required.",
@@ -729,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Scope; Governance guidance",
-      "type": "behaviour",
-      "claim": "Learn requires BPA version 2.4.3224 or higher.",
+      "n": 61,
+      "where": "Scope; Governance guidance: Before rollout",
+      "type": "availability",
+      "claim": "The Analytics server requires BPA version 2.4.3224 or higher.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-technical-details",
       "quote": "Business performance analytics - Version 2.4.3224 or higher required.",
@@ -740,21 +696,21 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 62,
       "where": "Scope",
-      "type": "behaviour",
+      "type": "availability",
       "claim": "The agent platform must support MCP connections.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-technical-details",
-      "quote": "The agent platform on which you're building your agent must support MCP connections.",
+      "quote": "Agent platform - The agent platform on which you're building your agent must support MCP connections.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
+      "n": 63,
       "where": "Scope",
       "type": "availability",
-      "claim": "Microsoft Copilot Studio is a supported client.",
+      "claim": "Copilot Studio is a supported Analytics MCP client.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-faq",
       "quote": "Yes, Microsoft Copilot Studio is supported.",
@@ -762,10 +718,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 64,
       "where": "Scope",
       "type": "availability",
-      "claim": "Visual Studio Code with GitHub Copilot is a supported client.",
+      "claim": "Visual Studio Code with GitHub Copilot is a supported Analytics MCP client.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-faq",
       "quote": "You can use the ERP Analytics MCP server in both Visual Studio Code with GitHub Copilot and Microsoft Copilot Studio.",
@@ -773,65 +729,87 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source read says this capability changes existing behaviour without an agent connection.",
+      "n": 65,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "The server's data coverage follows what is available in the BPA environment.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"ERP Analytics MCP\" \"enabled\". Opened roadmap record, Analytics overview, FAQ, technical details and Studio guide; sources describe availability, prerequisites and connecting an agent, not replacement of existing behaviour.",
+      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-technical-details",
+      "quote": "The MCP server exposes what's available in your Business performance analytics environment. If certain data areas aren't covered by Business performance analytics, they won't be accessible through the MCP server.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
-      "where": "controls[0].ui; controls[0].api; Governance controls; rationale: risk",
+      "n": 66,
+      "where": "Why it matters",
       "type": "absence",
-      "claim": "No dedicated environment-level on/off UI or API procedure for Analytics MCP is documented.",
+      "claim": "No source states that existing behaviour changes automatically beyond the roadmap's enablement statement.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"ERP Analytics MCP\" \"enabled\"; \"ERP Analytics MCP\" enable disable Power Platform API PowerShell setting. Opened Analytics overview, FAQ, technical details and Studio guide; they give prerequisites and an enabled check, not a dedicated switch procedure.",
+      "quote": "Searched: \"ERP Analytics MCP\" enable disable server setting API pricing meter; read roadmap, Analytics overview, technical details, FAQ and build guide. These give automatic enablement plus installation, roles and connection prerequisites, not changes to existing agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[0].ui; controls[0].api; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "A dedicated environment on/off setting for Analytics MCP is not documented on either the UI or automation surface.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"ERP Analytics MCP\" enable disable server setting API pricing meter; \"ERP Analytics MCP\" \"disable\" Power Platform API PowerShell. Read Analytics guides, FAQ, ERP security and Dataverse MCP search excerpts; none gives a dedicated Analytics toggle or call.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The Analytics Copilot Studio troubleshooting says to check that the server is enabled without giving enablement steps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-copilot-studio",
+      "quote": "Agent not finding the MCP server\n- Verify Business performance analytics v2.4.3224 or higher is installed.\n- Ensure you have appropriate permissions in your Power Platform environment.\n- Check that the ERP Analytics MCP server is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Business performance analytics > Administration > Set up user is the entry route for assigning user access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security",
+      "quote": "In Business performance analytics, on the Administration or Users page, select Set up user.",
+      "severity": "minor",
+      "fix": "Keep the entry path and append to controls[1].note: 'The control is the role and dimension-group assignment on the next setup page.' The full procedure is Business performance analytics > Administration > Set up user, search for the user, select Next, then assign at least one role and one dimension group, as documented at https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security."
+    },
+    {
+      "n": 70,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation operation is documented for the BPA user role and dimension-group assignments in this row.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Business performance analytics user dimension groups security Dataverse table entity reference Web API; \"Business performance analytics\" \"user\" \"Web API\" role. Read security setup and Access BPA excerpts; no reference identifies an assignment operation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 71,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The Studio guide's troubleshooting tells readers to check that Analytics MCP is enabled without showing how.",
+      "where": "controls[1].note; Governance controls table",
+      "type": "admin-path",
+      "claim": "After opening user setup, search for the user and select Next.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-copilot-studio",
-      "quote": "Check that the ERP Analytics MCP server is enabled.",
+      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security",
+      "quote": "Search for the user name or email address to set up in Business performance analytics. The search field searches Microsoft Dataverse for users.\n3. Select Next.",
       "severity": null,
       "fix": null
     },
     {
       "n": 72,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Business performance analytics > Administration > Set up user opens the user-setup route for access assignments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security",
-      "quote": "In Business performance analytics, on the Administration or Users page, select Set up user.",
-      "severity": "minor",
-      "fix": "Keep the documented entry path and append to controls[1].note: 'The control is the role and dimension-group assignment on the next setup page.' The full procedure is Business performance analytics > Administration > Set up user, search for the user, select Next, then assign at least one role and one dimension group, as documented at https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security."
-    },
-    {
-      "n": 73,
-      "where": "controls[1].note",
-      "type": "admin-path",
-      "claim": "User setup requires searching for the user and selecting Next.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security",
-      "quote": "Search for the user name or email address to set up in Business performance analytics. The search field searches Microsoft Dataverse for users. You can set up only one user at a time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "controls[1].note",
+      "where": "controls[1].note; Governance controls table",
       "type": "role",
-      "claim": "The user must be assigned at least one BPA role.",
+      "claim": "User setup requires assignment of at least one role and one dimension group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security",
       "quote": "Assign at least one role and one dimension group to the user.",
@@ -839,21 +817,10 @@
       "fix": null
     },
     {
-      "n": 75,
-      "where": "controls[1].note",
-      "type": "applicability",
-      "claim": "The user must be assigned at least one dimension group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security",
-      "quote": "Each user must have at least one dimension group assigned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "controls[1].note; Governance controls",
+      "n": 73,
+      "where": "controls[1].note; Governance controls table",
       "type": "role",
-      "claim": "The BPA admin role provides access to the Administrator section for security setup.",
+      "claim": "The BPA admin role grants access to the Administrator section.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security",
       "quote": "This role grants the user access to the Administrator section of Business performance analytics, where they can set up security.",
@@ -861,31 +828,31 @@
       "fix": null
     },
     {
-      "n": 77,
-      "where": "controls[1].api; Governance controls table",
-      "type": "absence",
-      "claim": "No automation operation for the BPA user role-and-dimension-group access assignment is documented in the references found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Business performance analytics\" user role assignment Dataverse API table reference; \"Business performance analytics\" \"dimension\" \"Web API\" role user security table. Opened set-up-security and read role-table search excerpt; no BPA access-assignment operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
+      "n": 74,
       "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Business performance analytics > Administration > Set up dimension groups > Select specific values reaches dimension-value selection.",
+      "claim": "Business performance analytics > Administration > Set up dimension groups > Select specific values reaches dimension-value filtering.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security",
-      "quote": "In Business performance analytics, on the Administration page, select Set up dimension groups.\nSelect Select specific values to select the exact dimension values to use in a dimension group.",
+      "quote": "In Business performance analytics, on the Administration page, select Set up dimension groups.\nEnter a name for the dimension group, and then select Next.\nSelect Select specific values to select the exact dimension values to use in a dimension group.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
-      "where": "controls[2].note",
-      "type": "applicability",
+      "n": 75,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation operation is documented for the BPA dimension-group value filtering in this row.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Business performance analytics user dimension groups security Dataverse table entity reference Web API; \"Business performance analytics\" \"dimension groups\" \"API\". Read security setup and returned data-model excerpts; no BPA dimension-group API reference appeared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[2].note; Governance controls table",
+      "type": "behaviour",
       "claim": "Dimensions must be secured before creating dimension groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security",
@@ -894,10 +861,10 @@
       "fix": null
     },
     {
-      "n": 80,
-      "where": "controls[2].note",
+      "n": 77,
+      "where": "controls[2].note; Governance controls table",
       "type": "admin-path",
-      "claim": "The dimension-group procedure asks for a group name and Next before choosing specific values.",
+      "claim": "The dimension-group wizard asks for a name and Next before selection of specific values.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security",
       "quote": "Enter a name for the dimension group, and then select Next.",
@@ -905,18 +872,7 @@
       "fix": null
     },
     {
-      "n": 81,
-      "where": "controls[2].api; Governance controls table",
-      "type": "absence",
-      "claim": "No BPA dimension-group value-security API operation was found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Business performance analytics\" \"dimension group\" \"entity reference\"; \"Business performance analytics\" dimension group security API PowerShell. Opened set-up-security; results described UI, planning or unrelated financial dimensions, not a BPA security-setting operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
+      "n": 78,
       "where": "Governance controls",
       "type": "role",
       "claim": "The first user who signs in to BPA becomes the BPA admin.",
@@ -924,13 +880,13 @@
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/set-up-security",
       "quote": "The first user who signs in to the app is assigned the BPA admin role.",
       "severity": "minor",
-      "fix": "Replace the sentence with: 'The security setup page says the first user who signs in becomes BPA admin; the installation page separately says that, as of BPA version 2.5, installation does not create an admin by default and the current user must be set up as a BPA admin.' Cite https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/install-bpa, which states: 'As of Business performance analytics version 2.5, the installation process doesn't create Business performance analytics admin by default. You must set up your current user as a Business performance analytics admin.'"
+      "fix": "Replace the sentence with: 'The security setup page says the first user who signs in becomes BPA admin; the installation page separately says that, as of BPA version 2.5, installation does not create an admin by default and the current user must be set up as a BPA admin.' Cite https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/install-bpa, which says: 'As of Business performance analytics version 2.5, the installation process doesn't create Business performance analytics admin by default. You must set up your current user as a Business performance analytics admin.'"
     },
     {
-      "n": 83,
+      "n": 79,
       "where": "Governance controls; Open questions",
       "type": "applicability",
-      "claim": "Allowed MCP clients is documented for the separate Dynamics 365 ERP MCP server.",
+      "claim": "The Allowed MCP clients configuration is documented for the separate Dynamics 365 ERP MCP server.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/mcp/mcp-security",
       "quote": "When you enable the Dynamics 365 ERP MCP server in your environment, choose which agent platforms can access the server.",
@@ -938,43 +894,43 @@
       "fix": null
     },
     {
-      "n": 84,
+      "n": 80,
       "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The Microsoft 365 admin center can block an MCP server in its registry.",
+      "type": "behaviour",
+      "claim": "Microsoft 365 admin center can block an MCP server in its registry.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "Select Block to restrict the server across your organization, or Unblock to restore access to a previously blocked server.",
+      "quote": "Select Agents > Tools, and then select the Registry tab.\nSelect an MCP server from the list to open its overview pane.\nSelect Block to restrict the server across your organization, or Unblock to restore access to a previously blocked server.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 85,
+      "n": 81,
       "where": "Governance controls; Open questions",
       "type": "absence",
-      "claim": "The ERP MCP security page does not establish that its Allowed MCP clients control governs Analytics MCP.",
+      "claim": "Microsoft has not stated that the separate ERP server's Allowed MCP clients configuration covers Analytics MCP.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"ERP Analytics MCP\" \"enabled\"; \"ERP Analytics MCP\" enable disable Power Platform API PowerShell setting. Opened ERP MCP security, Analytics overview, FAQ and technical details; none extends the ERP server's Allowed MCP clients list to Analytics.",
+      "quote": "Searched: \"ERP Analytics MCP\" \"Allowed\" clients block registry. Read ERP MCP security and Analytics overview, technical details and FAQ; the Allowed MCP clients section names ERP MCP, not Analytics MCP.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 86,
+      "n": 82,
       "where": "Governance controls; Open questions",
       "type": "absence",
-      "claim": "The cited registry-management page does not establish coverage of this Analytics server and its client paths.",
+      "claim": "The cited registry governance documentation does not establish that its blocking covers this Analytics server connection.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"ERP Analytics MCP\" \"enabled\". Opened manage-plugins-skills-mcp-servers and Analytics client guidance; registry documentation warns not to assume policy applies across all products or connected components and does not identify Analytics MCP as covered.",
+      "quote": "Searched: \"ERP Analytics MCP\" \"Allowed\" clients block registry. Read Manage plugins, skills, and MCP servers: blocking governs Agent 365/MAC pathways, not every backend endpoint; no passage places Analytics MCP connections in its governed scope.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 87,
+      "n": 83,
       "where": "Open questions",
       "type": "behaviour",
-      "claim": "Learn advises monitoring data-access patterns through Analytics MCP.",
+      "claim": "Learn advises monitoring data access patterns through Analytics MCP.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-technical-details",
       "quote": "Monitor data access patterns - Track which data sources and measures are being accessed through the MCP server.",
@@ -982,21 +938,54 @@
       "fix": null
     },
     {
-      "n": 88,
+      "n": 84,
       "where": "Open questions",
       "type": "absence",
-      "claim": "The Analytics guidance names no log or report for tracking which BPA data agents read.",
+      "claim": "The Analytics monitoring guidance names no log or report for tracking which BPA data agents read.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"ERP Analytics MCP\" enable disable billing pricing monitor audit log. Opened Analytics technical details and FAQ; monitoring advice names no log or report. Search results for Databricks MCP audit and generic Purview audit did not establish BPA MCP read logging.",
+      "quote": "Searched: \"ERP Analytics MCP\" \"audit\" \"monitor\" logs. Read Analytics technical details, overview and FAQ; monitoring advice names no log or report. Returned Databricks and Business Central logs concern different products.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 89,
+      "n": 85,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Mixed licensing reflects the licensed BPA and Copilot Studio prerequisites alongside potential credit consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+      "quote": "When you purchase a Copilot Studio license, you get a specific number of billed Copilot Credits. You pool this capacity across the entire tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "Variable cost reflects the documented possibility of metered Copilot Studio agent usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+      "quote": "This article describes the rates for the different features and capabilities used in agents that Copilot Studio bills through the pay-as-you-go meter or Copilot Credit packs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Why it matters; Scope",
+      "type": "availability",
+      "claim": "The Copilot Studio setup requires creating a server connection and adding it to the agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-copilot-studio",
+      "quote": "Create a connection to the server using your Power Platform environment credentials.\nSelect Add to agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Microsoft advises testing users with different BPA permissions to validate security.",
+      "claim": "Learn advises testing with users holding different BPA permissions to validate security.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-copilot-studio",
       "quote": "Validate security: Test with users having different Business performance analytics permissions.",
@@ -1004,41 +993,19 @@
       "fix": null
     },
     {
-      "n": 90,
+      "n": 89,
       "where": "Why it matters; Scope",
-      "type": "behaviour",
-      "claim": "BPA must be installed before Analytics MCP is used.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-faq",
-      "quote": "Confirm Business performance analytics v2.4.3224 or higher is installed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 91,
-      "where": "Why it matters; Scope",
-      "type": "behaviour",
-      "claim": "Using Analytics MCP from an agent requires adding and connecting the server.",
+      "type": "availability",
+      "claim": "BPA must be installed before the Analytics MCP server can be used.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-copilot-studio",
-      "quote": "Create a connection to the server using your Power Platform environment credentials.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 92,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The agent's selected model is used for reasoning and responding to prompts over the returned analytical context.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/finance/business-performance-analytics/erp-analytics-mcp-copilot-studio",
-      "quote": "This model is the primary model the agent uses for reasoning, orchestration, and responding to prompts and instructions.",
+      "quote": "Verify Business performance analytics v2.4.3224 or higher is installed.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T10:22:04.430Z",
+    "at": "2026-12-17T23:01:42.640Z",
     "summary": {
       "links": 12,
       "unreachable": 0,
@@ -1166,6 +1133,12 @@
     },
     {
       "date": "2026-11-26",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

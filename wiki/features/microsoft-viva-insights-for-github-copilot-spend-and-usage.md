@@ -18,7 +18,7 @@ defaultState: "on"
 action: "act-now"
 licensing:
   model: "included"
-  notes: "Viva Insights requires applicable Viva Insights licensing; Microsoft Copilot plans also include manager, leader and advanced analysis for all employees with an assigned Copilot licence. A requirement specific to the Consumption Dashboard's GitHub page is not published. GitHub AI Credits are billed by GitHub, and the dashboard's credit figures are for reference only."
+  notes: "Viva Insights requires applicable Viva Insights licensing; Microsoft Copilot plans also include manager, leader and advanced analysis for all employees with an assigned Copilot licence. The Copilot Analytics introduction states a Consumption Dashboard prerequisite of at least 50 Microsoft Copilot licenses. No GitHub-page-specific requirement is published. GitHub bills GitHub AI Credits."
 audiences: ["m365-admin","finops","compliance","service-owner"]
 tags: ["viva-insights","github","usage-reports","finops","privacy","reporting-roles","viva-feature-access-management","admin-controls"]
 sources:
@@ -103,7 +103,7 @@ controls:
     note: "Turns off the whole app, including the Copilot Dashboard, Copilot Analytics reports and analyst tools. Select the Viva Insights app and Viva Insights web app feature; choose On or Off, then Everyone or Specific people and groups."
 confidence: "medium"
 created: "2026-11-27"
-updated: "2026-11-27"
+updated: "2026-12-17"
 roadmapModified: "2026-07-23T23:27:16"
 changes:
   - date: "2026-11-27"
@@ -116,19 +116,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 79 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-17"
+    note: "Corrected: Cost and licensing now gives the Copilot Analytics introduction's Consumption Dashboard prerequisite of at least 50 Microsoft Copilot licenses alongside the roles, instead of saying access is by role only."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-17"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 78
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "313db1f3ecb479971ca3ac256ac64a67"
+  contradicted: 0
+  attempts: 0
+  hash: "cce6c053d247b2e71d9008df6e611776"
 ---
 
 ## What's changing
@@ -164,7 +168,7 @@ For FinOps, it is a second view of GitHub Copilot spend next to GitHub's own bil
 
 ## Cost and licensing
 
-Viva Insights requires applicable Viva Insights licensing; Microsoft Copilot plans also include manager, leader and advanced analysis for all employees with an assigned Copilot licence ([Environment requirements for Viva Insights](https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements)). A requirement specific to the Consumption Dashboard's GitHub page is not published at the time of writing (November 2026). Microsoft Learn names roles as the way into the Consumption Dashboard; the [Copilot Analytics introduction](https://learn.microsoft.com/viva/insights/copilot-analytics-introduction) gives access by role only.
+Viva Insights requires applicable Viva Insights licensing; Microsoft Copilot plans also include manager, leader and advanced analysis for all employees with an assigned Copilot licence ([Environment requirements for Viva Insights](https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements)). A requirement specific to the Consumption Dashboard's GitHub page is not published at the time of writing (November 2026). The [Copilot Analytics introduction](https://learn.microsoft.com/viva/insights/copilot-analytics-introduction#how-to-access-the-consumption-dashboard) states that Consumption insights are available to customers with at least 50 Microsoft Copilot licenses, for Insights Analysts with global partition access, Managers, and Microsoft 365 Global Administrators.
 
 The spend shown is GitHub AI Credits used for GitHub Copilot. The [Consumption Dashboard page](https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard) says its credit usage information is for reference only and that official billing and detailed charges for GitHub AI credits are on GitHub.com.
 
@@ -227,10 +231,4 @@ Microsoft Learn documents no PowerShell or API equivalent for Manager settings o
 risk: Medium. Consumption insights are enabled for managers by default, but Learn says the GitHub public preview must be enabled in Privacy settings; once it is, managers get team-scoped figures on developers' GitHub Copilot use and spend, inside existing Viva Insights privacy thresholds and access settings that an administrator needs to review.
 cost: Low. The dashboard reports GitHub AI Credits that GitHub bills; the Viva Insights web app needs applicable Viva Insights licensing, and no licence requirement specific to the GitHub page is published, so the known cost of this change is admin time on access settings.
 impact: Medium. Enabled people managers, Insights Analysts with global partition access and Global Administrators notice the new page; developers are the people measured.
--->
-
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing / licensing: The Copilot Analytics introduction gives Consumption Dashboard access by role only. | Found: Consumption insights are available for any customer with at least 50 Microsoft Copilot licenses, for Insights Analysts with global partition access, Managers, and Microsoft 365 Global Administrators. | Fix: Replace 'Microsoft Learn names roles as the way into the Consumption Dashboard; the Copilot Analytics introduction gives access by role only' with 'The Copilot Analytics introduction states that Consumption insights are available to customers with at least 50 Microsoft Copilot licenses, for Insights Analysts with global partition access, Managers, and Microsoft 365 Global Administrators.' Add 'The Copilot Analytics introduction states a Consumption Dashboard prerequisite of at least 50 Microsoft Copilot licenses.' to licensing.notes. Cite https://learn.microsoft.com/viva/insights/copilot-analytics-introduction#how-to-access-the-consumption-dashboard. Keep the narrower statement that no separate GitHub-page-specific requirement is published. | Source: https://learn.microsoft.com/viva/insights/copilot-analytics-introduction
 -->

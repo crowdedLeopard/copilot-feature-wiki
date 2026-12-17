@@ -135,15 +135,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-17"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -248,10 +250,10 @@ cost: Variable. For Copilot Chat (Basic) and Microsoft 365 (Basic) licences, the
 impact: Medium. Only people who use custom engine agents on the web would notice, but those users would start sending documents to agents that their tenant, or a vendor, built and hosts.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Why it matters / behaviour: The comparison table lists custom engine hosting in Microsoft 365 with Copilot Studio or externally with solutions such as Azure AI. | Found: Hosted in Microsoft 365 with Copilot Studio or externally with custom solutions such as Azure AI. | Fix: After this table attribution add: 'The same page also describes custom engine agents as requiring hosting outside Microsoft 365; the custom engine overview says hosting varies by development approach.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agents-overview
 - [supported, minor] Why it matters / behaviour: The comparison table says custom engine builders must ensure their own compliance, responsible AI practices and security. | Found: Must ensure your own compliance, RAI practices, and security measures. | Fix: After this attribution add: 'The custom engine overview separately says the Copilot Studio low-code approach offers built-in compliance via Microsoft Power Platform.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agents-overview
-- [supported, minor] controls[1].api; Governance controls table and notes / command: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors can apply the documented tenant-wide User access baseline. | Found: applies a desired-state baseline once in applyOnce mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: In controls[1].note and the matching table note, name the deciding request-body property already described below the table: 'Set mode to applyOnce and use a baseline.resources entry with resourceType microsoft.agent.useraccess, resourceVersion 1, and properties.valueObject.userAssignmentCategory set to everyone or noOne.' The schemas are documented at https://learn.microsoft.com/graph/utcm-agent-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[1].api; Governance controls table and notes / command: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors can apply a tenant-wide User access baseline. | Found: applies a desired-state baseline once in `applyOnce` mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: In controls[1].note and the matching table note add: 'Set mode to applyOnce and use a baseline.resources entry with resourceType microsoft.agent.useraccess, resourceVersion 1, and properties.valueObject.userAssignmentCategory set to everyone or noOne.' The resource schema is at https://learn.microsoft.com/graph/utcm-agent-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

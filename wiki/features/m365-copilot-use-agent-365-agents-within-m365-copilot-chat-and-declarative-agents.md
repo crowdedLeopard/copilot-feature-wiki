@@ -102,10 +102,10 @@ controls:
       kind: "graph"
       call: "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
-    note: "General control: Microsoft has not confirmed it applies to Agent2Agent agents. The API is in preview, uses the CopilotPackages.ReadWrite.All delegated permission and requires an Agent 365 licence."
+    note: "General registry control: blocking restricts access to the selected agent across the organisation. API: preview, CopilotPackages.ReadWrite.All (delegated), Agent 365 licence; its coverage of Agent2Agent registrations is not described."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-26"
+updated: "2026-12-17"
 roadmapModified: "2026-10-27T23:05:02"
 changes:
   - date: "2026-11-17"
@@ -150,19 +150,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 90 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 7
+  - date: "2026-12-17"
+    note: "Corrected the blocking statements: the admin-centre Block action applies to the selected agent across the organisation; the open question now concerns only the Package Management API block call's coverage of Agent2Agent registrations."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
+version: 8
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-17"
-  version: 7
+  version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 89
+  claims: 91
+  confirmed: 91
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "09a9a840acdc00710861c554f1c61ff2"
+  contradicted: 0
+  attempts: 0
+  hash: "56e455d23f643d28b32255323385c437"
 ---
 
 ## What's changing
@@ -193,7 +197,7 @@ Treat it as a new approval path to define before developers ask. If nobody insta
 
 **Autonomy & actions**
 - Copilot selects the connected agent from its name, description and example prompts, so a user conversation can reach an installed A2A agent without the user choosing it. An agent can connect to up to 10 other agents.
-- The **Block** action in the Microsoft 365 admin center is the documented way to stop an agent. Whether it covers an A2A-registered agent is an open question below.
+- The **Block** action in the Microsoft 365 admin center is the documented way to stop an agent. The package API's coverage of A2A registrations remains an open question below.
 
 **Change & support**
 - Both the primary agent and each connected agent must be acquired for the user, so a declarative agent that connects to an agent you have not installed will not work for those users. Expect support calls on that point.
@@ -242,7 +246,7 @@ Rollout began in late August 2026 and is expected to complete by the end of Dece
 <tbody>
 <tr><td data-label="Control"><strong>Whether an Agent2Agent agent is installed for users or groups</strong><br><small>Tenant</small><br><small class="controls__note">Role: AI Admin or Global Admin. General package API, preview; A2A applicability not described. Needs Agent 365 licence and CopilotPackages.ReadWrite.All (delegated). Request body sets acquireUsersAndGroups and deployedTo.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › Registry › Status › Available › agent › Install › Deploy agent to selected users › Next › Review permissions › Grant admin consent › Permissions requested › Accept › Next › Review &amp; finish › Finish deployment <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Review of the agents a declarative agent connects to</strong><br><small>Agent</small><br><small class="controls__note">General manifest-inspection API: inspect the declarativeAgent elementDetails[].elements[].definition JSON for worker_agents title IDs; this does not add or remove connections. Requires an Agent 365 licence and CopilotPackages.Read.All.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Connected Agents <a href="https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>GET https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-get" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Blocking an agent for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">General control: Microsoft has not confirmed it applies to Agent2Agent agents. The API is in preview, uses the CopilotPackages.ReadWrite.All delegated permission and requires an Agent 365 licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block › Block agent › Save <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Blocking an agent for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">General registry control: blocking restricts access to the selected agent across the organisation. API: preview, CopilotPackages.ReadWrite.All (delegated), Agent 365 licence; its coverage of Agent2Agent registrations is not described.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block › Block agent › Save <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -253,7 +257,7 @@ The package-update and blocking APIs are in preview; the package-details API als
 ## Open questions
 
 - Does "approving" a connected agent in MC1478975 correspond to the **Install** action, or is there a separate approval step in the **Connected agents** tab? Watch the Learn page for managing connected agents.
-- Does the **Block** action, or the Package Management API block call, stop an Agent2Agent agent registered through the Agent Registration API? Watch the Agent 365 admin pages.
+- Does the Package Management API block call stop an Agent2Agent agent registered through the Agent Registration API? Watch the Agent 365 admin pages.
 - Is a separate licence or meter charged when a declarative agent calls an Agent2Agent agent, and does it consume Copilot Credits? Watch Message Center and the Agent 365 licensing pages.
 - Does support for connecting Agent 365 agents extend to agents built in Agent Builder or Copilot Studio, as the roadmap description says? Watch the roadmap item and Learn.
 
@@ -261,16 +265,4 @@ The package-update and blocking APIs are in preview; the package-details API als
 risk: Medium. For connected agents outside your organisation, Microsoft says the primary agent can include context in the prompt it sends, but an administrator installs the Agent2Agent agent before users can reach it.
 cost: Variable. Copilot agent access can use pay-as-you-go billing measured in Copilot Credits, and Package Management API access requires an Agent 365 licence. A2A-specific additional charges are not yet published.
 impact: Medium. Administrators and developers who build declarative agents notice first, then users who are given an approved Agent2Agent agent and a declarative agent that connects to it.
--->
-
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Autonomy & actions; Open questions: Block action / absence: Whether the admin-center Block action covers a selected A2A-registered agent remains undocumented. | Found: These actions apply to the selected agent. ... Block and unblock | Restrict access to an agent across the organization, preventing any user from using it. | Fix: Replace 'Whether it covers an A2A-registered agent is an open question below' with 'The package API's coverage of A2A registrations remains an open question below.' Replace the corresponding Open questions bullet with 'Does the Package Management API block call stop an Agent2Agent agent registered through the Agent Registration API? Watch the Agent 365 admin pages.' The documented registry action applies to the selected agent; keep uncertainty limited to the package API, not the admin-center action. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity / behaviour: The registration references an existing authentication registration through an authorization object. | Found: the registration references an existing authentication registration through the authorization object in the agentRegistration. | Fix: Append: 'The preview agentRegistration resource reference instead names a2aAuthorization as the optional authorization configuration used to invoke an Agent2Agent server.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/agent-registration/resources/agentregistration. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-connected-agent
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: An agent can connect to up to 10 other agents. | Found: Limit - An agent can connect to up to 10 other agents. | Fix: Append: 'The agent-details page describes the limit as 10 connections excluding those added by the maker.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/agent-details#connected-agents, which says 'You can connect up to 10 agents to the selected agent, excluding those added by the agent's maker.' | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents
-- [supported, minor] Risk assessment: Change & support; Governance controls / behaviour: For agents other than Researcher and Sales, administrators cannot add or remove those connections. | Found: For other agents, you can view the connections configured by the agent developer, but you can't add or remove them. | Fix: Append to the Risk assessment sentence: 'The general agent-details page instead says removal can depend on how the maker connected the agents.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/agent-details#connected-agents, which says 'Depending on how the agent maker connected the agents, you might be able to remove them.' | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents
-- [supported, minor] front matter: cost; Cost and licensing; rationale: cost / cost: Usage-based Copilot agent access is measured in Copilot Credits, supporting the variable cost rating. | Found: Usage-based billing (pay-as-you-go) - Tenants can enable agent access without a full license, with some limitations to agent configuration options. Consumption is measured in Copilot Credits. | Fix: Append to the first Cost and licensing paragraph: 'Microsoft's pay-as-you-go meters page instead describes a Copilot Studio message meter at $0.01 per message for Copilot Chat agents.' Cite https://learn.microsoft.com/copilot/plan/pay-as-you-go-meters. Retain the Copilot Credits statement attributed to the prerequisites page; the Microsoft pages use different billing units. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites
-- [supported, minor] controls[2].note; Governance controls: blocking row note / applicability: The correctly documented general blocking control is accompanied by a note that Agent2Agent applicability is unconfirmed. | Found: These actions apply to the selected agent. ... Block and unblock | Restrict access to an agent across the organization, preventing any user from using it. | Fix: Replace the row note's first sentence with 'General registry control: blocking restricts access to the selected agent across the organisation. The Package Management API does not describe its coverage of Agent2Agent registrations.' Keep the API preview, delegated permission and licence qualifications. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
 -->

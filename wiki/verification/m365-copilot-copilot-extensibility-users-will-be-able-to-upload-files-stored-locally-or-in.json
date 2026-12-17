@@ -3,7 +3,7 @@
   "roadmapId": 503767,
   "title": "Microsoft 365 Copilot: users can upload local and OneDrive files to custom engine agents",
   "status": "verified-with-gaps",
-  "date": "2026-12-15",
+  "date": "2026-12-17",
   "version": 6,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 78,
-    "confirmed": 78,
+    "claims": 85,
+    "confirmed": 85,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 3
   },
-  "summary": "The briefing passes: its roadmap facts, licensing qualifications and documented controls are supported. Minor corrections should acknowledge Microsoft's differing hosting and compliance descriptions and put the User access API's deciding request-body property in the control note.",
+  "summary": "The briefing passes: its roadmap facts, licensing qualifications and administrative controls are supported. Minor corrections should acknowledge differing Microsoft descriptions of custom engine hosting and compliance, and name the User access API's deciding properties in its control note.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing; Risk assessment; rationale: impact",
       "type": "record",
-      "claim": "Microsoft plans to let users upload local or OneDrive files to custom engine agents.",
+      "claim": "Microsoft plans to let users upload locally stored files to custom engine agents.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users will be able to upload files stored locally or in one drive to custom engine agents.",
@@ -37,28 +37,17 @@
     },
     {
       "n": 2,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Custom engine agents bring their own orchestrator rather than using Copilot's.",
+      "where": "title; summary; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The planned upload capability includes files stored in OneDrive.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/agents-overview",
-      "quote": "the custom engine approach, where you bring your own orchestrator and models to create a fully tailored agent",
+      "source": "roadmap record",
+      "quote": "Users will be able to upload files stored locally or in one drive to custom engine agents.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Custom engine agents bring their own models rather than using Copilot's.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/agents-overview",
-      "quote": "the custom engine approach, where you bring your own orchestrator and models to create a fully tailored agent",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -69,51 +58,18 @@
       "fix": null
     },
     {
+      "n": 4,
+      "where": "summary; front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is January CY2027, not a committed delivery date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 5,
-      "where": "front matter: targetDate; summary; What's changing; Scope",
-      "type": "record",
-      "claim": "January CY2027 is the roadmap target, not a committed release date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\"; \"targetDate\": \"January CY2027\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "Web is the platform listed for this roadmap item.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "General Availability is the roadmap release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The record gives no preview date.",
@@ -124,10 +80,21 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "Scope",
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope; Open questions; rationale: impact",
       "type": "record",
-      "claim": "The record lists no US Government cloud, without asserting exclusion.",
+      "claim": "Web is the platform listed for this planned change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the listed cloud.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -135,13 +102,46 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "Scope",
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap record names no licence.",
+      "claim": "The listed release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Users will be able to upload files stored locally or in one drive to custom engine agents.",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "Scope",
+      "type": "record",
+      "claim": "The roadmap record does not list a US Government cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-11-11T00:53:22.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-11-11T00:53:22\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The listed product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
@@ -149,7 +149,7 @@
       "n": 12,
       "where": "Scope",
       "type": "record",
-      "claim": "The roadmap record names no administrative role.",
+      "claim": "The record names no licence.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users will be able to upload files stored locally or in one drive to custom engine agents.",
@@ -160,7 +160,7 @@
       "n": 13,
       "where": "Scope",
       "type": "record",
-      "claim": "The roadmap record names no prerequisite.",
+      "claim": "The record names no administrative role.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users will be able to upload files stored locally or in one drive to custom engine agents.",
@@ -169,9 +169,9 @@
     },
     {
       "n": 14,
-      "where": "What's changing",
+      "where": "Scope; Risk assessment: Change & support",
       "type": "record",
-      "claim": "The record does not say whether upload is on by default.",
+      "claim": "The record gives no prerequisites or detailed rollout procedure.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users will be able to upload files stored locally or in one drive to custom engine agents.",
@@ -180,75 +180,64 @@
     },
     {
       "n": 15,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "record",
-      "claim": "Beyond listing Web, the record gives no upload-surface or rollout mechanics.",
+      "where": "front matter: defaultState; What's changing; Open questions",
+      "type": "default",
+      "claim": "The default state of the planned custom engine upload capability is not stated.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]; \"description\": \"Users will be able to upload files stored locally or in one drive to custom engine agents.\"",
+      "source": null,
+      "quote": "Searched: \"custom engine agents\" \"file\" \"upload\" \"default\"; read roadmap record, known-issues, agent-settings, overview-custom-engine-agent and image-input-analysis. No default for this planned capability was stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The record does not say whether each agent must opt in.",
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Custom engine agents bring their own orchestrator rather than Copilot's.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users will be able to upload files stored locally or in one drive to custom engine agents.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/agents-overview",
+      "quote": "the custom engine approach, where you bring your own orchestrator and models to create a fully tailored agent",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "front matter: defaultState; Open questions",
-      "type": "default",
-      "claim": "The planned upload capability's default state is not stated.",
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Custom engine agents bring their own models rather than Copilot's.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"custom engine agents\" \"file\" \"upload\" \"default\"; custom engine agents file upload 503767 admin switch enable default permission OneDrive. Read roadmap, Known issues, Agent settings and Allow file input from users; no default for this planned capability.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/agents-overview",
+      "quote": "the custom engine approach, where you bring your own orchestrator and models to create a fully tailored agent",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Learn does not yet describe the roadmap's planned local and OneDrive upload capability.",
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Learn currently lists file attachments in custom engine agent chats as unsupported.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: custom engine agents file upload 503767 admin switch enable default permission OneDrive; \"custom engine agents\" \"file\" \"upload\" \"default\". Opened Known issues, custom engine overview and both Copilot Studio attachment pages; none identifies the roadmap capability.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
+      "quote": "Custom engine agents don't support file or image attachments in agent chats.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
       "where": "What's changing",
-      "type": "absence",
-      "claim": "The known-issues page does not mention the planned change.",
+      "type": "behaviour",
+      "claim": "Learn currently lists image attachments in custom engine agent chats as unsupported.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"custom engine agents\" \"file\" \"upload\" \"default\". Read https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues in full; it lists unsupported attachments, not the planned change.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
+      "quote": "Custom engine agents don't support file or image attachments in agent chats.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "summary; What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Learn lists file and image attachments in agent chats as unsupported for custom engine agents built with Agents Toolkit and Agents SDK.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
-      "quote": "These issues apply to custom engine agents built using the Microsoft 365 Agents Toolkit and the Microsoft 365 Agents SDK. ... Custom engine agents don't support file or image attachments in agent chats.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Images uploaded in those chats are not passed to the agent.",
+      "claim": "Images uploaded in chat are not passed to the custom engine agent for processing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
       "quote": "Images uploaded in chat aren't passed to the agent for processing.",
@@ -256,7 +245,62 @@
       "fix": null
     },
     {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "The cited custom engine known issues apply to agents built with the Microsoft 365 Agents Toolkit and Agents SDK.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
+      "quote": "These issues apply to custom engine agents built using the Microsoft 365 Agents Toolkit and the Microsoft 365 Agents SDK.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 22,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The known-issues page does not describe the planned upload change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: custom engine agents file upload local OneDrive 503767 defaults retention permissions licensing; opened known-issues in full. Its File attachments entry still states that attachments are unsupported and gives no planned upload implementation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn does not yet describe the implementation of this roadmap upload capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: custom engine agents file upload local OneDrive 503767 defaults retention permissions licensing; read known-issues, overview-custom-engine-agent and image-input-analysis. No page described this planned capability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The record gives no detailed upload surfaces beyond its Web platform designation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Whether individual custom engine agents must opt in to the planned upload capability is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"custom engine agents\" \"file\" \"upload\" \"default\"; read record, known-issues, agent-settings and image-input-analysis. The separate standard-harness maker switch does not establish opt-in for this roadmap change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "The comparison table lists custom engine hosting in Microsoft 365 with Copilot Studio or externally with solutions such as Azure AI.",
@@ -267,7 +311,7 @@
       "fix": "After this table attribution add: 'The same page also describes custom engine agents as requiring hosting outside Microsoft 365; the custom engine overview says hosting varies by development approach.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent."
     },
     {
-      "n": 23,
+      "n": 27,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "The comparison table says custom engine builders must ensure their own compliance, responsible AI practices and security.",
@@ -278,10 +322,10 @@
       "fix": "After this attribution add: 'The custom engine overview separately says the Copilot Studio low-code approach offers built-in compliance via Microsoft Power Platform.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent."
     },
     {
-      "n": 24,
+      "n": 28,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Custom engine agents can be built to act autonomously, including proactive triggers.",
+      "claim": "Custom engine agents can be built to initiate actions independently through proactive triggers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/agents-overview",
       "quote": "Enable agents to trigger actions automatically, even without direct user input.",
@@ -289,98 +333,450 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not documented storage for files supplied through this planned capability.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"custom engine agents\" \"uploaded files\" retention storage permissions. Opened custom engine overview, Known issues, Allow file input from users, Attach files to a conversation and Harnesses in Copilot Studio; none identifies storage for this roadmap capability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not documented retention for files supplied through this planned capability.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"custom engine agents\" \"uploaded files\" retention storage permissions. Opened custom engine overview and both Studio attachment pages; the Microsoft Copilot harness has its own retention, but no passage ties it to this roadmap capability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not documented logging for files supplied through this planned capability.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: custom engine agents uploaded files storage retention logging sensitivity labels file input Microsoft 365 Copilot. Opened Known issues, custom engine overview, Agent actions and agent admin guide; no logging statement for the planned upload.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "Microsoft has not documented governance coverage for files supplied through this planned capability.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: custom engine agents uploaded files storage retention logging sensitivity labels file input Microsoft 365 Copilot. Read Known issues, custom engine overview, Agent actions and Purview search excerpts; general prompt protections do not specify this planned upload.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 29,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "behaviour",
-      "claim": "Known issues lists sensitivity labels as unsupported for custom engine agents built with Agents Toolkit and Agents SDK.",
+      "claim": "Learn lists sensitivity labels as unsupported for the custom engine agents covered by its known-issues table.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
-      "quote": "These issues apply to custom engine agents built using the Microsoft 365 Agents Toolkit and the Microsoft 365 Agents SDK. ... Sensitivity labels aren't supported.",
+      "quote": "| Sensitivity labels | Sensitivity labels aren't supported. |",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Risk assessment: Data exposure; Open questions",
+      "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "absence",
-      "claim": "Microsoft has not said how the planned upload will treat sensitivity labels.",
+      "claim": "Microsoft has not documented storage for files supplied through this planned upload capability.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: custom engine agents uploaded files storage retention logging sensitivity labels file input Microsoft 365 Copilot. Read Known issues, Studio file input and Purview sensitivity-label excerpts; none describes the planned custom engine upload's label handling.",
+      "quote": "Searched: \"custom engine agents\" \"uploaded files\" storage retention logging sensitivity permissions; opened custom engine overview, known-issues and file-input documentation. General prompt storage and other upload products do not specify this planned file storage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Risk assessment: Security & identity",
+      "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "absence",
-      "claim": "Learn does not describe a permission model for this planned upload capability.",
+      "claim": "Microsoft has not documented file retention for this planned upload capability.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"custom engine agents\" \"uploaded files\" retention storage permissions; custom engine agents file upload 503767 admin switch enable default permission OneDrive. Read custom engine overview, Known issues and both Studio attachment pages; none specifies this upload's permissions.",
+      "quote": "Searched: \"custom engine agents\" \"uploaded files\" storage retention logging sensitivity permissions; read custom engine overview, known-issues and image-input-analysis. No retention period for this planned upload was stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Risk assessment: Autonomy & actions",
+      "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "absence",
-      "claim": "Learn does not say what an agent may do with a file supplied through the planned upload capability.",
+      "claim": "Microsoft has not documented logging of files supplied through this planned upload capability.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: custom engine agents uploaded files storage retention logging sensitivity labels file input Microsoft 365 Copilot. Opened custom engine overview, Known issues and both Studio attachment pages; no action rules specific to the planned upload.",
+      "quote": "Searched: \"custom engine agents\" \"uploaded files\" storage retention logging sensitivity permissions; read custom engine overview, known-issues and image-input-analysis. No logging specification for the planned upload was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft has not specified governance coverage for files supplied through this planned upload capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"custom engine agents\" \"uploaded files\" storage retention logging sensitivity permissions; read overview-custom-engine-agent, known-issues and agent settings. General prompt/response compliance does not specify the planned file-upload flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified how this planned upload will handle sensitivity labels.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"custom engine agents\" \"uploaded files\" storage retention logging sensitivity permissions; read known-issues and image-input-analysis. Existing unsupported-label and standard-harness encrypted-file rules do not describe the planned upload.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Learn does not describe an upload permission model for this planned custom engine capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: custom engine agents file upload local OneDrive 503767 defaults retention permissions licensing; read known-issues, custom engine overview and agent-settings. No permission model for the planned upload was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Learn does not specify what an agent may do with a file supplied through the planned upload.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: custom engine agents file upload local OneDrive 503767 defaults retention permissions licensing; read custom engine overview, agents-overview and known-issues. General custom actions are documented, not the planned upload's processing rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].ui; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "An administrator reaches agent blocking through Microsoft 365 admin center > Agents > All agents > agent > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Select **Agents** > **All agents**. ... select an agent from the list of agents. ... immediately under the agent's name, select **Block** or **Unblock**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block prevents usage of the selected Copilot package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].governs; controls[0].note; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "Block governs the selected agent's availability across the organisation rather than configuring file-upload behaviour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "These actions apply to the selected agent. ... Restrict access to an agent across the organization, preventing any user from using it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].note; Governance controls table and notes",
+      "type": "applicability",
+      "claim": "Blocking a SharePoint-created agent affects its availability only in Microsoft Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].note; Governance controls table and notes",
+      "type": "applicability",
+      "claim": "Blocking a Microsoft Foundry-created agent affects its availability only in Microsoft Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].note; Governance controls notes",
+      "type": "availability",
+      "claim": "The Package Management block API is beta.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "APIs under the `/beta` version are subject to change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls notes: Package Management API",
+      "type": "availability",
+      "claim": "Production application use of the beta Package Management API is not supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].note; Governance controls table and notes",
+      "type": "licensing",
+      "claim": "The Package Management API requires a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].ui; Risk assessment; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "User access is at Microsoft 365 admin center > Agents > Settings > User access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+      "quote": "Select **Agents** > **Settings** > **User access** to manage your organization's agents and plugins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].api; Governance controls table and notes",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors can apply a tenant-wide User access baseline.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "applies a desired-state baseline once in `applyOnce` mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
+      "severity": "minor",
+      "fix": "In controls[1].note and the matching table note add: 'Set mode to applyOnce and use a baseline.resources entry with resourceType microsoft.agent.useraccess, resourceVersion 1, and properties.valueObject.userAssignmentCategory set to everyone or noOne.' The resource schema is at https://learn.microsoft.com/graph/utcm-agent-resources."
+    },
+    {
+      "n": 47,
+      "where": "controls[1].scope and note; Why it matters; Risk assessment; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "User access governs tenant-wide access to agents and plugins, not an individual agent's upload behaviour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+      "quote": "Select who can access agents and plugins within your organization. ... Select **Save** to update your Copilot agent and plugin settings for your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].note; Governance controls table",
+      "type": "default",
+      "claim": "All users is the default User access option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+      "quote": "**All users** - This option is the default. It means that all users in the organization can access agents and plugins, subject to the existing app policies and user assignments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The User access UI offers a No users option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+      "quote": "**No users** - This option means that no users in the organization can access agents and plugins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The User access UI permits selecting specific users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+      "quote": "**Specific users or groups** - This option lets you select specific users or groups in your organization to have access to agents and plugins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].note; Governance controls notes",
+      "type": "availability",
+      "claim": "The User access applyOnce automation is preview functionality exposed through Graph beta.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "These capabilities are available in preview through Microsoft Graph beta.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls notes: Preview automation",
+      "type": "command",
+      "claim": "A configuration monitor applies its baseline once when mode is applyOnce.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "An active `applyOnce` monitor runs in the background on behalf of the signed-in administrator and then becomes inactive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls notes: Preview automation",
+      "type": "command",
+      "claim": "The User access baseline resourceType is microsoft.agent.useraccess.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "\"resourceType\": \"microsoft.agent.useraccess\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls notes: Preview automation",
+      "type": "command",
+      "claim": "The User access baseline uses resourceVersion 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "All resources on this page use `resourceVersion: 1` and are singletons.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls notes: Preview automation",
+      "type": "command",
+      "claim": "The User access assignment is set through baseline.resources properties.valueObject.userAssignmentCategory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "\"properties\": {\n    \"valueObject\": {\n      \"userAssignmentCategory\": \"everyone\"\n    }\n  }",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].note; Governance controls notes",
+      "type": "command",
+      "claim": "The documented User access resource accepts everyone or noOne.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "| userAssignmentCategory | Write | String | Specifies whether all users or no users can access agents and plugins. | `everyone`, `noOne` |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls notes: Preview automation",
+      "type": "command",
+      "claim": "The calling app requires delegated ConfigurationMonitoring.ReadWrite.All for applyOnce.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "Creating an `applyOnce` monitor supports delegated permissions only. In addition to the calling app's delegated `ConfigurationMonitoring.ReadWrite.All` permission",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls notes: Preview automation",
+      "type": "command",
+      "claim": "The TCM service principal requires delegated CopilotPolicySettings.ReadWrite for the User access write operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "For remediation and `applyOnce`, grant it the `CopilotPolicySettings.ReadWrite`**delegated** permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls notes: Preview automation",
+      "type": "role",
+      "claim": "AI Administrator is the documented signed-in user role for applying the User access baseline.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "**AI Administrator** is the least-privileged role for the signed-in user for remediation and `applyOnce`; don't assign that user-role requirement to the service principal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls notes: Preview automation",
+      "type": "absence",
+      "claim": "The User access resource reference does not document specific-user or group assignment.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: read the complete useraccess resource type and AgentUserAccessValueObject on https://learn.microsoft.com/graph/utcm-agent-resources for user/group assignment. The sole documented property accepts everyone or noOne; no specific-user/group schema is given.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls notes: Preview automation",
+      "type": "availability",
+      "claim": "Production application use of the beta configuration monitor API is not supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "APIs under the `/beta` version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[2].ui; controls[2].api; summary; Why it matters; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "An admin UI or API switch specific to the planned custom engine agent upload capability is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"custom engine agents\" \"file\" \"upload\" \"admin\" \"policy\"; \"custom engine agents\" \"file upload\" \"Graph\" control. Read agent-settings, known-issues, utcm-copilot-resources and image-input-analysis; found general policy and maker setting, no roadmap-specific switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[2].note; Why it matters; Governance controls",
+      "type": "command",
+      "claim": "Microsoft documents a general Copilot file-upload policy resource named microsoft.copilot.allowfileupload.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "Controls whether users can upload files to Copilot. ... \"resourceType\": \"microsoft.copilot.allowfileupload\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[2].note; Governance controls table and notes",
+      "type": "command",
+      "claim": "The general allowfileupload policy value \"1\" prevents uploads in Microsoft 365 Copilot and Microsoft 365 Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "`0` allows uploads in both Microsoft 365 Copilot and Microsoft 365 Copilot Chat. `1` prevents uploads in both.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Why it matters; Governance controls notes",
+      "type": "applicability",
+      "claim": "Copilot Studio separately documents maker-enabled file uploads for standard-harness agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "This article describes features used in agents or agent flows powered by the standard harness. ... Makers can allow users of their agent to upload files during chat interactions with their agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls notes",
+      "type": "admin-path",
+      "claim": "The maker path is to open the standard-harness agent in Copilot Studio, then Settings > Generative AI > File processing capabilities > File uploads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "Go to the **Settings** page for your agent, and select **Generative AI**. ... Navigate to the **File processing capabilities** section. ... Turn on **File uploads**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Why it matters; Governance controls notes",
+      "type": "absence",
+      "claim": "Microsoft has not confirmed that the separate standard-harness File uploads setting configures this roadmap change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"custom engine agents\" \"file\" \"upload\" \"admin\" \"policy\"; read image-input-analysis, custom engine overview and known-issues. The maker article covers standard-harness agents but does not identify this planned custom engine upload change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls notes",
+      "type": "absence",
+      "claim": "Microsoft has not confirmed that Block or User access changes how file uploads behave.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"custom engine agents\" \"file\" \"upload\" \"admin\" \"policy\"; read agent-actions and agent-settings. They describe whole-agent availability and access to agents/plugins, not file-upload processing behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "Mixed describes the published general agent entitlement models, with upload-specific licensing still unpublished.",
+      "claim": "The documented general agent entitlement model is mixed, with Premium inclusion and Basic pay-as-you-go access to shared tenant data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
       "quote": "Access to agents that use shared tenant data are pay-as-you-go only. ... The use of agents comes with Microsoft 365 Copilot (Premium) license.",
@@ -388,10 +784,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 70,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "General access to agents comes with Microsoft 365 Copilot (Premium).",
+      "claim": "General access to agents is included with Microsoft 365 Copilot (Premium).",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
       "quote": "The use of agents comes with Microsoft 365 Copilot (Premium) license.",
@@ -399,10 +795,21 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "n": 71,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "For Basic users, agents accessing shared tenant data require pay-as-you-go metered consumption.",
+      "claim": "Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) users need pay-as-you-go for agents accessing shared tenant data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
+      "quote": "Agents that use public data are available for Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) licenses. Access to agents that use shared tenant data are pay-as-you-go only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Cost and licensing; rationale: cost; front matter: cost",
+      "type": "cost",
+      "claim": "For Basic licences, agents accessing shared tenant data are billed on metered consumption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
       "quote": "For Copilot Chat (Basic) and Microsoft 365 (Basic) licenses, agents that access shared tenant data, such as SharePoint or Graph Connector content, are billed based on metered consumption.",
@@ -410,7 +817,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 73,
       "where": "Cost and licensing",
       "type": "default",
       "claim": "Pay-as-you-go agents are off by default for Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) users.",
@@ -421,7 +828,7 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 74,
       "where": "Cost and licensing",
       "type": "default",
       "claim": "No action is needed to enable agents for Microsoft 365 Copilot (Premium).",
@@ -432,10 +839,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 75,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "For standard-harness agents, classic answers are not charged to Microsoft 365 Copilot license holders when the agent uses their authenticated identity in Copilot Chat, Teams or SharePoint.",
+      "claim": "Standard-harness classic answers are not charged to Microsoft 365 Copilot licence holders when the agent runs under their authenticated identity in Copilot Chat, Teams or SharePoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing",
       "quote": "If you have a Microsoft 365 Copilot license, using agents in Copilot Chat, Microsoft Teams, or SharePoint for classic answers, generative answers, or Microsoft Graph tenant grounding isn't charged when the agent runs with your authenticated identity.",
@@ -443,10 +850,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 76,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The same standard-harness exemption covers generative answers under the stated identity and channel conditions.",
+      "claim": "Standard-harness generative answers are not charged to Microsoft 365 Copilot licence holders under the stated identity and channel conditions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing",
       "quote": "If you have a Microsoft 365 Copilot license, using agents in Copilot Chat, Microsoft Teams, or SharePoint for classic answers, generative answers, or Microsoft Graph tenant grounding isn't charged when the agent runs with your authenticated identity.",
@@ -454,10 +861,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 77,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The same standard-harness exemption covers Microsoft Graph tenant grounding under the stated identity and channel conditions.",
+      "claim": "Standard-harness Microsoft Graph tenant grounding is not charged to Microsoft 365 Copilot licence holders under the stated identity and channel conditions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing",
       "quote": "If you have a Microsoft 365 Copilot license, using agents in Copilot Chat, Microsoft Teams, or SharePoint for classic answers, generative answers, or Microsoft Graph tenant grounding isn't charged when the agent runs with your authenticated identity.",
@@ -465,10 +872,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 78,
       "where": "Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Hosting a custom engine agent can incur additional costs separate from user entitlement.",
+      "claim": "Custom engine agent hosting can incur separate costs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations",
       "quote": "If you're building a custom engine app or agent, follow the app development path and budget for your own orchestration, models, and hosting.",
@@ -476,43 +883,43 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 79,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "Licensing specific to this planned upload option is not published.",
+      "claim": "Licensing specific to this planned file-upload option is not published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: custom engine agents file upload licensing price meter size limits Microsoft 365 Copilot. Read Plan licensing and cost, standard-harness licensing, purchase guide, Known issues and Studio attachment pages; none specifies a licence for this roadmap option.",
+      "quote": "Searched: \"custom engine agents\" \"file upload\" licensing limits credits; read cost-considerations, billing-licensing, manage-agents-copilot-chat and known-issues. General agent licensing is documented, but no licence specific to this roadmap option was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 80,
       "where": "Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "A separate price or meter for this planned upload option is not published.",
+      "claim": "A price or meter specific to this planned upload option is not published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: custom engine agents file upload licensing price meter size limits Microsoft 365 Copilot. Opened Plan licensing and cost, standard-harness licensing and purchase guide; none gives a separate upload price or meter for the planned capability.",
+      "quote": "Searched: \"custom engine agents\" \"file upload\" licensing limits credits; read cost-considerations, billing-licensing and manage-agents-copilot-chat. General consumption billing is documented, but no separate price or upload-specific meter was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 81,
       "where": "Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "A file size or other upload limit specific to this planned capability is not published.",
+      "claim": "A file size or other upload limit for this planned capability is not published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: custom engine agents file upload licensing price meter size limits Microsoft 365 Copilot. Read Known issues and both Studio attachment pages; the Studio harnesses have limits, but none is identified as the planned custom engine upload's limit.",
+      "quote": "Searched: \"custom engine agents\" \"file upload\" licensing limits credits; read known-issues and image-input-analysis and the Foundry limits search excerpts. Other products' upload limits do not specify limits for this planned Microsoft 365 upload capability.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 82,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The Copilot Studio licensing page describes Copilot Credits as the common currency across Copilot Studio capabilities.",
+      "claim": "Copilot Credits are the common currency across Copilot Studio capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing",
       "quote": "Copilot Credits are the common currency across Copilot Studio capabilities.",
@@ -520,378 +927,48 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Scope; Governance controls",
+      "n": 83,
+      "where": "Scope; Governance controls notes",
       "type": "role",
-      "claim": "AI Administrator can configure, manage and deploy agents in the Microsoft 365 admin center.",
+      "claim": "AI Administrator can configure and manage agents in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "AI Administrator | ✔ | ✔ | ✔ ... Install, modify, approve, and manage agent configurations",
+      "quote": "| AI Administrator | ✔ | ✔ | ✔ | ... The **AI Administrator** and **Global Administrator** roles have tenant-wide visibility and governance authority",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Scope; Governance controls",
+      "n": 84,
+      "where": "Scope; Governance controls notes",
       "type": "role",
-      "claim": "Global Administrator can configure, manage and deploy agents in the Microsoft 365 admin center.",
+      "claim": "Global Administrator can configure and manage agents in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "Global Administrator | ✔ | ✔ | ✔ ... Install, modify, approve, and manage agent configurations",
+      "quote": "| Global Administrator | ✔ | ✔ | ✔ | ... Install, modify, approve, and manage agent configurations",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 85,
       "where": "Scope",
       "type": "role",
-      "claim": "Global Reader is view-only for these agent management tools and settings.",
+      "claim": "Global Reader is read-only for agent tools and settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "Global Reader | ✔ | ✔ | ✖* ... * Read Only – Tools and settings",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Agents > All agents in the Microsoft 365 admin center reaches the agent inventory.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select Agents > All agents. ... In the All agents page, select an agent from the list of agents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[0].ui; Governance guidance: At rollout; Governance controls table",
-      "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Agents > All agents > agent > Block reaches the agent blocking control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select Agents > All agents. ... select an agent from the list of agents. ... immediately under the agent's name, select Block or Unblock.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks the selected Copilot package.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[0].governs and note; Why it matters; Governance controls",
-      "type": "applicability",
-      "claim": "Block restricts access to the selected whole agent across the organisation rather than configuring file uploads.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "These actions apply to the selected agent. ... Block and unblock | Restrict access to an agent across the organization, preventing any user from using it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "Blocking a SharePoint-created agent affects only its availability in Microsoft Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "Blocking a Microsoft Foundry-created agent affects only its availability in Microsoft Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[0].note; Governance controls",
-      "type": "availability",
-      "claim": "The Package Management API is beta and production application use is not supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[0].note; Governance controls",
-      "type": "licensing",
-      "claim": "The Package Management API requires a Microsoft Agent 365 licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[1].ui; Risk assessment; Governance guidance; Governance controls table",
-      "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Agents > Settings > User access reaches the user access control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "Open the Microsoft 365 admin center in your browser. ... Select Agents > Settings > User access to manage your organization's agents and plugins.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[1].note; Governance controls table",
-      "type": "default",
-      "claim": "All users is the User access default, subject to existing app policies and user assignments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "All users - This option is the default. It means that all users in the organization can access agents and plugins, subject to the existing app policies and user assignments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[1].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "User access offers a No users option.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "No users - This option means that no users in the organization can access agents and plugins.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[1].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "User access offers a Specific users or groups option.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "Specific users or groups - This option lets you select specific users or groups in your organization to have access to agents and plugins.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[1].scope and note; Why it matters; Risk assessment; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "User access is a tenant-wide agent and plugin access setting, not a per-agent upload setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "Select who can access agents and plugins within your organization. ... Select Save to update your Copilot agent and plugin settings for your tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[1].api; Governance controls table and notes",
-      "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors can apply the documented tenant-wide User access baseline.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "applies a desired-state baseline once in applyOnce mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
-      "severity": "minor",
-      "fix": "In controls[1].note and the matching table note, name the deciding request-body property already described below the table: 'Set mode to applyOnce and use a baseline.resources entry with resourceType microsoft.agent.useraccess, resourceVersion 1, and properties.valueObject.userAssignmentCategory set to everyone or noOne.' The schemas are documented at https://learn.microsoft.com/graph/utcm-agent-resources."
-    },
-    {
-      "n": 63,
-      "where": "controls[1].note; Governance controls",
-      "type": "availability",
-      "claim": "TCM applyOnce support for Agent resources is preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
-      "quote": "These capabilities are available in preview through Microsoft Graph beta. ... microsoft.agent.useraccess",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[1].note; Governance controls",
-      "type": "availability",
-      "claim": "The User access automation uses Microsoft Graph beta, whose use in production applications is not supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[1].note; Governance controls: Preview automation",
-      "type": "command",
-      "claim": "The monitor's mode must be applyOnce to apply the baseline rather than just monitor it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Governance controls: Preview automation",
-      "type": "command",
-      "claim": "The User access baseline uses resourceType microsoft.agent.useraccess in baseline.resources.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "\"resourceType\": \"microsoft.agent.useraccess\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Governance controls: Preview automation",
-      "type": "command",
-      "claim": "The User access baseline uses resourceVersion 1.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "All resources on this page use resourceVersion: 1 and are singletons.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[1].note; Governance controls: Preview automation",
-      "type": "command",
-      "claim": "The User access resource sets properties.valueObject.userAssignmentCategory to everyone or noOne.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "\"properties\": { \"valueObject\": { \"userAssignmentCategory\": \"everyone\" } } ... userAssignmentCategory ... Allowed Values ... everyone, noOne",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Governance controls: Preview automation",
-      "type": "absence",
-      "claim": "The cited User access API resource reference does not document specific-user or group assignment.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched the full https://learn.microsoft.com/graph/utcm-agent-resources useraccess schema for assignment fields: its sole AgentUserAccessValueObject field is userAssignmentCategory with everyone and noOne. Read the create-monitor and applyOnce references; no specific-user/group assignment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Governance controls: Preview automation",
-      "type": "command",
-      "claim": "The calling app requires delegated ConfigurationMonitoring.ReadWrite.All for applyOnce.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "Creating an applyOnce monitor supports delegated permissions only. In addition to the calling app's delegated ConfigurationMonitoring.ReadWrite.All permission",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Governance controls: Preview automation",
-      "type": "command",
-      "claim": "The TCM service principal requires delegated CopilotPolicySettings.ReadWrite for the User access resource.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "For remediation and applyOnce, grant it the CopilotPolicySettings.ReadWrite delegated permission.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Governance controls: Preview automation",
-      "type": "role",
-      "claim": "The signed-in user needs AI Administrator for this User access applyOnce operation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "AI Administrator is the least-privileged role for the signed-in user for remediation and applyOnce; don't assign that user-role requirement to the service principal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "controls[2].ui and controls[2].api; summary; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "No UI or API tenant-wide switch specific to the planned custom engine agent upload capability is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"custom engine\" \"upload\" \"policy\" Graph; custom engine agents file upload 503767 admin switch enable default permission OneDrive. Opened Agent settings, TCM Copilot and Agent resources, Known issues and Studio file input; general controls, not a roadmap-specific switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "controls[2].note; Why it matters; Governance controls",
-      "type": "command",
-      "claim": "The general microsoft.copilot.allowfileupload policy value \"1\" prevents uploads in Microsoft 365 Copilot and Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "Controls file uploads. 0 allows uploads in both Microsoft 365 Copilot and Microsoft 365 Copilot Chat. 1 prevents uploads in both.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "In a standard-harness agent in Copilot Studio, Settings > Generative AI > File processing capabilities > File uploads reaches the maker-side setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
-      "quote": "Go to the Settings page for your agent, and select Generative AI. ... Navigate to the File processing capabilities section. ... Turn on File uploads.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "Why it matters; Governance controls",
-      "type": "applicability",
-      "claim": "Copilot Studio separately documents File uploads as a maker-controlled setting for standard-harness agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
-      "quote": "This article describes features used in agents or agent flows powered by the standard harness. ... Makers can allow users of their agent to upload files during chat interactions with their agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "Why it matters; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft has not confirmed that the separate standard-harness File uploads setting configures this planned roadmap capability.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"custom engine agents\" \"file\" \"upload\" \"default\". Read Allow file input from users, custom engine overview, Known issues and Harnesses in Copilot Studio; the standard-harness setting is documented, but no text connects it to this planned local/OneDrive upload.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "Microsoft has not confirmed that Block or User access changes how the planned upload behaves, beyond controlling access to agents.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"custom engine\" \"upload\" \"policy\" Graph. Read Agent actions, Agent settings, TCM Agent resources and Known issues; Block and User access govern agent availability, with no documented upload-processing behaviour.",
+      "quote": "| Global Reader | ✔ | ✔ | ✖* | ... Read Only – Tools and settings",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-15T05:49:35.436Z",
+    "at": "2026-12-17T23:01:44.552Z",
     "summary": {
       "links": 16,
-      "unreachable": 11,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -902,23 +979,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/agents-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
@@ -932,8 +1009,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/agent-essentials/m365-agents-admin-guide",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
@@ -947,33 +1024,33 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/utcm-agent-resources",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -1004,26 +1081,22 @@
         "side": "ui",
         "governs": "Which users or groups can access agents and plugins",
         "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Agents",
           "Settings",
           "User access"
         ],
-        "missing": [
-          "Agents",
-          "Settings",
-          "User access"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which users or groups can access agents and plugins",
         "docs": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-        "reachable": false,
+        "reachable": true,
         "token": "/beta/admin/configurationManagement",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1085,6 +1158,12 @@
     },
     {
       "date": "2026-12-08",
+      "status": "verified-with-gaps",
+      "version": 6,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-15",
       "status": "verified-with-gaps",
       "version": 6,
       "model": "gpt-6.1-sol"

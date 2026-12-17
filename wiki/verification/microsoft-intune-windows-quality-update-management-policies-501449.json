@@ -3,7 +3,7 @@
   "roadmapId": 501449,
   "title": "Microsoft Intune: Windows quality update policies with per-type approval (Worldwide)",
   "status": "verified-with-gaps",
-  "date": "2026-12-08",
+  "date": "2026-12-17",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,29 +14,51 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 103,
-    "confirmed": 102,
+    "claims": 115,
+    "confirmed": 114,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 4
   },
-  "summary": "The approval controls, licensing and default state are supported by Microsoft documentation. Minor corrections should acknowledge conflicting LTSC guidance, complete the deferral path, cite the separate GCC roadmap item and remove checklist settings absent from the controls table.",
+  "summary": "The approval controls, defaults and licensing are supported by current Microsoft documentation. Minor corrections should acknowledge conflicting LTSC guidance, finish the deferral-setting path, cite the separate GCC roadmap item and narrow the prerequisite checklist to controls represented in the table.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing; Open questions",
+      "where": "front matter: title, products; What's changing",
       "type": "record",
-      "claim": "The roadmap status is In development despite Learn documenting the policies.",
+      "claim": "This roadmap item concerns Microsoft Intune Windows quality update management policies.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\"",
+      "quote": "\"title\": \"Microsoft Intune: Windows Quality Update management policies\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes managing individual quality updates, including non-security and out-of-band updates, with per-type automatic approval and rollout options.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Manage individual Windows quality updates including non-Security and out of band updates.  Choose which update types to automatically approve and the rollout options for those approvals.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap target is February CY2026.",
@@ -47,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 5,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is January CY2026.",
@@ -58,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "title; front matter: clouds; What's changing; Scope",
+      "n": 6,
+      "where": "front matter: clouds; title; What's changing; Scope",
       "type": "record",
-      "claim": "This roadmap item lists Worldwide (Standard Multi-Tenant).",
+      "claim": "This roadmap record lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -69,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Desktop.",
@@ -80,32 +102,32 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: releasePhase; What's changing; Scope; Open questions",
-      "type": "record",
-      "claim": "General Availability is a listed release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: releasePhase; What's changing; Scope; Open questions",
-      "type": "record",
-      "claim": "Preview is also a listed release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability as a release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: releasePhase; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap also lists Preview as a release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "What's changing; front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was last modified in August 2025.",
+      "claim": "The record was last modified in August 2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2025-08-28T23:00:27\"",
@@ -113,43 +135,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Both roadmap targets had passed by November 2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"February CY2026\", \"previewDate\": \"January CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes managing individual quality updates including non-security and out-of-band updates.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Manage individual Windows quality updates including non-Security and out of band updates.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 11,
-      "where": "What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap describes choosing automatic approval by update type and rollout options for those approvals.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Choose which update types to automatically approve and the rollout options for those approvals.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "Roadmap item 501450 describes the same feature for GCC.",
+      "claim": "Roadmap item 501450 describes this feature for GCC.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"id\": 501450, \"title\": \"Microsoft Intune: Windows Quality Update management policies\", \"clouds\": [\"GCC\"]",
@@ -157,43 +146,21 @@
       "fix": "Add https://www.microsoft.com/microsoft-365/roadmap?id=501450 to sources with title 'Microsoft 365 Roadmap 501450' and kind 'roadmap'."
     },
     {
+      "n": 12,
+      "where": "What's changing; summary",
+      "type": "behaviour",
+      "claim": "Monthly security updates have a configurable approval method.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
+      "quote": "You can configure an approval method for Windows quality updates by individual update type.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 13,
-      "where": "front matter: defaultState; summary; Why it matters",
-      "type": "default",
-      "claim": "Approval policies are admin-opt-in: devices without a quality update policy continue standard Windows Update behaviour.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
-      "quote": "You don't need to create a Windows quality update policy for devices to continue receiving monthly Windows quality updates. Devices without a quality update policy continue to receive quality updates through standard Windows Update behavior",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "summary; What's changing; Why it matters; Risk assessment: Autonomy & actions",
+      "where": "What's changing; summary",
       "type": "behaviour",
-      "claim": "Assigned policies control approval per update type, with manual types deployed only after approval.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
-      "quote": "You can configure an approval method for Windows quality updates by individual update type. Approval settings apply uniformly to both OS and .NET Framework update types under each release category.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Monthly security updates are an approval category.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
-      "quote": "Monthly security updates approval settings apply to both Windows OS cumulative quality updates and .NET Framework security updates.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Monthly non-security preview updates are an approval category.",
+      "claim": "Monthly non-security preview updates have a configurable approval method.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "Monthly non-security preview updates approval settings apply to both Windows OS preview updates and .NET Framework preview updates.",
@@ -201,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 14,
       "where": "What's changing; summary",
       "type": "behaviour",
-      "claim": "Out-of-band security updates are an approval category.",
+      "claim": "Out-of-band security updates have a configurable approval method.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "Out-of-band (OOB) security updates approval settings apply to both Windows OS security OOB releases and .NET Framework security OOB releases.",
@@ -212,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 15,
       "where": "What's changing; summary",
       "type": "behaviour",
-      "claim": "Out-of-band non-security updates are an approval category.",
+      "claim": "Out-of-band non-security updates have a configurable approval method.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "Out-of-band non-security updates approval settings apply to both Windows OS non-security OOB releases and .NET Framework non-security updates.",
@@ -223,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 16,
       "where": "What's changing",
       "type": "applicability",
-      "claim": "Supported .NET Framework updates follow these policy experiences on Windows 11.",
+      "claim": "Approval settings apply to Windows OS and supported .NET Framework updates, with .NET Framework policy management limited to Windows 11.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "For .NET Framework update management in Windows Autopatch, only Windows 11 devices added to the policy follow the quality update policy experiences.",
@@ -234,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 17,
       "where": "What's changing",
       "type": "applicability",
-      "claim": ".NET Framework 3.5 updates remain governed by client-side settings.",
+      "claim": ".NET Framework 3.5 updates are not managed through these policies and remain governed by client-side settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "You can't manage .NET Framework 3.5 updates through Windows Autopatch quality update policies. These updates don't appear in the quality updates workflow. Windows Update delivers these updates as standalone. Client-side settings govern these updates.",
@@ -245,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 18,
       "where": "What's changing; Risk assessment; rationale: risk",
       "type": "default",
-      "claim": "New policies default monthly security updates to automatic approval.",
+      "claim": "A newly created policy defaults monthly security updates to automatic approval.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "When you create a quality update policy, the default approval configuration of monthly security updates is automatic.",
@@ -256,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 19,
       "where": "What's changing; Risk assessment; Governance guidance; rationale: risk",
       "type": "default",
       "claim": "The other update types, including out-of-band security updates, default to manual approval.",
@@ -267,32 +234,32 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Open questions; Risk assessment: Autonomy & actions",
+      "n": 20,
+      "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "Automatic approval offers updates after a configured deferral of 0 to 30 days.",
+      "claim": "Automatic approval supports a deferral of 0 to 30 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
-      "quote": "Devices assigned to this policy receive an update after this many days since Microsoft releases the update. Adjust each ring's deferral as needed. The allowed range is 0 to 30 days for quality updates.",
+      "quote": "The allowed range is 0 to 30 days for quality updates.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
+      "n": 21,
       "where": "What's changing; controls[0].note",
-      "type": "admin-path",
-      "claim": "The automatic deferral setting is named Make updates available after.",
+      "type": "behaviour",
+      "claim": "Make updates available after configures the automatic deferral, measured from Microsoft's release.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
-      "quote": "If you choose automatic approval, select Make updates available after. Specify the number of days to wait before updates are offered to devices.",
+      "quote": "For deployment rings that use automatic approval, set a deferral period by using the Make updates available after setting. Devices assigned to this policy receive an update after this many days since Microsoft releases the update.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 22,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Manage updates exposes release severity and included KBs for review before approval for selected policies.",
+      "claim": "An administrator can inspect a release's severity in Manage updates before approving it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "Select a Release name to see details, such as severity and included KBs. Use this information to review the payload before manual approval.",
@@ -300,10 +267,32 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 23,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Release details include the KBs in the release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
+      "quote": "Select a Release name to see details, such as severity and included KBs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "An administrator approves an individual release for selected policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
+      "quote": "Select the desired policies and select Approve. Apply this action to Windows OS quality updates and supported .NET Framework updates shown in the release list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "What's changing; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "An approved release can be paused.",
+      "claim": "An approved quality update release can be paused.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "You can pause an approved update at any time.",
@@ -311,7 +300,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 26,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Pausing does not roll back devices that already installed the update.",
@@ -322,7 +311,51 @@
       "fix": null
     },
     {
+      "n": 27,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "The approval-policy control is admin-opt-in: an administrator must create and assign a policy for it to govern devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
+      "quote": "You don't need to create a Windows quality update policy for devices to continue receiving monthly Windows quality updates. Devices without a quality update policy continue to receive quality updates through standard Windows Update behavior",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 28,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Devices without a quality update policy continue receiving quality updates through standard Windows Update behavior.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
+      "quote": "Devices without a quality update policy continue to receive quality updates through standard Windows Update behavior, using update rings and Windows Update client policies to control deferrals, deadlines, restarts, and notifications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not stated that introducing per-type approval policies changes standard quality update delivery for tenants that do nothing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Windows quality update policies devices without policy default no change organization data. Read Manage Windows quality updates, Windows update management overview and the Autopatch quality update overview; no such change to approval behavior stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Manually governed updates require explicit approval before being offered to assigned devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
+      "quote": "This configuration provides full control, deploying updates only with explicit manual approval.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Microsoft recommends automatic approval for security updates.",
@@ -333,7 +366,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 32,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Microsoft recommends manual approval for optional or non-security updates.",
@@ -344,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 33,
       "where": "Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "Microsoft warns that manual approval requires care because timely critical-update approval is essential to security compliance.",
+      "claim": "Microsoft warns that timely critical-update approval is essential to security compliance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "Use this setting with care, since timely approval of critical updates is essential to maintain security compliance.",
@@ -355,7 +388,18 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "The feature documentation describes no new organizational-data access beyond policy management and diagnostic reporting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Windows quality update policies devices without policy default no change organization data. Read the quality update overview, Manage Windows quality updates and Windows update management overview; they describe policy configuration and diagnostic reporting, not new organizational-content access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Intune stores policy assignments rather than update payloads.",
@@ -366,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 36,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Intune sends policy configuration to Windows Autopatch, which determines approved updates.",
+      "claim": "Intune sends policy configuration details to Windows Autopatch.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-updates/windows/",
       "quote": "When you save a policy, Intune sends configuration details to Windows Autopatch, which determines which updates are approved for deployment.",
@@ -377,7 +421,18 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Windows Autopatch determines which updates are approved for deployment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-updates/windows/",
+      "quote": "Windows Autopatch, which determines which updates are approved for deployment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Devices download approved updates directly from Windows Update.",
@@ -388,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 39,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Reporting requires allowing Intune access to enrolled devices' Windows diagnostic data.",
+      "claim": "Reporting requires allowing Intune to access enrolled devices' Windows diagnostic data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
       "quote": "To enable reporting for this feature, ensure your organization allows Intune to access Windows diagnostic data collected from enrolled devices.",
@@ -399,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 40,
       "where": "Risk assessment: Data exposure; Scope; Governance guidance: Before rollout",
       "type": "applicability",
-      "claim": "Device diagnostic data must be enabled at least at Required level.",
+      "claim": "Devices require diagnostic data at least at the Required level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
       "quote": "Telemetry must be turned on, with a minimum setting of Required.",
@@ -410,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 41,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Pausing revokes approval and prevents new devices from receiving that release.",
+      "claim": "A paused release is no longer offered to new devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "When paused, Windows Autopatch revokes the approval of the update, and no new devices receive it.",
@@ -421,7 +476,7 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 42,
       "where": "Risk assessment: Security & identity; controls[2].note; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Devices can take up to eight hours to apply new pause settings.",
@@ -432,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 43,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Microsoft gives eight hours as the average communication interval for pause or resume instructions.",
+      "claim": "Microsoft describes an average eight-hour device communication interval for new pause or resume instructions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "Windows devices take on average eight hours to communicate back to Microsoft Intune with new instructions to pause, resume, or roll back updates.",
@@ -443,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 44,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "role",
-      "claim": "Policy and Profile Manager has read/write permissions on update policies.",
+      "claim": "Policy and Profile Manager has read/write permission on update policies, including quality update policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/prepare/windows-autopatch-role-based-access-control",
       "quote": "| Policy & Profile Manager | Read/Write |",
@@ -454,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 45,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "role",
-      "claim": "Autopatch Administrator grants no update-policy permissions.",
+      "claim": "Autopatch Administrator does not itself grant update-policy permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/prepare/windows-autopatch-role-based-access-control",
       "quote": "| Autopatch Administrator | No permission |",
@@ -465,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 46,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "role",
-      "claim": "Autopatch Reader grants no update-policy permissions.",
+      "claim": "Autopatch Reader does not itself grant update-policy permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/prepare/windows-autopatch-role-based-access-control",
       "quote": "| Autopatch Reader | No permission |",
@@ -476,10 +531,21 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 47,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Automatic approval offers releases after the configured deferral without requiring an individual manual approval.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
+      "quote": "Updates are auto-approved and deployed according to configured schedule, reducing administrative effort.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
-      "type": "applicability",
-      "claim": "Cloud quality-update deferrals override client-side deferrals from update rings or CSP settings.",
+      "type": "behaviour",
+      "claim": "Cloud quality update policy deferrals override update-ring client deferrals.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "Deferral periods set in cloud-based quality update policies override any client-side deferral settings from legacy update ring policies or CSP configurations.",
@@ -487,10 +553,21 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 49,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Assigning a device to a quality update policy enrols it in Autopatch for that content type.",
+      "claim": "Cloud quality update policy deferrals override client-side CSP deferrals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
+      "quote": "Deferral periods set in cloud-based quality update policies override any client-side deferral settings from legacy update ring policies or CSP configurations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Assigning a device to a policy enrolls it in Windows Autopatch for that content type.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-updates/windows/",
       "quote": "When a device is assigned to a policy, it is enrolled in Autopatch for that content type, and only approved content is deployed to that device.",
@@ -498,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 51,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Devices removed from all quality update policies remain enrolled for 24 hours.",
+      "claim": "A device removed from all quality update policies remains enrolled for 24 hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "When a device is no longer assigned to any quality update policies, the device remains enrolled in Windows Autopatch for 24 hours.",
@@ -509,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 52,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "After 24 hours unassigned, devices leave Autopatch quality-update management and use Windows Update scans and client settings.",
+      "claim": "After 24 hours without a quality update policy, the device is unenrolled for quality updates and returns to Windows Update scans and client settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "After 24 hours, the device is automatically unenrolled from Windows Autopatch for quality updates. From then on, the device receives updates based on Windows Update scans and client settings.",
@@ -520,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 53,
       "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "An existing policy's approval method cannot be edited.",
+      "claim": "An existing quality update policy's approval method cannot be edited.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "No, you can't change the approval method in an existing policy.",
@@ -531,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 54,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Microsoft says to create a new policy for a different approval method.",
+      "claim": "Microsoft says to create a new policy when a different approval method is needed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "If you need a different approval method, create a new policy.",
@@ -542,21 +619,21 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 55,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Devices with hotpatch enabled in the policy do not receive approved non-security updates.",
+      "claim": "Devices do not receive approved non-security updates when the policy has hotpatch updates enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
-      "quote": "If a policy has hotpatch updates enabled and non-security updates are approved, will the device receive the non-security updates? No, the devices won't receive non-security updates in this case.",
+      "quote": "If a policy has hotpatch updates enabled and non-security updates are approved, will the device receive the non-security updates?\n\nNo, the devices won't receive non-security updates in this case.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 56,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Microsoft says to disable the policy's hotpatch setting to receive non-security updates.",
+      "claim": "Microsoft says to disable the policy's hotpatch update setting to receive those non-security updates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "To receive non-security updates, disable the hotpatch update setting in the quality update policy.",
@@ -564,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 57,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Among multiple cloud-based policies, the policy approving the latest release takes priority.",
+      "claim": "Of multiple cloud-based quality update policies assigned to a device, the one approving the latest release takes priority.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "Device assigned to multiple cloud-based quality update policies. The policy approving the latest release takes priority.",
@@ -575,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 58,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "A cloud-based quality update policy takes priority over a legacy hotpatch-only quality update policy.",
+      "claim": "A cloud-based quality update policy takes priority over a legacy quality update policy with only the hotpatch setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "Device assigned to cloud-based quality update policy and legacy quality update policy (with only the hotpatch update setting). The cloud-based quality update policy takes priority.",
@@ -586,10 +663,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 59,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "In that policy conflict, monthly security updates are not offered until manually or automatically approved.",
+      "claim": "In that cloud-versus-legacy case, monthly security updates are not offered until manually or automatically approved.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "monthly security updates aren't offered to the device until you either manually or automatically approve them.",
@@ -597,32 +674,21 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Quality update management is included under the documented Intune and eligible Windows entitlements.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/prepare/windows-autopatch-prerequisites",
-      "quote": "| Feature | Business Premium | A3+ | E3+ | F3 |\n| Quality updates | ✔️ | ✔️ | ✔️ | ✔️ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
+      "n": 60,
       "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
       "type": "licensing",
       "claim": "Microsoft Intune Plan 1 is required.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
-      "quote": "To use this feature, the following licenses are required: Microsoft Intune Plan 1",
+      "quote": "To use this feature, the following licenses are required:\n\n- Microsoft Intune Plan 1",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 61,
       "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
       "type": "licensing",
-      "claim": "A Windows licence with the Autopatch entitlement is also required.",
+      "claim": "A Windows license that includes the Autopatch entitlement is also required.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
       "quote": "A Windows license that includes the Autopatch entitlement.",
@@ -630,21 +696,21 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 62,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 Business Premium is an eligible Autopatch licence.",
+      "claim": "Microsoft 365 Business Premium includes the Autopatch entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/prepare/windows-autopatch-prerequisites",
-      "quote": "Windows Autopatch is available to the following licenses: Microsoft 365 Business Premium",
+      "quote": "Windows Autopatch is available to the following licenses:\n\n- Microsoft 365 Business Premium",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
+      "n": 63,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Windows 10/11 Education A3 or A5 is eligible for Autopatch.",
+      "claim": "Windows 10/11 Education A3 or A5 is an eligible Autopatch license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/prepare/windows-autopatch-prerequisites",
       "quote": "Windows 10/11 Education A3 or A5 (included in Microsoft 365 A3 or A5)",
@@ -652,7 +718,7 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 64,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Windows 10/11 Enterprise E3 or E5 is eligible and included in Microsoft 365 F3, E3 or E5.",
@@ -663,7 +729,7 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 65,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Windows 10/11 Enterprise E3 or E5 VDA is also eligible.",
@@ -674,10 +740,10 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 66,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The feature entitlement table marks quality updates available for Business Premium, A3+, E3+ and F3.",
+      "claim": "The entitlement table marks quality update management available for Business Premium, A3+, E3+ and F3.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/prepare/windows-autopatch-prerequisites",
       "quote": "| Feature | Business Premium | A3+ | E3+ | F3 |\n| Quality updates | ✔️ | ✔️ | ✔️ | ✔️ |",
@@ -685,51 +751,73 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 67,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included in the named Intune and Autopatch-entitled licenses, rather than a separately named feature add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/prepare/windows-autopatch-prerequisites",
+      "quote": "| Feature | Business Premium | A3+ | E3+ | F3 |\n| Quality updates | ✔️ | ✔️ | ✔️ | ✔️ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The cited feature page lists no separate price, meter or credit rate for quality update policies.",
+      "claim": "The feature's Learn page publishes no separate price, meter or credit rate for quality update policies.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Windows quality update policies price meter credit rate automatic default no quality update policy. Opened Manage Windows quality updates, Windows Autopatch quality update overview and prerequisites; these list licences, not a feature meter or price.",
+      "quote": "Searched: Windows quality update policies Intune pricing meter additional charge. Read Manage Windows quality updates, the Autopatch quality update overview and Autopatch prerequisites; these specify license entitlements but no separate quality-policy price, meter or credit rate.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 69,
       "where": "Scope",
       "type": "availability",
-      "claim": "Learn lists public cloud and Government Community Cloud as supported.",
+      "claim": "Learn lists support in the public cloud and Government Community Cloud.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
-      "quote": "This feature is supported in the following cloud environments: Public cloud; Government Community Cloud (GCC)",
+      "quote": "This feature is supported in the following cloud environments:\n\n- Public cloud\n- Government Community Cloud (GCC)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
+      "n": 70,
       "where": "Scope",
       "type": "applicability",
       "claim": "Devices must be managed by Intune.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
-      "quote": "This policy type supports devices that are: Managed by Intune",
+      "quote": "This policy type supports devices that are:\n\n- Managed by Intune",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
+      "n": 71,
       "where": "Scope; Governance guidance: Before rollout",
       "type": "applicability",
-      "claim": "Devices must be Microsoft Entra joined or hybrid joined.",
+      "claim": "Microsoft Entra joined devices meet the join-type requirement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
-      "quote": "Microsoft Entra joined; Microsoft Entra hybrid joined",
+      "quote": "This policy type supports devices that are:\n\n- Managed by Intune\n- Microsoft Entra joined\n- Microsoft Entra hybrid joined",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
+      "n": 72,
+      "where": "Scope; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Microsoft Entra hybrid joined devices also meet the join-type requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
+      "quote": "Microsoft Entra hybrid joined",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
       "where": "Scope",
       "type": "applicability",
       "claim": "Microsoft Entra registered devices are unsupported for this policy type.",
@@ -740,51 +828,18 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 74,
       "where": "Scope",
       "type": "applicability",
-      "claim": "Pro is a supported Windows edition.",
+      "claim": "The Intune quality update prerequisites list Pro, Pro Education, Enterprise and Education editions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
-      "quote": "This feature supports the following Windows editions: Pro; Pro Education; Enterprise; Education",
+      "quote": "This feature supports the following Windows editions:\n\n- Pro\n- Pro Education\n- Enterprise\n- Education",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "Pro Education is a supported Windows edition.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
-      "quote": "This feature supports the following Windows editions: Pro; Pro Education; Enterprise; Education",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "Enterprise is a supported Windows edition.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
-      "quote": "This feature supports the following Windows editions: Pro; Pro Education; Enterprise; Education",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "Education is a supported Windows edition.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
-      "quote": "This feature supports the following Windows editions: Pro; Pro Education; Enterprise; Education",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
+      "n": 75,
       "where": "Scope; Governance guidance: Before rollout",
       "type": "applicability",
       "claim": "Windows Enterprise LTSC is unsupported and Microsoft says to use update ring policies instead.",
@@ -792,13 +847,13 @@
       "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
       "quote": "Windows Enterprise LTSC (Long Term Service Channel) isn't supported. Use update ring policies instead.",
       "severity": "minor",
-      "fix": "Replace the LTSC sentence with 'The Intune Manage Windows quality updates page says Windows Enterprise LTSC is unsupported and to use update ring policies instead; the Windows Autopatch quality update overview and prerequisites pages instead support the quality-update workload on currently serviced Windows 10 and Windows 11 LTSC devices. Microsoft documentation conflicts on LTSC support.' In the prerequisite checklist replace '(not LTSC)' with '(confirm LTSC support because the cited Microsoft pages conflict)'. All three pages are already cited."
+      "fix": "Replace the LTSC sentence with 'The Intune Manage Windows quality updates page says Windows Enterprise LTSC is unsupported and to use update ring policies instead; the Windows Autopatch quality update overview and prerequisites pages instead support the quality-update workload on currently serviced Windows 10 and Windows 11 LTSC devices. Microsoft documentation conflicts on LTSC support.' These three sources are already cited. Replace '(not LTSC)' in the prerequisite checklist with '(confirm LTSC support because the cited Microsoft pages conflict)'."
     },
     {
-      "n": 71,
+      "n": 76,
       "where": "Scope; Governance guidance: Before rollout",
       "type": "applicability",
-      "claim": "Microsoft Account Sign-In Assistant (wlidsvc) must be enabled and running.",
+      "claim": "The Microsoft Account Sign-In Assistant service, wlidsvc, must be enabled and running.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
       "quote": "The Microsoft Account Sign-In Assistant service (wlidsvc) must be enabled and running.",
@@ -806,21 +861,43 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 77,
       "where": "Scope",
       "type": "applicability",
-      "claim": "Devices need access to required Intune, Windows Update and Windows Autopatch endpoints.",
+      "claim": "Devices need access to Intune service endpoints.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
-      "quote": "Devices must have internet access and be able to reach required Microsoft endpoints: Intune service endpoints; Windows Update endpoints; Windows Autopatch endpoints",
+      "quote": "Devices must have internet access and be able to reach required Microsoft endpoints:\n\n- Intune service endpoints",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
+      "n": 78,
       "where": "Scope",
       "type": "applicability",
-      "claim": "Windows Insider builds added to the policy are not enrolled in Autopatch for quality updates.",
+      "claim": "Devices need access to Windows Update endpoints.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
+      "quote": "Windows Update endpoints",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "Devices need access to Windows Autopatch endpoints.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
+      "quote": "Windows Autopatch endpoints",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "Devices running Windows Insider builds are not enrolled in Autopatch for quality updates when added to an approval policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "If you add devices running Windows Insider builds to the approval policy, these devices won't be enrolled in Windows Autopatch for quality updates.",
@@ -828,10 +905,10 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 81,
       "where": "Scope",
       "type": "applicability",
-      "claim": "The quality update policy's approvals do not apply to those Insider devices.",
+      "claim": "The policy's approval settings consequently do not apply to those Windows Insider devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "Therefore, approval settings from the quality update policy don't apply.",
@@ -839,21 +916,21 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 82,
       "where": "Scope",
       "type": "applicability",
-      "claim": "On Windows 10 ESU devices, approvals apply only to OS quality updates.",
+      "claim": "On Windows 10 ESU devices, quality update policy approvals apply only to OS quality updates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
-      "quote": "On those devices, quality update policy approvals apply only to Windows OS quality updates.",
+      "quote": "Windows 10 devices enrolled in Extended Security Updates (ESU) continue to receive .NET Framework updates from Windows Update based on client-side settings. On those devices, quality update policy approvals apply only to Windows OS quality updates.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 76,
+      "n": 83,
       "where": "Scope",
       "type": "applicability",
-      "claim": ".NET Framework updates on Windows 10 ESU devices use client-side settings.",
+      "claim": ".NET Framework updates on Windows 10 ESU devices follow client-side settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
       "quote": "Windows 10 devices enrolled in Extended Security Updates (ESU) continue to receive .NET Framework updates from Windows Update based on client-side settings.",
@@ -861,32 +938,21 @@
       "fix": null
     },
     {
-      "n": 77,
+      "n": 84,
       "where": "Scope; Governance guidance: Before rollout; Governance controls",
       "type": "role",
-      "claim": "Policy and Profile Manager can manage the quality update policies.",
+      "claim": "Management requires Policy and Profile Manager or a custom role with Device configurations Assign, Create, Delete, View Reports, Update and Read.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
-      "quote": "To manage this feature, use an account with at least one of the following roles: Policy and Profile manager",
+      "quote": "Policy and Profile manager\n- Custom role that includes:\n    - The Device configurations permissions Assign, Create, Delete, View Reports, Update, and Read",
       "severity": null,
       "fix": null
     },
     {
-      "n": 78,
-      "where": "Scope; Governance guidance: Before rollout; Governance controls",
-      "type": "role",
-      "claim": "A custom management role needs Device configurations Assign, Create, Delete, View Reports, Update and Read.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
-      "quote": "Custom role that includes: The Device configurations permissions Assign, Create, Delete, View Reports, Update, and Read",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
+      "n": 85,
       "where": "Scope",
       "type": "role",
-      "claim": "The custom role also needs visibility into and access to managed devices.",
+      "claim": "A custom management role must also provide visibility into and access to managed devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates",
       "quote": "Permissions that provide visibility into and access to managed devices in Intune (for example, Organization/Read, Managed devices/Read)",
@@ -894,54 +960,98 @@
       "fix": null
     },
     {
-      "n": 80,
+      "n": 86,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Approval and deferral configuration is reached through Devices > Manage updates > Windows updates > Quality updates > Create > Windows quality update policy > Basics > Settings.",
+      "claim": "Approval and deferral configuration is at Intune admin center > Devices > Manage updates > Windows updates > Quality updates > Create > Windows quality update policy > Basics > Settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
-      "quote": "Under Settings, choose your approval method configuration for security updates, non-security updates, and out-of-band updates. If you choose automatic approval, select Make updates available after.",
+      "quote": "Under Settings, choose your approval method configuration for security updates, non-security updates, and out-of-band updates.\n\n- If you choose automatic approval, select Make updates available after.",
       "severity": "minor",
-      "fix": "Set controls[0].ui.path and the corresponding rendered path to 'Devices > Manage updates > Windows updates > Quality updates > Create > Windows quality update policy > Basics > Settings > Make updates available after'. Retain the note that the last setting is for automatic approval; the current path stops on the correct page before this control."
+      "fix": "Set controls[0].ui.path and the corresponding rendered path to 'Devices > Manage updates > Windows updates > Quality updates > Create > Windows quality update policy > Basics > Settings > Make updates available after'. Retain the note that the final setting is for automatic approval; the current path stops on the correct page before this setting."
     },
     {
-      "n": 81,
-      "where": "controls[0].api; controls[0].note; Governance controls table",
+      "n": 87,
+      "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "POST /beta/deviceManagement/windowsQualityUpdatePolicies sets approval and deferral through approvalSettings with the four named properties.",
+      "claim": "POST /beta/deviceManagement/windowsQualityUpdatePolicies creates a policy with approvalSettings in its request body.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-softwareupdate-windowsqualityupdatepolicy-create?view=graph-rest-beta",
-      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/windowsQualityUpdatePolicies\n\"approvalSettings\": [{\"windowsQualityUpdateCadence\": \"outOfBand\", \"windowsQualityUpdateCategory\": \"security\", \"approvalMethodType\": \"automatic\", \"deferredDeploymentInDay\": 7}]",
+      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/windowsQualityUpdatePolicies\n\n\"approvalSettings\": [",
       "severity": null,
       "fix": null
     },
     {
-      "n": 82,
-      "where": "controls[1].ui; Governance controls table; Governance guidance: At rollout",
+      "n": 88,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "An approvalSettings entry uses windowsQualityUpdateCadence to identify cadence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/intune-softwareupdate-windowsqualityupdateapprovalsetting?view=graph-rest-beta",
+      "quote": "windowsQualityUpdateCadence | windowsQualityUpdateCadence | The publishing cadence of a quality update catalog item. Possible values are: monthly, outOfBand, unknownFutureValue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "An approvalSettings entry uses windowsQualityUpdateCategory to identify category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/intune-softwareupdate-windowsqualityupdateapprovalsetting?view=graph-rest-beta",
+      "quote": "windowsQualityUpdateCategory | windowsQualityUpdateCategory | The category of a Windows quality update catalog item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "An approvalSettings entry uses approvalMethodType for manual or automatic approval.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/intune-softwareupdate-windowsqualityupdateapprovalsetting?view=graph-rest-beta",
+      "quote": "approvalMethodType | windowsQualityUpdatePolicyApprovalMethodType | The approval type of specific gourp of quality updates. Possible values are: manual, automatic, unknownFutureValue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "An approvalSettings entry uses deferredDeploymentInDay for automatic-approval deferral.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/intune-softwareupdate-windowsqualityupdateapprovalsetting?view=graph-rest-beta",
+      "quote": "deferredDeploymentInDay | Int32 | The deferral days for auto approval type, not applicable for manual approve",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Manual approval uses Devices > Manage updates > Windows updates > Quality updates > Manage updates > release > Approved policies > policy > Approve in the Intune admin center.",
+      "claim": "Manual release approval is at Intune admin center > Devices > Manage updates > Windows updates > Quality updates > Manage updates > release > Approved policies > policy > Approve.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
-      "quote": "Select the X of Y under Approved policies to see which policies are approved. Policies that aren't approved are marked as Needs review for that release. Select the desired policies and select Approve.",
+      "quote": "Select the X of Y under Approved policies to see which policies are approved. Policies that aren't approved are marked as Needs review for that release.\n7. Select the desired policies and select Approve.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 83,
-      "where": "controls[1].api; Governance controls table and prose",
+      "n": 93,
+      "where": "controls[1].api; Governance controls table; Governance controls prose",
       "type": "command",
-      "claim": "POST /beta/deviceManagement/windowsQualityUpdatePolicies/{windowsQualityUpdatePolicyId}/bulkAction supports the action request property used for approval.",
+      "claim": "POST /beta/deviceManagement/windowsQualityUpdatePolicies/{windowsQualityUpdatePolicyId}/bulkAction supports release approval through the action request property.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-softwareupdate-windowsqualityupdatepolicy-bulkaction?view=graph-rest-beta",
-      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/windowsQualityUpdatePolicies/{windowsQualityUpdatePolicyId}/bulkAction\n| action | windowsQualityUpdatePolicyActionType |",
+      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/windowsQualityUpdatePolicies/{windowsQualityUpdatePolicyId}/bulkAction\n\n| action | windowsQualityUpdatePolicyActionType |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 84,
-      "where": "controls[1].note; Governance controls",
+      "n": 94,
+      "where": "controls[1].note; Governance controls prose",
       "type": "command",
-      "claim": "The bulkAction action value approve represents approval.",
+      "claim": "The action value approve selects approval.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/intune-softwareupdate-windowsqualityupdatepolicyactiontype?view=graph-rest-beta",
       "quote": "| approve | 0 | Enum value to represent the approval actions for quality update |",
@@ -949,32 +1059,32 @@
       "fix": null
     },
     {
-      "n": 85,
+      "n": 95,
       "where": "controls[2].ui; Governance controls table; Governance guidance: After rollout",
       "type": "admin-path",
-      "claim": "Pausing uses Devices > Manage updates > Windows updates > Quality updates > Manage updates > release > Approved policies > policy > Pause in the Intune admin center.",
+      "claim": "Pausing is at Intune admin center > Devices > Manage updates > Windows updates > Quality updates > Manage updates > release > Approved policies > policy > Pause.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
-      "quote": "Select the X of Y under Approved policies to see which policies are approved. Select the desired policies and select Pause.",
+      "quote": "Select the X of Y under Approved policies to see which policies are approved.\n6. Select the desired policies and select Pause.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 86,
-      "where": "controls[2].api; Governance controls table and prose",
+      "n": 96,
+      "where": "controls[2].api; Governance controls table; Governance controls prose",
       "type": "command",
-      "claim": "POST /beta/deviceManagement/windowsQualityUpdatePolicies/{windowsQualityUpdatePolicyId}/bulkAction supports pausing with action set to suspend.",
+      "claim": "POST /beta/deviceManagement/windowsQualityUpdatePolicies/{windowsQualityUpdatePolicyId}/bulkAction supports pausing through the action property.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-softwareupdate-windowsqualityupdatepolicy-bulkaction?view=graph-rest-beta",
-      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/windowsQualityUpdatePolicies/{windowsQualityUpdatePolicyId}/bulkAction\n{\"action\": \"suspend\", \"ids\": [\"Ids value\"]}",
+      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/windowsQualityUpdatePolicies/{windowsQualityUpdatePolicyId}/bulkAction\n\n{\n  \"action\": \"suspend\",",
       "severity": null,
       "fix": null
     },
     {
-      "n": 87,
-      "where": "controls[1].note; controls[2].note; Governance controls",
+      "n": 97,
+      "where": "controls[1].note; controls[2].note; Governance controls prose",
       "type": "command",
-      "claim": "The enum defines suspend as the pause action.",
+      "claim": "The action value suspend selects pausing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/intune-softwareupdate-windowsqualityupdatepolicyactiontype?view=graph-rest-beta",
       "quote": "| suspend | 1 | Enum value to represent the pause actions for quality update |",
@@ -982,84 +1092,95 @@
       "fix": null
     },
     {
-      "n": 88,
+      "n": 98,
       "where": "controls[3].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Role assignment follows Tenant administration > Roles > All roles > role > Assignments > + Assign > Basics > Admin Groups > Add groups > group > Scope (Groups).",
+      "claim": "Role assignment is at Intune admin center > Tenant administration > Roles > All roles > role > Assignments > + Assign > Basics > Admin Groups > Add groups > group > Scope (Groups).",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role",
-      "quote": "On the Admin Groups page, select Add groups and then choose a group that contains the users you want to assign the roles permissions to.",
+      "quote": "Select the role you want to assign and then select Assignments > + Assign.\n3. On the Basics page, enter an Name and optional Description, and then select Next.\n4. On the Admin Groups page, select Add groups",
       "severity": null,
       "fix": null
     },
     {
-      "n": 89,
+      "n": 99,
       "where": "controls[3].api; Governance controls table",
       "type": "command",
-      "claim": "POST /v1.0/deviceManagement/roleAssignments creates a device and app management role assignment.",
+      "claim": "POST /v1.0/deviceManagement/roleAssignments creates an Intune device and app management role assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0",
-      "quote": "Create a new deviceAndAppManagementRoleAssignment object.\nPOST https://graph.microsoft.com/v1.0/deviceManagement/roleAssignments",
+      "quote": "Create a new deviceAndAppManagementRoleAssignment object.\n\nPOST https://graph.microsoft.com/v1.0/deviceManagement/roleAssignments",
       "severity": null,
       "fix": null
     },
     {
-      "n": 90,
+      "n": 100,
       "where": "controls[3].note; Governance controls table",
       "type": "role",
-      "claim": "Assigning roles requires Intune Role Administrator or a custom role with the documented Roles and Organization permissions.",
+      "claim": "Intune Role Administrator is the built-in role for managing RBAC role assignments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role",
-      "quote": "The Intune built-in role of Intune Role Administrator. Least privileged built-in role. A custom role that includes the following permissions and actions: Roles: Assign, Create, Delete, Read, Update; Organization: Read",
+      "quote": "To manage RBAC roles and assignments in Intune, your account must have one of the following permission sets:\n\n- The Intune built-in role of Intune Role Administrator. Least privileged built-in role",
       "severity": null,
       "fix": null
     },
     {
-      "n": 91,
+      "n": 101,
+      "where": "controls[3].note; Governance controls table",
+      "type": "role",
+      "claim": "A custom role with the assign-role page's Roles and Organization permissions can instead manage role assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role",
+      "quote": "A custom role that includes the following permissions and actions:\n\nRoles:\n\n- Assign\n- Create\n- Delete\n- Read\n- Update\n\nOrganization:\n\n- Read",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 102,
       "where": "controls[3].note; Governance controls table",
       "type": "command",
-      "claim": "The role assignment request's members property identifies administrator security groups.",
+      "claim": "The role assignment request body's members property names administrator security groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0",
-      "quote": "| members | String collection | Indicates the list of role member security group Entra IDs.",
+      "quote": "members | String collection | Indicates the list of role member security group Entra IDs.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 92,
+      "n": 103,
       "where": "controls[3].note; Governance controls table",
       "type": "command",
-      "claim": "The resourceScopes property identifies groups of managed users or devices.",
+      "claim": "The role assignment request body's resourceScopes property identifies the managed resource groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0",
-      "quote": "| resourceScopes | String collection | Indicates the list of resource scope security group Entra IDs.",
+      "quote": "resourceScopes | String collection | Indicates the list of resource scope security group Entra IDs.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 93,
+      "n": 104,
       "where": "controls[4].ui; Governance controls table; Governance guidance: After rollout",
       "type": "admin-path",
       "claim": "Intune audit logs are at Microsoft Intune admin center > Tenant administration > Audit logs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
-      "quote": "Sign in to the Microsoft Intune admin center. Select Tenant administration > Audit logs.",
+      "quote": "Sign in to the Microsoft Intune admin center.\n2. Select Tenant administration > Audit logs.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 94,
+      "n": 105,
       "where": "controls[4].api; controls[4].note; Governance controls table",
       "type": "command",
-      "claim": "GET /v1.0/deviceManagement/auditEvents retrieves Intune audit events and is read-only.",
+      "claim": "GET /v1.0/deviceManagement/auditEvents is a read-only operation that lists Intune audit events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-auditing-auditevent-list",
-      "quote": "List properties and relationships of the auditEvent objects.\nGET https://graph.microsoft.com/v1.0/deviceManagement/auditEvents",
+      "quote": "List properties and relationships of the auditEvent objects.\n\nGET https://graph.microsoft.com/v1.0/deviceManagement/auditEvents",
       "severity": null,
       "fix": null
     },
     {
-      "n": 95,
+      "n": 106,
       "where": "controls[4].note; Governance controls table",
       "type": "default",
       "claim": "Intune auditing is enabled for all customers.",
@@ -1070,43 +1191,32 @@
       "fix": null
     },
     {
-      "n": 96,
+      "n": 107,
       "where": "controls[4].note; Governance controls table",
       "type": "behaviour",
       "claim": "Intune auditing cannot be disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
-      "quote": "Auditing is enabled for all customers. It can't be disabled.",
+      "quote": "It can't be disabled.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 97,
+      "n": 108,
       "where": "controls[4].note; Governance controls table",
       "type": "role",
-      "claim": "Audit log access requires Intune Administrator or an Intune role with Audit data Read.",
+      "claim": "Audit log review requires Intune Administrator or an Intune role with Audit data Read.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
-      "quote": "Users with the following permissions can review audit logs: Intune Administrator Microsoft Entra role; Administrators assigned to an Intune role with Audit data - Read permissions.",
+      "quote": "Users with the following permissions can review audit logs:\n\n- Intune Administrator Microsoft Entra role\n- Administrators assigned to an Intune role with Audit data - Read permissions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 98,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Role assignments can be scoped using groups and scope tags.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role",
-      "quote": "On the Scope (Groups) page, add groups that contain only the users or devices that the members of the Admin Groups you selected in the previous step should be allowed to manage. On the Scope (Tags) page, choose tags where this role assignment is applied.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 99,
-      "where": "Governance controls; Open questions; controls[1].note",
+      "n": 109,
+      "where": "Governance controls; Open questions",
       "type": "behaviour",
-      "claim": "The documented quality update policy calls are beta APIs subject to more frequent change.",
+      "claim": "The quality update policy API calls shown use beta, which Microsoft says is subject to more frequent change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-softwareupdate-windowsqualityupdatepolicy-create?view=graph-rest-beta",
       "quote": "Microsoft supports Intune /beta APIs, but they are subject to more frequent change. Microsoft recommends using version v1.0 when possible.",
@@ -1114,52 +1224,74 @@
       "fix": null
     },
     {
-      "n": 100,
-      "where": "Governance controls; Governance guidance: After rollout",
+      "n": 110,
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "Intune audit logs cover configuration changes generally and the log-integration page lists a SoftwareUpdates category.",
+      "claim": "Role assignments can be scoped using groups and scope tags.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role",
+      "quote": "On the Scope (Groups) page, add groups that contain only the users or devices that the members of the Admin Groups you selected in the previous step should be allowed to manage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 111,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Intune log-integration page lists a SoftwareUpdates audit category.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/governance/integrate-azure-monitor",
-      "quote": "Audit Logs shows a record of activities that generate a change in Intune, including create, update (edit), delete, assign, and remote actions.\nSoftwareUpdates =10",
+      "quote": "Role = 9, SoftwareUpdates =10, DeviceSetupConfiguration = 11",
       "severity": null,
       "fix": null
     },
     {
-      "n": 101,
+      "n": 112,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "The Intune log-integration page does not name quality update policy actions.",
+      "claim": "The cited Intune log-integration page does not name quality update policy actions.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Intune audit logs SoftwareUpdates quality update policy approve pause audit events. Read the full integrate-azure-monitor and monitor-audit-logs pages; SoftwareUpdates is listed but individual quality update policy actions are not named.",
+      "quote": "Searched: Intune quality update policies audit logs approval SoftwareUpdates activities. Read integrate-azure-monitor and monitor-audit-logs; the integration page lists SoftwareUpdates and generic ActivityType values, not named quality update policy approval actions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 102,
-      "where": "Governance guidance: Before rollout",
-      "type": "consistency",
-      "claim": "The prerequisite checklist directs readers to check diagnostic-data and wlidsvc settings that have no controls-table rows.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Check devices against the prerequisites: Entra joined or hybrid joined, supported edition (not LTSC), diagnostic data at Required, and wlidsvc running. The controls table lists approval settings, approval, pause, role assignment and audit logs only.",
-      "severity": "minor",
-      "fix": "Remove 'diagnostic data at Required, and wlidsvc running' from the Before rollout prerequisite checklist item, retaining these supported requirements in Scope."
+      "n": 113,
+      "where": "Governance controls; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "The audit row is a general Intune change-auditing control suitable for reviewing policy changes, not a feature-specific audit-event catalog.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/governance/integrate-azure-monitor",
+      "quote": "The audit logs show the history of every task that generates a change in Intune, including who did it and when.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 103,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "Microsoft's feature description identifies no new organisational-data access beyond the described policy and diagnostic-data processing.",
+      "n": 114,
+      "where": "Governance guidance: Before rollout",
+      "type": "consistency",
+      "claim": "The prerequisite checklist asks the reader to check diagnostic-data and wlidsvc controls that have no corresponding controls-table rows.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'diagnostic data at Required, and wlidsvc running.' The controls table lists approval configuration, release approval, pause, role assignment and audit logs, but no diagnostic-data or service setting.",
+      "severity": "minor",
+      "fix": "Replace the Before rollout prerequisite checklist item with 'Check devices against the prerequisites: Entra joined or hybrid joined and a supported edition (confirm LTSC support because the cited Microsoft pages conflict).' Retain the documented diagnostic-data and wlidsvc requirements in Scope; do not add controls rows."
+    },
+    {
+      "n": 115,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Creating a quality update policy includes assigning devices after configuring its settings.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Windows quality update approval policies organizational data stored policy assignments no policy changes automatic approval rollout. Read the quality update overview, Manage Windows quality updates and Windows update management overview; no additional organisational-data access is described.",
+      "source": "https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview",
+      "quote": "Assign the devices to the policy and select Next.\n11. Review the policy and select Create.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-08T14:21:48.531Z",
+    "at": "2026-12-17T23:01:50.417Z",
     "summary": {
       "links": 15,
       "unreachable": 0,
@@ -1390,6 +1522,12 @@
     },
     {
       "date": "2026-11-25",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-08",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

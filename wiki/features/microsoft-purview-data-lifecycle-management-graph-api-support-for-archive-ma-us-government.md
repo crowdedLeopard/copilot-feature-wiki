@@ -91,7 +91,7 @@ controls:
     note: "Read-only report of SOAP actions per application ID; data is weekly and can take up to 10 days to appear."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-27"
+updated: "2026-12-17"
 roadmapModified: "2026-10-22T22:58:40"
 changes:
   - date: "2026-11-20"
@@ -112,19 +112,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-17"
+    note: "Corrected the sovereign-cloud target on Learn's EWS deprecation page from Q4 CY2026 to Q1 CY2027 in What's changing, the After rollout checklist and Open questions."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-17"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 70
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "21625141f0753e9ab19b1fea627a48e6"
+  contradicted: 0
+  attempts: 0
+  hash: "ddc1fa86ded33d236d6ba9b0dcce5a03"
 ---
 
 ## What's changing
@@ -133,7 +137,7 @@ Roadmap item 573701 plans Microsoft Graph access to archive mailboxes, both the 
 
 Learn's page on archive mailbox redirects says a folder can appear in the main archive while its contents sit in an auxiliary archive. The API then returns a redirect such as HTTP 308 Permanent Redirect, an `ErrorArchiveFolderMovedPermanently` error on export, or an HTTP 409 Conflict on import, and the app repeats the request against the mailbox the response names. Microsoft's preview guide at https://learn.microsoft.com/graph/work-with-archive-mailboxes instead illustrates this import-session mismatch with HTTP 308 and `ErrorArchiveFolderMovedPermanently`; the Learn examples disagree on the response code. The same redirects page says well-known folder names are not supported for archive mailboxes, so apps reference archive folders by folder ID, and its examples use `/beta/` endpoints. Microsoft's archive import/export guide describes this workflow as preview; the roadmap item's General Availability release phase is the record's plan, not the status of that documentation.
 
-Learn's Graph reference pages for exporting items and listing folders carry a national cloud table that marks the Global service as available and US Government L4 and US Government L5 (DOD) as not available. Learn's EWS deprecation page lists "Sovereign Cloud availability" for the Exchange workload APIs needed for EWS migration with a Q4 CY2026 estimate, and calls such dates targets that might change. Microsoft Graph's national cloud documentation places GCC on the worldwide endpoint, GCC High on US Government L4 and DoD on US Government L5. This endpoint mapping does not establish the GCC rollout date for archive access; the roadmap still targets December CY2026.
+Learn's Graph reference pages for exporting items and listing folders carry a national cloud table that marks the Global service as available and US Government L4 and US Government L5 (DOD) as not available. Learn's EWS deprecation page targets sovereign-cloud availability for the Exchange workload APIs required for EWS migration for Q1 CY2027, while roadmap item 573701 still targets December CY2026; the page calls such dates targets that might change. Microsoft Graph's national cloud documentation places GCC on the worldwide endpoint, GCC High on US Government L4 and DoD on US Government L5. This endpoint mapping does not establish the GCC rollout date for archive access; the roadmap still targets December CY2026.
 
 The roadmap record shows status In development, targeted for December CY2026, release phase General Availability, platform Web. Microsoft lists the feature under a second roadmap item, 567313, for Worldwide (Standard Multi-Tenant), which the current record shows as Launched with an October CY2026 target; [that item has its own briefing](/features/microsoft-purview-data-lifecycle-management-graph-api-support-for-archive-mailboxes/). Learn's EWS deprecation page says EWS starts to be disabled globally for all organizations in October 2026 and is fully disabled in April 2027.
 
@@ -188,7 +192,7 @@ Learn marks US Government L4 and US Government L5 (DOD) as not available for the
 
 ### After rollout
 - Re-run the EWS usage report until no archive-related application still appears.
-- Watch the roadmap item and Learn's EWS deprecation page for changes to the Q4 CY2026 archive and sovereign cloud targets.
+- Watch the roadmap item and Learn's EWS deprecation page for changes to the Q4 CY2026 archive target and Q1 CY2027 sovereign-cloud target.
 
 ## Governance controls
 
@@ -210,7 +214,7 @@ Application access to the Graph mailbox APIs is governed by the Graph permission
 
 ## Open questions
 
-- When will the Graph archive mailbox APIs be available in GCC, GCC High and DoD, given that Learn's exportItems and list folders pages currently mark US Government L4 and L5 as not available and the EWS deprecation page lists sovereign cloud availability for Q4 CY2026? Watch the roadmap item and those pages.
+- When will the Graph archive mailbox APIs be available in GCC, GCC High and DoD, given that Learn's exportItems and list folders pages currently mark US Government L4 and L5 as not available and the EWS deprecation page lists sovereign cloud availability for Q1 CY2027? Watch the roadmap item and those pages.
 - When will archive access reach GCC, given that Microsoft Graph's national cloud documentation places GCC on the worldwide endpoint and that mapping does not establish the GCC rollout date? Watch the roadmap item.
 - Which Graph version will Microsoft support for archive mailbox access at General Availability: `/beta/`, as the redirect examples show, or `/v1.0/`?
 - Will a licence or meter apply to the mailbox import and export APIs in these clouds? Watch Microsoft's Graph metered API list.
@@ -220,10 +224,4 @@ Application access to the Graph mailbox APIs is governed by the Graph permission
 risk: Medium. EWS starts to be disabled globally in October 2026, while Learn's Graph reference currently marks the archive-capable mailbox APIs as unavailable in US Government L4 and L5 (DOD), so EWS-based archive tools in GCC High and DoD may have no Graph route yet.
 cost: Low. The cost the sources show is developer, vendor and admin time to migrate; archive mailboxes need an Exchange Online Archiving entitlement, and no licence or meter specific to these APIs is published.
 impact: Medium. Administrators, developers and vendors of EWS-based eDiscovery, export and records tools notice first; end users notice only if one of those tools stops working.
--->
-
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Governance guidance: After rollout; Open questions / date: Learn's EWS deprecation page estimates sovereign-cloud availability for Q4 CY2026. | Found: | Sovereign Cloud availability | Make Exchange workload APIs required for EWS migration available in supported sovereign clouds. | Q1 CY2027 | | Fix: In What's changing, replace the sovereign-cloud estimate sentence with: "Learn's EWS deprecation page targets sovereign-cloud availability for the Exchange workload APIs required for EWS migration for Q1 CY2027, while roadmap item 573701 still targets December CY2026." Keep the qualification that dates are targets and might change. In Governance guidance: After rollout, replace "the Q4 CY2026 archive and sovereign cloud targets" with "the Q4 CY2026 archive target and Q1 CY2027 sovereign-cloud target". In the first Open questions bullet, replace "sovereign cloud availability for Q4 CY2026" with "sovereign cloud availability for Q1 CY2027". Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online
 -->

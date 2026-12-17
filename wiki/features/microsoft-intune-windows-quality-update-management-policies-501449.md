@@ -140,15 +140,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 115 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 103
-  confirmed: 102
+  claims: 115
+  confirmed: 114
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -255,11 +257,11 @@ cost: Low. The Learn page lists Intune Plan 1 and a Windows licence with the Aut
 impact: Medium. Intune and endpoint administrators run the approvals; users notice only through when quality updates reach their Windows devices.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / record: Roadmap item 501450 describes the same feature for GCC. | Found: "id": 501450, "title": "Microsoft Intune: Windows Quality Update management policies", "clouds": ["GCC"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=501450 to sources with title 'Microsoft 365 Roadmap 501450' and kind 'roadmap'.
-- [supported, minor] Scope; Governance guidance: Before rollout / applicability: Windows Enterprise LTSC is unsupported and Microsoft says to use update ring policies instead. | Found: Windows Enterprise LTSC (Long Term Service Channel) isn't supported. Use update ring policies instead. | Fix: Replace the LTSC sentence with 'The Intune Manage Windows quality updates page says Windows Enterprise LTSC is unsupported and to use update ring policies instead; the Windows Autopatch quality update overview and prerequisites pages instead support the quality-update workload on currently serviced Windows 10 and Windows 11 LTSC devices. Microsoft documentation conflicts on LTSC support.' In the prerequisite checklist replace '(not LTSC)' with '(confirm LTSC support because the cited Microsoft pages conflict)'. All three pages are already cited. | Source: https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Approval and deferral configuration is reached through Devices > Manage updates > Windows updates > Quality updates > Create > Windows quality update policy > Basics > Settings. | Found: Under Settings, choose your approval method configuration for security updates, non-security updates, and out-of-band updates. If you choose automatic approval, select Make updates available after. | Fix: Set controls[0].ui.path and the corresponding rendered path to 'Devices > Manage updates > Windows updates > Quality updates > Create > Windows quality update policy > Basics > Settings > Make updates available after'. Retain the note that the last setting is for automatic approval; the current path stops on the correct page before this control. | Source: https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The prerequisite checklist directs readers to check diagnostic-data and wlidsvc settings that have no controls-table rows. | Found: Check devices against the prerequisites: Entra joined or hybrid joined, supported edition (not LTSC), diagnostic data at Required, and wlidsvc running. The controls table lists approval settings, approval, pause, role assignment and audit logs only. | Fix: Remove 'diagnostic data at Required, and wlidsvc running' from the Before rollout prerequisite checklist item, retaining these supported requirements in Scope.
+- [supported, minor] What's changing; Scope / record: Roadmap item 501450 describes this feature for GCC. | Found: "id": 501450, "title": "Microsoft Intune: Windows Quality Update management policies", "clouds": ["GCC"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=501450 to sources with title 'Microsoft 365 Roadmap 501450' and kind 'roadmap'.
+- [supported, minor] Scope; Governance guidance: Before rollout / applicability: Windows Enterprise LTSC is unsupported and Microsoft says to use update ring policies instead. | Found: Windows Enterprise LTSC (Long Term Service Channel) isn't supported. Use update ring policies instead. | Fix: Replace the LTSC sentence with 'The Intune Manage Windows quality updates page says Windows Enterprise LTSC is unsupported and to use update ring policies instead; the Windows Autopatch quality update overview and prerequisites pages instead support the quality-update workload on currently serviced Windows 10 and Windows 11 LTSC devices. Microsoft documentation conflicts on LTSC support.' These three sources are already cited. Replace '(not LTSC)' in the prerequisite checklist with '(confirm LTSC support because the cited Microsoft pages conflict)'. | Source: https://learn.microsoft.com/intune/device-updates/windows/manage-quality-updates
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Approval and deferral configuration is at Intune admin center > Devices > Manage updates > Windows updates > Quality updates > Create > Windows quality update policy > Basics > Settings. | Found: Under Settings, choose your approval method configuration for security updates, non-security updates, and out-of-band updates. - If you choose automatic approval, select Make updates available after. | Fix: Set controls[0].ui.path and the corresponding rendered path to 'Devices > Manage updates > Windows updates > Quality updates > Create > Windows quality update policy > Basics > Settings > Make updates available after'. Retain the note that the final setting is for automatic approval; the current path stops on the correct page before this setting. | Source: https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview
+- [contradicted, minor] Governance guidance: Before rollout / consistency: The prerequisite checklist asks the reader to check diagnostic-data and wlidsvc controls that have no corresponding controls-table rows. | Found: Checklist: 'diagnostic data at Required, and wlidsvc running.' The controls table lists approval configuration, release approval, pause, role assignment and audit logs, but no diagnostic-data or service setting. | Fix: Replace the Before rollout prerequisite checklist item with 'Check devices against the prerequisites: Entra joined or hybrid joined and a supported edition (confirm LTSC support because the cited Microsoft pages conflict).' Retain the documented diagnostic-data and wlidsvc requirements in Scope; do not add controls rows.
 -->

@@ -89,18 +89,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 94 statements confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 87 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-14"
+  status: "held"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 91
+  claims: 87
+  confirmed: 86
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "23148ca1fe0d7e693c9221cdf8b2c493"
 ---
 
@@ -216,4 +218,10 @@ The multi-line page uses -PhoneNumber and -PhoneNumberType, which the cmdlet ref
 risk: Medium. Alternate lines add numbers that need their own emergency location, and several policies must be set per number because they do not fall back to the user's policies.
 cost: Low. Learn says alternate lines have the same licensing requirements as the user's primary number, so the visible cost is admin time; forwarding calls may add cost depending on licensing.
 impact: Low. Only users an admin gives extra numbers notice it; Microsoft's notice says the feature is off by default and the admin must configure it.
+-->
+
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].note; Scope: Prerequisites; Governance guidance: Before rollout / consistency: The stated minimum module version, 7.6.0, suffices for the commands printed with -TelephoneNumber and -NumberType. | Found: Page: "Teams PowerShell module 7.6.0 or later." Reference: "Version 7.9.0 (and 7.8.1-preview) introduced the newer names and kept the earlier names as aliases." | Fix: In controls[0].note replace 'Teams PowerShell module 7.6.0 or later.' with 'Teams PowerShell module 7.9.0 or later for the parameter names shown here.' Replace Scope's Prerequisites sentence with 'Alternate-line assignment was introduced in Teams PowerShell module 7.6.0; the -TelephoneNumber and -NumberType names shown here require version 7.9.0 or later (or 7.8.1-preview).' Replace the Before rollout module-version bullet with 'Check that the Teams PowerShell module is version 7.9.0 or later wherever scripts use the parameter names shown here.' The cited cmdlet reference documents this distinction at https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberassignment. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberassignment
 -->

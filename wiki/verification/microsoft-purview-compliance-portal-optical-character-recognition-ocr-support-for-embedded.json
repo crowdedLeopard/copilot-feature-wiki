@@ -3,7 +3,7 @@
   "roadmapId": 497912,
   "title": "Microsoft Purview: OCR scans images embedded in Office files and PDFs in SharePoint and OneDrive",
   "status": "verified-with-gaps",
-  "date": "2026-12-06",
+  "date": "2026-12-17",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,62 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 87,
-    "confirmed": 87,
+    "claims": 91,
+    "confirmed": 91,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 4
   },
-  "summary": "The briefing's roadmap facts, OCR controls and pay-as-you-go charges are supported. Minor corrections should complete the site-selection path and explain the estimator's one-time restriction, the additional billing permission and the insider risk preview's narrower coverage.",
+  "summary": "The briefing's roadmap facts, OCR pricing, scope controls and backfill warning are supported. Minor corrections should complete the site-selection path and qualify the estimator, billing permissions and insider-risk preview descriptions.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "The roadmap plans scanning embedded images in DOCX, PPTX and XLSX in SharePoint and OneDrive for sensitive information.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Support for embedded images in files including Office files in SharePoint and OneDrive",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "The planned OCR support includes scanned and hybrid PDFs containing searchable text and images.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "OCR will scan content in DOCX, PPTX, XLSX and PDFs (scanned and hybrid containing searchable text and images).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Embedded support is additional to support for standalone images.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This will be in addition to support for standalone images",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
       "where": "front matter: status; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "\"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 5,
+      "n": 2,
       "where": "front matter: targetDate; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap target is September CY2025, which has passed by the run date.",
@@ -80,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 3,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -91,43 +58,120 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 4,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap lists GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "quote": "\"clouds\": [\n    \"GCC\",\n    \"GCC High\",\n    \"DoD\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "This roadmap item concerns Microsoft Purview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\n    \"Microsoft Purview\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "front matter: platforms; What's changing",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap lists the Web platform.",
+      "claim": "The roadmap plans OCR scanning of sensitive information in embedded images in DOCX files.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "quote": "With Embedded support, OCR will scan content in DOCX, PPTX, XLSX and PDFs",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "front matter: releasePhase; What's changing",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap lists the General Availability release phase.",
+      "claim": "The roadmap plans embedded-image OCR support for PPTX files.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "With Embedded support, OCR will scan content in DOCX, PPTX, XLSX and PDFs",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing; Scope; Open questions",
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap plans embedded-image OCR support for XLSX files.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With Embedded support, OCR will scan content in DOCX, PPTX, XLSX and PDFs",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap plans OCR support for scanned PDFs.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "PDFs (scanned and hybrid containing searchable text and images)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap plans OCR support for hybrid PDFs containing searchable text and images.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "PDFs (scanned and hybrid containing searchable text and images)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The planned support is in addition to standalone-image support.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This will be in addition to support for standalone images",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "title; What's changing; Why it matters; Scope; Open questions",
       "type": "behaviour",
-      "claim": "Learn already documents embedded DOCX, PPTX and XLSX images as supported in SharePoint and OneDrive.",
+      "claim": "Learn already documents embedded-image OCR in DOCX, PPTX and XLSX for SharePoint and OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ocr-learn-about",
       "quote": "SharePoint and OneDrive ... Embedded images in DOCX, PPTX, XLSX",
@@ -135,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Scope",
+      "n": 15,
+      "where": "What's changing; Why it matters; Scope",
       "type": "behaviour",
-      "claim": "Learn documents scanned and hybrid PDFs as supported in SharePoint and OneDrive.",
+      "claim": "Learn documents scanned and hybrid PDF OCR support in SharePoint and OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ocr-learn-about",
       "quote": "SharePoint and OneDrive ... PDFs (scanned and hybrid containing searchable text and images)",
@@ -146,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 16,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Text extracted from images in Office files is indexed for search.",
@@ -157,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 17,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Extracted Office-file image text is integrated into compliance solutions.",
+      "claim": "Text extracted from images in Office files is integrated into compliance solutions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/ocr-overview",
       "quote": "the extracted text will be indexed for search purposes and integrated into compliance solutions.",
@@ -168,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 18,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
       "type": "default",
       "claim": "OCR is optional and requires administrator enablement, supporting admin-opt-in.",
@@ -179,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; Scope",
+      "n": 19,
+      "where": "What's changing; Scope; controls[0].scope",
       "type": "behaviour",
-      "claim": "OCR is configured at tenant level.",
+      "claim": "Purview OCR is configured at tenant level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ocr-learn-about",
       "quote": "Configure OCR at the tenant level, so once OCR is configured, it's available to the entire Microsoft Purview stack.",
@@ -190,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 20,
       "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "applicability",
-      "claim": "Configured OCR lets existing DLP policies match sensitive information in images.",
+      "claim": "Configured OCR allows existing DLP policies to scan sensitive information in images.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ocr-learn-about",
       "quote": "Microsoft Purview scans for credit card numbers in both text and images at all of the chosen locations.",
@@ -201,65 +245,32 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 21,
       "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "applicability",
-      "claim": "OCR supports existing records management policies acting on image text in SharePoint and OneDrive.",
+      "claim": "Configured OCR extends existing records management policies to image content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ocr-learn-about",
-      "quote": "OneDrive accounts | Data loss prevention Records management: Autoapply retention label policies ... Supports keywords and sensitive information types.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Risk assessment; rationale: risk",
-      "type": "applicability",
-      "claim": "Configured OCR extends existing insider risk policies to images.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
-      "quote": "SharePoint sites | Data loss prevention Insider risk management ... Considers sensitive information types and trainable classifiers present in images for risk scoring.",
-      "severity": "minor",
-      "fix": "Add: 'The insider risk setup page describes OCR settings as preview and supports Windows endpoint devices, SharePoint Online and Teams; Exchange Online and OneDrive are not supported for that preview.' Cite https://learn.microsoft.com/purview/insider-risk-management-configure#step-4-recommended-configure-prerequisites-for-policies. The general OCR page does not mark these settings preview."
-    },
-    {
-      "n": 19,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Existing sensitive information types scan images when OCR is configured.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
-      "quote": "When you enable OCR, all sensitive information types and trainable classifiers can detect characters that are in images.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Existing trainable classifiers scan images when OCR is configured.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
-      "quote": "When you enable OCR, all sensitive information types and trainable classifiers can detect characters that are in images.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Existing exact data match sensitive information types scan images when OCR is configured.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
-      "quote": "Once OCR is configured, existing sensitive information types, exact data match based sensitive information types, trainable classifiers, and fingerprint SITs scan images as well as documents and emails.",
+      "quote": "Microsoft Purview applies your existing policies for data loss prevention (DLP), records management, and insider risk management (IRM) to images and text-based content.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
+      "where": "What's changing; Risk assessment; rationale: risk",
+      "type": "applicability",
+      "claim": "Configured OCR extends existing insider risk management policies to images.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "Microsoft Purview applies your existing policies for data loss prevention (DLP), records management, and insider risk management (IRM) to images and text-based content.",
+      "severity": "minor",
+      "fix": "Add: 'The insider risk setup page describes OCR settings as preview and supports Windows endpoint devices, SharePoint Online and Teams; Exchange Online and OneDrive are not supported for that preview.' Cite https://learn.microsoft.com/purview/insider-risk-management-configure#step-4-recommended-configure-prerequisites-for-policies. The cited general OCR page does not mark the settings preview."
+    },
+    {
+      "n": 23,
       "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Existing fingerprint sensitive information types scan images when OCR is configured.",
+      "type": "applicability",
+      "claim": "Existing sensitive information types scan images after OCR is configured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ocr-learn-about",
       "quote": "Once OCR is configured, existing sensitive information types, exact data match based sensitive information types, trainable classifiers, and fingerprint SITs scan images as well as documents and emails.",
@@ -267,10 +278,43 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 24,
+      "where": "What's changing",
+      "type": "applicability",
+      "claim": "Existing trainable classifiers scan images after OCR is configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "When you enable OCR, all sensitive information types and trainable classifiers can detect characters that are in images.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "applicability",
+      "claim": "Existing exact data match sensitive information types scan images after OCR is configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "Once OCR is configured, existing sensitive information types, exact data match based sensitive information types, trainable classifiers, and fingerprint SITs scan images as well as documents and emails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "applicability",
+      "claim": "Existing fingerprint sensitive information types scan images after OCR is configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "Once OCR is configured, existing sensitive information types, exact data match based sensitive information types, trainable classifiers, and fingerprint SITs scan images as well as documents and emails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Learn states that ordinary OCR scans only images uploaded after enablement; the briefing separately identifies backfill.",
+      "claim": "Learn says only images uploaded after OCR enablement are scanned, with SharePoint backfill described separately.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ocr-learn-about",
       "quote": "Only images uploaded after OCR is enabled are scanned.",
@@ -278,18 +322,7 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Why it matters; Governance guidance: Before rollout",
-      "type": "default",
-      "claim": "Linking an Azure subscription to pay-as-you-go automatically enables OCR for all SharePoint sites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/ocr",
-      "quote": "After an Azure subscription is linked to pay-as-you-go, OCR will be automatically set up and enabled for all SharePoint sites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
+      "n": 28,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The minimum image resolution is 50 x 50 pixels.",
@@ -300,7 +333,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 29,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The maximum image resolution is 16,000 x 16,000 pixels.",
@@ -311,7 +344,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The Purview OCR file-size limit for SharePoint and OneDrive is 50 MB.",
@@ -322,7 +355,7 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 31,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "OCR extracts only the first 2 million characters of text.",
@@ -333,8 +366,8 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[2].note; Risk assessment: Security & identity; Scope",
+      "n": 32,
+      "where": "controls[2].note; Risk assessment: Security & identity; Scope; Governance guidance",
       "type": "role",
       "claim": "Billing setup requires SharePoint Administrator or Global Administrator.",
       "status": "supported",
@@ -344,7 +377,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 33,
       "where": "controls[2].note; Risk assessment: Security & identity",
       "type": "role",
       "claim": "Billing setup requires owner or contributor rights on the Azure subscription.",
@@ -352,13 +385,13 @@
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing",
       "quote": "You must have owner or contributor rights to the Azure subscription that you want to use for pay-as-you-go billing.",
       "severity": "minor",
-      "fix": "Add to the billing permissions sentence: 'The separate Microsoft 365 billing setup page also requires Owner or Contributor rights to the resource group.' Cite https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup, which states: 'You must have Owner or Contributor rights to the Azure subscription and resource group.'"
+      "fix": "Add: 'The separate Microsoft 365 billing setup page also requires Owner or Contributor rights to the resource group.' Cite https://learn.microsoft.com/microsoft-365/commerce/pay-as-you-go-setup, which states: 'You must have Owner or Contributor rights to the Azure subscription and resource group.'"
     },
     {
-      "n": 31,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance",
+      "n": 34,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance; rationale: impact",
       "type": "role",
-      "claim": "The compliance admin configures Purview OCR settings.",
+      "claim": "A compliance admin configures Purview OCR settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ocr-learn-about",
       "quote": "The Compliance admin for your organization configures the OCR settings for your tenant.",
@@ -366,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 35,
       "where": "Risk assessment: Security & identity",
       "type": "availability",
-      "claim": "SharePoint OCR supports hub sites and the primary site of a site collection.",
+      "claim": "The SharePoint OCR service supports hub sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/ocr-overview",
       "quote": "This service is available only for SharePoint sites - including hub sites, sites associated to a hub site, and the primary site of a site collection.",
@@ -377,7 +410,18 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
+      "type": "availability",
+      "claim": "The SharePoint OCR service supports the primary site of a site collection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/ocr-overview",
+      "quote": "including hub sites, sites associated to a hub site, and the primary site of a site collection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "Risk assessment: Security & identity",
       "type": "availability",
       "claim": "Subsites are not supported by the SharePoint OCR service.",
@@ -388,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 38,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "OCR performs text extraction rather than independently choosing compliance actions.",
+      "claim": "OCR's function is to extract text from images.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/ocr-overview",
       "quote": "The optical character recognition (OCR) service in SharePoint lets you extract printed or handwritten text from images and documents.",
@@ -399,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 39,
       "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Compliance actions on extracted image content follow existing configured policies.",
+      "type": "applicability",
+      "claim": "Subsequent policy handling uses the existing DLP, records management and insider risk policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ocr-learn-about",
       "quote": "When you configure the OCR settings, Microsoft Purview applies your existing policies for data loss prevention (DLP), records management, and insider risk management (IRM) to images and text-based content.",
@@ -410,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 40,
       "where": "Risk assessment: Change & support",
       "type": "command",
-      "claim": "Start-SPOSiteOpticalCharacterRecognitionBackfill starts OCR for site files never processed or modified since their last OCR processing.",
+      "claim": "Start-SPOSiteOpticalCharacterRecognitionBackfill starts OCR for files never processed or modified since their last OCR processing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spositeopticalcharacterrecognitionbackfill",
       "quote": "This cmdlet starts a job to trigger the OCR process for files that have either never been OCR processed or have been modified since the last OCR process.",
@@ -421,7 +465,7 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 41,
       "where": "Risk assessment: Change & support",
       "type": "cost",
       "claim": "Running the OCR backfill cmdlet incurs cost.",
@@ -432,7 +476,7 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 42,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "OCR backfill cannot be cancelled once started.",
@@ -443,7 +487,7 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 43,
       "where": "controls[0].note; Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "OCR settings generally take effect about an hour after enablement.",
@@ -454,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 44,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Microsoft points readers to Adobe's requirements for Purview DLP with PDF files.",
+      "claim": "Microsoft points to Adobe's requirements for using Purview DLP with PDF files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ocr-learn-about",
       "quote": "For information about the Adobe requirements for using Microsoft Purview Data Loss Prevention (DLP) features with PDF files, see this article from Adobe: Microsoft Purview Information Protection Support in Acrobat.",
@@ -465,21 +509,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "front matter: licensing.model; summary; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "OCR uses consumption-based pay-as-you-go billing through an Azure subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/ocr",
-      "quote": "Before you can use the OCR service, you must first link an Azure subscription in pay-as-you-go. OCR is billed based on the type and number of transactions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
+      "n": 45,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The Purview OCR page states that configuring OCR after entering Syntex billing information requires no extra setup or licensing.",
+      "claim": "The Purview page says OCR can be configured without extra setup or licensing after Syntex billing information is entered.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ocr-learn-about",
       "quote": "After you enter billing information in Microsoft Syntex, your Compliance admin can configure OCR in Microsoft Purview without any extra setup or licensing requirements.",
@@ -487,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 46,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The document processing licensing page permits tenant users with a Microsoft 365 licence to use the services.",
+      "claim": "The document processing licensing page permits any tenant user with a Microsoft 365 licence to use the services.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-licensing",
       "quote": "Organization-wide access: Any user in your tenant can use the services, provided they have a Microsoft 365 license.",
@@ -498,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 47,
       "where": "Cost and licensing: Licence",
-      "type": "behaviour",
-      "claim": "Using OCR does not require setting up Microsoft Syntex itself.",
+      "type": "licensing",
+      "claim": "OCR does not require setting up Microsoft Syntex itself.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ocr-learn-about",
       "quote": "To use OCR, set up Microsoft Syntex pay-as-you-go billing. (You don't need to set up Microsoft Syntex itself.)",
@@ -509,10 +542,21 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 48,
+      "where": "front matter: licensing.model; cost; summary; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "OCR uses consumption-based pay-as-you-go billing through an Azure subscription, supporting consumption licensing and variable cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/ocr",
+      "quote": "Before you can use the OCR service, you must first link an Azure subscription in pay-as-you-go. OCR is billed based on the type and number of transactions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
       "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
       "type": "cost",
-      "claim": "The pricing page lists OCR at $0.001 per transaction in USD.",
+      "claim": "The published OCR price is $0.001 per transaction in USD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
       "quote": "What's billed? (USD) ... Optical character recognition ... $0.001/transaction",
@@ -520,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 50,
       "where": "Why it matters; Cost and licensing: Meter",
       "type": "cost",
-      "claim": "Each scanned image counts as one OCR transaction.",
+      "claim": "Each image scanned counts as one OCR transaction.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ocr-learn-about",
       "quote": "Each image scanned counts as one transaction.",
@@ -531,7 +575,7 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 51,
       "where": "Cost and licensing: Meter",
       "type": "cost",
       "claim": "Each PDF page is charged separately.",
@@ -542,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 52,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "The pricing meter counts processed PDF, TIF and TIFF pages.",
+      "claim": "The pricing meter counts pages processed in PDF, TIF and TIFF files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
       "quote": "the number of pages processed for PDF, TIF, or TIFF",
@@ -553,57 +597,13 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 53,
       "where": "Cost and licensing: Meter; Open questions",
       "type": "cost",
-      "claim": "The pricing meter explicitly names embedded images in Teams chats and email.",
+      "claim": "The pricing table explicitly counts embedded images in Teams chats and email messages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
-      "quote": "the number of embedded images in Teams chats and email messages. Each of these counts as one transaction.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Cost and licensing: Meter",
-      "type": "behaviour",
-      "claim": "The pricing page says processing occurs every time a file is edited; the briefing immediately gives the embedded-image exception.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
-      "quote": "Processing occurs every time the file is edited.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Cost and licensing: Meter",
-      "type": "behaviour",
-      "claim": "Purview does not rescan embedded images when only text is updated.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
-      "quote": "However, in embedded file types, if only text is updated, images aren't scanned again.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "SharePoint uses image de-duplication to avoid duplicate charges.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/ocr-overview",
-      "quote": "SharePoint has implemented de-duplication processes to check for unique images to avoid duplicate charges against the same images.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "A scanned image can be reused across any number of DLP, insider risk, auto-labeling and records management policies without extra charge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
-      "quote": "you can use each scanned image in any number of policies across data loss prevention, insider risk management, auto-labeling, and records management at no extra charge.",
+      "quote": "or the number of embedded images in Teams chats and email messages. Each of these counts as one transaction.",
       "severity": null,
       "fix": null
     },
@@ -611,7 +611,51 @@
       "n": 54,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "Pay-as-you-go OCR usage and charges are visible in Microsoft Cost Management for Azure.",
+      "claim": "The pricing page says processing occurs every time a file is edited.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "Processing occurs every time the file is edited.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: Meter",
+      "type": "behaviour",
+      "claim": "For embedded file types, text-only edits do not cause the images to be scanned again.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "However, in embedded file types, if only text is updated, images aren't scanned again.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "SharePoint uses image de-duplication to avoid duplicate charges for the same images in Office files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/ocr-overview",
+      "quote": "SharePoint has implemented de-duplication processes to check for unique images to avoid duplicate charges against the same images.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "A scanned image can be used in any number of DLP, insider risk, auto-labeling and records management policies at no extra charge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "you can use each scanned image in any number of policies across data loss prevention, insider risk management, auto-labeling, and records management at no extra charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "OCR pay-as-you-go charges can be monitored in Microsoft Cost Management for Azure.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing",
       "quote": "You can monitor your pay-as-you-go usage in Microsoft Cost Management for Azure.",
@@ -619,10 +663,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 59,
       "where": "Cost and licensing: Try-out capacity; Open questions",
       "type": "date",
-      "claim": "The pricing page states that limited monthly included capacity for tenants with pay-as-you-go runs through June 2026.",
+      "claim": "The pricing page describes included monthly try-out capacity through June 2026 for tenants with pay-as-you-go billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
       "quote": "Through June 2026, if you have pay-as-you-go billing set up, your organization receives a limited amount of included capacity each month for selected services",
@@ -630,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 60,
       "where": "Cost and licensing: Try-out capacity; Open questions",
       "type": "date",
-      "claim": "The try-out page instead gives December 2026 as the end of included monthly capacity.",
+      "claim": "The try-out page instead describes included monthly capacity through December 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/promo-syntex",
       "quote": "Through December 2026, your organization can use included monthly capacity for some of these services when you set up pay-as-you-go billing.",
@@ -641,21 +685,21 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 61,
       "where": "Cost and licensing: Estimating; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The preview OCR cost estimator projects costs before OCR is enabled.",
+      "claim": "The preview OCR estimator projects costs before OCR enablement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
-      "quote": "You can use the OCR cost estimator tool (preview) ... and projects how much OCR processing will cost before you enable it.",
+      "quote": "The tool scans your selected locations—such as Exchange, SharePoint, OneDrive, Teams, and Endpoint—and projects how much OCR processing will cost before you enable it.",
       "severity": "minor",
-      "fix": "Qualify the estimator checklist sentence with: 'Use it only before OCR is enabled and if your tenant has not already used its one-time estimation opportunity; OCR and the estimator cannot run simultaneously, and the estimator cannot be re-enabled.' These restrictions are stated at https://learn.microsoft.com/purview/ocr-cost-estimator#limitations."
+      "fix": "Qualify the estimator checklist sentence with: 'Use it only before OCR is enabled and if your tenant has not already used its one-time estimation opportunity; OCR and the estimator cannot run simultaneously, and the estimator cannot be re-enabled.' These limitations are stated at https://learn.microsoft.com/purview/ocr-cost-estimator#limitations."
     },
     {
-      "n": 58,
+      "n": 62,
       "where": "Cost and licensing: Estimating; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The estimator does not support embedded images in SharePoint and OneDrive.",
+      "claim": "The OCR estimator does not support embedded images in SharePoint and OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
       "quote": "Estimation for embedded images in SharePoint and OneDrive is not supported yet.",
@@ -663,10 +707,10 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 63,
       "where": "Cost and licensing: Estimating",
       "type": "behaviour",
-      "claim": "The estimator does not support images in PDFs in SharePoint and OneDrive.",
+      "claim": "The OCR estimator does not support images in PDFs in SharePoint and OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
       "quote": "Estimation of images in pdf files isn't supported in SharePoint and OneDrive.",
@@ -674,65 +718,54 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 64,
       "where": "Cost and licensing: Estimating; Governance guidance: Before rollout",
       "type": "cost",
-      "claim": "Actual OCR bills for SharePoint and OneDrive may exceed the estimator's projections.",
+      "claim": "Actual SharePoint and OneDrive OCR bills may exceed the estimate because of the estimator's file-type limitations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
-      "quote": "As a result, your actual OCR bill for SharePoint and OneDrive may be higher than estimated, since OCR will run in SharePoint and OneDrive on all supported file types",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Cost and licensing: Not yet published; Open questions",
-      "type": "absence",
-      "claim": "No separate rate or meter line specifically for embedded Office-file images in SharePoint and OneDrive is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview SharePoint OneDrive OCR embedded Office images price meter spending cap limit. Read syntex-pay-as-you-go-services, ocr-learn-about and ocr-overview; found the general OCR rate, not a separate Office-embedded meter line.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Cost and licensing: Not yet published; Governance controls; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft documents no OCR spending cap.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: optical character recognition OCR spending cap budget stop charges Azure Syntex; Microsoft Purview SharePoint OneDrive OCR embedded Office images price meter spending cap limit. Read OCR, pricing, billing and Azure budgets pages; no OCR spending cap found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Cost and licensing: Not yet published",
-      "type": "applicability",
-      "claim": "Azure Cost Management budgets can monitor the Azure subscription used for OCR billing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets",
-      "quote": "Budgets are supported for the following types of Azure account types and scopes: ... Azure role-based access control (Azure RBAC) scopes ... Subscription",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Cost and licensing: Not yet published",
-      "type": "behaviour",
-      "claim": "Azure budgets send notifications when spending thresholds are exceeded.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets",
-      "quote": "Notifications are triggered when the budget thresholds are exceeded.",
+      "quote": "your actual OCR bill for SharePoint and OneDrive may be higher than estimated, since OCR will run in SharePoint and OneDrive on all supported file types",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
+      "where": "Cost and licensing: Not yet published; Open questions",
+      "type": "absence",
+      "claim": "No separate rate or meter line specific to images embedded in Office files in SharePoint and OneDrive is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview OCR spending cap limit budget embedded images Office SharePoint OneDrive price meter'; opened OCR pricing, Purview OCR, SharePoint OCR overview and OCR estimator. Found the general OCR rate, but no Office-embedded SharePoint/OneDrive-specific meter line.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Cost and licensing: Not yet published; Governance controls; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not documented an OCR spending cap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"OCR\" \"spending cap\"' and 'Purview OCR spending cap limit budget embedded images Office SharePoint OneDrive price meter'; opened document processing billing, OCR setup, OCR pricing, Purview OCR and Azure budget tutorial. No OCR spending cap found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
       "where": "Cost and licensing: Not yet published",
       "type": "cost",
-      "claim": "Azure budgets do not stop consumption.",
+      "claim": "Azure Cost Management budgets can monitor the billing subscription and send threshold alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets",
+      "quote": "You can configure alerts based on your actual cost or forecasted cost ... Notifications are triggered when the budget thresholds are exceeded.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Cost and licensing: Not yet published",
+      "type": "cost",
+      "claim": "Azure Cost Management budgets do not stop consumption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets",
       "quote": "Resources aren't affected, and your consumption isn't stopped.",
@@ -740,10 +773,10 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 69,
       "where": "Scope: Who and what",
       "type": "behaviour",
-      "claim": "SharePoint and OneDrive support BMP, PNG, JPEG, GIF, TIFF, HEIC and many raw camera image formats.",
+      "claim": "SharePoint and OneDrive OCR support BMP, PNG, JPEG, GIF, TIFF, HEIC and numerous raw camera image formats.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ocr-learn-about",
       "quote": "BMP, PNG, JPEG, JPG, JFIF, ARW, CR2, CRW, ERF, GIF, MEF, MRW, NEF, NRW, ORF, PEF, RAW, RW2, RW1, SR2, TIF, TIFF, HEIC, HEIF",
@@ -751,7 +784,7 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 70,
       "where": "Scope: Who and what",
       "type": "behaviour",
       "claim": "OCR supports more than 150 languages.",
@@ -762,10 +795,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 71,
       "where": "front matter: licensing.notes; Scope: Clouds; Open questions",
       "type": "availability",
-      "claim": "The licensing page says GCC organisations cannot yet use pay-as-you-go licensing or services that require it.",
+      "claim": "The licensing page says pay-as-you-go and services requiring it are not yet available for GCC organizations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-licensing",
       "quote": "For Government Community Cloud (GCC) organizations, pay-as-you-go licensing-and the services that require pay-as-you-go licensing-aren't yet available.",
@@ -773,21 +806,21 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 72,
       "where": "Open questions: government-cloud billing",
       "type": "absence",
-      "claim": "The cited document processing licensing page says nothing specifically about GCC High or DoD billing.",
+      "claim": "The document processing licensing page does not separately state availability for GCC High or DoD.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: GCC High and DoD in the fully read syntex-licensing page. Its government-cloud note names GCC only; neither GCC High nor DoD appears.",
+      "quote": "Searched: 'Purview OCR document processing pay as you go GCC High DoD licensing'; read the full Licensing for document processing for Microsoft 365 page. It names GCC but contains no separate GCC High or DoD statement.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
-      "where": "controls[0].ui; Governance controls: table",
+      "n": 73,
+      "where": "controls[0].ui; Governance controls: first row",
       "type": "admin-path",
-      "claim": "Microsoft Purview portal > Settings > Optical character recognition (OCR) reaches the location and group configuration page.",
+      "claim": "Purview OCR settings are reached through Microsoft Purview portal > Settings > Optical character recognition (OCR).",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ocr-learn-about",
       "quote": "Sign in to the Microsoft Purview portal. ... Select Settings. ... Select Optical character recognition (OCR) to enter your OCR configuration settings.",
@@ -795,43 +828,32 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "controls[0].api; Governance controls: table and notes",
+      "n": 74,
+      "where": "controls[0].api; Governance controls: API absence paragraph",
       "type": "absence",
-      "claim": "No PowerShell, Graph or other API is documented for the Purview OCR location and group settings.",
+      "claim": "No PowerShell, Graph or other API for the Purview tenant OCR locations-and-groups settings is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Purview OCR settings PowerShell Microsoft Graph API configure locations groups; Security Compliance PowerShell OCR OpticalCharacterRecognition tenant configuration cmdlet Graph beta. Read OCR setup and returned reference excerpts; no operation for these settings found.",
+      "quote": "Searched: 'Purview OCR settings PowerShell Security Compliance Set Policy optical character recognition Graph API locations groups' and '\"OCR\" \"Set-PolicyConfig\"'; read Purview OCR, Set-PolicyConfig reference excerpts and Set-SPOTenant OCR parameters. No Purview OCR settings API found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 72,
-      "where": "controls[0].note; Governance guidance: Before rollout",
+      "n": 75,
+      "where": "controls[1].ui; Governance controls: second row",
       "type": "admin-path",
-      "claim": "The preview cost estimator is accessible from the Purview OCR settings page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
-      "quote": "Select Settings. ... Select Optical character recognition (OCR) ... Under Estimate the cost of an OCR scan for free, select Try for free.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "controls[1].ui; Governance controls: table",
-      "type": "admin-path",
-      "claim": "The printed Microsoft 365 admin center site-selection path reaches Edit on the OCR panel.",
+      "claim": "The printed Microsoft 365 admin center site-selection path correctly reaches Edit on the OCR panel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/ocr",
       "quote": "On the Optical character recognition panel, under Select the SharePoint libraries where you would like to enable optical character recognition, select Edit.",
       "severity": "minor",
-      "fix": "Append ' > Enable optical character recognition in Microsoft 365 > Selected sites (up to 100)' to controls[1].ui.path and its rendered table path. The preceding steps are correct but stop before the site-scope setting; that panel also offers All sites and No sites. Source: https://learn.microsoft.com/microsoft-365/documentprocessing/ocr."
+      "fix": "Append ' > Enable optical character recognition in Microsoft 365 > Selected sites (up to 100)' to controls[1].ui.path and the corresponding rendered path. The current path stops early on the correct control panel; the panel also offers All sites and No sites. Source: https://learn.microsoft.com/microsoft-365/documentprocessing/ocr."
     },
     {
-      "n": 74,
-      "where": "controls[1].api; Governance controls: table and notes",
+      "n": 76,
+      "where": "controls[1].api; Governance controls: second row and PowerShell paragraph",
       "type": "command",
-      "claim": "Set-SPOTenant -OpticalCharacterRecognitionSelectedSitesList <String[]> changes the OCR selected-sites list.",
+      "claim": "Set-SPOTenant -OpticalCharacterRecognitionSelectedSitesList <String[]> sets the SharePoint OCR selected-sites list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
       "quote": "This parameter allows administrators to pass a list of SharePoint site URLs to modify the optical character recognition premium feature's selected sites list. ... Type: | String[]",
@@ -839,21 +861,10 @@
       "fix": null
     },
     {
-      "n": 75,
-      "where": "controls[1].note; Governance controls: notes",
-      "type": "licensing",
-      "claim": "The OCR selected-sites parameter requires pay-as-you-go billing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-      "quote": "Use of this parameter requires that the tenant has pay-as-you-go billing set up.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "controls[1].note; Governance controls: notes",
+      "n": 77,
+      "where": "controls[1].note; Governance controls: PowerShell paragraph",
       "type": "command",
-      "claim": "The selected-sites parameter can be called only when OCR scope is SelectedSites.",
+      "claim": "The selected-sites-list parameter requires OCR scope SelectedSites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
       "quote": "This parameter can only be called if optical character recognition's scope is set to SelectedSites.",
@@ -861,10 +872,21 @@
       "fix": null
     },
     {
-      "n": 77,
-      "where": "controls[1].note; Governance guidance: Before rollout; Governance controls",
+      "n": 78,
+      "where": "controls[1].note; Governance controls: PowerShell paragraph",
       "type": "command",
-      "claim": "The OCR selected-sites list takes at most 100 site URLs.",
+      "claim": "The selected-sites-list parameter requires pay-as-you-go billing to be configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Use of this parameter requires that the tenant has pay-as-you-go billing set up.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "controls[1].note; Governance controls: PowerShell paragraph",
+      "type": "command",
+      "claim": "The selected-sites-list parameter accepts at most 100 site URLs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
       "quote": "The inputted list of site URLs cannot exceed 100 items.",
@@ -872,10 +894,10 @@
       "fix": null
     },
     {
-      "n": 78,
-      "where": "controls[1].note; Governance controls: notes",
+      "n": 80,
+      "where": "controls[1].note; Governance controls: PowerShell paragraph",
       "type": "command",
-      "claim": "The selected-sites parameter overwrites the existing list by default.",
+      "claim": "The selected-sites-list parameter overwrites the existing list by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
       "quote": "By default this parameter overwrites the existing list with the user input list.",
@@ -883,54 +905,65 @@
       "fix": null
     },
     {
-      "n": 79,
-      "where": "controls[2].ui; Governance controls: table",
-      "type": "admin-path",
-      "claim": "The billing path through Settings > Org settings > Services > Pay-as-you-go services > Billing > Document processing services reaches the Azure subscription selector.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing",
-      "quote": "On the Services tab, select Pay-as-you-go services. ... on the Billing tab, select Document processing services. ... On the Set up billing and turn on services panel, in the Set up billing section, under Azure subscription, select the dropdown",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "controls[2].api; Governance controls: table",
-      "type": "absence",
-      "claim": "No API or PowerShell operation is documented to select the Azure billing subscription for document processing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 document processing pay as you go Azure subscription billing configure API PowerShell; Microsoft Graph SharePoint Syntex billing configure API. Read syntex-azure-billing and pay-as-you-go-setup; no operation for selecting the billing subscription found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 81,
-      "where": "controls[2].note; Governance controls: notes",
-      "type": "behaviour",
-      "claim": "The billing page separately documents disconnecting the Azure subscription, distinct from selecting OCR sites.",
+      "where": "controls[2].ui; Governance controls: third row",
+      "type": "admin-path",
+      "claim": "The printed Microsoft 365 admin center path through Org settings, Services, Pay-as-you-go services and Billing reaches the document processing Azure subscription control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing",
-      "quote": "On the Manage billing panel, under Azure subscription, select Edit billing information. ... Under Manage billing, select Disconnect Azure subscription.",
+      "quote": "select Settings > Org settings. ... On the Services tab, select Pay-as-you-go services. ... on the Billing tab, select Document processing services. ... On the Set up billing and turn on services panel, in the Set up billing section, under Azure subscription, select the dropdown",
       "severity": null,
       "fix": null
     },
     {
       "n": 82,
-      "where": "Governance controls: notes; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Purview OCR selects locations and groups while the Microsoft 365 OCR setting selects SharePoint sites.",
+      "where": "controls[2].api; Governance controls: third row",
+      "type": "absence",
+      "claim": "An API or script operation to link the document processing billing subscription is not documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/ocr",
-      "quote": "The compliance admin can specify which SharePoint sites to include for data loss prevention. If there are different sites specified for the service and data loss prevention, the maximum number of sites will be enabled for OCR.",
+      "source": null,
+      "quote": "Searched: 'site:learn.microsoft.com/graph/api \"Syntex\" billing subscription' and '\"Syntex\" \"billing\" \"PowerShell\" subscription'; read document processing billing, licensing and Microsoft 365 billing setup results. No operation linking the OCR billing subscription found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 83,
-      "where": "Governance controls: notes",
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "default",
+      "claim": "Linking an Azure pay-as-you-go subscription automatically sets up and enables OCR for all SharePoint sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/ocr",
+      "quote": "After an Azure subscription is linked to pay-as-you-go, OCR will be automatically set up and enabled for all SharePoint sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Governance guidance: Before rollout; controls[1]",
       "type": "behaviour",
-      "claim": "If the service and DLP site scopes differ, the maximum number of sites is enabled for OCR.",
+      "claim": "The SharePoint OCR scope options are All sites, Selected sites (up to 100), and No sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/ocr",
+      "quote": "change the setting from All sites to Selected sites (up to 100) or No sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Governance controls: scope paragraph",
+      "type": "applicability",
+      "claim": "The compliance admin can specify SharePoint sites to include for DLP OCR.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/ocr",
+      "quote": "The compliance admin can specify which SharePoint sites to include for data loss prevention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Governance controls: scope paragraph",
+      "type": "behaviour",
+      "claim": "When the service and DLP site selections differ, Microsoft says the maximum number of sites is enabled for OCR.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/ocr",
       "quote": "If there are different sites specified for the service and data loss prevention, the maximum number of sites will be enabled for OCR.",
@@ -938,10 +971,10 @@
       "fix": null
     },
     {
-      "n": 84,
-      "where": "Governance controls: notes",
+      "n": 87,
+      "where": "Governance controls: scope paragraph",
       "type": "cost",
-      "claim": "Specifying sites through both the service and DLP settings does not charge twice for processing.",
+      "claim": "Overlapping service and DLP OCR processing is not charged twice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/ocr",
       "quote": "You won't be charged twice for processing.",
@@ -949,8 +982,41 @@
       "fix": null
     },
     {
-      "n": 85,
-      "where": "controls[1].note; Scope: Roles; Governance guidance: At rollout",
+      "n": 88,
+      "where": "controls[2].note; Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "The billing page documents disconnecting the Azure subscription as a separate operation from choosing OCR sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing",
+      "quote": "On the Manage billing panel, under Azure subscription, select Edit billing information. ... Under Manage billing, select Disconnect Azure subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "controls[0].note; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The preview estimator is accessed from the same Purview OCR settings page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "Select Settings. ... Select Optical character recognition (OCR) ... Under Estimate the cost of an OCR scan for free, select Try for free.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "controls[0]; Scope; Governance guidance: At rollout; Governance controls: scope paragraph",
+      "type": "behaviour",
+      "claim": "Purview OCR settings select scanned locations and groups to include or exclude.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "Select the locations where you want to scan images. ... Select the groups that you want included or excluded from OCR scans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "controls[1].note; Scope: Roles; Governance guidance: At rollout; rationale: impact",
       "type": "role",
       "claim": "Managing SharePoint OCR through the Microsoft 365 admin center requires SharePoint Administrator or Global Administrator.",
       "status": "supported",
@@ -958,32 +1024,10 @@
       "quote": "You must be a SharePoint Administrator or Global Administrator to be able to access the Microsoft 365 admin center and set up the OCR service.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 86,
-      "where": "Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "The SharePoint OCR scope control offers all sites, up to 100 selected sites or no sites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/ocr",
-      "quote": "On the Enable optical character recognition in Microsoft 365 panel, change the setting from All sites to Selected sites (up to 100) or No sites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "controls[0].governs; Scope; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Purview OCR settings let the administrator select scanning locations and include or exclude groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
-      "quote": "Select the locations where you want to scan images. ... Select the groups that you want included or excluded from OCR scans.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-06T03:51:36.909Z",
+    "at": "2026-12-17T23:01:51.837Z",
     "summary": {
       "links": 12,
       "unreachable": 0,
@@ -1126,6 +1170,12 @@
     },
     {
       "date": "2026-11-25",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-06",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "mixed"
-  notes: "Learn lists the commercial, education and frontline user plans that include Places core features; desk booking (Teams Premium bought before 1 April 2026 keeps it until renewal), autorelease and occupancy reports need Teams Room or Teams Shared Space licences; AI room booking needs a Microsoft Copilot licence. No US Government plan is named."
+  notes: "Learn lists the commercial, education and frontline plans that include Places core features. Desk booking and autorelease need Teams Room or Teams Shared Space licences; occupancy reports need Teams Premium bought before 1 April 2026 (until renewal) or Teams Shared Space with 10 licensed desks in the building. AI room booking needs a Microsoft Copilot licence. No US Government plan is named."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["microsoft-places","powershell","licensing","exchange","teams","outlook","admin-controls","gcc"]
 sources:
@@ -112,7 +112,7 @@ controls:
     note: "Part of Microsoft's turn-off procedure; $addLicenses lists service plan f8566154-2a62-48cb-a0ab-d4d25be26e51 under DisabledPlans. Re-added when Teams Premium is assigned."
 confidence: "medium"
 created: "2026-11-26"
-updated: "2026-11-26"
+updated: "2026-12-17"
 roadmapModified: "2026-11-25T00:10:31"
 changes:
   - date: "2026-11-26"
@@ -131,19 +131,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 114 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 113 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-17"
+    note: "Corrected occupancy report licensing: it needs pre-April 2026 Teams Premium or a Teams Shared Space subscription with 10 licensed desks per building, not a licence per room or desk; noted the Single Space room licensing discrepancy."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-17"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 113
-  confirmed: 112
+  claims: 98
+  confirmed: 98
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "d7c0a47f6d608cb796178075ad77dbfc"
+  contradicted: 0
+  attempts: 0
+  hash: "38370a620ba1e701841d59161593397c"
 ---
 
 ## What's changing
@@ -182,7 +186,7 @@ Building experiences, Places finder and analytics require a configured hierarchy
 
 **User licence.** The [License requirements](https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements) page lists Microsoft 365 Business Basic, Standard and Premium; Microsoft 365 or Office 365 E1, E3 and E5; Education A1, A3 and A5; frontline F1 and F3; and Teams Enterprise, Essentials and standalone as the plans whose users can access Places, with core features available to all of them. The list names no US Government (G) plan at the time of writing (November 2026), so which GCC plans will include Places is not yet published.
 
-**Space licences.** Since 1 April 2026, individual desk booking, autorelease and occupancy reports in Places analytics are licensed per space: rooms need a Microsoft Teams Room, Teams Shared Space or Teams Shared Space – Single Space licence; individual desks need Teams Shared Space or Teams Shared Space – Single Space. Customers who purchased Teams Premium before 1 April 2026 can continue using Places premium capabilities until renewal. For each Teams Shared Space licence used for a BYOD room or individual desk, you can acquire three free Single Space licences for three more rooms or desks; licences used for common area phones do not provide that entitlement.
+**Space licences.** Since 1 April 2026, individual desk booking and autorelease are licensed per space: rooms need a Microsoft Teams Room, Teams Shared Space or Teams Shared Space – Single Space licence; individual desks need Teams Shared Space or Teams Shared Space – Single Space. The License requirements page permits Single Space licences for BYOD rooms, but the [desk purchasing guide](https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks) says they are assignable only to desks; confirm this documentation discrepancy before assigning them to rooms. Room, desk-pool and desk occupancy reports require Teams Premium purchased before 1 April 2026 until renewal, or a Microsoft Teams Shared Space subscription and at least 10 qualifying licensed individual desks in the building. Rooms and desks do not each need a licence for occupancy reports. Customers who purchased Teams Premium before 1 April 2026 can continue using Places premium capabilities until renewal. For each Teams Shared Space licence used for a BYOD room or individual desk, you can acquire three free Single Space licences for three more rooms or desks; licences used for common area phones do not provide that entitlement.
 
 **AI features.** Copilot room booking and Quick book need a Microsoft Copilot licence.
 
@@ -241,15 +245,13 @@ To turn Places off for the whole organisation, Microsoft's procedure turns off `
 
 <!-- rationale
 risk: Medium. The Places app is documented as on by default for all users, and when users choose to share their work location, work plans and workplace presence show colleagues their planned and actual work location; the documented tenant settings control app access, building visibility, Places finder and analytics.
-cost: Medium. Individual desk booking, autorelease and occupancy reports use per-space licensing, with a transition until renewal for Teams Premium purchased before 1 April 2026. Microsoft publishes paid Teams Shared Space licensing available in GCC; government user-plan coverage for the planned Places core release is not yet published.
+cost: Medium. Individual desk booking and autorelease use per-space licensing, with a transition until renewal for Teams Premium purchased before 1 April 2026; occupancy reports need that Teams Premium or a Teams Shared Space subscription with 10 licensed desks in the building. Government user-plan coverage for the planned Places core release is not yet published.
 impact: Medium. Users can open the Places app once it reaches the tenant, but Room finder stays the default calendar experience and building features need admin setup, so facilities teams and office-goers notice most.
 -->
 
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] licensing.notes; Cost and licensing: Space licences; rationale: cost / licensing: Occupancy reports require per-space licences on the rooms and individual desks being reported. | Found: When a building meets these requirements, occupancy reports work for all rooms, desk pools, and desks in that building. Rooms and desks don't need their own space license for occupancy reports. | Fix: Remove occupancy reports from the per-space licensing lists in licensing.notes, Cost and licensing and the cost rationale. Replace that requirement with: 'Room, desk-pool and desk occupancy reports require Teams Premium purchased before 1 April 2026 until renewal, or a Microsoft Teams Shared Space subscription and at least 10 qualifying licensed individual desks in the building. Rooms and desks do not each need a licence for occupancy reports.' Use https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements#places-analytics-license-requirements. Leave the individual desk booking and autorelease requirements unchanged. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Space licences / licensing: Teams Shared Space - Single Space licences can cover BYOD rooms, including the three free additional spaces. | Found: MTSS-SS licenses can be used with BYOD rooms or individual desks, but not with common area phones. | Fix: After the room licence sentence add: 'The License requirements page permits Single Space licences for BYOD rooms, but the desk purchasing guide says they are assignable only to desks; confirm this documentation discrepancy before assigning them to rooms.' The disagreeing guide is https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks, which says 'Assignable only to desks; Teams devices will not accept it.' This qualification also covers the later three-additional-rooms entitlement. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
-- [supported, minor] Governance controls: OID-based scoping / applicability: The Set-PlacesSettings reference states that OID-based scoping is supported only for PlacesFinderEnabled. | Found: OID-based scoping is currently supported only for the -PlacesFinderEnabled setting. | Fix: After this sentence add: 'Microsoft's guides disagree: Enable Places analytics gives an OID-scoped SpaceAnalyticsEnabled example, while How to turn off Microsoft Places describes scoping EnablePlacesWebApp and EnableBuildings to specific users; confirm support before using those other scoped settings.' The other pages are https://learn.microsoft.com/microsoft-365/places/enable-places-analytics/enable-places-analytics and https://learn.microsoft.com/microsoft-365/places/powershell/turn-off-places. | Source: https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings
+- [supported, minor] Cost and licensing / licensing: Once the building qualifies, occupancy reports do not require a separate space licence on every room or desk. | Found: When a building meets these requirements, occupancy reports work for all rooms, desk pools, and desks in that building. Rooms and desks don't need their own space license for occupancy reports. | Fix: After this sentence add: "The desk purchasing guide instead says each desk needs one licence to unlock reservation, auto-release/check-in and analytics; confirm that documentation discrepancy before buying licences solely for analytics." Cite https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
+- [supported, minor] Governance controls / applicability: The Set-PlacesSettings reference states that OID scoping is supported only for PlacesFinderEnabled. | Found: OID-based scoping is currently supported only for the -PlacesFinderEnabled setting. | Fix: After this sentence add: "The Enable Places analytics guide nevertheless documents OID-scoped SpaceAnalyticsEnabled, so Microsoft's pages disagree about analytics group scoping." Cite https://learn.microsoft.com/microsoft-365/places/enable-places-analytics/enable-places-analytics. | Source: https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings
 -->

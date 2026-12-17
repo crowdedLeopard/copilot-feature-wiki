@@ -110,15 +110,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -219,8 +221,8 @@ cost: Low. The roadmap item places Agent Mode in Microsoft 365 subscriptions wit
 impact: Medium. Excel users who open Copilot, typically finance and analyst roles, see a new way to have Copilot change their workbooks; users who never open the Copilot pane notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: Group Policy platform / applicability: The Group Policy route in the table is the management route for Office on Windows. | Found: To configure these privacy controls for your users that are using Office on Windows devices in your organization, you can use Group Policy or Cloud Policy. | Fix: Add https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls to sources with the title 'Privacy controls available for Office products' for the statement that the Group Policy route is for Windows. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls
+- [supported, minor] Governance controls: Group Policy platform / applicability: The Group Policy route in the table is for Office on Windows. | Found: To configure these privacy controls for your users that are using Office on Windows devices in your organization, you can use Group Policy or Cloud Policy. | Fix: Add https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls to sources with the title 'Privacy controls available for Office products' for the Windows qualification. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls
 -->
