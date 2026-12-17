@@ -119,15 +119,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
-  confirmed: 96
+  claims: 93
+  confirmed: 92
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -238,9 +240,9 @@ cost: Variable. Learn says Work IQ API use is paid through a usage-based model t
 impact: Low. Developers and the administrators who enable Work IQ and billing notice it first; end users meet it only through apps that developers build.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Change & support / record: Both roadmap target months have passed, described relative to today (22 November 2026). | Found: "targetDate": "July CY2026", "previewDate": "June CY2026", "status": "In development" | Fix: Replace 'Both target months are earlier than today (22 November 2026)' with 'Both target months have passed as of 11 December 2026'. The target comparison remains correct, but the stated date for today is outdated.
+- [supported, minor] What's changing; Risk assessment: Change & support / record: Both roadmap target months have passed, described relative to today (22 November 2026). | Found: "targetDate": "July CY2026", "previewDate": "June CY2026", "status": "In development" | Fix: Replace 'Both target months are earlier than today (22 November 2026)' with 'Both target months have passed as of 17 December 2026'. The target comparison is correct, but the stated date for today is outdated.
 - [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every monitoring control the governance checklist tells readers to review has a corresponding controls-table row. | Found: Review the Consumption view in Cost management by spending policy, user, group, agent or service ... Table rows cover spending limits, Work IQ enablement and app consent, not the Consumption view. | Fix: Remove the checklist bullet 'Review the Consumption view in Cost management by spending policy, user, group, agent or service to see what Work IQ API calls cost.' It names a monitoring control absent from the table; do not add a row as part of this correction.
 -->

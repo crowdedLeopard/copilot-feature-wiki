@@ -194,17 +194,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 122 statements not yet confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 115 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-12"
+  status: "held"
+  date: "2026-12-17"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 110
-  confirmed: 110
+  claims: 115
+  confirmed: 114
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "32b847ce94770ba37356a2538465707e"
 ---
 
@@ -299,8 +301,11 @@ Microsoft publishes a Work IQ Tool API rate of 0.1 Copilot Credits per API call;
 - Under which Microsoft Purview audit event names do Work IQ tool invocations appear?
 - Will Work IQ MCP policy gain per-user, per-app or per-agent scope? Microsoft says more granular controls might be added later.
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[8].ui / admin-path: The Copilot Studio workload selector is at agent > Build > Tools > Work IQ > Edit tool > Sources. | Found: On the Build tab, under Plugins, select Work IQ. ... In the Edit tool dialog ... Under Sources, select the workloads to use | Fix: Replace controls[8].ui.path and the corresponding rendered table path with "agent > Build > Plugins > Work IQ > Edit tool > Sources". The cited page now names Plugins, not Tools. | Source: https://learn.microsoft.com/microsoft-copilot-studio/use-work-iq
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[5].note; controls[6].note; What it is; Why it matters; Risks and limits / availability: Business Applications in Work IQ is described throughout as preview. | Found: ## Dataverse intelligence (preview) | Fix: Replace the blanket Business Applications preview labels with: "Access to Business Applications through Work IQ MCP and Microsoft Copilot Studio is generally available; access through Cowork is public preview. The older Power Platform Features reference still labels Dataverse intelligence (Work IQ) as preview." Add https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq to sources. That page explicitly states the GA/preview distinction; the cited older Features reference disagrees. | Source: https://learn.microsoft.com/power-platform/admin/settings-features
+- [supported, minor] What it is; Why it matters; Risks and limits; controls[5].note; controls[6].note / availability: Business Applications in Work IQ and its environment setting are described with blanket preview labels. | Found: Dataverse intelligence (preview) | Fix: Replace the blanket preview labels with: "Access to Business Applications through Work IQ MCP and Microsoft Copilot Studio is generally available; access through Cowork is public preview. The older Power Platform Features reference still labels Dataverse intelligence (Work IQ) as preview." Cite https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq, which explicitly gives that GA/preview distinction. | Source: https://learn.microsoft.com/power-platform/admin/settings-features
+- [supported, minor] controls[3].note; Governance controls: Roles / role: The Foundry guide describes tenant-wide consent as a one-time tenant operation requiring Global Administrator. | Found: Granting tenant-wide admin consent is a one-time tenant operation that requires the Global Administrator role in Microsoft Entra ID. | Fix: Replace the unqualified consent-role statement with: "The Foundry guide specifies Global Administrator for one-time tenant-wide consent; Microsoft's Work IQ guide for Claude also names an authorized administrator such as Cloud Application Administrator." Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/claude, whose prerequisites explicitly name that alternative role. | Source: https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq
 -->

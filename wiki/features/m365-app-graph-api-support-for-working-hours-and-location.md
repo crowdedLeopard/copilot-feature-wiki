@@ -119,15 +119,17 @@ changes:
     note: "Corrected the eligible-plan list in the licensing notes to match the Places licence page; noted that the Get setting and List recurrences pages list application permissions as not supported; moved the admin-consent advice out of the checklist."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-03"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
   contradicted: 0
   attempts: 0

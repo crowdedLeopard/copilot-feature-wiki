@@ -3,7 +3,7 @@
   "roadmapId": 570670,
   "title": "Work IQ: federated connectors for governed access to more data sources",
   "status": "verified-with-gaps",
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "version": 9,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 65,
-    "confirmed": 65,
+    "claims": 71,
+    "confirmed": 71,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: the roadmap facts, licensing, default connector participation and governance controls are supported. The connector staging path needs a minor completion to show the Users or Groups choice; the updated User access documentation still supports the published path.",
+  "summary": "The roadmap facts, default connector participation, licensing and governance controls are supported by the current Microsoft documentation. The staging path needs a minor completion to show the Users or Groups choice; no blocking findings were found.",
   "claims": [
     {
       "n": 1,
@@ -81,20 +81,9 @@
     },
     {
       "n": 6,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The roadmap release phases are General Availability and Preview.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "front matter: clouds; Scope; Open questions",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the cloud listed in the roadmap.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -102,10 +91,21 @@
       "fix": null
     },
     {
+      "n": 7,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 8,
       "where": "front matter: platforms; Scope",
       "type": "record",
-      "claim": "Developer is the platform listed in the roadmap.",
+      "claim": "The roadmap lists the Developer platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Developer\"]",
@@ -114,6 +114,17 @@
     },
     {
       "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on December 4, 2026 at 23:15:40.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-04T23:15:40\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "front matter: defaultState; What's changing",
       "type": "default",
       "claim": "Connector access through Work IQ is enabled by default.",
@@ -124,24 +135,13 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Work IQ must be enabled for the organisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-in-work-iq-apis",
-      "quote": "Prerequisites\n- Enable Work IQ for your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 11,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Connectors participate when available to the signed-in user.",
+      "claim": "Configured Copilot Connectors automatically participate in Work IQ APIs when available to the signed-in user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-in-work-iq-apis",
-      "quote": "Copilot Connectors, both synced and federated, participate in Work IQ APIs when they're available to the signed-in user",
+      "quote": "Copilot Connectors configured in Microsoft 365 Copilot automatically participate in Work IQ APIs.",
       "severity": null,
       "fix": null
     },
@@ -149,18 +149,84 @@
       "n": 12,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Participating connectors must be connected by that user in Microsoft 365 Copilot Chat.",
+      "claim": "Participation requires the user to have connected the connector as a data source in Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-in-work-iq-apis",
-      "quote": "connected by that user as data sources in Microsoft 365 Copilot Chat. No additional user setup for Work IQ is required.",
+      "quote": "Copilot Connectors, both synced and federated, participate in Work IQ APIs when they're available to the signed-in user and connected by that user as data sources in Microsoft 365 Copilot Chat.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Federated connectors use Model Context Protocol to fetch external data in real time.",
+      "claim": "Work IQ must be enabled for the organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-in-work-iq-apis",
+      "quote": "Prerequisites\n- Enable Work IQ for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "Data sensitivity requirements may limit connector participation in Work IQ.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-in-work-iq-apis",
+      "quote": "Connector participation might be limited by data sensitivity requirements or partner agreements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "Partner agreements may limit connector participation in Work IQ.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-in-work-iq-apis",
+      "quote": "Connector participation might be limited by data sensitivity requirements or partner agreements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Connected enterprise sources participate in Work IQ Copilot tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "Connected enterprise sources participate in Work IQ Copilot, entity, and schema tools.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Connected enterprise sources participate in Work IQ entity tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "Connected enterprise sources participate in Work IQ Copilot, entity, and schema tools.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Connected enterprise sources participate in Work IQ schema tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "Connected enterprise sources participate in Work IQ Copilot, entity, and schema tools.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Federated connectors use Model Context Protocol to fetch data in real time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
       "quote": "Use Model Context Protocol (MCP) to fetch data in real time.",
@@ -168,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Risk assessment: Security & identity; rationale: risk",
+      "n": 20,
+      "where": "What's changing; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Federated connectors use the user's identity.",
+      "claim": "Federated connectors access source data using the user's identity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
       "quote": "Access data using the user's identity and permissions.",
@@ -179,18 +245,18 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; Risk assessment: Security & identity; rationale: risk",
+      "n": 21,
+      "where": "What's changing; Why it matters; Risk assessment",
       "type": "behaviour",
-      "claim": "Federated connector access is limited by the user's permissions in the source system.",
+      "claim": "The source system enforces the user's permissions for federated connector access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "The authenticated user's identity and permissions in the source system govern tool access.",
+      "quote": "The source system enforces all permissions. Users can only access content they're authorized to view and make changes they're authorized to make in the original data source.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Federated connectors do not index external data into Microsoft 365.",
@@ -201,62 +267,7 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Governance controls",
-      "type": "behaviour",
-      "claim": "Admins manage federated connectors in the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "Are managed and governed by admins in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Connected enterprise sources participate in Work IQ Copilot, entity and schema tools.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
-      "quote": "Connected enterprise sources participate in Work IQ Copilot, entity, and schema tools.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Copilot Connectors configured in Microsoft 365 Copilot automatically participate in Work IQ APIs, subject to the stated exceptions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-in-work-iq-apis",
-      "quote": "Copilot Connectors configured in Microsoft 365 Copilot automatically participate in Work IQ APIs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "Data sensitivity requirements can limit connector participation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-in-work-iq-apis",
-      "quote": "Not every Copilot Connector configured in Microsoft 365 Copilot is available through Work IQ. Connector participation might be limited by data sensitivity requirements or partner agreements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "Partner agreements can limit connector participation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-in-work-iq-apis",
-      "quote": "Connector participation might be limited by data sensitivity requirements or partner agreements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
+      "n": 23,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Federated connectors do not copy source data into Microsoft 365.",
@@ -267,21 +278,21 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Why it matters",
+      "n": 24,
+      "where": "What's changing; Governance guidance",
       "type": "behaviour",
-      "claim": "The source system enforces permissions.",
+      "claim": "Administrators manage federated connectors in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "The source system enforces all permissions.",
+      "quote": "Are managed and governed by admins in the Microsoft 365 admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
+      "n": 25,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Live connector results are used in conversation responses.",
+      "claim": "Live connector results are retrieved into Copilot responses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
       "quote": "Copilot selects relevant connector tools at runtime and uses the live results returned by the source to respond in the conversation.",
@@ -289,21 +300,54 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 26,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "behaviour",
-      "claim": "Where a connector provides the tools, Copilot can create, update or delete source data with user approval.",
+      "claim": "Copilot can create source-system data where a connector provides the tools.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "Can read data and, where a connector provides the tools, create, update, or delete data with the user's approval.",
+      "quote": "Where a connector provides the tools, Copilot can also create, update, or delete data in the connected system on the user's behalf.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 27,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot can update source-system data where a connector provides the tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "Where a connector provides the tools, Copilot can also create, update, or delete data in the connected system on the user's behalf.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot can delete source-system data where a connector provides the tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "Where a connector provides the tools, Copilot can also create, update, or delete data in the connected system on the user's behalf.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Autonomy & actions; Governance controls",
+      "type": "behaviour",
+      "claim": "Connector tools that modify data initially require the user's approval in Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "Tools that create, update, or delete data initially require the user's explicit approval.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "Risk assessment: Autonomy & actions",
       "type": "default",
-      "claim": "New write tools default to Needs approval.",
+      "claim": "New write-capable connector tools default to Needs approval.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
       "quote": "If a connector publisher adds a new write-capable tool or changes an existing one, the tool is set to Needs approval by default.",
@@ -311,7 +355,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 31,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Federated connectors remain read-only in the Researcher agent.",
@@ -322,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 32,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The general connectors overview still describes federated connectors as read-only, unlike the federated connectors overview.",
+      "claim": "The general Copilot connectors overview still describes federated connectors as read-only, unlike the federated overview's write-action documentation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
       "quote": "Federated connectors are read-only; they can search and fetch content but can't write data back.",
@@ -333,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 33,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "MCP server firewalls may need static egress IP allow-listing.",
+      "claim": "MCP server firewalls may need to allow Microsoft's static egress IP addresses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
       "quote": "If your MCP server restricts incoming traffic by source IP address, configure its firewall to allow the static egress IP addresses used by Microsoft 365 Copilot.",
@@ -344,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 34,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Federated connector querying requires a Microsoft 365 Copilot add-on licence or Microsoft 365 E7.",
+      "claim": "Federated Copilot connectors require a Microsoft 365 Copilot add-on license or Microsoft 365 E7 for users querying the source.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Federated Copilot connectors are available only to tenants and users with a Microsoft 365 Copilot add-on license (or Microsoft 365 E7).",
@@ -355,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 35,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Work IQ API access is independent of Microsoft 365 Copilot licensing.",
@@ -366,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "front matter: licensing.model; Cost and licensing",
+      "n": 36,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The Work IQ API licensing model is consumption through usage-based billing.",
+      "claim": "Work IQ API access uses a consumption-based licensing model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
       "quote": "You pay for use of the Work IQ API through a usage-based model that uses Copilot Credits.",
@@ -377,21 +421,21 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 37,
       "where": "front matter: cost; licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Work IQ API usage consumes Copilot Credits, supporting the variable cost rating.",
+      "claim": "Work IQ API usage consumes Copilot Credits, making cost variable.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
-      "quote": "Work IQ cost is variable based on usage and can be managed in the Microsoft 365 admin center.\nWork IQ API usage consumes Copilot Credits shared with other eligible services.",
+      "quote": "Work IQ cost is variable based on usage and can be managed in the Microsoft 365 admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 38,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Work IQ API Copilot Credits are shared with other eligible services.",
+      "claim": "Work IQ API usage draws on Copilot Credits shared with other eligible services.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
       "quote": "Work IQ API usage consumes Copilot Credits shared with other eligible services.",
@@ -399,21 +443,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Work IQ API access through A2A, REST or MCP does not use connector licensing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq",
-      "quote": "Work IQ API through A2A, REST, or MCP | Usage-based billing | Enable billing with Copilot Credits. This path doesn't use connector licensing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
+      "n": 39,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Connector-backed Microsoft 365 tools have connector-specific licensing requirements to check.",
+      "claim": "Connector-backed Microsoft 365 tools have connector-specific licensing requirements that must be checked separately.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq",
       "quote": "Connector-backed Microsoft 365 tools | Connector licensing | Confirm the selected connector's prerequisites. A connector can require a Microsoft 365 Copilot license for each calling user.",
@@ -421,21 +454,32 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 40,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The preview Foundry page distinguishes Work IQ API access through A2A, REST or MCP from connector licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq",
+      "quote": "Work IQ API through A2A, REST, or MCP | Usage-based billing | Enable billing with Copilot Credits. This path doesn't use connector licensing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Connector enable, disable and staging controls are reached through Copilot > Connectors > Your connections > connector > Enable / Disable / Staged rollout.",
+      "claim": "Individual connector controls are under Microsoft 365 admin center > Copilot > Connectors > Your connections > connector > Enable / Disable / Staged rollout.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
       "quote": "Staged rollout | Copilot > Connectors > Your connections > Staged rollout | Which users or groups get an individual connector, within the User access population.",
       "severity": "minor",
-      "fix": "Keep the Enable / Disable route. Complete the staging route as 'Copilot > Connectors > Your connections > connector > Staged rollout > Users / Groups'; https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors#stage-the-rollout states: select your connector, select Staged rollout, then choose Users or Groups."
+      "fix": "Keep the Enable / Disable route. Complete the staging route as 'Copilot > Connectors > Your connections > connector > Staged rollout > Users / Groups', following https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors#stage-the-rollout: select the connector, select Staged rollout, then choose Users or Groups."
     },
     {
-      "n": 38,
-      "where": "controls[0].api; Governance controls table and prose",
+      "n": 42,
+      "where": "controls[0].api; Governance controls",
       "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package.",
+      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a package to prevent its usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Block a Copilot package to prevent its usage.\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
@@ -443,41 +487,8 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[0].note; Governance controls table and prose",
-      "type": "licensing",
-      "claim": "The Package Management block and unblock API requires a Microsoft Agent 365 licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-unblock",
-      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[0].note; Governance controls table and prose",
-      "type": "command",
-      "claim": "The block and unblock calls require delegated CopilotPackages.ReadWrite.All.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[0].note; Governance controls prose",
-      "type": "behaviour",
-      "claim": "These Package Management APIs are beta and unsupported for production applications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Governance controls prose",
+      "n": 43,
+      "where": "Governance controls: Package Management API paragraph",
       "type": "command",
       "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/unblock allows package usage.",
       "status": "supported",
@@ -487,21 +498,43 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Governance controls prose",
-      "type": "behaviour",
-      "claim": "Block has the same effect as Disable for a federated connector.",
+      "n": 44,
+      "where": "controls[0].note; Governance controls",
+      "type": "licensing",
+      "claim": "The Package Management block and unblock APIs require a Microsoft Agent 365 license.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors",
-      "quote": "Block (Agents > Tools) | Same as Disable.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[0].note; Governance controls table and prose",
+      "n": 45,
+      "where": "controls[0].note; Governance controls",
       "type": "command",
-      "claim": "The listed block and unblock calls do not configure staged rollout.",
+      "claim": "Block and unblock require delegated CopilotPackages.ReadWrite.All permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].note; Governance controls",
+      "type": "availability",
+      "claim": "The package calls are beta APIs and are not supported in production applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "The block and unblock calls do not configure staged rollout.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Block a Copilot package to prevent its usage.\nRequest body\nDon't supply a request body for this method.",
@@ -509,10 +542,32 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 48,
+      "where": "Governance controls: Package Management API paragraph",
+      "type": "behaviour",
+      "claim": "Blocking a federated connector has the same effect as disabling it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors",
+      "quote": "Block (Agents > Tools) | Same as Disable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance; controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Existing Microsoft 365 admin-center allow and block controls also govern connectors accessed through Work IQ APIs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "Existing administrator controls in the Microsoft 365 admin center to allow or block Copilot Connectors also apply when Connectors are accessed through Work IQ APIs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Publisher-type connector access is controlled at Microsoft 365 admin center > Agents > Settings > Agent and plugin access.",
+      "claim": "Publisher-type connector access is controlled under Microsoft 365 admin center > Agents > Settings > Agent and plugin access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview#admin-experience-and-controls",
       "quote": "Turn off connectors in bulk by publisher type in Agents > Settings > Agent and plugin access, then turn on specific connectors from Your connections.",
@@ -520,54 +575,10 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[1].api; Governance controls table and prose",
+      "n": 51,
+      "where": "controls[1].api; controls[1].note; Governance controls",
       "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors with mode applyOnce can apply publisher-type configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "applies a desired-state baseline once in applyOnce mode.\nPOST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[1].note; Governance controls table and prose",
-      "type": "command",
-      "claim": "The microsoft.agent.allowedagenttypes resource uses valueObject booleans areMicrosoftAppsAllowed, areTenantScopedAppsAllowed and areISVAppsAllowed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "\"resourceType\": \"microsoft.agent.allowedagenttypes\",\n\"resourceVersion\": 1,\n\"properties\": {\n\"valueObject\": {\n\"areMicrosoftAppsAllowed\": true,\n\"areTenantScopedAppsAllowed\": true,\n\"areISVAppsAllowed\": false,",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[1].note; controls[2].note; Governance controls table and prose",
-      "type": "role",
-      "claim": "AI Administrator is the required least-privileged signed-in user role for these Agent applyOnce resources.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "AI Administrator is the least-privileged role for the signed-in user for remediation and applyOnce; don't assign that user-role requirement to the service principal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "User access is configured at Microsoft 365 admin center > Agents > Settings > User access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "Select Agents > Settings > User access to manage your organization's agents and plugins.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[2].api; Governance controls table and prose",
-      "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors with mode applyOnce can apply User access configuration.",
+      "claim": "The beta POST /admin/configurationManagement/configurationMonitors operation applies publisher-type settings when mode is applyOnce.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
       "quote": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors\nAn active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive.",
@@ -575,21 +586,98 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[2].note; Governance controls table and prose",
+      "n": 52,
+      "where": "controls[1].note; Governance controls",
       "type": "command",
-      "claim": "The microsoft.agent.useraccess resource uses valueObject.userAssignmentCategory with everyone or noOne.",
+      "claim": "The preview publisher-type applyOnce resource is microsoft.agent.allowedagenttypes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "\"resourceType\": \"microsoft.agent.useraccess\",\n\"resourceVersion\": 1,\n\"properties\": {\n\"valueObject\": {\n\"userAssignmentCategory\": \"everyone\"",
+      "quote": "These resources also support remediation and applyOnce.\n\"resourceType\": \"microsoft.agent.allowedagenttypes\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[2].note; Governance controls table and prose",
+      "n": 53,
+      "where": "controls[1].note",
       "type": "command",
-      "claim": "The documented User access automation schema does not offer specific-group assignment.",
+      "claim": "The allowedagenttypes valueObject uses areMicrosoftAppsAllowed to control Microsoft-built agents and plugins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "areMicrosoftAppsAllowed | Write | Boolean | Indicates whether apps, agents, and plugins built by Microsoft are allowed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "The allowedagenttypes valueObject uses areTenantScopedAppsAllowed to control organization-built agents and plugins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "areTenantScopedAppsAllowed | Write | Boolean | Indicates whether apps, agents, and plugins built by the organization are allowed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "The allowedagenttypes valueObject uses areISVAppsAllowed to control external-publisher agents and plugins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "areISVAppsAllowed | Write | Boolean | Indicates whether apps, agents, and plugins built by external publishers are allowed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].note; controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "The signed-in user needs the AI Administrator role for Agent-resource applyOnce operations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "AI Administrator is the least-privileged role for the signed-in user for remediation and applyOnce; don't assign that user-role requirement to the service principal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Which users may use connectors is controlled under Microsoft 365 admin center > Agents > Settings > User access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+      "quote": "Plugins include tools, MCP servers, connectors, skills, and other AI artifacts.\nSelect Agents > Settings > User access to manage your organization's agents and plugins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[2].api; controls[2].note; Governance controls",
+      "type": "command",
+      "claim": "The beta POST /admin/configurationManagement/configurationMonitors operation applies User access settings when mode is applyOnce.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors\nmode | monitorMode | The monitor mode. The possible values are: monitorOnly, applyOnce, unknownFutureValue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[2].note; Governance controls",
+      "type": "command",
+      "claim": "The preview User access applyOnce resource is microsoft.agent.useraccess.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "These resources also support remediation and applyOnce.\n\"resourceType\": \"microsoft.agent.useraccess\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[2].note; Governance controls",
+      "type": "command",
+      "claim": "The User access valueObject documents userAssignmentCategory values everyone and noOne, not specific-group assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
       "quote": "userAssignmentCategory | Write | String | Specifies whether all users or no users can access agents and plugins. | everyone, noOne",
@@ -597,43 +685,32 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Governance controls prose",
+      "n": 61,
+      "where": "Governance controls: Tenant Configuration Management paragraph",
       "type": "command",
-      "claim": "The calling application needs delegated ConfigurationMonitoring.ReadWrite.All for applyOnce.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "Creating an applyOnce monitor supports delegated permissions only. In addition to the calling app's delegated ConfigurationMonitoring.ReadWrite.All permission",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Governance controls prose",
-      "type": "command",
-      "claim": "The TCM service principal needs delegated CopilotPolicySettings.ReadWrite for the Agent resources.",
+      "claim": "The calling app needs delegated ConfigurationMonitoring.ReadWrite.All for applyOnce.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
-      "quote": "microsoft.agent.allowedagenttypes | CopilotPolicySettings.ReadWrite | AI Administrator",
+      "quote": "These requirements are separate from the calling app's ConfigurationMonitoring.ReadWrite.All delegated permission.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[1].note; controls[2].note; Governance controls table and prose",
-      "type": "behaviour",
-      "claim": "TCM applyOnce support for these Agent resources is preview.",
+      "n": 62,
+      "where": "Governance controls: Tenant Configuration Management paragraph",
+      "type": "command",
+      "claim": "The TCM service principal needs delegated CopilotPolicySettings.ReadWrite for Agent-resource applyOnce.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
-      "quote": "Tenant Configuration Management (TCM) drift remediation and applyOnce monitors change workload configuration on behalf of the signed-in administrator. These capabilities are available in preview through Microsoft Graph beta.",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "For remediation and applyOnce, grant it the CopilotPolicySettings.ReadWrite delegated permission.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 63,
       "where": "controls[3].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Work IQ MCP policy is reached at Microsoft 365 admin center > Agents > Tools > Work IQ MCP > Policy.",
+      "claim": "Work IQ MCP tenant policy is reached through Microsoft 365 admin center > Agents > Tools > Work IQ MCP > Policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp#open-policy-settings-in-the-microsoft-365-admin-center",
       "quote": "In the left navigation, select Agents > Tools.\nIn the tools registry, select Work IQ MCP.\nOn the Work IQ MCP details pane, select the Policy tab when it's available.",
@@ -641,32 +718,21 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 64,
       "where": "controls[3].api; Governance controls table",
       "type": "absence",
-      "claim": "An automation call for the Work IQ MCP tenant policy switch is not yet documented.",
+      "claim": "Microsoft has not documented an API for the Work IQ MCP tenant policy toggle.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Work IQ MCP tenant policy configure API Graph enable disable connector participation policy settings. Opened policy-governance-mcp and utcm-agent-resources; read Work IQ tool-reference search excerpts. No policy-setting operation.",
+      "quote": "Searched: Work IQ MCP tenant policy enable disable Graph API policy settings automation; \"Work IQ MCP\" \"policy\" \"PowerShell\". Read policy-governance-mcp, Package Management overview and TCM Agent resources; no operation for this toggle found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
-      "where": "controls[3].scope; controls[3].note; Governance controls table",
+      "n": 65,
+      "where": "controls[3].note",
       "type": "applicability",
-      "claim": "Work IQ MCP policy on/off control is tenant-wide.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "In the initial release, Work IQ MCP provides tenant-level policy control. In the Microsoft 365 admin center, tenant administrators can turn Work IQ MCP policy on or off for the tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[3].note; Governance controls table",
-      "type": "applicability",
-      "claim": "Tenant policy can explicitly enable or disable connector participation in Work IQ paths.",
+      "claim": "Tenant policies can explicitly enable or disable connector participation in Work IQ paths.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-in-work-iq-apis",
       "quote": "Administrators can explicitly enable or disable connector participation in Work IQ paths through tenant-level policies.",
@@ -674,8 +740,8 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[3].note; Governance controls table",
+      "n": 66,
+      "where": "controls[3].note",
       "type": "availability",
       "claim": "The Work IQ MCP Policy tab is shown when available.",
       "status": "supported",
@@ -685,8 +751,8 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[3].note; Governance controls table",
+      "n": 67,
+      "where": "controls[3].note",
       "type": "behaviour",
       "claim": "Work IQ MCP policy changes can take up to 24 hours to apply.",
       "status": "supported",
@@ -696,59 +762,59 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[0].note; Governance guidance: At rollout; Governance controls prose",
+      "n": 68,
+      "where": "controls[3].scope; controls[3].governs",
       "type": "applicability",
-      "claim": "Existing Microsoft 365 admin-center connector allow and block controls apply through Work IQ APIs.",
+      "claim": "The Work IQ MCP policy on/off control applies tenant-wide.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
-      "quote": "Existing administrator controls in the Microsoft 365 admin center to allow or block Copilot Connectors also apply when Connectors are accessed through Work IQ APIs.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
+      "quote": "In the initial release, Work IQ MCP provides tenant-level policy control. In the Microsoft 365 admin center, tenant administrators can turn Work IQ MCP policy on or off for the tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Governance controls prose",
+      "n": 69,
+      "where": "Governance controls: final paragraph",
       "type": "behaviour",
-      "claim": "Always allow and Allow for conversation apply to individual write tools, not the whole connector.",
+      "claim": "Always allow approval applies to an individual connector tool rather than the whole connector.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "Always allow and Allow for conversation apply to the individual tool, not to the whole connector. Users can decide which tools to allow.",
+      "quote": "Always allow and Allow for conversation apply to the individual tool, not to the whole connector.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Governance controls prose",
+      "n": 70,
+      "where": "Governance controls: final paragraph",
       "type": "behaviour",
-      "claim": "Connector actions can be audited in Microsoft Purview.",
+      "claim": "Allow for conversation approval applies to an individual connector tool rather than the whole connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "Always allow and Allow for conversation apply to the individual tool, not to the whole connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance controls: final paragraph",
+      "type": "applicability",
+      "claim": "Microsoft Purview audit covers federated connector actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
       "quote": "Can read data and, where a connector provides the tools, create, update, or delete data with the user's approval. Admins can audit activity in Microsoft Purview.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[2].governs; Governance controls table",
-      "type": "applicability",
-      "claim": "The User access setting governs which users may use connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "Use User access to control how members of your organization access and install agents and plugins. Plugins include tools, MCP servers, connectors, skills, and other AI artifacts.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-16T19:50:40.900Z",
+    "at": "2026-12-17T06:17:42.978Z",
     "summary": {
       "links": 23,
-      "unreachable": 0,
+      "unreachable": 17,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 4,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -759,8 +825,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-in-work-iq-apis",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
@@ -774,33 +840,33 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-unblock",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
@@ -814,18 +880,18 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/utcm-agent-resources",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
@@ -834,38 +900,38 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview#admin-experience-and-controls",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp#open-policy-settings-in-the-microsoft-365-admin-center",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview#types-of-copilot-connectors",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview#licensing-requirements",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors#manage-the-connector",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -874,7 +940,7 @@
         "side": "ui",
         "governs": "Enabling, disabling or staging a federated connector",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Connectors",
@@ -882,6 +948,9 @@
           "Enable / Disable / Staged rollout"
         ],
         "missing": [
+          "Copilot",
+          "Connectors",
+          "Your connections",
           "Enable / Disable / Staged rollout"
         ]
       },
@@ -899,68 +968,74 @@
         "side": "ui",
         "governs": "Allowing or blocking connectors by publisher type",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview#admin-experience-and-controls",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Agents",
           "Settings",
           "Agent and plugin access"
         ],
-        "missing": []
+        "missing": [
+          "Agents",
+          "Settings",
+          "Agent and plugin access"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Allowing or blocking connectors by publisher type",
         "docs": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-        "reachable": true,
+        "reachable": false,
         "token": "/beta/admin/configurationManagement",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which users may use connectors",
         "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Agents",
           "Settings",
           "User access"
         ],
-        "missing": []
+        "missing": [
+          "Agents",
+          "Settings",
+          "User access"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which users may use connectors",
         "docs": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-        "reachable": true,
+        "reachable": false,
         "token": "/beta/admin/configurationManagement",
-        "found": true
+        "found": false
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Work IQ MCP policy on or off for the tenant",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp#open-policy-settings-in-the-microsoft-365-admin-center",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Agents",
           "Tools",
           "Work IQ MCP"
         ],
-        "missing": []
+        "missing": [
+          "Agents",
+          "Tools",
+          "Work IQ MCP"
+        ]
       }
     ],
     "roadmapDrift": []
   },
   "history": [
-    {
-      "date": "2026-11-16",
-      "status": "verified-with-gaps",
-      "version": 4,
-      "model": "gpt-6.1-sol"
-    },
     {
       "date": "2026-11-19",
       "status": "held",
@@ -1023,6 +1098,12 @@
     },
     {
       "date": "2026-12-12",
+      "status": "verified-with-gaps",
+      "version": 9,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-16",
       "status": "verified-with-gaps",
       "version": 9,
       "model": "gpt-6.1-sol"

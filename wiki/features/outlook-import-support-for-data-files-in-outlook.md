@@ -85,15 +85,17 @@ changes:
     note: "Corrected: Microsoft documents PST import steps and On My Computer storage for legacy Outlook for Mac; the gaps now concern only the option announced in version 16.110. Intune path now includes Create and Basics."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-10"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0

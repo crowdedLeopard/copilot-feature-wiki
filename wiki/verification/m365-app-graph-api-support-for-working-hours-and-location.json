@@ -3,7 +3,7 @@
   "roadmapId": 503315,
   "title": "Microsoft Graph: read and write users' working hours and work location",
   "status": "verified",
-  "date": "2026-12-03",
+  "date": "2026-12-17",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 74,
-    "confirmed": 74,
+    "claims": 72,
+    "confirmed": 72,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing matches the roadmap and the documented licensing, permissions and governance controls. It explicitly flags the disagreement between the Graph permissions reference and individual operation pages rather than presenting app-only writes as supported.",
+  "summary": "The briefing matches the roadmap and the documented controls, permissions and licensing. The updated Places licensing page still includes work plans as a Core feature, and the briefing appropriately flags conflicting documentation about application permissions.",
   "claims": [
     {
       "n": 1,
       "where": "What's changing",
       "type": "record",
-      "claim": "Roadmap item 503315 describes adding Microsoft Graph support to read and write users' Working Hours and Location.",
+      "claim": "The roadmap describes adding Microsoft Graph support to read and write users' Working Hours and Location.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We're adding support in Microsoft Graph to read and write users' Working Hours and Location #MicrosoftPlaces",
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap specifies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -103,9 +103,31 @@
     },
     {
       "n": 8,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft 365 app.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft 365 app\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-02-10T00:15:36.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-10T00:15:36\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "title; summary; What's changing",
       "type": "behaviour",
-      "claim": "Microsoft Graph v1.0 exposes users' work hours and location preferences.",
+      "claim": "Microsoft Graph exposes a user's working hours and location preferences through workHoursAndLocationsSetting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/workhoursandlocationssetting?view=graph-rest-1.0",
       "quote": "Represents a user's working hours and location preferences for modern hybrid work scenarios.",
@@ -113,10 +135,21 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 11,
+      "where": "summary; What's changing",
+      "type": "availability",
+      "claim": "The work hours and locations APIs are documented in Microsoft Graph v1.0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-update?view=graph-rest-1.0",
+      "quote": "PATCH https://graph.microsoft.com/v1.0/me/settings/workHoursAndLocations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Users can set recurring work plans in Outlook and the work hours and location are also reflected in Teams.",
+      "claim": "Users can set recurring work hours and location in Outlook and have that plan reflected in Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-work-location-in-teams",
       "quote": "When a user sets or changes a recurring work plan, their work location and work hours are also set automatically in Teams; changes are reflected in both apps.",
@@ -124,19 +157,19 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 13,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The settings resource documents one property, maxSharedWorkLocationDetails.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/workhoursandlocationssetting?view=graph-rest-1.0",
-      "quote": "{\n  \"maxSharedWorkLocationDetails\": \"String\"\n}",
+      "quote": "The following JSON representation shows the resource type.\n\n```json\n{\n  \"maxSharedWorkLocationDetails\": \"String\"\n}\n```",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; controls[2].governs; Governance controls",
+      "n": 14,
+      "where": "What's changing; controls[2]; Governance controls",
       "type": "applicability",
       "claim": "maxSharedWorkLocationDetails controls the level of work location detail shared with colleagues.",
       "status": "supported",
@@ -146,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 15,
       "where": "What's changing; controls[2].note",
       "type": "behaviour",
       "claim": "The sharing property can be set to none, approximate or specific.",
@@ -157,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Recurrences represent repeating weekly work plans beneath the settings resource.",
+      "claim": "Recurrences represent repeating weekly work plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/workplanrecurrence?view=graph-rest-1.0",
       "quote": "A work plan recurrence allows a user to establish repeating weekly work schedules.",
@@ -168,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Occurrences represent individual work schedule instances.",
+      "claim": "Occurrences represent individual work schedule days or time periods.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/workplanoccurrence?view=graph-rest-1.0",
       "quote": "Represents a specific work schedule instance for a particular day or time period in a user's work plan.",
@@ -179,46 +212,13 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Apps can list a user's recurrences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-list-recurrences?view=graph-rest-1.0",
-      "quote": "Get the recurrences from a user's work plan via the recurrences navigation property.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Apps can create recurrences in a user's work plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-post-recurrences?view=graph-rest-1.0",
-      "quote": "Create a new workPlanRecurrence object in a user's work plan.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Apps can update recurrences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/workplanrecurrence-update?view=graph-rest-1.0",
-      "quote": "Update the properties of a workPlanRecurrence object in a user's work plan.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "occurrencesView reads occurrences within a specified date range.",
+      "claim": "Apps can list recurrences.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-occurrencesview?view=graph-rest-1.0",
-      "quote": "Get work plan occurrences from a user's work plan within a specified date range.",
+      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-list-recurrences?view=graph-rest-1.0",
+      "quote": "Get the [recurrences](resources/workplanrecurrence?view=graph-rest-1.0) from a user's work plan via the **recurrences** navigation property.",
       "severity": null,
       "fix": null
     },
@@ -226,10 +226,10 @@
       "n": 19,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Only time-off occurrences can be created directly.",
+      "claim": "Apps can create recurrences.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-post-occurrences?view=graph-rest-1.0",
-      "quote": "Only time-off occurrences can be created directly. The workLocationType must be set to `timeOff`.",
+      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-post-recurrences?view=graph-rest-1.0",
+      "quote": "Create a new [workPlanRecurrence](resources/workplanrecurrence?view=graph-rest-1.0) object in a user's work plan.",
       "severity": null,
       "fix": null
     },
@@ -237,15 +237,59 @@
       "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Apps can update occurrences.",
+      "claim": "Apps can update recurrences.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/workplanoccurrence-update?view=graph-rest-1.0",
-      "quote": "Update the properties of a workPlanOccurrence object in a user's work plan.",
+      "source": "https://learn.microsoft.com/graph/api/workplanrecurrence-update?view=graph-rest-1.0",
+      "quote": "Update the properties of a [workPlanRecurrence](resources/workplanrecurrence?view=graph-rest-1.0) object in a user's work plan.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Apps can list occurrences within a date range.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-occurrencesview?view=graph-rest-1.0",
+      "quote": "Get [work plan occurrences](resources/workplanoccurrence?view=graph-rest-1.0) from a user's work plan within a specified date range.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Apps can create work plan occurrences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-post-occurrences?view=graph-rest-1.0",
+      "quote": "Create a new [workPlanOccurrence](resources/workplanoccurrence?view=graph-rest-1.0) object in a user's work plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Apps can update work plan occurrences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/workplanoccurrence-update?view=graph-rest-1.0",
+      "quote": "Update the properties of a [workPlanOccurrence](resources/workplanoccurrence?view=graph-rest-1.0) object in a user's work plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Only time-off occurrences can be created directly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-post-occurrences?view=graph-rest-1.0",
+      "quote": "Only time-off occurrences can be created directly. The **workLocationType** must be set to `timeOff`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Other occurrences are generated from recurrences.",
@@ -256,10 +300,65 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; controls[2].note; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "Delegated calls through /users/{id} must use the signed-in user's ID.",
+      "n": 26,
+      "where": "What's changing; Scope: Permissions; controls[2].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "Updating the setting lists delegated Calendars.ReadWrite as least privileged and application permissions as unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-update?view=graph-rest-1.0",
+      "quote": "| Delegated (work or school account) | Calendars.ReadWrite | MailboxSettings.ReadWrite |\n| Delegated (personal Microsoft account) | Not supported. | Not supported. |\n| Application | Not supported. | Not supported. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Scope: Permissions; Governance guidance",
+      "type": "behaviour",
+      "claim": "Creating a recurrence lists delegated Calendars.ReadWrite as least privileged and application permissions as unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-post-recurrences?view=graph-rest-1.0",
+      "quote": "| Delegated (work or school account) | Calendars.ReadWrite | Not available. |\n| Delegated (personal Microsoft account) | Not supported. | Not supported. |\n| Application | Not supported. | Not supported. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Scope: Permissions; Governance guidance",
+      "type": "behaviour",
+      "claim": "Updating a recurrence lists delegated Calendars.ReadWrite as least privileged and application permissions as unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/workplanrecurrence-update?view=graph-rest-1.0",
+      "quote": "| Delegated (work or school account) | Calendars.ReadWrite | Not available. |\n| Delegated (personal Microsoft account) | Not supported. | Not supported. |\n| Application | Not supported. | Not supported. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Scope: Permissions; Governance guidance",
+      "type": "behaviour",
+      "claim": "Creating an occurrence lists delegated Calendars.ReadWrite as least privileged and application permissions as unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-post-occurrences?view=graph-rest-1.0",
+      "quote": "| Delegated (work or school account) | Calendars.ReadWrite | Not available. |\n| Delegated (personal Microsoft account) | Not supported. | Not supported. |\n| Application | Not supported. | Not supported. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Scope: Permissions; Governance guidance",
+      "type": "behaviour",
+      "claim": "Updating an occurrence lists delegated Calendars.ReadWrite as least privileged and application permissions as unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/workplanoccurrence-update?view=graph-rest-1.0",
+      "quote": "| Delegated (work or school account) | Calendars.ReadWrite | Not available. |\n| Delegated (personal Microsoft account) | Not supported. | Not supported. |\n| Application | Not supported. | Not supported. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Delegated calls through /users/{id} must target the signed-in user's own ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-update?view=graph-rest-1.0",
       "quote": "When using delegated permissions with the `/users/{id}` endpoint, the ID must be the signed-in user's ID.",
@@ -267,76 +366,21 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "summary; What's changing; controls[2].note; Scope",
-      "type": "applicability",
-      "claim": "Updating the setting supports delegated Calendars.ReadWrite and does not support application permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-update?view=graph-rest-1.0",
-      "quote": "Delegated (work or school account) | Calendars.ReadWrite | MailboxSettings.ReadWrite\nApplication | Not supported. | Not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "summary; What's changing; Scope; Governance guidance",
-      "type": "applicability",
-      "claim": "Creating a recurrence supports delegated Calendars.ReadWrite and lists application permissions as not supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-post-recurrences?view=graph-rest-1.0",
-      "quote": "Delegated (work or school account) | Calendars.ReadWrite | Not available.\nApplication | Not supported. | Not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "summary; What's changing; Scope; Governance guidance",
-      "type": "applicability",
-      "claim": "Updating a recurrence supports delegated Calendars.ReadWrite and lists application permissions as not supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/workplanrecurrence-update?view=graph-rest-1.0",
-      "quote": "Delegated (work or school account) | Calendars.ReadWrite | Not available.\nApplication | Not supported. | Not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "summary; What's changing; Scope; Governance guidance",
-      "type": "applicability",
-      "claim": "Creating an occurrence supports delegated Calendars.ReadWrite and lists application permissions as not supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-post-occurrences?view=graph-rest-1.0",
-      "quote": "Delegated (work or school account) | Calendars.ReadWrite | Not available.\nApplication | Not supported. | Not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "summary; What's changing; Scope; Governance guidance",
-      "type": "applicability",
-      "claim": "Updating an occurrence supports delegated Calendars.ReadWrite and lists application permissions as not supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/workplanoccurrence-update?view=graph-rest-1.0",
-      "quote": "Delegated (work or school account) | Calendars.ReadWrite | Not available.\nApplication | Not supported. | Not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "summary; What's changing; Why it matters; Scope; Risk assessment",
-      "type": "applicability",
+      "n": 32,
+      "where": "summary; What's changing; Scope: Permissions; Risk assessment: Data exposure",
+      "type": "behaviour",
       "claim": "occurrencesView supports application Calendars.Read.All or Calendars.ReadWrite.All through /users/{id}.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-occurrencesview?view=graph-rest-1.0",
-      "quote": "Application | Calendars.Read.All | Calendars.ReadWrite.All\nNote: Application permissions are supported only when using the `/users/{id}` endpoint.",
+      "quote": "| Application | Calendars.Read.All | Calendars.ReadWrite.All |\n\n> \n> **Note:** Application permissions are supported only when using the `/users/{id}` endpoint.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Risk assessment: Data exposure; Why it matters; rationale: risk",
-      "type": "applicability",
-      "claim": "The permissions reference allows Calendars.Read.All to read all users' settings, recurrences and occurrences without a signed-in user, subject to the operation-page discrepancy the briefing reports.",
+      "n": 33,
+      "where": "summary; Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The permissions reference describes Calendars.Read.All as reading all users' work hours and locations without a signed-in user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/permissions-reference",
       "quote": "Allows the app to read work hours and locations settings, recurrences, and occurrences for all users in the organization, without a signed-in user.",
@@ -344,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance; Open questions",
+      "n": 34,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
       "type": "behaviour",
-      "claim": "The permissions reference describes Calendars.ReadWrite.All as allowing app-only create, update and delete operations for all users, unlike the individual write permission tables.",
+      "claim": "The permissions reference describes Calendars.ReadWrite.All as reading, creating, updating and deleting all users' work hours and locations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/permissions-reference",
       "quote": "Allows the app to read, create, update, and delete work hours and locations settings, recurrences, and occurrences for all users in the organization, without a signed-in user.",
@@ -355,43 +399,32 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 35,
       "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "The Get workHoursAndLocationsSetting operation lists application permissions as not supported.",
+      "type": "behaviour",
+      "claim": "The Get workHoursAndLocationsSetting reference lists application permissions as unsupported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-get?view=graph-rest-1.0",
-      "quote": "Application | Not supported. | Not supported.",
+      "quote": "| Application | Not supported. | Not supported. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 36,
       "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "The List recurrences operation lists application permissions as not supported.",
+      "type": "behaviour",
+      "claim": "The List recurrences reference lists application permissions as unsupported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-list-recurrences?view=graph-rest-1.0",
-      "quote": "Application | Not supported. | Not supported.",
+      "quote": "| Application | Not supported. | Not supported. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "What's changing; Scope",
+      "n": 37,
+      "where": "What's changing; Scope: Clouds",
       "type": "availability",
-      "claim": "The Graph operation references mark the global service as supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-occurrencesview?view=graph-rest-1.0",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ✅ | ✅ | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "The Graph operation references mark US Government L4 as supported.",
+      "claim": "The Graph operation references mark the global service as available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-update?view=graph-rest-1.0",
       "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ✅ | ✅ | ❌ |",
@@ -399,87 +432,87 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "The Graph operation references mark US Government L5 (DOD) as supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-post-recurrences?view=graph-rest-1.0",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ✅ | ✅ | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "The Graph operation references mark China operated by 21Vianet as unsupported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-get?view=graph-rest-1.0",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ✅ | ✅ | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Shared work location details can include building and desk information.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/workhoursandlocationssetting?view=graph-rest-1.0",
-      "quote": "specific | Detailed location information is shared, such as building and desk information.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 38,
-      "where": "Why it matters; Risk assessment; Governance controls; rationale: risk",
-      "type": "role",
-      "claim": "Calendars.Read.All application permission requires admin consent.",
+      "where": "What's changing; Scope: Clouds",
+      "type": "availability",
+      "claim": "The Graph operation references mark US Government L4 as available.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/permissions-reference",
-      "quote": "Calendars.Read.All\nDisplayText | Read all users' work hours and locations | -\nAdminConsentRequired | Yes | -",
+      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-update?view=graph-rest-1.0",
+      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ✅ | ✅ | ❌ |",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "Calendars.ReadWrite.All application permission requires admin consent.",
+      "where": "What's changing; Scope: Clouds",
+      "type": "availability",
+      "claim": "The Graph operation references mark US Government L5 (DOD) as available.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/permissions-reference",
-      "quote": "Calendars.ReadWrite.All\nDisplayText | Read and write all users' work hours and locations | -\nAdminConsentRequired | Yes | -",
+      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-update?view=graph-rest-1.0",
+      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ✅ | ✅ | ❌ |",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Why it matters; Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "Delegated Calendars.Read does not require admin consent.",
+      "where": "What's changing; Scope: Clouds",
+      "type": "availability",
+      "claim": "The Graph operation references mark China operated by 21Vianet as unavailable.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/permissions-reference",
-      "quote": "Calendars.Read\nCategory | Application | Delegated\nAdminConsentRequired | Yes | No",
+      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-update?view=graph-rest-1.0",
+      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ✅ | ✅ | ❌ |",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "Why it matters; Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "Delegated Calendars.ReadWrite does not require admin consent.",
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Detailed work location information can include building and desk information.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/permissions-reference",
-      "quote": "Calendars.ReadWrite\nCategory | Application | Delegated\nAdminConsentRequired | Yes | No",
+      "source": "https://learn.microsoft.com/graph/api/resources/workhoursandlocationssetting?view=graph-rest-1.0",
+      "quote": "| specific | Detailed location information is shared, such as building and desk information. |",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
+      "where": "summary; Why it matters; Risk assessment: Data exposure; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "Calendars.Read.All application permission requires administrator consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/permissions-reference",
+      "quote": "| Description | Allows the app to read work hours and locations settings, recurrences, and occurrences for all users in the organization, without a signed-in user. | - |\n| AdminConsentRequired | Yes | - |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Delegated Calendars.Read does not require administrator consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/permissions-reference",
+      "quote": "| DisplayText | Read calendars in all mailboxes | Read user calendars |\n| Description | Allows the app to read events of all calendars without a signed-in user. | Allows the app to read events in user calendars. |\n| AdminConsentRequired | Yes | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Delegated Calendars.ReadWrite does not require administrator consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/permissions-reference",
+      "quote": "| Description | Allows the app to create, read, update, and delete events of all calendars without a signed-in user. | Allows the app to create, read, update, and delete events in user calendars. |\n| AdminConsentRequired | Yes | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Why it matters",
       "type": "default",
-      "claim": "By default, Entra lets users consent to permissions requested by applications when those permissions do not require administrator consent.",
+      "claim": "By default Microsoft Entra allows users to consent to app permissions that do not require administrator consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
       "quote": "By default, all users are allowed to consent to applications for permissions that don't require administrator consent.",
@@ -487,263 +520,219 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Scope: Permissions; Why it matters",
-      "type": "applicability",
-      "claim": "Delegated Calendars.Read is the least-privileged read permission for occurrences and recurrences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-list-recurrences?view=graph-rest-1.0",
-      "quote": "Permission type | Least privileged permissions | Higher privileged permissions\nDelegated (work or school account) | Calendars.Read | Calendars.ReadWrite",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Scope: Permissions",
-      "type": "applicability",
-      "claim": "Delegated MailboxSettings.Read is the least-privileged permission for reading the setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-get?view=graph-rest-1.0",
-      "quote": "Delegated (work or school account) | MailboxSettings.Read | Calendars.Read, Calendars.ReadWrite, MailboxSettings.ReadWrite",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
+      "n": 46,
       "where": "Risk assessment: Change & support; Scope: Who",
       "type": "availability",
-      "claim": "In Exchange hybrid, work plans require an Exchange Online mailbox and are unavailable to users with an on-premises mailbox.",
+      "claim": "In Exchange hybrid, work plans require an Exchange Online mailbox and are unavailable to users with on-premises mailboxes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "In Exchange hybrid environments, Places features are only available for users with a mailbox managed in Exchange Online. Users with an on-premises mailbox can't access the Places app, Places finder, or other Places features such as work plans.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "front matter: licensing.model; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "Work plans and workplace presence are included Core Places features for users with a supported plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Core features\nThese features are available to all users with one of these plans. Some features need to be explicitly enabled, as described in the Configure Places section of this guide.\n- Work plans and workplace presence",
+      "quote": "Users with an on-premises mailbox can't access the Places app, Places finder, or other Places features such as work plans.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 Business Basic, Standard and Premium are supported user plans.",
+      "where": "front matter: defaultState; rationale: impact",
+      "type": "default",
+      "claim": "The capability is user-opt-in: users or app makers choose to use work plans and these APIs.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Users with one the following plans can access Microsoft Places:\n- Microsoft 365 Business Basic, Standard, Premium",
+      "source": "https://learn.microsoft.com/microsoftteams/user-work-location-in-teams",
+      "quote": "Users must opt in to location sharing by manually setting up their work locations. By opting in, users enable anyone in their organization to view this information.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "where": "front matter: licensing.model; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 or Office 365 E1, E3 and E5 are supported user plans.",
+      "claim": "Work plans and workplace presence are included Core Places features for users with a supported plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Microsoft 365 or Office 365 (E1, E3, E5)",
+      "quote": "## Core features\n\nThese features are available to all users with one of these plans. Some features need to be explicitly enabled, as described in the Configure Places section of this guide.\n\n- Work plans and workplace presence",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Who",
       "type": "licensing",
-      "claim": "Microsoft 365 or Office 365 for Education A1, A3 and A5 are supported user plans.",
+      "claim": "The supported plans are Business Basic, Standard and Premium; Microsoft 365 or Office 365 E1, E3, E5 and Education A1, A3, A5; Microsoft 365 F1 and F3; and Teams Enterprise, Essentials and standalone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Microsoft 365 or Office 365 for Education (A1, A3, A5)",
+      "quote": "Microsoft 365 Business Basic, Standard, Premium\n- Microsoft 365 or Office 365 (E1, E3, E5)\n- Microsoft 365 or Office 365 for Education (A1, A3, A5)\n- Microsoft 365 for frontline workers (F1, F3)\n- Microsoft Teams Enterprise\n- Microsoft Teams Essentials\n- Microsoft Teams standalone",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 for frontline workers F1 and F3 are supported user plans.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licence or meter for the work hours and locations Graph endpoints is published in the checked references.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Microsoft 365 for frontline workers (F1, F3)",
+      "source": null,
+      "quote": "Searched: '\"workHoursAndLocations\" \"license\" \"meter\" pricing'; 'Microsoft Graph work hours locations API licensing pricing'. Read the cited Graph operation/resource pages, Places License requirements and graph/metered-api-list; none names a separate endpoint licence or meter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Teams Enterprise is a supported user plan.",
+      "where": "Scope: Permissions; Why it matters",
+      "type": "behaviour",
+      "claim": "Calendars.Read is least privileged for delegated occurrence reads, with Calendars.ReadWrite also supported.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Microsoft Teams Enterprise",
+      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-occurrencesview?view=graph-rest-1.0",
+      "quote": "| Permission type | Least privileged permissions | Higher privileged permissions |\n| --- | --- | --- |\n| Delegated (work or school account) | Calendars.Read | Calendars.ReadWrite |",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Teams Essentials is a supported user plan.",
+      "where": "Scope: Permissions; Why it matters",
+      "type": "behaviour",
+      "claim": "Calendars.Read is least privileged for delegated recurrence reads, with Calendars.ReadWrite also supported.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Microsoft Teams Essentials",
+      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-list-recurrences?view=graph-rest-1.0",
+      "quote": "| Permission type | Least privileged permissions | Higher privileged permissions |\n| --- | --- | --- |\n| Delegated (work or school account) | Calendars.Read | Calendars.ReadWrite |",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Teams standalone is a supported user plan.",
+      "where": "Scope: Permissions",
+      "type": "behaviour",
+      "claim": "MailboxSettings.Read is least privileged for delegated reads of the settings object.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Microsoft Teams standalone",
+      "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-get?view=graph-rest-1.0",
+      "quote": "| Permission type | Least privileged permissions | Higher privileged permissions |\n| --- | --- | --- |\n| Delegated (work or school account) | MailboxSettings.Read | Calendars.Read, Calendars.ReadWrite, MailboxSettings.ReadWrite |",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The Graph work hours and locations endpoint references publish no separate endpoint licence.",
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The Entra admin center path is Identity > Applications > Enterprise apps > Consent and permissions > User consent settings > User consent for applications.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"work hours and locations\" \"Graph\" \"licensing\". Read Places License requirements and the cited v1.0 resource, get, list, occurrencesView, create and update references; none names a separate endpoint licence.",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
+      "quote": "Browse to **Identity** > **Applications** > **Enterprise apps** > **Consent and permissions** > **User consent settings**.\n3. Under **User consent for applications**, select which consent setting you want to configure for all users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No separate meter is published for these Graph endpoints.",
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "PATCH /v1.0/policies/authorizationPolicy configures user consent through defaultUserRolePermissions.permissionGrantPoliciesAssigned.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"work hours\" \"locations\" \"Graph\" \"metered\" \"license\". Read the endpoint references, Graph metered-api-overview and metered-api-list; the list names assignSensitivityLabel, not work hours and locations.",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent?pivots=ms-graph",
+      "quote": "PATCH https://graph.microsoft.com/v1.0/policies/authorizationPolicy\n{\n   \"defaultUserRolePermissions\": {\n       \"permissionGrantPoliciesAssigned\": [\n           \"managePermissionGrantsForOwnedResource.{other-current-policies}\"\n        ]\n    }\n}",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Entra path is Identity > Applications > Enterprise apps > Consent and permissions > User consent settings > User consent for applications.",
+      "where": "controls[0].scope; Governance controls",
+      "type": "applicability",
+      "claim": "The user consent setting applies tenant-wide.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
-      "quote": "Browse to Identity > Applications > Enterprise apps > Consent and permissions > User consent settings.\nUnder User consent for applications, select which consent setting you want to configure for all users.",
+      "quote": "The settings you configure apply to all users in your organization.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "PATCH /v1.0/policies/authorizationPolicy configures user consent.",
+      "where": "controls[0].note; Scope: Roles",
+      "type": "role",
+      "claim": "Programmatic configuration of user consent requires Privileged Role Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent?pivots=ms-graph",
-      "quote": "PATCH https://graph.microsoft.com/v1.0/policies/authorizationPolicy",
+      "quote": "You need to sign in as a [Privileged Role Administrator](../role-based-access-control/permissions-reference#privileged-role-administrator).",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "The consent request body sets permissionGrantPoliciesAssigned inside defaultUserRolePermissions.",
+      "where": "controls[0].note; Scope: Roles",
+      "type": "role",
+      "claim": "Using the Entra admin center to configure user consent requires Global Administrator.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent?pivots=ms-graph",
-      "quote": "\"defaultUserRolePermissions\": {\n       \"permissionGrantPoliciesAssigned\": [\n           \"managePermissionGrantsForOwnedResource.{other-current-policies}\"\n        ]\n    }",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
+      "quote": "A [Global Administrator](../role-based-access-control/permissions-reference#global-administrator) role is only required when using the Microsoft Entra admin center.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "controls[0].note; Scope: Roles",
-      "type": "role",
-      "claim": "Configuring user consent programmatically requires Privileged Role Administrator.",
+      "where": "controls[0].note; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Changes to user consent settings affect future consent only.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent?pivots=ms-graph",
-      "quote": "Use the Graph Explorer to choose which app consent policy governs user consent for applications. You need to sign in as a Privileged Role Administrator.",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
+      "quote": "Any updates to user consent settings only affect future consent operations for applications.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "controls[0].note; Scope: Roles",
-      "type": "role",
-      "claim": "The Microsoft Entra admin center route requires Global Administrator.",
+      "where": "Governance controls; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Changing user consent settings does not revoke existing grants.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
-      "quote": "A Global Administrator role is only required when using the Microsoft Entra admin center.",
+      "quote": "Existing consent grants remain unchanged, and users continue to have access based on the permissions previously granted.",
       "severity": null,
       "fix": null
     },
     {
       "n": 61,
-      "where": "controls[0].note; Governance guidance: After rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "Changing user consent settings affects future consent and leaves existing grants unchanged.",
+      "where": "controls[0].governs; Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "The user consent setting governs users granting delegated permissions, not administrator consent to application permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
-      "quote": "Any updates to user consent settings only affect future consent operations for applications. Existing consent grants remain unchanged, and users continue to have access based on the permissions previously granted.",
+      "quote": "This option allows all users to consent to any permission that doesn't require admin consent, for any application",
       "severity": null,
       "fix": null
     },
     {
       "n": 62,
-      "where": "controls[0].governs; controls[0].scope; Risk assessment; Governance controls",
-      "type": "applicability",
-      "claim": "The tenant-wide user consent control governs users' delegated consent, not application permissions requiring admin consent.",
+      "where": "controls[1].api; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Set-MailboxCalendarConfiguration -Identity <MailboxIdParameter> -LocationDetailsInFreeBusy Building sets the mailbox's work location detail level.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
-      "quote": "The settings you configure apply to all users in your organization.\nThis option allows all users to consent to any permission that doesn't require admin consent, for any application",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+      "quote": "Set-MailboxCalendarConfiguration\n    [-Identity] <MailboxIdParameter>\n...\n    [-LocationDetailsInFreeBusy <LocationDetailsPermissionInFreeBusy>]\n...\n- Building: Only Office or Remote are returned as work location information, if provided.",
       "severity": null,
       "fix": null
     },
     {
       "n": 63,
-      "where": "controls[1].api; Governance controls table; Governance guidance",
-      "type": "command",
-      "claim": "Set-MailboxCalendarConfiguration -Identity <MailboxIdParameter> -LocationDetailsInFreeBusy Building sets a mailbox's shared availability location-detail level.",
+      "where": "controls[1].note",
+      "type": "availability",
+      "claim": "LocationDetailsInFreeBusy is available only in the cloud-based service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
-      "quote": "The Identity parameter specifies the mailbox that you want to modify.\nType: | MailboxIdParameter\nThe LocationDetailsInFreeBusy parameter specifies the level of work location information that's returned as part of a user's availability.\nBuilding: Only Office or Remote are returned",
+      "quote": "### -LocationDetailsInFreeBusy\n\n> \n> Applicable: Exchange Online\n\nThis parameter is available only in the cloud-based service.",
       "severity": null,
       "fix": null
     },
     {
       "n": 64,
-      "where": "controls[1].note; Governance controls table",
-      "type": "availability",
-      "claim": "LocationDetailsInFreeBusy is available only in the cloud-based service.",
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "LocationDetailsInFreeBusy accepts None, Building and Desk.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
-      "quote": "### -LocationDetailsInFreeBusy\nApplicable: Exchange Online\nThis parameter is available only in the cloud-based service.",
+      "quote": "- None: No location information is returned.\n- Building: Only Office or Remote are returned as work location information, if provided.\n- Desk: All work location information is returned, including Building and Desk, if provided. This value is the default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
-      "where": "controls[1].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "LocationDetailsInFreeBusy accepts None, Building and Desk.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
-      "quote": "None: No location information is returned.\nBuilding: Only Office or Remote are returned as work location information, if provided.\nDesk: All work location information is returned, including Building and Desk, if provided.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[1].note; Risk assessment: Data exposure; Governance guidance",
+      "where": "controls[1].note; Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "default",
-      "claim": "Desk is the default value of LocationDetailsInFreeBusy.",
+      "claim": "LocationDetailsInFreeBusy defaults to Desk.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
       "quote": "Desk: All work location information is returned, including Building and Desk, if provided. This value is the default.",
@@ -751,10 +740,10 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[1].note; Scope: Roles; Governance controls",
+      "n": 66,
+      "where": "controls[1].note; Scope: Roles",
       "type": "role",
-      "claim": "Organization Management or Recipient Management administrators can use the cmdlet to configure users' mailbox calendar settings.",
+      "claim": "Organization Management or Recipient Management role group members can use the cmdlet to configure users' calendar settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
       "quote": "However, administrators who are members of the Organization Management or Recipient Management role groups can configure the calendar settings for users by using this cmdlet.",
@@ -762,21 +751,32 @@
       "fix": null
     },
     {
+      "n": 67,
+      "where": "controls[1].scope; controls[1].governs; Governance controls",
+      "type": "applicability",
+      "claim": "LocationDetailsInFreeBusy controls the selected mailbox user's availability location detail shown to colleagues.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+      "quote": "Work location information is visible across several Microsoft 365 application experiences, and the level of location information that's shown to other users in the organization is controlled by this parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 68,
-      "where": "controls[1].ui; Governance controls table; Governance controls",
+      "where": "controls[1].ui; Governance controls",
       "type": "absence",
       "claim": "Microsoft Learn documents no admin center UI for LocationDetailsInFreeBusy.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"LocationDetailsInFreeBusy\" \"admin center\". Read User work location in Teams and Set-MailboxCalendarConfiguration, including the parameter description; they document PowerShell, not an admin center control.",
+      "quote": "Searched: '\"LocationDetailsInFreeBusy\" admin center user interface'. Read User work location in Teams and Set-MailboxCalendarConfiguration. The relevant results give the Exchange PowerShell control, not an admin center UI.",
       "severity": null,
       "fix": null
     },
     {
       "n": 69,
-      "where": "controls[2].api; Governance controls table; Governance controls",
+      "where": "controls[2].api",
       "type": "command",
-      "claim": "PATCH /v1.0/me/settings/workHoursAndLocations sets maxSharedWorkLocationDetails for the signed-in user.",
+      "claim": "PATCH /v1.0/me/settings/workHoursAndLocations sets maxSharedWorkLocationDetails in the request body.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-update?view=graph-rest-1.0",
       "quote": "PATCH https://graph.microsoft.com/v1.0/me/settings/workHoursAndLocations\nContent-Type: application/json\n\n{\n  \"maxSharedWorkLocationDetails\": \"approximate\"\n}",
@@ -785,12 +785,12 @@
     },
     {
       "n": 70,
-      "where": "controls[2].ui; Governance controls table; Governance controls",
+      "where": "controls[2].ui; Governance controls",
       "type": "absence",
       "claim": "Microsoft Learn documents no admin center UI for maxSharedWorkLocationDetails.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"maxSharedWorkLocationDetails\" \"admin center\"; \"maxSharedWorkLocationDetails\" \"Outlook\" \"settings\". Read the Graph resource and update references and User work location in Teams; no admin center path was documented.",
+      "quote": "Searched: '\"maxSharedWorkLocationDetails\" admin center UI sharing settings'. Read workHoursAndLocationsSetting resource and update references and User work location in Teams. No result documents an admin center path for this property.",
       "severity": null,
       "fix": null
     },
@@ -798,10 +798,10 @@
       "n": 71,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "Microsoft does not document how LocationDetailsInFreeBusy interacts with maxSharedWorkLocationDetails.",
+      "claim": "Microsoft does not document how LocationDetailsInFreeBusy and maxSharedWorkLocationDetails interact.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"LocationDetailsInFreeBusy\" \"maxSharedWorkLocationDetails\". Read the Exchange parameter description, User work location in Teams, and Graph settings resource and update pages; none describes the interaction.",
+      "quote": "Searched: '\"LocationDetailsInFreeBusy\" \"maxSharedWorkLocationDetails\" application permissions'. Read Set-MailboxCalendarConfiguration, workHoursAndLocationsSetting resource/update and occurrencesView. None explains the interaction.",
       "severity": null,
       "fix": null
     },
@@ -809,45 +809,23 @@
       "n": 72,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "Microsoft does not state whether LocationDetailsInFreeBusy limits app responses from these work-plan endpoints.",
+      "claim": "Whether the location-sharing detail settings limit what an app receives from these endpoints remains undocumented in the checked sources.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"LocationDetailsInFreeBusy\" \"Graph\" \"occurrencesView\". Read occurrencesView, the Exchange parameter description and the Graph settings reference; none states how the Exchange setting affects app responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "front matter: defaultState; rationale: impact",
-      "type": "default",
-      "claim": "The capability is user-opt-in: users or app developers choose to use work plans and their APIs, with no separate Graph feature-enablement switch documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"workHoursAndLocations\" \"enable\" \"admin\"; \"workHoursAndLocations\" \"admin\" \"disable\". Read Graph references, User work location in Teams and Enable work plans search excerpts; manual location sharing is opt-in and no separate API enablement switch was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "front matter: cost; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "The low cost assessment reflects admin effort rather than a documented feature add-on or endpoint meter.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
-      "quote": "Core features\nThese features are available to all users with one of these plans. Some features need to be explicitly enabled, as described in the Configure Places section of this guide.\n- Work plans and workplace presence",
+      "quote": "Searched: '\"LocationDetailsInFreeBusy\" \"Graph\"'; '\"maxSharedWorkLocationDetails\" \"occurrencesView\" sharing'. Read the sharing resource/update, occurrencesView, Teams location and Exchange cmdlet references; none states how app-only response detail is limited.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-03T05:56:27.734Z",
+    "at": "2026-12-17T06:17:43.613Z",
     "summary": {
       "links": 18,
-      "unreachable": 0,
+      "unreachable": 16,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 3,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -858,33 +836,33 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/workhoursandlocationssetting?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-update?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-occurrencesview?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-post-occurrences?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/permissions-reference",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
@@ -893,53 +871,53 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/user-work-location-in-teams",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/workplanrecurrence?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/workplanoccurrence?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-list-recurrences?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-post-recurrences?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/workplanrecurrence-update?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/workplanoccurrence-update?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-get?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent?pivots=ms-graph",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -948,7 +926,7 @@
         "side": "ui",
         "governs": "Whether users can consent to apps that request delegated permissions such as Calendars.Read",
         "docs": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Identity",
           "Applications",
@@ -957,34 +935,41 @@
           "User consent settings",
           "User consent for applications"
         ],
-        "missing": []
+        "missing": [
+          "Identity",
+          "Applications",
+          "Enterprise apps",
+          "Consent and permissions",
+          "User consent settings",
+          "User consent for applications"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether users can consent to apps that request delegated permissions such as Calendars.Read",
         "docs": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent?pivots=ms-graph",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/policies/authorizationPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Level of work location detail returned to colleagues as part of a user's availability",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-MailboxCalendarConfiguration",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Maximum work location detail a user shares with colleagues (maxSharedWorkLocationDetails)",
         "docs": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-update?view=graph-rest-1.0",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/me/settings",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -994,6 +979,12 @@
       "date": "2026-12-03",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-03",
+      "status": "verified",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

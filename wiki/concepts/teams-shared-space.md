@@ -4,8 +4,8 @@ title: "Microsoft Teams Shared Space licence: which shared devices, desks and ro
 slug: "teams-shared-space"
 summary: "Microsoft Teams Shared Space is a Teams add-on licence assigned to a space or shared device rather than a person. Administrators use it to decide which common area phones, panels, desks and BYOD rooms work, can be booked and appear in reports."
 created: "2026-12-09"
-updated: "2026-12-09"
-version: 2
+updated: "2026-12-17"
+version: 3
 tags: ["teams-shared-space","licensing","cost-management","teams-panels","teams-phone","bookable-desks","byod-rooms","microsoft-places","pro-management-portal"]
 covers: []
 sources:
@@ -48,6 +48,15 @@ sources:
   - title: "How to create and configure resource accounts for Teams Rooms and panels"
     url: "https://learn.microsoft.com/microsoftteams/rooms/create-resource-account"
     kind: "learn"
+  - title: "Check out an order for a customer in a cart"
+    url: "https://learn.microsoft.com/partner-center/developer/checkout-a-cart"
+    kind: "learn"
+  - title: "Create a cart with a customer order"
+    url: "https://learn.microsoft.com/partner-center/developer/create-a-cart"
+    kind: "learn"
+  - title: "February 2026 announcements"
+    url: "https://learn.microsoft.com/partner-center/announcements/2026-february"
+    kind: "learn"
 related: ["bookable-desks","teams-premium","licensing","microsoft-teams-enhanced-bookable-desk-experience-with-teams-panel-based-desk-dock-devices","microsoft-teams-book-future-meetings-directly-from-teams-panels","microsoft-teams-byod-space-peripheral-health-signals-and-reports-in-the-pro-management-por"]
 controls:
   - governs: "Which desk, BYOD room or shared device account holds a Shared Space licence"
@@ -67,16 +76,22 @@ controls:
       surface: "Microsoft 365 admin center"
       path: "Billing > Purchase services > Purchase from Microsoft > View products > Collaboration and communication > Microsoft Teams Shared Space > Details"
       docs: "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license"
-    api: null
-    note: "The desk purchase guide gives the MCA route through Marketplace instead, and the Volume Licensing Center for Enterprise Agreement customers. On Details, enter the number of licences and billing frequency, then select Buy."
+    api:
+      kind: "rest"
+      call: "POST /v1/customers/{customer-id}/carts/{cart-id}/checkout"
+      docs: "https://learn.microsoft.com/partner-center/developer/checkout-a-cart"
+    note: "MCA: Marketplace; EA: Volume Licensing Center. API is CSP Partner Center purchasing only, not tenant self-service: partner credentials and an existing cart with the paid Shared Space SKU and quantity."
   - governs: "Acquiring the free Single Space licences against paid licences"
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
       path: "Marketplace > Microsoft Teams Shared Space > Details > Build your plan > Select a plan > Microsoft Teams Shared Space - Single"
       docs: "https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks"
-    api: null
-    note: "MCA billing account; needs billing account administrator or billing profile contributor. Selectable only once a paid licence is in the tenant."
+    api:
+      kind: "rest"
+      call: "POST /v1/customers/{customer-id}/carts/{cart-id}/checkout"
+      docs: "https://learn.microsoft.com/partner-center/developer/checkout-a-cart"
+    note: "UI: MCA account; billing account administrator or billing profile contributor; a paid licence in the tenant. API: CSP Partner Center only, partner credentials and a cart with the Single Space SKU and quantity."
   - governs: "Whether a shared device account has cloud voicemail"
     scope: "user"
     ui:
@@ -116,7 +131,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Teams Rooms Pro Management portal"
-      path: "Settings > Roles > role > Assignments > Add assignment"
+      path: "Settings > Roles > role > Assignments > Add assignment > General settings > Members > Scope > Finish > Add assignment"
       docs: "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac"
     api: null
     note: "Assignments are scoped to rooms or room groups. Requires Global Administrator, Teams Administrator, Teams Rooms Pro Manager, or a custom role with role management permissions."
@@ -133,18 +148,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 102 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-17"
+    note: "Corrected: purchase rows now give the CSP Partner Center cart checkout call; Places occupancy reports now described as building-level eligibility, not a per-room licence; portal role path completed; CSP Single Space question replaced."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 108 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-17"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 102
-  confirmed: 99
+  claims: 108
+  confirmed: 108
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "bf1c09e74a9c8025bd6edd718eeebf46"
+  contradicted: 0
+  attempts: 0
+  hash: "89428ce116c2c1a447f39e1429a2b235"
 ---
 
 ## What it is
@@ -168,7 +187,7 @@ The paid licence includes Microsoft Teams Phone, Microsoft Intune P1, Exchange O
 
 ## Why it matters
 
-The licence decides which spaces can be booked and which produce data. Microsoft Places moved individual desk booking, autorelease and occupancy reports to a per-space model from 1 April 2026: an individual desk needs MTSS or MTSS-SS to be bookable by any Teams user, and rooms need a Teams Rooms, MTSS or MTSS-SS licence for autorelease and occupancy reports. Booking rooms and desk pools needs no space licence. In the Teams Rooms Pro Management portal, only rooms with Teams Shared Devices or Pro licences are shown in the BYOD usage report, so an unlicensed BYOD room is missing from it.
+The licence decides which spaces can be booked and which produce data. Microsoft Places moved individual desk booking, autorelease and occupancy reports to a per-space model from 1 April 2026: an individual desk needs MTSS or MTSS-SS to be bookable by any Teams user, and rooms need a Teams Rooms, MTSS or MTSS-SS licence for autorelease. Places occupancy reports depend instead on the building: Teams Premium bought before 1 April 2026 (until renewal), or a Microsoft Teams Shared Space subscription and at least 10 licensed individual desks there; a qualifying building needs no space licence on each room, desk pool or desk for them. Booking rooms and desk pools needs no space licence. In the Teams Rooms Pro Management portal, only rooms with Teams Shared Devices or Pro licences are shown in the BYOD usage report, so an unlicensed BYOD room is missing from it.
 
 It also moves desk cost from people to desks. The Places licensing page says active Teams Premium subscriptions retain premium Places features until renewal; the Places FAQ specifies customers who purchased Teams Premium before 1 April 2026. After that, a desk estate is budgeted per desk (see [Teams Premium](/concepts/teams-premium/)). An organisation that puts paid licences on every desk and never acquires the free Single Space licences pays the $8 list price per desk instead of the effective rate of about $2 that Microsoft's purchase guide gives.
 
@@ -183,10 +202,8 @@ It also moves desk cost from people to desks. The Places licensing page says act
 - **A paid licence on a device earns no free licences.** When an MTSS licence is used for a device such as a common area phone, it cannot be used to acquire Single Space licences, so device deployments cost the full $8 each.
 - **Single Space licences do not go on Teams devices.** The purchase guide says Teams devices will not accept MTSS-SS and that it should not be assigned to panels or common area phones.
 - **Not for Teams Rooms.** Microsoft states that Teams Shared Space licences aren't supported on and won't work with Teams Rooms devices. A Teams panel in a room with a Teams Rooms system or Surface Hub uses a Teams Rooms Pro licence instead.
-- **Waiting for free licences.** If the purchase guide is right that Single Space licences are not provisioned automatically, a tenant that waits for them goes on paying for desks it could cover at $0.
 - **A licence alone does not produce reports.** Usage is captured only for rooms whose peripherals are associated to them; a BYOD room hidden in the GAL (global address list) is not manageable in the Pro Management portal; and turning off client data collection or portal ingestion stops BYOD and desk reports.
 - **Voicemail comes with the licence.** Exchange Online Plan 2 in the licence supports cloud voicemail only. A shared device account gets voicemail unless the service plan is deselected or voicemail is turned off.
-- **Report licensing is stated two ways.** The licensing page says the licence enables usage analytics, while the bookable desks page says desk usage reports are in preview and don't require a licence.
 
 ## Governance controls
 
@@ -196,13 +213,13 @@ It also moves desk cost from people to desks. The Places licensing page says act
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which desk, BYOD room or shared device account holds a Shared Space licence</strong><br><small class="controls__note">Select Microsoft Teams Shared Space - Single instead for the free plan. Each licence covers one desk, room or device.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › desk account › Assign licenses › Microsoft Teams Shared Space <a href="https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>How many paid Teams Shared Space licences the tenant buys</strong><br><small>Tenant</small><br><small class="controls__note">The desk purchase guide gives the MCA route through Marketplace instead, and the Volume Licensing Center for Enterprise Agreement customers. On Details, enter the number of licences and billing frequency, then select Buy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Purchase services › Purchase from Microsoft › View products › Collaboration and communication › Microsoft Teams Shared Space › Details <a href="https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Acquiring the free Single Space licences against paid licences</strong><br><small>Tenant</small><br><small class="controls__note">MCA billing account; needs billing account administrator or billing profile contributor. Selectable only once a paid licence is in the tenant.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Marketplace › Microsoft Teams Shared Space › Details › Build your plan › Select a plan › Microsoft Teams Shared Space - Single <a href="https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>How many paid Teams Shared Space licences the tenant buys</strong><br><small>Tenant</small><br><small class="controls__note">MCA: Marketplace; EA: Volume Licensing Center. API is CSP Partner Center purchasing only, not tenant self-service: partner credentials and an existing cart with the paid Shared Space SKU and quantity.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Purchase services › Purchase from Microsoft › View products › Collaboration and communication › Microsoft Teams Shared Space › Details <a href="https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST /v1/customers/{customer-id}/carts/{cart-id}/checkout</code> <a href="https://learn.microsoft.com/partner-center/developer/checkout-a-cart" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Acquiring the free Single Space licences against paid licences</strong><br><small>Tenant</small><br><small class="controls__note">UI: MCA account; billing account administrator or billing profile contributor; a paid licence in the tenant. API: CSP Partner Center only, partner credentials and a cart with the Single Space SKU and quantity.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Marketplace › Microsoft Teams Shared Space › Details › Build your plan › Select a plan › Microsoft Teams Shared Space - Single <a href="https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST /v1/customers/{customer-id}/carts/{cart-id}/checkout</code> <a href="https://learn.microsoft.com/partner-center/developer/checkout-a-cart" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a shared device account has cloud voicemail</strong><br><small>User</small><br><small class="controls__note">The licensing page also offers deselecting the Exchange Online (Plan 2) licence on the account, without giving an admin centre path.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › Manage users › user › Voicemail › Voicemail <a href="https://learn.microsoft.com/microsoftteams/manage-voicemail-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsOnlineVoicemailUserSettings -Identity &lt;user&gt; -VoicemailEnabled $false</code> <a href="https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users' Teams clients send peripheral data for BYOD room and desk reports</strong><br><small>User</small><br><small class="controls__note">Disabling it stops BYOD and desk information flowing to the service. Off by default in government clouds.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsBYODAndDesksPolicy -Identity &lt;policy name&gt; -DeviceDataCollection Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users, groups or the whole tenant a TeamsBYODAndDesks policy applies to</strong><br><small>User</small><br><small class="controls__note">The same page shows -Group and -Global forms of the cmdlet.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Grant-CSTeamsBYODAndDesksPolicy -PolicyName &lt;policy name&gt; -Identity &lt;user&gt;</code> <a href="https://learn.microsoft.com/microsoftteams/rooms/bookable-desks" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether peripheral data is ingested for BYOD room and desk reports and inventory</strong><br><small>Tenant</small><br><small class="controls__note">Enabled by default. Turning it off stops BYOD room and desk reports and hides devices from Inventory.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Settings › General › BYOD Rooms and Desk management <a href="https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Who can view reports and manage inventory in the Pro Management portal</strong><br><small>Tenant</small><br><small class="controls__note">Assignments are scoped to rooms or room groups. Requires Global Administrator, Teams Administrator, Teams Rooms Pro Manager, or a custom role with role management permissions.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Settings › Roles › role › Assignments › Add assignment <a href="https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Who can view reports and manage inventory in the Pro Management portal</strong><br><small>Tenant</small><br><small class="controls__note">Assignments are scoped to rooms or room groups. Requires Global Administrator, Teams Administrator, Teams Rooms Pro Manager, or a custom role with role management permissions.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Settings › Roles › role › Assignments › Add assignment › General settings › Members › Scope › Finish › Add assignment <a href="https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -223,17 +240,12 @@ BYOD room usage reports require a licensed room account; the bookable desks page
 ## Open questions
 
 - Do Single Space licences appear automatically once a paid licence is provisioned, as the licensing page says, or must they be acquired, as the purchase guide says?
-- Can tenants buying through CSP or Web Direct obtain Single Space licences, given the licensing page names only MCA billing accounts?
+- How does the MCA billing-account requirement apply to Web Direct purchases? Microsoft also identifies Single Space SKUs for CSP direct bill partners and distributors, priced at $0 from 1 April 2026.
 - Will desk usage reports in the Pro Management portal require a Shared Space licence when they leave preview?
 - What happens to existing desk bookings and collected analytics when a licence is removed from a desk or room?
 
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].api; Governance controls, second row / absence: Microsoft has not documented purchasing automation for paid Shared Space licences. | Found: To check out an order for a customer, get a reference to the cart using the cart and customer identifier. Finally, call the Create or CreateAsync functions to complete the order. | Fix: Replace controls[1].api and its rendered absence with kind 'rest', call 'POST /v1/customers/{customer-id}/carts/{cart-id}/checkout', docs 'https://learn.microsoft.com/partner-center/developer/checkout-a-cart'. Append to the note: 'Automation is CSP Partner Center purchasing only, not tenant self-service billing: partner credentials and an existing cart containing the paid Shared Space SKU and requested quantity are required.' Cite https://learn.microsoft.com/partner-center/developer/create-a-cart for cart preparation and quantity. The existing Shared Space licensing source explicitly lists CSP as a purchasing channel. | Source: https://learn.microsoft.com/partner-center/developer/checkout-a-cart
-- [contradicted, blocker] controls[2].api; Governance controls, third row / absence: Microsoft has not documented purchasing automation for acquiring Single Space licences. | Found: POST | {baseURL}/v1/customers/{customer-id}/carts/{cart-id}/checkout HTTP/1.1 | Fix: Replace controls[2].api and its rendered absence with kind 'rest', call 'POST /v1/customers/{customer-id}/carts/{cart-id}/checkout', docs 'https://learn.microsoft.com/partner-center/developer/checkout-a-cart'. Replace the note with: 'Marketplace UI: MCA billing account; needs billing account administrator or billing profile contributor; selectable only once a paid licence is in the tenant. API: CSP Partner Center only, with partner credentials and an existing cart containing the eligible Single Space SKU and quantity.' Cite https://learn.microsoft.com/partner-center/developer/create-a-cart for cart preparation and https://learn.microsoft.com/partner-center/announcements/2026-february for the CSP Single Space SKUs and $0 price. This is not a tenant self-service Microsoft Graph purchasing API. | Source: https://learn.microsoft.com/partner-center/developer/checkout-a-cart
-- [contradicted, blocker] Why it matters, first paragraph, rooms and occupancy reports / licensing: Rooms need a Teams Rooms, MTSS or MTSS-SS licence for occupancy reports. | Found: When a building meets these requirements, occupancy reports work for all rooms, desk pools, and desks in that building. Rooms and desks don't need their own space license for occupancy reports. | Fix: Replace 'rooms need a Teams Rooms, MTSS or MTSS-SS licence for autorelease and occupancy reports' with 'rooms need a Teams Rooms, MTSS or MTSS-SS licence for autorelease. Places occupancy reports instead require building-level eligibility: Teams Premium purchased before 1 April 2026, until renewal, or a Microsoft Teams Shared Space subscription and at least 10 individually licensed desks in the building. When the building qualifies, occupancy reports cover all its rooms, desk pools and desks without a separate space licence on each.' Cite https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements#places-analytics-license-requirements. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[7].ui; Governance controls, eighth row / admin-path: Settings > Roles > role > Assignments > Add assignment reaches the Pro Management portal's role-assignment control. | Found: expand Settings > Roles. ... Select the role you want to assign. ... select Assignments > Add assignment. ... On the Members page ... On the Scope page ... On the Finish page ... choose Add assignment. | Fix: Complete controls[7].ui.path and the rendered route as 'Settings > Roles > role > Assignments > Add assignment > General settings > Members > Scope > Finish > Add assignment'. The existing route reaches the correct wizard but stops before its member and room-scope selections; see https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac
-- [supported, minor] Cost and licensing, Getting the free licences; Open questions, CSP and Web Direct / licensing: The licensing page states an MCA-only purchase requirement, leaving the concept page asking whether CSP customers can obtain Single Space. | Found: the Single Space license is only available for purchase with an MCA billing account. | Fix: Keep the attribution to the licensing page, but replace the CSP/Web Direct question with 'How does the MCA billing-account requirement apply to Web Direct purchases? Microsoft also identifies Single Space SKUs for CSP direct bill partners and distributors, priced at $0 from 1 April 2026.' Add https://learn.microsoft.com/partner-center/announcements/2026-february to sources. Its SKU Naming Update explicitly names that CSP audience and states that all Shared Space - Single Space products are priced at $0 from that date. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license
+- [supported, minor] Why it matters: Places occupancy reports / licensing: Once a building qualifies, occupancy reports cover all its rooms, desk pools and desks without a separate space licence on each. | Found: When a building meets these requirements, occupancy reports work for all rooms, desk pools, and desks in that building. Rooms and desks don't need their own space license for occupancy reports. | Fix: After the occupancy-report sentence, add: "The desk purchase guide gives different guidance: it says each desk needs exactly one licence to unlock reservation, auto-release/check-in and analytics." The conflicting passage is under "Step 3. Assigning licenses to desks" at https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
 -->

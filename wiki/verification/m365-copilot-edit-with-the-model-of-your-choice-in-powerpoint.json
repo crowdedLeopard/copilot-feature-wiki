@@ -3,7 +3,7 @@
   "roadmapId": 558443,
   "title": "PowerPoint: choose an OpenAI or Anthropic model when creating or editing with Copilot",
   "status": "verified-with-gaps",
-  "date": "2026-12-13",
+  "date": "2026-12-17",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 60,
-    "confirmed": 60,
+    "claims": 65,
+    "confirmed": 65,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 2
   },
-  "summary": "The briefing passes: its roadmap facts, licensing, provider controls and December 9 changes are supported. Add the Microsoft Copilot application card to the sources for the explanation that prompts can include presentation content sent to the model.",
+  "summary": "The roadmap facts, licensing and provider controls agree with the sources checked, including the December retirement of the apps-only Claude option. Minor corrections should cite the prompt-processing source and acknowledge that Microsoft's audit documentation gives conflicting information about recording model names.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing; rationale: impact",
       "type": "record",
-      "claim": "Copilot in PowerPoint lets users select a model when creating or editing a presentation.",
+      "claim": "Copilot in PowerPoint lets users select the model when creating or editing a presentation.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "When create or edit a presentation with Copilot in PowerPoint, you can now select which model to use, including both Open AI and Anthropic models.",
+      "quote": "When create or edit a presentation with Copilot in PowerPoint, you can now select which model to use",
       "severity": null,
       "fix": null
     },
@@ -39,10 +39,10 @@
       "n": 2,
       "where": "title; What's changing",
       "type": "record",
-      "claim": "The roadmap names OpenAI models among the choices.",
+      "claim": "The roadmap's model choice includes OpenAI models.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "including both Open AI and Anthropic models",
+      "quote": "including both Open AI and Anthropic models.",
       "severity": null,
       "fix": null
     },
@@ -50,10 +50,10 @@
       "n": 3,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap names Anthropic models among the choices.",
+      "claim": "The roadmap's model choice includes Anthropic models.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "including both Open AI and Anthropic models",
+      "quote": "including both Open AI and Anthropic models.",
       "severity": null,
       "fix": null
     },
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "front matter: licensing.model and notes; What's changing; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "Model choice is included for Microsoft 365 Copilot-licensed users according to the roadmap.",
+      "claim": "Model choice is included for Microsoft 365 Copilot-licensed users, according to the roadmap.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Available to Microsoft 365 Copilot–licensed users.",
@@ -70,17 +70,6 @@
     },
     {
       "n": 5,
-      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
-      "type": "record",
-      "claim": "The roadmap record names no separate add-on or meter for choosing a model.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When create or edit a presentation with Copilot in PowerPoint, you can now select which model to use, including both Open AI and Anthropic models. Available to Microsoft 365 Copilot–licensed users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -91,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -102,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is April CY2026.",
@@ -113,18 +102,7 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Desktop, Mac and Web.",
@@ -135,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 9,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -146,32 +124,43 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 10,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record publishes no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "front matter: defaultState; What's changing",
-      "type": "absence",
-      "claim": "The PowerPoint model choice's rollout default is not stated, separately from provider defaults.",
+      "type": "default",
+      "claim": "The arrival default for PowerPoint model choice itself is not stated, separately from provider defaults.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: PowerPoint Copilot model choice model selector default model OpenAI Anthropic admin disable. Read the roadmap, connect-to-ai-subprocessor, copilot-anthropic-apps and openai-subprocessor; none specifies the PowerPoint model choice's rollout default.",
+      "quote": "Searched: Copilot PowerPoint choose model Anthropic OpenAI model selector default admin disable; PowerPoint Copilot model choice switch admin policy API default model. Read the record, Claude and OpenAI provider pages, apps-only retirement page and Office for Mac release notes; no rollout default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn has no dedicated page describing the PowerPoint model-choice experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot PowerPoint choose model Anthropic OpenAI model selector default admin disable; PowerPoint select Anthropic model Copilot choice; 558443. Read provider documentation, the application card and Office for Mac release notes; no dedicated PowerPoint selector page surfaced.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
       "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn has no dedicated page for PowerPoint model choice itself.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"PowerPoint\" \"model choice\"; PowerPoint Copilot model choice model selector default model OpenAI Anthropic admin disable. Opened the cited provider and retirement pages; results describe provider controls, other Copilot experiences or PowerPoint object models, not this model picker.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "summary; What's changing",
       "type": "behaviour",
-      "claim": "Microsoft documents selecting Claude in capabilities such as Edit with Copilot in Microsoft 365 apps and Researcher.",
+      "claim": "Microsoft's Claude page says users can select Claude in Edit with Copilot in Microsoft 365 apps or Researcher.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "In capabilities such as Edit with Copilot in Microsoft 365 apps or Researcher, users can select Claude.",
@@ -179,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "summary; What's changing; controls[0].governs; Governance controls; rationale: risk",
+      "n": 14,
+      "where": "summary; What's changing; controls[0].note",
       "type": "applicability",
-      "claim": "The Anthropic subprocessor setting governs access to Claude in Edit with Copilot, including PowerPoint.",
+      "claim": "Claude availability in Edit with Copilot is governed by the tenant's Anthropic subprocessor setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "Once you disable Anthropic as an AI subprocessor, users won't have the option to use Claude models.",
@@ -190,10 +179,32 @@
       "fix": null
     },
     {
+      "n": 15,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Anthropic processes ordinary Claude-model requests as a Microsoft subprocessor.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "As a subprocessor, Anthropic operates with Microsoft oversight through contractual safeguards and appropriate technical and organizational measures.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 16,
-      "where": "What's changing; Why it matters; Scope: Regional default; controls[0].note",
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The selected model processes the prompt and presentation content provided to it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card#performance",
+      "quote": "The prompt can include text from input files or other content discovered by Microsoft Copilot using Microsoft Graph, and Microsoft Copilot sends this prompt to the LLM for processing.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card#performance to sources for the explanation that presentation content can be included in the prompt sent to the model."
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters; Scope; controls[0].note",
       "type": "default",
-      "claim": "Claude models are enabled by default for most commercial cloud customers.",
+      "claim": "Claude models are enabled by default for most commercial-cloud customers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "Microsoft enables Claude models on by default for most customers in commercial cloud.",
@@ -201,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; controls[1].note; Risk assessment: Change & support",
+      "n": 18,
+      "where": "summary; What's changing; Risk assessment: Change & support; controls[1].note",
       "type": "date",
-      "claim": "The apps-only Claude option formerly available for eligible tenants was retired on December 9, 2026.",
+      "claim": "Microsoft retired All users for Microsoft 365 apps only on December 9, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
       "quote": "On December 9, 2026, we retired the All users for Microsoft 365 apps only option that was available for eligible tenants when Anthropic is enabled as a subprocessor.",
@@ -212,21 +223,21 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Why it matters; Risk assessment; Scope; controls[1].note",
+      "n": 19,
+      "where": "What's changing; Why it matters; Scope; Risk assessment: Change & support; controls[1].note",
       "type": "default",
-      "claim": "Eligible tenants with no previous selection now have All users selected following the December 9 transition.",
+      "claim": "Eligible tenants with no prior selection were moved to All users on December 9, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
-      "quote": "If you hadn't previously made any selection, the option is now set to All users.",
+      "quote": "The following changes took effect on December 9, 2026: ... If you hadn't previously made any selection, the option is now set to All users.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Why it matters; Risk assessment; Scope; controls[1].note",
+      "n": 20,
+      "where": "What's changing; Why it matters; Scope; Risk assessment: Change & support; controls[1].note",
       "type": "default",
-      "claim": "Eligible tenants previously selecting All users for Microsoft 365 apps only now have All users selected.",
+      "claim": "Eligible tenants with the former apps-only option selected were moved to All users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
       "quote": "If the All users for Microsoft 365 apps only option was previously selected, the selection is now set to the All users option.",
@@ -234,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Scope: Regional default; controls[0].note",
+      "n": 21,
+      "where": "What's changing; Scope; controls[0].note",
       "type": "default",
-      "claim": "Previously selected No users and other explicit selections are unchanged by the retirement.",
+      "claim": "A previously selected No users option was unchanged by the retirement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
       "quote": "If you had selected any other option, including No users, your selection hasn't changed.",
@@ -245,9 +256,20 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; controls[0].ui; Governance guidance",
-      "type": "admin-path",
+      "n": 22,
+      "where": "What's changing; Scope; controls[0].note",
+      "type": "behaviour",
+      "claim": "Explicit user and group selections were preserved through the retirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
+      "quote": "| Specific users and groups for all Copilot and generative AI experiences | Specific users and groups |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "behaviour",
       "claim": "The remaining Anthropic access options are named All users, No users and Specific users and groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
@@ -256,10 +278,21 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Before retirement, the apps-only option was available to eligible tenants with Anthropic enabled as a subprocessor.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
+      "quote": "the All users for Microsoft 365 apps only option that was available for eligible tenants when Anthropic is enabled as a subprocessor.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "What's changing",
       "type": "date",
-      "claim": "Microsoft says the relevant Message center post was sent on November 9, 2026.",
+      "claim": "Microsoft says eligible tenants were sent a Message center notice on November 9, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
       "quote": "Eligible tenants were informed of this change by a Message center post that was sent on November 9, 2026",
@@ -267,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 26,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The post's title starts with Action may be required: Claude models in Microsoft Copilot.",
+      "claim": "The notice title begins Action may be required: Claude models in Microsoft Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
       "quote": "with a title that starts with \"Action may be required: Claude models in Microsoft Copilot.\"",
@@ -278,18 +311,18 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 27,
       "where": "What's changing; controls[2].note",
       "type": "default",
-      "claim": "OpenAI-operated models have been enabled for all users of eligible commercial customers since July 24, 2026 unless disabled.",
+      "claim": "OpenAI-operated models have been enabled for all users of eligible commercial customers since July 24, 2026 unless disabled with No users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/openai-subprocessor",
-      "quote": "As of July 24, 2026, OpenAI operated models are enabled for all users for eligible commercial customers, unless you specifically disable the use of OpenAI operated models by selecting No users for the setting in the Microsoft 365 admin center.",
+      "quote": "As of July 24, 2026, OpenAI operated models are enabled for all users for eligible commercial customers, unless you specifically disable the use of OpenAI operated models by selecting No users",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 28,
       "where": "Why it matters; Governance guidance: Before rollout",
       "type": "admin-path",
       "claim": "Selecting No users under Choose which users can access Anthropic models disables Claude access.",
@@ -300,43 +333,21 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Choosing ordinary Claude models uses Anthropic as a Microsoft subprocessor.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "To enable this, Anthropic has onboarded as a Microsoft subprocessor.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Model choice determines who processes the prompt and presentation content provided to the model.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card#performance",
-      "quote": "The prompt can include text from input files or other content discovered by Microsoft Copilot using Microsoft Graph, and Microsoft Copilot sends this prompt to the LLM for processing.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card#performance to sources for the explanation that prompts can include presentation content sent to the model."
-    },
-    {
-      "n": 28,
-      "where": "Why it matters; controls[0].note; Governance controls",
+      "n": 29,
+      "where": "Why it matters; Governance controls; controls[0].note",
       "type": "applicability",
-      "claim": "AI provider assignments apply per provider rather than per model or per app.",
+      "claim": "Provider user assignments operate at provider level, not per model or per app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
-      "quote": "Applied at the AI provider level, not the AI model level",
+      "quote": "AI provider assignments are: Applied at the AI provider level, not the AI model level",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
+      "n": 30,
       "where": "Why it matters; Governance controls; controls[3].note",
       "type": "applicability",
-      "claim": "Provider-level assignments are enforced across Microsoft Copilot and Copilot Studio experiences, beyond PowerPoint.",
+      "claim": "Provider assignments are enforced across Microsoft Copilot and Copilot Studio experiences rather than PowerPoint alone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
       "quote": "Provider-level assignments are enforced across Microsoft Copilot and Copilot Studio experiences.",
@@ -344,63 +355,19 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risk assessment: Data exposure; Scope: Users; Governance guidance",
-      "type": "applicability",
-      "claim": "When provider access is restricted, only assigned users or group members can use Copilot features relying on that provider.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
-      "quote": "When access is restricted by user or group assignment, only the specified users or group members can use Copilot features that rely on that AI provider.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 31,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Access can be assigned to individual users, Microsoft Entra ID security groups and nested security groups.",
+      "where": "Risk assessment: Change & support; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "Disabling Anthropic can remove access to Claude-dependent features beyond PowerPoint.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
-      "quote": "Administrators can assign access to: Individual users; Microsoft Entra ID security groups; Nested security groups",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "Some features are only available when Claude models are enabled. If you turn off Anthropic as a subprocessor, certain features may no longer be accessible.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Risk assessment: Security & identity; Governance guidance: After rollout; controls[0].note",
-      "type": "behaviour",
-      "claim": "Up to 999 combined user and group assignments are supported per AI provider.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
-      "quote": "Up to 999 combined user and group assignments are supported per AI provider.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope: Roles; Governance guidance: At rollout",
-      "type": "role",
-      "claim": "An AI Administrator or Global Administrator can configure Anthropic provider access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "You must be a member of the AI Administrator or Global Administrator role to perform this task.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Security & identity; Scope: Roles; Governance guidance: At rollout",
-      "type": "role",
-      "claim": "An AI Administrator or Global Administrator can configure OpenAI provider access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/openai-subprocessor",
-      "quote": "You must be a member of the AI Administrator or Global Administrator role to perform this task.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Data exposure; rationale: risk",
+      "where": "Risk assessment: Data exposure; Governance guidance; rationale: risk",
       "type": "availability",
       "claim": "Eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within that boundary as of December 9, 2026.",
       "status": "supported",
@@ -410,8 +377,8 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout; rationale: risk",
+      "n": 33,
+      "where": "Risk assessment: Data exposure; Governance guidance; rationale: risk",
       "type": "availability",
       "claim": "Other Claude models are not yet covered by the EU Data Boundary processing commitment.",
       "status": "supported",
@@ -421,29 +388,29 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 34,
       "where": "Risk assessment: Data exposure",
-      "type": "admin-path",
-      "claim": "Eligible customers seeking all processing within the EU Data Boundary must select Models hosted within the EU.",
+      "type": "applicability",
+      "claim": "Models hosted within the EU restricts available Claude models to those included in the EU Data Boundary.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#choose-which-claude-models-are-available-for-eligible-eu-data-boundary-customers",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "If you select Models hosted within the EU, only Claude models that are included in the EU Data Boundary will be available to your users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Keeping all Claude processing within the EU Data Boundary requires Models hosted within the EU and disabled flex routing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "If you want all processing to occur in the EU Data Boundary, select Models hosted within the EU and disable flex routing.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Keeping all Claude processing within the EU Data Boundary also requires disabling flex routing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#choose-which-claude-models-are-available-for-eligible-eu-data-boundary-customers",
-      "quote": "If you select Models hosted within the EU, LLM inferencing may occur outside the EU Data Boundary during times of peak demand if flex routing is enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
+      "n": 36,
       "where": "Risk assessment: Data exposure",
       "type": "availability",
       "claim": "Claude models are excluded from in-country processing commitments when applicable.",
@@ -454,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 37,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Models labelled Anthropic models with Data Retention entail storage of customer data by Anthropic.",
+      "claim": "For Anthropic models labelled with Data Retention, Anthropic stores data under its own terms.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "This means data is stored by Anthropic and not subject to your Microsoft Customer Agreement including commitments in the Product Terms and DPA.",
@@ -465,18 +432,7 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Use of Anthropic models with Data Retention is subject to Anthropic's own terms.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "Anthropic acts as an independent processor and use of Anthropic models with Data Retention is subject to acceptance of Anthropic's Commercial Terms of Service and Anthropic's Data Protection Addendum.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
+      "n": 38,
       "where": "Risk assessment: Data exposure",
       "type": "default",
       "claim": "Anthropic models with Data Retention are off by default for all scenarios.",
@@ -487,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 39,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "default",
-      "claim": "Models with Data Retention require a separate explicit tenant-admin opt-in.",
+      "claim": "Anthropic models with Data Retention require a separate explicit administrator opt-in.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "No users will have access to these models until the tenant admin explicitly opts in to enable use of Anthropic models with Data Retention.",
@@ -498,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 40,
       "where": "Risk assessment: Data exposure",
       "type": "availability",
-      "claim": "OpenAI-operated models are excluded from in-country processing commitments when applicable.",
+      "claim": "OpenAI-operated models are excluded from in-country processing commitments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/openai-subprocessor",
       "quote": "OpenAI models delivered through OpenAI as a subprocessor in Copilot experiences are currently excluded from in-country processing commitments when applicable.",
@@ -509,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 41,
       "where": "Risk assessment: Data exposure",
       "type": "availability",
-      "claim": "OpenAI-operated models are included in the EU Data Boundary subject to exceptions in its documentation.",
+      "claim": "OpenAI-operated models are included in the EU Data Boundary subject to exceptions documented by Microsoft.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/openai-subprocessor",
       "quote": "OpenAI operated models are included in the EU Data Boundary, except as otherwise noted in the EU Data Boundary documentation.",
@@ -520,10 +476,120 @@
       "fix": null
     },
     {
+      "n": 42,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "AI provider access can be assigned to individual users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
+      "quote": "Administrators can assign access to: Individual users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity; Governance guidance",
+      "type": "behaviour",
+      "claim": "AI provider access can be assigned to Microsoft Entra ID security groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
+      "quote": "Microsoft Entra ID security groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "AI provider access supports nested security groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
+      "quote": "Nested security groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Security & identity; Governance guidance: After rollout; controls[0].note",
+      "type": "behaviour",
+      "claim": "Each AI provider supports up to 999 combined user and group assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
+      "quote": "Up to 999 combined user and group assignments are supported per AI provider.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 46,
-      "where": "Scope: Clouds",
+      "where": "Risk assessment: Security & identity; Scope; Governance guidance; controls[0].note",
+      "type": "role",
+      "claim": "Changing either provider setting requires AI Administrator or Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/openai-subprocessor",
+      "quote": "You must be a member of the AI Administrator or Global Administrator role to perform this task.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes a model selection for creating and editing, not additional actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When create or edit a presentation with Copilot in PowerPoint, you can now select which model to use, including both Open AI and Anthropic models. Available to Microsoft 365 Copilot–licensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing",
+      "type": "date",
+      "claim": "The cited Office for Mac release entry is Version 16.109 dated May 12, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-office-for-mac",
+      "quote": "May 12, 2026 ... Version 16.109 (Build 26051019)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Mac release notes describe Edit with Copilot in PowerPoint as available with Microsoft 365 Copilot (Basic).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-office-for-mac",
+      "quote": "This experience is available with Microsoft 365 Copilot (Basic).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "That Mac release entry does not mention model choice.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: model choice, Anthropic and Edit with Copilot in the fetched Office for Mac release notes. Read the complete May 12, 2026 PowerPoint entry; it describes editing and Basic/Premium entitlements, but not model choice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "record",
+      "claim": "The roadmap record names no separate add-on or meter for choosing a model.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When create or edit a presentation with Copilot in PowerPoint, you can now select which model to use, including both Open AI and Anthropic models. Available to Microsoft 365 Copilot–licensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope",
       "type": "availability",
-      "claim": "Claude is unavailable to federal GCC customers and all GCC High and DoD customers.",
+      "claim": "Claude models are not available to federal GCC customers or any GCC High or DoD customers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "Claude models aren't available for federal customers in GCC or for any customers in GCC High and Department of Defense (DoD) environments.",
@@ -531,8 +597,8 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Scope: Clouds",
+      "n": 53,
+      "where": "Scope",
       "type": "availability",
       "claim": "OpenAI-operated models are not currently available in government or sovereign clouds.",
       "status": "supported",
@@ -542,151 +608,140 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Risk assessment: Change & support; Governance controls",
-      "type": "applicability",
-      "claim": "Microsoft warns that some Copilot features are available only when Claude is enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "Some features are only available when Claude models are enabled. If you turn off Anthropic as a subprocessor, certain features may no longer be accessible.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Cost and licensing: Licence",
-      "type": "date",
-      "claim": "The cited Office for Mac release note is Version 16.109, dated May 12, 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-office-for-mac#may-12,-2026",
-      "quote": "May 12, 2026\nVersion 16.109 (Build 26051019)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The Office for Mac release note describes Edit with Copilot in PowerPoint as available with Microsoft 365 Copilot (Basic).",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-office-for-mac#may-12,-2026",
-      "quote": "This experience is available with Microsoft 365 Copilot (Basic).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Cost and licensing: Licence",
-      "type": "absence",
-      "claim": "That PowerPoint release-note entry does not mention model choice.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/officeupdates/release-notes-office-for-mac \"16.109\" \"PowerPoint\" \"Basic\". Read the complete May 12 PowerPoint feature entry in the returned excerpt: it describes editing and Basic/Premium entitlements, not model choice.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[0].ui",
+      "n": 54,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "The printed Microsoft 365 admin center route reaches Anthropic's Specific users and groups access control.",
+      "claim": "The Anthropic access path runs from Copilot > Settings > View all through AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models > Specific users and groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models",
-      "quote": "Under Choose which users can access Anthropic models, select All users, or specify users and groups, and then select Save.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[0].api",
-      "type": "absence",
-      "claim": "An API or automation operation for Anthropic provider assignments is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph AI provider Anthropic OpenAI subprocessor settings API PowerShell configure access; site:learn.microsoft.com/graph \"Anthropic\" \"settings\". Opened provider/access docs and copilotPolicySetting resource/update references; no assignment operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[1].ui and controls[1].api",
-      "type": "absence",
-      "claim": "There is no current documented apps-only Claude option on either control surface following its retirement.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Claude \"apps only\" retired December 9 2026 API. Opened https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps: \"The All users for Microsoft 365 apps only option is no longer available.\" No replacement apps-only operation found.",
+      "quote": "under Available subprocessors for your organization, select Anthropic. ... Under Choose which users can access Anthropic models, select All users, or specify users and groups",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "The printed Microsoft 365 admin center route reaches OpenAI's All users access option.",
+      "where": "controls[0].api; Governance controls table; Open questions",
+      "type": "absence",
+      "claim": "No API or automation for the Anthropic provider assignment setting is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/openai-subprocessor#enable-the-use-of-openai-operated-models",
-      "quote": "Under Choose which users can access OpenAI operated models, select All users, or specify users and groups, and then select Save.",
+      "source": null,
+      "quote": "Searched: Microsoft Graph beta AI provider Anthropic OpenAI subprocessor settings PowerShell API access users groups; Anthropic PowerShell subprocessor; AI providers API Copilot. Read the provider/access pages and copilotPolicySetting supported identifiers; no assignment operation surfaced.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "controls[2].api",
+      "where": "controls[1].ui and controls[1].api; Governance controls table",
       "type": "absence",
-      "claim": "An API or automation operation for OpenAI provider assignments is not documented.",
+      "claim": "There is no current documented UI or API for the retired apps-only Claude option.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Graph AI provider Anthropic OpenAI subprocessor settings API PowerShell configure access; site:learn.microsoft.com/graph \"OpenAI\" \"subprocessor\". Read openai-subprocessor and copilotPolicySetting resource/update references; no provider-assignment operation found.",
+      "quote": "Searched: Claude All users Microsoft 365 apps only retired December 9 2026 API PowerShell. Read the retirement page, current Claude settings and copilotPolicySetting reference; the apps-only option is retired and no replacement apps-only UI or operation surfaced.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "controls[3].ui and controls[3].api; Governance controls",
-      "type": "absence",
-      "claim": "No PowerPoint-only model-choice switch is documented in an admin UI or API.",
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The OpenAI access path runs from Copilot > Settings > View all through AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > OpenAI > Choose which users can access OpenAI operated models > All users.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint model choice disable policy model selection Microsoft 365 Copilot PowerShell Graph. Read Anthropic/OpenAI provider pages, user/group access and copilotPolicySetting resource/update references; no PowerPoint-only model-picker switch found.",
+      "source": "https://learn.microsoft.com/copilot/implement/openai-subprocessor#enable-the-use-of-openai-operated-models",
+      "quote": "under Available subprocessors for your organization, select OpenAI. ... Under Choose which users can access OpenAI operated models, select All users, or specify users and groups",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "Governance controls; Open questions",
+      "where": "controls[2].api; Governance controls table; Open questions",
       "type": "absence",
-      "claim": "The Microsoft Graph Copilot policy settings API does not list AI provider settings among supported identifiers.",
+      "claim": "No API or automation for the OpenAI-operated provider assignment setting is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: site:learn.microsoft.com/graph \"Anthropic\" \"settings\"; site:learn.microsoft.com/graph \"OpenAI\" \"subprocessor\". Opened copilotPolicySetting resource/update: supported IDs cover chat pinning, open content, image generation, web search and Admin Copilot, not provider settings.",
+      "quote": "Searched: Microsoft Graph beta AI provider Anthropic OpenAI subprocessor settings PowerShell API access users groups; AI providers API Copilot. Read OpenAI settings, provider access and copilotPolicySetting supported identifiers; no provider-assignment operation surfaced.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap describes a model choice for creation and editing rather than describing new autonomous actions.",
+      "where": "controls[3].ui and controls[3].api; Governance controls table and notes",
+      "type": "absence",
+      "claim": "No PowerPoint-only model-choice switch is documented in either the admin UI or an API.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "When create or edit a presentation with Copilot in PowerPoint, you can now select which model to use, including both Open AI and Anthropic models.",
+      "source": null,
+      "quote": "Searched: PowerPoint Copilot model choice switch admin policy API default model; Copilot PowerPoint choose model Anthropic OpenAI model selector default admin disable. Read Claude/OpenAI settings, provider access and copilotPolicySetting; no PowerPoint-only selector switch surfaced.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "controls[2].note; Governance guidance: Before rollout; Governance controls",
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The Microsoft Graph Copilot policy settings API does not list an AI provider setting among its supported identifiers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+      "quote": "Only these values are accepted as the {id} path parameter. ... microsoft.copilot.copilotchatpinning ... blockaccesstoopenfiles ... imagegeneration ... allowwebsearch ... allowinadmincenters",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance guidance: Before rollout; Governance controls; controls[2].note",
       "type": "applicability",
-      "claim": "The OpenAI provider setting covers only OpenAI-operated models and leaves Microsoft-operated Azure OpenAI models available.",
+      "claim": "The OpenAI provider setting does not remove Microsoft-operated Azure OpenAI models.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/openai-subprocessor",
       "quote": "OpenAI models operated by Microsoft (Azure OpenAI) aren't affected and remain available in Copilot regardless of this setting.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Open questions: model identification in audit logs",
+      "type": "absence",
+      "claim": "Whether the specific model selected in PowerPoint is recorded in audit logs remains an open question.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "ModelName is the name of the model used. Not available in Microsoft 365 Copilot scenarios. ... Audit logs for Microsoft Copilot and Microsoft Copilot Chat include the model provider and model name when a request is processed.",
+      "severity": "minor",
+      "fix": "Replace this open question with: 'Microsoft's audit documentation is inconsistent about model names: its ModelTransparencyDetails table says ModelName is unavailable in Microsoft 365 Copilot scenarios, while Accessing Copilot audit logs says audit logs include the provider and model name. Which statement applies to PowerPoint? Watch https://learn.microsoft.com/purview/audit-copilot.' Cite that page in sources."
+    },
+    {
+      "n": 63,
+      "where": "Scope: Users; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "When provider access is restricted, only assigned users or group members can use features relying on that provider.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
+      "quote": "When access is restricted by user or group assignment, only the specified users or group members can use Copilot features that rely on that AI provider.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Open questions: Anthropic models with Data Retention",
+      "type": "behaviour",
+      "claim": "Fable-class models include examples of Anthropic models with Data Retention.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "Other Fable-class models may be provided as \"Anthropic models with Data Retention\" and require your organization to agree to Anthropic's terms as described in the next section.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Open questions: model used without a choice",
+      "type": "absence",
+      "claim": "The model used by PowerPoint when a user makes no model choice, including regional variation, is not documented in the sources found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot PowerPoint choose model Anthropic OpenAI model selector default admin disable; PowerPoint model choice default. Read the record, provider pages and Mac release entry; results about Auto concerned Cowork or general Copilot, not the PowerPoint editing selector.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-13T09:15:32.491Z",
+    "at": "2026-12-17T06:17:39.300Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -808,6 +863,12 @@
       "date": "2026-12-13",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-13",
+      "status": "verified-with-gaps",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

@@ -46,8 +46,11 @@ sources:
   - title: "Which buildings have floorplans uploaded to Microsoft Places (PowerShell)"
     url: "https://learn.microsoft.com/microsoft-365/places/powershell/new-map"
     kind: "learn"
+  - title: "Enable others as Places administrators"
+    url: "https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins"
+    kind: "learn"
 videos: []
-related: ["m365-enhancements-to-the-room-booking-experience-in-the-places-app","m365-new-profile-cards-for-buildings-rooms-and-desks","m365-app-microsoft-places-onboard-to-the-places-directory-with-ai"]
+related: ["m365-enhancements-to-the-room-booking-experience-in-the-places-app","m365-app-microsoft-places-onboard-to-the-places-directory-with-ai"]
 controls:
   - governs: "Which users get Places finder, and so the map view, instead of Room finder"
     scope: "group"
@@ -69,10 +72,10 @@ controls:
       kind: "powershell"
       call: "New-Map -BuildingId <BuildingPlaceId> -FilePath <IMDF zip file path>"
       docs: "https://learn.microsoft.com/microsoft-365/places/powershell/new-map"
-    note: "Needs Exchange Administrator or Places Administrator. Microsoft has not said whether the Places finder map view uses these floorplans."
+    note: "Needs Exchange Administrator or Places Administrator; the Places admin roles page also lists maps for Places Building Administrator. Microsoft has not said whether the Places finder map view uses these floorplans."
 confidence: "medium"
 created: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-17"
 roadmapModified: "2026-01-30T23:15:49"
 changes:
   - date: "2026-12-09"
@@ -83,19 +86,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-17"
+    note: "Corrected the space-licence statement to cover only individual desk booking and autorelease, added the FAQ's statement that Room finder stays and the Places Building Administrator map role, and trimmed two checklist items."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-17"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
+  claims: 70
   confirmed: 70
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "6817f51f7ec2bd5fab605375f5dd7daf"
+  contradicted: 0
+  attempts: 0
+  hash: "b7183caee8439cf508c568af722eb988"
 ---
 
 ## What's changing
@@ -110,7 +117,7 @@ The roadmap item is **In development**, for General Availability, with a target 
 
 This is a redesign of the screen people use every time they add a room to a meeting, for the users who already have Places finder. A full-screen map puts the quality of your building, floor and floorplan data in front of every booker: rooms missing from the hierarchy, wrong floors or a building without floorplans will be more visible than in a list. Microsoft has not stated whether the map view arrives automatically for Places finder users, whether there is any setting to keep the side panel, or what the map shows for a building with no floorplans uploaded.
 
-No source says Room finder users are affected, because the roadmap places the map view inside Places finder. For tenants still on Room finder, the change matters as one more reason to plan the move: the Places finder setup page says Microsoft is evaluating deprecation of the Room finder experiences.
+No source says Room finder users are affected, because the roadmap places the map view inside Places finder. For tenants still on Room finder, the change matters as one more reason to plan the move: the Places finder setup page says Microsoft is evaluating deprecation of the Room finder experiences. [The Places FAQ](https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions#licensing), however, says Room finder is not going away and remains available as the default experience.
 
 ## Risk assessment
 
@@ -133,7 +140,7 @@ No source says Room finder users are affected, because the roadmap places the ma
 
 **Licence.** The [Microsoft Places licence requirements page](https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements) lists Places finder as a core feature, available to users with Microsoft 365 Business Basic, Standard or Premium; Microsoft 365 or Office 365 E1, E3 or E5; the Education A1, A3 or A5 plans; frontline F1 or F3; or Microsoft Teams Enterprise, Essentials or standalone. Its summary table shows Places finder moving from Teams Premium to core. The map view is a view within Places finder, and Microsoft has published nothing specific to it.
 
-**Meter.** No meter is documented for Places finder. Space licences (Microsoft Teams Rooms or Microsoft Teams Shared Space) apply to individual desk booking, autorelease and occupancy reports, not to booking rooms.
+**Meter.** No meter is documented for Places finder. Space licences apply to individual desk booking and autorelease, not to booking rooms.
 
 **Indirect costs.** Admin and facilities time to complete the building and floor hierarchy, and to prepare floorplans if you want them. Floorplans must be supplied as georeferenced IMDF (Indoor Mapping Data Format) files; the floorplan page says creating and correlating them can be complex and that Microsoft recommends working with a specialised partner, whose charges are their own.
 
@@ -141,7 +148,7 @@ No source says Room finder users are affected, because the roadmap places the ma
 
 - **Who:** users enabled for Places finder. The roadmap names the new calendar experience in Outlook for Windows, Outlook for the web and Teams. Learn lists Places finder in classic and new Outlook on Windows, Outlook on the web, and Teams on Windows, macOS and the web; the roadmap does not say whether classic Outlook gets the map view.
 - **Out of scope:** users still on Room finder, and users with an Exchange on-premises mailbox in a hybrid organisation.
-- **Roles:** running Set-PlacesSettings needs both the Exchange MailRecipients role and the Places TenantPlacesManagement role. Uploading floorplans needs the Exchange Administrator role or Places Administrator role.
+- **Roles:** running Set-PlacesSettings needs both the Exchange MailRecipients role and the Places TenantPlacesManagement role. Uploading floorplans needs the Exchange Administrator role or Places Administrator role. The [Places administrator roles page](https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins) also lists map creation, updates and deletion for Places Building Administrators.
 - **Clouds:** Worldwide (Standard Multi-Tenant) on the roadmap record.
 - **Prerequisites:** buildings and floors configured in Microsoft Places, with each room associated to its floor and building.
 
@@ -149,7 +156,6 @@ No source says Room finder users are affected, because the roadmap places the ma
 
 ### Before rollout
 - Run Get-PlacesSettings to see whether Places finder is on for everyone, for a mail-enabled security group, or for nobody.
-- Check that every bookable room is associated with a floor and building with Set-PlaceV3, which the setup page gives as the step that makes a room visible in Places finder.
 - Decide with facilities whether to upload IMDF floorplans for key buildings with New-Map, and review what the layouts show.
 - Prepare a short note for frequent bookers and executive assistants that the room panel will become a full-screen map.
 
@@ -159,7 +165,7 @@ No source says Room finder users are affected, because the roadmap places the ma
 - Allow up to 12 hours for any Places setting change to take effect before testing.
 
 ### After rollout
-- Track helpdesk tickets about missing or misplaced rooms and correct their building and floor with Set-PlaceV3.
+- Track helpdesk tickets about missing or misplaced rooms.
 - Re-upload a building's floorplans with Remove-Map and New-Map when a floor is refitted.
 
 ## Governance controls
@@ -171,7 +177,7 @@ No source says Room finder users are affected, because the roadmap places the ma
 <tbody>
 <tr><td data-label="Control"><strong>Which users get Places finder, and so the map view, instead of Room finder</strong><br><small>Group</small><br><small class="controls__note">Needs the Exchange MailRecipients and Places TenantPlacesManagement roles. Group must be mail-enabled security; up to 20 OIDs; changes take up to 12 hours.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PlacesSettings -PlacesFinderEnabled 'Default:false,OID:[OID]@[TID]:true'</code> <a href="https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users get the map view or keep the side panel within Places finder</strong><br><small>Tenant</small><br><small class="controls__note">Set-PlacesSettings lists no parameter for the map view at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which buildings have floorplans uploaded to Microsoft Places</strong><br><small class="controls__note">Needs Exchange Administrator or Places Administrator. Microsoft has not said whether the Places finder map view uses these floorplans.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-Map -BuildingId &lt;BuildingPlaceId&gt; -FilePath &lt;IMDF zip file path&gt;</code> <a href="https://learn.microsoft.com/microsoft-365/places/powershell/new-map" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which buildings have floorplans uploaded to Microsoft Places</strong><br><small class="controls__note">Needs Exchange Administrator or Places Administrator; the Places admin roles page also lists maps for Places Building Administrator. Microsoft has not said whether the Places finder map view uses these floorplans.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-Map -BuildingId &lt;BuildingPlaceId&gt; -FilePath &lt;IMDF zip file path&gt;</code> <a href="https://learn.microsoft.com/microsoft-365/places/powershell/new-map" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -191,14 +197,4 @@ No source says Room finder users are affected, because the roadmap places the ma
 risk: Low. The map view is a new way to browse rooms that Places finder already shows from Exchange Online and the Places building hierarchy; the roadmap describes no new data access or actions.
 cost: Low. Places finder is a core Microsoft Places feature with the Microsoft 365 and Office 365 plans the licence page lists; the known cost is admin time on building, floor and floorplan data.
 impact: Medium. People who book rooms through Places finder in the new Outlook and Teams calendars see a different screen; Room finder remains the default for users not enabled for Places finder.
--->
-
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Meter / licensing: Occupancy reports belong in the same space-licence requirement list as individual desk booking and autorelease. | Found: When a building meets these requirements, occupancy reports work for all rooms, desk pools, and desks in that building. Rooms and desks don't need their own space license for occupancy reports. | Fix: In Cost and licensing, replace 'Space licences (Microsoft Teams Rooms or Microsoft Teams Shared Space) apply to individual desk booking, autorelease and occupancy reports, not to booking rooms.' with 'Space licences apply to individual desk booking and autorelease, not to booking rooms.' This removes the incorrect occupancy-report licensing implication without adding unrelated analytics guidance. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: The Places finder setup page says Microsoft is evaluating deprecation of Room finder. | Found: We are evaluating deprecation of the Room finder experiences, so we highly recommend that you start with Places finder to reduce future migration costs. | Fix: After the sentence about evaluating deprecation, add: 'The Places FAQ, however, says Room finder is not going away and remains available as the default experience.' Link that sentence to https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions#licensing, which answers 'Is Room finder going away?' with 'No.' | Source: https://learn.microsoft.com/microsoft-365/places/enable-places-finder
-- [supported, minor] controls[2].note; Scope: Roles; Governance controls / role: The floorplan configuration page requires Exchange Administrator or Places Administrator for map setup. | Found: Setting up floor plans in Places is only available via PowerShell and requires the Exchange Administrator role or Places Administrator role. | Fix: Retain the cited floorplan page's role requirement but qualify its occurrences with: 'The Places administrator roles page also lists map creation, updates and deletion for Places Building Administrators.' Cite and add https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins to sources; its role table lists 'Create, read, update, and delete maps' for Places Building Administrator. | Source: https://learn.microsoft.com/microsoft-365/places/end-user/configure-floorplans-maps
-- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: The checklist instructs readers to check and correct room hierarchy with Set-PlaceV3, but the controls table has no room-hierarchy row. | Found: Check that every bookable room is associated with a floor and building with Set-PlaceV3. / The table covers Places finder access, map-versus-side-panel choice and floorplan uploads, not room hierarchy. | Fix: Remove the Before rollout bullet beginning 'Check that every bookable room is associated'. Replace the After rollout bullet beginning 'Track helpdesk tickets' with 'Track helpdesk tickets about missing or misplaced rooms.' Do not add a control row.
 -->

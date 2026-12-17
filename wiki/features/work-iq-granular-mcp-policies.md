@@ -125,15 +125,17 @@ changes:
     note: "Reworded Why it matters so it names three documented Work IQ MCP controls rather than calling every lever coarse, and states the narrower gap: the initial policy has no per-app or scenario-specific templates."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-17"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -246,8 +248,9 @@ cost: Low. No charge for the policies themselves is published. Work IQ API usage
 impact: Medium. Administrators configure it, but developers and owners of agents and MCP clients that call Work IQ MCP would see requests denied by policy.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; controls[1].note / command: POST /beta/copilot/admin/catalog/packages/{id}/block blocks a package to prevent its usage. | Found: APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block | Fix: Append to controls[1].note and the corresponding rendered row: 'The block API is beta, subject to change, and not supported for production applications.' The cited block reference states this qualification. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block
+- [supported, minor] What's changing; Risk assessment: Autonomy & actions / default: The MCP policy governance page says mutation operations are not allowed by default. | Found: By default, mutation operations aren't allowed for safety. | Fix: Keep the attribution to the MCP policy governance page and qualify the unqualified repetition in Autonomy & actions. Add: 'The Copilot Studio Work IQ preview page instead says write operations are on by default, subject to organizational permissions and policies; verify the effective behavior for your client and tenant.' Cite https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq, which states 'Write operations are on by default. Your organization's permissions and policies still apply.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
+- [supported, minor] controls[1].api; Governance controls: second row / command: POST /beta/copilot/admin/catalog/packages/{id}/block blocks a package to prevent its usage. | Found: Block a Copilot package to prevent its usage. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block | Fix: Append to controls[1].note and the corresponding rendered row: 'The block API is beta, subject to change, and not supported for production applications.' The cited block reference states this qualification. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block
 -->

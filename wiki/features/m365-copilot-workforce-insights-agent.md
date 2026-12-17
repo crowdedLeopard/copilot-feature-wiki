@@ -118,15 +118,17 @@ changes:
     note: "Roadmap target moved to February CY2027 and its description now centres on an admin workspace for organisational definitions; the access-policy path now ends at Edit access policy; removed four checklist steps that had no control row."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
-  confirmed: 96
+  claims: 90
+  confirmed: 89
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -230,9 +232,9 @@ cost: Low. Learn requires a paid Microsoft 365 Copilot licence for users and del
 impact: Medium. Leaders, managers and their delegates notice it, and anyone whose attributes feed it is affected by what the access policies reveal; most staff will not use it directly.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui / admin-path: The printed access-policy route reaches Edit access policy, but omits the tools-to-migrate-or-import-data heading. | Found: Under the tools to migrate or import data table, select Microsoft 365 Organizational Data Service. ... select the access policy from the list, then select Edit access policy. | Fix: Use 'Settings > Setup > Migration and Imports > tools to migrate or import data > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies > policy > Edit access policy' in controls[2].ui.path and its rendered table, as given at https://learn.microsoft.com/viva/set-access-policies. | Source: https://learn.microsoft.com/viva/set-access-policies
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist tells administrators to review role holders, but no controls-table row covers role assignment or review. | Found: Review role holders and access policies whenever attributes, managers or business needs change. / Controls rows: agent installation; tenant blocking; attribute access policies; admin-assigned delegation. | Fix: Replace that checklist bullet with 'Review access policies whenever attributes, managers or business needs change.' Do not add a controls row.
+- [supported, minor] controls[2].ui; rendered controls table / admin-path: The printed access-policy route reaches Edit access policy but omits the tools-to-migrate-or-import-data heading. | Found: Under the tools to migrate or import data table, select Microsoft 365 Organizational Data Service. ... select the access policy from the list, then select Edit access policy. | Fix: Set controls[2].ui.path and its rendered route to 'Settings > Setup > Migration and Imports > tools to migrate or import data > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies > policy > Edit access policy', as documented at https://learn.microsoft.com/viva/set-access-policies. | Source: https://learn.microsoft.com/viva/set-access-policies
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist instructs readers to review role holders, but no controls-table row covers role assignment or review. | Found: Review role holders and access policies whenever attributes, managers or business needs change. / Table controls: installation audience; tenant blocking; organisational attribute access policies; admin-assigned delegation. | Fix: Replace the checklist bullet with 'Review access policies whenever attributes, managers or business needs change.' Do not add a control row.
 -->

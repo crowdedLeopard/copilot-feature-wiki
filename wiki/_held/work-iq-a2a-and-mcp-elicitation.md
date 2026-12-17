@@ -151,18 +151,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 102 statements confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 96 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 8 of 88 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 7
 verification:
-  status: "verified"
-  date: "2026-12-12"
+  status: "held"
+  date: "2026-12-17"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 96
+  claims: 88
+  confirmed: 80
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 8
+  attempts: 1
   hash: "360d63f53a339cd7c14312aec9d86592"
 ---
 
@@ -268,4 +270,19 @@ Spending policies limit who can consume credits and how much; they do not decide
 risk: Medium. A task that can stop and ask for authorisation adds a new prompt path into agent runs, and Microsoft Learn documents no control specific to it; the existing Work IQ MCP tenant policy is documented for MCP tool requests, without specifying coverage of A2A tasks or elicitation.
 cost: Variable. Work IQ API usage consumes Copilot Credits under usage-based billing; no rate or charge specific to elicitation is published.
 impact: Low. The roadmap item is aimed at A2A and MCP callers, so those who notice are developers, agent owners and the users their agents prompt; administrators see nothing unless they govern Work IQ access.
+-->
+
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] summary; What's changing; Governance guidance: After rollout / absence: Learn does not yet describe the Work IQ capability, leaving its behaviour known only from the roadmap. | Found: Tasks can pause for sign-in, confirmation, or additional input. See Handle authentication and input requests to recognize these states and resume the same task. | Fix: Replace the roadmap-only documentation claim in the summary and What's changing with: 'The roadmap remains In development, but Learn now documents pausing and resuming Work IQ A2A 1.0 tasks for sign-in, confirmation and additional input.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/overview and https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions. Narrow the documentation-watch advice to MCP-specific behaviour and remaining controls. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/overview
+- [contradicted, blocker] Why it matters / absence: Microsoft has not stated who receives Work IQ interaction requests. | Found: Work IQ A2A tasks can pause for sign-in, confirmation, or additional information. Present the interaction and return the user's response to the same task. | Fix: Replace the recipient gap with: 'For A2A 1.0, the client presents the interaction to the user and returns the user's response to the same task.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions; retain a recipient-routing question only for MCP. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions
+- [contradicted, blocker] Why it matters / absence: Microsoft has not stated who may approve these requests. | Found: Present the interaction and return the user's response to the same task. | Fix: Replace the blanket approval gap with: 'For A2A 1.0 confirmations, the client returns the user's explicit approval or rejection to the same task.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions. Do not infer a separate administrator-approval role. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions
+- [contradicted, blocker] Why it matters; Risk assessment: Security & identity; Open questions / absence: Microsoft has not explained whether a request represents sign-in or confirmation of an action. | Found: `TASK_STATE_AUTH_REQUIRED` | Connected-service sign-in is required. `TASK_STATE_INPUT_REQUIRED` | Confirmation or input is required. | Fix: Replace the undifferentiated A2A authorisation gap with: 'For A2A 1.0, TASK_STATE_AUTH_REQUIRED requests connected-service sign-in; TASK_STATE_INPUT_REQUIRED requests confirmation or input. Confirmations use explicit Allow or Deny responses; plain text does not authorise actions, and resuming does not approve other actions.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions. Narrow the corresponding Open questions item to MCP and any unresolved consent-grant details. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions
+- [contradicted, blocker] Risk assessment: Data exposure; Open questions / absence: Learn does not say what a Work IQ interaction request may ask for. | Found: Work IQ A2A tasks can pause for sign-in, confirmation, or additional information. | Fix: Replace the blanket gap with: 'A2A 1.0 documents connected-service sign-in, explicit action confirmation, structured input fields and conversational clarification. MCP-specific elicitation forms and URL-mode behaviour remain undocumented in the sources checked.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions and narrow the first Open questions item to MCP. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions
+- [contradicted, blocker] Risk assessment: Data exposure / absence: Learn does not say where Work IQ interaction answers go. | Found: Present the interaction and return the user's response to the same task. | Fix: Replace the blanket answer-routing gap with: 'For A2A 1.0, responses return to the same paused task using its taskId and returned contextId.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions. Do not treat this as a published storage or retention policy. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions
+- [contradicted, blocker] Risk assessment: Data exposure / absence: Avoiding credentials in interaction responses is not confirmed in Work IQ guidance. | Found: Send `Complete` only after sign-in; the service verifies authentication. Never include credentials. | Fix: Replace 'that guidance is not confirmed for Work IQ' with: 'Work IQ A2A 1.0 guidance separately says never to include credentials in a sign-in response.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions. Keep Cowork's broader no-secrets form guidance attributed to Cowork. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions
+- [contradicted, blocker] Scope / absence: Prerequisites for Work IQ interaction handling are not yet published. | Found: This article covers A2A 1.0 only. Use the A2A JSON-RPC endpoint with `Authorization: Bearer {access-token}` and `A2A-Version: 1.0` on every request. Don't omit the version header. | Fix: Replace the blanket prerequisites gap with: 'The documented A2A interaction flow covers A2A 1.0 only and requires Authorization: Bearer {access-token} and A2A-Version: 1.0 on every request.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions. Retain the rollout and elicitation-specific administrator-role gaps separately. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Autonomy & actions / default: The Copilot Studio Work IQ page says write operations are on by default. | Found: [This article is prerelease documentation and is subject to change.] Write operations are on by default. Your organization's permissions and policies still apply. | Fix: Change 'The Copilot Studio page for Work IQ says' to 'The prerelease Copilot Studio page for Work IQ says'. Retain both sources' differing default descriptions and the advice to check the actual tenant and agent. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
 -->

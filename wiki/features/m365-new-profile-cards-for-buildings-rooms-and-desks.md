@@ -103,7 +103,7 @@ controls:
     note: "Microsoft Learn documents no such switch at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-03"
-updated: "2026-12-12"
+updated: "2026-12-17"
 roadmapModified: "2026-07-24T22:00:08"
 changes:
   - date: "2026-12-03"
@@ -122,19 +122,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 97 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 104 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-17"
+    note: "Corrected the space licence paragraph: rooms and desks do not need their own space licence for occupancy reports, so that requirement was removed for rooms and individual desks."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-17"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 104
-  confirmed: 102
+  claims: 99
+  confirmed: 98
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "be07205d187e9db2110473be921bad2b"
+  contradicted: 1
+  attempts: 0
+  hash: "57e0b8c91550b4204138f739e3cef4fa"
 ---
 
 ## What's changing
@@ -173,7 +177,7 @@ The cards are created automatically, so nobody has to switch them on. Treat this
 
 **Meter.** No meter for the cards is documented at the time of writing (December 2026).
 
-**Space licences.** For rooms, auto-release and occupancy reports require MTR, MTSS or MTSS-SS. For individual desks, booking, auto-release and occupancy reports require MTSS or MTSS-SS. For individual desk booking, Microsoft documents a transition exception: customers with active Teams Premium subscriptions continue to enjoy premium features until renewal. The licence page does not tie these requirements to profile cards.
+**Space licences.** For rooms, auto-release requires MTR, MTSS or MTSS-SS. For individual desks, booking and auto-release require MTSS or MTSS-SS. For individual desk booking, Microsoft documents a transition exception: customers with active Teams Premium subscriptions continue to enjoy premium features until renewal. The licence page does not tie these requirements to profile cards.
 
 **Indirect cost.** The main cost is admin time. Someone has to complete building addresses, the floor and section hierarchy, room metadata and photos, because the card is only as complete as that configuration.
 
@@ -231,9 +235,8 @@ cost: Low. The Places licence page names the Microsoft 365, Office 365 and Teams
 impact: Medium. Employees who look up or book rooms and desks see the new cards, and facilities and Exchange admins have to keep the place data behind them accurate.
 -->
 
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Space licences / licensing: Room occupancy reports require the room to have MTR, MTSS or MTSS-SS. | Found: When a building meets these requirements, occupancy reports work for all rooms, desk pools, and desks in that building. Rooms and desks don't need their own space license for occupancy reports. | Fix: Replace 'For rooms, auto-release and occupancy reports require MTR, MTSS or MTSS-SS.' with 'For rooms, auto-release requires MTR, MTSS or MTSS-SS.' The updated licence page explicitly removes an individual room space-licence requirement for occupancy reports. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
-- [contradicted, blocker] Cost and licensing: Space licences / licensing: Individual desk occupancy reports require the desk to have MTSS or MTSS-SS. | Found: When a building meets these requirements, occupancy reports work for all rooms, desk pools, and desks in that building. Rooms and desks don't need their own space license for occupancy reports. | Fix: Replace 'For individual desks, booking, auto-release and occupancy reports require MTSS or MTSS-SS.' with 'For individual desks, booking and auto-release require MTSS or MTSS-SS.' Retain the following Teams Premium transition sentence. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist requests checks of parent links, capacity and building addresses without corresponding controls-table entries. | Found: find rooms, workspaces and desks with no parent, missing capacity or a missing building address. ... Label, tags and accessibility recorded for a place | Fix: Remove the first Before rollout bullet: its parent-link, capacity and building-address checks have no corresponding controls-table row.
 -->

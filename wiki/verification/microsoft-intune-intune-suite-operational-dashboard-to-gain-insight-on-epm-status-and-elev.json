@@ -3,7 +3,7 @@
   "roadmapId": 491027,
   "title": "Microsoft Intune: Endpoint Privilege Management operational dashboard for rollout status, elevations and rule suggestions",
   "status": "verified",
-  "date": "2026-12-15",
+  "date": "2026-12-17",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,19 +14,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 85,
-    "confirmed": 85,
+    "claims": 84,
+    "confirmed": 84,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing's roadmap facts, reporting controls, permissions and licensing statements are supported. It appropriately distinguishes the documented Overview dashboard from the planned operational dashboard and leaves the latter's arrival behavior and rollout window unresolved.",
+  "summary": "The briefing's control paths, Graph operations, licensing qualifications and reporting limits are supported. The changed Intune update pages still describe the EPM scope-tag fix as in development and commercial Microsoft 365 E5 entitlement as a gradual rollout.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing",
+      "where": "title; summary; What's changing",
       "type": "record",
       "claim": "Microsoft plans an operational dashboard for Endpoint Privilege Management.",
       "status": "supported",
@@ -37,7 +37,7 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing",
+      "where": "title; summary; What's changing",
       "type": "record",
       "claim": "The planned dashboard focuses EPM insights on rollout status.",
       "status": "supported",
@@ -48,9 +48,9 @@
     },
     {
       "n": 3,
-      "where": "summary; What's changing",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The planned dashboard includes insights on elevations in the environment.",
+      "claim": "The planned dashboard provides insights on elevations in the environment.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "as well as elevations in the environment",
@@ -59,9 +59,9 @@
     },
     {
       "n": 4,
-      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
+      "where": "title; summary; What's changing; Risk assessment",
       "type": "record",
-      "claim": "The roadmap describes suggestions for new rules to create.",
+      "claim": "The planned dashboard provides suggestions for new rules to create.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "and suggestions for new rules to create.",
@@ -70,17 +70,6 @@
     },
     {
       "n": 5,
-      "where": "What's changing; front matter: licensing.notes",
-      "type": "licensing",
-      "claim": "Endpoint Privilege Management is an Intune Suite capability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/whats-new/",
-      "quote": "Microsoft is adding several Intune Suite capabilities to Microsoft 365 E3 and Microsoft 365 E5 ... Microsoft 365 E5 includes all Microsoft 365 E3 capabilities, plus: ... Endpoint Privilege Management",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "EPM lets standard users run approved files with administrator rights.",
@@ -91,296 +80,21 @@
       "fix": null
     },
     {
+      "n": 6,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap identifies this as an Intune Suite capability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Intune: Intune Suite - Operational dashboard to gain insight on EPM status and elevations.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 7,
-      "where": "front matter: status; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap status is In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: targetDate; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap target is October CY2025.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"October CY2025\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists the Desktop platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"Worldwide (Standard Multi-Tenant)\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists GCC.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"GCC\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists GCC High.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"GCC High\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"DoD\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Open questions",
-      "type": "record",
-      "claim": "The October CY2025 target has passed while the supplied roadmap status remains In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"October CY2025\"; \"status\": \"In development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether the planned dashboard appears automatically for EPM tenants.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Intune \"EPM\" \"dashboard\" \"automatically\"; Endpoint Privilege Management operational dashboard rollout status 491027 automatically enabled price. Opened EPM reports, What's new and In development; none states the planned dashboard's default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: licensing.model; rationale: cost",
-      "type": "licensing",
-      "claim": "The add-on licensing model is supported for EPM beyond Intune Plan 1 or Plan 2, with the E5 route qualified in the notes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
-      "quote": "This feature requires a subscription in addition to Microsoft Intune Plan 1 or Plan 2.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "The EPM reports page requires a subscription in addition to Microsoft Intune Plan 1 or Plan 2.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
-      "quote": "This feature requires a subscription in addition to Microsoft Intune Plan 1 or Plan 2.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft documents EPM among the capabilities included in Microsoft 365 E5.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/whats-new/",
-      "quote": "Microsoft 365 E5 includes all Microsoft 365 E3 capabilities, plus:\n\n- Endpoint Privilege Management",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "availability",
-      "claim": "The Microsoft 365 E5 capability additions are rolling out gradually.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/whats-new/",
-      "quote": "These capabilities are gradually rolling out.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Eligible tenants are provisioned automatically for these Microsoft 365 capability additions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/whats-new/",
-      "quote": "Eligible tenants are automatically provisioned, and no action is required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Cost and licensing",
-      "type": "date",
-      "claim": "The cited Microsoft 365 E5 announcement appears under the week of June 29, 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/whats-new/",
-      "quote": "Week of June 29, 2026 (Service release 2606)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The Microsoft 365 E5 update described here applies to commercial plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/whats-new/",
-      "quote": "This update applies to commercial Microsoft 365 E3 and E5.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The announcement makes no change to Education plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/whats-new/",
-      "quote": "There are no changes to the Education (EDU) or frontline worker (FLW) plans at this time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The announcement makes no change to frontline worker plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/whats-new/",
-      "quote": "There are no changes to the Education (EDU) or frontline worker (FLW) plans at this time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Intune Suite packaging for Government plans is planned to align with equivalent enterprise plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/whats-new/",
-      "quote": "For Government plans, Intune Suite packaging is planned to align with the equivalent enterprise plans",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The planned Government packaging alignment is subject to compliance and regulatory requirements.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/whats-new/",
-      "quote": "subject to compliance and regulatory requirements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "An advanced-capability trial lasts 90 days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/fundamentals/advanced-capabilities",
-      "quote": "- **Duration:** 90 days",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "An advanced-capability trial allows up to 250 users per tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/fundamentals/advanced-capabilities",
-      "quote": "- **Maximum users:** 250 per tenant",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No dashboard-specific price is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Intune EPM dashboard separate price licensing; Endpoint Privilege Management operational dashboard rollout status 491027 automatically enabled price. Opened EPM reports, advanced capabilities and What's new; found EPM licensing but no dashboard-specific price.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The advanced-capabilities page lists several licensing routes for the collection without stating that Plan 2 includes EPM.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/fundamentals/advanced-capabilities",
-      "quote": "Advanced capabilities are available through Microsoft Intune Plan 2, the Microsoft Intune Suite, and select Microsoft 365 bundles. For what's included in each plan, current pricing, and how to buy, see Microsoft Intune plans and pricing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[2].ui; What's changing; Governance controls table",
+      "where": "controls[2].ui; What's changing; Governance controls",
       "type": "admin-path",
-      "claim": "The current Overview dashboard is at Microsoft Intune admin center > Endpoint security > Endpoint Privilege Management > Overview.",
+      "claim": "The current dashboard is at Microsoft Intune admin center > Endpoint security > Endpoint Privilege Management > Overview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
       "quote": "EPM reports are found within the Microsoft Intune admin center at Endpoint security > Endpoint Privilege Management, and available through the Overview tab and the Reports tab.",
@@ -388,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 8,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Overview tab is a readiness dashboard for moving administrator users to standard users.",
+      "claim": "Learn describes Overview as a readiness dashboard for moving administrator users to standard users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
       "quote": "The Overview tab is a readiness dashboard for moving admin users to standard users.",
@@ -399,21 +113,21 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 9,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Overview dashboard tiles draw details from the last 48 hours.",
+      "claim": "The Overview dashboard tiles draw details from the last 48 hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
-      "quote": "Information tiles on this dashboard include details pulled from the last 48 hours",
+      "quote": "Information tiles on this dashboard include details pulled from the last 48 hours for the following file and elevation activities:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 10,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "The dashboard includes a count of users with only unmanaged file elevations.",
+      "claim": "A tile identifies the count of users with only unmanaged file elevations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
       "quote": "Users who have only unmanaged file elevations. This tile identifies the count of users who are running files in an elevated context that aren't managed by EPM.",
@@ -421,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 11,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "A dashboard user tile covers both managed and unmanaged file elevations.",
+      "claim": "The dashboard includes a tile for users with both managed and unmanaged file elevations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
       "quote": "Users who have both managed and unmanaged file elevations. This tile can help you identify how to refine elevation settings policy to help audit file elevations and begin to move them into a managed state.",
@@ -432,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 12,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "A dashboard user tile covers users with only managed elevations.",
+      "claim": "The dashboard includes a tile for users with only managed elevations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
       "quote": "User with only managed elevations. The information provided by this tile helps identify those users who might be ready to run without admin permissions assigned to their user account.",
@@ -443,8 +157,8 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "What's changing; Governance guidance: After rollout",
+      "n": 13,
+      "where": "What's changing; Governance guidance",
       "type": "behaviour",
       "claim": "The dashboard lists frequently unmanaged elevations.",
       "status": "supported",
@@ -454,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 14,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "The dashboard identifies files frequently approved by support.",
+      "claim": "The dashboard identifies files frequently approved by support that might be candidates for a non-support-approved elevation rule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
       "quote": "Frequently approved by support. Use this information to understand files that currently require support approval to elevate but might be candidates for a non-support approved elevation rule.",
@@ -465,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "What's changing; Why it matters; Governance guidance: After rollout",
+      "n": 15,
+      "where": "What's changing; Why it matters; Governance guidance",
       "type": "behaviour",
-      "claim": "The dashboard identifies frequently denied elevations.",
+      "claim": "The dashboard lists frequently denied elevations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
       "quote": "Frequently denied elevations. View the files that most frequently are denied, which can help identify new files that require elevation rules.",
@@ -476,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Elevation trends appears at the bottom of the dashboard.",
@@ -487,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 17,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft describes dashboard tiles as helping identify files needing new or refined elevation rules.",
+      "claim": "Dashboard tiles help identify files needing new or refined elevation rules.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
       "quote": "This list can help you identify files that either are unmanaged or might need refined elevation rules or have existing elevation rules applied to additional users.",
@@ -498,32 +212,32 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 18,
       "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not explicitly identified the documented Overview tab as the dashboard described by this roadmap item.",
+      "claim": "Microsoft has not explicitly identified the documented Overview tab as the dashboard described by roadmap item 491027.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Intune\" \"operational dashboard\" \"EPM\" rollout date; Endpoint Privilege Management operational dashboard rollout status 491027 automatically enabled price. Opened EPM reports, What's new and In development; no explicit identity with the roadmap item found.",
+      "quote": "Searched: 'Endpoint Privilege Management operational dashboard rollout status 491027 automatically default Overview'; opened monitor-reports, whats-new and in-development. No explicit identification of Overview with item 491027 was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 19,
       "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Learn does not describe the planned dashboard's rollout status view.",
+      "claim": "Learn does not describe a rollout-status view for this planned dashboard.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Intune \"operational dashboard\" \"rollout\"; \"Intune\" \"operational dashboard\" \"EPM\" rollout date. Read EPM reports' Overview dashboard and searched What's new and In development for dashboard and rollout status; no rollout-status view description found.",
+      "quote": "Searched: 'Endpoint Privilege Management operational dashboard existing reports elevation prompts changes rollout status'; read monitor-reports and searched whats-new and in-development for EPM and dashboard. No rollout-status view was described.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 20,
       "where": "What's changing; rationale: risk",
       "type": "behaviour",
-      "claim": "The documented dashboard is powered by EPM reporting data.",
+      "claim": "The readiness dashboard is powered by the EPM reports' data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
       "quote": "The Reports tab presents several report tiles for different aspects of EPM, which also help power the readiness dashboard.",
@@ -531,8 +245,8 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "What's changing; controls[2].note; Governance guidance: After rollout",
+      "n": 21,
+      "where": "What's changing; controls[2].note; Governance guidance",
       "type": "behaviour",
       "claim": "EPM report data is retained for 30 days.",
       "status": "supported",
@@ -542,21 +256,21 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "EPM report data is processed once every 24 hours.",
+      "claim": "EPM reporting data is processed once every 24 hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
-      "quote": "Data is processed once every 24 hours.",
+      "quote": "Data is processed once every 24 hours. There might be a delay before seeing data in the elevation usage reports.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "What's changing; Why it matters; Governance controls; rationale: risk",
+      "n": 23,
+      "where": "summary; What's changing; Why it matters; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "The Windows elevation settings policy's Reporting scope determines what device data is available in EPM reports and their dashboard.",
+      "claim": "The Windows elevation settings policy's Reporting scope determines which device data is available to EPM reports and the dashboard.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
       "quote": "The information available in Endpoint Privilege Management (EPM) reports depends on the reporting scope of a device. The reporting scope for each device is configured as part of a Windows elevation settings policy",
@@ -564,32 +278,186 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: impact",
-      "type": "absence",
-      "claim": "No source states that existing EPM behavior or reports change when the planned dashboard arrives.",
+      "n": 24,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Intune EPM operational dashboard changes existing behavior elevation prompts. Opened EPM reports, elevation settings, deployment planning, What's new and In development; no statement of dashboard-driven changes to existing EPM behavior or reports found.",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Risk assessment: Autonomy & actions; rationale: impact",
-      "type": "absence",
-      "claim": "No source states that the planned dashboard changes elevation prompts.",
+      "n": 25,
+      "where": "front matter: targetDate; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is October CY2025.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Intune EPM operational dashboard changes existing behavior elevation prompts. Read elevation settings, EPM reports and deployment planning; searched What's new and In development. No dashboard-related elevation-prompt change found.",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2025\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "n": 26,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap includes Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"Worldwide (Standard Multi-Tenant)\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap includes GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"GCC\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap includes GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"GCC High\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap includes DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"DoD\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Open questions",
+      "type": "date",
+      "claim": "The October CY2025 target has passed as of the December 17, 2026 run while the record remains In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"targetDate\": \"October CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2025-09-09T23:15:14.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-09-09T23:15:14\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The planned dashboard's default state is unknown, including whether it appears automatically for EPM tenants.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Endpoint Privilege Management operational dashboard rollout status 491027 automatically default Overview' and '\"Endpoint Privilege Management\" \"dashboard\" \"automatically\"'; opened monitor-reports, whats-new and in-development; no dashboard arrival default was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters; Risk assessment; rationale: impact",
+      "type": "absence",
+      "claim": "No source states that existing EPM behaviour changes when the planned dashboard arrives.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Endpoint Privilege Management operational dashboard existing reports elevation prompts changes rollout status'; opened monitor-reports, whats-new and in-development; no change to existing EPM behaviour on dashboard arrival was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment; rationale: impact",
+      "type": "absence",
+      "claim": "No source states that elevation prompts change when the planned dashboard arrives.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Endpoint Privilege Management operational dashboard existing reports elevation prompts changes rollout status'; read monitor-reports, manage-elevation-settings and create-elevation-rules, and searched whats-new and in-development; no dashboard-related prompt change was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that existing EPM reports change when the planned dashboard arrives.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Endpoint Privilege Management operational dashboard existing reports elevation prompts changes rollout status'; read monitor-reports and searched whats-new and in-development; no dashboard arrival change to existing reports was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published a rollout window for the planned dashboard beyond the roadmap target.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Endpoint Privilege Management\" \"dashboard\" \"rollout\"'; read the roadmap record and searched whats-new and in-development for EPM, dashboard and privilege; found no dashboard rollout window beyond October CY2025.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Why it matters; Risk assessment",
       "type": "behaviour",
-      "claim": "The elevation report lists the file name for each reported elevation.",
+      "claim": "The Elevation report includes the file name for each reported elevation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
       "quote": "File name - The name of the file that received an elevation request.",
@@ -597,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "n": 41,
+      "where": "Why it matters; Risk assessment",
       "type": "behaviour",
-      "claim": "The elevation report identifies the user requesting elevation.",
+      "claim": "The Elevation report identifies the user requesting elevation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
       "quote": "User - The user who requested elevation of the file.",
@@ -608,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "n": 42,
+      "where": "Why it matters; Risk assessment",
       "type": "behaviour",
-      "claim": "The elevation report identifies the device on which the request was made.",
+      "claim": "The Elevation report identifies the device on which the request was made.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
       "quote": "Device - The name of the device on which the file request was made.",
@@ -619,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Risk assessment: Data exposure",
+      "n": 43,
+      "where": "Risk assessment",
       "type": "behaviour",
-      "claim": "User-entered business justifications can be reviewed when Reporting scope includes endpoint elevations.",
+      "claim": "Users' business justifications are saved and can be reviewed when Reporting scope includes endpoint elevations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
       "quote": "User input is saved and can be reviewed through logs if the Reporting scope includes collection of endpoint elevations.",
@@ -630,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Risk assessment: Data exposure; Scope; Governance controls; rationales: risk and impact",
+      "n": 44,
+      "where": "summary; Risk assessment; Scope; Governance controls; rationale: risk; rationale: impact",
       "type": "role",
-      "claim": "Viewing EPM reports, including the Overview dashboard, requires Endpoint Privilege Management Policy Authoring > View Reports.",
+      "claim": "Viewing EPM reports and their Overview dashboard requires Endpoint Privilege Management Policy Authoring > View Reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
       "quote": "To view EPM reports in the Microsoft Intune admin center or through the Microsoft Graph API, users must be assigned a role that includes the Endpoint Privilege Management Policy Authoring > View Reports permission",
@@ -641,96 +509,85 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "n": 45,
+      "where": "Risk assessment; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "The in-development list describes a fix so EPM reports display only users and devices within the viewer's assigned scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/whats-new/in-development",
+      "quote": "We're fixing how scope tags work with Endpoint Privilege Management (EPM) reports. With this change, EPM reports will respect the report viewer's assigned scope and display the details for only the users and devices that the report user is scoped to view.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment; Governance guidance",
       "type": "role",
       "claim": "Endpoint Privilege Manager includes the EPM View Reports permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
-      "quote": "The following built-in roles include this permission:\n\n- Endpoint Privilege Manager",
+      "quote": "The following built-in roles include this permission: ... Endpoint Privilege Manager",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "n": 47,
+      "where": "Risk assessment; Governance guidance",
       "type": "role",
       "claim": "Endpoint Privilege Reader includes the EPM View Reports permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
-      "quote": "The following built-in roles include this permission:\n\n- Endpoint Privilege Manager\n- Endpoint Privilege Reader",
+      "quote": "The following built-in roles include this permission: ... Endpoint Privilege Reader",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "n": 48,
+      "where": "Risk assessment; Governance guidance",
       "type": "role",
       "claim": "Endpoint Security Manager includes the EPM View Reports permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
-      "quote": "The following built-in roles include this permission:\n\n- Endpoint Privilege Manager\n- Endpoint Privilege Reader\n- Endpoint Security Manager",
+      "quote": "The following built-in roles include this permission: ... Endpoint Security Manager",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "n": 49,
+      "where": "Risk assessment; Governance guidance",
       "type": "role",
-      "claim": "Read Only Operator includes EPM View Reports and therefore grants EPM report access.",
+      "claim": "Read Only Operator includes EPM View Reports and can therefore view EPM report data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
-      "quote": "The following built-in roles include this permission:\n\n- Endpoint Privilege Manager\n- Endpoint Privilege Reader\n- Endpoint Security Manager\n- Read Only Operator",
+      "quote": "The following built-in roles include this permission: ... Read Only Operator",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout; Open questions",
+      "n": 50,
+      "where": "Risk assessment",
       "type": "behaviour",
-      "claim": "Microsoft's in-development list describes a forthcoming scope-tags fix for EPM reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/whats-new/in-development",
-      "quote": "We're fixing how scope tags work with Endpoint Privilege Management (EPM) reports.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "The planned scope-tags fix limits report details to users and devices the report viewer is scoped to view.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/whats-new/in-development",
-      "quote": "With this change, EPM reports will respect the report viewer's assigned scope and display the details for only the users and devices that the report user is scoped to view.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Elevation rules take effect through Windows elevation rules policies assigned by administrators.",
+      "claim": "Elevation rules take effect through elevation rules policies assigned by an administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/create-elevation-rules",
-      "quote": "When added to an existing policy, the new rule is immediately available to that policies list of assigned groups.\n- When a new policy is created, you must edit that policy to assign groups before it becomes available for use.",
+      "quote": "When added to an existing policy, the new rule is immediately available to that policies list of assigned groups. ... When a new policy is created, you must edit that policy to assign groups before it becomes available for use.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Risk assessment: Change & support",
+      "n": 51,
+      "where": "Risk assessment",
       "type": "behaviour",
       "claim": "Microsoft recommends specifying a required file path in all elevation rule types.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
-      "quote": "Require file path restrictions in all rule types\n\nWhen configuring an elevation rule, specify a required File path.",
+      "quote": "Require file path restrictions in all rule types ... When configuring an elevation rule, specify a required File path.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Risk assessment: Change & support",
+      "n": 52,
+      "where": "Risk assessment",
       "type": "behaviour",
       "claim": "The file-path recommendation also applies to rules automatically created from the Elevation report.",
       "status": "supported",
@@ -740,64 +597,251 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "The custom-role permission path is Intune admin center > Tenant administration > Roles > All roles > Create > Basics > Permissions > Endpoint Privilege Management Policy Authoring > View Reports.",
+      "n": 53,
+      "where": "front matter: licensing.model; licensing.notes; rationale: cost",
+      "type": "licensing",
+      "claim": "EPM is an add-on entitlement beyond base Intune, with Suite and commercial E5 routes qualified in the notes and body.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
-      "quote": "choose Tenant administration > Roles > All roles > Create.\nOn the Basics page, enter a name and description\nOn the Permissions page, choose the permissions\nEndpoint Privilege Management Policy Authoring | View Reports | Allows administrators to view Endpoint Privilege Management (EPM) reports.",
+      "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
+      "quote": "This feature requires a subscription in addition to Microsoft Intune Plan 1 or Plan 2.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The EPM reports page explicitly requires a subscription in addition to Intune Plan 1 or Plan 2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
+      "quote": "This feature requires a subscription in addition to Microsoft Intune Plan 1 or Plan 2.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The advanced-capabilities page lists licensing routes for the collection without stating that Plan 2 includes EPM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/advanced-capabilities",
+      "quote": "Advanced capabilities are available through Microsoft Intune Plan 2, the Microsoft Intune Suite, and select Microsoft 365 bundles. For what's included in each plan, current pricing, and how to buy, see Microsoft Intune plans and pricing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "front matter: licensing.notes; What's changing; Cost and licensing",
+      "type": "licensing",
+      "claim": "EPM can be licensed through the Microsoft Intune Suite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-security/endpoint-security-policies#endpoint-security-features",
+      "quote": "You can license EPM as a standalone add-on or as part of the Microsoft Intune Suite.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The What's new entry for the week of June 29, 2026 says Microsoft 365 E5 includes EPM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/whats-new/",
+      "quote": "Week of June 29, 2026 (Service release 2606) ... Microsoft 365 E5 includes all Microsoft 365 E3 capabilities, plus: ... Endpoint Privilege Management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "availability",
+      "claim": "The Microsoft 365 bundle entitlement update is rolling out gradually.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/whats-new/",
+      "quote": "These capabilities are gradually rolling out.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Eligible tenants are automatically provisioned for the bundle entitlement update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/whats-new/",
+      "quote": "Eligible tenants are automatically provisioned, and no action is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The E5 entitlement update described in What's new applies to commercial plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/whats-new/",
+      "quote": "This update applies to commercial Microsoft 365 E3 and E5.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The entitlement update makes no change to Education plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/whats-new/",
+      "quote": "There are no changes to the Education (EDU) or frontline worker (FLW) plans at this time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The entitlement update makes no change to frontline worker plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/whats-new/",
+      "quote": "There are no changes to the Education (EDU) or frontline worker (FLW) plans at this time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Government Intune Suite packaging is planned to align with equivalent enterprise plans, subject to compliance and regulatory requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/whats-new/",
+      "quote": "For Government plans, Intune Suite packaging is planned to align with the equivalent enterprise plans, subject to compliance and regulatory requirements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "An advanced-capability trial lasts 90 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/advanced-capabilities",
+      "quote": "Trial summary ... Duration: 90 days",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "An advanced-capability trial supports up to 250 users per tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/advanced-capabilities",
+      "quote": "Maximum users: 250 per tenant",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a separate price specifically for the dashboard.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Endpoint Privilege Management operational dashboard price licensing Intune Suite' and '\"Endpoint Privilege Management\" \"dashboard\" \"price\"'; opened monitor-reports, advanced-capabilities, endpoint-security-policies and whats-new; found no dashboard-specific price.",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /v1.0/deviceManagement/roleDefinitions creates an Intune role definition for the custom role permission.",
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "The reporting devices are Windows devices with an elevation settings policy enabling EPM and sending reporting data.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
-      "quote": "Create a new roleDefinition object.\nPOST https://graph.microsoft.com/v1.0/deviceManagement/roleDefinitions",
+      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
+      "quote": "Endpoint Privilege Management: Set to Enabled (default). When Enabled, a device uses Endpoint Privilege Management. ... When set to No, a device doesn't report diagnostic data or information about file elevations to Intune.",
       "severity": null,
       "fix": null
     },
     {
       "n": 68,
-      "where": "controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "The role-definition request body sets the rolePermissions property.",
+      "where": "Scope; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "Diagnostic data only does not report file-elevation information to Intune.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
-      "quote": "rolePermissions | rolePermission collection | List of Role Permissions this role is allowed to perform. These must match the actionName that is defined as part of the rolePermission.",
+      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
+      "quote": "Diagnostic data only: Only diagnostic data for the operation of Endpoint Privilege Management is collected. Information about file elevations isn't reported to Intune.",
       "severity": null,
       "fix": null
     },
     {
       "n": 69,
-      "where": "controls[0].note; Governance controls table",
-      "type": "role",
-      "claim": "Custom roles grant EPM report access by enabling View Reports under Endpoint Privilege Management Policy Authoring.",
+      "where": "controls[0].ui; Governance controls; Governance guidance",
+      "type": "admin-path",
+      "claim": "The custom-role route is Intune admin center > Tenant administration > Roles > All roles > Create > Basics > Permissions > Endpoint Privilege Management Policy Authoring > View Reports.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
-      "quote": "For custom roles, ensure the View Reports action is enabled under Endpoint Privilege Management Policy Authoring.",
+      "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
+      "quote": "choose Tenant administration > Roles > All roles > Create. ... On the Basics page ... On the Permissions page ... Endpoint Privilege Management Policy Authoring | View Reports | Allows administrators to view Endpoint Privilege Management (EPM) reports.",
       "severity": null,
       "fix": null
     },
     {
       "n": 70,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Reporting scope is at Intune admin center > Endpoint security > Endpoint Privilege Management > Policies > Create Policy > Windows > Windows elevation settings policy > Create > Basics > Configuration settings > Reporting scope.",
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "POST /v1.0/deviceManagement/roleDefinitions creates a role definition with the specified role permissions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
-      "quote": "go to Endpoint security > Endpoint Privilege Management > select the Policies tab > and then select Create Policy. Set the Platform to Windows, Profile to Windows elevation settings policy, and then select Create.\nOn Basics\nOn Configuration settings\nReporting scope",
+      "source": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/deviceManagement/roleDefinitions",
       "severity": null,
       "fix": null
     },
     {
       "n": 71,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "The role-definition request body uses rolePermissions to specify the permissions the role may perform.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
+      "quote": "rolePermissions ... List of Role Permissions this role is allowed to perform. These must match the actionName that is defined as part of the rolePermission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Reporting scope is at Endpoint security > Endpoint Privilege Management > Policies > Create Policy > Windows > Windows elevation settings policy > Create > Basics > Configuration settings > Reporting scope in the Intune admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
+      "quote": "Endpoint security > Endpoint Privilege Management > select the Policies tab > and then select Create Policy. Set the Platform to Windows, Profile to Windows elevation settings policy, and then select Create. ... On Basics ... On Configuration settings ... Reporting scope",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[1].scope",
+      "type": "applicability",
+      "claim": "Windows elevation settings policies are assigned to groups containing users or devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
+      "quote": "You can assign a Windows elevation settings policy to groups that contain users or devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
       "where": "controls[1].note; Governance controls",
       "type": "applicability",
+      "claim": "Reporting scope is a device-scoped elevation settings policy setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
+      "quote": "The Windows elevation settings policy configures the EPM client's settings. These client settings, including the default elevation response, are device-scoped and apply to all users on the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
       "claim": "Reporting scope applies when Send elevation data for reporting is Yes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
@@ -806,40 +850,7 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "controls[1].note; Governance controls",
-      "type": "default",
-      "claim": "Reporting scope defaults to Diagnostic data and all endpoint elevations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
-      "quote": "Diagnostic data and all endpoint elevations (Default)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "Reporting scope is a device-scoped Windows elevation settings policy setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
-      "quote": "The Windows elevation settings policy configures the EPM client's settings. These client settings, including the default elevation response, are device-scoped and apply to all users on the device.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "controls[1].scope",
-      "type": "applicability",
-      "claim": "The Windows elevation settings policy is assigned to groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
-      "quote": "You can assign a Windows elevation settings policy to groups that contain users or devices.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
+      "n": 76,
       "where": "Governance controls",
       "type": "default",
       "claim": "Send elevation data for reporting defaults to Yes.",
@@ -850,43 +861,43 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "Scope; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Diagnostic data only does not report file-elevation information to Intune.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
-      "quote": "Diagnostic data only: Only diagnostic data for the operation of Endpoint Privilege Management is collected. Information about file elevations isn't reported to Intune.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 77,
-      "where": "Scope: Devices",
-      "type": "applicability",
-      "claim": "The device-side prerequisite is a Windows elevation settings policy enabling EPM and sending elevation data.",
+      "where": "controls[1].note; Governance controls",
+      "type": "default",
+      "claim": "Reporting scope defaults to Diagnostic data and all endpoint elevations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
-      "quote": "Endpoint Privilege Management: Set to Enabled (default). When Enabled, a device uses Endpoint Privilege Management.\nWhen set to No, a device doesn't report diagnostic data or information about file elevations to Intune.",
+      "quote": "Diagnostic data and all endpoint elevations (Default)",
       "severity": null,
       "fix": null
     },
     {
       "n": 78,
-      "where": "controls[2].api; Governance controls table; Governance guidance: After rollout",
-      "type": "command",
-      "claim": "GET /beta/deviceManagement/privilegeManagementElevations retrieves EPM elevation records for export or monitoring.",
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "No Microsoft Graph operation setting the specific EPM Reporting scope is documented at the time of writing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-devices-privilegemanagementelevation-list?view=graph-rest-beta",
-      "quote": "List properties and relationships of the privilegeManagementElevation objects.\nGET https://graph.microsoft.com/beta/deviceManagement/privilegeManagementElevations",
+      "source": null,
+      "quote": "Searched Graph for 'Endpoint Privilege Management' 'Reporting' and 'epm' 'reporting' 'configurationPolicies'; opened manage-elevation-settings and Graph configurationPolicy and configurationSetting-create references; no specific Reporting scope setting definition or value mapping was documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 79,
-      "where": "controls[2].note; Governance controls table",
+      "where": "controls[2].api; Governance guidance; Governance controls",
       "type": "command",
-      "claim": "The cited elevation-list API is a beta API.",
+      "claim": "GET /beta/deviceManagement/privilegeManagementElevations retrieves EPM elevation records for monitoring or export.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-devices-privilegemanagementelevation-list?view=graph-rest-beta",
+      "quote": "GET https://graph.microsoft.com/beta/deviceManagement/privilegeManagementElevations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "controls[2].note; Governance controls",
+      "type": "command",
+      "claim": "The documented elevation-list operation uses the beta API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-devices-privilegemanagementelevation-list?view=graph-rest-beta",
       "quote": "Microsoft supports Intune /beta APIs, but they are subject to more frequent change.",
@@ -894,35 +905,24 @@
       "fix": null
     },
     {
-      "n": 80,
-      "where": "controls[2].note; Governance controls table",
+      "n": 81,
+      "where": "controls[2].note; Governance controls",
       "type": "role",
       "claim": "DeviceManagementManagedDevices.Read.All is the least-privileged Graph permission listed for the elevation-list operation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-devices-privilegemanagementelevation-list?view=graph-rest-beta",
-      "quote": "Permissions (from least to most privileged)\nDelegated (work or school account) | DeviceManagementManagedDevices.Read.All, DeviceManagementManagedDevices.ReadWrite.All",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
-      "where": "controls[2].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "The monitoring operation in this control row is read-only.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-devices-privilegemanagementelevation-list?view=graph-rest-beta",
-      "quote": "List properties and relationships of the privilegeManagementElevation objects.\nDo not supply a request body for this method.",
+      "quote": "Permissions (from least to most privileged) ... DeviceManagementManagedDevices.Read.All, DeviceManagementManagedDevices.ReadWrite.All",
       "severity": null,
       "fix": null
     },
     {
       "n": 82,
-      "where": "controls[1].api; Governance controls table and prose",
-      "type": "absence",
-      "claim": "No Microsoft Graph operation setting the EPM Reporting scope was found in Microsoft's documentation.",
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The elevation-list operation is read-only monitoring.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/graph \"Reporting scope\" \"elevation\"; \"Endpoint Privilege Management\" \"reporting\" \"configurationPolicies\". Opened Managing elevation settings with Endpoint Privilege Management; no documented Graph setter found.",
+      "source": "https://learn.microsoft.com/graph/api/intune-devices-privilegemanagementelevation-list?view=graph-rest-beta",
+      "quote": "List properties and relationships of the privilegeManagementElevation objects. ... Do not supply a request body for this method.",
       "severity": null,
       "fix": null
     },
@@ -930,7 +930,7 @@
       "n": 83,
       "where": "Governance controls",
       "type": "role",
-      "claim": "Device configurations > Read previously allowed EPM report access but now an explicit View Reports permission is required.",
+      "claim": "Users with Device configurations > Read could previously access EPM report data but now require explicit View Reports permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
       "quote": "Previously, users with Device configurations > Read permission could access EPM report data. This access now requires the explicit View Reports permission described here.",
@@ -941,34 +941,23 @@
       "n": 84,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Users without EPM View Reports receive HTTP 403 when accessing the privilegeManagementElevations endpoint.",
+      "claim": "Users without the EPM View Reports permission receive HTTP 403 when accessing report data through privilegeManagementElevations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/epm/monitor-reports",
       "quote": "Users without this permission receive an HTTP 403 response when they attempt to access EPM report data through the privilegeManagementElevations endpoint.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 85,
-      "where": "Scope: Rollout; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published a rollout window for the planned operational dashboard.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Intune\" \"operational dashboard\" \"EPM\" rollout date; Intune \"operational dashboard\" \"rollout\". Opened EPM reports, What's new and In development; no dashboard rollout window found beyond the roadmap's October CY2025 target.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-15T04:05:21.435Z",
+    "at": "2026-12-17T06:17:44.241Z",
     "summary": {
       "links": 12,
-      "unreachable": 0,
+      "unreachable": 11,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -979,58 +968,58 @@
       },
       {
         "url": "https://learn.microsoft.com/intune/epm/monitor-reports",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/intune/epm/deployment-planning",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/intune/whats-new/in-development",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/intune/whats-new/",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/intune/fundamentals/advanced-capabilities",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/intune/epm/create-elevation-rules",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/intune/device-security/endpoint-security-policies#endpoint-security-features",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/intune-devices-privilegemanagementelevation-list?view=graph-rest-beta",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1039,7 +1028,7 @@
         "side": "ui",
         "governs": "Which administrators can view EPM reports and the Overview dashboard (custom role permission)",
         "docs": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Tenant administration",
           "Roles",
@@ -1050,23 +1039,32 @@
           "Endpoint Privilege Management Policy Authoring",
           "View Reports"
         ],
-        "missing": []
+        "missing": [
+          "Tenant administration",
+          "Roles",
+          "All roles",
+          "Create",
+          "Basics",
+          "Permissions",
+          "Endpoint Privilege Management Policy Authoring",
+          "View Reports"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Which administrators can view EPM reports and the Overview dashboard (custom role permission)",
         "docs": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/deviceManagement/roleDefinitions",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "How much elevation data devices report to Intune for the dashboard",
         "docs": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Endpoint security",
           "Endpoint Privilege Management",
@@ -1079,29 +1077,44 @@
           "Configuration settings",
           "Reporting scope"
         ],
-        "missing": []
+        "missing": [
+          "Endpoint security",
+          "Endpoint Privilege Management",
+          "Policies",
+          "Create Policy",
+          "Windows",
+          "Windows elevation settings policy",
+          "Create",
+          "Basics",
+          "Configuration settings",
+          "Reporting scope"
+        ]
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Viewing and exporting EPM elevation data shown on the dashboard",
         "docs": "https://learn.microsoft.com/intune/epm/monitor-reports",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Endpoint security",
           "Endpoint Privilege Management",
           "Overview"
         ],
-        "missing": []
+        "missing": [
+          "Endpoint security",
+          "Endpoint Privilege Management",
+          "Overview"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Viewing and exporting EPM elevation data shown on the dashboard",
         "docs": "https://learn.microsoft.com/graph/api/intune-devices-privilegemanagementelevation-list?view=graph-rest-beta",
-        "reachable": true,
+        "reachable": false,
         "token": "/beta/deviceManagement/privilegeManagementElevations",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1133,6 +1146,12 @@
     },
     {
       "date": "2026-12-13",
+      "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-15",
       "status": "verified",
       "version": 3,
       "model": "gpt-6.1-sol"

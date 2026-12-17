@@ -90,15 +90,17 @@ changes:
     note: "Corrected the Option 3 description (the exported script configures the directory when run) and narrowed statements about when the Places Directory changes; removed an unsupported room-list checklist step."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -195,9 +197,11 @@ cost: Low. Places management through PowerShell is a Core Places feature in the 
 impact: Low. Places administrators use the cmdlet; users notice only the buildings and floors it creates, in Work plans and workplace presence.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Scope: Roles; Governance controls table / admin-path: The Microsoft 365 admin center route is Roles > Role assignments > Exchange > Places Administrator > Assigned. | Found: Go to Roles > Role assignments. 2. Under the Exchange tab, select Places Administrator, then go to the Assigned tab. 3. Add users to the role. | Fix: The route stops on the correct tab. Extend controls[0].ui.path and its rendered counterpart to 'Roles > Role assignments > Exchange > Places Administrator > Assigned > Add users', following https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins. | Source: https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins
-- [supported, minor] controls[0].api; Scope: Roles; Governance controls table / command: POST /v1.0/roleManagement/directory/roleAssignments creates a directory role assignment for granting Places Administrator. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments Content-type: application/json { "@odata.type": "#microsoft.graph.unifiedRoleAssignment", "roleDefinitionId": "c2cf284d-6c41-4e6b-afac-4b80928c9034", | Fix: Keep the call unchanged. Append to controls[0].note and the rendered note: 'The request body uses roleDefinitionId for the Places Administrator role, principalId for the assignee, and directoryScopeId set to / for tenant-wide scope.' These properties are documented at https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Microsoft 365 admin center > Roles > Role assignments > Exchange > Places Administrator > Assigned reaches role membership. | Found: Go to Roles > Role assignments. ... Under the Exchange tab, select Places Administrator, then go to the Assigned tab. ... Add users to the role. | Fix: Extend controls[0].ui.path and its rendered counterpart to 'Roles > Role assignments > Exchange > Places Administrator > Assigned > Add users', following https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins. | Source: https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins
+- [supported, minor] controls[0].api; Governance controls table / command: POST /v1.0/roleManagement/directory/roleAssignments creates a directory role assignment for the role-membership control. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments ... "roleDefinitionId": "c2cf284d-6c41-4e6b-afac-4b80928c9034", "principalId": "f8ca5a85-489a-49a0-b555-0a6d81e56f0d", "directoryScopeId": "/" | Fix: Keep the call unchanged. Append to controls[0].note and the rendered note: 'The request body sets roleDefinitionId to the Places Administrator role, principalId to the assignee, and directoryScopeId to / for tenant-wide scope.' Reference: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0
+- [supported, minor] controls[0].note; Governance controls table / role: Privileged Role Administrator is the least privileged role supported for calling the Graph role-assignment operation. | Found: For delegated access using work or school accounts, the signed-in user must be assigned a supported Microsoft Entra role or a custom role ... Privileged Role Administrator is the least privileged role supported for this operation. | Fix: Replace the role sentence in controls[0].note and the rendered note with: 'For delegated Graph access using a work or school account, Privileged Role Administrator is the least privileged supported Microsoft Entra role.' The cited reference also permits application access with RoleManagement.ReadWrite.Directory. | Source: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0
+- [supported, minor] controls[1].note; Governance controls table; Governance controls / role: The Set-PlacesSettings reference requires the Exchange MailRecipients role. | Found: You must have both the Exchange MailRecipients role and the Places TenantPlacesManagement role. | Fix: Keep the cited reference's requirement, but append to the role qualification: 'Microsoft's account-setup guide instead calls the Exchange role MailRecipient (singular): https://learn.microsoft.com/microsoft-365/places/what-is-places/set-up-your-account-places-admin.' Apply this qualification to the note and the explanatory prose. | Source: https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings
 -->
