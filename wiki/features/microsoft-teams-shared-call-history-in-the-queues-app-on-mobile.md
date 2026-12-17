@@ -99,15 +99,17 @@ changes:
     note: "Corrected after the independent check: added that shared call history is not available for call queues that use a Teams channel for membership, to the Set-CsCallQueue row note and Scope."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-17"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -213,8 +215,8 @@ cost: Low. Learn requires a Teams Premium licence for every Queues app user, and
 impact: Medium. Only representatives and supervisors in call queues with shared call history see the change, but they can edit missed-call statuses that every queue member with access then sees.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: platforms; What's changing; Scope: Platforms / record: The mobile rollout covers Android and iOS. | Found: "platforms": ["Android", "iOS"] | Fix: Add to Scope: Platforms: 'The supported-configurations reference still marks Shared Call History as unsupported on Teams Mobile App, while MC1556098 announces the mobile rollout.' Cite https://learn.microsoft.com/microsoftteams/aa-cq-reference-limits-supported-configurations#call-queues, whose device compatibility table lists Shared Call History as N for Teams Mobile App.
+- [supported, minor] front matter: platforms; What's changing; Scope: Platforms / record: The mobile rollout covers Android and iOS. | Found: "platforms": ["Android", "iOS"] | Fix: Add to Scope: Platforms: 'The supported-configurations reference still marks Shared Call History as unsupported on Teams Mobile App, while MC1556098 announces the mobile rollout.' Cite https://learn.microsoft.com/microsoftteams/aa-cq-reference-limits-supported-configurations#call-queues; its device compatibility table gives N for Shared Call History on Teams Mobile App.
 -->

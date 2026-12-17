@@ -110,15 +110,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-13"
+  status: "verified-with-gaps"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -217,4 +219,10 @@ Microsoft has not stated what happens on arrival. If your tenant already allows 
 risk: Medium. Copilot Chat users without a Copilot licence can work with the Teams content they have open, and the existing Copilot app controls in the Teams admin center cover who can use it.
 cost: Low. Microsoft says Copilot Chat is available to users with an eligible Microsoft 365 subscription; the cost the sources show is admin time and user communication.
 impact: High. It puts Copilot Chat into the Teams surfaces most users work in every day: chats, channels, calls and meetings, on desktop, web and mobile.
+-->
+
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Security & identity / behaviour: Users retain their existing Teams work or school identity rather than needing a new identity for Copilot Chat. | Found: If users already signed in to Windows or to other Office apps with their work or school account, when they start Teams they're taken straight to the app. There's no need for them to enter their credentials. | Fix: Add https://learn.microsoft.com/microsoftteams/sign-in-teams to sources for the existing Teams sign-in behavior; the already-cited Copilot requirements page states that Copilot Chat requires a Microsoft Entra ID work or school account. | Source: https://learn.microsoft.com/microsoftteams/sign-in-teams
 -->

@@ -4,7 +4,7 @@ slug: "work-iq-a2a-and-mcp-elicitation"
 roadmapId: 570852
 topic: "copilot-studio"
 products: ["Work IQ","Microsoft Copilot (Microsoft 365)"]
-summary: "Microsoft plans to let Work IQ A2A and MCP tasks pause to ask for missing input or authorisation, then resume. Developers and agent owners are affected; Learn does not yet describe the feature or a switch for it."
+summary: "Microsoft plans to let Work IQ A2A and MCP tasks pause to ask for missing input or authorisation, then resume; Learn now documents this for A2A 1.0 tasks. Developers and agent owners are affected; Learn does not yet describe a switch for it."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap: Work IQ: A2A and MCP elicitation"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=570852"
     kind: "roadmap"
+  - title: "Handle authentication and input requests in Work IQ A2A"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions"
+    kind: "learn"
   - title: "Policy governance for Work IQ MCP"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp"
     kind: "learn"
@@ -71,7 +74,7 @@ sources:
     url: "https://learn.microsoft.com/partner-center/announcements/2026-june#work-iq-api-and-consumptive-pricing-update"
     kind: "learn"
 videos: []
-related: ["work-iq","work-iq-granular-mcp-policies","spending-policies","copilot-credits"]
+related: ["work-iq-granular-mcp-policies","spending-policies","copilot-credits"]
 controls:
   - governs: "Whether Work IQ MCP tool requests are governed by tenant policy"
     scope: "tenant"
@@ -107,10 +110,10 @@ controls:
     scope: "tenant"
     ui: null
     api: null
-    note: "Not documented at the time of writing (November 2026); the roadmap item describes the capability only."
+    note: "Not documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-12-05"
+updated: "2026-12-17"
 roadmapModified: "2026-12-04T00:17:04"
 changes:
   - date: "2026-11-16"
@@ -153,26 +156,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 96 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 8 of 88 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 7
+  - date: "2026-12-17"
+    note: "Corrected after verification: added Learn's A2A 1.0 guidance on tasks that pause for sign-in, confirmation or input and resume, narrowed the remaining gaps to MCP, and marked the Copilot Studio page as prerelease."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 102 statements confirmed"
+version: 8
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-17"
-  version: 7
+  version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 80
+  claims: 102
+  confirmed: 102
   unconfirmed: 0
-  contradicted: 8
-  attempts: 1
-  hash: "360d63f53a339cd7c14312aec9d86592"
+  contradicted: 0
+  attempts: 0
+  hash: "747b08bcd0db09e409add30680490b08"
 ---
 
 ## What's changing
 
 Microsoft plans to let tasks run over the Work IQ A2A (Agent-to-Agent) and MCP (Model Context Protocol) endpoints stop to request missing information or authorisation, then resume. The roadmap item's only description is: "Enable A2A and MCP tasks to request missing information or authorization and then resume."
 
-Microsoft Learn does not describe this feature for Work IQ at the time of writing (November 2026), so what follows about its behaviour is the roadmap's wording. For background, Learn describes elicitation as an MCP mechanism by which a server mid-tool-call "can use elicitation to pause execution and present a native form", after which tool execution resumes with the data. That page is written for Copilot Cowork, not Work IQ, and does not confirm how Work IQ will behave.
+The roadmap remains In development, but Learn now documents pausing and resuming Work IQ A2A 1.0 tasks for sign-in, confirmation and additional input ([Work IQ A2A overview](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/overview), [Handle authentication and input requests](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions)). For background, Learn describes elicitation as an MCP mechanism by which a server mid-tool-call "can use elicitation to pause execution and present a native form", after which tool execution resumes with the data. That page is written for Copilot Cowork, not Work IQ, and does not confirm how Work IQ will behave.
 
 Work IQ today offers A2A, a remote MCP server and a REST API. Learn documents A2A task methods (GetTask, CancelTask and SubscribeToTask) and states that Work IQ A2A and the Work IQ MCP server both use Microsoft Entra ID authentication, delegated in the A2A case. Separately, Learn's Foundry preview guidance for the Work IQ MCP endpoint says an `oauth_consent_request` "means the request is waiting for user authorization". That is existing Foundry behaviour, not a description of this roadmap item.
 
@@ -180,7 +187,7 @@ The roadmap record shows status In development, a preview date of December CY202
 
 ## Why it matters
 
-This item lets an agent task ask for a missing detail or permission instead of stopping. For administrators the open questions are who is asked, what an answer unlocks and whether any tenant setting limits it. Microsoft has not stated who receives or may approve these requests, whether an authorisation request is a new consent step, a confirmation of an action or a reuse of existing consent, or how it relates to existing administrator consent.
+This item lets an agent task ask for a missing detail or permission instead of stopping. For administrators the open questions are what an answer unlocks and whether any tenant setting limits it. For A2A 1.0, the client presents the interaction to the user and returns the user's response to the same task; for confirmations, the client returns the user's explicit approval or rejection to the same task. Microsoft has not stated who receives these requests for MCP tasks, or how a connected-service sign-in relates to existing administrator consent.
 
 If the capability is enabled or adopted in your tenant, review the existing Work IQ access and spending controls first. Microsoft has not yet stated its default or whether existing A2A and MCP callers gain it automatically. Existing controls govern MCP tool requests and Work IQ API spending, but Microsoft has not documented an elicitation-specific switch or how pausing and resuming interacts with those controls.
 
@@ -189,16 +196,16 @@ If the capability is enabled or adopted in your tenant, review the existing Work
 **Data exposure**
 
 - A resumed task still reads Microsoft 365 data as the signed-in user. Learn states Work IQ MCP policy "can't grant access beyond what the signed-in user is already allowed to access", so an answer given mid-task should not widen what the user can already see.
-- Microsoft Learn does not say what a Work IQ elicitation request may ask for or where the answers go. The Copilot Cowork page says never to request passwords, API keys or tokens through elicitation; that guidance is not confirmed for Work IQ.
+- A2A 1.0 documents connected-service sign-in, explicit action confirmation, structured input fields and conversational input; responses return to the same paused task using its `taskId` and returned `contextId`. MCP-specific elicitation forms and URL-mode behaviour are not yet documented for Work IQ. The Copilot Cowork page says never to request passwords, API keys or tokens through elicitation; Work IQ A2A 1.0 guidance separately says never to include credentials in a sign-in response.
 
 **Security & identity**
 
-- The roadmap text names authorisation as something a task can request. Work IQ A2A uses delegated Microsoft Entra ID authentication, so a request would sit on a signed-in-user flow. Not yet documented: whether the prompt is a new consent step or reuses existing consent.
+- For A2A 1.0, `TASK_STATE_AUTH_REQUIRED` requests connected-service sign-in; `TASK_STATE_INPUT_REQUIRED` requests confirmation or input. Confirmations use explicit Allow or Deny responses; plain text does not authorise actions, and resuming does not approve other actions. Not yet documented: whether a connected-service sign-in creates a new consent grant.
 - A prompt raised by a third-party or custom agent is a route for tricking a user into approving access. No Microsoft page describes a way to restrict which agents may raise such prompts.
 
 **Autonomy & actions**
 
-- The Work IQ MCP policy page says "By default, mutation operations aren't allowed for safety", including create, update, delete and action requests such as sending email. The Copilot Studio page for Work IQ says "Write operations are on by default. Your organization's permissions and policies still apply." Check the actual agent and tenant policy rather than treating the two descriptions as one universal default. The MCP policy page says policy evaluates each MCP tool request; whether a resumed task is evaluated again is not documented.
+- The Work IQ MCP policy page says "By default, mutation operations aren't allowed for safety", including create, update, delete and action requests such as sending email. The prerelease Copilot Studio page for Work IQ says "Write operations are on by default. Your organization's permissions and policies still apply." Check the actual agent and tenant policy rather than treating the two descriptions as one universal default. The MCP policy page says policy evaluates each MCP tool request; whether a resumed task is evaluated again is not documented.
 
 **Change & support**
 
@@ -217,7 +224,7 @@ A paused and resumed task may involve more calls than one that completes at once
 
 The roadmap record lists Worldwide (Standard Multi-Tenant) as the only cloud and Web as the platform; it lists no US Government cloud. That is a record fact, not a statement that it will be unavailable elsewhere.
 
-The affected surfaces are the Work IQ A2A endpoint and the Work IQ MCP server. Learn's Work IQ API overview describes A2A for agent delegation and MCP for tool clients such as IDEs, CLIs and AI coding assistants. Rollout mechanics, prerequisites and any administrator role needed to configure elicitation are not yet published.
+The affected surfaces are the Work IQ A2A endpoint and the Work IQ MCP server. Learn's Work IQ API overview describes A2A for agent delegation and MCP for tool clients such as IDEs, CLIs and AI coding assistants. The documented A2A interaction flow covers A2A 1.0 only and requires `Authorization: Bearer {access-token}` and `A2A-Version: 1.0` on every request. Rollout mechanics and any administrator role needed to configure elicitation are not yet published.
 
 ## Governance guidance
 
@@ -236,7 +243,7 @@ The affected surfaces are the Work IQ A2A endpoint and the Work IQ MCP server. L
 
 - Review Work IQ API credit use in the Agents and services view of the Consumption tab, or through the Graph usage report, after the first weeks.
 - Re-check the Work IQ MCP policy once the feature reaches your tenant; the page says a change can take up to 24 hours to apply.
-- Watch the Microsoft 365 Roadmap item and Learn for documentation that describes elicitation and any control for it.
+- Watch the Microsoft 365 Roadmap item and the Work IQ MCP pages on Learn for documentation of MCP elicitation and any control for it.
 
 ## Governance controls
 
@@ -248,7 +255,7 @@ The affected surfaces are the Work IQ A2A endpoint and the Work IQ MCP server. L
 <tr><td data-label="Control"><strong>Whether Work IQ MCP tool requests are governed by tenant policy</strong><br><small>Tenant</small><br><small class="controls__note">MCP only as documented; the page does not say it covers A2A or elicitation. The Policy tab appears &quot;when it's available&quot;. Changes can take up to 24 hours.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Policy › turn policy on or off <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who can consume Copilot Credits for Work IQ API, and the limits and billing method</strong><br><small>Group</small><br><small class="controls__note">Not documented as specific to elicitation. Graph is beta, unsupported in production. This call updates periodLimit, perUserLimit and billingMethods; it does not change the group audience or service access.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Identity › Select agents and services › Set limits and alerts › Select billing method <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Monitoring Work IQ API credit use by user, group and service</strong><br><small>Tenant</small><br><small class="controls__note">Shows active users, credits used and session count per service; elicitation is not broken out. Graph is beta; endDate must be startDate plus one day.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Consumption › Agents and services <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-monitor-spending" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>GET https://graph.microsoft.com/beta/copilot/costManagement/usageReports/serviceUsageRecords?startDate=YYYY-MM-DD&amp;endDate=YYYY-MM-DD</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementserviceusagerecord-list" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether tasks may request missing information or authorisation, and from which agents</strong><br><small>Tenant</small><br><small class="controls__note">Not documented at the time of writing (November 2026); the roadmap item describes the capability only.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether tasks may request missing information or authorisation, and from which agents</strong><br><small>Tenant</small><br><small class="controls__note">Not documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -260,8 +267,8 @@ Spending policies limit who can consume credits and how much; they do not decide
 
 ## Open questions
 
-- Will Work IQ elicitation be form-based, URL-based or both, and what may a task ask a user to provide? Watch the Work IQ A2A and MCP pages on Microsoft Learn.
-- Does an authorisation request create a new consent grant, and can administrators restrict it through admin consent or the Work IQ MCP policy?
+- Will Work IQ MCP elicitation be form-based, URL-based or both, and what may an MCP task ask a user to provide? Watch the Work IQ MCP pages on Microsoft Learn.
+- Does a connected-service sign-in or an MCP authorisation request create a new consent grant, and can administrators restrict it through admin consent or the Work IQ MCP policy?
 - Is the feature on by default for existing A2A and MCP callers, or opt-in per agent? The roadmap record does not say.
 - Does a paused task consume Copilot Credits while it waits or on resume, and does the per-user spending limit apply?
 - The roadmap item gives a preview date of December CY2026 and a target date of January CY2027 and still reads In development: which phase is reaching tenants, and when? Watch Message center and the roadmap item.
@@ -270,19 +277,4 @@ Spending policies limit who can consume credits and how much; they do not decide
 risk: Medium. A task that can stop and ask for authorisation adds a new prompt path into agent runs, and Microsoft Learn documents no control specific to it; the existing Work IQ MCP tenant policy is documented for MCP tool requests, without specifying coverage of A2A tasks or elicitation.
 cost: Variable. Work IQ API usage consumes Copilot Credits under usage-based billing; no rate or charge specific to elicitation is published.
 impact: Low. The roadmap item is aimed at A2A and MCP callers, so those who notice are developers, agent owners and the users their agents prompt; administrators see nothing unless they govern Work IQ access.
--->
-
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary; What's changing; Governance guidance: After rollout / absence: Learn does not yet describe the Work IQ capability, leaving its behaviour known only from the roadmap. | Found: Tasks can pause for sign-in, confirmation, or additional input. See Handle authentication and input requests to recognize these states and resume the same task. | Fix: Replace the roadmap-only documentation claim in the summary and What's changing with: 'The roadmap remains In development, but Learn now documents pausing and resuming Work IQ A2A 1.0 tasks for sign-in, confirmation and additional input.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/overview and https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions. Narrow the documentation-watch advice to MCP-specific behaviour and remaining controls. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/overview
-- [contradicted, blocker] Why it matters / absence: Microsoft has not stated who receives Work IQ interaction requests. | Found: Work IQ A2A tasks can pause for sign-in, confirmation, or additional information. Present the interaction and return the user's response to the same task. | Fix: Replace the recipient gap with: 'For A2A 1.0, the client presents the interaction to the user and returns the user's response to the same task.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions; retain a recipient-routing question only for MCP. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions
-- [contradicted, blocker] Why it matters / absence: Microsoft has not stated who may approve these requests. | Found: Present the interaction and return the user's response to the same task. | Fix: Replace the blanket approval gap with: 'For A2A 1.0 confirmations, the client returns the user's explicit approval or rejection to the same task.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions. Do not infer a separate administrator-approval role. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions
-- [contradicted, blocker] Why it matters; Risk assessment: Security & identity; Open questions / absence: Microsoft has not explained whether a request represents sign-in or confirmation of an action. | Found: `TASK_STATE_AUTH_REQUIRED` | Connected-service sign-in is required. `TASK_STATE_INPUT_REQUIRED` | Confirmation or input is required. | Fix: Replace the undifferentiated A2A authorisation gap with: 'For A2A 1.0, TASK_STATE_AUTH_REQUIRED requests connected-service sign-in; TASK_STATE_INPUT_REQUIRED requests confirmation or input. Confirmations use explicit Allow or Deny responses; plain text does not authorise actions, and resuming does not approve other actions.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions. Narrow the corresponding Open questions item to MCP and any unresolved consent-grant details. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions
-- [contradicted, blocker] Risk assessment: Data exposure; Open questions / absence: Learn does not say what a Work IQ interaction request may ask for. | Found: Work IQ A2A tasks can pause for sign-in, confirmation, or additional information. | Fix: Replace the blanket gap with: 'A2A 1.0 documents connected-service sign-in, explicit action confirmation, structured input fields and conversational clarification. MCP-specific elicitation forms and URL-mode behaviour remain undocumented in the sources checked.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions and narrow the first Open questions item to MCP. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions
-- [contradicted, blocker] Risk assessment: Data exposure / absence: Learn does not say where Work IQ interaction answers go. | Found: Present the interaction and return the user's response to the same task. | Fix: Replace the blanket answer-routing gap with: 'For A2A 1.0, responses return to the same paused task using its taskId and returned contextId.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions. Do not treat this as a published storage or retention policy. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions
-- [contradicted, blocker] Risk assessment: Data exposure / absence: Avoiding credentials in interaction responses is not confirmed in Work IQ guidance. | Found: Send `Complete` only after sign-in; the service verifies authentication. Never include credentials. | Fix: Replace 'that guidance is not confirmed for Work IQ' with: 'Work IQ A2A 1.0 guidance separately says never to include credentials in a sign-in response.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions. Keep Cowork's broader no-secrets form guidance attributed to Cowork. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions
-- [contradicted, blocker] Scope / absence: Prerequisites for Work IQ interaction handling are not yet published. | Found: This article covers A2A 1.0 only. Use the A2A JSON-RPC endpoint with `Authorization: Bearer {access-token}` and `A2A-Version: 1.0` on every request. Don't omit the version header. | Fix: Replace the blanket prerequisites gap with: 'The documented A2A interaction flow covers A2A 1.0 only and requires Authorization: Bearer {access-token} and A2A-Version: 1.0 on every request.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions. Retain the rollout and elicitation-specific administrator-role gaps separately. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / default: The Copilot Studio Work IQ page says write operations are on by default. | Found: [This article is prerelease documentation and is subject to change.] Write operations are on by default. Your organization's permissions and policies still apply. | Fix: Change 'The Copilot Studio page for Work IQ says' to 'The prerelease Copilot Studio page for Work IQ says'. Retain both sources' differing default descriptions and the advice to check the actual tenant and agent. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
 -->

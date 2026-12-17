@@ -168,14 +168,16 @@ changes:
     note: "Corrected what My reporting mailbox only sends to Microsoft (metadata from non-Microsoft tools still reaches the Submissions page), and noted the PowerShell conditions for turning off Outlook reporting and for quarantine reporting."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 112 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 110 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-02"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 112
-  confirmed: 112
+  claims: 110
+  confirmed: 110
   unconfirmed: 0
   contradicted: 0
   attempts: 0

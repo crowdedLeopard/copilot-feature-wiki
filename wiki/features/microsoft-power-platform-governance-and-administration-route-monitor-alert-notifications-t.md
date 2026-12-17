@@ -112,15 +112,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 64
+  claims: 67
+  confirmed: 66
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -229,9 +231,9 @@ cost: Low. The Power Platform for Admins V2 connector is Standard class in Power
 impact: Low. Only tenant admins can build the flow today, and only the operations teams who receive the routed alerts notice the change.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; title / behaviour: The When an alert fires trigger on Power Platform for Admins V2 starts a cloud flow for Monitor custom alerts. | Found: Use the **When an alert fires** trigger on the **Power Platform for Admins V2** connector to route custom alert notifications through Power Automate to any supported connector-backed destination. | Fix: After the first trigger name in What's changing, add '(called When an alert triggers (preview) in the connector reference, operation ID OnAlertTriggered)'. The alerts guide uses When an alert fires, while https://learn.microsoft.com/connectors/powerplatformadminv2/#when-an-alert-triggers-preview uses When an alert triggers (preview). | Source: https://learn.microsoft.com/power-platform/admin/monitoring/alerts
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: Every configuration control the governance checklist tells readers to set is represented in the controls table. | Found: Add conditions on `alertRuleId` or `severity` straight after the trigger ... The table lists notification type, data policy group and inventory, but not flow conditions. | Fix: Remove the At rollout bullet 'Add conditions on `alertRuleId` or `severity` straight after the trigger, so each flow handles only the rules it was built for.' Retain the existing explanation of flow filtering in What's changing; do not add a controls row.
+- [supported, minor] title; summary; What's changing / behaviour: The When an alert fires trigger on Power Platform for Admins V2 starts a cloud flow for Monitor custom alerts. | Found: Use the **When an alert fires** trigger on the **Power Platform for Admins V2** connector to route custom alert notifications through Power Automate to any supported connector-backed destination. | Fix: After the first trigger name in What's changing, add '(called When an alert triggers (preview) in the connector reference, operation ID OnAlertTriggered)'. The alerts guide supports the existing name, but https://learn.microsoft.com/connectors/powerplatformadminv2/#when-an-alert-triggers-preview uses this alternative name. | Source: https://learn.microsoft.com/power-platform/admin/monitoring/alerts
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: Every configuration control the governance checklist tells readers to set is represented in the controls table. | Found: Add conditions on `alertRuleId` or `severity` straight after the trigger ... The table contains notification type, data policy grouping and inventory, but no control row for flow conditions. | Fix: Remove the At rollout bullet 'Add conditions on `alertRuleId` or `severity` straight after the trigger, so each flow handles only the rules it was built for.' Keep the existing explanation of flow filtering in What's changing; do not add a controls row.
 -->

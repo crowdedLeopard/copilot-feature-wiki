@@ -112,15 +112,17 @@ changes:
     note: "Corrected: removed unsupported claims that the branding cmdlets do not touch content, permissions or sharing, and wording that implied unchanged behaviour on arrival; the arrival default is not stated."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-02"
+  status: "verified-with-gaps"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -223,4 +225,10 @@ Microsoft has not stated what happens on arrival. No source says existing site b
 risk: Low. The documented controls govern site colours and branding. With the arrival default unstated, this rating uses current site-owner branding behaviour as its planning baseline.
 cost: Low. The SharePoint Online Management Shell is listed among features in plans that include SharePoint; the cost is administrator time to script and maintain branding settings.
 impact: Low. SharePoint administrators use the cmdlets; site owners notice on the sites where an administrator disables branding or sets the theme.
+-->
+
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].scope; Governance controls: final bullet / applicability: The setting that hides default themes is tenant-wide. | Found: HideDefaultThemes public property This property indicates whether the default themes are available in the theme picker UI. Namespace: Microsoft.Online.SharePoint.TenantAdministration.Tenant | Fix: Add https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-csom to sources; its Tenant class documents HideDefaultThemes as a tenant property and supplies the explicit scope evidence. | Source: https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-csom
 -->

@@ -98,18 +98,20 @@ changes:
     note: "Corrected: consent now reads as org-wide admin consent by Global Administrators for custom and third-party apps, with user consent to selected low-risk delegated permissions where allowed; removed the unsupported sign-in claim and two checklist steps with no control row."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 42 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
-  unconfirmed: 0
+  claims: 42
+  confirmed: 41
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "d73f339b9e0fc283cba397e36b26c18b"
 ---
 
@@ -197,4 +199,10 @@ Installation and availability are set on the same **Users and groups** tab, and 
 risk: Medium. Installing an app also makes it available to the users chosen, and installs set in app setup policies become read only, so existing install plans need re-checking.
 cost: Low. Teams apps are part of the Teams Business and Enterprise plans; the only cost the sources show is admin time to move and review installs.
 impact: Low. Teams administrators notice the new screens; users see a change only when an administrator installs or removes an app for them.
+-->
+
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] front matter: defaultState / default: The per-app deployment control has default state on. | Found: Searched: "app centric" "installation" "default" preinstalled; Teams app centric management install apps time propagation installs 24 hours automatic installation default. Read install-teams-apps and app-centric-management: automatic migration is stated, but no initial deployment-control state is gi | Fix: Set defaultState to unknown. Add: 'Microsoft documents automatic migration to app centric management but does not state the initial state of the per-app deployment control.' Keep the separately sourced automatic-migration statement; it is not evidence that this control starts enforcing by default.
 -->

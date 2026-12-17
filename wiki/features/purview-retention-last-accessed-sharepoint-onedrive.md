@@ -123,15 +123,17 @@ changes:
     note: "Corrected after the check: the retention policy row's automation is now Set-RetentionComplianceRule, which sets a rule's action and duration; added the retention settings page as a source."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
 version: 7
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-17"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -234,8 +236,8 @@ cost: Low. The only cost the sources show is administrator and records-managemen
 impact: Medium. Site owners and users whose Office files are deleted would notice; compliance teams gain a new retention rule.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Microsoft Purview portal route reaches the static retention-policy wizard's retain-or-delete page. | Found: For the Assign admin units page, keep the default of Full directory. ... If you chose Static: On the Choose locations page ... For Decide if you want to retain content, delete it, or both page | Fix: Use 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations > Decide if you want to retain content, delete it, or both'. The omitted page keeps its default rather than requiring a different policy choice. | Source: https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Microsoft Purview portal route reaches the static retention-policy wizard's retain-or-delete settings page. | Found: For the Assign admin units page, keep the default of Full directory. Currently, admin units aren't supported for this policy. | Fix: Use 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations > Decide if you want to retain content, delete it, or both'. The omitted wizard page retains its default. | Source: https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy
 -->

@@ -77,18 +77,20 @@ changes:
     note: "New briefing: preview Power Platform API endpoint for exporting Monitor daily metrics, with its prerequisites, role rules and limits."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-17"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 75
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 4
+  attempts: 1
   hash: "49a1183b23f6761a288e56d5f7b44009"
 ---
 
@@ -184,4 +186,14 @@ Access to the export follows from holding a qualifying admin role, and Monitor d
 risk: Low. Export is a pull that only tenant-level admins can make, and it returns daily aggregates rather than sessions or raw events; the exposure is in the copies your organisation stores.
 cost: Low. Microsoft publishes no licence or meter for the export at the time of writing, and tenant-level analytics is free; the known costs are admin time and the storage and ingestion your organisation runs.
 impact: Low. Only Power Platform and tenant administrators call the export; makers and users see no change.
+-->
+
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Open questions: dedicated PAC CLI command; What's changing: CLI paragraph / absence: Whether PAC CLI will get a dedicated export command, and its command group, remain open questions. | Found: If you don't want to write a script, use the `pac monitoring-hub export-metrics` command to send an export request from your terminal. | Fix: Remove the PAC CLI open question. Replace the stale CLI caveat in What's changing with: 'Learn now documents pac monitoring-hub export-metrics for PAC CLI 2.16.1 or later, using an active admin authentication profile in the same tenant as the environment.' Cite https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export#export-the-metrics. | Source: https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export
+- [contradicted, blocker] Scope: Prerequisite; Cost and licensing: Licence; front matter: licensing.notes / applicability: The environment prerequisite is presented as tenant-level analytics turned on, without a Managed Environment restriction. | Found: The environment where you're exporting from needs to be a Managed Environment. | Fix: Qualify Scope's prerequisite and the prerequisite descriptions in licensing.notes and Cost and licensing with: 'The Power Platform export page requires tenant-level analytics to be turned on and the source environment to be a Managed Environment.' Cite https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export#prerequisites. Attribute this requirement to that page rather than to the separate Copilot Managed Runtime article. | Source: https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export
+- [contradicted, blocker] front matter: licensing.model; Cost and licensing: Licence; rationale: cost / licensing: The export's licensing model is unknown and licensing is not yet published. | Found: Managed environments are included as an entitlement in the following licenses: Power Apps Premium, Power Automate Premium, Microsoft Copilot Studio | Fix: Set licensing.model to 'included'. Replace the unqualified 'Not yet published' licensing statements in licensing.notes, Cost and licensing and the cost rationale with: 'The Power Platform export page requires a Managed Environment. Managed Environments are included in qualifying standalone licences, including Power Apps Premium and Power Automate Premium; qualifying pay-as-you-go meters also satisfy the entitlement. No export-specific meter is published.' Cite https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export#prerequisites and https://learn.microsoft.com/power-platform/admin/managed-environment-licensing. Do not imply that a qualifying user licence is a separate export-operator licence. | Source: https://learn.microsoft.com/power-platform/admin/managed-environment-licensing
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's destination access, encryption and retention controls are not represented in the controls table. | Found: Choose the destination store and set its access, encryption and retention before the first export. / Controls table: tenant-level analytics; which accounts hold an admin role that can call the export. | Fix: The checklist step 'Choose the destination store and set its access, encryption and retention before the first export' has no corresponding row. Clarify that destination-specific controls are outside this Power Platform controls table; do not add an unverified destination path or command.
 -->

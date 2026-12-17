@@ -126,15 +126,17 @@ changes:
     note: "Corrected: default state is admin-opt-in; Open mode limited to organisations in the same Microsoft cloud; mode display wording; licensing set to the Teams licence; Entra paths include the access settings headings."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 72
+  confirmed: 71
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -239,8 +241,9 @@ cost: Low. The only cost the sources show is admin time to review the mode and i
 impact: Low. Admins see the new page. Users notice only if an admin applies a mode whose values differ from the tenant's current settings.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, second bullet / consistency: Every control the checklist asks readers to inspect is represented in the controls table. | Found: Compare the current Global meeting policy values with the preset values Microsoft lists, especially Who can bypass the lobby and Anonymous users can join a meeting. The table covers mode selection, external access, direct-connect defaults and guest access, not these meeting-policy controls. | Fix: The second Before rollout bullet asks readers to inspect Global meeting-policy lobby and anonymous-join settings without a corresponding table row. Replace that bullet with 'Review the preset values Microsoft lists before selecting a mode.' Do not add a control row.
+- [supported, minor] controls[0].note; Scope; Security & identity; Governance controls / role: Teams Administrators cannot change B2B direct connect. | Found: | Teams Admin | Can view settings and modify Teams related configurations. Can't change B2B direct connect or select Open mode | | Fix: Qualify the restriction as applying to the Overview experience. Add: 'The Microsoft Graph default-policy update reference separately lists Teams Administrator, excluding identity synchronization settings, as a supported delegated role.' Cite https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationdefault-update?view=graph-rest-1.0, whose permissions section lists that role alongside Security Administrator. | Source: https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience
+- [contradicted, minor] Governance guidance: Before rollout, second bullet / consistency: Every control the governance checklist asks readers to inspect is represented in the controls table. | Found: Compare the current Global meeting policy values with the preset values Microsoft lists, especially Who can bypass the lobby and Anonymous users can join a meeting. The table covers mode, external access, direct-connect defaults and guest access, not those meeting-policy controls. | Fix: Replace the second Before rollout bullet with 'Review the preset values Microsoft lists before selecting a mode.' Do not add a control row.
 -->

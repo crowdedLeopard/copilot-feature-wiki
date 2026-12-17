@@ -28,6 +28,9 @@ sources:
   - title: "Work IQ Agent-to-Agent (A2A) overview"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/overview"
     kind: "learn"
+  - title: "Handle authentication and input requests in Work IQ A2A"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions"
+    kind: "learn"
   - title: "Work IQ overview"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/"
     kind: "learn"
@@ -59,7 +62,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementserviceusagerecord-list"
     kind: "learn"
 videos: []
-related: ["copilot-credits","copilot-studio-cost-management-m365-admin-center","work-iq","agent-identity"]
+related: ["copilot-credits","copilot-studio-cost-management-m365-admin-center","agent-identity"]
 controls:
   - governs: "Whether Work IQ MCP tool requests, including write operations, are allowed"
     scope: "tenant"
@@ -106,7 +109,7 @@ controls:
     note: "No setting specific to A2A or to long-running tasks is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-12-05"
+updated: "2026-12-17"
 roadmapModified: "2026-12-04T00:17:04"
 changes:
   - date: "2026-11-16"
@@ -143,19 +146,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 97 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 6
+  - date: "2026-12-17"
+    note: "Corrected after verification: replaced the claim that Learn does not describe progress reporting with Learn's A2A streaming task-status updates and GetTask or SubscribeToTask recovery; noted the Copilot Studio Work IQ page is prerelease."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 96 statements confirmed"
+version: 7
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-17"
-  version: 6
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
+  claims: 96
   confirmed: 96
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "5d2443fead7939cc3344082e270f84b2"
+  contradicted: 0
+  attempts: 0
+  hash: "92e3552adb7358b293422afd5405337c"
 ---
 
 ## What's changing
@@ -164,7 +171,7 @@ Microsoft plans to let agents run durable, long-running tasks against Work IQ ov
 
 The roadmap item is In development, with a preview date of December CY2026 and a target date of January CY2027, and its release phases are Preview and General Availability. These are Microsoft's targets, not commitments. Microsoft Learn does not describe this roadmap feature as such at the time of writing (November 2026), so what follows about its behaviour is the roadmap's description.
 
-Learn already documents related building blocks for A2A. The Work IQ A2A overview says Work IQ supports the GetTask, CancelTask and SubscribeToTask methods for managing tasks, and its sample agent card lists `"pushNotifications": false`. Learn does not yet describe progress reporting, how long a task or its result is kept, or any task mechanism for the Work IQ MCP server.
+Learn already documents related building blocks for A2A. The Work IQ A2A overview says Work IQ supports the GetTask, CancelTask and SubscribeToTask methods for managing tasks, and its sample agent card lists `"pushNotifications": false`. Learn documents A2A streaming task-status updates and says to recover observations with GetTask or SubscribeToTask after timeout or disconnection. Learn does not yet describe how long a task or its result is kept, or any task mechanism for the Work IQ MCP server.
 
 ## Why it matters
 
@@ -186,7 +193,7 @@ For administrators the effect is mainly on spend and oversight. Work IQ API use 
 
 **Autonomy & actions**
 
-- A background task can act without anyone watching. The Work IQ MCP policy page says mutation operations, including create, update, delete and sending email, are not allowed by default and can be enabled through tenant policy. The Copilot Studio page for Work IQ says write operations are on by default for that experience, subject to organisation permissions and policies. The two statements describe different experiences, so check the state in your tenant rather than assuming one default. Learn does not say whether the MCP policy is evaluated when a task is resumed.
+- A background task can act without anyone watching. The Work IQ MCP policy page says mutation operations, including create, update, delete and sending email, are not allowed by default and can be enabled through tenant policy. The Copilot Studio Work IQ page, marked prerelease and subject to change, says write operations are on by default for that experience, subject to organisation permissions and policies. The two statements describe different experiences, so check the state in your tenant rather than assuming one default. Learn does not say whether the MCP policy is evaluated when a task is resumed.
 - Cancellation is part of the roadmap description. Learn documents CancelTask for A2A, but no administrator-side way to cancel another person's task is documented at the time of writing (November 2026).
 
 **Change & support**
@@ -256,13 +263,4 @@ The Cost Management Graph APIs are in beta, and Microsoft says APIs under /beta 
 risk: Medium. Tasks that run beyond a single request extend how long an agent acts on Microsoft 365 data; token lifetime, task-result storage and task-specific audit events are not documented.
 cost: Variable. Work IQ API use consumes Copilot Credits shared with other services; Microsoft has not published whether long-running tasks are priced differently.
 impact: Low. The roadmap lists the Developer platform; Microsoft has not stated what happens on arrival.
--->
-
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: third paragraph / absence: Learn does not yet describe progress reporting. | Found: Inspect result.task.status.state for SendMessage, result.status.state for GetTask, and result.statusUpdate.status.state for streaming status updates. Streaming task snapshots use result.task.status.state. | Fix: Remove "progress reporting," from the final sentence of the third paragraph in What's changing. Add: "Learn documents A2A streaming task-status updates and says to recover observations with GetTask or SubscribeToTask after timeout or disconnection." Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls; Governance guidance: Before rollout / admin-path: The Work IQ MCP policy path is Microsoft 365 admin center > Agents > Tools > Work IQ MCP > Policy. | Found: In the left navigation, select Agents > Tools. In the tools registry, select Work IQ MCP. On the Work IQ MCP details pane, select the Policy tab when it's available. | Fix: Add to controls[0].note and its rendered counterpart: "The ability to allow or disallow tooling and MCP servers in the Microsoft 365 admin center might not be available in your region yet." This caveat is stated at https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
-- [supported, minor] Risk assessment: Autonomy & actions / default: The Copilot Studio Work IQ page says write operations are on by default for that experience. | Found: Write operations are on by default. Your organization's permissions and policies still apply. | Fix: Replace "The Copilot Studio page for Work IQ says" with "The Copilot Studio Work IQ page, marked prerelease and subject to change, says". The cited page labels itself prerelease even though its body describes Work IQ as generally available. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
 -->
