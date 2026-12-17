@@ -119,15 +119,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 77
+  claims: 72
+  confirmed: 71
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -223,9 +225,9 @@ cost: Low. Microsoft publishes no separate charge for the role; backups its hold
 impact: Low. Only administrators notice: the role changes who can manage backup and restore, not what end users see.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / cost: The Backup pricing page gives a list price of $0.15/GiB/month of protected content. | Found: The list price is $0.15/GiB/month of protected content. | Fix: Keep the pricing-page rate and add: 'The overview page labels the billing unit GB rather than GiB; this briefing uses the pricing page's GiB unit.' Cite https://learn.microsoft.com/microsoft-365/backup/backup-overview alongside https://learn.microsoft.com/microsoft-365/backup/backup-pricing; the overview says '$0.15 per GB per month for all data protected by Backup'. | Source: https://learn.microsoft.com/microsoft-365/backup/backup-pricing
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence; rationale: cost / cost: The Backup pricing page gives a list price of $0.15/GiB/month of protected content. | Found: The list price is $0.15/GiB/month of protected content. | Fix: Keep the pricing-page rate and add: 'The overview page labels the billing unit GB rather than GiB; this briefing uses the pricing page's GiB unit.' Cite https://learn.microsoft.com/microsoft-365/backup/backup-overview alongside the pricing page; the overview says '$0.15 per GB per month for all data protected by Backup'. | Source: https://learn.microsoft.com/microsoft-365/backup/backup-pricing
 - [contradicted, minor] Governance guidance: Before rollout, second bullet / consistency: The checklist instructs readers to inventory SharePoint, Exchange and Global Administrator assignments, but no controls row covers those broader assignments. | Found: List current SharePoint, Exchange and Global Administrators who run backups today ... Who holds the Microsoft 365 Backup Administrator role | Fix: Remove the Before rollout bullet beginning 'List current SharePoint, Exchange and Global Administrators who run backups today'. Retain the supported explanation that the broader roles have Backup rights; do not add a control row.
 -->

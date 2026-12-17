@@ -85,17 +85,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 56 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 54 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 56 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 53
+  claims: 56
+  confirmed: 54
   unconfirmed: 1
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "957a54f0801fa6ca3df09be1f2d226f9"
 ---
@@ -193,8 +195,10 @@ cost: Low. The Teams desktop client is available under all supported Teams subsc
 impact: Medium. Only people who run Teams in Omnissa Horizon virtual desktops from a Mac notice it: call and meeting quality and features change for them.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
 - [unsupported, major] Risk assessment: Change & support / behaviour: Missing network rules surface as failed screen sharing. | Found: Searched: Teams SlimCore Omnissa screen sharing fails virtual machine firewall ID 11 12. Opened learn.microsoft.com/microsoftteams/vdi-2 networking and screen-sharing sections and vdi-2-troubleshooting; the requirement is stated, but this symptom is not. | Fix: Remove 'Missing rules surface as failed screen sharing.' Retain the preceding documented requirement to allow IDs 11 and 12 on the virtual machine's network.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] front matter: action / consistency: The prepare action rating fits the briefing's default-enabled, medium-risk change on the run date. | Found: action: "prepare"; risk: "medium"; defaultState: "on"; previewDate: "December CY2026"; targetDate: "February CY2027" | Fix: Set action to act-now: on 17 December 2026 the preview target is the current month and the February 2027 target, counted from 1 February, is within about 60 days; the page documents a default-enabled change, medium risk and a policy decision to take before it arrives.
 -->

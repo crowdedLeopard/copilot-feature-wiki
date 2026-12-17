@@ -4,7 +4,7 @@ slug: "microsoft-teams-one-stop-admin-portal-for-teams-devices-with-teams-rooms-
 roadmapId: 555235
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Microsoft is moving management of Teams Android rooms, phones, panels and SIP phones from the Teams admin center to the Pro Management portal. TAC device administration starts retiring in November 2026; admins need to prepare now."
+summary: "Microsoft is moving management of Teams Android rooms, phones, panels and SIP phones from the Teams admin center to the Pro Management portal. TAC device management is complete in the public cloud and finishes in government clouds as early as January 2027."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
@@ -83,7 +83,7 @@ controls:
     note: "Each imported tag becomes a Group containing devices signed in with accounts associated with that tag."
 confidence: "high"
 created: "2026-11-18"
-updated: "2026-11-18"
+updated: "2026-12-17"
 roadmapModified: "2026-09-02T22:56:59"
 changes:
   - date: "2026-11-18"
@@ -102,19 +102,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 128 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 138 statements not yet confirmed"
-version: 3
+  - date: "2026-12-17"
+    note: "Correction: timeline updated to MC1227622 of 17 December 2026, with the transition guide's differing dates reported; added the activity-log qualification, end-of-life Admin Agent wording and full pause path; trimmed an After rollout step."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
+version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
-  version: 3
+  date: "2026-12-17"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 138
-  confirmed: 137
+  claims: 110
+  confirmed: 110
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "9a36d8c82b75533714c2d57fb7091102"
+  hash: "1917d316ffdb3ca634508ad67587b806"
 ---
 
 ## What's changing
@@ -123,7 +127,9 @@ Microsoft is moving management of Teams Android devices from the Teams admin cen
 
 PMP provides device inventory with metadata and app information, remote actions (restart, log collection, sign-in, sign-out, provisioning and more), update management, device settings and configuration profiles, device health monitoring and SIP device management. Devices enrolled in TAC appear in PMP automatically.
 
-MC1227622 (updated 28 October 2026, end date 2027-03-01, no act-by date) gives the timeline. PMP rollout is complete in the public cloud as of 2 July 2026 and in GCC High and DoD as of 8 October 2026; for GCC, Microsoft expects to start in November 2026 and complete by late November 2026. TAC device administration then retires in phases: SIP, Teams Rooms on Android and panels start by mid-November 2026 and finish by the end of November; phones start by early December and finish by 15 December 2026. For GCC High and DoD, TAC administration retires from early December to 15 December 2026; for GCC, from early January to 30 January 2027; phones in all three government clouds run from early January to 30 January 2027. The post says overlapping TAC capabilities (updates, settings, restart, sign-in/out, log collection, provisioning) will be deprecated by January 2027.
+MC1227622 (updated 17 December 2026, end date 2027-03-01, no act-by date) gives the timeline. PMP rollout is complete in the public cloud as of 2 July 2026 and in GCC High and DoD as of 8 October 2026; for GCC, Microsoft expects to start in November 2026 and complete by late November 2026. The post says device management for Teams phones, Teams Rooms on Android, Teams panels, Teams displays, SIP devices and Surface Hub (legacy) is being deprecated in TAC in phases by cloud: complete for all device types in the public cloud; in GCC, complete for all device types except Teams phones, which will complete as early as January 2027; in GCC High and DoD, completing for all device types as early as January 2027. After deprecation completes in your cloud, the post says you can't view, manage or update these devices in TAC. The post says overlapping TAC capabilities (updates, settings, restart, sign-in/out, log collection, provisioning) will be deprecated by January 2027.
+
+The transition guide's phase plan gives other dates: SIP, Teams Rooms on Android and panels from mid-November to the end of November 2026, phones from early December to 15 December 2026, GCC High and DoD from early December to 15 December 2026, and GCC and government-cloud phones from early January to 30 January 2027. The transition guide's FAQ still says TAC device-management deprecation begins and ends in October 2026; this briefing follows the later timeline in MC1227622.
 
 The roadmap record shows the item as Launched, General Availability, with a June CY2026 target, for Worldwide, GCC, GCC High and DoD on Android, desktop and Teams and Surface devices. Two details differ: the post still describes GCC as rolling out in November 2026, and Microsoft's general Teams Rooms Pro Management page lists supported clouds as all Microsoft clouds except DoD and Office 365 operated by 21Vianet, while the transition guide lists a DoD portal address.
 
@@ -137,7 +143,7 @@ Expect the change to land through help desks and device owners, not end users. R
 
 **Data exposure**
 
-- Microsoft's general Teams Rooms Pro Management page says the service monitors devices, collects device data and allows Microsoft to remotely access and manage room devices, and that the data is specific to a room account, not an individual user. Confirm with Microsoft that the same applies to phones, panels and SIP devices moving from TAC.
+- Microsoft's general Teams Rooms Pro Management page says the service monitors devices, collects device data and allows Microsoft to remotely access and manage room devices, and that the data is specific to a room account, not an individual user. Incidental references to an individual user may be present in the activity log during use of the device. Confirm with Microsoft that the same applies to phones, panels and SIP devices moving from TAC.
 - Portal access follows Microsoft Entra roles or PMP roles, so review who holds Global Reader or custom PMP roles before inventory and health data is widened to a new audience (Settings > Roles).
 
 **Security & identity**
@@ -155,7 +161,7 @@ Expect the change to land through help desks and device owners, not end users. R
 **Change & support**
 
 - Some TAC settings do not migrate: non-disruptive updates (PMP is non-disruptive by default) and the maintenance window, which Microsoft says TAC did not honour. Configuration profiles import as Settings Templates and TAC tags import as PMP Groups.
-- Devices that show Device is not connected to IoT Hub may need network URLs allowed, the minimum Admin Agent version, or a supported conditional access setup. Devices offline for a long time, signed out, or on Admin Agent versions earlier than 794 need manual steps. End-of-life devices get the latest Admin Agent, but Microsoft says manageability has not been tested.
+- Devices that show Device is not connected to IoT Hub may need network URLs allowed, the minimum Admin Agent version, or a supported conditional access setup. Devices offline for a long time, signed out, or on Admin Agent versions earlier than 794 need manual steps. Microsoft makes the latest Admin Agent available for end-of-life devices, but Microsoft says manageability has not been tested.
 
 ## Cost and licensing
 
@@ -190,11 +196,11 @@ Indirect costs are admin time: building roles and device groups, importing profi
 
 - Import TAC tags as PMP Groups (Settings > Groups > Import from Teams admin center).
 - Decide when to confirm PMP update rings, knowing the confirmation is irreversible, and review the default ring durations first because PMP rolls out faster than TAC phases.
-- Use the tenant-level pause in PMP (Updates > Update management > Android updates) if you need to hold automatic updates, and remember it lasts 2 weeks and does not stop the minimum Admin Agent updates Microsoft describes as not pausable.
+- Use the tenant-level pause in PMP (Updates > Update management > Android updates > Pause updates) if you need to hold automatic updates, and remember it lasts 2 weeks and does not stop the minimum Admin Agent updates Microsoft describes as not pausable.
 
 ### After rollout
 
-- Check each device group in PMP for devices showing Device is not connected to IoT Hub and fix the network, Admin Agent version or conditional access cause.
+- Check each device group in PMP for devices showing Device is not connected to IoT Hub.
 - Re-check this page and the Learn transition guide against the TAC retirement dates for your cloud and device type.
 
 ## Governance controls
@@ -229,12 +235,10 @@ cost: Low. The transition page ties portal access to Teams Rooms or Teams Shared
 impact: Low. Teams device administrators and help desks change portals, while room and phone users are not described as affected; the TAC retirement dates apply whether or not anyone acts.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing: TAC retirement / record: TAC device administration starts retiring in November 2026. | Found: The deprecation of Teams device management capabilities in TAC will begin in November 2026 and will roll out in phases based on device type and feature readiness. | Fix: Keep the notice's dates. Add to What's changing: "The transition guide's FAQ still says TAC device-management deprecation begins and ends in October 2026; this briefing follows the later timeline in MC1227622." The conflicting FAQ is at https://learn.microsoft.com/microsoftteams/rooms/aboutunifieddevicemanagement-pmp1 under "What is the deadline to migrate from TAC to PMP?".
-- [supported, minor] Risk assessment: Data exposure / behaviour: The general service's collected data is specific to a room account rather than an individual user. | Found: Data collected is specific to a room account, not an individual user. Incidental references to an individual user may be present in the activity log during use of the device. | Fix: Add to the data-collection sentence: "Incidental references to an individual user may be present in the activity log during use of the device." This qualification is at https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-management. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-management
-- [supported, minor] controls[1].ui; Governance controls; Governance guidance: At rollout / admin-path: Tenant-wide Android update pause is at Updates > Update management > Android updates > Pause updates. | Found: go to Updates > Update management > Android updates and click on Pause updates action. | Fix: Keep controls[1].ui unchanged. Extend the shortened At rollout checklist path to "Updates > Update management > Android updates > Pause updates". | Source: https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp
-- [supported, minor] Risk assessment: Change & support / behaviour: End-of-life devices get the latest Admin Agent. | Found: While Microsoft will make every effort to automatically update these devices to the latest Admin Agent version, they are no longer officially supported. As a result, administrators are responsible for ensuring these devices are updated | Fix: Replace "End-of-life devices get the latest Admin Agent" with "Microsoft makes the latest Admin Agent available for end-of-life devices". The transition guide states availability, not successful installation: https://learn.microsoft.com/microsoftteams/rooms/aboutunifieddevicemanagement-pmp1. | Source: https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist tells administrators to fix network and conditional access controls that have no controls-table rows. | Found: "fix the network, Admin Agent version or conditional access cause"; controls table: custom roles, tenant-wide Android pause, PMP ring adoption, TAC tag import. | Fix: Replace the first After rollout bullet with "Check each device group in PMP for devices showing Device is not connected to IoT Hub." This removes the unmatched instructions without adding rows.
+- [supported, minor] summary / record: TAC device management is complete in the public cloud. | Found: Device management deprecation in the Teams admin center (TAC): Device management for Teams phones, Teams Rooms on Android, Teams panels, Teams displays, SIP devices and Surface Hub (legacy) is being deprecated in TAC in phases by cloud. - Worldwide (public cloud): Complete for all device types. | Fix: Replace 'TAC device management is complete in the public cloud' with 'TAC device-management deprecation is complete in the public cloud' so completion cannot be mistaken for continuing TAC management availability.
+- [supported, minor] controls[0].ui; Governance controls; Governance guidance / admin-path: Settings > Roles > Create role in PMP starts configuration of custom permissions and device/group scope. | Found: go to Settings > Roles. ... Select Create role. ... On the Permissions page, under Role permissions, choose the permissions ... On the Scope page ... type the name of either a room or room group that the user will be allowed to manage. | Fix: The path correctly reaches the wizard but stops before its permission and scope controls. Extend controls[0].ui.path and the rendered row to 'Settings > Roles > Create role > General settings > Permissions > Role permissions > Assignments > Members > Scope', following https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac
+- [supported, minor] controls[3].ui; Governance controls; Governance guidance: At rollout / admin-path: Settings > Groups > Import from Teams admin center in PMP imports TAC tags as device groups. | Found: Go to Settings > Groups > Import from Teams admin center. ... Select Tags: ... Select one or more Tags that you want to import. ... Review ... Import: Select Import to create Groups for all selected Tags. | Fix: The printed path reaches the import wizard. Extend controls[3].ui.path and its rendered equivalents to 'Settings > Groups > Import from Teams admin center > Select Tags > Review > Import', as documented at https://learn.microsoft.com/microsoftteams/rooms/aboutunifieddevicemanagement-pmp1. | Source: https://learn.microsoft.com/microsoftteams/rooms/aboutunifieddevicemanagement-pmp1
 -->

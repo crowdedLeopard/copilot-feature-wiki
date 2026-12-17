@@ -61,15 +61,17 @@ changes:
     note: "Corrected after the independent check: removed the claims that the service desk cannot revert the layout, that no admin role is involved and that the layout arrives with an app update; narrowed the autonomy statement to what the roadmap describes."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 39 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-27"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 39
+  claims: 41
+  confirmed: 41
   unconfirmed: 0
   contradicted: 0
   attempts: 0

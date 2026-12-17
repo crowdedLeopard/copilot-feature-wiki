@@ -131,18 +131,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 108 statements confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 113 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 107 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-13"
+  status: "held"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 113
-  confirmed: 113
+  claims: 107
+  confirmed: 105
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "68546a1fe46f129bc21c273212ce27a0"
 ---
 
@@ -244,4 +246,11 @@ Turning Places off for the whole organisation takes two steps, per Microsoft: se
 risk: Medium. Users who share their work location let colleagues see when they are in the office; the Places app setting is documented as on by default, and the switches that limit it are PowerShell-only settings an admin has to set.
 cost: Medium. Core Places features are included in the listed user plans, but individual desk booking, autorelease, occupancy reports and AI features can require additional licences. GCC High entitlement is not yet published.
 impact: Medium. Users may see the Places app in Outlook, Teams and the Microsoft 365 app, but buildings, Places finder and analytics are off until an admin configures them, so most of the change is felt by facilities teams and admins.
+-->
+
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Space licences; Governance guidance: After rollout / licensing: Rooms need an MTR, MTSS or MTSS-SS licence for occupancy reports. | Found: When a building meets these requirements, occupancy reports work for all rooms, desk pools, and desks in that building. Rooms and desks don't need their own space license for occupancy reports. | Fix: Remove occupancy reports from the room space-licence requirement in licensing.notes and Cost and licensing. Say 'Rooms need MTR, MTSS or MTSS-SS for autorelease.' Replace the After rollout purchase bullet with 'Buy space licences for individual desk booking and room or desk autorelease; assess analytics against the building-level requirements, not a licence on each room.' Cite https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements#places-analytics-license-requirements. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Space licences; Governance guidance: After rollout / licensing: Each individual desk needs MTSS or MTSS-SS for occupancy reports. | Found: Your organization has a Microsoft Teams Shared Space subscription, and the building has at least 10 individual desks that are each assigned a qualifying license. ... Rooms and desks don't need their own space license for occupancy reports. | Fix: Remove occupancy reports from the individual-desk space-licence requirement in licensing.notes and Cost and licensing. Say 'Individual desks need MTSS or MTSS-SS for booking and autorelease. Analytics requires Teams Premium purchased before April 1, 2026 until renewal, or a Microsoft Teams Shared Space subscription and at least 10 qualifying licensed individual desks in the building. When the building qualifies, occupancy reports cover all its rooms, desk pools and desks without a space licence on each room or desk.' Cite https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements#places-analytics-license-requirements. Apply the same distinction to the After rollout purchase advice. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
 -->

@@ -120,15 +120,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 104
-  confirmed: 104
+  claims: 110
+  confirmed: 110
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -239,9 +241,11 @@ cost: Medium. Each user needs a Microsoft Copilot licence on top of an eligible 
 impact: High. Every new channel an eligible user creates gets a Channel Agent by default, and channel members who are not enabled for it still see its presence and messages.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls / command: Update-M365TeamsApp -Id <app-id> -IsBlocked $true changes a Teams app's allowed/blocked state. | Found: Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true Unblocks Bookings app | Fix: Append to controls[1].note: 'The PowerShell reference describes its -IsBlocked $true example as unblocking an app, and also describes a $false example as unblocking. Do not treat this example as a verified command to block Channel Agent.' | Source: https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp
-- [supported, minor] controls[4].ui; Governance controls / admin-path: Microsoft Purview portal > Data Lifecycle Management > Policies > Retention Policies reaches the policies used for Channel Agent interaction retention. | Found: In the Microsoft Purview portal, navigate to **Data Lifecycle Management** > **Policies** > **Retention Policies** and create a retention policy with the following policy location: - **Teams chats** for interactions with a channel agent | Fix: For a static policy, expand the path to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams chats'. Add https://learn.microsoft.com/purview/create-retention-policies to sources. | Source: https://learn.microsoft.com/purview/ai-teams-channel-agent
+- [supported, minor] Risk assessment: Autonomy & actions; Governance controls: web search paragraph / applicability: The setup page warns that turning off web search for users turns it off for all Copilot features that can search. | Found: If you choose to turn off web search for users, this action also turns off web search for all Copilot features in Microsoft products that can search the web. | Fix: After the setup-page warning, add: 'The web-search policy page also documents a selective option: Disabled in Microsoft Copilot Work mode; Enabled in Microsoft Copilot Web mode and Microsoft Copilot Chat.' Cite https://learn.microsoft.com/copilot/plan/manage-public-web-access. Do not infer how that selective option affects Channel Agent. | Source: https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams
+- [supported, minor] Risk assessment: Autonomy & actions; Open questions / absence: Microsoft Learn does not describe approval steps for the agent's email and meeting actions. | Found: Searched: "Channel Agent" "schedule" "approval" "email"; "Channel Agent" "schedule" "Allow". Opened the Teams setup page and Microsoft Support email/scheduling instructions; Support, rather than the cited Learn setup page, documents user approval. | Fix: Replace the absence clause and remove the matching Open questions bullet. Say: 'Microsoft Support documents that the user reviews the email draft and recipients and selects Allow to send it; for a proposed meeting, the user reviews the details and selects Schedule Meeting to send invitations.' Add https://support.microsoft.com/office/fc597ed9-4de7-4f36-a532-0887b8577494 and https://support.microsoft.com/office/2a408119-8b8d-4f82-8166-3f816d86417b to sources.
+- [supported, minor] controls[1].api; Governance controls / command: Update-M365TeamsApp -Id <app-id> -IsBlocked $true changes a Teams app's allowed/blocked state. | Found: Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true ... Unblocks Bookings app | Fix: Append to controls[1].note: 'The PowerShell reference describes its -IsBlocked $true example as unblocking an app, and also describes a $false example as unblocking. Do not treat this example as a verified command to block Channel Agent.' | Source: https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp
+- [supported, minor] controls[4].ui; Governance controls / admin-path: Purview > Data Lifecycle Management > Policies > Retention Policies reaches the policies used for interaction retention. | Found: In the Microsoft Purview portal, navigate to Data Lifecycle Management > Policies > Retention Policies and create a retention policy with the following policy location: - Teams chats for interactions with a channel agent | Fix: For a static policy, expand the path to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams chats'. Add https://learn.microsoft.com/purview/create-retention-policies to sources. | Source: https://learn.microsoft.com/purview/ai-teams-channel-agent
 -->

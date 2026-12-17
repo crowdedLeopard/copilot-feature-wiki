@@ -3,7 +3,7 @@
   "roadmapId": 469503,
   "title": "OneDrive: build and share agents from OneDrive files, with .agent files retiring after March 2027",
   "status": "verified-with-gaps",
-  "date": "2026-12-06",
+  "date": "2026-12-17",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 76,
-    "confirmed": 76,
+    "claims": 73,
+    "confirmed": 73,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 7
   },
-  "summary": "The briefing passes: the retirement date, upgrade requirements, licensing and control operations are supported. Minor corrections should identify the automation properties, flag the block API's preview status, add supporting citations and acknowledge Microsoft's differing guidance on blocking and Government Cloud.",
+  "summary": "The roadmap facts, retirement timing, licensing requirement and documented controls are supported. Minor corrections should clarify the automation request properties and preview status, distinguish legacy blocking from upgraded agents, and acknowledge conflicting Government Cloud guidance.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; summary",
+      "where": "summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "Agents in OneDrive let users build agents using OneDrive files and content.",
+      "claim": "Agents in OneDrive let users build agents using their OneDrive files and content.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "allowing you to build, use, and share your own agents using files and content stored in your OneDrive.",
+      "quote": "allowing you to build, use, and share your own agents using files and content stored in your OneDrive",
       "severity": null,
       "fix": null
     },
@@ -39,40 +39,40 @@
       "n": 2,
       "where": "What's changing",
       "type": "record",
-      "claim": "Users can use the agents they build in OneDrive.",
+      "claim": "Users can use the agents they build from OneDrive content.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "allowing you to build, use, and share your own agents using files and content stored in your OneDrive.",
+      "quote": "allowing you to build, use, and share your own agents",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing; rationale: risk",
+      "where": "What's changing",
       "type": "record",
-      "claim": "Users can share their OneDrive agents.",
+      "claim": "Users can share agents built from OneDrive content.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "allowing you to build, use, and share your own agents using files and content stored in your OneDrive.",
+      "quote": "allowing you to build, use, and share your own agents",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "What's changing; Why it matters",
+      "where": "front matter: platforms; What's changing; Scope: Platform",
       "type": "record",
-      "claim": "The original feature uses files and content stored in the user's own OneDrive.",
+      "claim": "The roadmap lists OneDrive Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "using files and content stored in your OneDrive.",
+      "quote": "\"platforms\": [\"Web\"]; \"will be available to customers on OneDrive Web.\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "licensing.notes; What's changing; Cost and licensing; controls[0].note; Scope; rationale: cost",
+      "where": "front matter: licensing.notes; controls[0].note; What's changing; Cost and licensing; Scope",
       "type": "record",
-      "claim": "The roadmap states that the feature requires a Microsoft Copilot for Microsoft 365 licence.",
+      "claim": "The roadmap requires a Microsoft Copilot for Microsoft 365 licence.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature requires a Microsoft Copilot for Microsoft 365 license",
@@ -83,10 +83,10 @@
       "n": 6,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
@@ -94,7 +94,7 @@
       "n": 7,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -125,9 +125,9 @@
     },
     {
       "n": 10,
-      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "where": "front matter: clouds; What's changing; Scope: Clouds; Open questions",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) only.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -136,20 +136,9 @@
     },
     {
       "n": 11,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is OneDrive Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]; will be available to customers on OneDrive Web.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
       "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap products are Microsoft Copilot (Microsoft 365) and OneDrive.",
+      "claim": "The roadmap associates this item with Microsoft Copilot (Microsoft 365) and OneDrive.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"OneDrive\"]",
@@ -157,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; title",
+      "n": 12,
+      "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Existing OneDrive agents were stored as .agent files.",
+      "claim": "Legacy agents created in OneDrive were stored as .agent files in OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
       "quote": "This change applies to agents stored as .agent files in SharePoint or OneDrive.",
@@ -168,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "OneDrive users can find their agents through filters on Home, Shared or Favorites.",
@@ -179,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "The OneDrive .agent save location is My Files > Documents > Agents.",
+      "claim": "The documented OneDrive agent save location is My Files > Documents > Agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
       "quote": "the save location My Files > Documents > Agents.",
@@ -190,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "summary; What's changing; Scope; rationale: impact",
+      "n": 15,
+      "where": "summary; What's changing; Scope: Rollout; rationale: impact",
       "type": "date",
-      "claim": "The Agent Builder creation experience starts rolling out in mid-November 2026.",
+      "claim": "The new agent creation experience starts rolling out in mid-November 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
       "quote": "Starting in mid-November 2026, you'll use Microsoft Copilot Agent Builder to create agents for SharePoint and OneDrive.",
@@ -201,13 +190,24 @@
       "fix": null
     },
     {
+      "n": 16,
+      "where": "summary; What's changing; Why it matters; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "New agents created from OneDrive use Microsoft Copilot Agent Builder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
+      "quote": "When you create an agent from SharePoint or OneDrive, you use Microsoft Copilot Agent Builder",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 17,
-      "where": "What's changing; Why it matters",
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "Creating an agent in the new experience no longer saves a .agent file.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
-      "quote": "However, creating an agent no longer saves a .agent file in SharePoint or OneDrive.",
+      "quote": "creating an agent no longer saves a .agent file in SharePoint or OneDrive.",
       "severity": null,
       "fix": null
     },
@@ -215,7 +215,7 @@
       "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Agents created in the new experience can be edited through the Copilot app.",
+      "claim": "Agents in the new experience can be edited through the Copilot app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
       "quote": "You can edit, share, and monitor your agents through the Copilot app",
@@ -226,7 +226,7 @@
       "n": 19,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Agents created in the new experience can be shared through the Copilot app.",
+      "claim": "Agents in the new experience can be shared through the Copilot app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
       "quote": "You can edit, share, and monitor your agents through the Copilot app",
@@ -237,7 +237,7 @@
       "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Agents created in the new experience can be monitored through the Copilot app.",
+      "claim": "Agents in the new experience can be monitored through the Copilot app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
       "quote": "You can edit, share, and monitor your agents through the Copilot app",
@@ -246,12 +246,12 @@
     },
     {
       "n": 21,
-      "where": "What's changing; Why it matters; Governance guidance: After rollout",
+      "where": "What's changing",
       "type": "applicability",
-      "claim": "New and upgraded Agent Builder agents can be governed through Agent 365 and the Microsoft 365 admin center.",
+      "claim": "Agents created in the new experience are managed through Agent 365.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
-      "quote": "administrators can govern, analyze, and manage agents through Microsoft Agent 365.",
+      "quote": "manage them through Agent 365.",
       "severity": null,
       "fix": null
     },
@@ -259,7 +259,7 @@
       "n": 22,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Microsoft tells OneDrive users to use the Copilot app to use their agents.",
+      "claim": "Microsoft tells OneDrive users to use the Copilot app to use their upgraded agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
       "quote": "OneDrive users should use Copilot app to use their agents.",
@@ -281,7 +281,7 @@
       "n": 24,
       "where": "title; summary; What's changing; Why it matters; Risk assessment; Scope; rationales",
       "type": "date",
-      "claim": "Existing .agent files stop responding after March 2027 unless replaced or upgraded.",
+      "claim": "After March 2027, .agent files stop responding unless their experience is upgraded or replaced.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
       "quote": "After March 2027, .agent files will stop responding and you will have to upgrade to continue using them.",
@@ -303,7 +303,7 @@
       "n": 26,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Microsoft does not automatically upgrade .agent files.",
+      "claim": "Microsoft will not automatically upgrade .agent files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
       "quote": "No. There's no automatic upgrade.",
@@ -313,8 +313,8 @@
     {
       "n": 27,
       "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "The agent owner is responsible for reviewing the existing agent and choosing its upgrade path.",
+      "type": "role",
+      "claim": "Microsoft asks agent owners to review agents and choose their upgrade path.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
       "quote": "An agent owner or site owner should review .agent files and choose the appropriate upgrade paths.",
@@ -325,10 +325,10 @@
       "n": 28,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "Editing the .agent file exposes the Upgrade to Microsoft 365 agent button for upgrading it.",
+      "claim": "The builder offers Upgrade to Microsoft 365 agent for upgrading a .agent file.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
-      "quote": "2. Edit the .agent file. 3. Select Upgrade to Microsoft 365 agent. A confirmation dialog appears.",
+      "quote": "Edit the .agent file. Select Upgrade to Microsoft 365 agent. A confirmation dialog appears.",
       "severity": null,
       "fix": null
     },
@@ -336,62 +336,40 @@
       "n": 29,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "An existing agent experience can be re-created instead of upgraded in place.",
+      "claim": "Re-creating the experience or deleting an unused .agent file are documented alternatives.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
-      "quote": "Upgrade or re-create the experience, then configure sharing and placement.",
+      "quote": "Upgrade or re-create the experience, then configure sharing and placement. Archive or delete the original .agent file after validating the replacement.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "What's changing; Governance guidance: After rollout",
+      "where": "Why it matters; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Owners can delete .agent files that are no longer used.",
+      "claim": "Organisation-wide access can carry over when the original .agent file was shared with everyone in the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
-      "quote": "In some cases, the best thing to do is delete the .agent file because it's no longer used.",
+      "quote": "If you shared the original agent with everyone in the organization, this access continues in the upgraded agent.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Deleted .agent files go to the recycle bin.",
+      "where": "Why it matters; Risk assessment: Security & identity; Governance guidance",
+      "type": "default",
+      "claim": "Otherwise the upgraded agent is private until it is shared again.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
-      "quote": "Deleted files appear in the recycle bin.",
+      "quote": "Otherwise, the upgraded agent is private until the owner shares it.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Why it matters; Risk assessment: Security & identity; Governance guidance: At rollout",
+      "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "An upgraded agent is private unless the original .agent file was shared with everyone in the organisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
-      "quote": "If you shared the original agent with everyone in the organization, this access continues in the upgraded agent. Otherwise, the agent is private to you",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "behaviour",
-      "claim": "After upgrading, sharing is configured on the agent in Agent Builder rather than on its .agent file.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
-      "quote": "You don't manage Microsoft 365 agent permissions through SharePoint site permissions. Set share access through Microsoft Copilot Agent Builder.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Access to an agent does not grant access to its underlying SharePoint or OneDrive content.",
+      "claim": "Access to an agent does not grant access to underlying SharePoint or OneDrive content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
       "quote": "Access to an agent doesn't grant access to its underlying SharePoint or OneDrive content. Users must have permission to both the agent and the knowledge sources it uses.",
@@ -399,21 +377,21 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 33,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Agent answers respect each user's access permissions to the selected knowledge sources.",
+      "claim": "Agents use the SharePoint and OneDrive content selected as knowledge sources.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "the agent's responses depend on each user's permissions to the agent's data sources.",
+      "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
+      "quote": "You can still select SharePoint and OneDrive content as knowledge sources",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 34,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "The SharePoint agent guidance documents Purview DLP for excluding selected files from agent responses.",
+      "claim": "The SharePoint agents access page documents Purview DLP for keeping selected files out of agent responses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
       "quote": "To prevent selected files from being used by agents, use sensitivity labels along with Microsoft Purview Data Loss Prevention (DLP).",
@@ -421,32 +399,32 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 35,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Microsoft recommends .agent-extension conditions rather than sensitivity-label conditions to govern .agent files with DLP.",
+      "claim": "Microsoft says DLP conditions governing .agent files should use the extension instead of sensitivity labels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "If you want to govern your `.agent` file by using DLP, use conditions based on the `.agent` extension instead of using sensitivity labels as the condition.",
+      "quote": "If you want to govern your .agent file by using DLP, use conditions based on the .agent extension instead of using sensitivity labels as the condition.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 36,
       "where": "Risk assessment: Security & identity; Governance controls; rationale: risk",
       "type": "behaviour",
-      "claim": "The permissions on a legacy .agent file determine who can access or edit the agent.",
+      "claim": "Permissions on a legacy .agent file determine who can access or edit the agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "When an agent is represented as `.agent` files, the permissions on the `.agent` file determine who can access or edit the agent.",
+      "quote": "the permissions on the .agent file determine who can access or edit the agent.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 37,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The upgrade guidance describes the Agent Builder path as a customised question-and-answer, retrieval or analysis experience.",
+      "claim": "The upgrade page describes agents grounded in SharePoint and OneDrive content as Q&A, retrieval and analysis experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
       "quote": "The agent is a customized Q&A, retrieval, or analysis experience with an identity, description, starter prompts, and instructions.",
@@ -454,65 +432,32 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 38,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Existing .agent usage history does not transfer to the replacement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
-      "quote": "Existing .agent usage history doesn't transfer to the replacement. Analytics for the upgraded skill or agent begin as a new experience.",
+      "quote": "Existing .agent usage history doesn't transfer to the replacement.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[3].note; Risk assessment: Change & support; Governance controls",
+      "n": 39,
+      "where": "controls[3].note; Risk assessment: Change & support; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Blocking an agent created using SharePoint affects Copilot Chat only.",
+      "claim": "Blocking SharePoint-created agents affects Copilot Chat only and not OneDrive, SharePoint or Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
+      "quote": "blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
       "severity": "minor",
-      "fix": "Narrow the repeated blocking qualification to 'Blocking a legacy .agent-file agent affects Copilot Chat only; it does not apply to OneDrive, SharePoint or Teams.' The updated https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint uses the .agent-file distinction, while agent-actions still describes agents created using SharePoint."
+      "fix": "Replace the repeated qualification with 'Blocking a legacy .agent-file agent affects Copilot Chat only; it does not apply to OneDrive, SharePoint or Teams.' The already-cited https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint now distinguishes legacy .agent-file agents, whereas agent-actions still uses the broader SharePoint-created wording."
     },
     {
-      "n": 42,
-      "where": "controls[3].note; Risk assessment: Change & support; rationale: risk",
-      "type": "applicability",
-      "claim": "Blocking a legacy .agent agent does not apply to OneDrive.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "Currently, blocking a `.agent` file agent only affects its availability in Copilot Chat. It doesn't apply to OneDrive, SharePoint, or Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
+      "n": 40,
       "where": "Risk assessment: Change & support",
       "type": "applicability",
-      "claim": "Blocking a legacy .agent agent does not apply to SharePoint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "It doesn't apply to OneDrive, SharePoint, or Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment: Change & support",
-      "type": "applicability",
-      "claim": "Blocking a legacy .agent agent does not apply to Teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "It doesn't apply to OneDrive, SharePoint, or Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Risk assessment: Change & support",
-      "type": "applicability",
-      "claim": "Blocking Agent Builder agents also affects other host products.",
+      "claim": "Blocking Agent Builder agents also affects their availability in other host products.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "It also affects availability and functionality in other host products, such as Microsoft Outlook, Microsoft Teams, or other Microsoft 365 applications.",
@@ -520,8 +465,30 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "licensing.notes; Cost and licensing: After the upgrade",
+      "n": 41,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft's SharePoint agents page says Microsoft Copilot-licensed users can use agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "Currently, users with a Microsoft Copilot license can use the agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The roadmap feature is included within the named Microsoft Copilot for Microsoft 365 licence.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature requires a Microsoft Copilot for Microsoft 365 license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing: After the upgrade",
       "type": "licensing",
       "claim": "Upgraded agents follow the capabilities and licensing model for agents in the Microsoft Copilot app.",
       "status": "supported",
@@ -531,7 +498,7 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 44,
       "where": "Cost and licensing: After the upgrade",
       "type": "licensing",
       "claim": "SharePoint Agents pay-as-you-go applies only to .agent files.",
@@ -542,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 45,
       "where": "Cost and licensing: Pay-as-you-go",
-      "type": "behaviour",
-      "claim": "The Microsoft 365 pay-as-you-go service description describes SharePoint agents in terms of SharePoint sites and document libraries.",
+      "type": "licensing",
+      "claim": "Microsoft's pay-as-you-go service description describes SharePoint agents in terms of SharePoint sites and document libraries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-services",
       "quote": "AI-powered SharePoint agents help users interact with SharePoint sites and document libraries.",
@@ -553,57 +520,90 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 46,
       "where": "Cost and licensing: Pay-as-you-go; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not explicitly published whether legacy .agent files stored in OneDrive are covered by SharePoint agents pay-as-you-go.",
+      "claim": "Whether SharePoint agents pay-as-you-go covers legacy .agent files stored in OneDrive is not explicitly published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: OneDrive agents pay-as-you-go .agent files OneDrive billing; \"OneDrive\" \"agents\" \"pay-as-you-go\" license. Read pay-as-you-go-services, sharepoint-agents-azure-billing, upgrade-sharepoint-agents and Copilot extensibility prerequisites; no explicit OneDrive legacy-file coverage.",
+      "quote": "Searched: OneDrive .agent files pay as you go billing unlicensed users; \"OneDrive\" \"agents\" \"pay-as-you-go\" \".agent\". Read upgrade-sharepoint-agents, sharepoint-agents-azure-billing and pay-as-you-go-services; none explicitly resolves legacy OneDrive .agent-file billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[3].note; Cost and licensing: Automation; Governance controls",
+      "type": "licensing",
+      "claim": "The Graph Package Management block operation requires a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Users",
+      "type": "role",
+      "claim": "Upgrading an agent requires edit permission on its .agent file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
+      "quote": "To upgrade the agent, you need: Edit permissions to the .agent file",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].note; Scope: Users; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "User access to agents and plugins is a documented prerequisite for upgrading.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
+      "quote": "User access to agents and plugins",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "front matter: licensing.model; Cost and licensing",
-      "type": "licensing",
-      "claim": "For the Copilot-licensed users covered by the roadmap, the feature is included in their Copilot licence.",
+      "where": "Scope: Users",
+      "type": "role",
+      "claim": "The ability to share the agent is a documented upgrade prerequisite.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
-      "quote": "Interactive use of generative answers, tenant graph grounding and agent actions by authenticated Microsoft Copilot users, in Microsoft 365 apps and services, are included at no extra cost.",
+      "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
+      "quote": "Ability to share that agent",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "Agents are an available capability that users choose to create or use, classified as user-opt-in.",
+      "where": "Scope: Clouds; Open questions",
+      "type": "availability",
+      "claim": "The upgrade page says all the upcoming .agent changes apply to Microsoft Government Cloud.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/agent-builder-share-manage-agents",
-      "quote": "Creating agents in Agent Builder is a core Copilot capability when agents are enabled. Admins can't disable agent creation in Agent Builder separately while keeping agents enabled.",
+      "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
+      "quote": "All these upcoming changes apply to Microsoft Government Cloud.",
       "severity": "minor",
-      "fix": "Keep defaultState=user-opt-in and add https://learn.microsoft.com/plugins/agent-builder-share-manage-agents to sources. The separate creation-switch search found no OneDrive-specific switch; the page distinguishes agent access from independently controlling creation."
+      "fix": "After the Government Cloud sentence, add 'Microsoft's Copilot extensibility prerequisites separately say agents grounded in shared tenant work data are not currently available in GCC, GCCH or DoD; the guidance differs.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites#agent-capabilities-and-licensing-models."
     },
     {
       "n": 52,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "No OneDrive-specific agent switch is documented separately from licence and general agent-access controls.",
+      "where": "controls[1].note; Scope: Roles",
+      "type": "role",
+      "claim": "AI Administrator is the least-privileged signed-in user role for applying the listed TCM Agent resources.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: OneDrive agents disable creation admin switch user access agent registry .agent inventory; Agent Builder org-wide sharing Agents Settings Sharing disable creation. Read manage-access-agents-in-sharepoint, agent-settings and agent-builder-share-manage-agents; no separate OneDrive switch.",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "AI Administrator is the least-privileged role for the signed-in user for remediation and applyOnce",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls",
+      "where": "controls[0].ui; Governance controls; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Licence assignment is at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "claim": "User licences are managed at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "go to the Users > Active users page. Select the row of the user ... select Licenses and Apps. Expand the Licenses section, select the boxes for the licenses",
+      "quote": "go to the Users > Active users page. Select the row of the user ... select Licenses and Apps. Expand the Licenses section",
       "severity": null,
       "fix": null
     },
@@ -611,18 +611,18 @@
       "n": 54,
       "where": "controls[0].api; Governance controls",
       "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence using Microsoft Graph PowerShell.",
+      "claim": "Set-MgUserLicense with UserId, AddLicenses containing SkuId, and empty RemoveLicenses assigns the chosen licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "quote": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls",
+      "where": "controls[1].ui; Governance controls; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Agent and plugin user access is configured at Microsoft 365 admin center > Agents > Settings > User access.",
+      "claim": "User access is configured at Microsoft 365 admin center > Agents > Settings > User access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
       "quote": "Select Agents > Settings > User access to manage your organization's agents and plugins.",
@@ -633,73 +633,51 @@
       "n": 56,
       "where": "controls[1].api; controls[1].note; Governance controls",
       "type": "command",
-      "claim": "POST /beta/admin/configurationManagement/configurationMonitors in applyOnce mode applies a microsoft.agent.useraccess baseline once.",
+      "claim": "POST /beta/admin/configurationManagement/configurationMonitors in applyOnce mode can apply a microsoft.agent.useraccess baseline once.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "applies a desired-state baseline once in `applyOnce` mode. POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
+      "quote": "applies a desired-state baseline once in applyOnce mode. POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
       "severity": "minor",
-      "fix": "Keep the call. In controls[1].note and the rendered note, name mode=applyOnce, baseline.resources[].resourceType=microsoft.agent.useraccess and properties.valueObject.userAssignmentCategory (everyone or noOne); retain preview/beta and AI Administrator. The resource reference is https://learn.microsoft.com/graph/utcm-agent-resources."
+      "fix": "Keep the call. In controls[1].note and the rendered note, name mode=applyOnce, baseline.resources[].resourceType=microsoft.agent.useraccess and properties.valueObject.userAssignmentCategory (everyone or noOne); retain preview/beta and AI Administrator. These properties are documented at the already-cited https://learn.microsoft.com/graph/utcm-agent-resources."
     },
     {
       "n": 57,
-      "where": "controls[1].note; Governance guidance: Before rollout",
+      "where": "controls[1].note; Governance guidance: Before rollout; Governance controls",
       "type": "default",
-      "claim": "The User access setting defaults to All users, subject to existing app policies and user assignments.",
+      "claim": "User access defaults to All users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "All users - This option is the default. It means that all users in the organization can access agents and plugins, subject to the existing app policies and user assignments.",
+      "quote": "All users - This option is the default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "Scope: Users",
-      "type": "applicability",
-      "claim": "Upgrading an agent requires edit permission on the .agent file.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
-      "quote": "To upgrade the agent, you need: Edit permissions to the .agent file",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[1].note; Scope: Users; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "User access to agents and plugins is a prerequisite for upgrading an agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
-      "quote": "To upgrade the agent, you need: ... User access to agents and plugins",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Scope: Users",
-      "type": "applicability",
-      "claim": "Upgrading an agent requires the ability to share that agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
-      "quote": "To upgrade the agent, you need: ... Ability to share that agent",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
       "where": "controls[2].ui; Governance guidance: Before rollout; Governance controls",
       "type": "admin-path",
-      "claim": "Org-wide sharing is configured at Microsoft 365 admin center > Agents > Settings > Sharing.",
+      "claim": "Organisation-wide Agent Builder sharing is configured at Microsoft 365 admin center > Agents > Settings > Sharing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/agent-builder-share-manage-agents",
       "quote": "Org-wide sharing: In Agents > Settings > Sharing, control who can share agents built in Agent Builder with the organization.",
       "severity": "minor",
-      "fix": "Keep the path and its agent-settings docs link, which documents the Sharing control. Add https://learn.microsoft.com/plugins/agent-builder-share-manage-agents to sources for the complete navigation path."
+      "fix": "Keep the path and its agent-settings docs link, which documents the Sharing control itself. Add https://learn.microsoft.com/plugins/agent-builder-share-manage-agents to sources for the complete navigation path."
     },
     {
-      "n": 62,
+      "n": 59,
+      "where": "controls[2].api; controls[2].note; Governance controls",
+      "type": "command",
+      "claim": "POST /beta/admin/configurationManagement/configurationMonitors in applyOnce mode can apply a microsoft.agent.sharing baseline once.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "applies a desired-state baseline once in applyOnce mode. POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
+      "severity": "minor",
+      "fix": "Keep the call. In controls[2].note and the rendered note, name mode=applyOnce, baseline.resources[].resourceType=microsoft.agent.sharing and properties.valueObject.organizationWideSharingAssignment.userAssignmentCategory (everyone or noOne); retain preview/beta. These properties are documented at the already-cited https://learn.microsoft.com/graph/utcm-agent-resources."
+    },
+    {
+      "n": 60,
       "where": "controls[2].note; Governance controls",
       "type": "applicability",
-      "claim": "Sharing applies only to Agent Builder agents, including new and upgraded agents, rather than legacy .agent-file sharing.",
+      "claim": "The Sharing setting applies only to Agent Builder agents, not legacy .agent files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
       "quote": "Sharing control only applies to agents built with Microsoft Copilot Agent Builder.",
@@ -707,32 +685,21 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[2].api; controls[2].note; Governance controls",
-      "type": "command",
-      "claim": "POST /beta/admin/configurationManagement/configurationMonitors in applyOnce mode applies a microsoft.agent.sharing baseline once.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "applies a desired-state baseline once in `applyOnce` mode. POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
-      "severity": "minor",
-      "fix": "Keep the call. In controls[2].note and the rendered note, name mode=applyOnce, baseline.resources[].resourceType=microsoft.agent.sharing and properties.valueObject.organizationWideSharingAssignment.userAssignmentCategory (everyone or noOne); retain preview/beta. The resource reference is https://learn.microsoft.com/graph/utcm-agent-resources."
-    },
-    {
-      "n": 64,
-      "where": "controls[3].ui; Governance guidance: After rollout; Governance controls",
+      "n": 61,
+      "where": "controls[3].ui; Governance controls; Governance guidance: After rollout",
       "type": "admin-path",
-      "claim": "An agent can be blocked at Microsoft 365 admin center > Agents > All agents > agent > Block.",
+      "claim": "An administrator can block an agent at Microsoft 365 admin center > Agents > All agents > agent > Block.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select Agents > All agents. ... select an agent from the list of agents. ... immediately under the agent's name, select Block or Unblock.",
+      "quote": "Select Agents > All agents. In the All agents page, select an agent from the list of agents. In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
+      "n": 62,
       "where": "controls[3].api; Governance controls",
       "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package to prevent its use.",
+      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block prevents a Copilot package's use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Block a Copilot package to prevent its usage. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
@@ -740,76 +707,43 @@
       "fix": "Keep the endpoint. Add 'The Graph block operation is beta/preview; Microsoft does not support use of this API in production applications' to controls[3].note and its rendered note."
     },
     {
-      "n": 66,
-      "where": "controls[3].note; Cost and licensing: Automation; Governance controls",
-      "type": "licensing",
-      "claim": "The Graph Package Management block API requires a Microsoft Agent 365 licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "controls[1].note; Scope: Roles",
-      "type": "role",
-      "claim": "AI Administrator is the least-privileged signed-in user role for the Agent-resource applyOnce calls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "AI Administrator is the least-privileged role for the signed-in user for remediation and applyOnce; don't assign that user-role requirement to the service principal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "Scope: Clouds; Open questions",
-      "type": "availability",
-      "claim": "Microsoft's upgrade page says all upcoming .agent changes apply to Microsoft Government Cloud.",
+      "n": 63,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "After upgrade, sharing is managed on the agent in Agent Builder rather than through the .agent file.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
-      "quote": "All these upcoming changes apply to Microsoft Government Cloud. Copilot extensibility is available in Microsoft Government Cloud",
+      "quote": "You don't manage Microsoft 365 agent permissions through SharePoint site permissions. Set share access through Microsoft Copilot Agent Builder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "Agents are an available capability users choose to create or use, classified as user-opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/agent-builder-share-manage-agents",
+      "quote": "Creating agents in Agent Builder is a core Copilot capability when agents are enabled. Admins can't disable agent creation in Agent Builder separately while keeping agents enabled.",
       "severity": "minor",
-      "fix": "After the existing Government Cloud sentence, add 'Microsoft's Copilot extensibility prerequisites separately say agents grounded in shared tenant work data are not currently available in GCC, GCCH or DoD; the guidance differs.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites#agent-capabilities-and-licensing-models."
+      "fix": "Keep defaultState=user-opt-in and add https://learn.microsoft.com/plugins/agent-builder-share-manage-agents to sources. The page supports the distinction between choosing to create an agent and separately controlling agent access."
     },
     {
-      "n": 69,
-      "where": "Open questions: agent registry",
-      "type": "absence",
-      "claim": "Explicit registry coverage for legacy .agent files stored in OneDrive remains an open question.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"agent registry\" \"OneDrive\" \".agent\". Read upgrade-sharepoint-agents, manage-copilot-agents-integrated-apps and agent-registry-overview; no explicit statement of registry coverage for legacy .agent files stored in OneDrive.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Open questions: User access",
-      "type": "absence",
-      "claim": "User access enforcement for existing .agent files in OneDrive remains unconfirmed.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"OneDrive\" \".agent\" \"User access\"; OneDrive agents disable creation admin switch user access agent registry .agent inventory. Read agent-settings, upgrade-sharepoint-agents and manage-access-agents-in-sharepoint; no explicit legacy OneDrive .agent enforcement statement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Scope: Rollout",
-      "type": "date",
-      "claim": "The Upgrade to Microsoft 365 Agent button begins rolling out in mid-November 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
-      "quote": "Expect the following changes starting mid-November 2026: ... The Upgrade to Microsoft 365 Agent button appears in the builder.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
+      "n": 65,
       "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Administrators can turn the Microsoft Copilot for SharePoint service plan on or off per user on the Microsoft Copilot licence details page.",
+      "type": "absence",
+      "claim": "Microsoft documents no separate OneDrive-specific agents switch at the stated time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive agents admin disable creation switch; site:learn.microsoft.com/sharepoint \"OneDrive\" \"agents\" \"disable\". Read manage-access-agents-in-sharepoint, agent-settings and agent-builder-share-manage-agents; no separate switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "The Microsoft Copilot licence details page allows administrators to turn Microsoft Copilot for SharePoint off per user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
       "quote": "Under the license details page for Microsoft Copilot on the Microsoft 365 admin center, admins can turn 'Microsoft Copilot for SharePoint' on or off on a per-user basis.",
@@ -817,10 +751,10 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 67,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Turning off that service plan also disables Copilot in OneDrive for that user.",
+      "claim": "Turning off that service plan also disables Copilot in OneDrive for the user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
       "quote": "However, this change also disables Copilot in OneDrive and on the SharePoint page authoring Copilot for that user.",
@@ -828,48 +762,81 @@
       "fix": null
     },
     {
-      "n": 74,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Microsoft's SharePoint agent access page says users with a Microsoft Copilot licence can use agents.",
+      "n": 68,
+      "where": "Open questions: agent registry",
+      "type": "absence",
+      "claim": "The cited guidance does not explicitly establish whether the agent registry lists .agent files stored in users' OneDrive accounts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: agent registry inventory .agent files OneDrive accounts. Read upgrade-sharepoint-agents and searched agent-registry-overview for OneDrive, .agent and SharePoint; no explicit inventory coverage of OneDrive-stored .agent files found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Open questions: User access",
+      "type": "absence",
+      "claim": "The settings guidance does not explicitly resolve User access enforcement on existing OneDrive .agent files.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneDrive\" \"agents\" \"User access\" \".agent\". Read agent-settings, utcm-agent-resources, manage-access-agents-in-sharepoint and upgrade-sharepoint-agents; upgrade prerequisites are explicit, but legacy OneDrive .agent enforcement is not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Deleted .agent files go to the recycle bin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
+      "quote": "In some cases, the best thing to do is delete the .agent file because it's no longer used. Deleted files appear in the recycle bin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "For the Copilot-licensed interactive use described, the change's planned cost is migration and administrative effort rather than a new usage charge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
+      "quote": "Interactive use of generative answers, tenant graph grounding and agent actions by authenticated Microsoft Copilot users, in Microsoft 365 apps and services, are included at no extra cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance guidance: After rollout; Why it matters",
+      "type": "applicability",
+      "claim": "Upgraded agents can be reviewed and governed in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "Currently, users with a Microsoft Copilot license can use the agents.",
+      "quote": "Upgrade this agent to take advantage of the all the governance and lifecycle management capabilities (/microsoft-agent-365/admin/agent-actions) available in the Microsoft 365 admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "New and upgraded agents can use selected SharePoint and OneDrive content as knowledge sources.",
+      "n": 73,
+      "where": "Scope: Rollout",
+      "type": "date",
+      "claim": "The upgrade button experience begins rolling out in mid-November 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
-      "quote": "You can still select SharePoint and OneDrive content as knowledge sources and use a provided prompt to start building a conversational agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "front matter: cost; Cost and licensing: Indirect costs; rationale: cost",
-      "type": "cost",
-      "claim": "For the stated Copilot-licensed audience, low cost represents indirect owner and administrator transition work.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
-      "quote": "Identify each agent's owner, audience, purpose, knowledge sources, and current access points. ... Upgrade or re-create the experience, then configure sharing and placement. Test with representative users",
+      "quote": "The upgrade experience described here begins rolling out mid-November 2026.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-06T02:10:55.199Z",
+    "at": "2026-12-17T18:37:42.118Z",
     "summary": {
       "links": 13,
-      "unreachable": 9,
+      "unreachable": 0,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 4,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -880,38 +847,38 @@
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-services",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/utcm-agent-resources",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
@@ -925,8 +892,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
@@ -935,8 +902,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -968,17 +935,13 @@
         "side": "ui",
         "governs": "Which users or groups can access and install agents and plugins",
         "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Agents",
           "Settings",
           "User access"
         ],
-        "missing": [
-          "Agents",
-          "Settings",
-          "User access"
-        ]
+        "missing": []
       },
       {
         "index": 1,
@@ -994,17 +957,13 @@
         "side": "ui",
         "governs": "Who can share Agent Builder agents with everyone in the organisation",
         "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Agents",
           "Settings",
           "Sharing"
         ],
-        "missing": [
-          "Agents",
-          "Settings",
-          "Sharing"
-        ]
+        "missing": []
       },
       {
         "index": 2,
@@ -1020,26 +979,22 @@
         "side": "ui",
         "governs": "Blocking or unblocking an agent for the whole organisation",
         "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Agents",
           "All agents",
           "Block"
         ],
-        "missing": [
-          "Agents",
-          "All agents",
-          "Block"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Blocking or unblocking an agent for the whole organisation",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-        "reachable": false,
+        "reachable": true,
         "token": "/beta/copilot/admin",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1065,6 +1020,12 @@
     },
     {
       "date": "2026-12-03",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-06",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

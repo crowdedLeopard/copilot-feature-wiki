@@ -110,18 +110,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 71
-  confirmed: 71
+  confirmed: 70
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "21625141f0753e9ab19b1fea627a48e6"
 ---
 
@@ -218,4 +220,10 @@ Application access to the Graph mailbox APIs is governed by the Graph permission
 risk: Medium. EWS starts to be disabled globally in October 2026, while Learn's Graph reference currently marks the archive-capable mailbox APIs as unavailable in US Government L4 and L5 (DOD), so EWS-based archive tools in GCC High and DoD may have no Graph route yet.
 cost: Low. The cost the sources show is developer, vendor and admin time to migrate; archive mailboxes need an Exchange Online Archiving entitlement, and no licence or meter specific to these APIs is published.
 impact: Medium. Administrators, developers and vendors of EWS-based eDiscovery, export and records tools notice first; end users notice only if one of those tools stops working.
+-->
+
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing; Governance guidance: After rollout; Open questions / date: Learn's EWS deprecation page estimates sovereign-cloud availability for Q4 CY2026. | Found: | Sovereign Cloud availability | Make Exchange workload APIs required for EWS migration available in supported sovereign clouds. | Q1 CY2027 | | Fix: In What's changing, replace the sovereign-cloud estimate sentence with: "Learn's EWS deprecation page targets sovereign-cloud availability for the Exchange workload APIs required for EWS migration for Q1 CY2027, while roadmap item 573701 still targets December CY2026." Keep the qualification that dates are targets and might change. In Governance guidance: After rollout, replace "the Q4 CY2026 archive and sovereign cloud targets" with "the Q4 CY2026 archive target and Q1 CY2027 sovereign-cloud target". In the first Open questions bullet, replace "sovereign cloud availability for Q4 CY2026" with "sovereign cloud availability for Q1 CY2027". Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online
 -->

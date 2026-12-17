@@ -40,11 +40,17 @@ sources:
   - title: "Admin policies for Copilot Pages and Copilot Notebooks"
     url: "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration"
     kind: "learn"
+  - title: "Overview of Copilot Pages and Copilot Notebooks storage"
+    url: "https://learn.microsoft.com/microsoft-365/loop/cpcn-storage"
+    kind: "learn"
   - title: "Supported Copilot resources for Tenant Configuration Management (preview)"
     url: "https://learn.microsoft.com/graph/utcm-copilot-resources"
     kind: "learn"
   - title: "Microsoft 365 Copilot release notes"
     url: "https://learn.microsoft.com/microsoft-365/copilot/release-notes"
+    kind: "learn"
+  - title: "copilotPackage: block"
+    url: "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block"
     kind: "learn"
   - title: "Whether users can create Copilot Pages, including Researcher's Pages output (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
@@ -58,8 +64,11 @@ controls:
       surface: "Microsoft 365 admin center"
       path: "Agents > All agents > agent > Block"
       docs: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions"
-    api: null
-    note: "For Researcher the Edit users panel is disabled; Block applies tenant-wide. Automation for this Researcher-specific action is not yet documented at the time of writing (November 2026)."
+    api:
+      kind: "graph"
+      call: "POST /beta/copilot/admin/catalog/packages/{id}/block"
+      docs: "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block"
+    note: "For Researcher the Edit users panel is disabled; Block applies tenant-wide. Preview Graph API; requires a Microsoft Agent 365 licence and delegated CopilotPackages.ReadWrite.All permission; application permissions are unavailable."
   - governs: "Whether users can create Copilot Pages, including Researcher's Pages output"
     scope: "other"
     ui:
@@ -78,7 +87,7 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-28"
-updated: "2026-11-28"
+updated: "2026-12-17"
 roadmapModified: "2026-06-09T20:46:16"
 changes:
   - date: "2026-11-28"
@@ -93,26 +102,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-17"
+    note: "Corrected: Learn's December 15, 2026 release notes now describe the export formats; added the Graph beta call that blocks Researcher; updated Copilot Pages storage and quota to OneDrive, with legacy items in SharePoint Embedded."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-17"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 62
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "48e82410c5ad5d0ebc0d4f3cedd270fa"
+  contradicted: 0
+  attempts: 0
+  hash: "0e468d7be302bc84ab13985a1aac08ab"
 ---
 
 ## What's changing
 
 Researcher, the deep-research agent in Microsoft 365 Copilot, gains new formats for the reports it writes. The roadmap item states that users will be able to export a Researcher report to PowerPoint, PDF, an Infographic or an Audio Overview, and that Microsoft is updating the user experience for the existing Word and Pages outputs.
 
-Microsoft Learn does not describe these output formats yet, so what follows about the feature is the roadmap's description. The roadmap presents the formats as something each user chooses when exporting a report, and mentions no admin setting. Researcher itself is, in Microsoft's words, "part of the core default experience for Microsoft Copilot licensed users" ([Researcher FAQ](https://learn.microsoft.com/copilot/manage/faq-researcher)).
+Microsoft Learn's December 15, 2026 release notes now describe exports to PowerPoint, PDF, Infographic and Audio Overview, plus user experience updates to Word and Pages ([Microsoft 365 Copilot release notes](https://learn.microsoft.com/microsoft-365/copilot/release-notes)). The roadmap presents the formats as something each user chooses when exporting a report, and mentions no admin setting. Researcher itself is, in Microsoft's words, "part of the core default experience for Microsoft Copilot licensed users" ([Researcher FAQ](https://learn.microsoft.com/copilot/manage/faq-researcher)).
 
 The roadmap record shows the item as Launched, in General Availability, with a target of April CY2026, on the Web platform and in the Worldwide (Standard Multi-Tenant) cloud. The sources disagree: at the time of writing (November 2026) the Researcher FAQ on Microsoft Learn still answers "Can Researcher agent generate PowerPoint and PDFs?" with "To be released soon".
 
@@ -126,7 +139,7 @@ If nobody acts, users who have Researcher get the new formats as options inside 
 
 **Data exposure**
 - An exported report repackages content Researcher drew from work data and, where web search is allowed, the web. Microsoft's July 1, 2026 release note says that when generating files with Microsoft 365 Copilot, sensitivity labels are applied based on the highest label detected in the source data. Where each export format is saved is not yet documented.
-- Reports saved as Pages are Copilot Pages, stored in the user-owned SharePoint Embedded container that Loop My workspace uses; the **Create and view Copilot Pages and Copilot Notebooks** policy decides whether users can create them.
+- Reports saved as Pages are Copilot Pages. The admin-policy page says Copilot Pages use a user-owned SharePoint Embedded container, but the storage page says Pages and Notebooks are stored in OneDrive for Business, and those created before November 2025 remain in the legacy container ([Overview of Copilot Pages and Copilot Notebooks storage](https://learn.microsoft.com/microsoft-365/loop/cpcn-storage)). The **Create and view Copilot Pages and Copilot Notebooks** policy decides whether users can create them.
 - Researcher won't use web data when web search is disabled at the tenant level, and Microsoft says Researcher adheres to DLP policies in the same way as Microsoft Copilot.
 
 **Security & identity**
@@ -145,7 +158,7 @@ If nobody acts, users who have Researcher get the new formats as options inside 
 
 **Limits.** The Researcher FAQ gives a maximum of 25 queries per user per month for Researcher. It does not say whether an export counts as a query.
 
-**Indirect costs.** Copilot Pages storage counts toward your organisation's overall SharePoint quota ([Admin policies for Copilot Pages and Copilot Notebooks](https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration)). Which storage the PowerPoint, PDF, Infographic and Audio Overview exports use is not yet documented. Budget admin time to brief users and the help desk.
+**Indirect costs.** The admin-policy page says Copilot Pages storage counts toward your organisation's overall SharePoint quota, but the storage page says current Pages and Notebooks count against the user's OneDrive storage limit; the SharePoint quota applies to legacy items created before November 2025 ([Admin policies for Copilot Pages and Copilot Notebooks](https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration); [Overview of Copilot Pages and Copilot Notebooks storage](https://learn.microsoft.com/microsoft-365/loop/cpcn-storage)). Which storage the PowerPoint, PDF, Infographic and Audio Overview exports use is not yet documented. Budget admin time to brief users and the help desk.
 
 ## Scope
 
@@ -177,7 +190,7 @@ If nobody acts, users who have Researcher get the new formats as options inside 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Researcher, and with it every export format, is available in the organisation</strong><br><small>Tenant</small><br><small class="controls__note">For Researcher the Edit users panel is disabled; Block applies tenant-wide. Automation for this Researcher-specific action is not yet documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Researcher, and with it every export format, is available in the organisation</strong><br><small>Tenant</small><br><small class="controls__note">For Researcher the Edit users panel is disabled; Block applies tenant-wide. Preview Graph API; requires a Microsoft Agent 365 licence and delegated CopilotPackages.ReadWrite.All permission; application permissions are unavailable.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can create Copilot Pages, including Researcher's Pages output</strong><br><small class="controls__note">Preview API. UI: all users or a group. API: tenant-level policies only. Body: mode applyOnce, resource copilotpagesnotebooks, value &quot;0&quot; disables. Also governs Copilot Notebooks.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Per-format switch for Researcher exports to PowerPoint, PDF, Infographic and Audio Overview</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -203,14 +216,8 @@ cost: None. Researcher is part of the core default experience for Microsoft Copi
 impact: Medium. Researcher users notice new export options and a redesigned Word and Pages flow; people without Researcher see nothing.
 -->
 
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn does not describe these output formats yet. | Found: Researcher now supports exporting generated reports to PowerPoint, PDF, Infographic, and Audio Overview formats. Previously available Word and Pages outputs remain available and receive user experience updates. | Fix: Replace the first sentence of the second paragraph with: 'Microsoft Learn's December 15, 2026 release notes now describe exports to PowerPoint, PDF, Infographic and Audio Overview, plus user experience updates to Word and Pages.' Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
-- [contradicted, blocker] controls[0].api; controls[0].note; Governance controls: first table row / absence: Automation for the Researcher tenant-wide Block action is not yet documented. | Found: Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block | Fix: Set controls[0].api to kind graph, call 'POST /beta/copilot/admin/catalog/packages/{id}/block', docs 'https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block'. Replace the automation-absence sentence in the note with: 'Preview Graph API; requires a Microsoft Agent 365 license and delegated CopilotPackages.ReadWrite.All permission; application permissions are unavailable.' Mirror this in the rendered table and cite the reference. | Source: https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure, second bullet / behaviour: Copilot Pages use the user-owned SharePoint Embedded container that Loop My workspace uses. | Found: Copilot Pages (.page files) and Copilot Notebooks are stored in the same user-owned SharePoint Embedded container used by Loop My workspace. | Fix: Replace the storage clause with: 'The admin-policy page says Copilot Pages use a user-owned SharePoint Embedded container, but the storage page says Pages and Notebooks now use OneDrive for Business; only items created before November 2025 remain in the legacy container.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage alongside the existing source. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
-- [supported, minor] Cost and licensing: Indirect costs / cost: Copilot Pages storage counts toward the organisation's overall SharePoint quota. | Found: Storage counts toward your organization's overall SharePoint quota. | Fix: Replace the quota sentence with: 'The admin-policy page says storage counts toward the organisation's SharePoint quota, but the storage page says current Pages and Notebooks count against the user's OneDrive limit; the SharePoint quota applies to legacy items created before November 2025.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage alongside the existing source. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
-- [supported, minor] Scope: Cloud / availability: The Researcher FAQ answers the sovereign-cloud availability question with 'To be released soon'. | Found: Is Researcher agent available in Sovereign Clouds? To be released soon. | Fix: Append: 'The Microsoft Copilot service description instead lists Researcher as available in GCC and GCCH, but not currently available in DoD; this is Researcher availability, not confirmation of these export formats.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. | Source: https://learn.microsoft.com/copilot/manage/faq-researcher
-- [supported, minor] Governance controls: agent-wide switches / applicability: The FAQ says Researcher remains accessible under Tools even when Copilot agents are disabled for some or all users. | Found: This tool will remain accessible in Microsoft Copilot Chat under Tools, even when Copilot agents are disabled for some or all users in Microsoft 365 admin center. | Fix: Append: 'The Agent installation page gives a conflicting statement: disabling or restricting Copilot extensibility applies to both non-Microsoft-deployed and Microsoft-deployed agents.' Retain the independently documented Researcher-specific Block action and cite https://learn.microsoft.com/copilot/manage/copilot-agent-install. | Source: https://learn.microsoft.com/copilot/manage/faq-researcher
+- [supported, minor] Scope: Cloud / availability: The Researcher FAQ answers the sovereign-cloud availability question with 'To be released soon'. | Found: Is Researcher agent available in Sovereign Clouds? To be released soon. | Fix: After the FAQ sentence, add: "The Microsoft Copilot service description separately lists Researcher as available in GCC and GCCH and not currently available in DoD; that table does not establish availability of these export formats there (https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot)." | Source: https://learn.microsoft.com/copilot/manage/faq-researcher
 -->

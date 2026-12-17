@@ -3,7 +3,7 @@
   "roadmapId": 580870,
   "title": "Microsoft Teams: new SlimCore-based VDI optimisation for Omnissa Horizon on Mac endpoints",
   "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "date": "2026-12-17",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 54,
-    "confirmed": 53,
+    "claims": 56,
+    "confirmed": 54,
     "unconfirmed": 1,
-    "contradicted": 0,
+    "contradicted": 1,
     "blocker": 0,
     "major": 1,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "The roadmap details, licensing background and Teams VDI policy commands are supported. One descriptive statement remains unconfirmed: Microsoft documents the virtual-machine network requirements for screen sharing, but not the specific failure symptom asserted here.",
+  "summary": "The roadmap details, licensing background and three PowerShell controls are supported. Microsoft documents the screen-sharing network requirement but not the asserted failure symptom; remove that sentence. The action rating should now be act-now because the default-enabled change is targeted within about 60 days.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing; Scope: Users; rationale: impact",
       "type": "record",
-      "claim": "Microsoft plans SlimCore-based Teams VDI optimisation for Mac endpoints connecting to Omnissa Horizon.",
+      "claim": "Microsoft plans a SlimCore-based Teams VDI optimisation for Omnissa Horizon users connecting from Mac endpoints.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Teams: New VDI solution for Omnissa on Mac",
@@ -48,9 +48,20 @@
     },
     {
       "n": 3,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "The new architecture offloads media processing to a SlimCore engine on the endpoint instead of the virtual machine.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "In these non-optimized sessions, media is processed in the virtual machine (also known as fallback mode), instead of being offloaded to the endpoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The item is In development.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\"",
@@ -58,29 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 5,
-      "where": "front matter: targetDate; What's changing; Scope: Rollout",
-      "type": "record",
-      "claim": "General availability is targeted for February CY2027.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"February CY2027\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: previewDate; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "Preview is targeted for December CY2026.",
@@ -91,51 +80,51 @@
       "fix": null
     },
     {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "General availability is targeted for February CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 7,
       "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"Worldwide (Standard Multi-Tenant)\"",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
       "type": "record",
-      "claim": "The roadmap lists GCC.",
+      "claim": "The roadmap platform is Mac.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\" ]",
+      "quote": "\"platforms\": [\"Mac\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "Mac is the roadmap platform.",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Mac\" ]",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing; Why it matters; rationale: risk",
-      "type": "behaviour",
-      "claim": "The new architecture runs the SlimCore media engine on the endpoint rather than processing its offloaded media on the virtual machine.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
-      "quote": "SlimCore media engine (on the client) and msteams.exe (on the virtual desktop) now have a bidirectional channel and can start processing multimedia requests.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
       "where": "What's changing",
       "type": "availability",
       "claim": "Learn documents Windows endpoint support for AVD/W365, Citrix, Omnissa and Amazon.",
@@ -146,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 11,
       "where": "What's changing",
       "type": "availability",
-      "claim": "Learn currently documents Mac support only for AVD/W365 and Citrix, not the planned Omnissa combination.",
+      "claim": "Learn currently describes Mac support only for AVD/W365 and Citrix, not the planned Omnissa combination.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
       "quote": "Mac is only supported on AVD/W365 and Citrix.",
@@ -157,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Scope: Prerequisites",
+      "n": 12,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn documents MsTeamsPluginOmnissa.dll bundled with Horizon Client for Windows 8.17 (2512) or higher.",
+      "claim": "Learn documents MsTeamsPluginOmnissa.dll as bundled with Horizon Client for Windows 8.17 (2512) or higher.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
       "quote": "For Omnissa Horizon, MsTeamsPluginOmnissa.dll is bundled with the Horizon Client for Windows 8.17 (2512) or higher.",
@@ -168,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: defaultState",
+      "n": 13,
+      "where": "front matter: defaultState; What's changing; Why it matters",
       "type": "default",
-      "claim": "The new optimisation is on by default for users who meet its prerequisites, as described for the general solution.",
+      "claim": "The documented new optimisation is on by default once its minimum requirements are met.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
       "quote": "Once you meet all the minimum requirements, launching Teams for the first time will attempt to load in SlimCore optimized mode, by default.",
@@ -179,8 +168,8 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "controls[0].note; What's changing; Why it matters; Governance controls",
+      "n": 14,
+      "where": "controls[0].note; What's changing; Governance controls",
       "type": "default",
       "claim": "VDI2Optimization is Enabled by default at the Global org-wide level.",
       "status": "supported",
@@ -190,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Why it matters",
+      "n": 15,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Teams attempts to load SlimCore optimised mode when launched after all minimum requirements are met.",
+      "claim": "Teams attempts to load SlimCore optimised mode when first launched on a configuration meeting the requirements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
       "quote": "Once you meet all the minimum requirements, launching Teams for the first time will attempt to load in SlimCore optimized mode, by default.",
@@ -201,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The new optimisation supports 1080p video whereas WebRTC optimisation does not.",
+      "claim": "The new optimisation adds 1080p video compared with WebRTC optimisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
       "quote": "| 1080p | Yes | No |",
@@ -212,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The new optimisation supports Gallery View 3x3 and 7x7 whereas WebRTC optimisation does not.",
+      "claim": "The new optimisation adds Gallery View 3x3 and 7x7 compared with WebRTC optimisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
       "quote": "| Gallery View 3x3 and 7x7 | Yes | No |",
@@ -223,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The new optimisation supports Quality of Service whereas WebRTC optimisation does not.",
+      "claim": "The new optimisation adds Quality of Service compared with WebRTC optimisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
       "quote": "| Quality of Service | Yes | No |",
@@ -234,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 19,
       "where": "Why it matters; rationale: risk",
       "type": "behaviour",
       "claim": "SlimCore makes media and signalling connections from the endpoint to peers or Teams servers.",
@@ -245,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "Why it matters; Risk assessment: Change & support; Cost and licensing: Indirect costs",
+      "n": 20,
+      "where": "Why it matters; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Omnissa outgoing screen sharing is sent from the virtual machine.",
+      "claim": "Omnissa outgoing screen sharing is sent directly from the virtual machine.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
       "quote": "For Omnissa, Amazon or for MAC (Citrix or AVD/W365), the sharing is done directly between the user's virtual machine -the presenter- and the other peer -viewer- or conference server",
@@ -256,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 21,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Media flows using SRTP between the endpoint media engine and peers, Teams relays or conference servers.",
+      "claim": "Media between the endpoint media engine and peers or Teams servers uses SRTP.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
       "quote": "Then, Secure Real-time Transport Protocol (SRTP) media flows directly between MsTeamsVdi.exe and the other peer (or Teams Transport Relays or Conference servers).",
@@ -267,21 +256,21 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 22,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The SlimCore architecture downloads and runs a media engine package on the Mac.",
+      "claim": "The planned optimisation uses a downloaded media engine package running on the Mac endpoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
-      "quote": "Therefore, the SlimCore package that is fetched and installed on macOS is the Framework only ('Microsoft.Teams.SlimCoreVdiBndl.mac').",
+      "quote": "The Plugin for Mac also bundles the Host SlimCore MSIX Package. Therefore, the SlimCore package that is fetched and installed on macOS is the Framework only ('Microsoft.Teams.SlimCoreVdiBndl.mac').",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
+      "n": 23,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "For documented Citrix and AVD Mac support, the plugin installs the media engine automatically and silently.",
+      "claim": "For the documented Citrix and AVD Mac implementations, the plugin installs the media engine automatically and silently.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
       "quote": "The Plugin is in charge of virtual channel establishment and automatic and silent media engine installation on the Mac device.",
@@ -289,13 +278,24 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 24,
       "where": "Risk assessment: Security & identity; Open questions",
       "type": "absence",
-      "claim": "How Horizon Client for Mac delivers the SlimCore plugin and engine is not yet documented.",
+      "claim": "Microsoft has not yet documented Horizon Client for Mac delivery of the plugin and media engine.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams SlimCore Omnissa Mac Horizon client plugin minimum version licensing price meter. Opened learn.microsoft.com/microsoftteams/vdi-2 and teams-client-vdi-requirements-deploy; Omnissa plugin delivery is documented for Windows only.",
+      "quote": "Searched: Omnissa Horizon Mac SlimCore plugin minimum client version delivery installation. Opened learn.microsoft.com/microsoftteams/vdi-2 and teams-client-vdi-requirements-deploy; Mac delivery is documented for AVD/W365 and Citrix, not Horizon.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The documented optimisation initialises when Teams starts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Teams detects that it's running in a virtual desktop environment and instantiates the internal vdibridge service.",
       "severity": null,
       "fix": null
     },
@@ -303,18 +303,7 @@
       "n": 26,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The documented optimisation initialises when Teams starts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
-      "quote": "1. Start Teams.\n2. Teams client authenticates to Teams services. Tenant policies are pushed down to the Teams client, and relevant configurations are relayed to the app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Call media processing follows users initiating or joining calls or meetings.",
+      "claim": "The media engine processes call media when users make or join calls or meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
       "quote": "Peer A selects the call button. MsTeamsVdi.exe communicates with the Microsoft Teams services in Azure, establishing an end-to-end signaling path with Peer B.",
@@ -322,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 27,
       "where": "Risk assessment: Change & support",
       "type": "applicability",
-      "claim": "Administrators must allow Microsoft 365 endpoint IDs 11 and 12 on the virtual-machine network for Omnissa screen sharing.",
+      "claim": "Administrators must allow Microsoft 365 endpoint IDs 11 and 12 on the virtual machine network for Omnissa screen sharing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
       "quote": "therefore administrators must allow ID 11 and 12 on the VM's network as described in Microsoft 365 URLs and IP address ranges.",
@@ -333,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 28,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Missing network rules surface as failed screen sharing.",
@@ -344,35 +333,46 @@
       "fix": "Remove 'Missing rules surface as failed screen sharing.' Retain the preceding documented requirement to allow IDs 11 and 12 on the virtual machine's network."
     },
     {
-      "n": 30,
+      "n": 29,
       "where": "controls[0].note; Risk assessment: Change & support; Governance controls",
       "type": "applicability",
-      "claim": "The Teams VDI policy, not Horizon's own optimisation policies, controls eligibility for the new mode.",
+      "claim": "Horizon partner policies do not control the new optimisation mode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
-      "quote": "This policy now has an additional argument as the only configuration point to control whether or not a user can get the new optimization mode based on SlimCore. In other words, the VDI Partner's policy engines don't control the new optimization mode",
+      "quote": "In other words, the VDI Partner's policy engines don't control the new optimization mode",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 30,
       "where": "Risk assessment: Change & support; Open questions",
       "type": "availability",
       "claim": "Learn lists Omnissa Horizon as unsupported for cross-cloud collaboration with the new optimisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
-      "quote": "Cross Cloud Collaboration\nKnown issues:\n- Omnissa Horizon is currently not supported",
+      "quote": "Known issues:\n- Omnissa Horizon is currently not supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The optimisation is treated as included within the Teams desktop client's existing subscription entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "front matter: licensing.model and notes; Cost and licensing: Licence; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
       "type": "licensing",
-      "claim": "The optimisation is an option within the Teams desktop client covered by supported Teams subscription plans.",
+      "claim": "All supported Teams subscription plans are eligible for access to Teams desktop clients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps. Teams is available as part of qualifying Microsoft 365 offerings and as a standalone SKU.",
+      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps.",
       "severity": null,
       "fix": null
     },
@@ -380,10 +380,10 @@
       "n": 33,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "absence",
-      "claim": "Microsoft publishes no licence specific to the new VDI optimisation.",
+      "claim": "Microsoft publishes no licence specific to this optimisation.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams SlimCore Omnissa Mac Horizon client plugin minimum version licensing price meter; \"Teams\" \"VDI\" \"SlimCore\" \"license\" \"cost\". Opened vdi-2, teams-client-vdi-requirements-deploy and Teams service description; no separate optimisation licence found.",
+      "quote": "Searched: Teams SlimCore VDI optimization licensing additional license consumption meter charge. Opened learn.microsoft.com/microsoftteams/vdi-2, teams-client-vdi-requirements-deploy and office365/servicedescriptions/teams-service-description; no optimisation-specific licence found.",
       "severity": null,
       "fix": null
     },
@@ -402,10 +402,10 @@
       "n": 35,
       "where": "Cost and licensing: Meter",
       "type": "absence",
-      "claim": "Microsoft publishes no meter or charge for this optimisation.",
+      "claim": "Microsoft publishes no meter or charge specific to this optimisation.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams SlimCore Omnissa Mac Horizon client plugin minimum version licensing price meter; \"Teams\" \"VDI\" \"SlimCore\" \"license\" \"cost\". Read vdi-2 and Teams service description; no optimisation-specific meter or charge found.",
+      "quote": "Searched: Teams SlimCore VDI optimization licensing additional license consumption meter charge. Opened learn.microsoft.com/microsoftteams/vdi-2 and office365/servicedescriptions/teams-service-description; no optimisation meter or separate charge found.",
       "severity": null,
       "fix": null
     },
@@ -413,7 +413,7 @@
       "n": 36,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Learn gives a Teams minimum version for Mac endpoints of 26072.521.4595.7966 or higher.",
+      "claim": "Learn gives a minimum Teams version of 26072.521.4595.7966 for Mac endpoints.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
       "quote": "MAC endpoints require 26072.521.4595.7966 or higher",
@@ -424,10 +424,10 @@
       "n": 37,
       "where": "Scope: Prerequisites; Why it matters; Open questions",
       "type": "absence",
-      "claim": "A minimum Horizon Client for Mac version for SlimCore optimisation is not yet published.",
+      "claim": "A minimum Horizon Client for Mac version for the new optimisation is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams SlimCore Omnissa Mac Horizon client plugin minimum version licensing price meter. Opened learn.microsoft.com/microsoftteams/vdi-2 and teams-client-vdi-requirements-deploy; SlimCore requirements list Horizon Client for Windows 8.17, not Mac.",
+      "quote": "Searched: Omnissa Horizon Mac SlimCore plugin minimum client version delivery installation. Opened learn.microsoft.com/microsoftteams/vdi-2 requirements and plugin sections and teams-client-vdi-requirements-deploy; Horizon SlimCore client requirements name Windows, not Mac.",
       "severity": null,
       "fix": null
     },
@@ -435,7 +435,7 @@
       "n": 38,
       "where": "Scope: Configuration; Governance controls",
       "type": "command",
-      "claim": "Teams VDI policy management uses the MicrosoftTeams PowerShell module.",
+      "claim": "The Teams VDI policy cmdlets belong to the MicrosoftTeams PowerShell module.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy?view=teams-ps",
       "quote": "Module:\n- MicrosoftTeams PowerShell module",
@@ -444,20 +444,9 @@
     },
     {
       "n": 39,
-      "where": "controls[0].ui; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no Teams admin center path for setting VDI2Optimization.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"VDI2Optimization\" \"admin center\". Read vdi-2 policy section and Set-CsTeamsVdiPolicy; searched settings-policies-reference for VDI, Vdi and virtual. No VDI2Optimization UI path found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[0].api; Why it matters; Governance guidance; Governance controls; rationale: risk",
+      "where": "controls[0].api",
       "type": "command",
-      "claim": "Set-CsTeamsVdiPolicy -Identity <policy name> -VDI2Optimization Disabled prevents assigned users from using the new SlimCore mode.",
+      "claim": "Set-CsTeamsVdiPolicy -Identity <policy name> -VDI2Optimization Disabled disables the new optimisation for users assigned that policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy?view=teams-ps",
       "quote": "Set-CsTeamsVdiPolicy -Identity RestrictedUserPolicy -VDI2Optimization \"Disabled\"",
@@ -465,19 +454,19 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[1].ui; Governance controls",
+      "n": 40,
+      "where": "controls[0].ui; Governance controls",
       "type": "absence",
-      "claim": "Microsoft documents no admin UI route specifically for assigning Teams VDI policies.",
+      "claim": "No Teams admin center path is documented for setting VDI2Optimization.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"VDI policy\" \"assign\" \"admin center\". Read Grant-CsTeamsVdiPolicy, vdi-2 policy section, general assignment search excerpts, and searched settings-policies-reference; no VDI-specific UI assignment documented.",
+      "quote": "Searched: \"Teams VDI policy\" \"admin center\" VDI2Optimization DisableCallsAndMeetings assignment. Opened learn.microsoft.com/microsoftteams/vdi-2 and Set-CsTeamsVdiPolicy; results document PowerShell, not a VDI2Optimization UI.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[1].api; Governance guidance; Governance controls",
+      "n": 41,
+      "where": "controls[1].api",
       "type": "command",
       "claim": "Grant-CsTeamsVdiPolicy -Identity <user> -PolicyName <policy name> assigns a Teams VDI policy to a user.",
       "status": "supported",
@@ -487,10 +476,21 @@
       "fix": null
     },
     {
+      "n": 42,
+      "where": "controls[1].ui; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI path is documented for assigning a Teams VDI policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams VDI policy\" \"admin center\" VDI2Optimization DisableCallsAndMeetings assignment. Opened learn.microsoft.com/microsoftteams/vdi-2 and Grant-CsTeamsVdiPolicy; results give VDI assignment through PowerShell, not an admin UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 43,
       "where": "controls[1].note; Governance controls",
       "type": "command",
-      "claim": "Grant-CsTeamsVdiPolicy supports group assignment using -Group and -Rank.",
+      "claim": "Grant-CsTeamsVdiPolicy supports group assignment through -Group with -Rank.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvdipolicy?view=teams-ps",
       "quote": "Grant-CsTeamsVdiPolicy\n    [[-PolicyName] <String>]\n    [-Group] <String>\n    -Rank <Int32>",
@@ -501,7 +501,7 @@
       "n": 44,
       "where": "controls[1].note; Governance controls",
       "type": "command",
-      "claim": "Grant-CsTeamsVdiPolicy supports tenant assignment with -Global.",
+      "claim": "Grant-CsTeamsVdiPolicy supports tenant-wide assignment through -Global.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvdipolicy?view=teams-ps",
       "quote": "When you use this cmdlet without specifying a user identity, the policy applies to all users in your tenant. To skip a warning when you do this operation, specify \"-Global\".",
@@ -510,20 +510,9 @@
     },
     {
       "n": 45,
-      "where": "controls[2].ui; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no admin UI path for the Teams VDI policy DisableCallsAndMeetings setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"VDI\" \"DisableCallsAndMeetings\" \"admin center\". Read Set-CsTeamsVdiPolicy and vdi-2 policy section; searched settings-policies-reference. Results describe other calling/meeting policies, not a UI for this VDI setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
       "where": "controls[2].api",
       "type": "command",
-      "claim": "Set-CsTeamsVdiPolicy -Identity <policy name> -DisableCallsAndMeetings $true blocks calls and meeting joins for non-optimised VDI users.",
+      "claim": "Set-CsTeamsVdiPolicy -Identity <policy name> -DisableCallsAndMeetings $true prevents non-optimised users from making calls and joining meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy?view=teams-ps",
       "quote": "Set this to TRUE to disallow a non-optimized user to make calls, join meetings, and screen share from chat.",
@@ -531,10 +520,21 @@
       "fix": null
     },
     {
+      "n": 46,
+      "where": "controls[2].ui; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI path is documented for the VDI policy's DisableCallsAndMeetings setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams VDI policy\" \"admin center\" VDI2Optimization DisableCallsAndMeetings assignment. Opened learn.microsoft.com/microsoftteams/vdi-2 and Set-CsTeamsVdiPolicy; no UI for this VDI-specific setting found.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 47,
       "where": "controls[2].note; Governance controls",
       "type": "applicability",
-      "claim": "DisableCallsAndMeetings applies to users in a non-optimised VDI environment, including fallback when optimisation does not load.",
+      "claim": "DisableCallsAndMeetings applies to non-optimised VDI users, including the fallback case where the new optimisation fails to load.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy?view=teams-ps",
       "quote": "Determines whether a user on a non-optimized Vdi environment can make all types of calls.",
@@ -543,9 +543,20 @@
     },
     {
       "n": 48,
+      "where": "Governance controls; Why it matters; rationale: risk",
+      "type": "applicability",
+      "claim": "Learn identifies VDI2Optimization as the configuration point controlling whether a user can get the new optimisation mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "This policy now has an additional argument as the only configuration point to control whether or not a user can get the new optimization mode based on SlimCore.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
       "where": "Governance controls; Governance guidance: Before rollout",
       "type": "command",
-      "claim": "New-CsTeamsVdiPolicy creates Teams VDI policies, including policies with VDI2Optimization Disabled.",
+      "claim": "New-CsTeamsVdiPolicy creates a Teams VDI policy, including one with VDI2Optimization set to Disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
       "quote": "New-CsTeamsVdiPolicy -Identity RestrictedUserPolicy -VDI2Optimization \"Disabled\"",
@@ -553,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 50,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Teams' VDI Status Indicator shows whether the new optimisation is in use.",
+      "claim": "The Teams VDI Status Indicator identifies whether the user has the new optimisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
       "quote": "It also shows if they're using the WebRTC optimization or the new Slimcore-based one by hovering their cursor over the Optimized banner.",
@@ -564,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 51,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The cited troubleshooting page lists connection error codes.",
+      "claim": "The troubleshooting documentation lists VDI connection error codes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/vdi-2-troubleshooting",
       "quote": "If there's a connection error, the error code can be found from the log line containing \"loadErrc\" and \"deployErrc\".",
@@ -575,32 +586,32 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Open questions",
-      "type": "availability",
-      "claim": "Learn says the Omnissa timelines in Message Center post 1465766 cover Windows-based endpoints only.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-client-vdi-requirements-deploy",
-      "quote": "Omnissa timelines for Windows-based endpoints only are communicated separately via Message Center post 1465766:",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 52,
       "where": "Open questions",
-      "type": "behaviour",
-      "claim": "Learn lists sharing system audio as unsupported for the currently documented Mac optimisation.",
+      "type": "availability",
+      "claim": "Learn says Omnissa timelines communicated through Message Center post 1465766 concern Windows-based endpoints only.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
-      "quote": "Unsupported Features in Mac\n- Share system audio",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-client-vdi-requirements-deploy",
+      "quote": "Omnissa timelines for Windows-based endpoints only are communicated separately via Message Center post 1465766",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
       "where": "Open questions",
-      "type": "behaviour",
-      "claim": "Learn lists town hall attendee optimisation as unsupported for the currently documented Mac optimisation.",
+      "type": "availability",
+      "claim": "Learn lists sharing system audio as unsupported in the documented Mac implementation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Unsupported Features in Mac\n- Townhall optimization as an attendee\n- For AVD/W365, Cross Cloud is currently not supported\n- Outgoing screen sharing in end-to-end encrypted meetings is disabled\n- Share system audio",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Open questions",
+      "type": "availability",
+      "claim": "Learn lists town hall attendee optimisation as unsupported on the documented Mac implementations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
       "quote": "Unsupported Features in Mac\n- Townhall optimization as an attendee",
@@ -608,19 +619,30 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 55,
       "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Administrators can remove specific pilot Teams VDI policy assignments.",
+      "type": "command",
+      "claim": "A user-specific Teams VDI policy assignment can be removed after the pilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvdipolicy?view=teams-ps",
       "quote": "To remove a specific assignment and fall back to the default tenant policy, you can assign to $Null.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 56,
+      "where": "front matter: action",
+      "type": "consistency",
+      "claim": "The prepare action rating fits the briefing's default-enabled, medium-risk change on the run date.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "action: \"prepare\"; risk: \"medium\"; defaultState: \"on\"; previewDate: \"December CY2026\"; targetDate: \"February CY2027\"",
+      "severity": "minor",
+      "fix": "Set action to act-now: on 17 December 2026 the preview target is the current month and the February 2027 target, counted from 1 February, is within about 60 days; the page documents a default-enabled change, medium risk and a policy decision to take before it arrives."
     }
   ],
   "precheck": {
-    "at": "2026-12-14T13:45:53.912Z",
+    "at": "2026-12-17T18:37:40.418Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -707,6 +729,12 @@
     },
     {
       "date": "2026-11-26",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

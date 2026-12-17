@@ -75,15 +75,17 @@ changes:
     note: "Corrected the default state to unknown, as Microsoft has not stated what happens on arrival; noted that Manage Copilot Chat says the Integrated Apps block also affects Teams; reworded the Package Management API scope."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-27"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
   contradicted: 0
   attempts: 0

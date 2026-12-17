@@ -114,18 +114,20 @@ changes:
     note: "Corrected: GitHub page access now notes the preview must be enabled in Privacy settings; added the admin centre path for turning off the Viva Insights web app; licensing set to the Viva Insights licence; removed three checklist items with no table row."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 79 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 79
+  confirmed: 78
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "313db1f3ecb479971ca3ac256ac64a67"
 ---
 
@@ -225,4 +227,10 @@ Microsoft Learn documents no PowerShell or API equivalent for Manager settings o
 risk: Medium. Consumption insights are enabled for managers by default, but Learn says the GitHub public preview must be enabled in Privacy settings; once it is, managers get team-scoped figures on developers' GitHub Copilot use and spend, inside existing Viva Insights privacy thresholds and access settings that an administrator needs to review.
 cost: Low. The dashboard reports GitHub AI Credits that GitHub bills; the Viva Insights web app needs applicable Viva Insights licensing, and no licence requirement specific to the GitHub page is published, so the known cost of this change is admin time on access settings.
 impact: Medium. Enabled people managers, Insights Analysts with global partition access and Global Administrators notice the new page; developers are the people measured.
+-->
+
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing / licensing: The Copilot Analytics introduction gives Consumption Dashboard access by role only. | Found: Consumption insights are available for any customer with at least 50 Microsoft Copilot licenses, for Insights Analysts with global partition access, Managers, and Microsoft 365 Global Administrators. | Fix: Replace 'Microsoft Learn names roles as the way into the Consumption Dashboard; the Copilot Analytics introduction gives access by role only' with 'The Copilot Analytics introduction states that Consumption insights are available to customers with at least 50 Microsoft Copilot licenses, for Insights Analysts with global partition access, Managers, and Microsoft 365 Global Administrators.' Add 'The Copilot Analytics introduction states a Consumption Dashboard prerequisite of at least 50 Microsoft Copilot licenses.' to licensing.notes. Cite https://learn.microsoft.com/viva/insights/copilot-analytics-introduction#how-to-access-the-consumption-dashboard. Keep the narrower statement that no separate GitHub-page-specific requirement is published. | Source: https://learn.microsoft.com/viva/insights/copilot-analytics-introduction
 -->

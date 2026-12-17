@@ -3,7 +3,7 @@
   "roadmapId": 464992,
   "title": "Microsoft 365 Backup: dedicated Microsoft 365 Backup Administrator role",
   "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "date": "2026-12-17",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,118 +14,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 78,
-    "confirmed": 77,
+    "claims": 72,
+    "confirmed": 71,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The role's permissions, assignment controls, licensing context and monitoring controls are supported by Microsoft documentation. Minor corrections should acknowledge the conflicting GB/GiB labels in Microsoft's pricing sources and remove a checklist instruction not represented in the controls table.",
+  "summary": "The role's permissions, assignment controls, notification settings and activity-log controls are supported by Microsoft documentation. Two minor corrections remain: acknowledge the different billing units printed on Microsoft's pricing and overview pages, and remove the checklist instruction to inventory broader administrator roles because the controls table does not cover those assignments.",
   "claims": [
     {
       "n": 1,
-      "where": "title; What's changing",
-      "type": "record",
-      "claim": "The roadmap change introduces a dedicated administrator role for Microsoft 365 Backup.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Use a dedicated Backup Administrator role to manage your M365 Backup administration tasks.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "front matter: status; What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap item remains In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap's general availability target is March CY2025.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"March CY2025\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap's preview target is January CY2025.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"January CY2025\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: clouds; What's changing; Scope; Open questions",
-      "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in this roadmap record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The roadmap lists General Availability as a release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The roadmap lists Preview as a release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap assigns the change to Microsoft 365.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft 365\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "summary; What's changing",
+      "where": "title; summary; What's changing",
       "type": "role",
       "claim": "Microsoft 365 Backup Administrator is a Microsoft Entra built-in role.",
       "status": "supported",
@@ -135,10 +36,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 2,
       "where": "What's changing; controls[0].note",
       "type": "role",
-      "claim": "The Microsoft 365 Backup Administrator template ID is 1707125e-0aa2-4d4d-8655-a7c786c76a25.",
+      "claim": "The role's template ID is 1707125e-0aa2-4d4d-8655-a7c786c76a25.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
       "quote": "| Microsoft 365 Backup Administrator | Back up and restore content across supported services (SharePoint, OneDrive, and Exchange Online) in Microsoft 365 Backup | 1707125e-0aa2-4d4d-8655-a7c786c76a25 |",
@@ -146,18 +47,18 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Why it matters",
+      "n": 3,
+      "where": "What's changing",
       "type": "role",
-      "claim": "Microsoft describes the dedicated role as managing all aspects of Microsoft 365 Backup, qualified by its workload scope.",
+      "claim": "The built-in role reference describes the role as able to manage all aspects of Microsoft 365 Backup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
-      "quote": "Assign the Microsoft 365 Backup Administrator role to users who need to do the following tasks: ... Manage all aspects of Microsoft 365 Backup",
+      "quote": "Manage all aspects of Microsoft 365 Backup",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 4,
       "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk",
       "type": "role",
       "claim": "Role holders can create backup policies for SharePoint, OneDrive and Exchange Online.",
@@ -168,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 5,
       "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
       "type": "role",
-      "claim": "Role holders can edit backup policies for SharePoint, OneDrive and Exchange Online.",
+      "claim": "Role holders can edit and manage backup policies for SharePoint, OneDrive and Exchange Online.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
       "quote": "Create, edit, and manage backup configuration policies for SharePoint, OneDrive, and Exchange Online",
@@ -179,19 +80,8 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "role",
-      "claim": "Role holders can pause backup policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
-      "quote": "Microsoft 365 Backup Administrator, that can control the entire tool. ... Potentially harmful events ... Pausing a backup policy",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "n": 6,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "role",
       "claim": "Role holders can restore backed-up SharePoint sites.",
       "status": "supported",
@@ -201,8 +91,8 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "n": 7,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "role",
       "claim": "Role holders can restore backed-up OneDrive accounts.",
       "status": "supported",
@@ -212,8 +102,8 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "n": 8,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "role",
       "claim": "Role holders can restore backed-up Exchange mailboxes.",
       "status": "supported",
@@ -223,10 +113,21 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Risk assessment: Security & identity; Scope",
+      "n": 9,
+      "where": "summary; What's changing; Why it matters",
       "type": "role",
-      "claim": "Microsoft 365 Backup Administrator alone does not grant management of Microsoft Entra backup.",
+      "claim": "The dedicated role permits backup administration across the three workloads without assigning SharePoint, Exchange or Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
+      "quote": "We have also introduced a new dedicated role for this tool, the Microsoft 365 Backup Administrator, that can control the entire tool.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Risk assessment: Security & identity; Scope: Workloads",
+      "type": "role",
+      "claim": "The Microsoft 365 Backup Administrator role alone does not grant management of Microsoft Entra backup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-whats-new",
       "quote": "the Microsoft 365 Backup Administrator role alone doesn't grant Entra management privileges.",
@@ -234,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 11,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "role",
       "claim": "Global Administrators can manage Microsoft Entra backup.",
@@ -245,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 12,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "role",
       "claim": "Microsoft Entra Backup Administrators can manage Microsoft Entra backup.",
@@ -256,54 +157,109 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 13,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "role",
-      "claim": "SharePoint Backup Administrator is a narrower role covering SharePoint backup.",
+      "claim": "SharePoint Backup Administrator is a narrower role covering SharePoint and OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
-      "quote": "Assign the SharePoint Backup Administrator role ... Manage all aspects of Microsoft 365 Backup for SharePoint and OneDrive",
+      "quote": "Assign the SharePoint Backup Administrator role to users who need to do the following tasks: ... Manage all aspects of Microsoft 365 Backup for SharePoint and OneDrive",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 14,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "role",
-      "claim": "SharePoint Backup Administrator also covers OneDrive backup.",
+      "claim": "Exchange Backup Administrator is a narrower role covering Exchange Online.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
-      "quote": "Manage all aspects of Microsoft 365 Backup for SharePoint and OneDrive",
+      "quote": "Assign the Exchange Backup Administrator role to users who need to do the following tasks: ... Manage all aspects of Microsoft 365 Backup for Exchange Online",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "Exchange Backup Administrator is a narrower role covering Exchange Online backup.",
+      "n": 15,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "Roadmap item 464992 remains In development.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
-      "quote": "Assign the Exchange Backup Administrator role ... Manage all aspects of Microsoft 365 Backup for Exchange Online",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Why it matters; Risk assessment: Data exposure",
-      "type": "role",
-      "claim": "SharePoint Administrators can manage SharePoint backup and restore.",
+      "n": 16,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview target is January CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"January CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap general availability target is March CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: clouds; What's changing; Scope: Clouds; Open questions",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: platforms; What's changing; Scope: Platform",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: products, releasePhase",
+      "type": "record",
+      "claim": "The Microsoft 365 roadmap item lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft 365\"], \"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "Learn already describes the role as introduced, despite the roadmap's In development status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
-      "quote": "| SharePoint Administrator | ✓ | ✓ |  |  |",
+      "quote": "We have also introduced a new dedicated role for this tool, the Microsoft 365 Backup Administrator",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "n": 22,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance controls",
       "type": "role",
-      "claim": "SharePoint Administrators can manage OneDrive backup and restore.",
+      "claim": "SharePoint Administrators retain backup-management rights for OneDrive and SharePoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
       "quote": "| Admin role | OneDrive | SharePoint | Exchange | Entra | ... | SharePoint Administrator | ✓ | ✓ |  |  |",
@@ -311,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "n": 23,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance controls",
       "type": "role",
-      "claim": "Exchange Administrators can manage Exchange backup and restore.",
+      "claim": "Exchange Administrators retain backup-management rights for Exchange.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
       "quote": "| Admin role | OneDrive | SharePoint | Exchange | Entra | ... | Exchange Administrator |  |  | ✓ |  |",
@@ -322,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "n": 24,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance controls",
       "type": "role",
-      "claim": "Global Administrators can manage backup and restore across all three Microsoft 365 workloads.",
+      "claim": "Global Administrators retain backup-management rights across OneDrive, SharePoint and Exchange.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
       "quote": "| Admin role | OneDrive | SharePoint | Exchange | Entra | ... | Global Administrator | ✓ | ✓ | ✓ | ✓ |",
@@ -333,43 +289,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "front matter: defaultState; summary; rationale: risk",
-      "type": "default",
-      "claim": "The role requires administrator assignment before it grants its holders rights, supporting admin-opt-in.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/assign-admin-roles",
-      "quote": "When you add new users, if you don't assign them an administrator role, they're assigned a user role. Users don't have administrator privileges to any of the Microsoft admin centers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "summary; What's changing; Why it matters",
-      "type": "role",
-      "claim": "The dedicated role permits backup administration across SharePoint, OneDrive and Exchange without also requiring the broader workload or Global Administrator roles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
-      "quote": "a new dedicated role for this tool, the Microsoft 365 Backup Administrator, that can control the entire tool.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Data exposure; Governance controls: closing paragraph",
-      "type": "role",
-      "claim": "The dedicated role coexists with the Backup privileges held by Global, SharePoint and Exchange Administrators.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
-      "quote": "Admin roles and backup management privileges ... Global Administrator ... SharePoint Administrator ... Exchange Administrator ... Microsoft 365 Backup Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
+      "n": 25,
       "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Microsoft recommends least-privilege role use on the Backup setup page.",
+      "type": "role",
+      "claim": "Microsoft recommends using the roles with the fewest permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
       "quote": "Microsoft recommends that you use roles with the fewest permissions. Using roles with the fewest permissions helps improve security for your organization.",
@@ -377,10 +300,32 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 26,
+      "where": "Why it matters; Cost and licensing: Indirect spend",
+      "type": "cost",
+      "claim": "Changing protected content through backup policies changes the consumption that is billed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
+      "quote": "Microsoft 365 Backup charges you based on the size of the following content once it's added to backup protection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters",
+      "type": "role",
+      "claim": "A Backup Administrator can request faster deletion of offboarded backups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-offboarding",
+      "quote": "An approver must hold one of the following roles. ... Backup Admin ... Any eligible admin can request a faster deletion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Restoration reverts sensitivity labels to their state at the restore point.",
+      "claim": "A restore reverts sensitivity labels to their state at the restore point.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-privacy-security",
       "quote": "Restoration of any data (such as sites or mailbox items) reverts the data's sensitivity labels to the state of that protected item at the prior point from which it's being restored.",
@@ -388,40 +333,51 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Why it matters",
+      "n": 29,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls",
       "type": "role",
-      "claim": "A Backup Administrator can request faster deletion of offboarded backups.",
+      "claim": "Privileged Role Administrator is the least privileged supported role for delegated Graph role assignment using a work or school account.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-offboarding",
-      "quote": "Eligible roles ... Backup Admin ... Any eligible admin can request a faster deletion. The request applies only to items that are currently in the offboarding grace window.",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+      "quote": "For delegated access using work or school accounts, the signed-in user must be assigned a supported Microsoft Entra role ... Privileged Role Administrator is the least privileged role supported for this operation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 30,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "role",
+      "claim": "The role's backup-policy management rights include pausing policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
+      "quote": "the Microsoft 365 Backup Administrator, that can control the entire tool. ... Potentially harmful events ... Pausing a backup policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Backup critical action approval gates shortening the offboarding grace period from 90 days to seven days.",
+      "claim": "Backup critical action approval requires two approvals before the shortened deletion schedule applies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-offboarding",
-      "quote": "Backup critical action approval gates one action: shortening the offboarding grace period for specific items from 90 days to seven days.",
+      "quote": "Each request needs two approvals from aged approvers.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 32,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Shortening the offboarding grace period requires two approvers' approvals.",
+      "claim": "The critical action shortens the offboarding grace period from 90 days to seven days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-offboarding",
-      "quote": "Each request needs two approvals from aged approvers. When exactly two approvers are configured, the requestor's own approval counts toward quorum.",
+      "quote": "In this release, Backup critical action approval gates one action: shortening the offboarding grace period for specific items from 90 days to seven days.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 33,
       "where": "Risk assessment: Autonomy & actions",
       "type": "role",
       "claim": "Only a Global Admin or Backup Admin can manage the critical-action approver roster.",
@@ -432,98 +388,21 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 34,
       "where": "Risk assessment: Change & support; rationale: impact",
-      "type": "role",
-      "claim": "End users cannot enable backups themselves.",
+      "type": "behaviour",
+      "claim": "End users cannot enable backups or restores themselves; the change concerns administrator permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
-      "quote": "End users don't have the ability to enable backup or restores for their user account, distribution lists, mailboxes, or sites.",
+      "quote": "Only tenant-level admins can create and manage backups using Microsoft 365 Backup for their users. End users don't have the ability to enable backup or restores for their user account, distribution lists, mailboxes, or sites.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risk assessment: Change & support; rationale: impact",
-      "type": "role",
-      "claim": "End users cannot initiate restores themselves.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
-      "quote": "End users don't have the ability to enable backup or restores for their user account, distribution lists, mailboxes, or sites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[0].ui; Scope; Governance guidance: At rollout; Governance controls table",
-      "type": "admin-path",
-      "claim": "Roles > Role assignments > Microsoft Entra ID > role > Assigned > Add users in the Microsoft 365 admin center reaches role assignment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/assign-admin-roles",
-      "quote": "go to Roles > Role assignments. ... choose the Microsoft Entra ID ... tab. ... Select the administrator role ... On the Assigned tab, select Add users or Add groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[0].api; Risk assessment: Security & identity; Scope; Governance controls table",
-      "type": "command",
-      "claim": "POST /v1.0/roleManagement/directory/roleAssignments creates a Microsoft Entra role assignment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-      "quote": "Create a role assignment for the directory provider: ... POST /roleManagement/directory/roleAssignments ... POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "The role assignment request body selects the role through roleDefinitionId and can use its service-wide template ID.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-      "quote": "Note the use of the roleTemplateId for roleDefinitionId. roleDefinitionId can be either the service-wide template Id or the directory-specific roleDefinitionId.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "The role assignment request body uses principalId to identify the recipient.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-      "quote": "principalId | String | Required. Identifier of the principal to which the assignment is granted.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "The role assignment request body uses directoryScopeId for directory scope, including tenant-wide scope.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-      "quote": "directoryScopeId ... For the directory (Microsoft Entra ID) provider, this property supports the following formats: - / for tenant-wide scope",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls",
-      "type": "role",
-      "claim": "Privileged Role Administrator is the least privileged supported role for delegated work or school account access to this Graph assignment operation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-      "quote": "For delegated access using work or school accounts ... Privileged Role Administrator is the least privileged role supported for this operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost",
+      "n": 35,
+      "where": "front matter: licensing.model; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Microsoft 365 Backup is licensed as a pay-as-you-go consumption-based service.",
+      "claim": "The underlying Microsoft 365 Backup service uses pay-as-you-go consumption licensing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
       "quote": "The Microsoft 365 Backup service, offered through the Microsoft 365 admin center, is a pay-as-you-go consumption-based service.",
@@ -531,43 +410,43 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
       "type": "cost",
       "claim": "The Backup pricing page gives a list price of $0.15/GiB/month of protected content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
       "quote": "The list price is $0.15/GiB/month of protected content.",
       "severity": "minor",
-      "fix": "Keep the pricing-page rate and add: 'The overview page labels the billing unit GB rather than GiB; this briefing uses the pricing page's GiB unit.' Cite https://learn.microsoft.com/microsoft-365/backup/backup-overview alongside https://learn.microsoft.com/microsoft-365/backup/backup-pricing; the overview says '$0.15 per GB per month for all data protected by Backup'."
+      "fix": "Keep the pricing-page rate and add: 'The overview page labels the billing unit GB rather than GiB; this briefing uses the pricing page's GiB unit.' Cite https://learn.microsoft.com/microsoft-365/backup/backup-overview alongside the pricing page; the overview says '$0.15 per GB per month for all data protected by Backup'."
     },
     {
-      "n": 48,
+      "n": 37,
       "where": "Cost and licensing: Licence",
       "type": "cost",
-      "claim": "Microsoft 365 Backup restores are free.",
+      "claim": "The overview page states that restores are free.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-overview",
-      "quote": "Billing model ... Restores are free",
+      "quote": "Restores are free",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
       "type": "absence",
       "claim": "Microsoft publishes no separate price for assigning the Microsoft 365 Backup Administrator role.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Microsoft 365 Backup Administrator\" \"price\" role assignment license. Opened Pricing model for Microsoft 365 Backup, Overview of Microsoft 365 Backup, Set up Microsoft 365 Backup, and Microsoft Entra built-in roles; no separate role-assignment price was stated.",
+      "quote": "Searched: \"Microsoft 365 Backup Administrator\" \"role\" \"price\" assignment; \"Microsoft 365 Backup Administrator\" role assignment license pricing cost. Opened Backup pricing, overview, setup and Entra built-in roles; no separate role-assignment price found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Why it matters; Cost and licensing: Indirect spend; rationale: cost",
+      "n": 39,
+      "where": "Cost and licensing: Indirect spend",
       "type": "cost",
-      "claim": "Sites, accounts and mailboxes added to backup protection contribute consumption charges.",
+      "claim": "Protected sites, accounts and mailboxes added to policies are billed on the Backup consumption meter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
       "quote": "Microsoft 365 Backup charges you based on the size of the following content once it's added to backup protection.",
@@ -575,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 40,
       "where": "Cost and licensing: Indirect spend; Scope: Prerequisite",
       "type": "licensing",
-      "claim": "Pay-as-you-go billing setup requires a valid Azure subscription.",
+      "claim": "Setting up Backup pay-as-you-go billing requires a valid Azure subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
       "quote": "To set up pay-as-you-go billing, you need to have this information: ... Valid Azure subscription.",
@@ -586,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 41,
       "where": "Cost and licensing: Indirect spend",
       "type": "role",
-      "claim": "Pay-as-you-go setup requires Owner or Contributor access on the Azure subscription.",
+      "claim": "Backup billing setup requires Owner or Contributor access on the Azure subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
       "quote": "If you already have an Azure subscription and have Owner or Contributor access on the subscription, you can proceed to set up pay-as-you-go billing.",
@@ -597,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Cost and licensing: Indirect spend; Governance controls: closing paragraph",
+      "n": 42,
+      "where": "Cost and licensing: Indirect spend; Governance controls",
       "type": "role",
-      "claim": "When departmental billing is enabled, creating and editing backup policies also requires Owner or Contributor access to the associated subscription.",
+      "claim": "Enabled departmental billing restricts backup-policy creation and editing to admins with Owner or Contributor access to the applicable Azure subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
       "quote": "every backup admin should also have an Owner or Contributor role on the subscription. This way only an approved admin who is given spending power on a subscription can create and edit backups",
@@ -608,21 +487,21 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 43,
       "where": "Scope: Who; Governance guidance: At rollout",
       "type": "role",
-      "claim": "Microsoft Entra roles can be assigned to role-assignable groups as well as users.",
+      "claim": "An administrator can assign the Backup Administrator role to named users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/groups-concept",
-      "quote": "you can then assign one or more Microsoft Entra roles to the group in the same way as you assign roles to users.",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
+      "quote": "Assign the Microsoft 365 Backup Administrator role to users who need to do the following tasks",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 44,
       "where": "Scope: Who; Governance guidance: At rollout",
       "type": "licensing",
-      "claim": "Role-assignable group assignment requires Microsoft Entra ID P1 or P2.",
+      "claim": "Assignment to groups requires role-assignable groups and Microsoft Entra ID P1 or P2.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/groups-concept",
       "quote": "With Microsoft Entra ID P1 or P2, you can create role-assignable groups and assign Microsoft Entra roles to these groups.",
@@ -630,10 +509,21 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 45,
+      "where": "front matter: defaultState; summary; rationale: risk",
+      "type": "default",
+      "claim": "The new role is admin-opt-in: it gives holders rights through administrator assignment rather than automatically changing users' rights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
+      "quote": "if another administrator or nonadministrator needs to manage Microsoft Entra resources, you assign them a Microsoft Entra role that provides the permissions they need.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
       "where": "Scope: Prerequisite",
       "type": "role",
-      "claim": "The Backup setup page names SharePoint Administrator or Global Administrator for setting up Backup.",
+      "claim": "The Backup setup page names SharePoint Administrator or Global Administrator for setting up Microsoft 365 Backup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
       "quote": "You must be a SharePoint Administrator or Global Administrator to be able to access the Microsoft 365 admin center and set up Microsoft 365 Backup.",
@@ -641,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 47,
       "where": "Scope: Prerequisite",
       "type": "role",
-      "claim": "The What's new page also names Billing Administrator and AI Administrator for pay-as-you-go setup when required Azure permissions are present.",
+      "claim": "The What's new page also names Billing Administrator and AI Administrator for pay-as-you-go setup with the required Azure permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-whats-new",
       "quote": "Billing Administrator and AI Administrator are included among the documented roles for pay-as-you-go setup when the required Azure subscription permissions are also present.",
@@ -652,10 +542,65 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls table",
+      "n": 48,
+      "where": "controls[0].ui; Risk assessment: Security & identity; Scope; Governance guidance; Governance controls",
       "type": "admin-path",
-      "claim": "Settings > Microsoft 365 Backup > Email notifications in the Microsoft 365 admin center reaches notification configuration.",
+      "claim": "Role assignment is at Microsoft 365 admin center > Roles > Role assignments > Microsoft Entra ID > role > Assigned > Add users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/assign-admin-roles",
+      "quote": "go to Roles > Role assignments. ... choose the Microsoft Entra ID ... tab. ... Select the administrator role ... On the Assigned tab, select Add users or Add groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].api; Risk assessment: Security & identity; Scope; Governance guidance; Governance controls",
+      "type": "command",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments creates a directory role assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "The assignment request body selects the role using roleDefinitionId, which can be the service-wide template ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+      "quote": "Note the use of the roleTemplateId for roleDefinitionId. roleDefinitionId can be either the service-wide template Id or the directory-specific roleDefinitionId.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "The role-assignment request body uses principalId to identify the recipient.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+      "quote": "principalId | String | Required. Identifier of the principal to which the assignment is granted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].scope, controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "The request body uses directoryScopeId for the assignment scope, including tenant-wide scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+      "quote": "directoryScopeId ... For the directory (Microsoft Entra ID) provider, this property supports the following formats: - `/` for tenant-wide scope",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "Backup email notifications are at Microsoft 365 admin center > Settings > Microsoft 365 Backup > Email notifications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
       "quote": "Select Settings. ... Select Microsoft 365 Backup from the list of products. ... Go to the Email notifications option on the Microsoft 365 Backup home page.",
@@ -663,21 +608,21 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[1].api; Governance controls table",
+      "n": 54,
+      "where": "controls[1].api; Governance controls",
       "type": "command",
-      "claim": "Microsoft.Graph.BackupRestore provides Update-MgSolutionBackupRestoreEmailNotificationSetting -IsEnabled -Recipients <IMicrosoftGraphNotificationRecipients> to configure enabled notifications and recipients.",
+      "claim": "Update-MgSolutionBackupRestoreEmailNotificationSetting -IsEnabled -Recipients <IMicrosoftGraphNotificationRecipients> enables notifications and sets recipients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.backuprestore/update-mgsolutionbackuprestoreemailnotificationsetting?view=graph-powershell-1.0",
-      "quote": "Module: Microsoft.Graph.BackupRestore Module ... Update-MgSolutionBackupRestoreEmailNotificationSetting ... [-IsEnabled] ... [-Recipients <IMicrosoftGraphNotificationRecipients>]",
+      "quote": "Update-MgSolutionBackupRestoreEmailNotificationSetting ... [-IsEnabled] ... [-Recipients <IMicrosoftGraphNotificationRecipients>] ... -IsEnabled ... Indicates whether notifications are enabled.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[1].note; Governance controls table",
+      "n": 55,
+      "where": "controls[1].note; Governance controls",
       "type": "role",
-      "claim": "Global admins and Microsoft 365 Backup admins can enable email notifications and update the notification list.",
+      "claim": "Global admins and Microsoft 365 Backup admins can enable notifications and change their recipients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
       "quote": "Global admins and Microsoft 365 Backup admins can turn on this feature and update the notification list at any time.",
@@ -685,10 +630,10 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[1].note; Governance controls table",
+      "n": 56,
+      "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "The Backup notification list supports up to 20 recipients.",
+      "claim": "The notification list supports up to 20 recipients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
       "quote": "You can add up to 20 individual recipients to the list or include distribution lists and security groups.",
@@ -696,19 +641,19 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[1].note; Governance guidance: Before rollout; Governance controls table",
+      "n": 57,
+      "where": "controls[1].note; Governance guidance: Before rollout; Governance controls",
       "type": "behaviour",
-      "claim": "Notifications for policy creation and modification require opting in to routine events.",
+      "claim": "Policy-creation and policy-modification notifications require opting in to routine-event notifications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
-      "quote": "By default, recipients are notified only about potentially harmful events ... Routine events ... Creating or modifying backup policies ... Select the checkbox to also receive routine event notifications.",
+      "quote": "By default, recipients are notified only about potentially harmful events, but you can also opt in to receive notifications for routine events. ... Routine events ... Creating or modifying backup policies",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[1].note; Governance guidance: Before rollout; Governance controls table",
+      "n": 58,
+      "where": "controls[1].note; Governance guidance: Before rollout; Governance controls",
       "type": "behaviour",
       "claim": "Jobs configured with a 10-minute RPO are excluded from notification events.",
       "status": "supported",
@@ -718,10 +663,10 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 59,
       "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Backup notifications are sent as daily digests.",
+      "claim": "Backup notifications are sent as daily email digests.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
       "quote": "Notifications are sent as a daily email digest when at least one relevant event occurs.",
@@ -729,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 60,
       "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Notification events are triggered when the overall policy completes.",
+      "claim": "Notification events are triggered on completion of the overall policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
       "quote": "Notification events are triggered upon completion of the overall policy.",
@@ -740,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "controls[2].ui; Governance controls table",
+      "n": 61,
+      "where": "controls[2].ui; Governance guidance: After rollout; Governance controls",
       "type": "admin-path",
-      "claim": "Settings > Microsoft 365 Backup > Reports > Recent activities > View more reaches activity logs in the Microsoft 365 admin center.",
+      "claim": "Activity logs are reached through Settings > Microsoft 365 Backup > Reports > Recent activities > View more in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-privacy-security",
       "quote": "Open Microsoft 365 Backup. ... Click on Reports tab. ... In the Recent activities card, click View more to open the Activity logs page.",
@@ -751,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[2].api; Governance controls table",
+      "n": 62,
+      "where": "controls[2].api, controls[2].note; Governance controls",
       "type": "command",
-      "claim": "GET https://graph.microsoft.com/beta/solutions/backupRestore/activityLogs lists activity logs for read-only monitoring.",
+      "claim": "GET https://graph.microsoft.com/beta/solutions/backupRestore/activityLogs lists activity logs using the beta API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/backuprestoreroot-list-activitylogs?view=graph-rest-beta",
       "quote": "Get a list of activityLogBase objects and their properties. ... GET https://graph.microsoft.com/beta/solutions/backupRestore/activityLogs",
@@ -762,21 +707,10 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "controls[2].note; Governance controls table",
+      "n": 63,
+      "where": "controls[2].note; Governance controls",
       "type": "behaviour",
-      "claim": "The printed activity logs Graph call uses beta.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/backuprestoreroot-list-activitylogs?view=graph-rest-beta",
-      "quote": "APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "controls[2].note; Governance controls table and closing paragraph",
-      "type": "behaviour",
-      "claim": "Microsoft 365 Backup activity logs are retained for 365 days.",
+      "claim": "Activity logs are retained for 365 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-privacy-security",
       "quote": "Activity logs are retained for 365 days. The retention period isn't configurable.",
@@ -784,10 +718,10 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "Governance controls: closing paragraph",
+      "n": 64,
+      "where": "Governance controls",
       "type": "role",
-      "claim": "Global Administrators and Microsoft 365 Backup Administrators can view activity logs across all three workloads.",
+      "claim": "Global Administrators can view activity logs across all three workloads.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-privacy-security",
       "quote": "Global Administrators and Microsoft 365 Backup Administrators can view activity for SharePoint, OneDrive, and Exchange.",
@@ -795,10 +729,21 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Governance guidance: After rollout",
+      "n": 65,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Microsoft 365 Backup Administrators can view activity logs across all three workloads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-privacy-security",
+      "quote": "Global Administrators and Microsoft 365 Backup Administrators can view activity for SharePoint, OneDrive, and Exchange.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[2].governs; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Backup activity logs record policy operations and the identity that performed them.",
+      "claim": "Backup activity logs record policy operations and identify their performing admin or system.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-privacy-security",
       "quote": "Activity logs include policy creation, activation, modification, pause, rename, deletion ... Each activity includes its status, service, impact, date, and the admin or system identity that performed it.",
@@ -806,54 +751,43 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 67,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Backup activity logs record product and protection-unit offboarding.",
+      "claim": "Backup activity logs record offboarding operations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-privacy-security",
-      "quote": "Activity logs include ... complete product level offboarding, protection-unit offboarding",
+      "quote": "complete product level offboarding, protection-unit offboarding",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
+      "n": 68,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Backup activity logs record restore task creation and completion.",
+      "claim": "Backup activity logs record restore operations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-privacy-security",
-      "quote": "Activity logs include ... restore task creation and completion.",
+      "quote": "restore task creation and completion",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
-      "where": "controls[2].governs; Governance controls table",
+      "n": 69,
+      "where": "controls[2].governs, controls[2].note; Governance controls",
       "type": "behaviour",
-      "claim": "The activity logs interface supports filtering.",
+      "claim": "The activity-log control provides read-only monitoring, filtering and CSV export.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-privacy-security",
-      "quote": "Filter by activity, status, service, impact, or performed by.",
+      "quote": "Use activity logs for operational monitoring and troubleshooting. ... Filter by activity, status, service, impact, or performed by. ... Click on Export to download the current filtered or searched result as a CSV file.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
-      "where": "controls[2].governs; Governance controls table",
-      "type": "behaviour",
-      "claim": "The activity logs interface supports export.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-privacy-security",
-      "quote": "Click on Export to download the current filtered or searched result as a CSV file.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
+      "n": 70,
       "where": "Open questions: granular file and folder restore",
       "type": "role",
-      "claim": "The What's new entry for granular SharePoint and OneDrive restore says the SharePoint Backup Admin role is required.",
+      "claim": "The What's new entry for granular restore states that the SharePoint Backup Admin role is required.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-whats-new",
       "quote": "Browse and restore selected OneDrive and SharePoint content ... The SharePoint Backup Admin role is required.",
@@ -861,18 +795,7 @@
       "fix": null
     },
     {
-      "n": 77,
-      "where": "What's changing; Open questions: roadmap status",
-      "type": "behaviour",
-      "claim": "Learn already describes the role as introduced, despite the roadmap's In development status.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
-      "quote": "We have also introduced a new dedicated role for this tool, the Microsoft 365 Backup Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
+      "n": 71,
       "where": "Governance guidance: Before rollout, second bullet",
       "type": "consistency",
       "claim": "The checklist instructs readers to inventory SharePoint, Exchange and Global Administrator assignments, but no controls row covers those broader assignments.",
@@ -881,17 +804,28 @@
       "quote": "List current SharePoint, Exchange and Global Administrators who run backups today ... Who holds the Microsoft 365 Backup Administrator role",
       "severity": "minor",
       "fix": "Remove the Before rollout bullet beginning 'List current SharePoint, Exchange and Global Administrators who run backups today'. Retain the supported explanation that the broader roles have Backup rights; do not add a control row."
+    },
+    {
+      "n": 72,
+      "where": "controls[1].governs; Governance controls",
+      "type": "behaviour",
+      "claim": "Backup offboarding is an event covered by the email-notification control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
+      "quote": "Events that trigger notifications ... Potentially harmful events ... Offboarding protection units (deletion of backups)",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T10:22:11.461Z",
+    "at": "2026-12-17T18:37:37.436Z",
     "summary": {
       "links": 14,
-      "unreachable": 13,
+      "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 3,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -902,68 +836,68 @@
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/backup/backup-whats-new",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/backup/backup-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/backup/backup-offboarding",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/backup/backup-privacy-security",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/groups-concept",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/add-users/assign-admin-roles",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.graph.backuprestore/update-mgsolutionbackuprestoreemailnotificationsetting?view=graph-powershell-1.0",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/backuprestoreroot-list-activitylogs?view=graph-rest-beta",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -972,7 +906,7 @@
         "side": "ui",
         "governs": "Who holds the Microsoft 365 Backup Administrator role",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/add-users/assign-admin-roles",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Roles",
           "Role assignments",
@@ -981,56 +915,45 @@
           "Assigned",
           "Add users"
         ],
-        "missing": [
-          "Roles",
-          "Role assignments",
-          "Microsoft Entra ID",
-          "role",
-          "Assigned",
-          "Add users"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Who holds the Microsoft 365 Backup Administrator role",
         "docs": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/roleManagement/directory",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Who is emailed when backup policies change or backups are offboarded",
         "docs": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Microsoft 365 Backup",
           "Email notifications"
         ],
-        "missing": [
-          "Settings",
-          "Microsoft 365 Backup",
-          "Email notifications"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Who is emailed when backup policies change or backups are offboarded",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.graph.backuprestore/update-mgsolutionbackuprestoreemailnotificationsetting?view=graph-powershell-1.0",
-        "reachable": false,
+        "reachable": true,
         "token": "Update-MgSolutionBackupRestoreEmailNotificationSetting",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Viewing, filtering and exporting Microsoft 365 Backup activity logs",
         "docs": "https://learn.microsoft.com/microsoft-365/backup/backup-privacy-security",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Microsoft 365 Backup",
@@ -1038,22 +961,16 @@
           "Recent activities",
           "View more"
         ],
-        "missing": [
-          "Settings",
-          "Microsoft 365 Backup",
-          "Reports",
-          "Recent activities",
-          "View more"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Viewing, filtering and exporting Microsoft 365 Backup activity logs",
         "docs": "https://learn.microsoft.com/graph/api/backuprestoreroot-list-activitylogs?view=graph-rest-beta",
-        "reachable": false,
+        "reachable": true,
         "token": "/beta/solutions/backupRestore",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1073,6 +990,12 @@
     },
     {
       "date": "2026-11-26",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

@@ -129,18 +129,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 121 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 114 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 113 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-13"
+  status: "held"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 114
-  confirmed: 114
+  claims: 113
+  confirmed: 112
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "d7c0a47f6d608cb796178075ad77dbfc"
 ---
 
@@ -243,9 +245,11 @@ cost: Medium. Individual desk booking, autorelease and occupancy reports use per
 impact: Medium. Users can open the Places app once it reaches the tenant, but Room finder stays the default calendar experience and building features need admin setup, so facilities teams and office-goers notice most.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] licensing.notes; Cost and licensing: Space licences; rationale: cost / licensing: Occupancy reports require per-space licences on the rooms and individual desks being reported. | Found: When a building meets these requirements, occupancy reports work for all rooms, desk pools, and desks in that building. Rooms and desks don't need their own space license for occupancy reports. | Fix: Remove occupancy reports from the per-space licensing lists in licensing.notes, Cost and licensing and the cost rationale. Replace that requirement with: 'Room, desk-pool and desk occupancy reports require Teams Premium purchased before 1 April 2026 until renewal, or a Microsoft Teams Shared Space subscription and at least 10 qualifying licensed individual desks in the building. Rooms and desks do not each need a licence for occupancy reports.' Use https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements#places-analytics-license-requirements. Leave the individual desk booking and autorelease requirements unchanged. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Space licences / licensing: The Places licensing page permits Microsoft Teams Room, Teams Shared Space or Teams Shared Space - Single Space licences for room autorelease and occupancy reports. | Found: Room | Autorelease, Occupancy reports | MTR, MTSS or MTSS-SS MTSS-SS licenses can be used with BYOD rooms or individual desks, but not with common area phones. | Fix: After the room licence sentence add: "The License requirements page permits Single Space licences for BYOD rooms, but the desk purchasing guide describes them as 'Assignable only to desks'; confirm this documentation discrepancy before assigning them to rooms." The disagreeing guide is https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks. This qualification also covers the later 'three more rooms or desks' statement. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
-- [supported, minor] Governance controls: OID-based scoping / applicability: The Set-PlacesSettings reference states that OID-based scoping is currently supported only for PlacesFinderEnabled. | Found: OID-based scoping is currently supported only for the -PlacesFinderEnabled setting. | Fix: After this sentence add: "Microsoft's guides disagree: Enable Places analytics shows an OID-scoped SpaceAnalyticsEnabled example, while How to turn off Microsoft Places describes scoping EnablePlacesWebApp and EnableBuildings to specific users; confirm support before using those other scoped settings." The disagreeing pages are https://learn.microsoft.com/microsoft-365/places/enable-places-analytics/enable-places-analytics and https://learn.microsoft.com/microsoft-365/places/powershell/turn-off-places. | Source: https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings
+- [supported, minor] Cost and licensing: Space licences / licensing: Teams Shared Space - Single Space licences can cover BYOD rooms, including the three free additional spaces. | Found: MTSS-SS licenses can be used with BYOD rooms or individual desks, but not with common area phones. | Fix: After the room licence sentence add: 'The License requirements page permits Single Space licences for BYOD rooms, but the desk purchasing guide says they are assignable only to desks; confirm this documentation discrepancy before assigning them to rooms.' The disagreeing guide is https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks, which says 'Assignable only to desks; Teams devices will not accept it.' This qualification also covers the later three-additional-rooms entitlement. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
+- [supported, minor] Governance controls: OID-based scoping / applicability: The Set-PlacesSettings reference states that OID-based scoping is supported only for PlacesFinderEnabled. | Found: OID-based scoping is currently supported only for the -PlacesFinderEnabled setting. | Fix: After this sentence add: 'Microsoft's guides disagree: Enable Places analytics gives an OID-scoped SpaceAnalyticsEnabled example, while How to turn off Microsoft Places describes scoping EnablePlacesWebApp and EnableBuildings to specific users; confirm support before using those other scoped settings.' The other pages are https://learn.microsoft.com/microsoft-365/places/enable-places-analytics/enable-places-analytics and https://learn.microsoft.com/microsoft-365/places/powershell/turn-off-places. | Source: https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings
 -->

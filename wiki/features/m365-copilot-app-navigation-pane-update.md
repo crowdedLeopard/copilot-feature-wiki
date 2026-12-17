@@ -43,6 +43,9 @@ sources:
   - title: "Microsoft Copilot requirements"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements"
     kind: "learn"
+  - title: "Microsoft Copilot app overview"
+    url: "https://learn.microsoft.com/copilot/plan/copilot-app-overview"
+    kind: "learn"
   - title: "copilotPolicySetting resource type"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting"
     kind: "learn"
@@ -65,7 +68,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#user-access"
     kind: "learn"
 videos: []
-related: ["copilot-notebooks","cloud-policy","m365-copilot-access-sharepoint-agents-in-the-m365-copilot-app"]
+related: ["copilot-notebooks","cloud-policy"]
 controls:
   - governs: "Whether users can create and view Copilot Notebooks, and so whether the Notebooks module shows in the Copilot app"
     scope: "group"
@@ -101,7 +104,7 @@ controls:
     note: "The Copilot app experience settings Microsoft documents cover Search, Chat, Agents, Pages and Notebooks, Create and the Copilot key, not the navigation layout."
 confidence: "medium"
 created: "2026-11-28"
-updated: "2026-11-28"
+updated: "2026-12-17"
 roadmapModified: "2026-05-18T22:30:51"
 changes:
   - date: "2026-11-28"
@@ -118,19 +121,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-17"
+    note: "Corrected the licensing statement: Microsoft says Copilot can be bought without a qualifying Microsoft 365 subscription, and users need licences for the apps where they use it. Added the Copilot app overview as a source."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-17"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 68
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "5ebc3ace200cf040f8980f44472f38ec"
+  contradicted: 0
+  attempts: 0
+  hash: "f9caddfac7352bf5ff0d8885d578a342"
 ---
 
 ## What's changing
@@ -166,7 +173,7 @@ The roadmap describes quick actions in the navigation pane to create new Noteboo
 
 ## Cost and licensing
 
-- **Licence:** the redesign is part of the Copilot app. The Microsoft Copilot requirements page states that "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription" and that licensed Microsoft Copilot capabilities need a Microsoft Copilot licence and a qualifying prerequisite licence. A licence specific to the navigation redesign is not yet published.
+- **Licence:** the redesign is part of the Copilot app. The Microsoft Copilot requirements page states that "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription" and that licensed Microsoft Copilot capabilities need a Microsoft Copilot licence. Microsoft says Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use it. A licence specific to the navigation redesign is not yet published.
 - **Meter:** no meter is documented for this change.
 - **Indirect cost:** admin and helpdesk time to update user guidance and screenshots.
 
@@ -221,12 +228,4 @@ For applyOnce, the calling app needs the delegated ConfigurationMonitoring.ReadW
 risk: Low. The redesign changes where things sit in the app; the Notebook and agent features its shortcuts lead to are already governed by existing Cloud Policy and agent access settings.
 cost: Low. The only cost the sources show is admin and helpdesk time for a layout change; no licence or meter specific to the redesign is published.
 impact: High. The navigation redesign changes the default app experience on Desktop, Mac and Web.
--->
-
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Licence / licensing: The Microsoft Copilot requirements page says licensed Copilot capabilities need a qualifying prerequisite licence. | Found: Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Replace 'licensed Microsoft Copilot capabilities need a Microsoft Copilot licence and a qualifying prerequisite licence' with 'licensed Microsoft Copilot capabilities need a Microsoft Copilot licence. Microsoft says Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use it.' Keep the requirements citation. The directly fetched current requirements and https://learn.microsoft.com/copilot/plan/copilot-license-options both explicitly allow purchase without a qualifying subscription; some search excerpts still return the older prerequisite wording. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Users / licensing: Which app features users see depends on their licence. | Found: The app features available for work or school experiences depend on the Microsoft 365 license(s) assigned to the user. | Fix: Add https://learn.microsoft.com/copilot/plan/copilot-app-overview to sources for the app-feature licensing statement. | Source: https://learn.microsoft.com/copilot/plan/copilot-app-overview
 -->

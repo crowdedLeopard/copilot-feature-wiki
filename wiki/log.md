@@ -2453,3 +2453,12 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-17 lint: 1947 briefings ok, 0 errors (0 quarantined), 32 warnings, 2908 notes; 2057 checked, 0 awaiting correction, 17 held
 - 2026-12-17 index: 1928 briefings, 19 archived, 110 concepts indexed
 - 2026-12-17 digest: 2026-w51 written (408 updated briefings)
+- 2026-12-17 message-center: 837 posts read (federated credential (GitHub Actions OIDC)), 571 in scope and published, 1 new, 3 changed, 241 outside the topics, 25 withheld by the tenant screen (13 targeted-wording, 4 tenant-word, 2 tenant-domain, 1 email-address, 6 guid); 774 in the ledger, 23 with an act-by date ahead (3s)
+- 2026-12-17 ingest: 2449 roadmap items fetched, 1888 in scope, 0 new, 0 changed, 14 queued for compile (copilot-studio 4, power-platform 2, governance 2, m365-copilot 5, modern-work 1; 0 review due; 1 refresh after a Message Center post), 267 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 0 archived, 55 briefed item(s) missing from the feed (2s)
+- 2026-12-17 source watch: 0 of 4568 Microsoft pages cited by 2038 live pages re-read in 0s (4568 read earlier today), 0 changed
+- 2026-12-17 compile: 6 briefings written, 0 rejected by schema, 0 not reached, 6 attempted (copilot, claude-opus-5.5, 501 AI credits)
+- 2026-12-17 verify: 30 checked (8 verified, 15 verified with gaps, 6 held, 1 not reached, 6 live page(s) held on re-check (source-changed 6; blockers: licensing 4, date 1, cost 1, absence 1)) on copilot gpt-6.1-sol; 18 page(s) held in total
+- 2026-12-17 spend: 2,058 AI credits this run (501 writing, 1,557 checking); 18,842 of 15,000 today over 9 runs; next run not started: today's budget of 15,000 AI credits is spent (COMPILE_DAILY_CREDITS)
+- 2026-12-17 lint: 1946 briefings ok, 0 errors (0 quarantined), 32 warnings, 2883 notes; 2056 checked, 0 awaiting correction, 18 held
+- 2026-12-17 index: 1927 briefings, 19 archived, 110 concepts indexed
+- 2026-12-17 digest: 2026-w51 written (414 updated briefings)
