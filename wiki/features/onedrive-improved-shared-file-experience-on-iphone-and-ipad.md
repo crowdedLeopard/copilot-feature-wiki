@@ -86,15 +86,17 @@ changes:
     note: "Corrected: Scope now states that Set-SPOSite also requires site collection administrator rights; removed the unsupported reference to a previous single-list Shared view; added the OneDrive experience settings page as a source."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-01"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 42
+  claims: 47
+  confirmed: 47
   unconfirmed: 0
   contradicted: 0
   attempts: 0

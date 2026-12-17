@@ -100,10 +100,12 @@ changes:
     note: "Corrected: added the E5 tenant licence the DLP sensitivity-label condition needs to the control note and rollout step, extended the Purview path to that condition, and removed the eligible-plans sentence from licensing."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-12"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

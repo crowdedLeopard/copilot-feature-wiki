@@ -140,15 +140,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 70 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 65 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-17"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 69
+  claims: 65
+  confirmed: 64
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -249,10 +251,8 @@ cost: Low. Support approval is part of Endpoint Privilege Management, which need
 impact: Low. Only tenants that use the Support approved elevation type notice it: users of devices they are not the primary user of, and the admins who review requests.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The request holds the same details as before the non-primary-user update. | Found: Searched: Endpoint Privilege Management non-primary users support approval request unchanged user name device file business reason previously. Read manage-support-approvals and deployment-planning; they describe current request fields, not unchanged historical fields. | Fix: Replace the Data exposure bullet with: "The request contains the user's name, device, file name and business reason; requests can now come from users other than the device's primary user." Remove "No change", "same" and "as before".
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Why it matters; Scope; controls[5].note; rationale: risk / behaviour: Microsoft Learn describes support approval requests as available to all users of a device, not only its primary user. | Found: Elevation requests that require support approval can be submitted by all users of a device. ... Support approved elevation requests aren't limited to the device's primary user. | Fix: Add after the roadmap-versus-Learn status sentence: "Microsoft's Intune In development page also still describes this expansion as forthcoming and says current requests are limited to the device's primary user or the user who enrolled the device." Cite https://learn.microsoft.com/intune/whats-new/in-development, whose 'Expanded support for Endpoint Privilege Management support approved elevation requests' section says: "Soon Endpoint Privilege Management (EPM) will support the use of support approved elevation requests by all users of a device." | Source: https://learn.microsoft.com/intune/epm/manage-support-approvals
+- [unsupported, major] Risk assessment: Data exposure / behaviour: The request holds the same details as before the non-primary-user update. | Found: Searched: Endpoint Privilege Management non-primary request details previously. Read manage-support-approvals, deployment-planning, Graph privilegeManagementElevationRequest and the roadmap; they describe current fields or former request failures, not unchanged historical request fields. | Fix: Replace the Data exposure bullet with: "The request contains the user's name, device, file name and business reason; requests can now come from users other than the device's primary user." Remove "No change", "same" and "as before".
 -->

@@ -130,15 +130,17 @@ changes:
     note: "Correction: removed the after-rollout step to review which teams have configured the workflow, which had no matching control; the roadmap status in the text now reads Rolling out, as the record does."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
 version: 6
 verification:
   status: "verified"
-  date: "2026-12-01"
+  date: "2026-12-17"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0

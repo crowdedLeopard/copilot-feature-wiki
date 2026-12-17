@@ -82,15 +82,17 @@ changes:
     note: "Roadmap status moved to Rolling out; MC1518033 still gives mid-March 2027 for General Availability. Added the earlier channel-recommendation onboarding flow as an open question and the Add-TeamUser sync delay for testing."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-01"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 41
+  claims: 42
+  confirmed: 42
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -2427,3 +2427,12 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-17 lint: 1950 briefings ok, 0 errors (0 quarantined), 29 warnings, 2939 notes; 2060 checked, 0 awaiting correction, 14 held
 - 2026-12-17 index: 1931 briefings, 19 archived, 110 concepts indexed
 - 2026-12-17 digest: 2026-w51 written (405 updated briefings)
+- 2026-12-17 message-center: 837 posts read (federated credential (GitHub Actions OIDC)), 569 in scope and published, 0 new, 0 changed, 244 outside the topics, 24 withheld by the tenant screen (12 targeted-wording, 4 tenant-word, 2 tenant-domain, 1 email-address, 6 guid); 773 in the ledger, 23 with an act-by date ahead (5s)
+- 2026-12-17 ingest: 2449 roadmap items fetched, 1888 in scope, 0 new, 0 changed, 10 queued for compile (copilot-studio 4, power-platform 3, governance 2, m365-copilot 0, modern-work 1; 0 review due; 0 refresh after a Message Center post), 267 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 0 archived, 55 briefed item(s) missing from the feed (1s)
+- 2026-12-17 source watch: 588 of 4567 Microsoft pages cited by 2041 live pages re-read in 117s (3979 read earlier today), 8 read for the first time, 4 changed (8 briefings queued for a re-check)
+- 2026-12-17 compile: 2 briefings written, 0 rejected by schema, 0 not reached, 2 attempted (copilot, claude-opus-5.5, 202 AI credits)
+- 2026-12-17 verify: 26 checked (10 verified, 13 verified with gaps, 3 held, 0 not reached, 2 live page(s) held on re-check (source-changed 2; blockers: licensing 1, admin-path 1)) on copilot gpt-6.1-sol; 15 page(s) held in total
+- 2026-12-17 spend: 1,489 AI credits this run (202 writing, 1,287 checking); 13,901 of 15,000 today over 6 runs; next run starts when this one finishes
+- 2026-12-17 lint: 1950 briefings ok, 0 errors (0 quarantined), 48 warnings, 2971 notes; 2059 checked, 0 awaiting correction, 15 held
+- 2026-12-17 index: 1931 briefings, 19 archived, 109 concepts indexed
+- 2026-12-17 digest: 2026-w51 written (406 updated briefings)

@@ -109,18 +109,20 @@ changes:
     note: "Corrected after verification: default state set to on (MC1455014 gives On, organizers can turn it off as the default); removed the untracked user inventory from the first checklist step; roadmap targets updated to January CY2027 GA and December CY2026 preview."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 6
 verification:
-  status: "verified"
-  date: "2026-12-01"
+  status: "held"
+  date: "2026-12-17"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
+  claims: 75
   confirmed: 74
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "3a329156a09a4dcffa1df8bec648930d"
 ---
 
@@ -218,4 +220,10 @@ The meeting policy row is the current alternative. Its Learn page says it covers
 risk: Medium. Under the notice's default (On, organizers can turn it off) event organisers can view and download reports, and Microsoft has not said whether a meeting policy set to Off carries over to events.
 cost: Low. The only cost shown is admin time to choose and communicate a value; Learn's events licensing page puts attendance and engagement reports under the advanced event features licences, and no separate licence for the new setting is published.
 impact: Medium. Teams events organisers notice if reports appear or disappear; organisers of ordinary meetings are not affected by the new events setting, per Microsoft's notice MC1455014.
+-->
+
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing; front matter: licensing.notes; Open questions / licensing: The licensing guidance gives an advanced-category licence as the requirement for the full event feature set but omits the service-plan qualification. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: Keep licensing.model as included. Add 'To use advanced event features, the Microsoft Teams Events service plan must be enabled.' to licensing.notes and the Cost and licensing paragraph describing the advanced category. Replace the final Open questions bullet with 'Microsoft states that the Microsoft Teams Events service plan must be enabled to use advanced event features.' Cite https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 -->

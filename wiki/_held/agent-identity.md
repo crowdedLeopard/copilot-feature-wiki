@@ -195,17 +195,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 110 statements confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 127 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 110 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-17"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 127
-  confirmed: 127
+  claims: 110
+  confirmed: 109
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "bc4705a932cb41260bce974194fa6844"
 ---
 
@@ -295,3 +297,11 @@ The embedded-credentials setting is documented on two Learn pages with different
 - When will Conditional Access on Copilot Studio agent identities be evaluated outside Microsoft Teams?
 - Will the embedded-maker-credentials control leave preview, and will dependency-based enforcement change which agents are blocked?
 - Microsoft documents the Dataverse organization property blockcopilotauthorauthentication for preventing maker-provided authentication. Microsoft documents general on-demand Dataverse user provisioning through Add-AdminPowerAppsSyncUser; a dedicated agent-user provisioning example is not stated on the agent-user page.
+
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].ui / admin-path: The maker-credential path through Settings > Product > Features works for both Environments and Environment groups. | Found: On the environment groups details page, select the Rules tab and select the Add rules button. The Add rules to this group side pane appears. | Fix: Remove '(or Environment groups)' from controls[0].ui.path and its rendered counterpart, leaving 'Manage > Environments > environment > Settings > Product > Features > Copilot Studio agents > Control maker credential options'. The group uses Rules > Add rules > Control maker credential options (preview), not the environment settings route. | Source: https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].note; Governance controls: environment groups / applicability: The maker-credential policy can be configured at environment-group level. | Found: From the Add rules to this group side pane list, select the Control maker credential options (preview) rule. | Fix: Add 'The environment-group rule is in preview.' to controls[0].note and the corresponding rendered note; the page currently presents group-level configuration without this qualification. | Source: https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication
+-->

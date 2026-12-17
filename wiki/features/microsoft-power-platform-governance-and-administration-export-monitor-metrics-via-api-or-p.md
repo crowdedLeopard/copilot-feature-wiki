@@ -17,13 +17,16 @@ impact: "low"
 defaultState: "admin-opt-in"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Not yet published. The export page's prerequisites list an admin account, tenant-level analytics, resource IDs, dates, a REST client and a storage plan, and name no licence. Tenant-level analytics is free."
+  model: "included"
+  notes: "The Power Platform export page requires a Managed Environment. Managed Environments are included in qualifying standalone licences, including Power Apps Premium and Power Automate Premium; qualifying pay-as-you-go meters also satisfy the entitlement. No export-specific meter is published. Tenant-level analytics is free."
 audiences: ["power-platform-admin","service-owner","security"]
 tags: ["power-platform","power-platform-admin-center","monitor-hub","monitoring","data-export","telemetry","power-platform-cli","copilot-managed-runtime","analytics"]
 sources:
   - title: "Export Monitor metrics with the Power Platform API"
     url: "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export"
+    kind: "learn"
+  - title: "Licensing requirements for managed environments"
+    url: "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing"
     kind: "learn"
   - title: "Export Monitor metrics with the Power Platform API (preview)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/apps/monitor-export-metrics"
@@ -36,9 +39,6 @@ sources:
     kind: "learn"
   - title: "Permission reference"
     url: "https://learn.microsoft.com/power-platform/admin/programmability-permission-reference"
-    kind: "learn"
-  - title: "Microsoft Power Platform CLI Command Groups"
-    url: "https://learn.microsoft.com/power-platform/developer/cli/reference/"
     kind: "learn"
   - title: "Microsoft 365 Roadmap item 581784"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=581784"
@@ -70,7 +70,7 @@ controls:
     note: "The request body sets principalId and roleDefinitionId. Microsoft 365 page: Power Platform, Global and AI admins can export; Power Platform page: tenant admins only."
 confidence: "medium"
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-17"
 roadmapModified: "2026-12-01T23:59:32"
 changes:
   - date: "2026-12-02"
@@ -79,19 +79,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-17"
+    note: "Corrected: Learn now documents the pac monitoring-hub export-metrics command; added the Managed Environment prerequisite and set licensing to included through Managed Environments entitlements."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-17"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 71
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
-  contradicted: 4
-  attempts: 1
-  hash: "49a1183b23f6761a288e56d5f7b44009"
+  contradicted: 0
+  attempts: 0
+  hash: "4afd156a49a43d65f77ba77f9f985af9"
 ---
 
 ## What's changing
@@ -100,7 +104,7 @@ Tenant administrators get a Power Platform API endpoint that returns the daily m
 
 Each request covers one environment, one product and type, and 1 to 10 resource IDs; for more resources the page says to split the list into batches of at most 10. Supported resources are canvas, model-driven and code apps, cloud and desktop flows, and Copilot Studio agents. A separate Microsoft 365 admin page documents the same endpoint for Copilot Managed Runtime apps. Data points are aggregate measurements, such as app open success rate or cloud flow run count, not individual sessions or runs. Logs, recommendation text and triggered-alert records are not exported, and there is no hourly or current-day data.
 
-Nothing is exported on arrival. Microsoft describes a historical pull that an admin makes, and says export doesn't schedule recurring calls, create a datastore or ingest data into a destination. The roadmap item also names the Power Platform CLI (PAC CLI) as a route. At the time of writing (December 2026) the CLI command reference lists no Monitor export command; Learn's sample script uses a PAC CLI authentication profile only to obtain the access token.
+Nothing is exported on arrival. Microsoft describes a historical pull that an admin makes, and says export doesn't schedule recurring calls, create a datastore or ingest data into a destination. The roadmap item also names the Power Platform CLI (PAC CLI) as a route. Learn now documents [`pac monitoring-hub export-metrics`](https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export#export-the-metrics) for PAC CLI 2.16.1 or later, using an active admin authentication profile in the same tenant as the environment.
 
 The roadmap item is **In development**, with preview targeted for November CY2026 and general availability for February CY2027. Learn already documents the endpoint as prerelease preview documentation.
 
@@ -129,7 +133,7 @@ The trade-off is that every copy leaves Power Platform's own access model. Micro
 
 ## Cost and licensing
 
-- **Licence:** Not yet published. The [export page](https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export) lists admin roles, tenant-level analytics, IDs, dates, a REST client and a storage plan as prerequisites and names no licence.
+- **Licence:** The Power Platform [export page](https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export#prerequisites) requires a Managed Environment. Managed Environments are included in qualifying standalone licences, including Power Apps Premium and Power Automate Premium; qualifying pay-as-you-go meters also satisfy the entitlement ([licensing requirements for managed environments](https://learn.microsoft.com/power-platform/admin/managed-environment-licensing)). No export-specific meter is published.
 - **Meter:** Microsoft documents no meter for the export at the time of writing. The [tenant-level analytics page](https://learn.microsoft.com/power-platform/admin/tenant-level-analytics) says tenant-level analytics is free and comes with no additional cost.
 - **Indirect costs:** your organisation owns the storage, scheduler, retry logic, ingestion pipeline and retention, so destination storage and any Datadog or Splunk ingestion charges fall on you. Microsoft notes that OTLP output is not itself an ingestion pipeline; a receiver, exporter or transformation might be needed. The [Monitor overview](https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview) says Monitor doesn't require Azure subscriptions.
 
@@ -138,7 +142,7 @@ The trade-off is that every copy leaves Power Platform's own access model. Micro
 - **Who can export:** tenant admins only, per the Power Platform page and the roadmap item; Power Platform, Global and AI admins, per the Microsoft 365 page for Copilot Managed Runtime apps. Environment admins are not supported yet; the roadmap says they will be in a future release.
 - **Resources:** Power Apps canvas, model-driven and code apps; Power Automate cloud and desktop flows; Copilot Studio agents; Copilot Managed Runtime apps.
 - **Dates:** whole days at least one day old and within the last 30 days. Microsoft's Monitor overview separately says metrics are available for up to 28 days, so confirm the usable window.
-- **Prerequisite:** tenant-level analytics turned on.
+- **Prerequisites:** the Power Platform [export page](https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export#prerequisites) requires tenant-level analytics to be turned on and the source environment to be a Managed Environment.
 - **Clouds:** the roadmap lists Worldwide (Standard Multi-Tenant). The tenant-level analytics page says that feature is pending availability in Government and Sovereign clouds.
 - **Platform:** Web, per the roadmap.
 
@@ -172,28 +176,17 @@ The trade-off is that every copy leaves Power Platform's own access model. Micro
 </tbody>
 </table>
 
-Access to the export follows from holding a qualifying admin role, and Monitor data exists only when tenant-level analytics is on. Turning on tenant-level analytics needs a Power Platform admin, Microsoft 365 Global admin or Delegated admin. Assigning Entra roles needs at least Privileged Role Administrator. Turning tenant-level analytics off removes Monitor data but also permanently deletes tenant-level aggregates, so it is not a practical way to block exports. Access to exported copies is managed in your destination system, independently of Power Platform roles.
+Access to the export follows from holding a qualifying admin role, and Monitor data exists only when tenant-level analytics is on. Turning on tenant-level analytics needs a Power Platform admin, Microsoft 365 Global admin or Delegated admin. Assigning Entra roles needs at least Privileged Role Administrator. Turning tenant-level analytics off removes Monitor data but also permanently deletes tenant-level aggregates, so it is not a practical way to block exports. Access to exported copies is managed in your destination system, independently of Power Platform roles; the destination's own access, encryption and retention controls are outside this Power Platform controls table.
 
 ## Open questions
 
 - Will a service principal be able to call the export endpoint for unattended jobs, and which Power Platform API permission will it need? Watch the permission reference.
-- Will the PAC CLI get a dedicated export command, as the roadmap item says, and under which command group?
 - Which window applies in practice: the export page's 30 days or the Monitor overview's 28 days?
 - When will environment admins be able to export, and will they be limited to their own environments?
 - Will the route or `api-version` change between preview and general availability?
 
 <!-- rationale
 risk: Low. Export is a pull that only tenant-level admins can make, and it returns daily aggregates rather than sessions or raw events; the exposure is in the copies your organisation stores.
-cost: Low. Microsoft publishes no licence or meter for the export at the time of writing, and tenant-level analytics is free; the known costs are admin time and the storage and ingestion your organisation runs.
+cost: Low. The Power Platform export page requires a Managed Environment, which is included in qualifying standalone licences such as Power Apps Premium and Power Automate Premium; no export-specific meter is published, and tenant-level analytics is free. Other known costs are admin time and your own storage and ingestion.
 impact: Low. Only Power Platform and tenant administrators call the export; makers and users see no change.
--->
-
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: dedicated PAC CLI command; What's changing: CLI paragraph / absence: Whether PAC CLI will get a dedicated export command, and its command group, remain open questions. | Found: If you don't want to write a script, use the `pac monitoring-hub export-metrics` command to send an export request from your terminal. | Fix: Remove the PAC CLI open question. Replace the stale CLI caveat in What's changing with: 'Learn now documents pac monitoring-hub export-metrics for PAC CLI 2.16.1 or later, using an active admin authentication profile in the same tenant as the environment.' Cite https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export#export-the-metrics. | Source: https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export
-- [contradicted, blocker] Scope: Prerequisite; Cost and licensing: Licence; front matter: licensing.notes / applicability: The environment prerequisite is presented as tenant-level analytics turned on, without a Managed Environment restriction. | Found: The environment where you're exporting from needs to be a Managed Environment. | Fix: Qualify Scope's prerequisite and the prerequisite descriptions in licensing.notes and Cost and licensing with: 'The Power Platform export page requires tenant-level analytics to be turned on and the source environment to be a Managed Environment.' Cite https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export#prerequisites. Attribute this requirement to that page rather than to the separate Copilot Managed Runtime article. | Source: https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export
-- [contradicted, blocker] front matter: licensing.model; Cost and licensing: Licence; rationale: cost / licensing: The export's licensing model is unknown and licensing is not yet published. | Found: Managed environments are included as an entitlement in the following licenses: Power Apps Premium, Power Automate Premium, Microsoft Copilot Studio | Fix: Set licensing.model to 'included'. Replace the unqualified 'Not yet published' licensing statements in licensing.notes, Cost and licensing and the cost rationale with: 'The Power Platform export page requires a Managed Environment. Managed Environments are included in qualifying standalone licences, including Power Apps Premium and Power Automate Premium; qualifying pay-as-you-go meters also satisfy the entitlement. No export-specific meter is published.' Cite https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export#prerequisites and https://learn.microsoft.com/power-platform/admin/managed-environment-licensing. Do not imply that a qualifying user licence is a separate export-operator licence. | Source: https://learn.microsoft.com/power-platform/admin/managed-environment-licensing
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's destination access, encryption and retention controls are not represented in the controls table. | Found: Choose the destination store and set its access, encryption and retention before the first export. / Controls table: tenant-level analytics; which accounts hold an admin role that can call the export. | Fix: The checklist step 'Choose the destination store and set its access, encryption and retention before the first export' has no corresponding row. Clarify that destination-specific controls are outside this Power Platform controls table; do not add an unverified destination path or command.
 -->

@@ -95,15 +95,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 55
+  claims: 54
+  confirmed: 53
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -199,11 +201,11 @@ cost: Low. Windows 365 Link already requires Windows 365 and Intune; the cost is
 impact: Low. Only people who sign in at Windows 365 Link devices see it.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: opening paragraph / behaviour: Windows 365 Link devices connect users to their Windows 365 Cloud PCs. | Found: When users sign in to their Windows 365 Link, they're connected to their Windows 365 Cloud PC virtual machine through the Windows 365 service. | Fix: Add https://learn.microsoft.com/windows-365/link/overview to sources for the explanation that Link connects users to their Cloud PCs. | Source: https://learn.microsoft.com/windows-365/link/overview
-- [supported, minor] What's changing: CSP explanation / behaviour: A configuration service provider exposes device-side settings that Intune configures. | Found: CSPs receive configuration policies in the XML-based Synchronization Markup Language (SyncML) format, pushed from an MDM-compliant management server, such as Microsoft Intune. | Fix: Add https://learn.microsoft.com/windows/configuration/provisioning-packages/how-it-pros-can-use-configuration-service-providers to sources for the explanation of CSPs. | Source: https://learn.microsoft.com/windows/configuration/provisioning-packages/how-it-pros-can-use-configuration-service-providers
-- [supported, minor] controls[0].ui / admin-path: The printed Microsoft Intune admin center path reaches Personalization for desktop and lock screen background settings. | Found: Select Devices > Manage devices > Configuration > Create > New policy. ... In Basics, enter the following properties: ... In Configuration settings, select Add settings. In the settings picker, select a category to see all the available settings. | Fix: Complete the path in front matter and the table as 'Devices > Manage devices > Configuration > Create > New policy > Platform > Windows 10 and later > Profile type > Settings catalog > Create > Basics > Configuration settings > Add settings > Personalization > Desktop Image Url or Lock Screen Image Url'. The cited settings-catalog page documents the wizard; the existing docs link https://learn.microsoft.com/windows/configuration/background/ documents Personalization and both final setting names. | Source: https://learn.microsoft.com/mem/intune/configuration/settings-catalog
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: Every control the rollout checklist asks administrators to configure appears in the controls table. | Found: Configure the required Personalization CSP values in Intune. ... Desktop and lock screen background images (Personalization settings) ... CompanyLogoUrl and CompanyName nodes are set by OMA-URI | Fix: The rollout step includes the company logo and name custom-policy settings, which have no table row. Replace that bullet with 'Configure the required Personalization CSP values in Intune; the table below covers desktop and lock screen images and assignment filtering, not the company logo and name custom-policy settings.' Do not add a control row.
+- [supported, minor] What's changing: opening paragraph / behaviour: Windows 365 Link devices connect users to their Windows 365 Cloud PCs. | Found: When users sign in to their Windows 365 Link, they're connected to their Windows 365 Cloud PC virtual machine through the Windows 365 service. | Fix: Add https://learn.microsoft.com/windows-365/link/overview to sources for the explanation of Link connections. | Source: https://learn.microsoft.com/windows-365/link/overview
+- [supported, minor] What's changing: explanation of CSP / behaviour: A configuration service provider exposes device-side settings that Intune configures. | Found: CSPs expose device configuration settings in Windows client. ... CSPs receive configuration policies ... pushed from an MDM-compliant management server, such as Microsoft Intune. | Fix: Add https://learn.microsoft.com/windows/configuration/provisioning-packages/how-it-pros-can-use-configuration-service-providers to sources for the CSP explanation. | Source: https://learn.microsoft.com/windows/configuration/provisioning-packages/how-it-pros-can-use-configuration-service-providers
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Intune path reaches the Personalization category for desktop and lock screen background settings. | Found: To configure devices with Microsoft Intune, create a Settings catalog policy ... Personalization | Desktop Image Url ... Personalization | Lock Screen Image Url | Fix: Complete controls[0].ui.path and the rendered table as 'Devices > Manage devices > Configuration > Create > New policy > Platform > Windows 10 and later > Profile type > Settings catalog > Create > Basics > Configuration settings > Add settings > Personalization > Desktop Image Url or Lock Screen Image Url'. The already-cited https://learn.microsoft.com/mem/intune/configuration/settings-catalog supplies the wizard route; retain the background page as docs for the final settings. | Source: https://learn.microsoft.com/windows/configuration/background/
+- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls table / consistency: The governance checklist's configuration and status-check instructions are fully represented in the controls table. | Found: Configure the required Personalization CSP values in Intune. ... Read the Personalization CSP status nodes ... Table: Desktop and lock screen background images; Limiting the branding policy to Windows 365 Link devices. | Fix: Replace the first At rollout bullet with 'Configure the required Personalization CSP values in Intune; the table below covers desktop and lock screen images and assignment filtering, not the company logo and name custom-policy settings.' Append to the first After rollout bullet: 'The controls table does not cover these diagnostic status reads.' Do not add rows.
 -->

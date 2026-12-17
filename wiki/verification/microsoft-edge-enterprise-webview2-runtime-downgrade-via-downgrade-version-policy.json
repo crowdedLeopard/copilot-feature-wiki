@@ -3,7 +3,7 @@
   "roadmapId": 561329,
   "title": "Microsoft Edge: roll back one app's WebView2 Runtime with the DowngradeVersion policy",
   "status": "verified-with-gaps",
-  "date": "2026-12-04",
+  "date": "2026-12-17",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,40 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 74,
-    "confirmed": 74,
+    "claims": 77,
+    "confirmed": 77,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 3
   },
-  "summary": "The rollback control, registry configuration, prerequisites and roadmap facts are supported. Minor corrections should clarify the expiry boundary, identify the machine-level update-check task, and cite the source for new Outlook's use of WebView2; the briefing already flags Microsoft's conflicting version-format and minimum-version documentation.",
+  "summary": "The briefing's policy, registry configuration, prerequisites and roadmap facts are supported. Minor corrections should clarify the conflicting expiry wording on Microsoft Learn, identify the machine-level update-check task, and cite the source for the new Outlook example.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "Roadmap item 561329 belongs to Microsoft Edge.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Edge\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap item is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -58,29 +47,7 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: platforms; Scope",
-      "type": "record",
-      "claim": "The roadmap lists the Web platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is June CY2026.",
@@ -91,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -102,10 +69,32 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-06-10T23:00:02.",
+      "claim": "The roadmap record was modified at 2026-06-10T23:00:02.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-06-10T23:00:02\"",
@@ -113,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "title; summary; What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Administrators can temporarily roll back a specific Windows app's Evergreen WebView2 Runtime to mitigate a critical regression.",
+      "claim": "An IT administrator can temporarily roll back a specific app's WebView2 Runtime to mitigate a critical regression.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "If a new version of the WebView2 Runtime introduces a critical regression in a specific WebView2 app, an IT Admin can downgrade the WebView2 Runtime for that app to a previous version, by using the `DowngradeVersion` policy, as a temporary solution.",
@@ -124,10 +113,21 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 9,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "WebView2 is a browser control for embedding web content in Windows apps using the Microsoft Edge rendering engine.",
+      "claim": "WebView2 is a browser control that embeds web content in Windows apps using the Microsoft Edge rendering engine.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
+      "quote": "**WebView2** is a browser control that allows Windows applications (such as Microsoft Teams, Outlook, and third-party enterprise software) to embed web content by using the Microsoft Edge rendering engine.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft Teams uses WebView2.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "**WebView2** is a browser control that allows Windows applications (such as Microsoft Teams, Outlook, and third-party enterprise software) to embed web content by using the Microsoft Edge rendering engine.",
@@ -136,12 +136,12 @@
     },
     {
       "n": 11,
-      "where": "What's changing; Why it matters",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Microsoft Teams and Outlook are examples of Windows apps using WebView2.",
+      "claim": "Outlook is a Microsoft example of an app using WebView2.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
-      "quote": "Windows applications (such as Microsoft Teams, Outlook, and third-party enterprise software)",
+      "quote": "**WebView2** is a browser control that allows Windows applications (such as Microsoft Teams, Outlook, and third-party enterprise software) to embed web content by using the Microsoft Edge rendering engine.",
       "severity": null,
       "fix": null
     },
@@ -160,29 +160,40 @@
       "n": 13,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Evergreen WebView2 Runtime updates automatically alongside Microsoft Edge.",
+      "claim": "The Evergreen WebView2 Runtime automatically updates alongside Microsoft Edge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
-      "quote": "The **Evergreen** distribution model means that the WebView2 Runtime updates automatically alongside Microsoft Edge",
+      "quote": "The **Evergreen** distribution model means that the WebView2 Runtime updates automatically alongside Microsoft Edge, so that the WebView2 app always runs on the latest version of the WebView2 Runtime, without manual intervention.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing; controls[0].note; Governance guidance",
-      "type": "behaviour",
-      "claim": "DowngradeVersion is supplied in the MSEdgeWebView2.admx policy template.",
+      "where": "What's changing; Governance guidance; controls[0]",
+      "type": "admin-path",
+      "claim": "DowngradeVersion is labelled Configure per-application WebView2 downgrade version.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies",
-      "quote": "GP unique name: DowngradeVersion\n- GP name: Configure per-application WebView2 downgrade version\n- GP path (Mandatory): Administrative Templates/Microsoft Edge WebView2/Loader Override Settings\n- GP path (Recommended): N/A\n- GP ADMX file name: MSEdgeWebView2.admx",
+      "quote": "GP unique name: DowngradeVersion\nGP name: Configure per-application WebView2 downgrade version",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing",
+      "where": "What's changing; controls[0].note; Governance guidance",
       "type": "behaviour",
-      "claim": "Policy entries identify apps by AUMID or executable name.",
+      "claim": "The policy is supplied in MSEdgeWebView2.admx.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies",
+      "quote": "GP ADMX file name: MSEdgeWebView2.admx",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; controls[0].api",
+      "type": "behaviour",
+      "claim": "An app can be identified in the policy by its Application User Model ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies",
       "quote": "Configure the policy by setting the value name to the Application User Model ID or the executable file name (for example, ms-teams.exe).",
@@ -190,21 +201,32 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Governance guidance; Open questions",
+      "n": 17,
+      "where": "What's changing; controls[0].api",
       "type": "behaviour",
-      "claim": "The policy reference requires an exact four-part target version rather than a major-only or wildcard value.",
+      "claim": "An app can instead be identified by its executable name, such as ms-teams.exe.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies",
-      "quote": "Major-only values (for example, 151), wildcard values (for example, 151.\\*), and values that are not exact 4-part numeric versions are not supported.",
+      "quote": "Configure the policy by setting the value name to the Application User Model ID or the executable file name (for example, ms-teams.exe).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
+      "where": "What's changing; controls[0].api; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "The policy reference requires an exact four-part target version.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies",
+      "quote": "Set the value to the target full version string using the 4-part numeric format (for example, 151.0.2178.0).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Edge Updater downloads the older Runtime and installs it side by side with the current Runtime.",
+      "claim": "The Edge Updater downloads the older Runtime.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "The Edge Updater downloads and installs the older WebView2 Runtime version *side-by-side* with the current WebView2 Runtime.",
@@ -212,10 +234,21 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 20,
+      "where": "What's changing; Cost and licensing; rationale: cost",
+      "type": "behaviour",
+      "claim": "The older Runtime is installed side by side with the current Runtime.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
+      "quote": "The Edge Updater downloads and installs the older WebView2 Runtime version *side-by-side* with the current WebView2 Runtime.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The WebView2 Loader redirects only the app targeted by the policy.",
+      "claim": "The WebView2 Loader redirects only the targeted app to the older Runtime.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "The WebView2 Loader redirects only the targeted WebView2 app to the older WebView2 Runtime.",
@@ -223,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Scope; rationale: impact",
+      "n": 22,
+      "where": "What's changing; Scope: Out of scope; rationale: impact",
       "type": "behaviour",
-      "claim": "Other WebView2 apps not targeted by the downgrade continue using the latest Runtime.",
+      "claim": "Other WebView2 apps not named in the policy continue using the latest Runtime.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "All other WebView2 apps on the device continue using the latest WebView2 Runtime version; they are unaffected by the downgrade.",
@@ -234,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Microsoft describes Enterprise Downgrade as a last-resort recovery tool.",
@@ -245,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 24,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Enterprise Downgrade is not a permanent version-pinning mechanism.",
+      "claim": "Microsoft states that Enterprise Downgrade is not a version-pinning mechanism.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "Enterprise Downgrade is not a version-pinning mechanism.",
@@ -256,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 25,
       "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap describes a downgrade range of N-1 or N-2.",
+      "claim": "The roadmap describes a target range of N-1 or N-2.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Administrators can temporarily roll back specific applications to a previous WebView2 Evergreen Runtime version (N-1 or N-2)",
@@ -267,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 26,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says an N-1 pin stays on the same version, now N-2, after the next release and auto-updates at the following release.",
+      "claim": "The roadmap says N-1 pins stay on the same version, now N-2, at the first new release and auto-update at the following release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "apps pinned to N-1 remain on the same version (now N-2) and auto-update in the next release",
@@ -278,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 27,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says N-2 pins revert to the current Evergreen Runtime when a new release arrives.",
+      "claim": "The roadmap says N-2 pins revert to the current Evergreen version at a new release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Downgrades auto-expire with each new WebView2 release: apps pinned to N-1 remain on the same version (now N-2) and auto-update in the next release, while apps pinned to N-2 revert to the current Evergreen version.",
@@ -289,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 28,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "Microsoft Learn supports N-1 through N-4, differing from the roadmap range.",
+      "claim": "The Learn downgrade page and policy reference support N-1 through N-4, unlike the roadmap.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies",
       "quote": "Enterprise downgrade supports target versions from N-1 through N-4 relative to the current Evergreen WebView2 Runtime major version.",
@@ -300,18 +333,18 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 29,
       "where": "What's changing; Risk assessment: Security & identity; Open questions",
       "type": "behaviour",
-      "claim": "The Learn downgrade page says expiry occurs once four newer major versions have shipped beyond the pinned version.",
+      "claim": "The Learn downgrade page says the downgrade expires once four newer major versions have shipped beyond the pinned version.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "Once four subsequent new major versions release beyond the downgraded version, the downgrade expires and the app automatically reverts to the latest Runtime.",
       "severity": "minor",
-      "fix": "Replace the four-newer-major-versions sentence with: 'The Learn downgrade page says the downgrade expires when the pinned version falls outside N-1 through N-4; its example keeps version 150 valid while 154 is current and expires it when 155 releases.' The same page's 'Option 3: Automatic expiry' supplies that example. Keep the separately attributed roadmap expiry description."
+      "fix": "Replace the four-newer-major-versions sentence with: 'The Learn downgrade page says the downgrade expires when the pinned version falls outside N-1 through N-4; its example keeps version 150 valid while 154 is current and expires it when 155 releases.' Keep the separately attributed roadmap expiry description. The same Learn page's 'Option 3: Automatic expiry' gives this example."
     },
     {
-      "n": 27,
+      "n": 30,
       "where": "What's changing; Open questions",
       "type": "availability",
       "claim": "The policy reference lists support on Windows since version 149 or later.",
@@ -322,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 31,
       "where": "What's changing; Cost and licensing; Open questions",
       "type": "availability",
-      "claim": "The downgrade guide lists WebView2 Runtime 152.0.4191.53 or later as a prerequisite.",
+      "claim": "The downgrade page requires WebView2 Runtime 152.0.4191.53 or later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "Microsoft Edge WebView2 Runtime version 152.0.4191.53 or later",
@@ -333,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 32,
       "where": "What's changing; Cost and licensing; Open questions",
       "type": "availability",
-      "claim": "The downgrade guide lists WebView2 SDK 1.0.4191.47 or later as a prerequisite.",
+      "claim": "The downgrade page requires WebView2 SDK 1.0.4191.47 or later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "Microsoft Edge WebView2 SDK version 1.0.4191.47 or later",
@@ -344,98 +377,43 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[0].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The downgrade guide gives Group Policy Editor > Computer Configuration > Administrative Templates > Microsoft Edge WebView2 > Configure per-application WebView2 downgrade version.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
-      "quote": "1. Open the Group Policy Editor (`gpedit.msc`).\n2. Navigate to: **Computer Configuration > Administrative Templates > Microsoft Edge WebView2**\n3. Find **Configure per-application WebView2 downgrade version**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "The registry configuration is SOFTWARE\\Policies\\Microsoft\\Edge\\WebView2\\DowngradeVersion with REG_SZ values mapping an AUMID or executable name to a four-part version.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\\WebView2\\DowngradeVersion\n- Path (Recommended): N/A\n- Value Name: list of REG_SZ\n- Value Type: list of REG_SZ",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
+      "n": 33,
       "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
       "type": "default",
-      "claim": "The control is admin-opt-in and changes no app until an administrator explicitly configures it.",
+      "claim": "The control is admin-opt-in and affects no app until an administrator configures that app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
-      "quote": "Enterprise Downgrade of the WebView2 Runtime doesn't automatically affect any WebView2 app. The IT Admin must explicitly configure the `DowngradeVersion` policy for a specific WebView2 app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "front matter: licensing.model and notes; Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft has not published a licence requirement specific to DowngradeVersion, so its licensing model is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"DowngradeVersion\" \"license\" \"price\"; Microsoft Edge WebView2 Runtime license enterprise use licensing prerequisites free. Opened downgrade guide, WebView2 policy reference and Enterprise management of WebView2; no policy licence requirement found.",
+      "quote": "Enterprise Downgrade of the WebView2 Runtime doesn't automatically affect any WebView2 app. The IT Admin must explicitly configure the `DowngradeVersion` policy for a specific WebView2 app. The policy then applies only to that specific WebView2 app.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a price for the DowngradeVersion policy.",
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Excel, Word and PowerPoint share a WebView2 User Data Folder.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: WebView2 DowngradeVersion policy licensing price license WebView2 Runtime; \"DowngradeVersion\" \"license\" \"price\". Opened the downgrade guide, policy reference and Enterprise management of WebView2; none states a price or meter for this policy.",
+      "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
+      "quote": "Very few apps share a User Data Folder (UDF); the only known apps that share a UDF are the Office Suite apps: Excel, Word, and PowerPoint.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The downgrade guide's prerequisite list names Runtime and SDK versions but no licence.",
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Apps sharing a User Data Folder must be downgraded together to the same Runtime version or fail fast on launch.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
-      "quote": "### Prerequisites\n\n- Microsoft Edge WebView2 Runtime version 152.0.4191.53 or later\n- Microsoft Edge WebView2 SDK version 1.0.4191.47 or later",
+      "quote": "If WebView2 app A is downgraded, and WebView2 app B shares the same UDF but is not downgraded, both WebView2 app A and WebView2 app B will fail fast on launch.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "summary; Why it matters; Risk assessment; Governance guidance; rationale: risk",
-      "type": "behaviour",
-      "claim": "Downgrading reintroduces vulnerabilities patched in newer Runtime versions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
-      "quote": "Downgrading reintroduces patched vulnerabilities that have been fixed in newer versions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Using an older Runtime may violate compliance requirements in regulated environments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
-      "quote": "Older versions may violate compliance in regulated environments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Downgrade can corrupt or lose app storage when formats differ, including cookies, IndexedDB and Local Storage.",
+      "claim": "Downgrading risks corruption or incompatibility in cookies, IndexedDB and Local Storage when formats change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "Downgrade can cause corruption or incompatibility if storage formats, schemas, or APIs have changed between versions (cookies, IndexedDB, Local Storage).",
@@ -443,7 +421,18 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Incompatible storage formats can cause user data loss.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
+      "quote": "Profile instability and potential data loss if storage formats are incompatible.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "WebView2 does not implement platform-level snapshotting.",
@@ -454,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 39,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "User data remains in place when the downgrade is reverted.",
+      "claim": "User data remains in place when the app reverts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "| **User data** | Remains in place; no automatic data migration occurs. |",
@@ -465,21 +454,54 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[0].note; Risk assessment; Scope; Governance controls",
-      "type": "applicability",
-      "claim": "DowngradeVersion is machine-level and HKLM-only, with no HKCU or individual user-level control.",
+      "n": 40,
+      "where": "summary; Why it matters; Risk assessment: Security & identity; rationale: risk",
+      "type": "behaviour",
+      "claim": "Downgrading reintroduces vulnerabilities patched in newer Runtime versions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
-      "quote": "Setting the downgrade policy for the current user (HKEY_CURRENT_USER (HKCU)) is not supported; there's no user-level policy, or individual user-level control.",
+      "quote": "Downgrading reintroduces patched vulnerabilities that have been fixed in newer versions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Older Runtime versions may violate compliance requirements in regulated environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
+      "quote": "Older versions may violate compliance in regulated environments.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
+      "where": "summary; controls[0].note; Risk assessment; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "The policy is machine-level and HKLM-only, with no HKCU or user-level control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
+      "quote": "Policy can only be set at the level of the local machine (HKEY_LOCAL_MACHINE (HKLM)). Setting the downgrade policy for the current user (HKEY_CURRENT_USER (HKCU)) is not supported; there's no user-level policy, or individual user-level control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "End users and developers cannot initiate this enterprise downgrade.",
+      "claim": "Developers cannot trigger a downgrade.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
+      "quote": "Only an IT Admin can initiate downgrading the WebView2 Runtime. A Developer cannot trigger downgrade of the WebView2 Runtime, such as via an API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "End users cannot trigger a downgrade.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "**Enterprise IT Admin Driven:** Only IT Admins can initiate downgrade via Group Policy. Developers and end users cannot trigger it.",
@@ -487,32 +509,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Why it matters; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "Excel, Word and PowerPoint share a WebView2 User Data Folder.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
-      "quote": "Very few apps share a User Data Folder (UDF); the only known apps that share a UDF are the Office Suite apps: Excel, Word, and PowerPoint.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Why it matters; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "Apps sharing a User Data Folder fail fast on launch if some are downgraded while others are not, so they must use the same Runtime version.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
-      "quote": "If WebView2 app A is downgraded, and WebView2 app B shares the same UDF but is not downgraded, both WebView2 app A and WebView2 app B will fail fast on launch.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 45,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Apps relying on newer WebView2 APIs may fail or behave unpredictably after downgrade.",
+      "claim": "An app using newer WebView2 APIs may fail or behave unpredictably after downgrade.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "A WebView2 app that uses newer WebView2 APIs or behaviors might fail or behave unpredictably after downgrading the WebView2 Runtime.",
@@ -523,7 +523,7 @@
       "n": 46,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Without an installed folder exactly matching the full target version, the policy has no effect and the Runtime falls back to BrowserExecutableFolder or Evergreen.",
+      "claim": "Without an exact matching installed version folder, the policy has no effect and the Runtime falls back to BrowserExecutableFolder or Evergreen.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies",
       "quote": "If no exact matching folder is found, the policy has no effect and the runtime defaults to the BrowserExecutableFolder policy or the Evergreen runtime (the default auto-updating runtime).",
@@ -532,9 +532,31 @@
     },
     {
       "n": 47,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a licence or price for DowngradeVersion, so its licensing model is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: WebView2 DowngradeVersion policy licensing price license cost; \"DowngradeVersion\" \"licence\" \"price\"; \"WebView2\" \"free\" \"license\" Runtime. Opened downgrade, policy reference, enterprise management and Runtime distribution pages; no policy licence or price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The downgrade page's prerequisites name Runtime and SDK versions but no licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
+      "quote": "### Prerequisites\n\n- Microsoft Edge WebView2 Runtime version 152.0.4191.53 or later\n- Microsoft Edge WebView2 SDK version 1.0.4191.47 or later",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
       "where": "Why it matters; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Side-by-side installation consumes extra disk space on targeted devices.",
+      "claim": "A side-by-side downgraded Runtime consumes additional disk space on each targeted device.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "An additional WebView2 Runtime version is installed side-by-side with the current Evergreen WebView2 Runtime version, consuming extra disk space on each device.",
@@ -542,7 +564,7 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 50,
       "where": "Cost and licensing; rationale: cost",
       "type": "cost",
       "claim": "Downgrade requires coordination between the administrator, app owner and platform team.",
@@ -553,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 51,
       "where": "Scope: Devices; Open questions",
       "type": "record",
-      "claim": "The roadmap restricts the policy to enterprise-managed devices, including domain-joined or MDM-enrolled devices.",
+      "claim": "The roadmap limits the policy to enterprise-managed devices, including domain-joined or MDM-enrolled devices.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The policy applies only to enterprise-managed devices (domain-joined or MDM-enrolled).",
@@ -564,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 52,
       "where": "Scope: Devices",
       "type": "availability",
-      "claim": "The Learn guide says the feature is not supported on consumer or unmanaged devices.",
+      "claim": "The Learn downgrade page excludes consumer and unmanaged devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "| **Enterprise-only** | Not supported on consumer or unmanaged devices. |",
@@ -575,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Scope: Devices and Clouds and platforms",
-      "type": "availability",
-      "claim": "Learn describes eligible apps as Evergreen-Runtime apps on enterprise-managed Windows devices.",
+      "n": 53,
+      "where": "Scope: Devices; Scope: Clouds and platforms",
+      "type": "applicability",
+      "claim": "Learn describes eligible apps as WebView2 Evergreen-Runtime apps on enterprise-managed Windows devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "Any WebView2 Evergreen-Runtime app running on enterprise-managed Windows devices.",
@@ -586,35 +608,13 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 54,
       "where": "Scope: Out of scope",
       "type": "applicability",
-      "claim": "The downgrade policy does not affect apps using an app-bundled Fixed Version Runtime.",
+      "claim": "Apps using an app-bundled Fixed Version Runtime are unaffected by DowngradeVersion.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
-      "quote": "The following types of WebView2 apps are not affected by the `DowngradeVersion` policy: [...] WebView2 apps that use an app-bundled (Fixed Version) WebView2 Runtime.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Scope: Who sets it",
-      "type": "role",
-      "claim": "An IT administrator configures the downgrade.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
-      "quote": "Only an IT Admin can initiate downgrading the WebView2 Runtime.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Scope: Who sets it",
-      "type": "behaviour",
-      "claim": "Microsoft recommends Group Policy for configuring the enterprise downgrade.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
-      "quote": "#### Option 1: Group Policy (GPO)\n\nThis is the recommended approach for enterprise environments.",
+      "quote": "The following types of WebView2 apps are not affected by the `DowngradeVersion` policy:\n\n- WebView2 apps that use an app-bundled (Fixed Version) WebView2 Runtime.",
       "severity": null,
       "fix": null
     },
@@ -622,7 +622,18 @@
       "n": 55,
       "where": "Scope: Who sets it",
       "type": "role",
-      "claim": "Using Registry Editor for this policy requires local administrator privileges.",
+      "claim": "An IT administrator initiates the downgrade.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
+      "quote": "Only an IT Admin can initiate downgrading the WebView2 Runtime.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Scope: Who sets it",
+      "type": "role",
+      "claim": "Configuring the policy through Registry Editor requires local administrator privileges.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "#### Option 2: Registry Editor (regedit)\n\nFor targeted configuration on individual machines. Requires local administrator privileges.",
@@ -630,24 +641,13 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Scope: Timing",
-      "type": "behaviour",
-      "claim": "The guide says policy changes take effect within one hour of deployment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
-      "quote": "Policy latency for the WebView2 app: Changes take effect within **1 hour** of deployment.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 57,
-      "where": "Scope: Timing; Governance guidance: At rollout",
+      "where": "Scope: Who sets it; Governance guidance",
       "type": "behaviour",
-      "claim": "The targeted WebView2 app must be restarted for the downgrade.",
+      "claim": "Microsoft recommends Group Policy for enterprise deployment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
-      "quote": "No restart of the machine is needed, but the WebView2 app must be restarted",
+      "quote": "#### Option 1: Group Policy (GPO)\n\nThis is the recommended approach for enterprise environments. Group Policy ensures centralized, auditable management across managed devices.",
       "severity": null,
       "fix": null
     },
@@ -655,7 +655,29 @@
       "n": 58,
       "where": "Scope: Timing",
       "type": "behaviour",
-      "claim": "The downgrade does not require restarting the machine.",
+      "claim": "The downgrade page says policy changes take effect within one hour of deployment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
+      "quote": "Policy latency for the WebView2 app: Changes take effect within **1 hour** of deployment. This is aligned with the Microsoft Edge and WebView2 update task cadence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Scope: Timing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The targeted WebView2 app must be restarted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
+      "quote": "No restart of the machine is needed, but the WebView2 app must be restarted, and it might take up to 1 hour for the downgrade to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope: Timing",
+      "type": "behaviour",
+      "claim": "A machine restart is not required.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "No restart of the machine is needed",
@@ -663,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 61,
       "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Microsoft Edge administrative policy templates can be installed in the Group Policy central store.",
+      "claim": "Microsoft Edge policy administrative templates can be installed in the Group Policy Central Store.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
       "quote": "To configure Microsoft Edge with group policy objects, install *administrative templates* that add rules and settings for Microsoft Edge to the group policy Central Store in your Active Directory domain.",
@@ -674,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 62,
       "where": "Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Task Manager > Details > Name shows executable names such as ms-teams.exe and olk.exe.",
+      "claim": "Task Manager's Details view and Name column provide executable names such as ms-teams.exe and olk.exe.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "1. Open Task Manager, and then on the left, select **Details**.\n2. Find the running WebView2 app.\n3. Examine the **Name** column for the WebView2 app, such as `ms-teams.exe` or `olk.exe`.",
@@ -685,10 +707,10 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 63,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Administrators can find the exact four-part version number in the Microsoft Edge Stable Channel release notes.",
+      "claim": "Microsoft directs administrators to Stable Channel release notes to find the exact four-part version.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "The IT Admin can find the exact four-part version number in the [Microsoft Edge release notes for Stable Channel](microsoft-edge-relnote-stable-channel).",
@@ -696,32 +718,21 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Governance guidance: At rollout",
-      "type": "applicability",
-      "claim": "Computer-level Group Policy can be scoped to affected devices.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
-      "quote": "You can target different policy settings to specific OUs, or use WMI filters to apply settings only to users or computers returned by a particular query.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
+      "n": 64,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Running the Edge Update scheduled task can trigger the downgrade download before the hourly update cycle.",
+      "claim": "Running the Edge Update scheduled task can trigger the downgrade download before the hourly cycle.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "Administrators should select the machine-level update-check task, normally named MicrosoftEdgeUpdateTaskMachineUA, rather than run every matching task:",
       "severity": "minor",
-      "fix": "Replace the second At rollout bullet with: 'To trigger the download before the hourly cycle, run the machine-level Edge Update update-check task, normally MicrosoftEdgeUpdateTaskMachineUA, from an elevated PowerShell window using the exact task name found on that device; wait for the download and restart the targeted app. Do not run every matching task or start the Core task separately.' The updated force-update procedure is at https://learn.microsoft.com/deployedge/webview2-downgrade-runtime#triggering-a-force-update."
+      "fix": "Replace the second At rollout bullet with: 'To trigger the download before the hourly cycle, run the machine-level Edge Update update-check task, normally MicrosoftEdgeUpdateTaskMachineUA, from an elevated PowerShell window using the exact task name found on that device; wait for the download and restart the targeted app. Do not run every matching task or start the Core task separately.' The procedure is at https://learn.microsoft.com/deployedge/webview2-downgrade-runtime#triggering-a-force-update."
     },
     {
-      "n": 64,
+      "n": 65,
       "where": "Governance guidance: After rollout",
       "type": "admin-path",
-      "claim": "A versioned folder under C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\ indicates the downgraded Runtime was fetched and staged.",
+      "claim": "The downgrade can be checked by locating its versioned folder under C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "1. In File Explorer, navigate to: `C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\`\n2. Confirm that a new folder appears, matching the downgraded version (such as `150.0.2178.0`).",
@@ -729,10 +740,10 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 66,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The DowngradeVersion registry entries can be checked against the configured app-to-version mappings.",
+      "claim": "Verification includes checking the DowngradeVersion registry entries against the configured app and version.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "1. Confirm that the `DowngradeVersion` key is set, under: `HKLM\\Software\\Policies\\Microsoft\\Edge\\WebView2\\DowngradeVersion`\n2. Verify that entries match your configured `AppId` → `TargetVersion`.",
@@ -740,9 +751,9 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 67,
       "where": "Governance guidance: After rollout",
-      "type": "behaviour",
+      "type": "admin-path",
       "claim": "edge://webview2-internals shows active WebView2 processes and their Runtime version.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
@@ -751,10 +762,10 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[0].note; Governance guidance: After rollout; Governance controls",
+      "n": 68,
+      "where": "controls[0].note; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Setting the policy to Disabled or Not Configured reverts the app to the latest Evergreen Runtime on its next launch.",
+      "claim": "Setting the policy to Disabled or Not Configured removes the downgrade and the app returns to Evergreen on its next launch.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "Set \"**Configure per-application WebView2 downgrade version**\" to **Disabled** or **Not Configured**.\n4. Restart the WebView2 app.\n\n    The app will revert to the latest Evergreen Runtime on next launch.",
@@ -762,7 +773,7 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 69,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Microsoft recommends removing stale policy after automatic expiry.",
@@ -773,10 +784,32 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 70,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The downgrade page gives Group Policy Editor > Computer Configuration > Administrative Templates > Microsoft Edge WebView2 > Configure per-application WebView2 downgrade version.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
+      "quote": "1. Open the Group Policy Editor (`gpedit.msc`).\n2. Navigate to: **Computer Configuration > Administrative Templates > Microsoft Edge WebView2**\n3. Find **Configure per-application WebView2 downgrade version**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "The registry configuration is SOFTWARE\\Policies\\Microsoft\\Edge\\WebView2\\DowngradeVersion, with REG_SZ app-identifier names and four-part version values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\\WebView2\\DowngradeVersion\nValue Name: list of REG_SZ\nValue Type: list of REG_SZ\nSOFTWARE\\Policies\\Microsoft\\Edge\\WebView2\\DowngradeVersion = \"Name: ms-teams.exe, Value: 151.0.2178.0\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "DowngradeVersion takes precedence over an independently configured BrowserExecutableFolder policy.",
+      "claim": "When both policies are independently configured, DowngradeVersion takes precedence over BrowserExecutableFolder.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "If both `DowngradeVersion` and `BrowserExecutableFolder` are independently configured, `DowngradeVersion` takes precedence and overrides the `BrowserExecutableFolder` redirect.",
@@ -784,10 +817,10 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 73,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The Edge Updater itself sets BrowserExecutableFolder for the targeted app to redirect it to the downgraded Runtime.",
+      "claim": "The Edge Updater sets BrowserExecutableFolder for the target app to redirect it to the downgraded Runtime.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "The Edge Updater sets `BrowserExecutableFolder` policy for the target app, to redirect it to the specified version of the WebView2 Runtime.",
@@ -795,10 +828,10 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 74,
       "where": "Governance controls",
       "type": "admin-path",
-      "claim": "The policy reference places DowngradeVersion under Administrative Templates/Microsoft Edge WebView2/Loader Override Settings, unlike the guide's shorter route.",
+      "claim": "Unlike the downgrade page's shorter path, the policy reference places the setting under Administrative Templates/Microsoft Edge WebView2/Loader Override Settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies",
       "quote": "GP path (Mandatory): Administrative Templates/Microsoft Edge WebView2/Loader Override Settings",
@@ -806,7 +839,7 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 75,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "When Group Policy configured the downgrade, Microsoft says to remove it using Group Policy rather than deleting registry keys.",
@@ -817,30 +850,30 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Open questions: version format",
+      "n": 76,
+      "where": "Governance controls; Open questions",
       "type": "behaviour",
-      "claim": "The downgrade guide's Version limitations table says major-only versions, in conflict with the policy reference's exact four-part requirement.",
+      "claim": "The downgrade page documents Group Policy and Registry Editor as its configuration methods.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
+      "quote": "Temporarily downgrading the WebView2 Runtime\n    - Option 1: Group Policy (GPO)\n    - Option 2: Registry Editor (regedit)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "The downgrade page's Version limitations table says to use major versions only, conflicting with the policy reference's exact four-part format.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/webview2-downgrade-runtime",
       "quote": "| **Version format** | Only major version numbers (digits only). Full version strings, dots, or wildcards are invalid. |",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 74,
-      "where": "Governance controls; Open questions: MDM",
-      "type": "absence",
-      "claim": "The downgrade guide documents Group Policy and Registry Editor, without a dedicated recommended MDM deployment route.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"DowngradeVersion\" MDM Intune configuration policy. Read the full downgrade guide, WebView2 policy reference and Configure Microsoft Edge policy settings on Windows devices; no dedicated recommended MDM route for DowngradeVersion found.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T02:13:29.847Z",
+    "at": "2026-12-17T08:54:43.313Z",
     "summary": {
       "links": 4,
       "unreachable": 0,
@@ -914,6 +947,12 @@
     },
     {
       "date": "2026-11-30",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-04",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

@@ -119,10 +119,12 @@ changes:
     note: "Removed the open question on adaptive retention scopes, which Microsoft's adaptive scopes page answers, and the checklist step with no matching control; added the Worldwide roadmap item 500380 as a source."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -231,9 +233,9 @@ cost: Low. Private channels are part of the Teams plans for GCC, GCC High and Do
 impact: Medium. Compliance, eDiscovery and Teams admins carry the work; channel owners notice the higher channel and member limits and channel meetings.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The retention location is reached through Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Static > Teams channel message in Microsoft Purview. | Found: If you chose Static: On the Choose locations to apply the policy page, select one or more locations: Teams channel message | Fix: Expand the path to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams channel message > Choose'. The cited page gives the omitted wizard headings/default and the Choose option for selecting teams; the printed steps are otherwise correct. | Source: https://learn.microsoft.com/purview/create-retention-policies
-- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The checklist instructs administrators to assign channel owners, but the controls table has no row for that control. | Found: add an owner to each ownerless channel still in use with `Add-TeamUser` and `Add-TeamChannelUser`. The table instead lists retention scope, private-channel creation, migration progress and migration deferral. | Fix: Replace the owner-assignment instruction in the At rollout checklist with 'Re-run `Get-TenantPrivateChannelMigrationStatus` and review any channels reported under RequiresAdminAttention.' Owner assignment has no corresponding controls-table row; do not add a row as part of this correction.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The retention wizard is reached through Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Static > Teams channel message. | Found: If you chose **Static**: On the **Choose locations to apply the policy** page, select one or more locations: | Fix: Expand the path to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams channel message > Choose'. The existing steps are correct; the omitted wizard headings/default and Choose option complete the route to selecting teams. | Source: https://learn.microsoft.com/purview/create-retention-policies
+- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The owner-assignment instruction in the checklist has no corresponding control row. | Found: add an owner to each ownerless channel still in use with `Add-TeamUser` and `Add-TeamChannelUser`. The controls table lists retention scope, private-channel creation, migration progress and migration deferral, but not owner assignment. | Fix: Replace the first At rollout checklist bullet with 'Re-run `Get-TenantPrivateChannelMigrationStatus` and review any channels reported under RequiresAdminAttention.' Owner assignment has no corresponding controls-table row; do not add a row as part of this correction.
 -->

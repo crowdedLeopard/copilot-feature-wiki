@@ -14,7 +14,7 @@ previewDate: null
 risk: "medium"
 cost: "low"
 impact: "low"
-defaultState: "on"
+defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "included"
@@ -87,7 +87,7 @@ controls:
     note: "The cmdlet reference says not to use this cmdlet to create or modify app setup policies; use the Teams admin center."
 confidence: "high"
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-17"
 roadmapModified: "2026-03-31T23:15:47"
 changes:
   - date: "2026-12-02"
@@ -100,26 +100,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 42 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-17"
+    note: "Corrected the default state to Not stated: Microsoft documents automatic migration to app centric management but not the initial state of the per-app deployment control."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 46 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-12-17"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 41
+  claims: 46
+  confirmed: 45
   unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "d73f339b9e0fc283cba397e36b26c18b"
+  attempts: 2
+  hash: "e3869773d206ee0b046361204ca1516c"
 ---
 
 ## What's changing
 
 Teams administrators now choose who has a Teams app preinstalled from the app's own page in the Teams admin center, instead of listing apps under **Installed apps** in app setup policies. The roadmap item describes three options per app: 'Deployed to all users', 'Deployed to specific users and groups' or 'Deployed to no users'. Microsoft Learn describes the step as selecting an app on **Teams apps > Manage apps** and choosing whom to install it for, either with **Edit installs** on the list or from **Users and groups > Installs > Install app** on the app's details page. Installing an app this way also makes it available to the selected users and groups, with no separate availability step.
 
-This is part of app centric management, which also replaces app permission policies for deciding who may use each app (see [app centric management](https://learn.microsoft.com/microsoftteams/app-centric-management)). Learn states that tenants are automatically migrated to app centric management starting from April 2025, and that once it is generally available, installs using app setup policy are read only: existing installed apps remain intact, no new additions are permitted and only deletions are allowed. Pinned apps and the other settings in app setup policies stay where they are.
+This is part of app centric management, which also replaces app permission policies for deciding who may use each app (see [app centric management](https://learn.microsoft.com/microsoftteams/app-centric-management)). Learn states that tenants are automatically migrated to app centric management starting from April 2025, and that once it is generally available, installs using app setup policy are read only: existing installed apps remain intact, no new additions are permitted and only deletions are allowed. Pinned apps and the other settings in app setup policies stay where they are. Microsoft documents automatic migration to app centric management but does not state the initial state of the per-app deployment control.
 
 The sources disagree on what happens to existing installs. The roadmap item states that the Installed apps section of app setup policies will be migrated to maintain existing admin settings. The Learn page says that if you previously used app setup policies to install apps and then migrate, your policy settings will not be automatically migrated to the new experience. Some apps cannot be preinstalled at all because they do not support the scopes admin installation needs; these show as -- on the Manage apps page.
 
@@ -204,5 +208,5 @@ impact: Low. Teams administrators notice the new screens; users see a change onl
 <!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState / default: The per-app deployment control has default state on. | Found: Searched: "app centric" "installation" "default" preinstalled; Teams app centric management install apps time propagation installs 24 hours automatic installation default. Read install-teams-apps and app-centric-management: automatic migration is stated, but no initial deployment-control state is gi | Fix: Set defaultState to unknown. Add: 'Microsoft documents automatic migration to app centric management but does not state the initial state of the per-app deployment control.' Keep the separately sourced automatic-migration statement; it is not evidence that this control starts enforcing by default.
+- [unsupported, blocker] Risk assessment: Autonomy & actions; rationale: impact / default: The feature installs apps only when an administrator selects them, and users see a change only when an administrator installs or removes an app. | Found: Searched: "app centric management" apps automatically installed administrator; "app centric management" "install" "default". Opened install-teams-apps and app-centric-management; admin installation steps do not state an exclusive trigger or initial deployment state. | Fix: Replace the Autonomy & actions bullet with 'Microsoft does not state the initial state of the per-app deployment control.' In the impact rationale, remove '; users see a change only when an administrator installs or removes an app for them', leaving 'Low. Teams administrators notice the new screens.' Keep defaultState as unknown.
 -->
