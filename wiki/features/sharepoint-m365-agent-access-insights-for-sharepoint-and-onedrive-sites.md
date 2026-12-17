@@ -110,15 +110,17 @@ changes:
     note: "First briefing: the agent access insights report in the SharePoint admin center, its data collection, licensing routes and the site restrictions it links to."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-17"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -223,8 +225,9 @@ cost: Low. The report sits under SharePoint Advanced Management, which a tenant 
 impact: Low. Only SharePoint administrators see the report; users notice only if an admin restricts a site from it.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters: opening sentence / behaviour: Agents read SharePoint and OneDrive content with the access they are given. | Found: AI agents act, use tools, and interact with content using different permission models. In Microsoft 365, three access patterns define how an agent does so: 1) acting on behalf of a user, 2) acting as an application, and 3) acting with its own user identity. | Fix: Add https://learn.microsoft.com/microsoft-agent-365/share to sources to support the opening sentence of Why it matters about agents accessing content through their permissions. | Source: https://learn.microsoft.com/microsoft-agent-365/share
+- [supported, minor] Why it matters: opening sentence / behaviour: Agents read SharePoint and OneDrive content through the access they are given. | Found: In Microsoft 365, three access patterns define how an agent does so: 1) acting on behalf of a user, 2) acting as an application, and 3) acting with its own user identity. | Fix: Add https://learn.microsoft.com/microsoft-agent-365/share to sources to support the opening sentence of Why it matters about agent access through permission models. | Source: https://learn.microsoft.com/microsoft-agent-365/share
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: The tenant restriction UI path is SharePoint admin center > Policies > Access control > Site-level access restriction > Allow access restriction. | Found: Expand Policies and select Access control. 2. Select Site-level access restriction. 3. Select Allow access restriction and then select Save. | Fix: Keep the cited path. Add this note: 'Microsoft's deployment guidance instead calls the option under Policies > Access control "Enable site access restriction".' Cite https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing. | Source: https://learn.microsoft.com/sharepoint/restricted-access-control
 -->

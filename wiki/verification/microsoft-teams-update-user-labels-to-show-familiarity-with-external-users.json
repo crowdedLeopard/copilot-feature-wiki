@@ -3,7 +3,7 @@
   "roadmapId": 515169,
   "title": "Microsoft Teams: trust indicator badges label external, guest and unverified people",
   "status": "verified-with-gaps",
-  "date": "2026-12-03",
+  "date": "2026-12-17",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 47,
-    "confirmed": 47,
+    "claims": 50,
+    "confirmed": 50,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 2
   },
-  "summary": "The briefing passes: its roadmap facts, external access controls and multitenant label instructions are supported. One minor qualification is needed because Microsoft's ACS cmdlet reference describes different label behaviour from the Trust Indicators page.",
+  "summary": "Pass with minor documentation caveats. The ACS federation reference still describes configurable Unverified or External labels rather than External-Familiar, and another Microsoft guide uses different labels for the external-domain controls.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "where": "title; summary; What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "Trust Indicators are visual badges next to outside participants' names, with an exception for unlabelled MTO users.",
+      "claim": "Trust Indicators are visual badges or icons beside people's names in Microsoft Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
+      "quote": "Trust Indicators are visual labels (badges or icons) next to people’s names in Microsoft Teams that signal the person’s identity trust level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Trust Indicators identify people outside the organisation, with a special exception for multitenant organisation users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
       "quote": "Only people outside your organization, except multitenant organization (MTO) users, have a Trust Indicator.",
@@ -36,8 +47,8 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "What's changing",
+      "n": 3,
+      "where": "What's changing; Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Internal colleagues have no badge.",
       "status": "supported",
@@ -47,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "What's changing; Scope; rationale: impact",
+      "n": 4,
+      "where": "What's changing; Scope: Who sees it; rationale: impact",
       "type": "behaviour",
-      "claim": "Indicators appear wherever names appear, including messages, participant lists, calls, search, notifications, activity and profile cards.",
+      "claim": "The badges appear wherever names appear, including messages, participant lists, calls, search, notifications, activity and profile cards.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
       "quote": "Teams displays these indicators wherever people’s names appear, like in chat messages, participant lists, calls, search results, notifications, activity list, and profile cards.",
@@ -58,46 +69,35 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "What's changing: badge types",
       "type": "behaviour",
-      "claim": "The documented badge categories have tooltips.",
+      "claim": "The documented badge types have tooltips.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
-      "quote": "Appears when the user is | Tooltip shown on hover or profile card",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing: External-Familiar; controls[1].governs; Governance controls",
-      "type": "applicability",
-      "claim": "An organisation's external access allow list identifies trusted organisations whose users show as External-Familiar, subject to the stated cross-cloud condition.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
-      "quote": "Part of an external organization that your organization trusts. Learn more about specifying trusted Microsoft 365 organizations.",
+      "quote": "Tooltip shown on hover or profile card",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "What's changing: External-Familiar; Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Shared-channel participants can show as External-Familiar within a shared channel, subject to cross-cloud trust requirements.",
+      "where": "What's changing: External-Familiar; Why it matters; controls[1].governs; Governance controls",
+      "type": "applicability",
+      "claim": "The organisation's external access allow list identifies trusted external organisations whose users show as External-Familiar.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
-      "quote": "Member of a shared channel with your organization. Learn more about shared channels. Note 1: For cross-cloud tenants, this label appears only if you have a cross-cloud trust arrangement with that tenant.",
+      "quote": "Part of an external organization that your organization trusts. Learn more about specifying trusted Microsoft 365 organizations in the Microsoft Teams admin center or the Microsoft Entra admin center",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "What's changing: External-Familiar; Why it matters; controls[1].note",
+      "where": "What's changing: External-Familiar; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "For cross-cloud tenants, External-Familiar requires a cross-cloud trust arrangement with that tenant.",
+      "claim": "A member of a shared channel with the organisation can show as External-Familiar.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
-      "quote": "For cross-cloud tenants, this label appears only if you have a cross-cloud trust arrangement with that tenant.",
+      "quote": "Member of a shared channel with your organization.",
       "severity": null,
       "fix": null
     },
@@ -105,7 +105,7 @@
       "n": 8,
       "where": "What's changing: External-Familiar; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "A participant from an organisation with a cross-cloud trust arrangement is an External-Familiar category.",
+      "claim": "A person from an organisation with a cross-cloud trust arrangement can show as External-Familiar.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
       "quote": "From an organization, with a cross-cloud trust arrangement with yours.",
@@ -114,18 +114,7 @@
     },
     {
       "n": 9,
-      "where": "What's changing: External-Familiar",
-      "type": "behaviour",
-      "claim": "B2B direct connect without allow-list membership does not make users familiar outside shared channels.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
-      "quote": "If you have B2B direct connect with an organization for Shared Channels but they're not part of your organization's allow list, you will see them as External-Unfamiliar outside of Shared Channels.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing: External-Familiar; Scope",
+      "where": "What's changing: External-Familiar; Scope: Who is labelled",
       "type": "behaviour",
       "claim": "A phone number saved as a contact shows as External-Familiar.",
       "status": "supported",
@@ -135,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "What's changing: External-Familiar",
       "type": "behaviour",
       "claim": "Someone using an ACS application trusted by the organisation shows as External-Familiar.",
@@ -143,38 +132,49 @@
       "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
       "quote": "Using an ACS application trusted by your organization.",
       "severity": "minor",
-      "fix": "After the ACS statement add: 'The ACS federation cmdlet reference separately documents configurable Unverified or External labels, with Unverified as the default.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsacsfederationconfiguration for its LabelForAllowedAcsUsers parameter; that page does not use the External-Familiar label."
+      "fix": "After the ACS statement add: 'The ACS federation cmdlet reference separately documents configurable Unverified or External labels, with Unverified as the default.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsacsfederationconfiguration for LabelForAllowedAcsUsers; its current reference says 'Possible values are: Unverified, External' and 'Default value: Unverified', rather than External-Familiar."
+    },
+    {
+      "n": 11,
+      "where": "What's changing: External-Familiar; Why it matters; controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "For cross-cloud tenants, the familiar label for trusted organisations or shared-channel members also requires a cross-cloud trust arrangement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
+      "quote": "For cross-cloud tenants, this label appears only if you have a cross-cloud trust arrangement with that tenant.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing: External-Unfamiliar; Why it matters",
+      "where": "What's changing: External-Familiar",
       "type": "behaviour",
-      "claim": "External-Unfamiliar covers organisations not on the allow list and the allow-all-external-domains scenario, alongside the familiar exceptions already described.",
+      "claim": "B2B direct connect alone does not make users familiar outside shared channels when their organisation is absent from the allow list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
-      "quote": "Outside of your organization and your organization has allowed communication from all external domains. ... From an organization that is not part of your organization's allow list.",
+      "quote": "If you have B2B direct connect with an organization for Shared Channels but they're not part of your organization's allow list, you will see them as External-Unfamiliar outside of Shared Channels.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing: External-Unfamiliar; Scope",
+      "where": "What's changing: External-Unfamiliar; Why it matters",
       "type": "behaviour",
-      "claim": "Unmanaged personal accounts are an External-Unfamiliar category.",
+      "claim": "Users from an organisation absent from the allow list can show as External-Unfamiliar.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
-      "quote": "An unmanaged account (For example, a personal account).",
+      "quote": "From an organization that is not part of your organization's allow list.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing: External-Unfamiliar; Scope",
+      "where": "What's changing: External-Unfamiliar; Why it matters; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Phone numbers absent from contacts are an External-Unfamiliar category.",
+      "claim": "Allowing communication with all external domains is a documented condition for the External-Unfamiliar badge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
-      "quote": "A phone number that’s not in your contacts",
+      "quote": "Outside of your organization and your organization has allowed communication from all external domains.",
       "severity": null,
       "fix": null
     },
@@ -182,7 +182,29 @@
       "n": 15,
       "where": "What's changing: External-Unfamiliar; Scope",
       "type": "behaviour",
-      "claim": "Email-based users not on Teams are an External-Unfamiliar category.",
+      "claim": "Unmanaged personal accounts show as External-Unfamiliar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
+      "quote": "An unmanaged account (For example, a personal account).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: External-Unfamiliar; Scope",
+      "type": "behaviour",
+      "claim": "Phone numbers absent from contacts show as External-Unfamiliar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
+      "quote": "A phone number that’s not in your contacts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: External-Unfamiliar; Scope",
+      "type": "behaviour",
+      "claim": "Email-based users who are not on Teams show as External-Unfamiliar.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
       "quote": "An email-based user not on Teams",
@@ -190,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 18,
       "where": "What's changing: Guest; Scope",
       "type": "behaviour",
-      "claim": "The Guest badge identifies a Microsoft Entra B2B guest in the organisation.",
+      "claim": "The Guest badge identifies a Microsoft Entra B2B guest added to the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
       "quote": "When the person is added as a Microsoft Entra B2B guest in your organization.",
@@ -201,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing: Unverified; Scope; Governance guidance",
+      "n": 19,
+      "where": "What's changing: Unverified; Why it matters; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "An anonymous meeting joiner who neither signs in nor verifies an email address shows as Unverified.",
+      "claim": "The Unverified badge identifies someone joining a meeting anonymously without signing in or verifying an email address.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
       "quote": "Someone who joins a meeting anonymously without signing in or verifying their email address.",
@@ -212,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing: Email Verified; Why it matters; Scope",
+      "n": 20,
+      "where": "What's changing: Email Verified; Why it matters; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "Email Verified identifies an external meeting participant who verified an email address, for example by one-time passcode, before joining.",
+      "claim": "Email Verified identifies an external meeting participant who verified an email address, for example through a one-time passcode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
       "quote": "An external participant verifies their email address (for example, via a one-time passcode) before joining a meeting.",
@@ -223,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 21,
       "where": "What's changing: Group indicator",
       "type": "behaviour",
       "claim": "Group and meeting chats show a group indicator when they contain External-Familiar, External-Unfamiliar, Unverified or Email Verified participants.",
@@ -234,8 +256,8 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; summary; Risk assessment; Scope",
+      "n": 22,
+      "where": "summary; What's changing; Risk assessment: Security & identity; Scope",
       "type": "default",
       "claim": "MTO users have no label by default unless an administrator sets one.",
       "status": "supported",
@@ -245,18 +267,18 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Risk assessment; Governance guidance; rationale: impact",
+      "n": 23,
+      "where": "What's changing; Risk assessment; Governance guidance: At rollout; rationale: impact",
       "type": "behaviour",
-      "claim": "An alert banner at the compose box reminds writers about external participants in a chat, meeting or channel.",
+      "claim": "An alert banner by the compose box reminds users of external participants in chats, meetings and channels while writing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
-      "quote": "Teams introduces an alert banner with the message compose box in any chat, meeting, or channel that includes external participants.",
+      "quote": "Teams introduces an alert banner with the message compose box in any chat, meeting, or channel that includes external participants. This banner acts as an extra safeguard, surfacing at the moment you’re writing a message to remind you of your audience.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -267,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -278,7 +300,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 26,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is February CY2026.",
@@ -289,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 27,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), not GCC, GCC High or DoD.",
+      "claim": "The roadmap lists only Worldwide (Standard Multi-Tenant), not GCC, GCC High or DoD.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -300,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 28,
       "where": "front matter: platforms; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap platforms are Android, Desktop, iOS and Mac, with no web platform listed.",
+      "claim": "The roadmap lists Android, Desktop, iOS and Mac, without listing the web client.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\"]",
@@ -311,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 29,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -322,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "front matter: defaultState; Why it matters",
+      "n": 30,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
       "type": "default",
-      "claim": "The badges are displayed on interaction without an administrator enabling the feature.",
+      "claim": "The indicators appear for their intended users without administrators enabling them.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
       "quote": "Whenever you interact with someone from outside your organization, Teams displays one of several Trust Indicator badges or icons next to their name.",
@@ -333,21 +355,21 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[0]; summary; Risk assessment; Governance controls; Open questions",
+      "n": 31,
+      "where": "controls[0].ui; controls[0].api; summary; Risk assessment; Governance controls; Open questions",
       "type": "absence",
-      "claim": "No admin UI or automation to hide Trust Indicator badges or their compose-box banner is documented.",
+      "claim": "No administrator setting to hide Trust Indicator badges or their compose-box banner is documented as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Trust Indicators disable hide badges compose banner policy PowerShell setting. Opened trust-indicators, settings-policies-reference (no indicator/badge/compose-box matches), and Set-CsTeamsAcsFederationConfiguration (its hide-banner parameter concerns limited call features).",
+      "quote": "Searched: Teams Trust Indicators disable hide badges compose banner policy PowerShell administrator default enabled; \"Teams\" \"Trust Indicators\" \"disable\". Opened trust-indicators, settings-policies-reference, Set-CsTenantFederationConfiguration and Set-CsTeamsAcsFederationConfiguration.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[1].note; Why it matters",
+      "n": 32,
+      "where": "Why it matters; controls[1].note; Governance controls",
       "type": "default",
-      "claim": "Teams external access defaults to Allow all external domains.",
+      "claim": "Teams defaults to Allow all external domains.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
       "quote": "Allow all external domains: The default setting in Teams",
@@ -355,8 +377,19 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[1].note; Why it matters; Governance guidance; Governance controls",
+      "n": 33,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The unfamiliar tooltip for an organisation absent from the trusted list says it has not yet been added to the organisation's trusted list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
+      "quote": "This person’s org hasn't yet been added to your org's trusted list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters; controls[1].note; Governance guidance: Before rollout; Governance controls",
       "type": "applicability",
       "claim": "For users inheriting organisation settings, the organisation allow list restricts external access to the listed domains.",
       "status": "supported",
@@ -366,20 +399,20 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[1].note; Why it matters; Governance guidance; Governance controls",
+      "n": 35,
+      "where": "Why it matters; controls[1].note; Governance guidance: Before rollout; Governance controls",
       "type": "applicability",
-      "claim": "Custom domain policies take precedence over organisation settings; users without a custom policy inherit organisation settings.",
+      "claim": "A custom domain policy takes precedence over organisation domain settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
-      "quote": "Custom policy assigned to user: The value for Allow or block external domains setting in the custom policy takes precedence over organization settings. No custom policy assigned: The user inherits the organization settings",
+      "quote": "Custom policy assigned to user: The value for Allow or block external domains setting in the custom policy takes precedence over organization settings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Why it matters; Governance guidance; Governance controls",
-      "type": "behaviour",
+      "n": 36,
+      "where": "Why it matters; Governance guidance: Before rollout; Governance controls",
+      "type": "applicability",
       "claim": "People from blocked domains can still join meetings anonymously when anonymous access is allowed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
@@ -388,32 +421,87 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "The unfamiliar tooltip for an unlisted organisation says its organisation has not yet been added to the trusted list.",
+      "n": 37,
+      "where": "front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The badges are a Teams capability under the product's existing licence, which can be part of qualifying Microsoft 365 offerings or a standalone SKU.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
-      "quote": "This person’s org hasn't yet been added to your org's trusted list.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[1].ui; Governance guidance: Before rollout",
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "The Trust Indicators page names no licence or add-on specific to the badges.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Trust Indicators licensing license add-on price meter charge; \"Teams\" \"Trust Indicators\" \"license\". Read trust-indicators in full, the Teams service description and Teams add-on licensing search excerpts; no badge-specific licence was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft documents no badge-specific meter or charge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Trust Indicators licensing license add-on price meter charge. Opened trust-indicators and the Teams service description; reviewed Teams add-on licensing and Teams interoperability pricing search excerpts. No Trust Indicator meter or price was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope: Roles",
+      "type": "absence",
+      "claim": "The Trust Indicators page names no administrator role for the badges.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Trust Indicators disable hide badges compose banner policy PowerShell administrator default enabled. Read trust-indicators in full and searched the Teams settings and policies reference for Trust Indicator, Familiar and compose-box terms; no badge administrator role was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].note; Scope: Roles; Risk assessment; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "Only MTO owners can manage the MTO user labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/manage-multitenant-org-settings",
+      "quote": "Only MTO owners can manage the MTO user labels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The documented MTO label procedure signs in to the Microsoft 365 admin center as a global administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/manage-multitenant-org-settings",
+      "quote": "To manage MTO user labels for tenants in your MTO: 1. Sign in to the Microsoft 365 admin center as a global administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls",
       "type": "admin-path",
-      "claim": "The Teams admin center route to adding allowed domains is Users > External access > Teams and Skype for Business users in external organizations > Allow only specific external domains > Add external domains.",
+      "claim": "The trusted-domain control is in Teams admin center at Users > External access > Teams and Skype for Business users in external organizations > Allow only specific external domains > Add external domains.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
       "quote": "In the Teams admin center, go to Users > External access. Next to Teams and Skype for Business users in external organizations, choose Allow only specific external domains. Select Add external domains.",
-      "severity": null,
-      "fix": null
+      "severity": "minor",
+      "fix": "Retain the cited path, but add: 'Microsoft's attack-surface guide instead names the dropdown Choose which external domains your users have access to and the button Allow domains.' Cite https://learn.microsoft.com/defender-office-365/step-by-step-guides/reducing-attack-surface-in-microsoft-teams#limit-domains-for-external-access, whose search excerpt gives those alternative labels."
     },
     {
-      "n": 36,
-      "where": "controls[1].api",
+      "n": 44,
+      "where": "controls[1].api; Governance controls",
       "type": "command",
-      "claim": "Set-CsTenantFederationConfiguration -AllowedDomainsAsAList @{Add=$list} adds domains to the organisation allow list.",
+      "claim": "Set-CsTenantFederationConfiguration -AllowedDomainsAsAList @{Add=$list} adds domains to the existing allowed-domains list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
       "quote": "Set-CsTenantFederationConfiguration -AllowedDomainsAsAList @{Add=$list}\nExample 8 shows how you can add domains to the existing Allowed Domains using a List object.",
@@ -421,8 +509,41 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Governance controls",
+      "n": 45,
+      "where": "controls[2].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The MTO tenant-label control is in Microsoft 365 admin center at Settings > Org settings > Organization profile > Multitenant collaboration > Manage settings > Tenant label > Edit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/manage-multitenant-org-settings",
+      "quote": "Expand Settings and select Org settings. On the Organization profile tab, select Multitenant collaboration. Select Manage settings. Select Edit under Tenant label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].api; Governance controls",
+      "type": "absence",
+      "claim": "No API or automation for configuring the displayed MTO tenant label is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: multitenant organization Tenant label Microsoft Graph PowerShell manage MTO user labels; \"MTO\" \"label\" \"Graph\" \"tenant\". Opened manage-multitenant-org-settings and Graph beta multiTenantOrganizationMember; neither documents a displayed Teams tenant-label property or operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "MTO tenant-label choices are No label, the multitenant organisation name for all tenants, or a custom label per tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/manage-multitenant-org-settings",
+      "quote": "No label. Use the multitenant organization name for all tenants. Custom (assign a label for each tenant, which can't be blank).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls: paragraph after table",
       "type": "applicability",
       "claim": "AllowFederatedUsers must be True for the AllowedDomains list to take effect.",
       "status": "supported",
@@ -432,118 +553,30 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[2].ui; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "The MTO label is edited in Microsoft 365 admin center under Settings > Org settings > Organization profile > Multitenant collaboration > Manage settings > Tenant label > Edit.",
+      "n": 49,
+      "where": "Governance controls: paragraph after table; Open questions",
+      "type": "absence",
+      "claim": "The Trust Indicators page does not state whether per-user granular external-domain policies also determine External-Familiar labels.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/manage-multitenant-org-settings",
-      "quote": "Expand Settings and select Org settings. On the Organization profile tab, select Multitenant collaboration. Select Manage settings. Select Edit under Tenant label.",
+      "source": null,
+      "quote": "Searched: Teams Trust Indicators External-Familiar per-user external access policy granular domains. Read trust-indicators and the granular-domain section of trusted-organizations-external-meetings-chat; neither explicitly maps per-user policies to External-Familiar.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[2].note; Risk assessment; Scope; Governance controls",
-      "type": "role",
-      "claim": "Only MTO owners can manage MTO user labels.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/manage-multitenant-org-settings",
-      "quote": "Only MTO owners can manage the MTO user labels.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[2].note",
+      "n": 50,
+      "where": "What's changing; rationale: risk",
       "type": "behaviour",
-      "claim": "MTO label choices are No label, the multitenant organisation name for all tenants, or a custom label per tenant.",
+      "claim": "Microsoft describes the indicators as helping users recognise outsiders and avoid oversharing sensitive information.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/manage-multitenant-org-settings",
-      "quote": "No label. Use the multitenant organization name for all tenants. Custom (assign a label for each tenant, which can't be blank).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "The published procedure for managing MTO labels signs in as a global administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/manage-multitenant-org-settings",
-      "quote": "Sign in to the Microsoft 365 admin center as a global administrator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[2].api",
-      "type": "absence",
-      "claim": "Automation for choosing MTO user labels is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: multitenant organization tenant label Microsoft Graph PowerShell displayName custom label; \"MTO\" \"tenant label\" \"Graph\"; \"tenant label\" \"PowerShell\" Teams multitenant. Opened manage-multitenant-org-settings and Graph beta multiTenantOrganization/member: no label-setting property.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The badges are an included Teams client feature under the product's qualifying Microsoft 365 or standalone Teams licensing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "The Trust Indicators page names no licence or add-on for the badges.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Teams trust indicators licensing pricing meter add-on. Read trust-indicators in full and Teams service description; the Trust Indicators page contains badge categories and banner behaviour, without licensing prerequisites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft documents no badge-specific meter, charge or add-on.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Teams trust indicators licensing pricing meter add-on; Teams \"trust indicators\" \"meter\". Read trust-indicators, Teams service description and Teams add-on licensing search excerpts; no badge-specific meter, price or add-on found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Scope: Roles",
-      "type": "absence",
-      "claim": "The Trust Indicators page names no administrator role.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Trust Indicators External-Familiar per-user external access policy granular domains default automatic admin role. Read trust-indicators in full: it mentions an admin setting the MTO label but specifies no administrator role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The Trust Indicators page does not state whether per-user policy domain allowances determine familiarity and points to organisation-level external access settings.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Trust Indicators External-Familiar per-user external access policy granular domains default automatic admin role. Read trust-indicators and granular-domain policy documentation: the indicator page links organization-settings and does not specify per-user policy effects.",
+      "source": "https://learn.microsoft.com/microsoftteams/trust-indicators",
+      "quote": "They're designed to help you immediately tell if someone in Teams is external to your organization, a guest in your organization, or an anonymous meeting participant, so you can avoid oversharing sensitive information with the wrong audience.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-03T02:09:56.669Z",
+    "at": "2026-12-17T03:44:40.944Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -635,6 +668,12 @@
       "date": "2026-12-02",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-03",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

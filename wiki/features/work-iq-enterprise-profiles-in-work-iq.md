@@ -118,19 +118,23 @@ changes:
     note: "Corrected: action is now Review, as no source says existing behaviour changes; the spending-policy checklist step now covers limits for users already in a Work IQ API policy; target date updated to January CY2027 to match the roadmap."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 65 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-17"
+    note: "Corrected: Scope no longer lists admin consent for WorkIQ.Read or WorkIQ.Act as a prerequisite for the people paths; the spending-policy prerequisite now applies to direct Work IQ API callers; the Copilot Studio write-operations note is marked as prerelease documentation."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-17"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 64
-  unconfirmed: 1
+  claims: 72
+  confirmed: 72
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "36665645850d94266fb9830d308fd4ab"
+  attempts: 0
+  hash: "afb00852432dfa9f355e13da7c1eaded"
 ---
 
 ## What's changing
@@ -158,7 +162,7 @@ Microsoft has not stated what happens on arrival. Plan on the basis that agents 
 - Work IQ MCP authenticates with Microsoft Entra ID and runs with the signed-in user's permissions. WorkIQ.Read and WorkIQ.Act require administrator consent; other Work IQ operations can use different permissions, including WorkIQAgent.Ask.
 
 **Autonomy & actions**
-- The new paths are reads. The Work IQ MCP default policy blocks mutation operations, which does not apply to reads; its documented guardrails include bounding collection reads to reduce large-scale data extraction risk. The [Copilot Studio Work IQ page](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq#work-iq-key-features) separately says write operations are on by default, subject to organisational permissions and policies.
+- The new paths are reads. The Work IQ MCP default policy blocks mutation operations, which does not apply to reads; its documented guardrails include bounding collection reads to reduce large-scale data extraction risk. The prerelease [Copilot Studio Work IQ documentation](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq#work-iq-key-features) separately says write operations are on by default, subject to organisational permissions and policies.
 
 **Change & support**
 - Agents that start using the new paths may give answers drawn from profile fields users did not expect, such as skills or HR attributes. Expect questions about why an agent knows a detail and how to correct it.
@@ -175,7 +179,7 @@ Microsoft has not stated what happens on arrival. Plan on the basis that agents 
 
 - **Who:** users of agents, apps and coding assistants connected to Work IQ MCP; the profiles reached are those of enterprise users in the tenant that the signed-in user can see.
 - **Cloud and platform:** Worldwide (Standard Multi-Tenant), Web, as the roadmap record lists them.
-- **Prerequisites:** Work IQ enabled in the tenant (the Work IQ service principal, created automatically on first use), an app with admin consent for WorkIQ.Read or WorkIQ.Act, and users covered by a spending policy that includes Work IQ API.
+- **Prerequisites:** Work IQ enabled in the tenant (the Work IQ service principal, created automatically on first use) and, for direct Work IQ API callers, users covered by a spending policy that includes Work IQ API.
 - **Roles:** Global Administrator for the one-time Work IQ setup; the Work IQ MCP policy page asks for an account with permission to manage tenant-level Work IQ or Copilot settings and names no specific role.
 - **Rollout:** In development, targeted for January CY2027.
 
@@ -224,13 +228,4 @@ Spending policies govern credits, not data: to stop a group's direct Work IQ API
 risk: Medium. Agents can look up any colleague's full profile by email or object ID; access is limited to what the signed-in user may see, but Microsoft has not documented a UI setting or API operation specifically for blocking these three new people paths.
 cost: Variable. Work IQ API usage, including the remote MCP server, is billed in Copilot Credits through usage-based billing; Microsoft publishes a general Work IQ Tool API rate of 0.1 Copilot Credits per API call, but no billing documentation specific to the people paths.
 impact: Medium. Makers and users of agents and coding assistants connected to Work IQ MCP notice richer people answers; other users see no change.
--->
-
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Scope: Prerequisites / role: Using the new people paths requires an app with administrator consent for WorkIQ.Read or WorkIQ.Act. | Found: Searched: Work IQ people WorkIQ.Read permissions; Work IQ fetch WorkIQ.Read; Work IQ MCP quickstart required delegated permissions entity tools. Read permissions reference, MCP overview and tool reference; none assigns required scopes to these new people paths. | Fix: Remove 'an app with admin consent for WorkIQ.Read or WorkIQ.Act' from Scope prerequisites. Retain the general, documented statements about administrator consent in Security & identity and Governance controls; do not present them as confirmed prerequisites for the three new paths.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / default: The separate Copilot Studio Work IQ page says write operations are on by default, subject to organizational permissions and policies. | Found: [This article is prerelease documentation and is subject to change.] ... Write operations are on by default, subject to those permissions and policies. | Fix: Replace the final sentence of Autonomy & actions with: 'The prerelease Copilot Studio Work IQ documentation separately says write operations are on by default, subject to organisational permissions and policies.' Keep its existing link. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
-- [supported, minor] Scope: Prerequisites / licensing: Users need coverage under a spending policy that includes Work IQ API. | Found: Set up usage-based billing for Copilot Credits and assign the migration users to a spending policy that includes Work IQ API. | Fix: Narrow the final Scope prerequisite to 'for direct Work IQ API callers, users covered by a spending policy that includes Work IQ API.' The already cited https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq separately states 'A separate spending policy isn't required for Work IQ.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/migrate-retrieval-api
 -->

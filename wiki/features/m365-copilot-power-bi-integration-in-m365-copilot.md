@@ -118,15 +118,17 @@ changes:
     note: "Corrected availability: Power BI data answering in Copilot Chat is generally available. Metadata sharing needs a second cross-geography toggle when geographies differ and in sovereign clouds. Row 3 path now includes Copilot and AI."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 98 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-13"
+  status: "verified-with-gaps"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 98
+  claims: 94
+  confirmed: 94
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -224,4 +226,10 @@ Microsoft's pages name the Microsoft 365 setting three ways: **Fabric data in Mi
 risk: Medium. On by default, but Copilot queries Power BI with each user's own permissions, row-level security and sensitivity labels, so exposure follows how well Power BI access is already set.
 cost: Medium. Needs a Microsoft 365 Copilot Premium licence, and each question runs a query that consumes the hosting Premium or Fabric capacity as interactive usage.
 impact: Medium. Microsoft 365 Copilot licence holders who can open Power BI reports notice it, along with the owners of busy semantic models and capacities.
+-->
+
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].note; controls[2].note; Scope: Roles / role: Fabric administrators manage the Fabric metadata-sharing and cross-geography processing controls. | Found: Control data processing across geographies. | The applicable metadata-sharing and processing settings. | Fabric administrators. | Fix: Add https://learn.microsoft.com/fabric/iq/connectors/governance to sources; it explicitly identifies Fabric administrators as managers of the metadata-sharing and processing settings. | Source: https://learn.microsoft.com/fabric/iq/connectors/governance
 -->

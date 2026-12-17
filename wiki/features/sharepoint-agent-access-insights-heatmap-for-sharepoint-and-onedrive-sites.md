@@ -118,15 +118,17 @@ changes:
     note: "Corrected after the independent check: noted that the Start-SPOM365AgentAccessInsightsReport reference still says its feature is rolling out soon, and added the rollout window and licence statement from Microsoft's notice MC1577171."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 105 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-17"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 105
-  confirmed: 105
+  claims: 95
+  confirmed: 95
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -244,9 +246,9 @@ cost: Medium. Learn lists a Microsoft Agent 365 or Microsoft 365 E7 licence as a
 impact: Low. Learn lists the SharePoint Administrator or AI Administrator role as the prerequisite, so admins are the people who see the heatmap; end users are affected only if an admin applies a site restriction.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls table / command: Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables restricted content discovery. | Found: Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true | Fix: Keep the call. Add: 'The Set-SPOSite reference lists a narrower set of valid parameters for group-connected sites that omits RestrictContentOrgWideSearch, although the restricted content discovery guide documents this command.' Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
-- [supported, minor] controls[2].api; Governance controls table / command: Set-SPOSite -Identity <siteurl> -RestrictedAccessControl $true enables site access restriction. | Found: Enable site access restriction: Set-SPOSite -Identity <siteurl> -RestrictedAccessControl $true | Fix: Keep the call. Add: 'The Set-SPOSite reference lists narrower valid-parameter sets for OneDrive and group-connected sites that omit RestrictedAccessControl, although the restricted access control guide documents the command and includes these site types.' Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps. | Source: https://learn.microsoft.com/sharepoint/restricted-access-control
+- [supported, minor] controls[1].api; Governance controls table / command: Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables restricted content discovery. | Found: Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true | Fix: Keep the call. Add this qualification and source: 'The Set-SPOSite reference lists a narrower set of valid parameters for group-connected sites that omits RestrictContentOrgWideSearch, although the restricted content discovery guide documents this command.' Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] controls[2].api; Governance controls table / command: Set-SPOSite -Identity <siteurl> -RestrictedAccessControl $true enables site access restriction. | Found: Enable site access restriction Set-SPOSite -Identity <siteurl> -RestrictedAccessControl $true | Fix: Keep the call. Add this qualification and source: 'The Set-SPOSite reference lists narrower valid-parameter sets for OneDrive and group-connected sites that omit RestrictedAccessControl, although the restricted access control guide documents the command and includes these site types.' Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps. | Source: https://learn.microsoft.com/sharepoint/restricted-access-control
 -->

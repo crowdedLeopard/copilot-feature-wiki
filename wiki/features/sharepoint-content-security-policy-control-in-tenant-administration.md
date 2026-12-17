@@ -101,15 +101,17 @@ changes:
     note: "Corrected the summary, which said CSP already blocks untrusted scripts; Microsoft's CSP page still describes reporting mode despite enforcement scheduled for 2026."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-03"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
   contradicted: 0
   attempts: 0

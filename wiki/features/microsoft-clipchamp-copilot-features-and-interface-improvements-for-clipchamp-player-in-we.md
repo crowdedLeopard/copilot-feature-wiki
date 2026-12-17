@@ -85,15 +85,17 @@ changes:
     note: "Corrected licensing: Copilot in the Clipchamp player requires a Microsoft 365 Copilot licence (an add-on) and the Microsoft 365 Copilot for SharePoint service plan; only requirements specific to the planned enhancements remain unpublished."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-02"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0

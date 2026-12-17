@@ -108,15 +108,17 @@ changes:
     note: "New briefing for the Worldwide roadmap item on private channels moving to group compliance, with retention, channel policy and migration status controls."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-17"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -219,10 +221,10 @@ cost: Low. Private channels are listed in the Teams Business and Enterprise plan
 impact: Medium. Compliance, eDiscovery and Teams admins carry the work; channel owners notice the higher channel and member limits and channel meetings.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / record: Separate roadmap item 500381 covers the same enhancements for GCC, GCC High and DoD. | Found: "id": 500381; "title": "Microsoft Teams: Private channels increased limits and transition to group compliance"; "clouds": ["GCC", "GCC High", "DoD"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=500381 to sources for the government-cloud facts, including the April CY2026 target and Web platform.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Purview route reaches the Teams channel message retention-policy team selector. | Found: For the Assign admin units page, keep the default of Full directory. ... For the Choose the type of retention policy to create page, select Adaptive or Static | Fix: Use 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams channel message > Choose'. The omitted steps are wizard-page headings, not missing branching choices. | Source: https://learn.microsoft.com/purview/create-retention-policies
-- [supported, minor] Risk assessment: Change & support / behaviour: The Content search reference still says private-channel content is stored in users' mailboxes. | Found: Content from private channels is stored in each user's mailbox, not the team mailbox. | Fix: Replace the Content search clause with: 'The legacy Content search reference, whose guidance now applies only to Microsoft 365 operated by 21Vianet (China), says private channel content is stored in each user's mailbox.' Its warning explicitly limits that page's applicability. | Source: https://learn.microsoft.com/purview/ediscovery-content-search-reference
+- [supported, minor] What's changing; Scope: Clouds / record: Separate roadmap item 500381 covers these enhancements for GCC, GCC High and DoD. | Found: "id": 500381; "title": "Microsoft Teams: Private channels increased limits and transition to group compliance"; "clouds": ["GCC", "GCC High", "DoD"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=500381 to sources for the government-cloud facts, including the April CY2026 target and Web platform.
+- [supported, minor] Risk assessment: Change & support / behaviour: The Content search reference says private-channel content is stored in each user's mailbox. | Found: The guidance in this article only applies to organizations hosted in Microsoft 365 operated by 21Vianet (China). ... Content from private channels is stored in each user's mailbox, not the team mailbox. | Fix: Replace the Content search clause with: 'The legacy Content search reference, whose guidance now applies only to Microsoft 365 operated by 21Vianet (China), says private channel content is stored in each user's mailbox.' | Source: https://learn.microsoft.com/purview/ediscovery-content-search-reference
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Purview route reaches the team selector for a static Teams channel message retention policy. | Found: For the Assign admin units page, keep the default of Full directory. ... For the Choose the type of retention policy to create page, select Adaptive or Static | Fix: Use 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams channel message > Choose'. The omitted steps are wizard-page headings, not missing branching choices. | Source: https://learn.microsoft.com/purview/create-retention-policies
 -->

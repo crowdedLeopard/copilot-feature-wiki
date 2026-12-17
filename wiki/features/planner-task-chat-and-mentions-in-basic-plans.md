@@ -49,6 +49,9 @@ sources:
   - title: "Revert Planner back to previous version"
     url: "https://learn.microsoft.com/answers/a/12781571"
     kind: "learn"
+  - title: "Comment on tasks in Microsoft Planner"
+    url: "https://support.microsoft.com/planner/comment-on-tasks-in-microsoft-planner"
+    kind: "docs"
 videos: []
 related: ["planner-task-details-side-pane-experience","planner-task-history","microsoft-purview-compliance-portal-data-lifecycle-management-apply-a-retention-policy-to","ediscovery"]
 controls:
@@ -70,7 +73,7 @@ controls:
     note: "Blocking the Teams app removes access to Planner in Teams. The PowerShell article covers basic plans in Teams and on the web, and all plans in other Planner endpoints, including mobile and connectors; premium plans have separate guidance."
 confidence: "medium"
 created: "2026-12-11"
-updated: "2026-12-11"
+updated: "2026-12-17"
 roadmapModified: "2026-04-23T23:15:05"
 changes:
   - date: "2026-12-11"
@@ -87,19 +90,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-17"
+    note: "Corrected: removed the open question on existing task comments, since Microsoft documents that legacy comments stay reachable through a link to Outlook; added the Planner task chat support page to sources."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-17"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 60
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "2e898ce142617126bec12985ac75f6dc"
+  contradicted: 0
+  attempts: 0
+  hash: "4725c4ee964db33be47915196e618866"
 ---
 
 ## What's changing
@@ -183,7 +190,6 @@ Microsoft Learn documents no setting that turns task chat off on its own at the 
 ## Open questions
 
 - Where are task chat messages stored, and does Microsoft Purview eDiscovery cover them as it covers Planner comments in plans shared with groups? Watch the Planner Purview page.
-- What happens to comments already posted on basic-plan tasks? Watch Message center.
 - Will Microsoft add an admin setting to turn task chat off or limit it, for example a Set-PlannerConfiguration parameter? Watch the Planner admin documentation.
 - When will the plannerTaskChatMessage API in Microsoft Graph move from beta to v1.0?
 
@@ -191,12 +197,4 @@ Microsoft Learn documents no setting that turns task chat off on its own at the 
 risk: Medium. Task chat adds a new place for work conversation, and Microsoft's Planner eDiscovery page names tasks, comments and attachments but not task chat messages, so compliance coverage needs confirming.
 cost: None. Microsoft's Planner service description lists task chat with @mentions as included with Planner in Microsoft 365, Planner Plan 1, Planner and Project Plan 3 and Microsoft 365 Copilot.
 impact: Medium. People who work in shared Planner plans on the web and in Teams see a chat on each task and can be notified through @mentions.
--->
-
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: existing comments; Governance guidance: At rollout / absence: What happens to comments already posted on basic-plan tasks remains an unanswered Microsoft documentation question. | Found: If a task already has legacy task comments, you’ll see a link to open the comment thread in Outlook. New messages are added only through task chat. Existing threads remain accessible so you don’t lose past context. | Fix: Remove the Open questions bullet 'What happens to comments already posted on basic-plan tasks? Watch Message center.' Microsoft documents that legacy comments remain accessible through an Outlook link at https://support.microsoft.com/planner/comment-on-tasks-in-microsoft-planner. The tenant pilot recommendation can remain as advice. | Source: https://support.microsoft.com/planner/comment-on-tasks-in-microsoft-planner
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Risk assessment: Data exposure; rationale: impact / behaviour: Task chat provides a conversation thread attached to each task. | Found: Each task has a single chat thread. | Fix: Add https://support.microsoft.com/planner/comment-on-tasks-in-microsoft-planner, titled 'Comment on tasks in Microsoft Planner', to sources for the per-task chat behaviour. | Source: https://support.microsoft.com/planner/comment-on-tasks-in-microsoft-planner
 -->

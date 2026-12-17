@@ -140,14 +140,16 @@ changes:
     note: "Corrected: documented Graph automation for Custom Bypass rules, the content-policy rule path, fuller admin paths, preview status of URL filtering and traffic logs, and device prerequisites by client; removed two checklist items with no matching control."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 93
+  claims: 97
+  confirmed: 96
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -235,10 +237,11 @@ Acquisition and enforcement are separate decisions. Acquisition rules decide whi
 - Microsoft says content filtering is subject to rate limiting based on usage, but publishes no thresholds. At what volume does traffic start to be blocked?
 - Custom Private Access profiles are capped at 10 during preview. What is the limit at general availability?
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: How policy is applied; Why it matters; controls[7].note / applicability: The baseline profile applies without being linked to a Conditional Access policy. | Found: The baseline security profile applies to all traffic even without linking it to a Conditional Access policy. | Fix: Add https://learn.microsoft.com/entra/global-secure-access/concept-internet-access to sources for the explicit statement that the baseline needs no Conditional Access link for all traffic. Also add https://learn.microsoft.com/graph/api/resources/networkaccess-filteringprofile?view=graph-rest-beta for the policies relationship described in controls[5].note. These are the supporting pages read in this check that are missing from sources. | Source: https://learn.microsoft.com/entra/global-secure-access/concept-internet-access
-- [supported, minor] controls[5].ui; Governance controls table / admin-path: Security profiles grouping policies are created at Global Secure Access > Secure > Security profiles > Create profile. | Found: Select Create profile. Enter a name and description for the policy and select Next. Select Link a policy and then select Existing policy. | Fix: The path reaches the correct creation wizard but stops before its documented policy-linking control. Extend controls[5].ui.path and the corresponding rendered table path to 'Global Secure Access > Secure > Security profiles > Create profile > Link a policy > Existing policy'. | Source: https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering
-- [contradicted, minor] What to check: first bullet / consistency: Every forwarding-profile enablement control the checklist asks readers to review has a controls-table row. | Found: Check which traffic forwarding profiles are enabled, and whether the Microsoft traffic profile is enabled alongside Internet access. Whether the Internet Access traffic forwarding profile forwards traffic | Fix: Replace the first What to check bullet with 'Check whether the Internet Access traffic forwarding profile is enabled.' The current table has an enablement row for Internet Access, not for the Microsoft traffic profile or other traffic profiles; do not add a row as part of this correction.
+- [supported, minor] Risks and limits: second bullet / behaviour: DNS over HTTPS must be disabled for traffic to be tunneled. | Found: You must disable Domain Name System (DNS) over HTTPS (Secure DNS) to tunnel network traffic. | Fix: Replace the DNS clause with 'On Windows, disable secure DNS so the client can acquire traffic; on macOS, the client bypasses secure DNS and Microsoft says it need not be disabled in the browser or macOS.' The platform-specific qualification is at https://learn.microsoft.com/entra/global-secure-access/reference-current-known-limitations#global-secure-access-client-limitations, which differs from the general prerequisite in the cited filtering guide. | Source: https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering
+- [supported, minor] controls[5].ui / admin-path: The security-profile grouping control is reached through Global Secure Access > Secure > Security profiles > Create profile. | Found: Browse to Global Secure Access > Secure > Security profiles. Select Create profile. Enter a name and description for the policy and select Next. Select Link a policy and then select Existing policy. | Fix: Extend controls[5].ui.path and its rendered table path to 'Global Secure Access > Secure > Security profiles > Create profile > Link a policy > Existing policy'. The existing path reaches the correct wizard but stops before its policy-linking control. | Source: https://learn.microsoft.com/entra/global-secure-access/how-to-configure-web-content-filtering
+- [supported, minor] controls[5].note / command: The security profile's policies collection holds policy links. | Found: policies | microsoft.graph.networkaccess.policyLink collection | The collection of policies that are linked to this filtering profile. | Fix: Add these supporting URLs to sources: https://learn.microsoft.com/graph/api/resources/networkaccess-filteringprofile?view=graph-rest-beta for the policyLink collection; https://learn.microsoft.com/entra/global-secure-access/concept-internet-access for the baseline applying without a Conditional Access link; and https://learn.microsoft.com/entra/global-secure-access/reference-current-known-limitations for the platform-specific secure-DNS qualification. | Source: https://learn.microsoft.com/graph/api/resources/networkaccess-filteringprofile?view=graph-rest-beta
+- [contradicted, minor] What to check: first bullet / consistency: The checklist's request to review all profile enablement, including the Microsoft profile, is covered by the controls table. | Found: Check which traffic forwarding profiles are enabled, and whether the Microsoft traffic profile is enabled alongside Internet access. Whether the Internet Access traffic forwarding profile forwards traffic | Fix: Replace the first What to check bullet with 'Check whether the Internet Access traffic forwarding profile is enabled.' The table has an enablement row for Internet Access, not for the Microsoft traffic profile or other traffic profiles; do not add a row.
 -->

@@ -105,19 +105,23 @@ changes:
     note: "Roadmap target moved from January to February CY2027; re-checked the events policy chat setting, retention and licensing against Microsoft Learn, and rebased licensing on the Teams events licensing overview."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 65 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-17"
+    note: "Removed the unsupported statement that the target moved from January CY2027. The roadmap target is February CY2027; disregard the earlier note that it moved."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-17"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
+  claims: 64
   confirmed: 64
-  unconfirmed: 1
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "b73e10f60589f5accfc6e23fef08287c"
+  attempts: 0
+  hash: "f48c5f6597f94eed7241912943a3690e"
 ---
 
 ## What's changing
@@ -128,7 +132,7 @@ Microsoft Learn describes this chat for the commercial service on [Manage chat f
 
 The chat is limited by design: attendees can send up to 200 characters of text and emojis, can't use @ to mention others, reply or react, and see only the last 200 messages, and messages may arrive with 15-30 seconds of latency. Attendee chat is supported in events with up to 20,000 attendees, and isn't available in the new event if an event restarts.
 
-The roadmap item is In development, with a target of February CY2027 (moved from January CY2027), release phase General Availability, on Android, Desktop, iOS, Mac and Web. No Message center post was supplied for this item. Microsoft has not stated the arrival default for the government-cloud release. Manage chat for Teams events gives Optimized as the default for the chat setting; the [Set-CsTeamsEventsPolicy](https://learn.microsoft.com/powershell/module/teams/set-csteamseventspolicy) reference instead lists None as the default value for TownhallChatExperience.
+The roadmap item is In development, with a target of February CY2027, release phase General Availability, on Android, Desktop, iOS, Mac and Web. No Message center post was supplied for this item. Microsoft has not stated the arrival default for the government-cloud release. Manage chat for Teams events gives Optimized as the default for the chat setting; the [Set-CsTeamsEventsPolicy](https://learn.microsoft.com/powershell/module/teams/set-csteamseventspolicy) reference instead lists None as the default value for TownhallChatExperience.
 
 ## Why it matters
 
@@ -209,10 +213,4 @@ The events policy is a user-level policy, so the chat setting follows the organi
 risk: Medium. Under the Optimized default given on Manage chat for Teams events, organisers can open a chat to every attendee; messages are kept only in the organiser's mailbox for up to 30 days, and Microsoft states the chat doesn't support Information Barriers.
 cost: Low. Chat for attendees is listed among the event features of eligible Teams licences; Attendee Capacity Packs apply to interactive events above 3,000 attendees generally, so the cost this change adds is admin time for policy and records decisions.
 impact: Medium. Town hall organisers and their audiences notice it, and only in events where an organiser turns chat on.
--->
-
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] What's changing; changes: December 17 / date: The roadmap target moved from January CY2027 to February CY2027. | Found: Searched: Learn queries '"573625" "January"' and '"573625" "Teams"'; opened the cited Microsoft roadmap URL and supplied record. The record gives February CY2027 but no prior target; raw/roadmap contains only current items. | Fix: Remove '(moved from January CY2027)' from What's changing. In the December 17 change note, replace 'Roadmap target moved from January to February CY2027' with 'Roadmap target is February CY2027'.
 -->

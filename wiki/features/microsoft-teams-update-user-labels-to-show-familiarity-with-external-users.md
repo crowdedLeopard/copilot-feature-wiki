@@ -80,15 +80,17 @@ changes:
     note: "Corrected after the independent check: MTO exception in the summary, cross-cloud and shared-channel conditions for External-Familiar, group indicator triggers, how custom domain policies and anonymous join qualify the allow list, and the MTO label path."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -192,8 +194,9 @@ cost: Low. The badges come with the Teams client and Microsoft documents no add-
 impact: High. Every user who chats, calls or meets with people outside the organisation sees the badges and the banner above the compose box.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: External-Familiar / behaviour: Someone using an ACS application trusted by the organisation shows as External-Familiar. | Found: Using an ACS application trusted by your organization. | Fix: After the ACS statement add: 'The ACS federation cmdlet reference separately documents configurable Unverified or External labels, with Unverified as the default.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsacsfederationconfiguration for its LabelForAllowedAcsUsers parameter; that page does not use the External-Familiar label. | Source: https://learn.microsoft.com/microsoftteams/trust-indicators
+- [supported, minor] What's changing: External-Familiar / behaviour: Someone using an ACS application trusted by the organisation shows as External-Familiar. | Found: Using an ACS application trusted by your organization. | Fix: After the ACS statement add: 'The ACS federation cmdlet reference separately documents configurable Unverified or External labels, with Unverified as the default.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsacsfederationconfiguration for LabelForAllowedAcsUsers; its current reference says 'Possible values are: Unverified, External' and 'Default value: Unverified', rather than External-Familiar. | Source: https://learn.microsoft.com/microsoftteams/trust-indicators
+- [supported, minor] controls[1].ui; Governance guidance: Before rollout; Governance controls / admin-path: The trusted-domain control is in Teams admin center at Users > External access > Teams and Skype for Business users in external organizations > Allow only specific external domains > Add external domains. | Found: In the Teams admin center, go to Users > External access. Next to Teams and Skype for Business users in external organizations, choose Allow only specific external domains. Select Add external domains. | Fix: Retain the cited path, but add: 'Microsoft's attack-surface guide instead names the dropdown Choose which external domains your users have access to and the button Allow domains.' Cite https://learn.microsoft.com/defender-office-365/step-by-step-guides/reducing-attack-surface-in-microsoft-teams#limit-domains-for-external-access, whose search excerpt gives those alternative labels. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
 -->

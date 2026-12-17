@@ -46,7 +46,7 @@ sources:
 videos: []
 related: ["microsoft-edge-security-update-alerts-in-the-edge-management-service","microsoft-edge-announcement-page-on-update-experience"]
 controls:
-  - governs: "Whether Edge restarts to apply a pending update while the user is idle or away (Smart), or only prompts"
+  - governs: "Whether Edge restarts to apply a pending update while the user is idle or away (Smart)"
     scope: "other"
     ui:
       surface: "Group Policy (Administrative Templates)"
@@ -104,19 +104,23 @@ changes:
     note: "Added MC1596378 (rollout early to mid-January 2027, no act-by date): idle restarts apply only where RelaunchNotification is set to Smart, so the default is now admin opt-in; added the Beta 160 release note and the Edge management service idle-restart action."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 72 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-17"
+    note: "Corrected after verification: removed the unsupported 'no new data access' statement, and the RelaunchNotification control row no longer describes the alternative to Smart as prompting only, since Required restarts automatically."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-17"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 70
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "af2d6a862c37856836b39affba068957"
+  claims: 67
+  confirmed: 67
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "1b952e4119d1181572db885b4c0cce6c"
 ---
 
 ## What's changing
@@ -138,7 +142,7 @@ If nobody acts, Microsoft's notice says devices set to Recommended or Required s
 ## Risk assessment
 
 **Data exposure**
-- No new data access: the change restarts the browser to apply an update. The RelaunchNotification page says the user's session is restored when the browser restarts; it does not say whether unsaved input in open web forms survives, so test the line-of-business web apps users keep open before moving them to Smart.
+- The change restarts the browser to apply an update. The RelaunchNotification page says the user's session is restored when the browser restarts; it does not say whether unsaved input in open web forms survives, so test the line-of-business web apps users keep open before moving them to Smart.
 
 **Security & identity**
 - Smart aims to apply pending browser updates sooner on devices where users rarely close Edge, which shortens the time a device runs an unpatched version. The RelaunchWindow page warns that setting that policy can delay application of software updates; it describes deferring the forced restart under Required and does not mention Smart.
@@ -187,7 +191,7 @@ The cost the sources show is indirect: admin time to choose a relaunch setting, 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Edge restarts to apply a pending update while the user is idle or away (Smart), or only prompts</strong><br><small class="controls__note">Values: Recommended (1), Required (2), Smart (5). Windows and macOS (preference key RelaunchNotification); not Android or iOS. Smart behaves like Required where idle restart isn't possible.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Relaunch › Notify a user that a browser restart is recommended or required for pending updates <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/relaunchnotification" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value RelaunchNotification (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge, set to 5 (Smart)</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/relaunchnotification" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Edge restarts to apply a pending update while the user is idle or away (Smart)</strong><br><small class="controls__note">Values: Recommended (1), Required (2), Smart (5). Windows and macOS (preference key RelaunchNotification); not Android or iOS. Smart behaves like Required where idle restart isn't possible.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Relaunch › Notify a user that a browser restart is recommended or required for pending updates <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/relaunchnotification" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value RelaunchNotification (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge, set to 5 (Smart)</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/relaunchnotification" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Length of the notification period that Smart and Required use before a forced restart</strong><br><small class="controls__note">Default 604800000 milliseconds (one week) if not set.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Relaunch › Set the time period for update notifications <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/relaunchnotificationperiod" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value RelaunchNotificationPeriod (REG_DWORD, milliseconds) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/relaunchnotificationperiod" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Time window in which the end of the relaunch notification period falls</strong><br><small class="controls__note">Its page describes deferring the forced restart under Required, does not mention Smart, and warns that setting it can delay application of software updates.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Relaunch › Set the time interval for relaunch <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/relaunchwindow" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value RelaunchWindow (REG_SZ) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/relaunchwindow" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -209,11 +213,4 @@ The Edge management service monitoring dashboard has a separate **Force auto res
 risk: Low. Idle restarts happen only where an administrator sets RelaunchNotification to Smart, and the policy page says the user's session is restored when the browser restarts.
 cost: Low. The only cost the sources show is admin time to choose a relaunch setting, pilot it and brief the help desk; no licence or meter for this feature is published.
 impact: Medium. Users on devices where Smart is set will see Edge restart on its own while they are away; devices set to Recommended or Required see no change, according to MC1596378.
--->
-
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The change introduces no new data access. | Found: Searched: Microsoft Edge smarter faster update application idle restarts data access permissions. Read RelaunchNotification, Beta 160 release notes, Monitoring dashboard and privacy search excerpts; none states that Smart introduces no new data access. | Fix: Remove 'No new data access:' and retain 'The change restarts the browser to apply an update.'
-- [contradicted, blocker] controls[0].governs; Governance controls: first row / behaviour: The RelaunchNotification control chooses between Smart idle restarts and prompting only. | Found: If you set the policy to 'Required', a recurring warning prompts users that the browser will be restarted automatically as soon as a notification period passes. | Fix: In controls[0].governs and the matching rendered table label, remove ', or only prompts', leaving 'Whether Edge restarts to apply a pending update while the user is idle or away (Smart)'. Required is not a prompt-only alternative. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/relaunchnotification
 -->

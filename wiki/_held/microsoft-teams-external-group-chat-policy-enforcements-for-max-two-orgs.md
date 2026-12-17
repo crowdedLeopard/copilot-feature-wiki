@@ -85,18 +85,20 @@ changes:
     note: "New briefing on the Teams bilateral chat policy that limits assigned users' external group chats to two organisations."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 38 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 37 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-17"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 36
+  claims: 37
+  confirmed: 34
   unconfirmed: 2
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "aa68e59f3153479954eab2fd14e081c8"
 ---
 
@@ -189,12 +191,13 @@ cost: Low. The only cost the sources show is admin time to create and assign ext
 impact: Low. Only users assigned the policy notice it, but they are removed from existing external group chats that span more than two organisations.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: No new data is read. | Found: Searched: Teams bilateral chat policy removed users notification other chat members data shared; "bilateral" "chat" "data" "read" "shared". Opened bilateral-chat-enforcement and New-/Set-CsExternalAccessPolicy; they describe restrictions, not data-read behaviour. | Fix: Remove 'No new data is read or shared.' Keep the following documented description of the restriction.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: No new data is shared. | Found: Searched: Teams bilateral chat policy removed users notification other chat members data shared; "bilateral" "chat" "data" "read" "shared". Opened bilateral-chat-enforcement and New-/Set-CsExternalAccessPolicy; none states this data-sharing assurance. | Fix: Remove 'No new data is read or shared.' Keep the following documented description of the restriction.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: No new data is read. | Found: Searched: "bilateral" "chat" "data" "read" "shared"; Teams bilateral chat FederatedBilateralChats license pricing meter default False removed users notification data read shared. Opened bilateral-chat-enforcement and New-/Set-CsExternalAccessPolicy; none states this assurance. | Fix: Delete 'No new data is read or shared.' Retain the documented description of the external group chat restriction.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: No new data is shared. | Found: Searched: "bilateral" "chat" "data" "read" "shared"; Teams bilateral chat FederatedBilateralChats license pricing meter default False removed users notification data read shared. Opened bilateral-chat-enforcement and New-/Set-CsExternalAccessPolicy; none states this assurance. | Fix: Delete 'No new data is read or shared.' Retain the documented description of the external group chat restriction.
+- [contradicted, blocker] Risk assessment: Security & identity; Governance controls; Governance guidance: Before rollout / applicability: The tenant's domain settings always decide which organisations assigned users can contact, so the tenant domain list must allow the external organisation as well. | Found: Custom policy assigned to user: The value for Allow or block external domains setting in the custom policy takes precedence over organization settings. No custom policy assigned: The user inherits the organization settings | Fix: Replace the claim that tenant domain settings always decide trusted domains, and the sentence 'The tenant's external access settings (row 3) must allow the external organisation as well', with 'Tenant-wide external access must be enabled. For domain lists, a custom policy's Allow or block external domains setting takes precedence over organisation settings; without a custom policy, the user inherits organisation settings.' Change the Before rollout domain check to 'Confirm tenant-wide external access is turned on and the effective domain settings allow the partner: check the custom policy when assigned, otherwise the organisation settings.' Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance guidance; Governance controls / admin-path: Organisation-level domain controls are reached through Users > External access > Teams and Skype for Business users in external organizations in the Teams admin center. | Found: In the Teams admin center, go to Users > External access. 2. Next to Teams and Skype for Business users in external organizations, choose Allow only specific external domains. 3. Select Add external domains. | Fix: The path reaches the correct section but stops before its domain control. Set controls[2].ui.path and the rendered table path to 'Users > External access > Teams and Skype for Business users in external organizations > Allow only specific external domains > Add external domains', as documented at https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown despite published product-level Teams licensing. | Found: Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU. | Fix: Set licensing.model to 'included'. Replace licensing.notes with 'Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU. No licence, add-on or meter specific to the bilateral chat setting is published at the time of writing (December 2026).' Cite https://learn.microsoft.com/office365/servicedescriptions/teams-service-description in sources. | Source: https://learn.microsoft.com/office365/servicedescriptions/teams-service-description
+- [supported, minor] controls[2].ui; Governance guidance; rendered controls table / admin-path: Organisation-level external domain controls are reached through Users > External access > Teams and Skype for Business users in external organizations. | Found: In the Teams admin center, go to Users > External access. 2. Next to Teams and Skype for Business users in external organizations, choose Allow only specific external domains. 3. Select Add external domains. | Fix: The path stops in the correct section. Set controls[2].ui.path and its rendered counterpart to 'Users > External access > Teams and Skype for Business users in external organizations > Allow only specific external domains > Add external domains', as documented at https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
+- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown because no feature-specific entitlement is published. | Found: Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU. | Fix: Set licensing.model to 'included'. Set licensing.notes to 'Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU. No licence, add-on or meter specific to the bilateral chat setting is published at the time of writing (December 2026).' Add https://learn.microsoft.com/office365/servicedescriptions/teams-service-description to sources. | Source: https://learn.microsoft.com/office365/servicedescriptions/teams-service-description
 -->

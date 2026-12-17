@@ -88,18 +88,20 @@ changes:
     note: "New briefing: planned consolidation of grid view edits into fewer versions, with the existing version history controls."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-17"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 51
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "365a9a66b6001dac0dcbc5db58f87ca3"
 ---
 
@@ -189,4 +191,12 @@ Organisation-level limits can configure version settings on libraries only; list
 risk: Low. The change alters how many versions grid view edits create, not who can see or reach the content; the exposure is a coarser edit trail and flows that may run differently.
 cost: Low. Lists and document libraries come with plans that include SharePoint, and Microsoft publishes no separate licence or charge for this change; the cost is time spent checking flows and telling users.
 impact: Medium. People who edit lists and libraries in grid view, and owners of flows triggered by item edits, are the ones who notice.
+-->
+
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].ui; Governance controls; Scope: Prerequisites / admin-path: The list or library > Settings > List Settings or Library Settings > Versioning settings UI decides whether a list or library keeps versions as well as how many it retains. | Found: SharePoint in Microsoft 365 requires versioning for Libraries; SharePoint Server allows you to select No Versioning as an option. | Fix: Keep the documented path and its working docs URL, but change controls[1].governs to 'Versioning for lists and version history limits for lists and libraries'. Add to its note: 'In SharePoint in Microsoft 365, Library Settings does not offer No Versioning; that UI option is for SharePoint Server.' Cite https://support.microsoft.com/office/how-versioning-works-in-lists-and-libraries-0f6cd105-974f-44a4-aadb-43ac5bdfd247. Replace the Scope prerequisite sentence with 'Version history settings are configured per list or library; list settings also control whether versions are created.' Narrow the sentence below the table to 'The other rows are existing version history controls: they govern list versioning and version history limits, not how grid edits are grouped.' | Source: https://support.microsoft.com/office/how-versioning-works-in-lists-and-libraries-0f6cd105-974f-44a4-aadb-43ac5bdfd247
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters; Governance guidance: Before rollout / behaviour: SharePoint flows can start when a list item is created. | Found: When an item is created Triggers the flow when you create an item in a SharePoint list. | Fix: Cite https://learn.microsoft.com/sharepoint/dev/business-apps/power-automate/sharepoint-connector-actions-triggers for the existing item-created and item-modified trigger background in Why it matters, and add that page to sources. | Source: https://learn.microsoft.com/sharepoint/dev/business-apps/power-automate/sharepoint-connector-actions-triggers
 -->

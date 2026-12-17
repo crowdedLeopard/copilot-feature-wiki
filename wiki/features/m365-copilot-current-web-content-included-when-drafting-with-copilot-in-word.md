@@ -93,19 +93,23 @@ changes:
     note: "Stated that Allow web search in Copilot governs web search in Microsoft Copilot and Copilot Chat and what the Web content toggle does, replacing two drafting caveats; completed the Cloud Policy path; cited Learn's Word drafting guidance."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-17"
+    note: "Removed the statement that Word's drafting experience might show the Bing queries, since Microsoft says query citations aren't available in the Copilot pane in Word; narrowed the open question to inline web source citations."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-17"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "3f3019a594445896c3d808d900e59db6"
+  contradicted: 0
+  attempts: 0
+  hash: "73edbbc2e49ff5cb39be5fb0dac0d186"
 ---
 
 ## What's changing
@@ -135,7 +139,7 @@ Microsoft has not stated what happens on arrival. For web search generally, the 
 - No change: drafting writes into the document only when a user asks Copilot to draft; the roadmap describes no new actions.
 
 **Change & support**
-- Microsoft's page says web search query citations aren't available in the Copilot pane within a Microsoft 365 app such as Word, so users may not see which queries were sent. Whether the drafting experience shows them is not documented.
+- Microsoft's page says web search query citations aren't available in the Copilot pane within a Microsoft 365 app such as Word, so users may not see which queries were sent.
 - Web content in a draft can be out of date or wrong in ways the user's own files are not; expect review effort and questions from authors.
 
 ## Cost and licensing
@@ -185,7 +189,7 @@ The **Allow web search in Copilot** policy is the documented admin control for w
 ## Open questions
 
 - Is web content in drafting on by default when it arrives, and will Microsoft send a Message center post?
-- Will drafts show the Bing queries used or cite web sources inline?
+- Will drafts cite the Bing web sources inline?
 - Is the feature available to Microsoft 365 Copilot (Basic) users, or only to Premium licence holders?
 - With the December CY2025 target passed, when will the roadmap item move to Rolling out?
 
@@ -195,10 +199,8 @@ cost: Low. Microsoft lists drafting in Word under Microsoft 365 Copilot (Basic),
 impact: Medium. People who draft with Copilot in Word for the web notice it: Microsoft plans for drafts to include information from Bing search.
 -->
 
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Change & support; Open questions / absence: Whether the Word drafting experience shows the Bing queries used is not documented. | Found: Web search query citations are available only in Microsoft Copilot Chat. Citations aren't available in the Copilot pane within a Microsoft 365 app, such as Word or PowerPoint. | Fix: Remove 'Whether the drafting experience shows them is not documented.' The cited guidance restricts query citations to Copilot Chat and explicitly excludes the Word pane. Narrow the related open question to 'Will drafts cite the Bing web sources inline?' to distinguish source citations from query citations. | Source: https://learn.microsoft.com/copilot/plan/manage-public-web-access
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the web-search setting using an applyOnce baseline. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Keep the call unchanged. Add to controls[0].note: 'The baseline sets properties.value in the microsoft.copilot.allowwebsearch resource.' The deciding property is documented at https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true
+- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the web search setting with an applyOnce baseline. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. | Fix: Keep the call unchanged. Add to controls[0].note and the rendered note: 'The baseline resource sets properties.value: "0" enables web search in both services, "1" disables it in both, and "2" disables Work mode only.' See https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true
 -->
