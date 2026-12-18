@@ -44,7 +44,7 @@ sources:
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=569934"
     kind: "roadmap"
 videos: []
-related: ["microsoft-teams-events-in-meet-app-in-teams-in-gcc-high-and-dod","microsoft-teams-event-chat-now-available-for-events-optimized-for-a-large-audience-in-gcc","attendee-capacity-pack","guest-access","microsoft-teams-invite-attendees-to-register"]
+related: ["microsoft-teams-event-chat-now-available-for-events-optimized-for-a-large-audience-in-gcc","attendee-capacity-pack","guest-access","microsoft-teams-invite-attendees-to-register"]
 controls:
   - governs: "Whether organisers can create events with up to 1,000 attendees (webinars)"
     scope: "user"
@@ -92,7 +92,7 @@ controls:
     note: "Default Everyone, which lets anyone with the join link enter or register."
 confidence: "medium"
 created: "2026-12-07"
-updated: "2026-12-16"
+updated: "2026-12-18"
 roadmapModified: "2026-10-14T23:01:02"
 changes:
   - date: "2026-12-07"
@@ -107,19 +107,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-18"
+    note: "Added that an organisation needs a base licence from the advanced event features category to buy Attendee Capacity Packs."
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-18"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 53
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "3bd9609be93dffdc8bdd89b8c0544b40"
+  contradicted: 0
+  attempts: 0
+  hash: "891b5394437f25a689d35189e998f44f"
 ---
 
 ## What's changing
@@ -157,7 +161,7 @@ Because the app is preinstalled, whatever the events policies already allow carr
 
 **Licence.** The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) says all eligible Teams licences include the foundational capabilities needed to create and run events, and that event capabilities and attendee capacity vary with the organiser's licence. Foundational licences allow events with up to 1,000 attendees and view-only events for up to 10,000 attendees with Q&A; advanced licences support events with engagement capabilities for up to 3,000 attendees when the Microsoft Teams Events service plan is enabled.
 
-**Add-on.** [Attendee Capacity Packs](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack) are add-on licences that let organisers host events for up to 100,000 attendees, and Microsoft lists them as available in GCC. They are optional and only needed for events beyond the licence's capacity.
+**Add-on.** [Attendee Capacity Packs](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack) are add-on licences that let organisers host events for up to 100,000 attendees, and Microsoft lists them as available in GCC. Your organisation must have a base licence from the advanced event features category to purchase attendee packs. They are optional and only needed for events beyond the licence's capacity.
 
 **Indirect costs.** Admin time to review events policies, and communication about the rename.
 
@@ -212,10 +216,4 @@ These are the existing Teams events policy settings, which Learn says continue t
 risk: Medium. The app reaches every Teams user, and an events policy left at its defaults lets anyone, anonymous users included, attend events organisers create from it; the events policies cover this but need checking.
 cost: Low. Microsoft's events licensing overview says all eligible Teams licences include the foundational event features; the cost shown is admin time and communication. Attendee Capacity Packs are an optional add-on for larger events.
 impact: High. Learn says the Events app is preinstalled for all Teams users, so every user sees the rename and organisers meet a new creation flow.
--->
-
-<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Add-on / licensing: Attendee Capacity Packs are add-on licences that let organisers host events up to 100,000 attendees, without stating the qualifying base-licence requirement. | Found: Your organization must have a base license from the advanced event features category to purchase attendee packs. | Fix: After the first sentence of the Add-on paragraph, add: "Your organisation must have a base licence from the advanced event features category to purchase attendee packs." This prerequisite is stated at https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack; retain the existing caveat that the GCC plan mapping is not published. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack
 -->

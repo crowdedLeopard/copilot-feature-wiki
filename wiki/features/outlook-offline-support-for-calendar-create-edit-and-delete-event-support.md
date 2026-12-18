@@ -74,15 +74,17 @@ changes:
     note: "First briefing for this item: offline create, edit and delete of calendar events in new Outlook for Windows, with the existing offline mailbox policy as the only documented control."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 34 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-18"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 34
-  confirmed: 34
+  claims: 40
+  confirmed: 40
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -185,9 +187,9 @@ cost: Low. New Outlook for Windows needs a plan that includes the desktop Micros
 impact: Medium. Calendar users of new Outlook for Windows who work without a connection notice it; people who only use Outlook online see no change.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Scope; Governance guidance / record: The roadmap describes creating calendar events offline in new Outlook for Windows. | Found: You will now be able to create, edit, and delete events in your calendar when not connected to the internet. | Fix: Add to What's changing: 'Microsoft Support also differs from the launched roadmap record: its How to work offline in Outlook for Windows page still lists "Create, update, and delete calendar events (single event) (Targeted Release)" under capabilities not currently available offline.' Cite https://support.microsoft.com/office/2460e4a8-16c7-47fc-b204-b1549275aac9 in sources. Preserve the existing attribution to the roadmap and the release-note discrepancy.
-- [supported, minor] controls[0].scope; controls[0].note / applicability: An Outlook on the web mailbox policy governs the mailboxes to which it is assigned, allowing different groups of users to have different policies. | Found: A mailbox can only have one Outlook on the web mailbox policy applied to it. You can create different policies for different types of users in your Exchange Online organization. | Fix: Add https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-web-app-mailbox-policies to sources to support the assignment scope stated in controls[0].note. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-web-app-mailbox-policies
+- [supported, minor] summary; What's changing; Why it matters; Governance guidance / record: The roadmap describes creating calendar events offline in new Outlook for Windows. | Found: You will now be able to create, edit, and delete events in your calendar when not connected to the internet. | Fix: Add to What's changing: 'Microsoft Support also differs from the launched roadmap record: its How to work offline in Outlook for Windows page lists "Create, update, and delete calendar events (single event) (Targeted Release)" under capabilities not currently available offline.' Add https://support.microsoft.com/office/2460e4a8-16c7-47fc-b204-b1549275aac9 to sources. Preserve the existing roadmap attribution and release-note discrepancy.
+- [supported, minor] controls[0].scope; controls[0].note; Governance controls table / applicability: Mailbox policies apply to assigned mailboxes and can differ between groups of users. | Found: A mailbox can only have one Outlook on the web mailbox policy applied to it. You can create different policies for different types of users in your Exchange Online organization. | Fix: Add https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-web-app-mailbox-policies to sources to support the assignment scope in controls[0].note. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-web-app-mailbox-policies
 -->

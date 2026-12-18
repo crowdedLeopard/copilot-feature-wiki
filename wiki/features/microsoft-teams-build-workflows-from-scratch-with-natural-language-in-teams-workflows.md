@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
-  notes: "Microsoft Learn states there are no additional licensing requirements when you use Power Automate with Microsoft Teams; Office 365 seeded rights cover standard connectors. Nothing specific to natural-language building, including any AI meter, is yet published."
+  notes: "Microsoft Learn states there are no additional licensing requirements when you use Power Automate with Microsoft Teams. If the default environment is a managed environment, users running cloud flows need qualifying coverage, such as Power Apps Premium or Power Automate Premium, even with standard connectors. Nothing specific to natural-language building is yet published."
 audiences: ["m365-admin","power-platform-admin","service-owner","change-adoption"]
 tags: ["teams-workflows","power-automate","teams","ai","data-policies","connectors","app-management","automation"]
 sources:
@@ -34,6 +34,9 @@ sources:
   - title: "Power Automate licensing FAQ"
     url: "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs"
     kind: "learn"
+  - title: "Licensing requirements for managed environments"
+    url: "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing"
+    kind: "learn"
   - title: "Important changes (deprecations) coming in Power Platform"
     url: "https://learn.microsoft.com/power-platform/important-changes-coming"
     kind: "learn"
@@ -43,14 +46,14 @@ sources:
   - title: "Share a cloud flow"
     url: "https://learn.microsoft.com/power-automate/create-team-flows"
     kind: "learn"
-  - title: "App centric management to manage user access to Teams apps"
-    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
-    kind: "learn"
   - title: "Whether the Workflows app is allowed or blocked for the organisation (Teams admin center)"
     url: "https://learn.microsoft.com/microsoftteams/manage-apps"
     kind: "learn"
   - title: "Whether the Workflows app is allowed or blocked for the organisation (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
+    kind: "learn"
+  - title: "Which users and groups can use the Workflows app (Everyone, Specific users or groups, No one) (Teams admin center)"
+    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
     kind: "learn"
   - title: "Which connectors workflows in the default environment may use and combine (data policy groups) (Power Platform admin center)"
     url: "https://learn.microsoft.com/power-platform/admin/prevent-data-loss"
@@ -101,7 +104,7 @@ controls:
     note: "Applies to Power Automate makers in the environments in the policy's scope, including the default environment where Workflows app flows are created."
 confidence: "medium"
 created: "2026-12-12"
-updated: "2026-12-15"
+updated: "2026-12-18"
 roadmapModified: "2026-12-11T23:02:19"
 changes:
   - date: "2026-12-12"
@@ -124,19 +127,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-18"
+    note: "Qualified the Office 365 licensing statements: if the default environment is a managed environment, users running cloud flows need qualifying coverage such as Power Automate Premium, even with standard connectors."
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-18"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "bbf3fbbc618a353a173494512f5cffc6"
+  contradicted: 0
+  attempts: 0
+  hash: "66245a9a7d02e398c5e16aec4d32e3bf"
 ---
 
 ## What's changing
@@ -172,7 +179,7 @@ Microsoft has not stated whether the capability will be on for all Workflows app
 
 ## Cost and licensing
 
-Microsoft's page [Use flows in Microsoft Teams](https://learn.microsoft.com/power-automate/teams/overview) states: "There are no additional licensing requirements when you use Power Automate with Microsoft Teams." The [Power Automate licensing FAQ](https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs) says Office 365 licences include automated, scheduled and button cloud flows and standard connectors, with premium connectors "Only in Dataverse for Teams environments"; workflows built in the Workflows app are created in the default environment, so the Office 365 rights do not extend to a premium connector in a drafted workflow.
+Microsoft's page [Use flows in Microsoft Teams](https://learn.microsoft.com/power-automate/teams/overview) states: "There are no additional licensing requirements when you use Power Automate with Microsoft Teams." The [Power Automate licensing FAQ](https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs) says Office 365 licences include automated, scheduled and button cloud flows and standard connectors, with premium connectors "Only in Dataverse for Teams environments"; workflows built in the Workflows app are created in the default environment, so the Office 365 rights do not extend to a premium connector in a drafted workflow. If the default environment is a managed environment, users running cloud flows need qualifying coverage even with standard connectors; Office 365 seeded rights alone do not satisfy that requirement. Power Apps Premium or Power Automate Premium can satisfy it, and other qualifying licences or flow-level capacity can also provide coverage ([Power Automate licensing FAQ](https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs), [Licensing requirements for managed environments](https://learn.microsoft.com/power-platform/admin/managed-environment-licensing)).
 
 No meter or spending control specific to this drafting experience is documented at the time of writing (December 2026). Indirect costs are support time and any premium licences users request for the workflows they build. A licence, meter or AI credit consumption specific to natural-language building is not yet published.
 
@@ -225,12 +232,6 @@ Microsoft Learn documents no setting, in the Teams admin center or in PowerShell
 
 <!-- rationale
 risk: Medium. AI will draft steps that run under configured connections in the default environment; the data policy on that environment and the Workflows app controls cover the result, but how the AI drafting is processed and governed is not yet documented.
-cost: Low. Microsoft Learn states there are no additional licensing requirements when you use Power Automate with Teams; whether the AI drafting carries any licence or meter of its own is not yet published.
+cost: Low. Microsoft Learn states there are no additional licensing requirements when you use Power Automate with Teams, though if the default environment is a managed environment, users running cloud flows need qualifying coverage such as Power Automate Premium; whether the AI drafting carries any licence or meter of its own is not yet published.
 impact: Medium. Noticed by people who build their own workflows in the Teams Workflows app, and by the admins and help desk who support the flows they create.
--->
-
-<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: Office 365 seeded rights cover standard-connector workflows in the default environment without an environment-dependent licensing qualification. | Found: Users who run cloud flows in managed environments need qualifying coverage even if the flow uses only standard connectors. Power Apps Premium or Power Automate Premium can satisfy this requirement; | Fix: Qualify the seeded-rights statement in licensing.notes and the Cost and licensing paragraph, and the no-additional-licensing statement in the cost rationale, with: 'If the default environment is a managed environment, users running cloud flows need qualifying coverage even with standard connectors; Office 365 seeded rights alone do not satisfy that requirement. Power Apps Premium or Power Automate Premium can satisfy it, and other qualifying licenses or flow-level capacity can also provide coverage.' Cite https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs and https://learn.microsoft.com/power-platform/admin/managed-environment-licensing. The default environment can be managed, as documented at https://learn.microsoft.com/power-platform/guidance/adoption/secure-default-environment#enable-managed-environments. | Source: https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs
 -->

@@ -1,11 +1,11 @@
 # Lint report
 
-Generated 2026-12-18T10:51:06.327Z. 1949 briefings, 110 concepts, 0 quarantined.
-Independent check: 697 verified, 1362 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 15 held and not published.
+Generated 2026-12-18T11:55:21.602Z. 1951 briefings, 110 concepts, 0 quarantined.
+Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 13 held and not published.
 
 ## Errors (0)
 
-## Warnings (31)
+## Warnings (27)
 - _held/agent-365-control-plane-for-agents.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 30, 71, 73, 75)
 - _held/copilot-studio-computer-use-for-web-browsing-on-microsoft-copilot-harness.md: held (parked since 2026-11-16, 6 attempts): 5 blocking findings (claims 28, 48, 64, 66, 73)
 - _held/copilot-studio-mcp-tools-in-agents.md: held (parked since 2026-11-16, 6 attempts): 6 blocking findings (claims 20, 50, 51, 52, 68, 72)
@@ -14,16 +14,12 @@ Independent check: 697 verified, 1362 verified with gaps, 0 awaiting correction 
 - _held/m365-admin-center-cross-tenant-orchestrated-migration.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 25, 53, 59, 70)
 - _held/microsoft-copilot-studio-conversational-configuration-of-connectors-in-copilot-studio.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 28, 70)
 - _held/microsoft-purview-integration-with-entra-gsa-internet-access-to-enable-sensitive-file-filt.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 68, 73)
-- _held/microsoft-teams-build-workflows-from-scratch-with-natural-language-in-teams-workflows.md: held (failed since 2026-12-18, 1 attempt): 1 blocking finding (claim 13)
-- _held/microsoft-teams-events-in-meet-app-in-teams-in-gcc-high-and-dod.md: held (failed since 2026-12-18, 1 attempt): 1 blocking finding (claim 46)
-- _held/microsoft-teams-events-in-meet-app-in-teams-in-gcc.md: held (failed since 2026-12-18, 1 attempt): 1 blocking finding (claim 47)
+- _held/microsoft-teams-simplified-teams-app-bar-to-create-a-cleaner-and-more-focused-experience.md: held (failed since 2026-12-18, 1 attempt): 1 blocking finding (claim 52)
 - _held/planner-support-for-microsoft-information-protection-mip-content-sensitivity-labels.md: held (parked since 2026-12-03, 5 attempts): 3 blocking findings (claims 25, 45, 54)
 - _held/power-apps-manage-model-driven-app-ai-features-from-consolidated-settings.md: held (parked since 2026-11-18, 6 attempts): 8 blocking findings (claims 24, 26, 27, 28, 29, 80, 81, 82)
 - _held/retention.md: held (parked since 2026-11-18, 4 attempts): 4 blocking findings (claims 71, 73, 77, 115)
 - _held/table-permissions.md: held (parked since 2026-12-01, 4 attempts): 1 blocking finding (claim 90)
 - features/m365-copilot-copilot-in-sharepoint.md: status drift. Briefing says cancelled, roadmap says launched (queued for refresh)
-- features/microsoft-teams-events-in-meet-app-in-teams.md: body link to missing features/microsoft-teams-events-in-meet-app-in-teams-in-gcc
-- features/microsoft-teams-events-in-meet-app-in-teams.md: body link to missing features/microsoft-teams-events-in-meet-app-in-teams-in-gcc-high-and-dod
 - concepts/app-management.md: body link to missing concepts/facilitator
 - concepts/archive-mailboxes.md: body link to missing concepts/retention
 - concepts/backup-and-recovery.md: body link to missing concepts/retention
@@ -38,7 +34,7 @@ Independent check: 697 verified, 1362 verified with gaps, 0 awaiting correction 
 - concepts/sensitivity-labels.md: body link to missing concepts/retention
 - concepts/version-history.md: body link to missing concepts/retention
 
-## Info (2947)
+## Info (2942)
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: control "Administrator switch for LinkMasterFields and LinkChildFields on Access combo and list boxes" has neither an admin UI nor an API documented
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: low confidence, roadmap text only
 - features/access-design-access-forms-and-reports-without-22-inch-size-constraints.md: control "Whether designers can build forms and reports wider than 22 inches" has neither an admin UI nor an API documented
@@ -1162,7 +1158,6 @@ Independent check: 697 verified, 1362 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-assign-open-shifts.md: control "Dedicated switch to turn off Assign open shifts" has neither an admin UI nor an API documented
 - features/microsoft-teams-assistant-field-visibility-in-organization-view.md: last checked 10 days ago (re-check due)
 - features/microsoft-teams-attend-microsoft-webinars-and-structured-meetings-from-teams-rooms-on-andr.md: control "Per-room or tenant switch for joining webinars and structured meetings from Teams Rooms on Android" has neither an admin UI nor an API documented
-- features/microsoft-teams-audio-recap-language-expansion.md: last checked 7 days ago (re-check due)
 - features/microsoft-teams-audio-recap-language-expansion.md: control "Switch for audio recap, or for its languages, separate from intelligent recap" has neither an admin UI nor an API documented
 - features/microsoft-teams-autocorrect-in-teams-compose.md: control "Whether autocorrect is available in Teams compose, for the tenant or by policy" has neither an admin UI nor an API documented
 - features/microsoft-teams-automatic-installation-and-update-of-network-device-interface-ndi-in-teams.md: control "Separate switch for the automatic NDI installation and updates on Mac" has neither an admin UI nor an API documented
@@ -1181,6 +1176,7 @@ Independent check: 697 verified, 1362 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-brand-impersonation-protection-for-teams-calling.md: control "Whether brand impersonation protection applies to Teams calls from external users" has neither an admin UI nor an API documented
 - features/microsoft-teams-brand-impersonation-protection-for-teams-calling.md: low confidence, roadmap text only
 - features/microsoft-teams-breakout-rooms-up-to-1-000-attendees-in-teams-meetings.md: control "Setting that limits breakout rooms by meeting size" has neither an admin UI nor an API documented
+- features/microsoft-teams-build-workflows-from-scratch-with-natural-language-in-teams-workflows.md: control "Separate switch for natural-language building in the Workflows app" has neither an admin UI nor an API documented
 - features/microsoft-teams-building-level-insights-on-the-pro-management-portal-recommended-actions-p.md: last checked 11 days ago (re-check due)
 - features/microsoft-teams-byod-space-peripheral-health-signals-and-reports-in-the-pro-management-por.md: last checked 12 days ago (re-check due)
 - features/microsoft-teams-call-history-admin-control.md: control "Whether Teams meetings and calls appear in users' iPhone call logs" has neither an admin UI nor an API documented
@@ -1249,8 +1245,6 @@ Independent check: 697 verified, 1362 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-enhancements-to-channel-agents.md: last checked 15 days ago (re-check due)
 - features/microsoft-teams-enhancements-to-channel-agents.md: control "Separate switch for SharePoint file grounding, status reports or workback plans" has neither an admin UI nor an API documented
 - features/microsoft-teams-enhancements-to-interpreter-quality-and-support-for-traditional-chinese.md: last checked 12 days ago (re-check due)
-- features/microsoft-teams-events-in-meet-app-in-teams.md: related "microsoft-teams-events-in-meet-app-in-teams-in-gcc" is held and not published (the link is dropped from the page until it returns)
-- features/microsoft-teams-events-in-meet-app-in-teams.md: related "microsoft-teams-events-in-meet-app-in-teams-in-gcc-high-and-dod" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-teams-expand-presenter-visibility-in-manage-what-attendees-see-for-teams-events.md: control "Admin setting for Manage what attendees see, including the presenter panel, in events" has neither an admin UI nor an API documented
 - features/microsoft-teams-expanded-markdown-support-in-microsoft-teams.md: control "Whether users can use the Markdown compose mode" has neither an admin UI nor an API documented
 - features/microsoft-teams-explicit-consent-for-recording-and-transcription-in-one-to-one-pstn-calls.md: control "A PSTN-only or keypad-only consent switch" has neither an admin UI nor an API documented
@@ -1397,7 +1391,6 @@ Independent check: 697 verified, 1362 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-resizable-gallery-in-teams-meetings.md: control "Whether users can resize the top video gallery during content sharing" has neither an admin UI nor an API documented
 - features/microsoft-teams-resizable-gallery-in-teams-meetings.md: low confidence, roadmap text only
 - features/microsoft-teams-restart-your-town-hall-event.md: control "Whether producers can restart a live town hall" has neither an admin UI nor an API documented
-- features/microsoft-teams-room-availability-signal-for-teams-events.md: related "microsoft-teams-events-in-meet-app-in-teams-in-gcc-high-and-dod" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-teams-room-availability-signal-for-teams-events.md: control "Whether organisers see the room availability signal in the Events app" has neither an admin UI nor an API documented
 - features/microsoft-teams-room-availability-signal-for-teams-events.md: low confidence, roadmap text only
 - features/microsoft-teams-room-health-signals-and-notifications-in-teams-rooms-on-windows.md: control "Whether the room health banner appears on room screens" has neither an admin UI nor an API documented
@@ -1435,7 +1428,6 @@ Independent check: 697 verified, 1362 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-sharing-recap-access.md: control "Whether recording and transcript owners can grant access through the recap link" has neither an admin UI nor an API documented
 - features/microsoft-teams-short-meeting-url.md: control "Which format Teams uses for meeting join links (short or long)" has neither an admin UI nor an API documented
 - features/microsoft-teams-show-your-shared-content-on-both-room-displays.md: control "Whether HDMI content is shown on both displays in Teams Rooms on Android" has neither an admin UI nor an API documented
-- features/microsoft-teams-simplified-teams-app-bar-to-create-a-cleaner-and-more-focused-experience.md: control "Whether users can hide the Teams desktop app bar" has neither an admin UI nor an API documented
 - features/microsoft-teams-slash-commands-for-apps.md: control "Tenant or policy switch for the slash command menu and targeted messages to agents" has neither an admin UI nor an API documented
 - features/microsoft-teams-specify-who-has-control-of-production-tools-in-teams-meetings-and-events.md: control "Whether organisers can use the production tools option (tenant switch or default)" has neither an admin UI nor an API documented
 - features/microsoft-teams-spoken-language-detection-is-now-automatic.md: control "Whether spoken language is detected automatically or chosen by hand" has neither an admin UI nor an API documented
@@ -1467,7 +1459,6 @@ Independent check: 697 verified, 1362 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-unblock-users-to-send-message-while-file-is-uploading-in-the-background.md: control "A tenant or policy switch for background file uploads in Teams" has neither an admin UI nor an API documented
 - features/microsoft-teams-unified-agent-and-app-availability-management-across-m365-and-teams-admin.md: last checked 12 days ago (re-check due)
 - features/microsoft-teams-unified-agent-and-app-installation-management-across-m365-and-teams-admin.md: last checked 12 days ago (re-check due)
-- features/microsoft-teams-unified-attachment-flow-on-teams-mobile.md: last checked 7 days ago (re-check due)
 - features/microsoft-teams-unified-attachment-flow-on-teams-mobile.md: control "Tenant or per-user switch for the unified attach picker in Teams for Android" has neither an admin UI nor an API documented
 - features/microsoft-teams-update-user-labels-to-show-familiarity-with-external-users.md: control "Whether Trust Indicator badges and the compose-box banner are shown" has neither an admin UI nor an API documented
 - features/microsoft-teams-updated-header-and-dashboard-for-chats-and-channels-on-mobile.md: control "Whether users get the redesigned mobile chat and channel header and dashboard" has neither an admin UI nor an API documented
@@ -2647,6 +2638,7 @@ Independent check: 697 verified, 1362 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-activity-in-other-accounts-and-organizations.md: orphan (no inbound related links)
 - features/microsoft-teams-ad-hoc-room-reservation-from-teams-rooms-on-android-console.md: orphan (no inbound related links)
 - features/microsoft-teams-add-breakout-room-participants-in-bulk-using-csv.md: orphan (no inbound related links)
+- features/microsoft-teams-app-deployment-in-teams-admin-center.md: orphan (no inbound related links)
 - features/microsoft-teams-apply-partial-settings-for-android-devices-using-configuration-profiles-in.md: orphan (no inbound related links)
 - features/microsoft-teams-assign-open-shifts.md: orphan (no inbound related links)
 - features/microsoft-teams-attend-microsoft-webinars-and-structured-meetings-from-teams-rooms-on-andr.md: orphan (no inbound related links)
@@ -2655,6 +2647,7 @@ Independent check: 697 verified, 1362 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-autocorrect-in-teams-compose.md: orphan (no inbound related links)
 - features/microsoft-teams-automatic-installation-and-update-of-network-device-interface-ndi-in-teams.md: orphan (no inbound related links)
 - features/microsoft-teams-book-future-meetings-directly-from-teams-panels.md: orphan (no inbound related links)
+- features/microsoft-teams-build-workflows-from-scratch-with-natural-language-in-teams-workflows.md: orphan (no inbound related links)
 - features/microsoft-teams-call-history-admin-control.md: orphan (no inbound related links)
 - features/microsoft-teams-camera-view-switching-in-multi-camera-teams-rooms-on-windows-503104.md: orphan (no inbound related links)
 - features/microsoft-teams-catch-up-on-conversations-in-microsoft-teams-mobile.md: orphan (no inbound related links)
@@ -2678,7 +2671,6 @@ Independent check: 697 verified, 1362 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-enhanced-copilot-chat-summary.md: orphan (no inbound related links)
 - features/microsoft-teams-enhancements-to-channel-agents.md: orphan (no inbound related links)
 - features/microsoft-teams-enhancements-to-interpreter-quality-and-support-for-traditional-chinese.md: orphan (no inbound related links)
-- features/microsoft-teams-event-chat-now-available-for-events-optimized-for-a-large-audience-in-gcc.md: orphan (no inbound related links)
 - features/microsoft-teams-explicit-consent-now-covers-copilot-for-phone-participants-pstn.md: orphan (no inbound related links)
 - features/microsoft-teams-external-group-chat-policy-enforcements-for-max-two-orgs.md: orphan (no inbound related links)
 - features/microsoft-teams-facilitator-follow-up-mode.md: orphan (no inbound related links)
@@ -2736,7 +2728,6 @@ Independent check: 697 verified, 1362 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-shared-tab-in-channel.md: orphan (no inbound related links)
 - features/microsoft-teams-sharing-recap-access.md: orphan (no inbound related links)
 - features/microsoft-teams-short-meeting-url.md: orphan (no inbound related links)
-- features/microsoft-teams-simplified-teams-app-bar-to-create-a-cleaner-and-more-focused-experience.md: orphan (no inbound related links)
 - features/microsoft-teams-spoken-language-detection-is-now-automatic.md: orphan (no inbound related links)
 - features/microsoft-teams-sql-like-commands-in-the-search-bar.md: orphan (no inbound related links)
 - features/microsoft-teams-start-side-conversations-during-meetings.md: orphan (no inbound related links)

@@ -75,16 +75,18 @@ changes:
     note: "Corrected the reminder-sound statements: Microsoft maps ReminderSoundEnabled to calendar reminders in new Outlook, and $false means no sound is played; removed the open question on it."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-12"
+  status: "verified-with-gaps"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 48
-  confirmed: 48
-  unconfirmed: 0
+  confirmed: 47
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "0fe33342f6b3bbb140d88b877c600b92"
@@ -169,4 +171,10 @@ Microsoft Learn documents no tenant or mailbox policy setting for custom notific
 risk: Low. It is a personal sound choice in each user's Notification settings; Microsoft describes no new data access, permission or action on mail or calendar items.
 cost: Low. New Outlook for Windows needs a plan that includes the desktop Microsoft 365 apps; no separate licence or meter is published for custom sounds, so the only known cost is service desk time.
 impact: Low. Only users who choose to add a custom sound hear any difference; administrators and the service desk may field questions about it.
+-->
+
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Data exposure; summary / behaviour: The user supplies the audio for a custom sound. | Found: Searched: "new Outlook" "custom sound" "file" "stored"; new Outlook custom sounds notifications audio file types storage sync license price. Read Targeted Release notes; adding a custom sound is documented, but supplying or uploading an audio file is not. | Fix: Remove the sentence 'The user supplies the audio for a custom sound.' The documented wording 'add a custom sound' can remain; do not assert that users supply an audio file.
 -->

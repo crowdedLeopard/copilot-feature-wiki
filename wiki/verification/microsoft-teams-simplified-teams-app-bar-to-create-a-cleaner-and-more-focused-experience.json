@@ -2,30 +2,47 @@
   "slug": "microsoft-teams-simplified-teams-app-bar-to-create-a-cleaner-and-more-focused-experience",
   "roadmapId": 557169,
   "title": "Microsoft Teams: simplified app bar in Teams desktop, with a View more apps list and an option to hide the bar",
-  "status": "verified-with-gaps",
-  "date": "2026-12-15",
+  "status": "held",
+  "date": "2026-12-18",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
-  "counts": {
-    "claims": 46,
-    "confirmed": 45,
-    "unconfirmed": 1,
-    "contradicted": 0,
-    "blocker": 0,
-    "major": 1,
-    "minor": 0
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-18",
+    "reasons": [
+      "1 blocking finding (claim 52)"
+    ]
   },
-  "summary": "Pass with one unsupported assurance that the redesign changes no app-access permissions. The documented control paths and command parameters check out, including the warning to modify setup policies in the admin center instead of PowerShell.",
+  "counts": {
+    "claims": 52,
+    "confirmed": 50,
+    "unconfirmed": 2,
+    "contradicted": 0,
+    "blocker": 1,
+    "major": 1,
+    "minor": 1
+  },
+  "summary": "Hold: the cost rationale guarantees that helpdesk and training time are the only costs, whereas the sources establish only that no separate charge is documented. The roadmap details and published policy controls check out, but Microsoft also does not explicitly confirm the claim that the redesign changes no app-access permissions.",
   "claims": [
     {
       "n": 1,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "This change belongs to Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
       "where": "title; summary; What's changing; rationale: impact",
       "type": "record",
       "claim": "Microsoft has simplified the Teams app bar.",
@@ -36,21 +53,21 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "What's changing",
+      "n": 3,
+      "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "The Teams desktop app bar is the vertical bar of apps on the left of the window.",
+      "claim": "The app bar is on the left side of the Teams desktop client.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
-      "quote": "App bar: Users can easily access it and use it. Pinned agents and apps show on the left side of the Teams desktop client and at the bottom of the Teams mobile client.",
+      "quote": "Pinned agents and apps show on the left side of the Teams desktop client and at the bottom of the Teams mobile client.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "title; summary; What's changing; Governance guidance: At rollout",
       "type": "record",
-      "claim": "Apps are easier to scan in a cleaner View more apps list.",
+      "claim": "The roadmap describes a cleaner View more apps list that makes apps easier to scan.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Apps are easier to scan in a cleaner View more apps list",
@@ -58,8 +75,8 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "summary; What's changing; Why it matters",
+      "n": 5,
+      "where": "summary; What's changing",
       "type": "record",
       "claim": "The overflow menu is less cluttered.",
       "status": "supported",
@@ -69,10 +86,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "title; summary; What's changing; Scope: Who chooses; controls[2].note; rationale: impact",
       "type": "record",
-      "claim": "Each user can choose to show or hide the app bar to make more room for work.",
+      "claim": "Users can choose to show or hide the app bar to make more room for their work.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "you can choose to show or hide the app bar to create more space for your work.",
@@ -80,62 +97,7 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: defaultState; summary; What's changing",
-      "type": "default",
-      "claim": "The rollout default for the redesign is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Teams\" \"simplified\" \"app bar\" \"default\"'. Read roadmap record and Teams admin release notes; inspected app setup policies and Set-CsTeamsAppSetupPolicy. None states the redesign's rollout default or a required administrator action.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 7,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The app-bar redesign is included as part of the licensed Teams desktop client.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps. Teams is available as part of qualifying Microsoft 365 offerings and as a standalone SKU.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The Teams service description says all supported subscription plans are eligible for access to Teams web, desktop and mobile clients.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "absence",
-      "claim": "The Teams service description publishes no separate licence or add-on for this app-bar change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Teams\" \"View more apps\" license pricing permissions'. Opened Teams service description and Teams admin release notes. The service description covers desktop-client entitlement but names no separate licence or add-on for this redesign.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "Cost and licensing: Licence and Meter",
-      "type": "absence",
-      "claim": "No meter is documented for the app-bar redesign.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Teams\" \"View more apps\" license pricing permissions'. Read Teams service description and the app-bar entry in Teams admin release notes. Neither identifies a meter for the redesign; search results concerned app purchases, not an app-bar meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
       "where": "front matter: status; What's changing; Why it matters; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -146,7 +108,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists General Availability as a release phase.",
@@ -157,7 +119,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 9,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Targeted Release as a release phase.",
@@ -168,7 +130,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 10,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is March CY2026.",
@@ -179,10 +141,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap cloud scope is Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -190,10 +152,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "front matter: platforms; What's changing; Scope: Users",
+      "n": 12,
+      "where": "front matter: platforms; title; What's changing; Scope: Users",
       "type": "record",
-      "claim": "The roadmap lists Desktop as the platform.",
+      "claim": "The roadmap lists Desktop as the platform for the change.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\"]",
@@ -201,10 +163,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 13,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -212,7 +174,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 14,
       "where": "Scope: Not covered by the record; Open questions",
       "type": "record",
       "claim": "Teams on the web is not listed on this roadmap item.",
@@ -223,7 +185,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 15,
       "where": "Scope: Not covered by the record",
       "type": "record",
       "claim": "Teams mobile is not listed on this roadmap item.",
@@ -234,54 +196,120 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 16,
       "where": "What's changing: second paragraph",
       "type": "date",
-      "claim": "The Teams admin release notes describe this redesign under May 20, 2026.",
+      "claim": "The Teams admin release notes describe this change under May 20, 2026 using the roadmap's description.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/teams-admin",
-      "quote": "## May 20, 2026\n\nSimplified Teams app bar to create a cleaner and more focused experience",
+      "quote": "## May 20, 2026\nApps are easier to scan in a cleaner \"View more apps\" list, the overflow menu is less cluttered, and you can choose to show or hide the app bar to create more space for your work.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: second paragraph",
+      "type": "absence",
+      "claim": "As of December 2026, the feature-specific Learn description found is in the Teams admin release notes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Simplified Teams app bar cleaner focused experience'; read teams-admin May 20 entry and teams-app-setup-policies. Search returned the release-notes description, not another feature-specific Learn article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: second paragraph; Open questions",
+      "type": "absence",
+      "claim": "Learn does not document which apps the redesign moves into the View more apps list.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"View more apps\" \"pinned\"'; read teams-admin and teams-app-setup-policies. Queues and Workflows search excerpts describe individual apps, not the redesign's rules for moving apps into the list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not document how administrator-pinned apps behave when a user hides the bar.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams simplified app bar show hide default administrator policy pinned apps View more apps' and '\"Teams\" \"View more apps\" \"pinned\"'; read teams-admin and teams-app-setup-policies. Neither explains hidden-bar handling of admin pins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState; summary",
+      "type": "default",
+      "claim": "The rollout default is not stated, so defaultState is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"app bar\" \"hide\" \"default\"'; read roadmap description, teams-admin feature entry and Teams settings and policies search excerpt. None states the simplified app bar rollout default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "What's changing: second paragraph",
+      "where": "What's changing: third paragraph",
       "type": "absence",
-      "claim": "Microsoft Learn's documentation of the redesign is limited to the roadmap-level description in Teams admin release notes.",
+      "claim": "Neither the roadmap nor the release-notes entry says whether the redesign requires administrator action.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Simplified Teams app bar', 'Teams app bar hide administrator pinned apps View more apps'. Read Teams admin release notes, app setup policies and Set-CsTeamsAppSetupPolicy. Found no dedicated Learn article describing the redesign beyond the release-note entry.",
+      "quote": "Searched: 'Teams simplified app bar show hide default administrator policy pinned apps View more apps'; read the roadmap description and teams-admin May 20 feature entry. Both describe the redesign without an administrator-action requirement.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "What's changing: second paragraph; Open questions",
-      "type": "absence",
-      "claim": "Learn does not document which apps move into the redesigned View more apps list.",
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The new Teams desktop-client view is covered by the Teams product entitlement, represented as included.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams app bar hide administrator pinned apps View more apps'. Read Teams admin release notes and app setup policies; neither explains membership of the redesigned View more apps list.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps. Teams is available as part of qualifying Microsoft 365 offerings and as a standalone SKU.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "What's changing; Why it matters; Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented how administrator-pinned apps remain reachable when a user hides the bar.",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "All supported subscription plans are eligible for the Teams web client, desktop clients and mobile apps.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams app bar hide administrator pinned apps View more apps'. Read Teams admin release notes and app setup policies. These describe hiding the bar and pinning separately, not the reachability of admin pins while the bar is hidden.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "controls[0].governs; Why it matters; Governance controls; rationale: risk",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "The service description publishes no separate licence or add-on for the app-bar redesign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams simplified app bar licensing price meter add-on permissions access'; read teams-service-description and Teams add-on licensing search excerpts. No separate app-bar licence or add-on is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing: Licence and Meter",
+      "type": "absence",
+      "claim": "No meter is documented for this change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams simplified app bar licensing price meter add-on permissions access'; read teams-service-description, teams-admin feature entry and Teams add-on licensing search excerpts. No app-bar meter is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "summary; Why it matters; controls[0].governs; Governance controls",
       "type": "applicability",
-      "claim": "App setup policies decide which apps are pinned to the Teams app bar and their order.",
+      "claim": "App setup policies let administrators choose apps to pin to the Teams app bar.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
       "quote": "App setup policies let you choose apps to pin, set the order the apps show up for your users in the Teams app bar or the compose message area.",
@@ -289,54 +317,21 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[0].ui; Governance controls: first row; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Pinned apps are configured in Teams admin center > Teams apps > Setup policies > policy > Edit > Pinned apps > Add apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
-      "quote": "Sign in to the Teams admin center and go to Teams apps > Setup policies. Choose the policy you want to edit and then select Edit. Under Pinned apps, select Add apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].api; Governance controls: first row",
-      "type": "command",
-      "claim": "The reference documents Set-CsTeamsAppSetupPolicy -Identity <policy name> -PinnedAppBarApps <PinnedApp[]> for app-bar pins, subject to its admin-center-only modification warning.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
-      "quote": "Set-CsTeamsAppSetupPolicy -Identity 'Set-Test' -PinnedAppBarApps $PinnedAppBarApps\nType: Microsoft.Teams.Policy.Administration.Cmdlets.Core.PinnedApp[]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 27,
-      "where": "controls[1].ui; Governance controls: second row; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "User pinning is configured in Teams admin center > Teams apps > Setup policies > policy > Edit > User pinning.",
+      "where": "controls[0].governs; Governance controls",
+      "type": "behaviour",
+      "claim": "App setup policies let administrators set the order of apps on the app bar.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
-      "quote": "Choose the policy you want to edit and then select Edit. Optionally, turn on User pinning to allow users to pin agents and apps and change the order of the pinned agents and apps.",
+      "quote": "Arrange the agents and apps in the order that you want them to appear in the Teams client. You can change the sequence independently under App bar, Messaging extensions, Meeting extensions, and Calling extensions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "controls[1].api; Governance controls: second row",
-      "type": "command",
-      "claim": "The reference documents Set-CsTeamsAppSetupPolicy -Identity <policy name> -AllowUserPinning $false to disable user pinning, subject to its admin-center-only modification warning.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
-      "quote": "[-AllowUserPinning <Boolean>]\nIf you turn this off, the user's existing app pins will be removed and replaced with the apps defined in this policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
       "where": "controls[0].note; Scope: Admin roles; Governance controls",
       "type": "role",
-      "claim": "A Teams Administrator or an administrator with a higher role can manage setup policies.",
+      "claim": "A Teams Administrator or an administrator with a higher role can manage app setup policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
       "quote": "A Teams Administrator or an admin with a higher role can manage these policies.",
@@ -344,10 +339,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[0].note; Governance guidance: Before rollout; Governance controls",
-      "type": "applicability",
-      "claim": "The Global (Org-wide default) setup policy applies to users unless a custom policy is assigned.",
+      "n": 29,
+      "where": "controls[0].note; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The Global (Org-wide default) setup policy applies to users unless a custom policy overrides it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
       "quote": "Global policy applies to all users unless you assign a custom policy to some users. Custom policy overrides the global policy.",
@@ -355,43 +350,65 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[0].scope and note; controls[1].scope; Governance controls",
-      "type": "applicability",
-      "claim": "Custom setup policies can be assigned to specific users.",
+      "n": 30,
+      "where": "controls[0].note",
+      "type": "behaviour",
+      "claim": "Custom setup policies can be assigned to users and groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
-      "quote": "To modify the pinned agents and apps for specific users, create a new app setup policy and assign it to the specific users.",
+      "quote": "Assign a custom policy in agent or app setup policy to users and groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "The pinning control is at Teams admin center > Teams apps > Setup policies > policy > Edit > Pinned apps > Add apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
+      "quote": "Sign in to the Teams admin center and go to Teams apps > Setup policies.\nChoose the policy you want to edit and then select Edit.\nUnder Pinned apps, select Add apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "controls[0].note; Governance controls: first row",
-      "type": "applicability",
-      "claim": "Custom setup policies can be assigned to groups.",
+      "where": "controls[0].api; Governance controls: first row",
+      "type": "command",
+      "claim": "Set-CsTeamsAppSetupPolicy -Identity <policy name> -PinnedAppBarApps <PinnedApp[]> is documented in MicrosoftTeams PowerShell.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
-      "quote": "Assign a custom policy in agent or app setup policy to users and groups\nTo know how to assign policies to your users and to groups, see how to assign policies to users and groups",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
+      "quote": "Module: MicrosoftTeams PowerShell module\nSet-CsTeamsAppSetupPolicy -Identity 'Set-Test' -PinnedAppBarApps $PinnedAppBarApps\nType: Microsoft.Teams.Policy.Administration.Cmdlets.Core.PinnedApp[]",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "controls[1].note; Governance guidance: Before rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "Turning User pinning off removes users' existing pins and leaves only administrator-pinned apps in the app bar.",
+      "where": "controls[1].ui; Governance controls: second row",
+      "type": "admin-path",
+      "claim": "User pinning is at Teams admin center > Teams apps > Setup policies > policy > Edit > User pinning.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
-      "quote": "If the user pinning option is turned off, then the users lose existing pins and only the agents and apps pinned by the admins are available in the app bar.",
+      "quote": "go to Teams apps > Setup policies.\nChoose the policy you want to edit and then select Edit.\nOptionally, turn on User pinning to allow users to pin agents and apps and change the order of the pinned agents and apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
+      "where": "controls[1].api; Governance controls: second row",
+      "type": "command",
+      "claim": "Set-CsTeamsAppSetupPolicy -Identity <policy name> -AllowUserPinning $false documents disabling user pinning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
+      "quote": "-AllowUserPinning\nIf you turn this off, the user's existing app pins will be removed and replaced with the apps defined in this policy.\nType: Boolean\n-Identity\nName of app setup policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "controls[1].governs; Governance controls",
       "type": "behaviour",
-      "claim": "User pinning controls whether users can pin, unpin and reorder their apps on the desktop app bar.",
+      "claim": "User pinning determines whether users can add, remove and rearrange their own app pins.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
       "quote": "If you turn this on, the user's existing app pins will be added to the list of pinned apps set in this policy. Users can rearrange, add, and remove pins as they choose.",
@@ -399,7 +416,29 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 36,
+      "where": "controls[1].note; Governance guidance: Before rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning User pinning off removes users' existing pins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
+      "quote": "If the user pinning option is turned off, then the users lose existing pins",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].note; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "With User pinning off, only administrator-pinned apps remain available in the app bar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
+      "quote": "If the user pinning option is turned off, then the users lose existing pins and only the agents and apps pinned by the admins are available in the app bar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "Governance controls: second paragraph after table",
       "type": "behaviour",
       "claim": "Administrator pins take precedence over user pins.",
@@ -410,10 +449,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 39,
       "where": "Governance controls: second paragraph after table",
       "type": "behaviour",
-      "claim": "With User pinning on, users' own pins appear below administrator pins.",
+      "claim": "With User pinning on, user-pinned apps appear below administrator-pinned apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
       "quote": "If the user pinning option is turned on, then agents or apps pinned by the users display below those pinned by the admins.",
@@ -421,10 +460,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 40,
       "where": "Governance guidance: At rollout; Governance controls",
       "type": "behaviour",
-      "claim": "Editing or assigning a setup policy can take a few hours to take effect.",
+      "claim": "Setup-policy edits and assignments can take a few hours to take effect.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
       "quote": "After you edit or assign a policy, it can take a few hours for changes to take effect.",
@@ -432,54 +471,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Security & identity; rationale: risk",
-      "type": "applicability",
-      "claim": "Pinning respects governance controls and does not make apps available to users who are not allowed to use them.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
-      "quote": "Pinning respects other governance controls and agent and apps aren't available to users who aren't allowed to use it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Why it matters; Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Nothing in the redesign changes which apps a user is allowed to run or open.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'Teams app bar redesign changes permissions access'. Read Teams admin release notes, app setup policies and Manage apps. They describe the redesign and existing app governance, but do not state that the redesign changes no app-access permissions.",
-      "severity": "major",
-      "fix": "Remove 'Nothing in the redesign changes which apps a user is allowed to run.' from Why it matters and 'No change to what users can open.' from Security & identity. Retain the sourced explanation that pinning respects governance controls."
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Security & identity; rationale: risk",
-      "type": "admin-path",
-      "claim": "Teams admin center > Teams apps > Manage apps is where administrators control app availability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. Select the app on the Manage apps page and select Allow or Block option.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 41,
-      "where": "controls[2].ui and api; Risk assessment: Change & support; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No administrator UI setting or API for keeping the desktop app bar visible is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Teams\" \"app bar\" \"hide\" \"policy\"' and 'Set-CsTeamsAppSetupPolicy hide app bar visibility'. Read app setup policies, Set-CsTeamsAppSetupPolicy and Teams admin release notes. No admin visibility setting or parameter was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
       "where": "controls[0].note; controls[1].note; Governance controls: final paragraph",
       "type": "command",
-      "claim": "Microsoft instructs administrators to create and modify setup policies in the admin center, not with Set-CsTeamsAppSetupPolicy.",
+      "claim": "The Set-CsTeamsAppSetupPolicy reference instructs administrators not to use it for policy creation or modification and to use the admin center instead.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
       "quote": "do not use this cmdlet. We require that all creation and modification of app setup polices (not including the assignment or removal of policies from users) happens in the Microsoft Teams & Skype for Business Admin Center",
@@ -487,52 +482,129 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 42,
       "where": "Governance controls: final paragraph",
       "type": "command",
-      "claim": "PowerShell is supported for assigning setup policies to users.",
+      "claim": "The PowerShell restriction on modifying setup policies does not prohibit policy assignment to users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
-      "quote": "You can change the existing policies for a user using PowerShell. For more information, see assign policies to users and groups.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
+      "quote": "all creation and modification of app setup polices (not including the assignment or removal of policies from users)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[2].ui; controls[2].api; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "No tenant or policy admin UI or automation control is documented for whether users can hide the desktop app bar.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"app bar\" \"hide\" \"policy\"' and 'Teams app bar hide PowerShell Set-CsTeamsAppSetupPolicy visibility policy'; read teams-app-setup-policies, Set-CsTeamsAppSetupPolicy and Teams settings excerpts. No bar-visibility admin setting or parameter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes layout and navigation changes without describing new data access.",
+      "where": "Governance controls: first paragraph after table",
+      "type": "absence",
+      "claim": "The setup-policy page and Set-CsTeamsAppSetupPolicy reference do not document a setting that decides app-bar visibility.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Apps are easier to scan in a cleaner View more apps list, the overflow menu is less cluttered, and you can choose to show or hide the app bar to create more space for your work.",
+      "source": null,
+      "quote": "Searched: 'Teams app bar hide PowerShell Set-CsTeamsAppSetupPolicy visibility policy'; read the complete teams-app-setup-policies and Set-CsTeamsAppSetupPolicy pages, including every parameter. Neither documents app-bar visibility.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "What's changing: third paragraph",
-      "type": "absence",
-      "claim": "Neither the roadmap nor the release notes states whether the redesign requires administrator action.",
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "applicability",
+      "claim": "Pinning respects other governance controls and does not make an app available to a user who is not allowed to use it.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Teams\" \"simplified\" \"app bar\" \"default\"'. Read the roadmap record and Teams admin release notes. Both describe the redesigned list, overflow menu and user visibility choice, without stating whether administrator action is required.",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
+      "quote": "If an admin pins an agent or app, it is added and pinned in the Teams client for the allowed users only. Pinning respects other governance controls and agent and apps aren't available to users who aren't allowed to use it.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Risk assessment: Autonomy & actions",
+      "where": "Risk assessment: Security & identity",
+      "type": "admin-path",
+      "claim": "The Manage apps page is reached through Teams admin center > Teams apps > Manage apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "applicability",
+      "claim": "Administrators control Teams app availability through Manage apps rather than granting access by pinning an app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "From the Manage apps page, you can review agents and apps before allowing them, access support information, and control their availability across your organization, either per user or per app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Why it matters: final sentence; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Nothing in the redesign changes which apps a user is allowed to run or open.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"app bar\" redesign permissions'; read teams-admin, teams-app-setup-policies and manage-apps. Existing governance is documented, but no text states this redesign changes no access permissions.",
+      "severity": "major",
+      "fix": "Remove 'Nothing in the redesign changes which apps a user is allowed to run.' from Why it matters and 'No change to what users can open.' from Security & identity. Retain the sourced explanation that pinning respects governance controls."
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The roadmap describes layout and navigation changes rather than automated actions.",
+      "claim": "The roadmap description discusses navigation and layout rather than describing new data access.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Apps are easier to scan in a cleaner View more apps list, the overflow menu is less cluttered, and you can choose to show or hide the app bar to create more space for your work.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap description discusses layout and navigation rather than automated actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We’ve simplified the app bar to help you focus on what matters. Apps are easier to scan in a cleaner View more apps list, the overflow menu is less cluttered, and you can choose to show or hide the app bar to create more space for your work.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance guidance: Before rollout, second bullet",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams apps > Setup policies is the route given for checking which apps policies pin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
+      "quote": "Sign in to the Teams admin center and go to Teams apps > Setup policies.\nChoose the policy you want to edit and then select Edit.\nUnder Pinned apps, select Add apps.",
+      "severity": "minor",
+      "fix": "Extend the parenthetical route to 'Teams admin center > Teams apps > Setup policies > policy > Edit > Pinned apps'. The cited page https://learn.microsoft.com/microsoftteams/teams-app-setup-policies documents these steps; the current route stops on the policy list."
+    },
+    {
+      "n": 52,
+      "where": "rationale: cost",
+      "type": "cost",
+      "claim": "The only cost of the redesign is helpdesk and training time.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams simplified app bar licensing price meter add-on permissions access'; read teams-service-description, teams-admin feature entry and Teams add-on licensing excerpts. They do not state that this redesign has no direct charge; no separate charge is documented.",
+      "severity": "blocker",
+      "fix": "Replace 'the only cost is helpdesk and training time' with 'no separate licence, add-on or meter is documented for this change; budget for helpdesk and training time'. Keep the low cost rating and the existing Teams service-description citation."
     }
   ],
   "precheck": {
-    "at": "2026-12-15T13:45:41.108Z",
+    "at": "2026-12-18T11:23:23.596Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -634,6 +706,12 @@
     },
     {
       "date": "2026-12-11",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-15",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

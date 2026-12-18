@@ -86,15 +86,17 @@ changes:
     note: "Corrected: the Intune Receive data from other apps path now links to the Android settings reference that documents it, and the risk text no longer lists picker sources the roadmap does not name."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 49
+  confirmed: 49
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -193,8 +195,8 @@ cost: Low. Chat is part of the Teams licence the user already holds and no separ
 impact: Medium. Every Teams user on Android who attaches files or photos meets a changed compose menu; desktop, web and, per the roadmap record, iOS users are not listed.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table; Scope: Roles / admin-path: In Microsoft Intune admin center, Apps > Protection > Create policy > Android > Data protection > Receive data from other apps reaches the inbound data control. | Found: ## Data protection ### Data Transfer Receive data from other apps | Specify what apps can transfer data to this app | Fix: Expand the path to 'Apps > Protection > Create policy > Android > Basics > Apps > Data protection > Data Transfer > Receive data from other apps'. The cited settings reference gives the final control; the already-cited https://learn.microsoft.com/intune/app-management/protection/create-policy gives the wizard route. The omitted Basics fields and app-target selection do not invalidate the printed steps. | Source: https://learn.microsoft.com/intune/app-management/protection/ref-settings-android#data-protection
+- [supported, minor] controls[2].ui; Scope: Roles; Governance controls table / admin-path: Microsoft Intune admin center > Apps > Protection > Create policy > Android > Data protection > Receive data from other apps reaches the inbound data control. | Found: ## Data protection ### Data Transfer Receive data from other apps | Specify what apps can transfer data to this app | Fix: Expand controls[2].ui.path and the matching table path to 'Apps > Protection > Create policy > Android > Basics > Apps > Data protection > Data Transfer > Receive data from other apps'. The already-cited https://learn.microsoft.com/intune/app-management/protection/create-policy supplies the wizard route. The omitted Basics fields and app-target selection are permitted omissions, not a wrong route. | Source: https://learn.microsoft.com/intune/app-management/protection/ref-settings-android#data-protection
 -->

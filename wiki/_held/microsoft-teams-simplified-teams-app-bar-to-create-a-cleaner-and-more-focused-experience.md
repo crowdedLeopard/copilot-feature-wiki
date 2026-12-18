@@ -85,18 +85,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 52 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-15"
+  status: "held"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 45
-  unconfirmed: 1
+  claims: 52
+  confirmed: 50
+  unconfirmed: 2
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "25bcc63d36ac4e7c208d8771c48534e3"
 ---
 
@@ -194,8 +196,11 @@ cost: Low. Part of the Teams desktop client, which the Teams service description
 impact: High. The roadmap describes a redesign of Teams desktop navigation, including a user choice to hide the app bar.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; Risk assessment: Security & identity / behaviour: Nothing in the redesign changes which apps a user is allowed to run or open. | Found: Searched: 'Teams app bar redesign changes permissions access'. Read Teams admin release notes, app setup policies and Manage apps. They describe the redesign and existing app governance, but do not state that the redesign changes no app-access permissions. | Fix: Remove 'Nothing in the redesign changes which apps a user is allowed to run.' from Why it matters and 'No change to what users can open.' from Security & identity. Retain the sourced explanation that pinning respects governance controls.
+- [unsupported, major] Why it matters: final sentence; Risk assessment: Security & identity / behaviour: Nothing in the redesign changes which apps a user is allowed to run or open. | Found: Searched: '"Teams" "app bar" redesign permissions'; read teams-admin, teams-app-setup-policies and manage-apps. Existing governance is documented, but no text states this redesign changes no access permissions. | Fix: Remove 'Nothing in the redesign changes which apps a user is allowed to run.' from Why it matters and 'No change to what users can open.' from Security & identity. Retain the sourced explanation that pinning respects governance controls.
+- [unsupported, blocker] rationale: cost / cost: The only cost of the redesign is helpdesk and training time. | Found: Searched: 'Teams simplified app bar licensing price meter add-on permissions access'; read teams-service-description, teams-admin feature entry and Teams add-on licensing excerpts. They do not state that this redesign has no direct charge; no separate charge is documented. | Fix: Replace 'the only cost is helpdesk and training time' with 'no separate licence, add-on or meter is documented for this change; budget for helpdesk and training time'. Keep the low cost rating and the existing Teams service-description citation.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance guidance: Before rollout, second bullet / admin-path: Teams admin center > Teams apps > Setup policies is the route given for checking which apps policies pin. | Found: Sign in to the Teams admin center and go to Teams apps > Setup policies. Choose the policy you want to edit and then select Edit. Under Pinned apps, select Add apps. | Fix: Extend the parenthetical route to 'Teams admin center > Teams apps > Setup policies > policy > Edit > Pinned apps'. The cited page https://learn.microsoft.com/microsoftteams/teams-app-setup-policies documents these steps; the current route stops on the policy list. | Source: https://learn.microsoft.com/microsoftteams/teams-app-setup-policies
 -->

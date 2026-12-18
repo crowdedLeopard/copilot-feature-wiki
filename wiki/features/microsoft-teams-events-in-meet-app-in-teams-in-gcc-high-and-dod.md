@@ -92,7 +92,7 @@ controls:
     note: "Default Everyone."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-16"
+updated: "2026-12-18"
 roadmapModified: "2026-11-12T01:50:56"
 changes:
   - date: "2026-12-04"
@@ -111,19 +111,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 52 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-18"
+    note: "Corrected the Attendee Capacity Pack statement in Cost and licensing and the cost rationale: the organisation must have a base licence from the advanced event features category to purchase attendee packs."
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-18"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 51
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "6abb31c2a4f193fefe8d141fa4c3d6a5"
+  contradicted: 0
+  attempts: 0
+  hash: "3c3c14f8a213d4ff44bcfbb8e386c7af"
 ---
 
 ## What's changing
@@ -161,7 +165,7 @@ If nobody acts, the app arrives for all users, and whatever the events policies 
 
 **Licence.** The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) says all eligible Teams licences include the foundational capabilities needed to create and run events, and that capability and attendee capacity vary with the organiser's licence. Foundational licences allow up to 1,000 attendees with engagement features; advanced licences allow up to 3,000 with chat, reactions, raise hand, polls and Q&A, provided the Microsoft Teams Events service plan is enabled; both allow 10,000 in a view-only experience with Q&A.
 
-**Add-on.** The [Attendee Capacity Pack](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack) add-on lets organisers scale events up to 100,000 attendees, and Microsoft lists it as available in GCC High and DoD.
+**Add-on.** The [Attendee Capacity Pack](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack) add-on lets organisers scale events up to 100,000 attendees, and Microsoft lists it as available in GCC High and DoD. The organisation must have a base licence from the advanced event features category to purchase attendee packs.
 
 **Indirect costs.** Admin time to review events policies, and communication about the rename.
 
@@ -215,12 +219,12 @@ These are the existing Teams events policy settings. Learn states that the exist
 
 <!-- rationale
 risk: Medium. Users can discover events across the organisation, and the events policy's attendance settings default to Everyone, so events can be opened to people outside the tenant unless the policy is changed.
-cost: Low. Microsoft's events licensing overview says eligible Teams licences include the foundational event features; the known cost is admin time and user communication. An Attendee Capacity Pack add-on can increase event capacity to 100,000 attendees.
+cost: Low. Microsoft's events licensing overview says eligible Teams licences include the foundational event features; the known cost is admin time and user communication. An Attendee Capacity Pack add-on can increase event capacity to 100,000 attendees; the organisation must have a base licence from the advanced event features category to purchase attendee packs.
 impact: High. The Events app is preinstalled for all Teams users, so everyone sees the Meet app renamed and the new discovery view.
 -->
 
-<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Add-on; rationale: cost / licensing: The Attendee Capacity Pack add-on lets organisers scale to 100,000 attendees, without stating its advanced-category base-licence prerequisite. | Found: Your organization must have a base license from the advanced event features category to purchase attendee packs. | Fix: Add this qualification to the Attendee Capacity Pack sentence in Cost and licensing and the cost rationale: 'The organisation must have a base licence from the advanced event features category to purchase attendee packs.' Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; controls[0].note; Governance controls / applicability: Interactive events up to 1,000 attendees use webinar policy settings. | Found: Interactive events up to 1,000 attendees use webinar policy settings, while events optimized for large audiences use town hall policy settings. | Fix: After the general policy mapping, add: "The separate Teams service description lists Webinars (Teams events) as unavailable in DoD, while Town halls (Teams events) are available; do not treat the general policy guidance as confirmation of DoD webinar availability." Cite and add https://learn.microsoft.com/office365/servicedescriptions/teams-service-description to sources. | Source: https://learn.microsoft.com/microsoftteams/plan-events
 -->

@@ -81,15 +81,17 @@ changes:
     note: "Corrected: added Microsoft's announced retirement of Together mode beginning 30 June 2026, narrowed the licensing absence to the new flow (custom scenes need Teams Premium), and removed the prerequisites claim and steps to test the new flow."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -183,7 +185,7 @@ cost: Low. Together mode is part of Teams meetings, which the Teams service desc
 impact: Low. Only people who use Together mode in Teams meetings on desktop and Mac notice, and what changes is how the view is set up, not what it does.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Governance controls: final sentence / role: The PowerShell reference describes OrganizerOnlyUserOverride as making only the organiser a presenter. | Found: OrganizerOnlyUserOverride: Only the meeting organizer can be a presenter and all meeting participants are designated as attendees. This parameter corresponds to the Only me setting in Teams. | Fix: Replace the final sentence with: 'The PowerShell reference describes OrganizerOnlyUserOverride as allowing only the organiser to present (Only me); the admin guidance separately lists Only organizers and co-organizers, allowing the organiser and chosen co-organisers to present.' Both sources are already cited: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy and https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy

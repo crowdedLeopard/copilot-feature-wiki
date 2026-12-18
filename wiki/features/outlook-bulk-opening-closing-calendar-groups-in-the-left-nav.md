@@ -60,15 +60,17 @@ changes:
     note: "Corrected the release-notes date: the new Outlook for Windows release notes run through 11 December 2026 and still do not list the feature."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-12"
+  status: "verified-with-gaps"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
+  claims: 39
+  confirmed: 39
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -159,4 +161,10 @@ Microsoft Learn documents no organisation or per-policy setting for this option 
 risk: Low. The roadmap item describes a display option for calendars already in a user's calendar list; it describes no change to calendar sharing, permissions or data.
 cost: None. The option sits inside Outlook on the web, which the Exchange Online service description lists for every Exchange Online plan, and Microsoft publishes no separate licence or meter for it.
 impact: Low. Only users who keep several calendars in a calendar group and choose to use the new select or clear action will notice it.
+-->
+
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance controls: paragraph after table / applicability: The general Calendar policy setting controls access to the whole calendar in Outlook on the web and new Outlook for Windows. | Found: Calendar: If set to Enabled, users can use the Calendar in Outlook on the web and the new Outlook for Windows. | Fix: Replace the final sentence of Governance controls with: 'The policy-creation article lists a Calendar setting for calendar access in Outlook on the web and new Outlook for Windows, but the Set-OwaMailboxPolicy reference says CalendarEnabled is functional only in on-premises Exchange. Neither documents a separate calendar-group selection switch.' Both sources are already cited: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy and https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps#-calendarenabled. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy
 -->

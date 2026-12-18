@@ -84,15 +84,17 @@ changes:
     note: "Corrected: the summary gives October CY2025 as the roadmap target, the licensing text cites Microsoft's statement that Editor is included in Outlook on the web with a Microsoft 365 account, and one checklist step is reworded."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -184,9 +186,9 @@ cost: Low. Outlook on the web comes with the Exchange Online and Microsoft 365 p
 impact: High. Every GCC High and DoD user who writes email in Outlook on the web sees underlined suggestions while composing.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] rationale: impact / behaviour: Every GCC High and DoD user who writes email in Outlook on the web sees underlined suggestions while composing. | Found: Editor provides real-time suggestions in the message body ... Turn specific Editor suggestion types on or off in Outlook on the web or Outlook.com ... Select the buttons on or off per your preferences. | Fix: Replace the impact rationale with: "High. The roadmap describes automatic spelling and grammar checking while people compose email in Outlook on the web in GCC High and DoD." This describes the audience without implying suggestions remain visible regardless of user preferences. | Source: https://support.microsoft.com/topic/620b24fc-9cc5-4a2f-a26b-9ff4e02cc193
-- [supported, minor] What's changing / behaviour: Connected experiences use cloud-based services. | Found: Connected experiences that use cloud-based functionality to provide enhanced Office features to you and your users. | Fix: Add "Overview of privacy controls for Microsoft 365 Apps for enterprise" at https://learn.microsoft.com/microsoft-365-apps/privacy/overview-privacy-controls to sources for the description of connected experiences as cloud services. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/overview-privacy-controls
+- [supported, minor] What's changing / behaviour: Connected experiences use cloud-based functionality. | Found: Connected experiences that use cloud-based functionality to provide enhanced Office features to you and your users. | Fix: Add 'Overview of privacy controls for Microsoft 365 Apps for enterprise' at https://learn.microsoft.com/microsoft-365-apps/privacy/overview-privacy-controls to sources for the existing description of connected experiences as cloud services. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/overview-privacy-controls
+- [supported, minor] rationale: impact / behaviour: Every GCC High and DoD user who writes email in Outlook on the web sees underlined suggestions while composing. | Found: Editor provides real-time suggestions in the message body ... Turn specific Editor suggestion types on or off in Outlook on the web or Outlook.com ... Select the buttons on or off per your preferences. | Fix: Replace the impact rationale with: 'High. The roadmap describes automatic spelling and grammar checking while people compose email in Outlook on the web in GCC High and DoD.' This preserves the default-impact judgement without implying that suggestions remain visible regardless of user preferences. | Source: https://support.microsoft.com/topic/620b24fc-9cc5-4a2f-a26b-9ff4e02cc193
 -->

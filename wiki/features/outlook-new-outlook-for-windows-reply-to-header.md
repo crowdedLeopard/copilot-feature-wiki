@@ -82,10 +82,12 @@ changes:
     note: "Corrected: licensing now gives the multiple-account rule (a qualifying licence on any account lets Business Basic or E1 accounts be added); mail flow rules are described as an option for oversight, not a requirement."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 35 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 35 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-12"
+  date: "2026-12-18"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

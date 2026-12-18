@@ -100,15 +100,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -203,9 +205,9 @@ cost: Low. Microsoft has not published a charge specific to this view; the Creat
 impact: Medium. Members of shared mailboxes that have an archive, working in new Outlook for Windows, see an extra archive entry in the folder pane.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The cited delegation route is Exchange admin center > Recipients > Mailboxes > mailbox > Mailbox Delegation > Read and manage (Full Access) > Edit > Add members. | Found: Click Mailbox Delegation and configure one or more of the following permissions: ... Read and manage (Full Access) ... click Edit under the appropriate permission, and then click ... Add members. | Fix: Keep the cited path. Add this note: 'Create a shared mailbox documents another EAC route: Recipients > Mailboxes > shared mailbox > Edit > Mailbox permissions > Manage mailbox delegation > Add or Remove (https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox).' Both cited Microsoft pages were read and give different routes. | Source: https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients
-- [supported, minor] Governance controls: notes; Open questions: ShowOnlineArchiveEnabled / absence: Microsoft does not describe whether a setting can hide a shared mailbox archive while leaving the shared mailbox available in new Outlook. | Found: Searched: ShowOnlineArchiveEnabled hide shared mailbox archive new Outlook policy. Read Set-OwaMailboxPolicy and Map classic Outlook policies to new Outlook; the latter maps archive settings to the parameter but neither explains shared-archive-only hiding. | Fix: Replace the absence sentence with: 'Microsoft maps mailbox archive settings in new Outlook to Set-OwaMailboxPolicy -ShowOnlineArchiveEnabled, but does not describe whether it hides a shared mailbox archive while leaving its primary mailbox available.' Cite https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook. Keep the narrower shared-mailbox question open.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The cited EAC delegation path is Recipients > Mailboxes > mailbox > Mailbox Delegation > Read and manage (Full Access) > Edit > Add members. | Found: Click **Mailbox Delegation** and configure one or more of the following permissions: ... **Read and manage (Full Access)** ... click **Edit** under the appropriate permission, and then click ... **Add members**. | Fix: Keep the cited path. Add this note: 'Create a shared mailbox documents another EAC route: Recipients > Mailboxes > shared mailbox > Edit > Mailbox permissions > Manage mailbox delegation > Add or Remove (https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox).' Both cited Microsoft pages give these different routes. | Source: https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients
+- [supported, minor] Governance controls: notes; Open questions: ShowOnlineArchiveEnabled / absence: Microsoft does not describe whether a setting hides a shared mailbox's archive while leaving the primary shared mailbox available in new Outlook. | Found: Searched: new Outlook shared mailbox online archive hide ShowOnlineArchiveEnabled enable default licensing price. Read Set-OwaMailboxPolicy and Map classic Outlook policies to new Outlook; archive settings map to ShowOnlineArchiveEnabled, but shared-archive-only hiding is not described. | Fix: Replace the absence sentence with: 'Microsoft maps mailbox archive settings in new Outlook to Set-OwaMailboxPolicy -ShowOnlineArchiveEnabled, but does not describe whether it hides a shared mailbox archive while leaving its primary mailbox available.' Cite https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook. Keep the narrower shared-mailbox question open.
 -->

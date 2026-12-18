@@ -106,15 +106,17 @@ changes:
     note: "Corrected the external forwarding note: Microsoft states that disabling automatic forwarding disables Inbox rules that redirect to external addresses. Added the Business Basic secondary-account qualification and removed an unsupported checklist step."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -208,8 +210,8 @@ cost: Low. The feature comes with Outlook's existing licence and no separate lic
 impact: Low. Nothing runs until a user chooses to run a rule over a folder; users who never do so see only a new option in Outlook.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Exchange admin center > Roles > Outlook web app policies is the starting place to check policies with Inbox Rules turned off. | Found: go to Roles > Outlook web app policies. select the policy that you want to view or configure Features: Select Manage features. | Fix: Expand the first Before rollout bullet's parenthetical path to 'Exchange admin center > Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules', matching controls[0].ui. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
+- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: EAC > Roles > Outlook web app policies is the starting page for checking policies with Inbox Rules turned off. | Found: go to Roles > Outlook web app policies. ... select the policy that you want to view or configure ... Features: Select Manage features. | Fix: Replace the first Before rollout bullet's parenthetical path with 'Exchange admin center > Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules', matching controls[0].ui. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
 -->
