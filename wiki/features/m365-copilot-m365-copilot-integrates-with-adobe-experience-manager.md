@@ -100,17 +100,19 @@ changes:
     note: "Corrected: cost now variable (pay-as-you-go agents consume Copilot Credits); Copilot Visibility marked as documented for partner connectors only; licensing advice to users reworded; admin paths completed."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-02"
+  status: "verified-with-gaps"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
+  claims: 85
   confirmed: 84
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "ef752ee56c39761689ecbea636200529"
 ---
@@ -211,4 +213,10 @@ The content path filters decide which AEM pages are indexed; staged rollout deci
 risk: Medium. The connector does not crawl AEM permissions, so every indexed page is visible to all Microsoft 365 users; content path filters and staged rollout are the controls, and nothing is indexed until an AI administrator deploys it.
 cost: Variable. Synced indexing incurs no extra cost for Microsoft 365 licensed tenants, but pay-as-you-go agent use consumes Copilot Credits. Copilot grounding requires the documented Copilot entitlement; administration also takes staff time.
 impact: Low. Users see nothing until an AI administrator creates a connection; after that, everyone in the rollout audience can find AEM pages in Copilot and Microsoft Search.
+-->
+
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: At rollout and After rollout / consistency: The checklist's connection-state and service-health monitoring steps have matching controls-table entries. | Found: Check that the first full crawl reaches Ready ... Watch the service health Issues section ... The table contains only connection creation, content-path exclusion, staged audience and Copilot Visibility. | Fix: Remove the checklist bullets 'Check that the first full crawl reaches Ready on the Your Connections tab before widening the audience' and 'Watch the service health Issues section for Failed connection notifications'; these monitoring steps have no controls-table rows.
 -->

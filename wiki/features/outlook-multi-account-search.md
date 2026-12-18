@@ -4,7 +4,7 @@ slug: "outlook-multi-account-search"
 roadmapId: 570441
 topic: "modern-work"
 products: ["Outlook"]
-summary: "Outlook search that mixes results from several mailboxes into one ranked list, with normal mail actions. Targeted Release notes for new Outlook for Windows list it from 20 November 2026; no admin setting is documented. Review which mailboxes users can open."
+summary: "Outlook search that mixes results from several mailboxes into one ranked list, with normal mail actions. Release notes for new Outlook for Windows list it from December 17, 2026; no admin setting is documented. Review which mailboxes users can open."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -92,7 +92,7 @@ controls:
     note: "Default is blank ($null), which allows work or school accounts from any domain; an empty list prevents any from being added."
 confidence: "medium"
 created: "2026-12-05"
-updated: "2026-12-06"
+updated: "2026-12-18"
 roadmapModified: "2026-09-17T23:00:52"
 changes:
   - date: "2026-12-05"
@@ -109,26 +109,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-18"
+    note: "Corrected: release notes for new Outlook for Windows list multi-mailbox search from December 17, 2026; summary and the first open question updated to match."
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-18"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 57
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "783bfc0f45fa18b4545a239ccfca3289"
+  contradicted: 0
+  attempts: 0
+  hash: "ca4187b4dfa07501134add75ceb0418f"
 ---
 
 ## What's changing
 
 Microsoft plans to let Outlook users search several mailboxes at once and see the results in a single ranked list. The roadmap item states that users "will be able to see results from multiple mailboxes interweaved in a single ranked list and will be able to do standard mail actions" on them.
 
-Microsoft's November 20, 2026 Targeted Release notes for new Outlook for Windows say users can now search across multiple mailboxes at once. The roadmap still lists In development, an October CY2026 target and the Web platform. The single ranked list and the mail actions are described in the roadmap item; the release notes do not describe them. The item does not say which kinds of mailbox are included (shared mailboxes, delegated mailboxes, other work accounts or personal accounts). The Targeted Release notes describe automatic feature delivery in new Outlook for Windows; whether the combined list is the default search scope remains unstated.
+Microsoft's November 20, 2026 Targeted Release notes for new Outlook for Windows say users can now search across multiple mailboxes at once. Microsoft's December 17, 2026 release notes for new Outlook for Windows also say users can now search across multiple mailboxes at once; the roadmap still lists In development and Web. The single ranked list and the mail actions are described in the roadmap item; the release notes do not describe them. The item does not say which kinds of mailbox are included (shared mailboxes, delegated mailboxes, other work accounts or personal accounts). The Targeted Release notes describe automatic feature delivery in new Outlook for Windows; whether the combined list is the default search scope remains unstated.
 
 The roadmap item is **In development**, targeted for **October CY2026**, for general availability in the Worldwide (Standard Multi-Tenant) cloud on the Web platform. That target month has passed while the item still shows In development, so treat the date as slipped until Microsoft updates it. No Message center post for the item has been supplied.
 
@@ -206,7 +210,7 @@ Microsoft Learn documents no admin setting for multi-account search itself at th
 
 ## Open questions
 
-- Is multi-account search available in Standard Release or Outlook on the web? Watch the roadmap item and Message center.
+- Is multi-account search available in Outlook on the web? Watch the roadmap item and Message center.
 - Which mailboxes does the combined search include: shared mailboxes opened through Full Access, other users' mailboxes, archive mailboxes, other work accounts, personal accounts?
 - Is the combined list the default search scope, or does each user choose it, and will an Outlook on the web mailbox policy or Cloud Policy setting control it?
 - Which "standard mail actions" are available on results from another mailbox, and how does the list show which mailbox a result belongs to?
@@ -216,13 +220,4 @@ Microsoft Learn documents no admin setting for multi-account search itself at th
 risk: Low. The roadmap item describes combining search results from mailboxes into one list; it names no new permission, data source or sharing.
 cost: Low. Outlook on the web comes with every Exchange Online plan in Microsoft's service description; the only known cost is admin time and user communication. No licence specific to this feature is published.
 impact: Medium. People who work across more than one mailbox, such as shared-mailbox teams and delegates, will notice; single-mailbox users are unlikely to.
--->
-
-<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: Standard Release availability; What's changing; summary / absence: Whether multi-account search is available in Standard Release remains an open question. | Found: ## December 17, 2026 - You can now search across multiple mailboxes at once. | Fix: In What's changing, add: "Microsoft's December 17, 2026 Standard Release notes for new Outlook for Windows also say users can now search across multiple mailboxes at once; the roadmap still lists In development and Web." In the summary, replace the Targeted Release sentence with: "Standard Release notes for new Outlook for Windows list it from December 17, 2026; no admin setting is documented." Replace the first Open questions bullet with: "Is multi-account search available in Outlook on the web? Watch the roadmap item and Message center." Retain both release-note sources and the distinction between automatic delivery and an unstated default search scope. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: The Exchange Online service description says user subscriptions are not required for shared mailboxes. | Found: User subscriptions are not required for conference rooms and shared mailboxes. | Fix: After the shared-mailbox subscription statement, add: "Microsoft's shared-mailbox guidance separately requires additional licences for mailboxes over 50 GB, expanded archiving and litigation hold, and says advanced features might require licences." Cite https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes#before-creating-a-shared-mailbox. | Source: https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description
-- [supported, minor] Cost and licensing: New Outlook for Windows / licensing: The new Outlook licensing page permits secondary Business Basic or E1 accounts after an account with a qualifying desktop-app licence is added. | Found: Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1. | Fix: Append: "Microsoft's Supported accounts in new Outlook for Windows page says accounts with SKUs lacking Outlook client-app licences are not supported; that statement differs from the licensing page's explicit allowance for secondary accounts." Cite https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types alongside the licensing page. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
 -->

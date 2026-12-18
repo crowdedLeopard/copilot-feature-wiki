@@ -93,18 +93,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 63 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-12"
+  status: "held"
+  date: "2026-12-18"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
-  unconfirmed: 0
+  claims: 63
+  confirmed: 62
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "1e70c12f19b6f6fe9a6743051a57f881"
 ---
 
@@ -194,4 +196,10 @@ Enabling or disabling an archive needs the Mail Recipients role. Disabling an ar
 risk: Low. The roadmap describes a display-state change and does not describe new access to archive content.
 cost: Low. Microsoft publishes no licence or meter for this change; the online archive itself comes with the Exchange Online plans that include archiving or the Exchange Online Archiving add-on. The only cost is a line in user communications.
 impact: Low. Only users who have an online archive and use Outlook on the web or the new Outlook for Windows will notice, and only as the archive staying expanded or collapsed between visits.
+-->
+
+<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] rationale: cost / cost: The only cost of this change is a line in user communications. | Found: Searched: 'Outlook remember online archive folder pane state licensing price meter'; read the roadmap, archiving service description, Exchange Online limits and release notes. None states that this change has no other cost. | Fix: Replace 'The only cost is a line in user communications.' with 'Allow for a line in user communications.' Keep the low cost rating.
 -->

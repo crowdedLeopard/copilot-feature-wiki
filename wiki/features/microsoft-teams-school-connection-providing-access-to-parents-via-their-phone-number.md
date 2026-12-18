@@ -83,15 +83,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 59
+  claims: 68
+  confirmed: 66
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -195,9 +197,9 @@ cost: Low. The only cost the sources show is admin time to check parent contact 
 impact: Medium. Parents and guardians of students at schools that use School Connection notice it, along with the school IT staff who keep their contact details.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist instruction to check School Connection enablement has a corresponding controls-table row. | Found: confirm with the Teams administrator whether it is enabled in the Teams admin center. Table: Parent and guardian contacts, including phone numbers, written to each student's record; Whether educators can update parents' contact information. | Fix: Remove the clause 'and confirm with the Teams administrator whether it is enabled in the Teams admin center' from the first Before rollout bullet. Keep the existing prose about School Connection enablement; do not add a row.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instruction to review parent-contact approval requests has a corresponding controls-table row. | Found: Review approval requests for parent contact changes in the Approvals app promptly. Table: Parent and guardian contacts, including phone numbers, written to each student's record; Whether educators can update parents' contact information. | Fix: Remove the After rollout bullet beginning 'Review approval requests for parent contact changes in the Approvals app promptly'. Keep the existing explanatory prose about the Approvals app; do not add a row.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist instruction to check School Connection enablement is represented in the controls table. | Found: Checklist: 'confirm with the Teams administrator whether it is enabled in the Teams admin center.' Table rows: parent and guardian contacts written to student records; whether educators can update parents' contact information. | Fix: Remove 'and confirm with the Teams administrator whether it is enabled in the Teams admin center' from the first Before rollout bullet. Preserve the existing explanatory prose about School Connection enablement; do not add a controls row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instruction to review parent-contact approval requests is represented in the controls table. | Found: Checklist: 'Review approval requests for parent contact changes in the Approvals app promptly'. Table rows: parent and guardian contacts written to student records; whether educators can update parents' contact information. | Fix: Remove the After rollout bullet beginning 'Review approval requests for parent contact changes in the Approvals app promptly'. Preserve the existing explanatory prose about Approvals; do not add a controls row.
 -->

@@ -18,7 +18,7 @@ defaultState: "on"
 action: "act-now"
 licensing:
   model: "add-on"
-  notes: "Room reports need qualifying licensing: Microsoft documents Teams Shared Space or Teams Shared Space - Single Space on the room account, and existing Shared Space licensed devices also confer room analytics; the BYOD page additionally lists Pro-licensed rooms. Microsoft's desk page says desk reports are in preview and need no licence."
+  notes: "Room reports need Teams Shared Space or Teams Shared Space - Single Space on the room account, or an existing Shared Space licensed device; the BYOD page also lists Pro-licensed rooms. Desks: the bookable-desks FAQ says preview reports need no licence; the December 16, 2026 release notes require a Shared Space or Single Space licence for desk utilization analytics."
 audiences: ["m365-admin","service-owner","finops"]
 tags: ["teams","byod-rooms","bookable-desks","pro-management-portal","teams-shared-space","monitoring"]
 sources:
@@ -97,7 +97,7 @@ controls:
     note: "Assignment pages are written for users; the licensing page describes assigning the licence to room accounts."
 confidence: "medium"
 created: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-18"
 roadmapModified: "2026-06-09T20:46:16"
 changes:
   - date: "2026-12-06"
@@ -114,19 +114,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 77 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-18"
+    note: "Corrected desk-report licensing: the December 16, 2026 release notes require a Shared Space or Single Space licence for desk utilization analytics, while the bookable-desks FAQ calls preview reports free; narrowed the five-user filter to BYOD peripherals."
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-18"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 77
-  confirmed: 76
+  confirmed: 77
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "162ba543f1073b82da89c92f4e7b861c"
+  contradicted: 0
+  attempts: 0
+  hash: "75cc8b1ad7c9dfb28cd8cb5a9e85e456"
 ---
 
 ## What's changing
@@ -146,7 +150,7 @@ The Learn page says BYOD reports now run the detection, and the cloud data setti
 ## Risk assessment
 
 **Data exposure**
-- The reports reuse peripheral data crowdsourced from users' Teams clients. Microsoft's page states that no personally identifiable data is collected and applies a personal device filter: a peripheral must be used by at least five unique internal users before it is shown for management.
+- The reports reuse peripheral data crowdsourced from users' Teams clients. Microsoft's page states that no personally identifiable data is collected. The BYOD rooms page describes a personal device filter requiring at least five unique internal users before a BYOD peripheral is available for management.
 - The **BYOD Rooms and Desk management** setting and the `DeviceDataCollection` policy setting stop the flow (see the controls table).
 
 **Security & identity**
@@ -164,7 +168,7 @@ The Learn page says BYOD reports now run the detection, and the cloud data setti
 
 **Price.** The [Teams Shared Space licensing page](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license) says the licence was called Microsoft Teams Shared Devices before April 2026, and that a single $8 Shared Space licence can be used to enable four bookable desks or BYOD rooms: provisioning it for a room shows three additional $0 Teams Shared Space - Single Space licences. The Single Space licence is only available with a Microsoft Customer Agreement (MCA) billing account. A room that already has a Teams Shared Space licensed device, such as a Teams panel, gets usage analytics with no additional Single Space licence.
 
-**Desks.** The [bookable desks page](https://learn.microsoft.com/microsoftteams/rooms/bookable-desks) says desk usage reports are in preview and don't require a licence to access; its prerequisites say individual desks need Teams Shared Space or Single Space licences on the desk accounts. Licensing for desk reports after preview is not yet published.
+**Desks.** The [bookable desks page](https://learn.microsoft.com/microsoftteams/rooms/bookable-desks) says desk usage reports are in preview and don't require a licence to access; its prerequisites say individual desks need Teams Shared Space or Single Space licences on the desk accounts. The December 16, 2026 [Teams admin release notes](https://learn.microsoft.com/officeupdates/teams-admin) require at least one associated peripheral and a Teams Shared Space or Teams Shared Space - Single Space licence for desk utilization analytics, while the bookable-desks FAQ still describes preview reports as free to access.
 
 **Indirect costs.** Admin time to associate peripherals with rooms and to check flags.
 
@@ -214,21 +218,11 @@ No PowerShell or Graph equivalent is documented for custom portal-role creation 
 
 - How do the roadmap's faulty, undetectable-by-PC and missing states map to the offline and moved states Learn documents? Watch the BYOD rooms page.
 - Do desk reports show the same peripheral status, and when do they leave preview? Watch the bookable desks page.
-- Will desk reports need a Teams Shared Space licence on each desk once out of preview?
-- Can a peripheral flag raise an email notification or ticket, as Teams Rooms incidents do, or is it visible only in the report?
+- How does the bookable-desks FAQ statement about free preview reports align with the December 16, 2026 release-note requirement for licensed desk utilization analytics?
+- Can a peripheral flag raise an email notification or ticket, or is it visible only in the report?
 
 <!-- rationale
 risk: Low. The flags are drawn from peripheral data that Teams clients already send for BYOD management, which Microsoft says contains no personally identifiable data, and the collection can be switched off per user or tenant.
 cost: Medium. Room reports, where the flags appear, need qualifying licensing such as a Teams Shared Space or Teams Shared Space - Single Space licence on the room account; Microsoft lists one $8 Shared Space licence as enabling four BYOD rooms or bookable desks.
 impact: Low. Only administrators and facilities staff with Pro Management portal access see the reports.
--->
-
-<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Desks; Open questions: future desk-report licensing / absence: Licensing for desk reports after preview is not yet published. | Found: To enable utilization analytics, a desk must have at least one associated peripheral device and a Teams Shared Space or Teams Shared Space - Single Space license. | Fix: Remove 'Licensing for desk reports after preview is not yet published.' Replace it with: 'The December 16, 2026 Teams admin release notes require at least one associated peripheral and a Teams Shared Space or Teams Shared Space - Single Space licence for desk utilization analytics, while the bookable-desks FAQ still describes preview reports as free to access.' Cite https://learn.microsoft.com/officeupdates/teams-admin and https://learn.microsoft.com/microsoftteams/rooms/bookable-desks. Replace the licensing open question with 'How does the bookable-desks FAQ statement about free preview reports align with the December 16, 2026 release-note requirement for licensed desk utilization analytics?' Neither source establishes a preview-exit date. | Source: https://learn.microsoft.com/officeupdates/teams-admin
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: The BYOD page describes a personal device filter requiring at least five unique internal users before a peripheral is available for management. | Found: This filter requires that each peripheral be used by at least five unique users internal to the same organization before making the peripheral available for management. | Fix: Narrow the filter clause to: 'The BYOD rooms page describes a personal device filter requiring at least five unique internal users before a BYOD peripheral is available for management.' Do not generalise it to desks: https://learn.microsoft.com/microsoftteams/rooms/bookable-desks says a desk device surfaces after two unique users plug in. | Source: https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device
-- [supported, minor] front matter: licensing.notes; Cost and licensing: Desks / licensing: The bookable-desks FAQ says preview usage reports do not require a licence to access. | Found: These reports are currently in preview and don't require a license to access. | Fix: Keep the FAQ attribution, but append in licensing.notes and the Desks paragraph: 'The December 16, 2026 Teams admin release notes instead say desk utilization analytics requires at least one associated peripheral and a Teams Shared Space or Teams Shared Space - Single Space licence.' Cite https://learn.microsoft.com/officeupdates/teams-admin. Do not infer a preview-exit date. | Source: https://learn.microsoft.com/microsoftteams/rooms/bookable-desks
-- [supported, minor] Open questions: peripheral notifications / behaviour: Teams Rooms incidents can generate notifications or tickets. | Found: There are occasions when a particular device or peripheral is in a known state where you don't want tickets or notifications generated. Using the Suppress ticket functionality, will silence any notification about that particular signal. | Fix: Add https://learn.microsoft.com/microsoftteams/rooms/managed-meeting-rooms-portal to sources for the Teams Rooms comparison, or remove 'as Teams Rooms incidents do' from the question. | Source: https://learn.microsoft.com/microsoftteams/rooms/managed-meeting-rooms-portal
 -->

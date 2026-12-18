@@ -102,19 +102,23 @@ changes:
     note: "Corrected three statements the check could not support: import is now described as moving email from .pst files, with no file-share or any-file claim, and the autonomy note says only where import is started. Added roadmap item 485739 to sources."
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-18"
+    note: "Corrected the Scope users bullet: new Outlook needs a desktop-app licence on at least one added account, and secondary accounts can have plans without desktop apps such as Business Basic or E1. Dropped 'local' from the risk rationale."
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-18"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 56
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "1b4cdc570f8daa1399df609b9b234028"
+  contradicted: 0
+  attempts: 0
+  hash: "2f4f2ff2d512fe8900bda525040bbb5e"
 ---
 
 ## What's changing
@@ -158,7 +162,7 @@ If nobody acts, import is available: .pst support is on by default and `Allow` i
 
 - **Clouds:** GCC, as the roadmap record lists it. Worldwide is covered by roadmap item 485739. The Government Cloud Channels release notes say Outlook for Windows (new) is currently scoped to GCC.
 - **Platform:** desktop, new Outlook for Windows.
-- **Users:** accounts licensed for the desktop Microsoft 365 apps; frontline licences are directed to web and mobile Outlook.
+- **Users:** new Outlook needs a qualifying desktop-app licence on at least one added account; secondary accounts can have plans without desktop apps, such as Business Basic or E1. Microsoft 365 Frontline licences are directed to web and mobile Outlook.
 - **Item types:** email, per the GCC release notes and the roadmap description.
 - **Configuration:** the OutlookDataFile parameter is available only in the cloud-based service and is set per Outlook on the web mailbox policy; the permissions needed are those in the "Outlook on the web mailbox policies" entry of *Feature permissions in Exchange Online*.
 
@@ -204,15 +208,7 @@ If nobody acts, import is available: .pst support is on by default and `Allow` i
 - How do imported items count against mailbox quotas, and what does new Outlook do when an import would exceed them?
 
 <!-- rationale
-risk: Medium. Import is allowed by default and moves content from local .pst files into Exchange Online mailboxes; the one supported control, the OutlookDataFile mailbox policy, needs configuration and is enforced only for the primary account in new Outlook.
+risk: Medium. Import is allowed by default and moves content from .pst files into Exchange Online mailboxes; the one supported control, the OutlookDataFile mailbox policy, needs configuration and is enforced only for the primary account in new Outlook.
 cost: Low. New Outlook needs a plan that includes the desktop Microsoft 365 apps, and Microsoft names no separate licence or charge for .pst import; the cost is admin time to review mailbox policies and support users.
 impact: Medium. GCC users on new Outlook who keep .pst archives, and the help desk supporting their move from classic Outlook, are the ones who notice; for everyone else it is a new option under Settings > Files.
--->
-
-<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: Users / licensing: The users in scope are accounts licensed for the desktop Microsoft 365 apps. | Found: Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1. | Fix: Replace the Scope Users bullet with: 'Users: new Outlook needs a qualifying desktop-app licence on at least one added account; secondary accounts can have plans without desktop apps, such as Business Basic or E1. Microsoft 365 Frontline licences are directed to web and mobile Outlook.' This preserves the cited page's multi-account qualification. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] rationale: risk / behaviour: PST files can hold email saved locally. | Found: Typically, Outlook users can save their email messages locally in .pst files. | Fix: Remove 'local' from 'local .pst files' in the risk rationale; the general PST-storage source supporting that adjective is not cited, and the feature's cited sources already support importing email from .pst files. | Source: https://learn.microsoft.com/exchange/recipients/mailbox-import-and-export/mailbox-import-and-export
 -->

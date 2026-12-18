@@ -64,18 +64,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 38 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 46 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-13"
+  status: "held"
+  date: "2026-12-18"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
+  claims: 46
   confirmed: 44
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "981c75a39ee13baa55c784bf2217235b"
 ---
 
@@ -167,8 +169,10 @@ cost: Low. It comes with new Outlook for Windows and Outlook on the web under th
 impact: Medium. Everyone who composes mail in new Outlook for Windows or Outlook on the web gets a new button on the Insert tab, but nothing changes for a user until they choose to use it.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: second paragraph / absence: The standard new Outlook for Windows release-note entry is Microsoft Learn's only mention of this feature. | Found: # Release notes for Outlook for Windows (new) Targeted Release ## February 27, 2026 1. A new content picker pane lets you insert images, stickers, and emojis when composing a message. | Fix: Replace 'The one mention is in the new Outlook for Windows release notes for 27 February 2026:' with 'The new Outlook for Windows release notes for 27 February 2026 say:'. Keep the existing quote and citation. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted#february-27,-2026
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: The Graphics panel reads no mailbox data. | Found: Searched: '"Outlook" "content picker" licensing permissions mailbox search terms'. Read release notes, policy management and search excerpts; none states the panel's mailbox-access boundaries. | Fix: Replace the risk rationale with: 'Low. The panel only inserts content a user picks into a message they are writing, though Microsoft has not said which service supplies the images or receives the searches.'
+- [unsupported, minor] rationale: risk / behaviour: The Graphics panel reads no mailbox data. | Found: Searched: '"Outlook" "content picker" "mailbox" "permissions"' and 'Outlook Graphics content picker stock photos stickers provider search terms data processing'; read release notes and policy management. Neither states the panel's mailbox-access boundaries. | Fix: Replace the risk rationale with: 'Low. The panel only inserts content a user picks into a message they are writing, though Microsoft has not said which service supplies the images or receives the searches.'
 -->

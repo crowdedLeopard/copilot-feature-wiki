@@ -77,15 +77,17 @@ changes:
     note: "New briefing: Planner deletes meeting-created plans after 180 days without task activity; no admin setting is documented, and restoration is by support request within 30 days."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
 version: 1
 verification:
   status: "verified"
-  date: "2026-12-04"
+  date: "2026-12-18"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 43
+  claims: 45
+  confirmed: 45
   unconfirmed: 0
   contradicted: 0
   attempts: 0

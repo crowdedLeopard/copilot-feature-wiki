@@ -118,15 +118,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 74
+  claims: 80
+  confirmed: 79
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -231,11 +233,11 @@ cost: Low. Microsoft's licensing page covers new Outlook under plans that includ
 impact: Low. The app may already be installed, but GCC High and DoD mailbox access requires cloud configuration. An admin can limit that configuration to a pilot group.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Toggle in classic Outlook; What's changing / availability: The sovereign toggle guidance specifies Current Channel build 16.0.20225.20000 or later. | Found: The toggle to switch to new Outlook in classic Outlook will be shown to GCC-H and DoD users if all of the following conditions are satisfied: ... In Current Channel, for builds >= 16.0.20225.20000 | Fix: After the toggle prerequisites, add: 'Microsoft's troubleshooting guidance differs: it says switching to new Outlook is unavailable on Windows computers that are or were part of a sovereign network.' Cite https://learn.microsoft.com/troubleshoot/outlook/deployment/resolve-deployment-issues#sovereign-networks, which states: 'For Windows computers that are or were part of a sovereign network, the option of switching to the new Outlook isn't available.' | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install
-- [supported, minor] Scope: Platform / behaviour: New Outlook can be reinstalled using installer links on the deployment overview page. | Found: The new Outlook for Windows client installer is now available either from the Microsoft Store or the Office Content Delivery Network (CDN). | Fix: Link 'deployment overview page' to https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/deployment-new-outlook and add that URL to sources with the title 'Deployment overview for the new Outlook for Windows'. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/deployment-new-outlook
-- [supported, minor] rationale: impact; Governance guidance: At rollout / applicability: Administrators can target cloud configuration to a pilot group. | Found: On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web. | Fix: Add https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy to sources with the title 'Overview of Cloud Policy service for Microsoft 365' to support targeting the configuration to a pilot group. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist tells administrators to review feedback, but the controls table has no feedback-review row. | Found: Review in-app feedback in the Microsoft 365 admin center. ... Controls cover cloud selection, OWA mailbox policy access, individual mailbox access and toggle visibility, not feedback review. | Fix: Remove the After rollout checklist item 'Review in-app feedback in the Microsoft 365 admin center'; it names a control without a corresponding controls row.
+- [supported, minor] Scope: Toggle in classic Outlook; What's changing / availability: The sovereign toggle guidance specifies Current Channel build 16.0.20225.20000 or later. | Found: The toggle to switch to new Outlook in classic Outlook will be shown to GCC-H and DoD users if all of the following conditions are satisfied: ... In Current Channel, for builds >= 16.0.20225.20000 | Fix: After the toggle prerequisites, add: "Microsoft's troubleshooting guidance differs: it says switching to new Outlook is unavailable on Windows computers that are or were part of a sovereign network." Cite https://learn.microsoft.com/troubleshoot/outlook/deployment/resolve-deployment-issues#sovereign-networks, which states: "For Windows computers that are or were part of a sovereign network, the option of switching to the new Outlook isn't available." | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install
+- [supported, minor] Scope: Platform / behaviour: New Outlook can be reinstalled using installer links on the deployment overview page. | Found: The new Outlook for Windows client installer is now available either from the Microsoft Store or the Office Content Delivery Network (CDN). | Fix: Link "deployment overview page" to https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/deployment-new-outlook and add that URL to sources with the title "Deployment overview for the new Outlook for Windows". | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/deployment-new-outlook
+- [supported, minor] rationale: impact; Governance guidance: At rollout / applicability: Administrators can target cloud policy configuration to a pilot group. | Found: On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web. | Fix: Add https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy to sources with the title "Overview of Cloud Policy service for Microsoft 365" to support targeting the configuration to a pilot group. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instructs administrators to review feedback, but the controls table has no feedback-review row. | Found: Review in-app feedback in the Microsoft 365 admin center. ... The controls table covers cloud selection, OWA mailbox policy access, individual mailbox access and toggle visibility, not feedback review. | Fix: Remove the After rollout checklist item "Review in-app feedback in the Microsoft 365 admin center"; it names a control without a corresponding controls row.
 -->

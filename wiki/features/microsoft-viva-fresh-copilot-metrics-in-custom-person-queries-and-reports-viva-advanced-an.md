@@ -89,15 +89,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 52
+  claims: 56
+  confirmed: 55
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -192,9 +194,9 @@ cost: None. Microsoft Copilot plans include advanced analysis for employees with
 impact: Low. Only people with the Insights Analyst role who build custom person queries or Copilot report templates in the Viva Insights web app notice the fresher data.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; Why it matters; Risk assessment: Change & support; Governance guidance: At rollout / behaviour: Day-level queries run before the freshness window has passed can contain zeroes or incomplete values for recent days. | Found: some metrics will be populated with zeroes or incomplete values in the output for any days less than two to three days from the current date. | Fix: In Governance guidance > At rollout, replace 'earlier days in a day-level or week-level query may show zeroes or incomplete values' with 'the most recent days in a day-level query, or the most recent week in a week-level query, may show zeroes or incomplete values when queried too soon'. | Source: https://learn.microsoft.com/viva/insights/advanced/reference/metrics
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The governance checklist tells analysts to set custom date ranges, but the controls table contains only role assignment. | Found: Ask analysts to end custom date ranges at the most recent allowed To date in the query setup. / Which users or groups hold the Insights Analyst role and can run Copilot queries in advanced analysis | Fix: The At rollout step about setting custom date ranges has no corresponding controls-table row. Remove that checklist step; the existing What's changing and Why it matters text already explains the To date and date-range advice.
+- [supported, minor] summary; Why it matters; Risk assessment: Change & support; Governance guidance: At rollout / behaviour: Day-level queries run too soon can show zeroes or incomplete values for recent days. | Found: some metrics will be populated with zeroes or incomplete values in the output for any days less than two to three days from the current date. | Fix: In Governance guidance > At rollout, replace 'earlier days in a day-level or week-level query may show zeroes or incomplete values' with 'the most recent days in a day-level query, or the most recent week in a week-level query, may show zeroes or incomplete values when queried too soon'. | Source: https://learn.microsoft.com/viva/insights/advanced/reference/metrics
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist instructs analysts to set custom date ranges, but that control has no corresponding table row. | Found: Ask analysts to end custom date ranges at the most recent allowed To date in the query setup. / The controls table lists only which users or groups hold the Insights Analyst role. | Fix: Remove the At rollout checklist bullet 'Ask analysts to end custom date ranges at the most recent allowed To date in the query setup.' The What's changing and Why it matters sections already explain the To date and date-range advice.
 -->

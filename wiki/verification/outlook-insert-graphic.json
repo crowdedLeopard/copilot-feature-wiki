@@ -2,29 +2,35 @@
   "slug": "outlook-insert-graphic",
   "roadmapId": 495467,
   "title": "Outlook: Graphics panel for emoji, stock photos and stickers in new Outlook for Windows and Outlook on the web",
-  "status": "verified-with-gaps",
-  "date": "2026-12-13",
+  "status": "held",
+  "date": "2026-12-18",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [
-    "claim 44: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+    "claim 46: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
   ],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-18",
+    "reasons": [
+      "1 blocking finding (claim 33)"
+    ]
+  },
   "counts": {
-    "claims": 45,
+    "claims": 46,
     "confirmed": 44,
     "unconfirmed": 1,
-    "contradicted": 0,
-    "blocker": 0,
+    "contradicted": 1,
+    "blocker": 1,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes with one unsupported behavioural statement: Microsoft does not state that the Graphics panel reads no mailbox data. The updated release notes retain the February content-picker entry, and the rollout details match the supplied roadmap record. The documented gaps in panel-specific controls and licensing remain unfilled.",
+  "summary": "Hold: Microsoft Learn also mentions the content picker in the Targeted Release notes, contradicting the claim that there is only one mention. The risk rationale also asserts without supporting documentation that the panel reads no mailbox data.",
   "claims": [
     {
       "n": 1,
@@ -33,48 +39,48 @@
       "claim": "This roadmap item is an Outlook feature.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"title\": \"Outlook: Insert Graphic\", \"products\": [\"Outlook\"]",
+      "quote": "\"products\": [\"Outlook\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "title; What's changing; Scope: Apps",
+      "where": "title; summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "The Graphics panel is planned for new Outlook for Windows.",
+      "claim": "The feature is planned for new Outlook for Windows.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "When composing a message in the new Outlook for Windows and Outlook on the web, there will be a new Graphics button under the Insert ribbon tab.",
+      "quote": "When composing a message in the new Outlook for Windows and Outlook on the web",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "title; What's changing; Scope: Apps",
+      "where": "title; summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "The Graphics panel is planned for Outlook on the web.",
+      "claim": "The feature is planned for Outlook on the web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "When composing a message in the new Outlook for Windows and Outlook on the web, there will be a new Graphics button under the Insert ribbon tab.",
+      "quote": "When composing a message in the new Outlook for Windows and Outlook on the web",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "What's changing; Scope: Apps; Risk assessment: Change & support",
+      "where": "What's changing; Scope; Risk assessment: Change & support",
       "type": "record",
-      "claim": "The feature is available while composing a message.",
+      "claim": "The Graphics capability is available while composing a message.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "When composing a message in the new Outlook for Windows and Outlook on the web, there will be a new Graphics button under the Insert ribbon tab.",
+      "quote": "When composing a message in the new Outlook for Windows and Outlook on the web",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "summary; What's changing; Governance guidance: At rollout",
+      "where": "summary; What's changing; Governance guidance: At rollout; rationale: impact",
       "type": "record",
-      "claim": "The button is named Graphics and is under the Insert ribbon tab.",
+      "claim": "The Graphics button is under the Insert ribbon tab.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "there will be a new Graphics button under the Insert ribbon tab.",
@@ -88,48 +94,59 @@
       "claim": "The Graphics button opens a panel.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "This opens a panel that will allow users to search and pick from a large selection of emoji, stock photos, and stickers",
+      "quote": "This opens a panel",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "summary; What's changing; Governance guidance: At rollout",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "Users can search and select emoji in the panel.",
+      "claim": "Users can search a large selection of content in the panel.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "allow users to search and pick from a large selection of emoji, stock photos, and stickers",
+      "quote": "a panel that will allow users to search and pick from a large selection of emoji, stock photos, and stickers",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "summary; What's changing; Governance guidance: At rollout",
+      "where": "title; summary; What's changing; Governance guidance: At rollout",
       "type": "record",
-      "claim": "Users can search and select stock photos in the panel.",
+      "claim": "The panel offers emoji.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "allow users to search and pick from a large selection of emoji, stock photos, and stickers",
+      "quote": "a large selection of emoji, stock photos, and stickers",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "summary; What's changing; Governance guidance: At rollout",
+      "where": "title; summary; What's changing; Why it matters; Governance guidance: At rollout",
       "type": "record",
-      "claim": "Users can search and select stickers in the panel.",
+      "claim": "The panel offers stock photos.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "allow users to search and pick from a large selection of emoji, stock photos, and stickers",
+      "quote": "a large selection of emoji, stock photos, and stickers",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk",
+      "where": "title; summary; What's changing; Why it matters; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The panel inserts content into the message when the user selects it.",
+      "claim": "The panel offers stickers.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "a large selection of emoji, stock photos, and stickers",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment: Data exposure, Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "Content selected by the user is inserted into the message.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "emoji, stock photos, and stickers, which are inserted into the message when selected.",
@@ -137,7 +154,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "front matter: status; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -148,7 +165,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
       "where": "front matter: releasePhase; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -159,7 +176,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
       "where": "front matter: targetDate; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap target is April CY2026.",
@@ -170,10 +187,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -181,7 +198,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 16,
       "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -192,7 +209,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
       "claim": "The roadmap lists GCC.",
@@ -203,7 +220,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
       "where": "front matter: platforms; What's changing; Scope: Platforms",
       "type": "record",
       "claim": "The roadmap lists Desktop.",
@@ -214,7 +231,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 19,
       "where": "front matter: platforms; What's changing; Scope: Platforms",
       "type": "record",
       "claim": "The roadmap lists Web.",
@@ -225,7 +242,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 20,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-04-06T23:15:32.",
@@ -236,32 +253,32 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "The default is user-opt-in: the button arrives without admin configuration, but each user chooses whether to use it.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Outlook\" \"Graphics\" \"Set-OwaMailboxPolicy\"'; '\"Outlook\" \"Graphics\" \"panel\" disable connected experiences stock photos'. Read roadmap, release notes, policy management and both Exchange references; no panel switch found, and the record makes insertion user-selected.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 21,
-      "where": "front matter: licensing.model and notes; Cost and licensing: Licence; rationale: cost",
-      "type": "licensing",
-      "claim": "The licensing model is included as an option inside Outlook under the app's existing licensing requirement.",
+      "where": "Why it matters; Scope: Apps",
+      "type": "record",
+      "claim": "The roadmap description does not mention classic Outlook, Outlook for Mac or Outlook mobile.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "source": "roadmap record",
+      "quote": "When composing a message in the new Outlook for Windows and Outlook on the web",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The default state is user-opt-in: users choose whether to use the available panel, with no documented admin enablement step.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook Graphics button disable hide Exchange admin center Cloud Policy'; read policy management, mailbox-policy properties, Set-OwaMailboxPolicy and Set-OrganizationConfig. No panel switch found; roadmap says content is inserted when selected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Using Outlook for Windows, classic or new, with a Microsoft 365 work address requires a plan including desktop Microsoft 365 apps.",
+      "claim": "The licensing model is included under the existing Outlook product entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
@@ -269,10 +286,21 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 24,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Using new Outlook for Windows with a Microsoft 365 work address requires a plan that includes the desktop Microsoft 365 apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Business Basic provides access through web and mobile Outlook.",
+      "claim": "Business Basic provides access through the web and mobile versions of Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "The Business Basic plan provides access to productivity tools through the web and mobile versions of Outlook and Microsoft 365.",
@@ -280,21 +308,21 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 26,
       "where": "Scope: Users",
       "type": "licensing",
       "claim": "Microsoft's licensing page says Microsoft 365 accounts with Frontline licences cannot be added to new Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook? No.",
+      "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook?\n\nNo.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 27,
       "where": "Scope: Users",
       "type": "licensing",
-      "claim": "Microsoft's licensing page requires Frontline-licensed users to use web and mobile Outlook.",
+      "claim": "Microsoft's licensing page directs Frontline-licensed users to the web and mobile versions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "Users with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
@@ -302,57 +330,35 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 28,
       "where": "front matter: licensing.notes; Cost and licensing: Not yet published; rationale: cost",
       "type": "absence",
       "claim": "Microsoft has not published a licence statement specific to the Graphics panel.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Outlook\" \"Graphics\" \"license\" \"price\"'; '\"Outlook\" \"content picker\" licensing permissions mailbox search terms'. Opened Outlook licensing and release notes; they give the app requirement and picker announcement, but no panel-specific licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no meter for the Graphics panel.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Outlook\" \"Graphics\" \"license\" \"price\"'. Opened Outlook licensing and release notes and read search excerpts; no Graphics meter documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "front matter: licensing.notes; Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "Microsoft publishes no charge specific to the Graphics panel.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Outlook\" \"Graphics\" \"license\" \"price\"'. Opened Outlook licensing and release notes and read search excerpts; no panel-specific charge found.",
+      "quote": "Searched: 'Outlook content picker images stickers emoji separate license price meter' and '\"Outlook\" \"Graphics\" \"stock photos\" \"license\"'; read Outlook licensing and new Outlook release notes. No Graphics-specific entitlement found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "controls[0].ui and api; summary; Governance controls; Risk assessment: Change & support",
+      "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft Learn documents no Exchange admin center, Cloud Policy or PowerShell setting specifically to hide the Graphics button or panel.",
+      "claim": "Microsoft publishes no meter specific to the Graphics panel.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Outlook\" \"Graphics\" \"Set-OwaMailboxPolicy\"'; '\"Outlook\" \"Graphics\" \"panel\" disable connected experiences stock photos'. Read policy management, mailbox-policy UI guidance and both Exchange references; no panel setting found.",
+      "quote": "Searched: 'Outlook content picker images stickers emoji separate license price meter'; read Outlook licensing and new Outlook release notes. Results document the picker and product licences, not a Graphics meter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "What's changing",
+      "where": "front matter: licensing.notes; Cost and licensing: Meter",
       "type": "absence",
-      "claim": "Microsoft Learn has no dedicated product documentation page for this Graphics panel.",
+      "claim": "Microsoft publishes no charge specific to the Graphics panel.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Outlook\" \"Insert Graphic\"'. Read search excerpts and release notes; no dedicated Microsoft product-documentation page found.",
+      "quote": "Searched: 'Outlook content picker images stickers emoji separate license price meter' and 'Outlook Graphics stock license charge privacy search service'; read Outlook licensing and new Outlook release notes. No panel-specific charge found.",
       "severity": null,
       "fix": null
     },
@@ -360,10 +366,10 @@
       "n": 31,
       "where": "What's changing",
       "type": "absence",
-      "claim": "The specific content-picker mention in Microsoft's product documentation is in the new Outlook for Windows release notes.",
+      "claim": "Microsoft Learn has no dedicated page for this Graphics feature yet.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Outlook\" \"Insert Graphic\"'; '\"Outlook\" \"content picker\" licensing permissions mailbox search terms'. Read release notes and search excerpts; found the February picker entry, not another Microsoft product-documentation entry.",
+      "quote": "Searched: 'Outlook Graphics panel emoji stock photos stickers admin disable licensing mailbox search terms' and 'Outlook content picker images stickers emoji separate license price meter'; found release-note entries, not a dedicated feature article.",
       "severity": null,
       "fix": null
     },
@@ -371,43 +377,43 @@
       "n": 32,
       "where": "What's changing; Scope: Rollout",
       "type": "date",
-      "claim": "The release-note content-picker entry is dated 27 February 2026.",
+      "claim": "The new Outlook for Windows release notes describe the content picker on 27 February 2026, earlier than the roadmap's April CY2026 target.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "## February 27, 2026\n- A new content picker pane lets you insert images, stickers, and emojis when composing a message.",
+      "quote": "## February 27, 2026\n\n- A new content picker pane lets you insert images, stickers, and emojis when composing a message.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "Those release notes cover new Outlook for Windows, not Outlook on the web.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "# Release notes for Outlook for Windows (new)\nOutlook for Windows (new) is updated regularly to provide new features, performance improvements, bug fixes, and security updates.",
-      "severity": null,
-      "fix": null
+      "where": "What's changing: second paragraph",
+      "type": "absence",
+      "claim": "The standard new Outlook for Windows release-note entry is Microsoft Learn's only mention of this feature.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted#february-27,-2026",
+      "quote": "# Release notes for Outlook for Windows (new) Targeted Release\n## February 27, 2026\n1. A new content picker pane lets you insert images, stickers, and emojis when composing a message.",
+      "severity": "blocker",
+      "fix": "Replace 'The one mention is in the new Outlook for Windows release notes for 27 February 2026:' with 'The new Outlook for Windows release notes for 27 February 2026 say:'. Keep the existing quote and citation."
     },
     {
       "n": 34,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The release-note entry is dated earlier than the roadmap's April CY2026 target.",
+      "where": "What's changing: second paragraph",
+      "type": "availability",
+      "claim": "The cited release notes cover new Outlook for Windows rather than documenting Outlook on the web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "## February 27, 2026\n- A new content picker pane lets you insert images, stickers, and emojis when composing a message.",
+      "quote": "# Release notes for Outlook for Windows (new)\n\nOutlook for Windows (new) is updated regularly to provide new features, performance improvements, bug fixes, and security updates.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Risk assessment: Data exposure; Open questions; rationale: risk",
+      "where": "controls[0].ui and api; summary; What's changing; Governance controls; Governance guidance",
       "type": "absence",
-      "claim": "Microsoft has not described which service supplies the panel's stock photos and stickers.",
+      "claim": "Microsoft documents no Exchange admin center, Cloud Policy or PowerShell control specifically to hide the Graphics button and panel as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Outlook\" \"Graphics\" \"stock photos\" \"search\" service'; '\"Outlook\" \"content picker\" licensing permissions mailbox search terms'. Read release notes, policy management and optional connected experiences; none identifies the Graphics panel's content supplier.",
+      "quote": "Searched: 'new Outlook Graphics button disable hide Exchange admin center Cloud Policy'; '\"Outlook\" \"Graphics\" \"Set-OwaMailboxPolicy\" disable'. Read policy management, mailbox-policy properties and both Set-OwaMailboxPolicy and Set-OrganizationConfig references; no Graphics control found.",
       "severity": null,
       "fix": null
     },
@@ -415,18 +421,62 @@
       "n": 36,
       "where": "Risk assessment: Data exposure; Open questions; rationale: risk",
       "type": "absence",
-      "claim": "Microsoft has not described where Graphics-panel search terms are sent.",
+      "claim": "Microsoft has not identified the service supplying this panel's stock photos and stickers.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Outlook\" \"Graphics\" \"stock photos\" \"search\" service'; '\"Outlook\" \"content picker\" licensing permissions mailbox search terms'. Read release notes and optional connected experiences; Bing disclosures concern other named experiences, not this panel.",
+      "quote": "Searched: 'Outlook Graphics content picker stock photos stickers provider search terms data processing'; read release notes, Connected experiences in Office and optional-connected-experiences search excerpts. No service identified for this panel.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
+      "where": "Risk assessment: Data exposure; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not documented where this panel sends users' search terms.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Graphics content picker stock photos stickers provider search terms data processing'; read release notes, Connected experiences in Office and optional-connected-experiences search excerpts. No search destination identified for this panel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft has not described a new permission for the panel.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Outlook\" \"content picker\" \"mailbox\" \"permissions\"'; read new Outlook release notes and policy management. Results about add-in permissions do not identify this built-in picker or a new permission for it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft has not described a new sign-in requirement for the panel.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Graphics stock license charge privacy search service' and '\"Outlook\" \"content picker\" \"mailbox\" \"permissions\"'; read release notes, Outlook licensing and policy management. No panel-specific sign-in requirement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft has not described a new identity used by the panel.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Graphics stock license charge privacy search service' and '\"Outlook\" \"content picker\" \"mailbox\" \"permissions\"'; read release notes and policy management. No panel-specific execution identity documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Connected experiences that download online content include experiences that search and download images.",
+      "claim": "Connected experiences in Office describes a category that searches and downloads online content including images.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/connected-experiences",
       "quote": "Connected experiences that download online content are experiences that allow you to search and download online content including templates, images, 3D models, videos, and reference materials to enhance your documents.",
@@ -434,43 +484,43 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 42,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Administrators can control the documented category of connected experiences that download online content.",
+      "claim": "Administrators can use policy settings to control the connected experiences described on the general Office page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/connected-experiences",
-      "quote": "If you're an admin, these optional connected experiences can be managed by privacy controls for connected experiences or by the Allow the use of additional optional connected experiences in Office policy setting.",
+      "quote": "If you're the admin for your organization, you can use policy settings to determine whether these connected experiences are available to your users.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 43,
       "where": "Risk assessment: Data exposure; Governance controls",
       "type": "absence",
-      "claim": "The Connected experiences in Office list does not name Outlook's Graphics panel.",
+      "claim": "The Connected experiences in Office lists do not name Outlook's Graphics panel.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Outlook\" \"Graphics\" \"panel\" disable connected experiences stock photos'. Opened Connected experiences in Office and searched its text for Graphics, stickers, emoji and stock photos; the listed experiences do not name this panel.",
+      "quote": "Searched: '\"Outlook\" \"Graphics panel\" \"connected experiences\"'; read the Connected experiences in Office lists, including download-online-content entries. They name Insert online pictures but not Outlook's Graphics panel.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 44,
       "where": "Risk assessment: Data exposure; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not documented whether disabling connected experiences that download online content removes or limits the Graphics panel.",
+      "claim": "Microsoft has not documented whether Cloud Policy privacy controls for downloading online content remove or limit the Graphics panel.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Outlook\" \"Graphics\" \"panel\" disable connected experiences stock photos'. Read Connected experiences in Office, optional connected experiences and Outlook policy management; no text identifies this panel as governed by the download-online-content policy.",
+      "quote": "Searched: '\"Outlook\" \"Graphics panel\" \"connected experiences\"'; 'new Outlook Graphics button disable hide Exchange admin center Cloud Policy'. Read connected-experiences lists and Outlook policy management; neither identifies this picker as covered.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Governance controls",
+      "n": 45,
+      "where": "Governance controls: final paragraph",
       "type": "applicability",
-      "claim": "The new Outlook policy-management page directs administrators to Cloud Policy for connected-experience settings.",
+      "claim": "Microsoft recommends Cloud Policy for managing Connected Experiences settings in new Outlook for Windows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
       "quote": "However, for features that span multiple Microsoft 365 experiences, like Loop and in-product Feedback, as well as settings for Diagnostic Data and Connected Experiences, you should use Cloud Policy.",
@@ -478,52 +528,19 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft has not described a new permission for the Graphics panel.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Outlook\" \"content picker\" licensing permissions mailbox search terms'. Read release notes, policy management and search excerpts; no new panel permission stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft has not described a new sign-in or identity for the Graphics panel.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Outlook\" \"content picker\" licensing permissions mailbox search terms'. Read release notes, policy management and search excerpts; no panel-specific identity described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
+      "n": 46,
       "where": "rationale: risk",
       "type": "behaviour",
       "claim": "The Graphics panel reads no mailbox data.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: '\"Outlook\" \"content picker\" licensing permissions mailbox search terms'. Read release notes, policy management and search excerpts; none states the panel's mailbox-access boundaries.",
+      "quote": "Searched: '\"Outlook\" \"content picker\" \"mailbox\" \"permissions\"' and 'Outlook Graphics content picker stock photos stickers provider search terms data processing'; read release notes and policy management. Neither states the panel's mailbox-access boundaries.",
       "severity": "minor",
       "fix": "Replace the risk rationale with: 'Low. The panel only inserts content a user picks into a message they are writing, though Microsoft has not said which service supplies the images or receives the searches.'"
-    },
-    {
-      "n": 45,
-      "where": "Why it matters; Scope: Apps",
-      "type": "record",
-      "claim": "The roadmap names only new Outlook for Windows and Outlook on the web, not classic Outlook, Outlook for Mac or Outlook mobile.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When composing a message in the new Outlook for Windows and Outlook on the web, there will be a new Graphics button under the Insert ribbon tab.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-13T01:56:00.346Z",
+    "at": "2026-12-18T14:23:58.779Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -587,6 +604,12 @@
     },
     {
       "date": "2026-12-05",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-13",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"
