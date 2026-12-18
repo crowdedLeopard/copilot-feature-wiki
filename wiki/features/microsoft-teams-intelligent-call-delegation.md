@@ -128,15 +128,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 93
-  confirmed: 92
+  claims: 104
+  confirmed: 103
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -245,11 +247,11 @@ cost: Variable. Public preview uses usage-based billing with Copilot Credits thr
 impact: Medium. Users who turn it on and the people who call them notice it; tenants that used it in Frontier preview lose call screening if no spending is configured.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: platforms; What's changing; Scope / record: The roadmap lists Android, Desktop, iOS and Mac. | Found: "platforms": ["Android", "Desktop", "iOS", "Mac"] | Fix: Keep the roadmap list. Add to Scope: 'The Microsoft Support article instead lists Windows desktop (English), Mac desktop (English) and Web, and says iOS and Android are not supported.' Cite https://support.microsoft.com/teams/copilot/use-copilot-call-delegation-in-microsoft-teams, which explicitly lists those supported and unsupported clients.
+- [supported, minor] front matter: platforms; What's changing; Scope / record: The roadmap lists Android, Desktop, iOS and Mac. | Found: "platforms": ["Android", "Desktop", "iOS", "Mac"] | Fix: Keep the attributed roadmap list. Add to Scope: 'The Microsoft Support article instead lists Windows desktop (English), Mac desktop (English) and Web as supported, and says iOS and Android are not supported.' Cite https://support.microsoft.com/teams/copilot/use-copilot-call-delegation-in-microsoft-teams.
 - [supported, minor] Risk assessment: Autonomy & actions / behaviour: Users can watch a live preview of calls. | Found: Users can monitor calls through a live preview and join at any time. | Fix: Replace 'can watch a live preview' with 'can watch a live preview, although the Microsoft Support article says live preview is unavailable when recording and transcription are turned off'. Cite https://support.microsoft.com/teams/copilot/use-copilot-call-delegation-in-microsoft-teams, which states 'Live preview is not available when recording and transcription are turned off.' | Source: https://learn.microsoft.com/microsoftteams/intelligent-call-delegation
-- [supported, minor] What's changing; Why it matters; Risk assessment: Change & support / availability: Learn marks the feature as public preview. | Found: This feature is currently in public preview. | Fix: Keep the public preview statement. Add 'The Microsoft Support article still describes access through the Microsoft Copilot Frontier program.' Cite https://support.microsoft.com/teams/copilot/use-copilot-call-delegation-in-microsoft-teams, which states 'Intelligent Call Delegation is available as part of the Microsoft Copilot Frontier program.' | Source: https://learn.microsoft.com/microsoftteams/intelligent-call-delegation
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist instructs readers to set Auto-apply new services, but that control has no corresponding table row. | Found: Switch off Auto-apply new services on the spending policy if you do not want future supported services to join it automatically. The spending-policy row governs: Spending limits for the spending policy that funds Intelligent call delegation. | Fix: Remove the At rollout bullet beginning 'Switch off Auto-apply new services'; that checklist control has no corresponding table row.
+- [supported, minor] What's changing; Why it matters; Risk assessment: Change & support / availability: The Learn feature page marks Intelligent call delegation as public preview. | Found: This feature is currently in public preview. | Fix: Keep the attributed public preview statement. Add 'The Microsoft Support article still describes access through the Microsoft Copilot Frontier program.' Cite https://support.microsoft.com/teams/copilot/use-copilot-call-delegation-in-microsoft-teams, which states 'Intelligent Call Delegation is available as part of the Microsoft Copilot Frontier program.' | Source: https://learn.microsoft.com/microsoftteams/intelligent-call-delegation
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist instructs readers to set Auto-apply new services, but that control has no corresponding controls-table row. | Found: Switch off Auto-apply new services on the spending policy if you do not want future supported services to join it automatically. The spending-policy row governs: Spending limits for the spending policy that funds Intelligent call delegation. | Fix: Remove the At rollout bullet beginning 'Switch off Auto-apply new services'; that checklist control has no corresponding table row.
 -->

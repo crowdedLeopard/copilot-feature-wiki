@@ -116,15 +116,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 83
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -237,9 +239,10 @@ cost: Low. The roadmap text and Microsoft's requirements page say no Microsoft 3
 impact: High. It changes what Copilot Chat in Outlook can answer from for users who have Copilot Chat but no Microsoft 365 Copilot licence, on desktop, web and mobile.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls: third row / admin-path: The Purview route is Data Loss Prevention > Policies > Create policy > Custom template > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: The printed route is correct but stops early. Extend controls[2].ui.path and the matching table route to 'Data Loss Prevention > Policies > Create policy > Custom template > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Add a rule > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content'. Retain the separately documented external-email condition and action in the prose. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] Cost and licensing: Indirect costs; rationale: cost / licensing: The service description says Purview controls require a Purview licence available through Microsoft 365 G3/G5 or standalone. | Found: Microsoft Purview controls: Requires license for Microsoft Purview, available as part of Microsoft 365 G3/G5 or as a standalone. | Fix: Keep the attributed service-description statement, but immediately add: 'The DLP page separately states that the tenant must have an E5 licence to configure Content contains > Sensitivity labels for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing. This reports the more specific requirement without inferring an undocumented government-plan equivalence. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: Copilot Chat is available with eligible Microsoft 365 subscriptions, attributed to the requirements page. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: In licensing.notes and Cost and licensing, replace the eligible-subscription attribution with 'Microsoft's Copilot overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licences.' Retain the separate requirements-page statement that a Microsoft Copilot licence is not required for eligible users. The overview is already cited. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] Cost and licensing: Indirect costs; rationale: cost / licensing: The service description says Purview controls require a Purview licence available through Microsoft 365 G3/G5 or standalone. | Found: Microsoft Purview controls: Requires license for Microsoft Purview, available as part of Microsoft 365 G3/G5 or as a standalone. | Fix: Retain the attributed service-description statement, but immediately add: 'The DLP page separately states that the tenant must have an E5 licence to configure Content contains > Sensitivity labels for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing. Do not infer a government-plan equivalence. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] controls[2].ui; Governance controls: third row / admin-path: The Purview route reaches the Copilot policy location through Data Loss Prevention > Policies > Create policy > Custom template > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Extend controls[2].ui.path and the matching table route to 'Data Loss Prevention > Policies > Create policy > Custom template > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Add a rule > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content'. Retain the separate external-email condition and action in the prose. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

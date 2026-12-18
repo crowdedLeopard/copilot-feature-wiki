@@ -75,10 +75,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 39 statements confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-18"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -173,8 +175,8 @@ cost: Low. The only cost the sources show is admin time to choose a policy value
 impact: Medium. Users on managed Windows devices are periodically shown an opt-in banner, so many people may notice it, but Edge's default launch behaviour does not change unless a user or admin enables it.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: Stable release notes / date: The Stable release notes list the autolaunch item in version 158 on 19 November 2026. | Found: Version 158.0.4370.33: November 19, 2026 (Stable) - Main Release 13. **Autolaunch opt-in experience for managed devices**. | Fix: Add https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel to sources with the title 'Archived release notes for Microsoft Edge Stable Channel'; the version 158 entry has moved there. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1580437033-november-19,-2026-stable---main-release
+- [supported, minor] What's changing: Stable release notes / version 158 / date: The Stable release notes list the autolaunch item in version 158 on 19 November 2026. | Found: Version 158.0.4370.33: November 19, 2026 (Stable) - Main Release Autolaunch opt-in experience for managed devices | Fix: Add https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel to sources with the title 'Archived release notes for Microsoft Edge Stable Channel'; the version 158 entry is now on that page. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel
 -->
