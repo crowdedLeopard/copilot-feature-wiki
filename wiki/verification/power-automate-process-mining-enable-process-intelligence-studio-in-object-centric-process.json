@@ -3,7 +3,7 @@
   "roadmapId": 576765,
   "title": "Power Automate process mining: Process Intelligence Studio for object-centric models",
   "status": "verified-with-gaps",
-  "date": "2026-12-13",
+  "date": "2026-12-18",
   "version": 6,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,109 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 44,
-    "confirmed": 43,
+    "claims": 47,
+    "confirmed": 46,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: its roadmap facts, licensing statements and documented controls are supported, including the updated capacity-allocation tutorial. The action rating should be prepare rather than none because the workspace arrives automatically and the briefing recommends template ownership decisions.",
+  "summary": "The roadmap facts, licensing description and documented controls are supported. The action rating should be prepare rather than none because the automatically enabled change comes with recommended template and ownership decisions.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope",
+      "where": "title; front matter: products; Scope",
       "type": "record",
-      "claim": "The roadmap plans to extend full Process Intelligence Studio functionality to object-centric process mining models.",
+      "claim": "This roadmap change concerns Power Automate process mining.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Power Automate: Process mining - Enable Process Intelligence Studio in object-centric process mining",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The listed release phases are General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The listed platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "General availability is targeted for October CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "Preview is targeted for September CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"September CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-10-16T19:08:49.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-10-16T19:08:49\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap plans to extend full Process Intelligence Studio functionality to OCPM models.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Object-centric support: Extends full functionality to OCPM models, enabling multi-dimensional analysis of interconnected objects, relationships, and cross-object metrics within the same intuitive interface.",
@@ -36,10 +124,32 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 10,
+      "where": "Scope; Why it matters",
+      "type": "record",
+      "claim": "The roadmap plans the workspace for traditional and object-centric process models.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The platform supports both traditional and object-centric process mining methodologies, enabling analysis across simple linear processes and complex, multi-object scenarios.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; rationale: impact",
+      "type": "default",
+      "claim": "The change is enabled automatically for admins, makers and marketers, supporting defaultState on.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Enabled for admins/makers/marketers automatically",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The process intelligence workspace is a customisable analysis interface in Power Automate Process Mining.",
+      "claim": "The process intelligence experience is a customizable analysis workspace in Power Automate Process Mining.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-mining-studio-overview",
       "quote": "The new process intelligence experience is the next-generation interface for process analysis in Power Automate Process Mining. It delivers a comprehensive, customizable dashboard for exploring process intelligence insights.",
@@ -47,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 13,
       "where": "summary; What's changing",
       "type": "behaviour",
-      "claim": "The workspace offers tab-based navigation.",
+      "claim": "The workspace offers tab-based navigation for analytical perspectives.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-mining-studio-overview",
       "quote": "The tab bar organizes your analytical views. It's located at the top of the interface.",
@@ -58,21 +168,21 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 14,
       "where": "summary; What's changing",
       "type": "behaviour",
-      "claim": "Tiles or cards can be arranged in customisable grid layouts.",
+      "claim": "Cards can be arranged in customizable grid layouts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-mining-studio-overview",
-      "quote": "Customizable layouts where you can arrange, resize, and configure cards\n\nThe main canvas displays multiple cards arranged in a grid layout.",
+      "quote": "The main canvas displays multiple cards arranged in a grid layout.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 5,
+      "n": 15,
       "where": "summary; What's changing",
       "type": "behaviour",
-      "claim": "Filters apply to all cards and visualisations on the current tab.",
+      "claim": "Filters apply across all cards and visualizations on the current tab.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-mining-studio-overview",
       "quote": "Filters apply to all cards and visualizations on the current tab.",
@@ -80,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What's changing; Change & support; Governance guidance",
+      "n": 16,
+      "where": "What's changing; Change & support",
       "type": "record",
-      "claim": "The roadmap describes saved workspace configurations.",
+      "claim": "The roadmap describes saving workspace configurations.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Process Intelligence Studio saves your workspace configurations",
@@ -91,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 17,
       "where": "What's changing; Governance guidance",
       "type": "record",
       "claim": "The roadmap describes reusable analysis templates.",
@@ -102,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What's changing; Why it matters; Governance guidance",
+      "n": 18,
+      "where": "What's changing; Why it matters; Change & support",
       "type": "record",
-      "claim": "The roadmap describes sharing standardised workspace views across teams.",
+      "claim": "The roadmap describes sharing standardized views across teams.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "share standardized views across the organization for consistent process monitoring and improvement tracking.",
@@ -113,32 +223,43 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 19,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "In OCPM one event can relate to several objects, such as orders, invoices and payments.",
+      "claim": "One OCPM event can relate to several objects, including orders, invoices and payments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/object-centric-overview",
-      "quote": "With OCPM, each event (for example, Create invoice, Receive goods, Ship order, Record payment) can link to the objects it touched at that moment (for example, Order O1, Invoice I1, Supplier Order SO1, Payment P1).",
+      "quote": "each event (for example, Create invoice, Receive goods, Ship order, Record payment) can link to the objects it touched at that moment (for example, Order O1, Invoice I1, Supplier Order SO1, Payment P1).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing; Cost and licensing; Governance guidance; rationale: risk",
+      "n": 20,
+      "where": "What's changing; Cost and licensing; Governance guidance",
       "type": "behaviour",
-      "claim": "OCPM models are created by ingesting object-centric event logs stored in Azure Data Lake Gen2 or OneLake.",
+      "claim": "An OCPM process model can be built from an event log stored in Azure Data Lake Gen2.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/object-centric-ingest-event-log",
-      "quote": "To access OCPM (object-centric process mining) in Power Automate Process Mining, first create a process model by ingesting the object-centric event log (OCEL).\n\nThen, store the resulting file in a CSV format in either Azure Data Lake Gen2 or OneLake.",
+      "quote": "Then, store the resulting file in a CSV format in either Azure Data Lake Gen2 or OneLake.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
+      "n": 21,
+      "where": "What's changing; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "The OCPM event log can alternatively be stored in OneLake.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/object-centric-ingest-event-log",
+      "quote": "Then, store the resulting file in a CSV format in either Azure Data Lake Gen2 or OneLake.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn documents only the Process overview tab in the OCPM preview.",
+      "claim": "The documented OCPM preview offers only the Process overview tab.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/object-centric-process-overview",
       "quote": "In the preview of this feature, only the Process overview tab is available.",
@@ -146,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn documents only the Default view in the OCPM preview.",
+      "claim": "The documented OCPM preview offers only the Default view.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/object-centric-process-overview",
       "quote": "In the preview of this feature, only the Default view is available.",
@@ -157,150 +278,40 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: status; What's changing",
-      "type": "record",
-      "claim": "The roadmap status is In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\",\n\"statusKey\": \"in-development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap targets general availability for October CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"October CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap targets preview for September CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"September CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\n  \"Worldwide (Standard Multi-Tenant)\"\n]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: platforms; Scope",
-      "type": "record",
-      "claim": "The roadmap lists the Web platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\n  \"Web\"\n]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\n  \"General Availability\",\n  \"Preview\"\n]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: products; title; Scope",
-      "type": "record",
-      "claim": "This roadmap item concerns Power Automate.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\n  \"Power Automate\"\n]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-10-16T19:08:49.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-16T19:08:49\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: defaultState; rationale: impact",
-      "type": "default",
-      "claim": "The change is enabled automatically for admins, makers and marketers, supporting defaultState on.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enabled for:\n\nEnabled for admins/makers/marketers automatically",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Process mining capabilities are included in Power Automate Premium, supporting the included model for this workspace change.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/process-advisor-overview#licensing",
-      "quote": "The Power Automate Premium license is a per-user license with the following offerings:\n\nProcess mining capabilities: Enable you to create a process, connect to an event log using data flows, analyze a process from data, view the analytics report in the web",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Additional licensing specific to this workspace change is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: object centric process mining Process Intelligence Studio licensing licence capacity pricing; \"object-centric\" \"license\" Power Automate. Read process-advisor-overview licensing, OCPM ingestion, studio overview and licensing FAQ excerpts; no change-specific licence found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 24,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Azure Data Lake storage carries storage costs.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn calls the interface the process intelligence experience.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/azure/storage/blobs/data-lake-storage-namespace",
-      "quote": "To analyze differences in data storage prices, transaction prices, and storage capacity reservation pricing between accounts that have a flat namespace versus a hierarchical namespace, see Azure Data Lake Storage pricing.",
+      "source": "https://learn.microsoft.com/power-automate/process-mining-studio-overview",
+      "quote": "The new process intelligence experience is the next-generation interface for process analysis in Power Automate Process Mining.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "OneLake storage carries storage costs.",
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Object-centric event logs can contain order and invoice identifiers.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/onelake/onelake-storage-tiers",
-      "quote": "Storage charges: The per-GB, per-month cost that's highest for hot storage and lowest for cold storage.",
+      "source": "https://learn.microsoft.com/power-automate/object-centric-overview",
+      "quote": "one or more columns listing the object IDs per object type that the event touched (for example, Order=O2, Invoice=I1).",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
+      "where": "Risk assessment: Data exposure; controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "Process mining access follows environment security and process permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/process-advisor-security",
+      "quote": "The process mining capability relies on environment security and Microsoft Dataverse security roles and privileges to grant access to its features in Power Automate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
       "where": "Risk assessment: Security & identity",
       "type": "role",
       "claim": "Learn names the Environment Maker role for creating processes.",
@@ -311,235 +322,257 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Object-centric event logs can contain order and invoice identifiers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/object-centric-overview",
-      "quote": "each row is an event (with activity and timestamp) and has one or more columns listing the object IDs per object type that the event touched (for example, Order=O2, Invoice=I1).",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 28,
-      "where": "Risk assessment: Data exposure; controls[2].note; Governance controls",
+      "where": "controls[2].note",
       "type": "applicability",
-      "claim": "Process mining access follows process permissions and environment security roles.",
+      "claim": "The event log's storage location introduces access prerequisites.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/process-advisor-security",
-      "quote": "The process mining capability relies on environment security and Microsoft Dataverse security roles and privileges to grant access to its features in Power Automate.",
+      "source": "https://learn.microsoft.com/power-automate/process-mining-byo-azure-data-lake",
+      "quote": "all users that have the Owner or Co-Owner role on the process must be attributed: Storage Blob Data Reader or Storage Blob Data Contributor role assigned",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "controls[2].note; Why it matters",
-      "type": "applicability",
-      "claim": "The location holding event logs introduces storage-side access requirements.",
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "OCPM analysis operates on process data the organization has ingested.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/process-mining-byo-azure-data-lake",
-      "quote": "all users that have the Owner or Co-Owner role on the process must be attributed:\n\nStorage Blob Data Reader or Storage Blob Data Contributor role assigned\nAzure Resource Manager Reader role assigned, at minimum.",
+      "source": "https://learn.microsoft.com/power-automate/object-centric-process-overview",
+      "quote": "This article describes the key elements of the Process Overview page generated after ingesting an object-centric event log (OCEL).",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes an analysis workspace rather than a new autonomous automation capability.",
+      "where": "front matter: licensing.model and notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Process mining capabilities are included in Power Automate Premium, supporting the included model for this workspace change.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Process Intelligence Studio is a modern, flexible workspace designed for comprehensive process analysis. It provides a fully customizable analysis environment that combines multiple visualization and analysis components into cohesive, purpose-built workspaces.",
+      "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
+      "quote": "Power Automate Premium license ... Process mining capabilities: Enable you to create a process, connect to an event log using data flows, analyze a process from data, view the analytics report in the web, and perform advanced analytics in the desktop application.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Governance controls",
-      "type": "licensing",
-      "claim": "Power Automate Premium licences contribute process mining capacity.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Additional licensing specific to this workspace change has not been published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/process-advisor-overview#licensing",
-      "quote": "Each Power Automate Premium license adds 50 MB of process mining capacity to a tenant-wide capacity pool up to a total of 100 GB.",
+      "source": null,
+      "quote": "Searched: object-centric process mining licensing capacity Premium; Process Intelligence Studio licensing price. Read process-advisor-overview, process-mining-studio-overview and object-centric-ingest-event-log; no workspace-specific additional licence stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Governance controls; Cost and licensing",
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Power Automate Process Mining add-on supplies additional process mining capacity.",
+      "claim": "Process mining is licensed as part of Power Automate.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/process-advisor-overview#licensing",
-      "quote": "The Process Mining add-on is a tenant-wide license that's available for the Power Automate Premium license. It offers:\n\nAn extra 100 GB of process mining capacity to the capacity pool, which users with the Power Automate Premium license can use.",
+      "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
+      "quote": "Process mining is licensed as part of Microsoft Power Automate.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Governance controls",
-      "type": "licensing",
-      "claim": "Process mining capacity is pooled tenant-wide.",
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Azure Data Lake storage carries storage costs.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/process-advisor-overview#licensing",
-      "quote": "Each Power Automate Premium license adds 50 MB of process mining capacity to a tenant-wide capacity pool up to a total of 100 GB.",
+      "source": "https://learn.microsoft.com/azure/storage/blobs/data-lake-storage-namespace",
+      "quote": "To analyze differences in data storage prices, transaction prices, and storage capacity reservation pricing between accounts that have a flat namespace versus a hierarchical namespace, see Azure Data Lake Storage pricing.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "controls[0].scope; Governance controls",
-      "type": "applicability",
-      "claim": "Process mining data storage capacity can be allocated per environment.",
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "OneLake carries storage costs.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/rest/api/power-platform/licensing/currency-allocation/patch-currency-allocation-by-environment",
-      "quote": "Allocate and deallocate the currencies for the environment.\n\nExternalCurrencyType\nThe available currency type that can be allocated to an environment.\n\nProcessMiningDataStorage",
+      "source": "https://learn.microsoft.com/fabric/onelake/onelake-storage-tiers",
+      "quote": "Storage charges: The per-GB, per-month cost that's highest for hot storage and lowest for cold storage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "absence",
-      "claim": "A process-mining-specific capacity allocation UI is not yet documented.",
+      "where": "Governance controls: capacity paragraph",
+      "type": "licensing",
+      "claim": "Power Automate Premium licenses contribute process mining capacity to a tenant-wide pool.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Automate process mining capacity allocation environment admin center ProcessMiningDataStorage; \"process mining\" \"allocate\" \"capacity\" \"admin center\". Read capacity-add-on and allocation tutorial: generic UI routes, but no process-mining-specific allocation control.",
+      "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
+      "quote": "Each Power Automate Premium license adds 50 MB of process mining capacity to a tenant-wide capacity pool up to a total of 100 GB.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "controls[0].api; controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "The versioned PATCH allocation endpoint sets process mining allocation through currencyAllocations, currencyType ProcessMiningDataStorage and allocated.",
+      "where": "Governance controls: capacity paragraph",
+      "type": "licensing",
+      "claim": "The tenant-wide Process Mining add-on contributes additional process mining capacity.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/rest/api/power-platform/licensing/currency-allocation/patch-currency-allocation-by-environment",
-      "quote": "PATCH https://api.powerplatform.com/licensing/environments/{environmentId}/allocations?api-version=2024-10-01\n\ncurrencyAllocations | CurrencyAllocationRequestModelV1[]\nallocated | integer (int32)\ncurrencyType | ExternalCurrencyType\nProcessMiningDataStorage",
+      "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
+      "quote": "The Process Mining add-on is a tenant-wide license that's available for the Power Automate Premium license. It offers: An extra 100 GB of process mining capacity to the capacity pool",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Who may allocate add-on capacity is controlled in Power Platform admin center under Settings > Power Platform settings > Tenant settings > Add-on capacity assignments > Only specific admins.",
+      "where": "controls[0].ui; Governance controls table",
+      "type": "absence",
+      "claim": "A UI control specifically allocating process mining capacity to an environment is not yet documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/capacity-add-on#control-who-can-allocate-add-on-capacity",
-      "quote": "In the title bar, select the Settings icon.\nSelect Power Platform settings.\nOn the Tenant settings page, select Add-on capacity assignments, and then select Only specific admins.",
+      "source": null,
+      "quote": "Searched: process mining capacity allocate environment Power Platform admin center; process mining allocate capacity admin. Read capacity-add-on and programmability-tutorial-allocate-capacity-addons; generic allocation UI is shown, but not a process-mining-specific UI control.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "controls[1].api; Governance controls table",
+      "where": "controls[0].api; Governance controls table and capacity paragraph",
       "type": "command",
-      "claim": "pac admin update-tenant-settings --setting-name disableCapacityAllocationByEnvironmentAdmins --setting-value true updates the tenant capacity-allocation restriction.",
+      "claim": "PATCH https://api.powerplatform.com/licensing/environments/{environmentId}/allocations?api-version=2024-10-01 allocates or deallocates capacity for the named environment.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/developer/cli/reference/admin#pac-admin-update-tenant-settings",
-      "quote": "pac admin update-tenant-settings\nUpdate tenant settings.\n\n--setting-name -n\nName of the setting to be updated.\n\n--setting-value -v\nValue of the setting to be updated.",
+      "source": "https://learn.microsoft.com/rest/api/power-platform/licensing/currency-allocation/patch-currency-allocation-by-environment",
+      "quote": "Allocate and deallocate the currencies for the environment. PATCH https://api.powerplatform.com/licensing/environments/{environmentId}/allocations?api-version=2024-10-01",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "controls[1].note; controls[1].api; Governance controls table",
-      "type": "behaviour",
-      "claim": "The preview tenant settings reference defines disableCapacityAllocationByEnvironmentAdmins as a Boolean disabling environment administrators' capacity allocation.",
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The allocation request uses currencyAllocations entries with currencyType ProcessMiningDataStorage and the allocated count.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/list-tenantsettings",
-      "quote": "List tenant settings (preview)\n\ndisableCapacityAllocationByEnvironmentAdmins | Boolean | Ability to disable capacity allocation by environment administrators. Default value is false.",
+      "source": "https://learn.microsoft.com/rest/api/power-platform/licensing/currency-allocation/patch-currency-allocation-by-environment",
+      "quote": "currencyAllocations | CurrencyAllocationRequestModelV1[] | Specify the request body with environment ID and currency details. allocated | integer (int32) | Specify the currency count. currencyType | ExternalCurrencyType ... ProcessMiningDataStorage",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "controls[1].note; Governance controls table",
-      "type": "absence",
-      "claim": "The Set-TenantSettings reference does not document a PowerShell call specifically for disableCapacityAllocationByEnvironmentAdmins.",
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Power Platform admin center > Settings > Power Platform settings > Tenant settings > Add-on capacity assignments > Only specific admins restricts capacity allocation.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Set-TenantSettings\" \"disableCapacityAllocationByEnvironmentAdmins\". Read the full Set-TenantSettings reference and list-tenantsettings: the cmdlet reference documents RequestBody and a WalkMeOptOut example, but no call naming this setting.",
+      "source": "https://learn.microsoft.com/power-platform/admin/capacity-add-on#control-who-can-allocate-add-on-capacity",
+      "quote": "In the title bar, select the Settings icon. Select Power Platform settings. On the Tenant settings page, select Add-on capacity assignments, and then select Only specific admins.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "controls[2].ui and api; Governance controls table and prose",
-      "type": "absence",
-      "claim": "No dedicated UI or API enablement switch for Process Intelligence Studio or object-centric models is documented.",
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "pac admin update-tenant-settings --setting-name disableCapacityAllocationByEnvironmentAdmins --setting-value true updates the capacity-allocation restriction.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Process Intelligence Studio object centric process mining enable disable admin tenant environment switch API; \"Process Intelligence\" \"disable\"; \"object-centric\" \"tenant settings\". Read studio overview, OCPM ingestion and list-tenantsettings; no dedicated switch found.",
+      "source": "https://learn.microsoft.com/power-platform/developer/cli/reference/admin#pac-admin-update-tenant-settings",
+      "quote": "pac admin update-tenant-settings ... Update tenant settings. --setting-name ... Name of the setting to be updated. ... --setting-value ... Value of the setting to be updated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Governance controls: allocation tutorial link",
+      "where": "controls[1].note; Governance controls table",
       "type": "behaviour",
-      "claim": "The allocation tutorial demonstrates allocating add-ons through a flow and supplies the versioned allocation API.",
+      "claim": "The preview list-tenantsettings page defines disableCapacityAllocationByEnvironmentAdmins as a Boolean disabling environment-admin capacity allocation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-allocate-capacity-addons",
-      "quote": "Add a new action to the canvas, searching for \"Allocate and deallocate the currencies for the environment\". Set the parameters to higher numeric values to perform assignment.\n\nhttps://api.powerplatform.com/licensing/environments/$EnvironmentId/allocations?api-version=2024-10-01",
+      "source": "https://learn.microsoft.com/power-platform/admin/list-tenantsettings",
+      "quote": "disableCapacityAllocationByEnvironmentAdmins | Boolean | Ability to disable capacity allocation by environment administrators. Default value is false.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Learn calls the analysis interface the process intelligence experience.",
+      "where": "controls[1].note; Governance controls table",
+      "type": "absence",
+      "claim": "The Set-TenantSettings reference does not document a PowerShell call specifically for this allocation restriction.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/process-mining-studio-overview",
-      "quote": "The new process intelligence experience is the next-generation interface for process analysis in Power Automate Process Mining.",
+      "source": null,
+      "quote": "Searched: Set-TenantSettings disableCapacityAllocationByEnvironmentAdmins. Read the full Set-TenantSettings reference: RequestBody and ApiVersion are documented, with a WalkMeOptOut example, but no example or property for this restriction.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
+      "where": "controls[2].ui and api; Governance controls table and closing paragraph",
+      "type": "absence",
+      "claim": "A dedicated UI or API switch for Process Intelligence Studio or object-centric models is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Process Intelligence Studio object-centric enable disable tenant settings API table; object-centric process mining table settings. Read process-mining-studio-overview, object-centric-ingest-event-log, object-centric-overview and list-tenantsettings; no dedicated switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes an analysis workspace, rather than a new autonomous automation capability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Process Intelligence Studio is a modern, flexible workspace designed for comprehensive process analysis. It provides a fully customizable analysis environment",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls: final sentence",
+      "type": "behaviour",
+      "claim": "The allocating-add-ons tutorial shows use of the allocation API through a flow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-allocate-capacity-addons",
+      "quote": "Allocate an add-on using Power Automate flows or Logic Apps. Add a new action to the canvas, searching for \"Allocate and deallocate the currencies for the environment\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
       "where": "front matter: action; Governance guidance; rationale: impact",
       "type": "consistency",
-      "claim": "The action rating none fits the automatically enabled change and the recommended template ownership decisions.",
+      "claim": "Action none is consistent with the automatically enabled change and the recommended template and ownership decisions.",
       "status": "contradicted",
       "source": "page",
-      "quote": "action: \"none\"\n\nThe roadmap says it is enabled automatically for admins, makers and marketers\n\nCreate shared templates for common analyses, and name an owner for each template that teams will share.",
+      "quote": "action: \"none\"; The roadmap says it is enabled automatically for admins, makers and marketers; Create shared templates for common analyses, and name an owner for each template that teams will share.",
       "severity": "minor",
-      "fix": "Set action to prepare. The standard reserves none for awareness only with nothing to configure or decide; this automatically enabled change has recommended template and ownership decisions."
+      "fix": "Set action to prepare. The standard reserves none for awareness only with nothing to configure or decide; this automatically enabled change includes recommended template and ownership decisions."
     }
   ],
   "precheck": {
-    "at": "2026-12-13T23:07:10.126Z",
+    "at": "2026-12-18T07:57:40.697Z",
     "summary": {
       "links": 19,
-      "unreachable": 0,
+      "unreachable": 18,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/power-automate/process-mining-studio-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-automate/object-centric-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-automate/object-centric-process-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-automate/object-centric-ingest-event-log",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=576765",
@@ -548,73 +581,73 @@
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/capacity-add-on",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/list-tenantsettings",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/rest/api/power-platform/licensing/currency-allocation/patch-currency-allocation-by-environment",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-automate/process-mining-byo-azure-data-lake",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-automate/process-mining-files-fabric-onelake",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/azure/storage/blobs/data-lake-storage-namespace#decide-whether-to-enable-a-hierarchical-namespace",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/fabric/onelake/onelake-storage-tiers#storage-tiers-and-onelake-consumption",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/capacity-add-on#control-who-can-allocate-add-on-capacity",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/developer/cli/reference/admin#pac-admin-update-tenant-settings",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-automate/process-advisor-overview#licensing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-automate/process-mining-share",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-tenantsettings",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-automate/process-advisor-security",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-allocate-capacity-addons",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -623,16 +656,16 @@
         "side": "api",
         "governs": "Process mining capacity allocated to an environment",
         "docs": "https://learn.microsoft.com/rest/api/power-platform/licensing/currency-allocation/patch-currency-allocation-by-environment",
-        "reachable": true,
+        "reachable": false,
         "token": "api.powerplatform.com/licensing/environments/{environmentId}/allocations",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Who may allocate add-on capacity",
         "docs": "https://learn.microsoft.com/power-platform/admin/capacity-add-on#control-who-can-allocate-add-on-capacity",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Power Platform settings",
@@ -640,16 +673,22 @@
           "Add-on capacity assignments",
           "Only specific admins"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Power Platform settings",
+          "Tenant settings",
+          "Add-on capacity assignments",
+          "Only specific admins"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Who may allocate add-on capacity",
         "docs": "https://learn.microsoft.com/power-platform/developer/cli/reference/admin#pac-admin-update-tenant-settings",
-        "reachable": true,
+        "reachable": false,
         "token": "pac admin update-tenant-settings",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -693,6 +732,12 @@
     },
     {
       "date": "2026-12-07",
+      "status": "verified-with-gaps",
+      "version": 6,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-13",
       "status": "verified-with-gaps",
       "version": 6,
       "model": "gpt-6.1-sol"

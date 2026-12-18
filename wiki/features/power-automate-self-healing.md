@@ -100,15 +100,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-18"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -215,8 +217,8 @@ cost: Low. The preview page says self-healing is available for organization prem
 impact: Low. Makers choose it action by action in the designer, so the people who notice are desktop flow makers and the administrators who set the generative AI prerequisites.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls: table / admin-path: Makers enable self-healing through action > Error handling > Self-healing (Preview) in Power Automate for desktop. | Found: Select a supported UI or browser automation action in the flow designer. ... Open the Error handling settings. ... Turn on Self-healing (Preview). | Fix: Expand controls[2].ui.path and the rendered path to 'My flows > flow > action > Error handling > Self-healing (Preview)'. Add https://learn.microsoft.com/power-automate/desktop-flows/flow-designer to sources: its Open the flow designer section documents opening an existing flow from My flows. Keep the existing docs link for the final steps. | Source: https://learn.microsoft.com/power-automate/desktop-flows/self-healing
+- [supported, minor] controls[2].ui; Governance controls: table / admin-path: Makers enable self-healing in Power Automate for desktop through action > Error handling > Self-healing (Preview). | Found: Select a supported UI or browser automation action in the flow designer. ... Open the Error handling settings. ... Turn on Self-healing (Preview). | Fix: Expand controls[2].ui.path and the rendered path to 'My flows > flow > action > Error handling > Self-healing (Preview)'. Add https://learn.microsoft.com/power-automate/desktop-flows/flow-designer to sources: its Open the flow designer section documents opening an existing flow from My flows. Keep the existing self-healing docs link for the final steps. | Source: https://learn.microsoft.com/power-automate/desktop-flows/self-healing
 -->

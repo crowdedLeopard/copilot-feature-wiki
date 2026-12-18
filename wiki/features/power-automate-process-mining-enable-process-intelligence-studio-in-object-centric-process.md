@@ -133,15 +133,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-18"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 43
+  claims: 47
+  confirmed: 46
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -220,8 +222,8 @@ cost: Low, provisional. No change to licensing is stated; existing Power Automat
 impact: Medium. The roadmap says it is enabled automatically for admins, makers and marketers, and it affects specific roles: process analysts and process owners.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action; Governance guidance; rationale: impact / consistency: The action rating none fits the automatically enabled change and the recommended template ownership decisions. | Found: action: "none" The roadmap says it is enabled automatically for admins, makers and marketers Create shared templates for common analyses, and name an owner for each template that teams will share. | Fix: Set action to prepare. The standard reserves none for awareness only with nothing to configure or decide; this automatically enabled change has recommended template and ownership decisions.
+- [contradicted, minor] front matter: action; Governance guidance; rationale: impact / consistency: Action none is consistent with the automatically enabled change and the recommended template and ownership decisions. | Found: action: "none"; The roadmap says it is enabled automatically for admins, makers and marketers; Create shared templates for common analyses, and name an owner for each template that teams will share. | Fix: Set action to prepare. The standard reserves none for awareness only with nothing to configure or decide; this automatically enabled change includes recommended template and ownership decisions.
 -->

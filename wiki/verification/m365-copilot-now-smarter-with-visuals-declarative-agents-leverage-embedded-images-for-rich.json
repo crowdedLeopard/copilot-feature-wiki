@@ -3,7 +3,7 @@
   "roadmapId": 531758,
   "title": "Microsoft 365 Copilot: declarative agents read images embedded in Word, PowerPoint and PDF files",
   "status": "verified",
-  "date": "2026-12-03",
+  "date": "2026-12-18",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,106 +14,62 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 70,
-    "confirmed": 70,
+    "claims": 63,
+    "confirmed": 63,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing remains supported by the roadmap and current Microsoft documentation. The updated release notes retain the embedded-image announcement, and the documented controls, licensing qualifications and explicitly unresolved questions remain accurate.",
+  "summary": "The roadmap, licensing guidance and control references support the briefing. Microsoft still does not document a feature-specific default or image-reading switch, and the briefing distinguishes image understanding from the documented text-only limitation for embedded agent knowledge.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment; rationale: risk and impact",
-      "type": "record",
-      "claim": "Declarative agents now ground responses using images embedded in files as well as text.",
+      "where": "title; summary; What's changing; Risk assessment; rationales",
+      "type": "behaviour",
+      "claim": "Declarative agents can ground answers using images embedded in files, rather than text alone.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Declarative Agents have been enhanced to interpret and ground responses using images embedded in files",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Declarative Agents can now interpret and ground responses using embedded images in Word, PowerPoint, and PDF files.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; Scope: Files",
+      "where": "What's changing; Scope: Files",
       "type": "record",
-      "claim": "The supported file types named by the roadmap include Word .docx documents.",
+      "claim": "The roadmap names Word (.docx), PowerPoint (.pptx) and PDF files.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Word documents (.docx)",
+      "quote": "images embedded in files such as Word documents (.docx), PowerPoint presentations (.pptx), and PDFs",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "title; summary; What's changing; Scope: Files",
+      "where": "summary; What's changing; Scope: Files; rationale: risk",
       "type": "record",
-      "claim": "The supported file types named by the roadmap include PowerPoint .pptx presentations.",
+      "claim": "Charts, diagrams and screenshots are examples of visual elements that inform responses.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "PowerPoint presentations (.pptx)",
+      "quote": "extract insights from visual elements like charts, diagrams, and screenshots",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "title; summary; What's changing; Scope: Files",
-      "type": "record",
-      "claim": "The supported file types named by the roadmap include PDF files.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "and PDFs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "summary; What's changing; Scope: Files",
-      "type": "record",
-      "claim": "Charts are a named example of visual content agents can use.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "extract insights from visual elements like charts, diagrams, and screenshots",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "summary; What's changing; Scope: Files",
-      "type": "record",
-      "claim": "Diagrams are a named example of visual content agents can use.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "extract insights from visual elements like charts, diagrams, and screenshots",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "summary; What's changing; Scope: Files",
-      "type": "record",
-      "claim": "Screenshots are a named example of visual content agents can use.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "extract insights from visual elements like charts, diagrams, and screenshots",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "front matter: status; summary; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
+      "n": 5,
       "where": "front matter: targetDate; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap target date is March CY2026.",
@@ -124,40 +80,40 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope: Cloud and platform",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), not GCC, GCC High or DoD.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), without listing GCC, GCC High or DoD.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope: Cloud and platform",
       "type": "record",
       "claim": "The roadmap platform is Desktop.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Desktop\" ]",
+      "quote": "\"platforms\": [\n    \"Desktop\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 9,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -168,21 +124,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [ \"Microsoft Copilot (Microsoft 365)\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
+      "n": 10,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-05-27T23:15:50.",
+      "claim": "The roadmap modified timestamp is 2026-05-27T23:15:50.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-05-27T23:15:50\"",
@@ -190,32 +135,21 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 11,
       "where": "What's changing",
       "type": "date",
-      "claim": "The release notes list the announcement under April 7, 2026.",
+      "claim": "The release notes list Smarter answers with embedded image understanding under April 7, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "## April 7, 2026",
+      "quote": "## April 7, 2026\n\nUpdates released between March 24, 2026, April 7, 2026",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The release-note entry is titled Smarter answers with embedded image understanding.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "**Smarter answers with embedded image understanding** [Windows]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
+      "n": 12,
       "where": "What's changing; Scope: Cloud and platform",
       "type": "availability",
-      "claim": "The release notes mark the entry Windows.",
+      "claim": "The release-notes entry is marked Windows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "**Smarter answers with embedded image understanding** [Windows]",
@@ -223,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 13,
       "where": "What's changing; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Microsoft suggests testing with an uploaded Word document containing charts.",
+      "claim": "The release notes suggest uploading a Word document with charts and asking about its insights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Upload a Word document with embedded charts and ask Copilot to summarize key insights.",
@@ -234,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 14,
       "where": "What's changing; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Microsoft suggests testing with an attached PowerPoint file containing diagrams.",
+      "claim": "The release notes suggest attaching a PowerPoint file with diagrams and asking for an explanation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Attach a PowerPoint file with diagrams and request an explanation of the visual flow.",
@@ -245,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 15,
       "where": "What's changing; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Microsoft suggests testing with a PDF containing screenshots.",
+      "claim": "The release notes suggest using a PDF with screenshots and asking about the process shown.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Use a PDF with screenshots and ask Copilot to describe the process shown.",
@@ -256,65 +190,65 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; front matter: changes",
+      "n": 16,
+      "where": "What's changing",
       "type": "absence",
-      "claim": "No separate Microsoft Learn feature page was found for this roadmap item.",
+      "claim": "Microsoft Learn has no separate feature page for this roadmap item.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: declarative agents embedded images understanding Word PowerPoint PDF default enabled admin disable setting licensing price 531758; opened release notes, knowledge-sources and agent-details. Results identify the release-note entry, not a dedicated feature page.",
+      "quote": "Searched: \"declarative agents\" \"embedded images\" \"SharePoint\"; \"531758\" \"disable\". Opened release notes, knowledge-sources and agent-details; no separate feature page located.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 17,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope; rationale: impact",
+      "type": "default",
+      "claim": "Microsoft has not stated this feature's default state or whether administrator action is required on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"declarative agents\" \"image understanding\" \"default\". Read roadmap, release-notes entry, agent-settings, agent-details, knowledge-sources and configure-copilot-admin-center; none states this feature's default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not specified the feature's coverage across the remaining declarative-agent knowledge sources.",
+      "claim": "Microsoft has not specified which other declarative-agent knowledge sources support this image-understanding capability.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: declarative agents embedded image understanding knowledge sources SharePoint OneDrive attachments; read release-note entry, knowledge-sources and agent-details. None maps embedded-image understanding to the other knowledge-source types.",
+      "quote": "Searched: \"declarative agents\" \"embedded images\" \"SharePoint\". Read release-notes entry, knowledge-sources and agent-details; no mapping of image understanding to the other knowledge sources is stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "front matter: defaultState; summary; What's changing; Scope: Rollout; Open questions",
-      "type": "default",
-      "claim": "The feature's default state and required administrator action are not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: declarative agents embedded images understanding Word PowerPoint PDF default enabled admin disable setting licensing price 531758; \"declarative agents\" \"image\" \"understanding\" \"default\". Read roadmap, release-note entry, Copilot settings and copilotAdminSetting; no feature default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
+      "n": 19,
       "where": "What's changing",
       "type": "record",
       "claim": "A separate roadmap item covers embedded-image understanding in Copilot Chat.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "560540: Microsoft Copilot (Microsoft 365): Now smarter with visuals: Copilot Chat leverages embedded images for richer, more accurate answers.",
+      "quote": "Microsoft Copilot (Microsoft 365): Now smarter with visuals: Copilot Chat leverages embedded images for richer, more accurate answers.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 20,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "SharePoint and OneDrive knowledge grounding searches content the user can access.",
+      "claim": "For SharePoint and OneDrive knowledge, Copilot searches files, folders or sites the user can access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/knowledge-sources",
-      "quote": "Copilot searches SharePoint and OneDrive files, folders, or sites that a user has access to for grounding information.",
+      "quote": "When you configure your agent to use SharePoint and OneDrive content as knowledge, Copilot searches SharePoint and OneDrive files, folders, or sites that a user has access to for grounding information.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
+      "n": 21,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Agent Builder can embed uploaded files as an agent's knowledge.",
+      "claim": "Embedded file content consists of files uploaded for knowledge when building an agent with Agent Builder.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/knowledge-sources",
       "quote": "If you're using Agent Builder to build your agent, you can upload files directly from your device or the cloud to embed the content for your agent to use as knowledge.",
@@ -322,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 22,
       "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Purview Information Barriers is not supported on embedded files.",
+      "type": "applicability",
+      "claim": "Microsoft Purview Information Barriers is not supported on embedded files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/knowledge-sources",
       "quote": "Microsoft Purview Information Barriers (IB) isn't supported on embedded files.",
@@ -333,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 23,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Any user who can access the agent can see responses grounded in its embedded file content.",
@@ -344,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risk assessment: Data exposure; front matter: changes",
+      "n": 24,
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The agent-details page describes embedded knowledge grounding as text-only.",
+      "claim": "The agent-details page says embedded knowledge agents use only uploaded files' text for grounding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-details",
       "quote": "Embedded knowledge agents support uploading files as knowledge sources. Copilot only uses the text content of these files for grounding.",
@@ -355,19 +289,19 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 25,
       "where": "Risk assessment: Data exposure",
       "type": "absence",
-      "claim": "The image-understanding release-note entry does not reconcile the text-only embedded-knowledge limitation.",
+      "claim": "The image-understanding release note does not reconcile the text-only embedded-knowledge limitation.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: declarative agents embedded image understanding knowledge sources SharePoint OneDrive attachments; read the complete 531758 release-note entry and agent-details text-only passage. The entry does not address embedded knowledge's text-only limitation.",
+      "quote": "Searched: \"declarative agents\" \"embedded images\" \"SharePoint\". Read the complete 531758 release-notes entry and agent-details embedded-knowledge section; neither explains how image understanding relates to that text-only limitation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Data exposure; controls[1]; Open questions",
+      "n": 26,
+      "where": "Risk assessment: Data exposure; controls[1].note; Governance controls",
       "type": "applicability",
       "claim": "Restricted Content Discovery limits SharePoint-site discovery in organisation-wide search and Microsoft Copilot responses.",
       "status": "supported",
@@ -377,7 +311,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 27,
       "where": "Risk assessment: Security & identity; controls[1].note",
       "type": "behaviour",
       "claim": "Restricted Content Discovery does not change existing permissions.",
@@ -388,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 28,
       "where": "Risk assessment: Data exposure; controls[1].note",
       "type": "applicability",
-      "claim": "Restricted Content Discovery does not affect experiences using content already in use, such as summarising an open document.",
+      "claim": "Restricted Content Discovery does not affect experiences operating on content already in use, such as summarising an open document.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "Restricted Content Discovery doesn't affect experiences that operate on content that's already in use by the user, such as summarizing an open document.",
@@ -399,21 +333,21 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 29,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Neither the roadmap description nor the feature's release-note entry describes an identity or permissions change.",
+      "claim": "The roadmap description and release-notes entry describe no identity or permission change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: identity and permissions changes in the supplied roadmap description and the complete 531758 release-note entry. Both describe image-based grounding and neither describes changed identity or permissions.",
+      "quote": "Searched: \"declarative agents\" \"embedded images\" \"SharePoint\". Read the full roadmap description and complete 531758 release-notes entry; they describe visual grounding without describing changes to identity or permissions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 30,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap describes answer grounding rather than actions performed on users' behalf.",
+      "claim": "The roadmap describes image-based grounding and does not describe actions on the user's behalf.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "By combining textual and visual understanding, Declarative Agents deliver more comprehensive and contextually accurate responses for complex queries.",
@@ -421,18 +355,7 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "front matter: licensing.model and notes; Cost and licensing; Scope: Users and licences",
-      "type": "licensing",
-      "claim": "A mixed licensing model reflects the licence-or-metered-usage requirements of different agent knowledge sources.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/knowledge-sources",
-      "quote": "indicates whether users require a Microsoft 365 Copilot license or metered usage to access agents with that capability or knowledge source.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
+      "n": 31,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The knowledge-sources table marks Copilot connectors as requiring a licence or metered usage.",
@@ -443,7 +366,7 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 32,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The knowledge-sources table marks SharePoint as requiring a licence or metered usage.",
@@ -454,7 +377,7 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 33,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The knowledge-sources table marks OneDrive as requiring a licence or metered usage.",
@@ -465,7 +388,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 34,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The knowledge-sources table marks embedded file content as requiring a licence or metered usage.",
@@ -476,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 35,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The knowledge-sources table marks code interpreter as not requiring a licence or metered usage.",
+      "claim": "The knowledge-sources table does not require a Microsoft 365 Copilot licence or metered usage for code interpreter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/knowledge-sources",
       "quote": "| Code interpreter | ✅ | ✅ | No |",
@@ -487,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 36,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The knowledge-sources table marks image generator as not requiring a licence or metered usage.",
+      "claim": "The knowledge-sources table does not require a Microsoft 365 Copilot licence or metered usage for image generator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/knowledge-sources",
       "quote": "| Image generator | ✅ | ✅ | No |",
@@ -498,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 37,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The knowledge-sources table marks web search as not requiring a licence or metered usage.",
+      "claim": "The knowledge-sources table does not require a Microsoft 365 Copilot licence or metered usage for web search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/knowledge-sources",
       "quote": "| Web search | ✅ | ✅ | No |",
@@ -509,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Cost and licensing; front matter: licensing.notes",
+      "n": 38,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The knowledge-sources page separately requires an active Microsoft 365 Copilot licence for SharePoint and OneDrive knowledge.",
+      "claim": "The knowledge-sources page also says SharePoint and OneDrive sources require the signed-in user to have an active Microsoft 365 Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/knowledge-sources",
       "quote": "SharePoint and OneDrive knowledge sources require the signed-in user to have an active Microsoft 365 Copilot license.",
@@ -520,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 39,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "File upload is available with usage billing enabled or a Microsoft 365 Copilot licence.",
+      "claim": "File upload is available with usage billing enabled or with a Microsoft 365 Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/knowledge-sources",
       "quote": "The file upload feature is available to users with usage billing enabled or with a Microsoft 365 Copilot license.",
@@ -531,10 +454,21 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Cost and licensing; front matter: changes",
+      "n": 40,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope: Users and licences",
       "type": "licensing",
-      "claim": "The prerequisites page also allows SharePoint grounding with usage-based billing, unlike the knowledge-sources page's licence-only note.",
+      "claim": "Agent entitlement is mixed, depending on the capabilities and knowledge sources, with licensing or metered usage required for some sources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/knowledge-sources",
+      "quote": "The following table lists the capabilities and knowledge sources you can configure by using Agent Builder in Microsoft 365 Copilot or Microsoft 365 Agents Toolkit and indicates whether users require a Microsoft 365 Copilot license or metered usage",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The prerequisites page permits usage-billed SharePoint grounding, differing from the knowledge-sources page's active-licence note.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/prerequisites",
       "quote": "| Custom knowledge: SharePoint data | ❌ | ✅ | ✅ |",
@@ -542,29 +476,18 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "No licensing requirement specific to embedded-image understanding was found.",
+      "claim": "No separate licence, meter, price or credit rate is published for this image-understanding capability.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: declarative agents embedded images understanding Word PowerPoint PDF default enabled admin disable setting licensing price 531758; \"declarative\" \"image understanding\" pricing license credits. Read release notes, knowledge-sources and prerequisites; only general agent entitlements.",
+      "quote": "Searched: \"declarative agents\" \"embedded images\" \"credits\"; \"embedded image understanding\" \"licensing\". Read roadmap, release-notes entry, knowledge-sources and prerequisites; product billing is described, but no image-understanding-specific licence or rate.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "No price, meter or credit rate specific to this image-understanding enhancement was found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"declarative agents\" \"embedded\" \"images\" pricing; \"declarative\" \"image understanding\" pricing license credits. Read roadmap, release-note entry, knowledge-sources and prerequisites; no separate image-understanding rate, distinct from general agent usage billing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
+      "n": 43,
       "where": "Cost and licensing: Indirect costs",
       "type": "behaviour",
       "claim": "Embedded file content is stored in SharePoint Embedded.",
@@ -575,7 +498,7 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 44,
       "where": "Cost and licensing: Indirect costs",
       "type": "cost",
       "claim": "Embedded files count against the tenant's OneDrive and SharePoint capacity.",
@@ -586,43 +509,10 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[0].ui; Governance guidance; Governance controls table",
-      "type": "admin-path",
-      "claim": "The agent-block path is Microsoft 365 admin center > Agents > All agents > agent > Block.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select **Agents** > **All agents**. ... select an agent from the list of agents. ... immediately under the agent's name, select **Block** or **Unblock**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "The Graph block operation is POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[0].governs and note; Risk assessment; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "Blocking applies to the whole selected agent across the organisation rather than disabling image reading separately.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "**Block and unblock** | Restrict access to an agent across the organization, preventing any user from using it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
+      "n": 45,
       "where": "controls[0].note; Cost and licensing; Governance controls",
       "type": "licensing",
-      "claim": "The Package Management API requires a Microsoft Agent 365 licence.",
+      "claim": "The Package Management API used for blocking requires a Microsoft Agent 365 licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
@@ -630,21 +520,54 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[0].note; Governance controls",
-      "type": "availability",
-      "claim": "The printed Package Management API call is a beta API.",
+      "n": 46,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "An administrator can block an agent through Microsoft 365 admin center > Agents > All agents > agent > Block.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "APIs under the `/beta` version are subject to change. Use of these APIs in production applications is not supported.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Select Agents > All agents.\n3. In the All agents page, select an agent from the list of agents.\n4. In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Governance controls: final paragraph",
+      "n": 47,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks the identified Copilot package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage.\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].governs and note; Risk assessment; Governance guidance: At rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Blocking applies to the whole selected agent across the organisation rather than just image reading.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "| **Block and unblock** | Restrict access to an agent across the organization, preventing any user from using it. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].note; Governance controls",
       "type": "availability",
-      "claim": "The block API is unavailable in the US Government clouds listed in its reference.",
+      "claim": "The Package Management block API is beta.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "The block API is unavailable in the US Government deployments listed on its reference page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ❌ | ❌ | ❌ |",
@@ -652,21 +575,21 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 51,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The site restriction path is SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
+      "claim": "Restricted Content Discovery is configured through SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "In the SharePoint admin center, expand **Sites** and select **Active sites**. ... Select the site you want to configure. ... Open the **Settings** tab, and then turn **Restrict content from Microsoft Copilot** on.",
+      "quote": "In the SharePoint admin center, expand Sites and select Active sites.\n2. Select the site you want to configure.\n3. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
+      "n": 52,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables the site restriction.",
+      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery for a site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
@@ -674,21 +597,10 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 53,
       "where": "controls[1].note; Governance controls table",
       "type": "licensing",
-      "claim": "Restricted Content Discovery requires the organisation to have a Microsoft Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Ensure your organization has a Microsoft Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[1].note; Governance controls table",
-      "type": "licensing",
-      "claim": "Restricted Content Discovery also has SharePoint Advanced Management prerequisites.",
+      "claim": "Restricted Content Discovery requires a Microsoft Copilot licence and the SharePoint Advanced Management prerequisites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "You can configure Restricted Content Discovery if your organization is licensed for Copilot and has SharePoint Advanced Management available.",
@@ -696,19 +608,52 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[2]; summary; Risk assessment; Governance controls; rationale: risk",
+      "n": 54,
+      "where": "controls[2].ui and api; summary; Risk assessment; Governance controls; rationale: risk",
       "type": "absence",
-      "claim": "No dedicated admin UI or API switch for declarative-agent embedded-image reading is documented in the checked sources.",
+      "claim": "No tenant UI or API switch specifically controls embedded-image reading by declarative agents.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"declarative\" \"embedded images\" \"disable\"; declarative agents embedded images understanding Word PowerPoint PDF default enabled admin disable setting licensing price 531758. Read Copilot settings, agent-settings, copilotAdminSetting and release notes; no image-reading switch.",
+      "quote": "Searched: \"declarative agents\" \"embedded images\" \"setting\"; site:learn.microsoft.com/graph \"Copilot\" \"image understanding\". Read configure-copilot-admin-center, agent-settings and copilotAdminSetting reference; none documents an image-reading switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Governance controls: paragraph after table",
+      "n": 55,
+      "where": "Scope: Cloud and platform",
+      "type": "availability",
+      "claim": "Embedded file content is not supported in Microsoft 365 Government Community Cloud environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/knowledge-sources",
+      "quote": "Embedded file content isn't supported in Microsoft 365 Government Community Cloud (GCC) environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Scope: Rollout",
+      "type": "behaviour",
+      "claim": "The release-notes page describes a general safe deployment model expanding from a subset of tenant users to the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Agents can be reviewed from Microsoft 365 admin center > Agents > All agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-details",
+      "quote": "Go to Agents > All agents. The agent Registry tab is selected.\n3. Select an agent from the Registry list. The agent details are displayed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls",
       "type": "applicability",
       "claim": "Blocking Agent Builder or Copilot Studio agents affects Microsoft Copilot and other host products.",
       "status": "supported",
@@ -718,10 +663,10 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Governance controls: paragraph after table",
+      "n": 59,
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "Blocking agents built with SharePoint or Microsoft Foundry affects only their availability in Copilot Chat.",
+      "claim": "Blocking SharePoint or Microsoft Foundry agents affects only their availability in Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
@@ -729,74 +674,52 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Governance controls: final paragraph",
+      "n": 60,
+      "where": "Governance controls",
       "type": "admin-path",
-      "claim": "The tenant User access setting is at Microsoft 365 admin center > Agents > Settings > User access.",
+      "claim": "The separate tenant User access setting is at Microsoft 365 admin center > Agents > Settings > User access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "Select **Agents** > **Settings** > **User access** to manage your organization's agents and plugins.",
+      "quote": "Select Agents > Settings > User access to manage your organization's agents and plugins.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Governance controls: final paragraph",
+      "n": 61,
+      "where": "Governance controls",
       "type": "behaviour",
       "claim": "User access offers All users, No users and Specific users or groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "The setting has three options: ... **All users** ... **No users** ... **Specific users or groups**",
+      "quote": "Specific users or groups - This option lets you select specific users or groups in your organization to have access to agents and plugins.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Governance controls: final paragraph",
+      "n": 62,
+      "where": "Governance controls",
       "type": "default",
       "claim": "All users is the documented default for the separate User access setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "**All users** - This option is the default. It means that all users in the organization can access agents and plugins, subject to the existing app policies and user assignments.",
+      "quote": "All users - This option is the default. It means that all users in the organization can access agents and plugins, subject to the existing app policies and user assignments.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Scope: Rollout; front matter: changes",
-      "type": "behaviour",
-      "claim": "Microsoft describes a general safe deployment model that expands from a subset of tenant users to the organisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Scope: Cloud and platform",
-      "type": "availability",
-      "claim": "Microsoft separately states that embedded file content is not supported in GCC.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/knowledge-sources",
-      "quote": "Embedded file content isn't supported in Microsoft 365 Government Community Cloud (GCC) environments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Governance controls: final paragraph",
+      "n": 63,
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "User access governs who can access and install agents and plugins rather than selecting what an agent reads.",
+      "claim": "User access governs who can access and install agents and plugins, rather than their knowledge-reading behaviour.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "Use **User access** to control how members of your organization access and install agents and plugins.",
+      "quote": "Use User access to control how members of your organization access and install agents and plugins.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-03T05:56:40.383Z",
+    "at": "2026-12-18T07:57:36.100Z",
     "summary": {
       "links": 11,
       "unreachable": 0,
@@ -921,6 +844,12 @@
     },
     {
       "date": "2026-11-24",
+      "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-03",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"

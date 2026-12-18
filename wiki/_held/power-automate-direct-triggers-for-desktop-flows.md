@@ -100,18 +100,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 71 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-07"
+  status: "held"
+  date: "2026-12-18"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 82
-  unconfirmed: 0
+  claims: 71
+  confirmed: 70
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "92bd82f4c40f5bc4027d75c329201e79"
 ---
 
@@ -213,8 +215,10 @@ cost: Variable. The preview Power Automate flow-run meter charges desktop flows 
 impact: Medium. Makers and RPA developers who build desktop flows are the people affected; the roadmap names no change for other users.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] controls[1].api; Governance controls: table / command: New-DlpPolicy -NewPolicy $NewPolicy is the documented automation for deciding which desktop flow modules and connectors can be used. | Found: Searched: "New-DlpPolicy" "connectorGroups"; "New-DlpPolicy" "DLPPolicyDefinition". Read New-DlpPolicy, data policy SDK, PowerShell support, DLP policy creation and Add-ConnectorsToPolicy; creation syntax does not document module classification. | Fix: Replace controls[1].api.call and the rendered call with 'Add-ConnectorsToPolicy -PolicyName <policy-guid> -Connectors <connector-objects> -Classification Blocked' and set its docs link to https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy. Add that source. In the existing row note, state: 'This call assigns the specified connectors or desktop flow modules to Blocked; each connector object requires id, type and name.' The reference documents that operation and its parameters, and https://learn.microsoft.com/power-automate/prevent-data-loss demonstrates it for desktop flow modules.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: table / admin-path: Power Platform admin center > Security > Settings > Data and privacy > Data policy reaches the data-policy list. | Found: Select Security in the navigation pane. ... under Settings, select Data and privacy. ... select the Data policy section. ... From the list of data policies, select a policy, and then select Edit Policy. | Fix: Extend controls[1].ui.path and the rendered route to 'Security > Settings > Data and privacy > Data policy > policy > Edit Policy > Prebuilt connectors > connector > Move to Business'. The existing route is correct but stops at the list; the remaining classification steps are documented at https://learn.microsoft.com/power-platform/admin/prevent-data-loss. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
+- [supported, minor] controls[1].ui; Governance controls: table / admin-path: Power Platform admin center > Security > Settings > Data and privacy > Data policy reaches the data-policy list. | Found: Select Security in the navigation pane. ... under Settings, select Data and privacy. ... select the Data policy section. ... From the list of data policies, select a policy, and then select Edit Policy. | Fix: Extend controls[1].ui.path and the rendered route to 'Security > Settings > Data and privacy > Data policy > policy > Edit Policy > Prebuilt connectors > connector > Move to Business'. The present path stops on the right list; the remaining classification steps are documented at https://learn.microsoft.com/power-platform/admin/prevent-data-loss. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
 -->

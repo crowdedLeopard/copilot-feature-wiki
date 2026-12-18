@@ -76,7 +76,7 @@ controls:
     note: "Learn describes the setting as showing or hiding the Generate Summary option; it does not say whether it stops the automatic regeneration after an edit. The request body sets msdyn_enablesummaryregeneration to true or false."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-12-05"
+updated: "2026-12-18"
 roadmapModified: "2026-12-04T23:19:00"
 changes:
   - date: "2026-11-20"
@@ -97,19 +97,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-18"
+    note: "Corrected: Scope now says quality evaluation requires the Quality Administrator, Quality Manager or Quality Evaluator role, not all three."
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-18"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 57
-  confirmed: 56
+  confirmed: 57
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "229e9eb0e201c4ffc2f3135497ae66b5"
+  contradicted: 0
+  attempts: 0
+  hash: "9d383ca07f2268e18fcfbed309be17f7"
 ---
 
 ## What's changing
@@ -153,7 +157,7 @@ Learn says that when an evaluator changes answers the summary is regenerated, an
 
 The record lists Worldwide (Standard Multi-Tenant), the Web platform and General Availability for Dynamics 365 Customer Service; it names no other cloud. It describes the capability as enabled by admins, makers or marketers for end users.
 
-Learn's prerequisites for editing are a submitted (completed) evaluation and the Quality Admin or Quality Manager role, or the Override submitted evaluation privilege added to a role. Quality evaluation itself needs the Quality Manager, Quality Evaluator and Quality Administrator roles assigned, Copilot credits set up, **Enable AI agents** turned on for the Dynamics 365 environment in Power Platform admin center, and consent for potential data movement across regions.
+Learn's prerequisites for editing are a submitted (completed) evaluation and the Quality Admin or Quality Manager role, or the Override submitted evaluation privilege added to a role. Quality evaluation itself requires the Quality Administrator, Quality Manager or Quality Evaluator role, Copilot credits set up, **Enable AI agents** turned on for the Dynamics 365 environment in Power Platform admin center, and consent for potential data movement across regions.
 
 ## Governance guidance
 
@@ -200,10 +204,4 @@ The Regenerate evaluation summary setting is documented as controlling whether e
 risk: Medium. Anyone with the Quality Admin or Quality Manager role, or the override privilege, can rewrite a recorded score, so role assignment is the control that matters.
 cost: Variable. Quality evaluation needs Copilot credits set up and Dynamics 365 agents bill by consumption; Learn publishes no rate specific to editing a submitted evaluation.
 impact: Low. Supervisors and quality administrators use the Edit action; edited scores can change what reports show.
--->
-
-<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope / role: Quality evaluation itself needs the Quality Manager, Quality Evaluator and Quality Administrator roles assigned. | Found: Assign the Quality Administrator, Quality Manager, or Quality Evaluator role. | Fix: In Scope, replace 'Quality evaluation itself needs the Quality Manager, Quality Evaluator and Quality Administrator roles assigned' with 'Quality evaluation itself requires the Quality Administrator, Quality Manager or Quality Evaluator role'. Microsoft lists alternative roles, not a requirement to assign all three: https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent#prerequisites. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent
 -->

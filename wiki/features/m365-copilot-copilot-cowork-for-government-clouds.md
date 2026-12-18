@@ -96,7 +96,7 @@ controls:
     note: "In GCC, local browsing is governed by the default-off Local Browsing Allowed policy. Microsoft has not documented its admin UI path or automation at the time of checking (December 2026)."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-12-09"
+updated: "2026-12-18"
 roadmapModified: "2026-12-09T00:12:07"
 changes:
   - date: "2026-11-20"
@@ -123,19 +123,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 77 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-18"
+    note: "Corrected the GCC model to GPT 6.2 Sol and device access to Web and mobile, as Microsoft's GCC page now lists them, and noted that the GCC and local-browser articles differ on local browser configuration."
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-18"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 75
+  claims: 83
+  confirmed: 83
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "1f5e1edd323323a81d8c73bfc6754c8a"
+  contradicted: 0
+  attempts: 0
+  hash: "28c77eac390ab2c5828d838f196ecf8c"
 ---
 
 ## What's changing
@@ -144,7 +148,7 @@ Copilot Cowork, the Microsoft 365 Copilot capability that carries out tasks on a
 
 Microsoft Learn has a page for GCC that says "Copilot Cowork is available in Government Community Cloud (GCC)", which agrees with the roadmap's Launched status.
 
-The GCC page lists these differences from the worldwide experience: GPT-6.1 models hosted in Azure Government with Anthropic models not available; every action needs the user's explicit approval, with Always allow as an option for users; web search is off by default; event-driven tasks support mail and calendar triggers only; App Builder and functional plugins are listed as not currently available; and device access is listed as web. The Cowork overview adds that GCC access includes the Microsoft 365 Copilot web app and mobile progress checks and approvals, which is narrower than the five platforms on the roadmap item.
+The GCC page lists these differences from the worldwide experience: GPT 6.2 Sol hosted in Azure Government with Anthropic models not available; every action needs the user's explicit approval, with Always allow as an option for users; web search is off by default; event-driven tasks support mail and calendar triggers only; App Builder and functional plugins are listed as not currently available; and device access is listed as Web and mobile. The Cowork overview adds that GCC access includes the Microsoft 365 Copilot web app and mobile progress checks and approvals, which is narrower than the five platforms on the roadmap item.
 
 ## Why it matters
 
@@ -182,7 +186,7 @@ The decisions land on three teams: the service owner (who is in the pilot group)
 
 ## Scope
 
-**Clouds and platforms.** The roadmap item lists GCC, and platforms Android, Desktop, iOS, Mac and Web. Microsoft Learn's Cowork page covers GCC only and lists Web; the overview adds mobile progress checks and approvals.
+**Clouds and platforms.** The roadmap item lists GCC, and platforms Android, Desktop, iOS, Mac and Web. Microsoft Learn's Cowork page covers GCC only and lists Web and mobile; the overview adds mobile progress checks and approvals.
 
 **Users and licences.** Users need a Microsoft 365 GCC Copilot license and must be in the scope of a spending policy that includes Cowork.
 
@@ -224,6 +228,8 @@ For delegated access, the Graph reference for creating a spending policy require
 
 The web search automation is the preview Tenant Configuration Management (TCM) API in Microsoft Graph beta. A monitor in applyOnce mode with a microsoft.copilot.allowwebsearch resource (resourceVersion 1) sets properties.value to "0" to enable web search or "1" to disable it in Microsoft 365 Copilot and Copilot Chat. Microsoft states that TCM supports these Copilot settings only in tenant-level policies, so the setting must not be configured in a group-level policy. Creating an applyOnce monitor supports delegated permissions only: the signed-in user needs the AI Administrator role and the TCM service principal needs delegated CopilotPolicySettings.ReadWrite. The remediation/applyOnce support page says TCM is available only in the global service, but the create-configurationMonitor reference lists US Government L4 and L5 as supported. Confirm web-search applyOnce availability for GCC High before relying on this API.
 
+Microsoft's [GCC article](https://learn.microsoft.com/copilot/cowork/cowork-government) now says local browser use works the same in GCC as worldwide, while the [local-browser article](https://learn.microsoft.com/copilot/cowork/cowork-local-browser) still describes a default-off Local Browsing Allowed policy and labels its admin path worldwide-only; confirm the government configuration before enabling it.
+
 ## Open questions
 
 - Does the **Auto-apply new services** setting, which Microsoft's spending policy page says is selected by default, add Cowork to existing GCC spending policies automatically? The GCC page does not say.
@@ -235,13 +241,4 @@ The web search automation is the preview Tenant Configuration Management (TCM) A
 risk: Medium. Cowork acts on mail, calendar, Teams and files, and Microsoft's GCC page says every action needs explicit approval, with Always allow as a user option. Purview features are not yet supported in GCC.
 cost: Variable. Cowork needs a Microsoft 365 GCC Copilot licence and is billed on usage, so Copilot Credits consumption is the meter. The GCC page gives no Cowork credit rate.
 impact: Low. Microsoft's GCC page has admins turn Cowork on by adding users to a spending policy, so the people who notice are the groups an admin chooses.
--->
-
-<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: GCC differences / behaviour: The GCC page lists GPT-6.1 models. | Found: Models | GPT 6.2 Sol hosted in Azure Government. Image Gen 2.6 available. Anthropic models aren't available. | Fix: Replace 'GPT-6.1 models hosted in Azure Government' with 'GPT 6.2 Sol hosted in Azure Government', as stated at https://learn.microsoft.com/copilot/cowork/cowork-government. | Source: https://learn.microsoft.com/copilot/cowork/cowork-government
-- [contradicted, blocker] What's changing: device access; Scope: Clouds and platforms / availability: The GCC page lists device access as Web. | Found: Device Access | Copilot Cowork is available on the Web and mobile. | Fix: In What's changing, replace 'device access is listed as web' with 'device access is listed as Web and mobile'. In Scope, replace 'lists Web' with 'lists Web and mobile'. Keep the separate attribution of mobile progress checks and approvals to the overview. Source: https://learn.microsoft.com/copilot/cowork/cowork-government. | Source: https://learn.microsoft.com/copilot/cowork/cowork-government
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note; Governance controls: row 3; Governance guidance / default: GCC local browsing is governed by the default-off Local Browsing Allowed policy. | Found: In GCC, local browsing is governed by the default-off Local Browsing Allowed policy. ... The web address and admin click path below describe the worldwide experience. | Fix: Retain the sourced policy statement but add: 'Microsoft's GCC article now says local browser use works the same in GCC as worldwide, while the local-browser article still describes a default-off Local Browsing Allowed policy and labels its admin path worldwide-only; confirm the government configuration before enabling it.' Cite https://learn.microsoft.com/copilot/cowork/cowork-government and https://learn.microsoft.com/copilot/cowork/cowork-local-browser. | Source: https://learn.microsoft.com/copilot/cowork/cowork-local-browser
 -->

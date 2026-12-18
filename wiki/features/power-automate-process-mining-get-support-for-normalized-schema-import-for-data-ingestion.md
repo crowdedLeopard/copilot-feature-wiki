@@ -110,15 +110,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 74 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 75 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 65 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-18"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 74
+  claims: 65
+  confirmed: 64
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -222,8 +224,8 @@ cost: Low. Learn names no separate licence or meter for normalised import; proce
 impact: Low. Makers and analysts who build process mining models from lakehouse data notice it.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure, first bullet / behaviour: The data a process can read is decided by the JSON file and by what the environment can reach. | Found: Searched: Power Automate normalized schema import environment data reach storage permissions JSON access. Read UX and authoring guides, Security and privacy and OneLake prerequisites; none defines storage authorization as what the environment can reach. | Fix: Remove ', so the data a process can read is decided by the file and by what the environment can reach' from the first Data exposure bullet. Retain the documented statement that the backend is read from the JSON.
+- [unsupported, major] Risk assessment: Data exposure, first bullet / behaviour: The data a process can read is decided by the JSON file and by what the environment can reach. | Found: Searched: Power Automate normalized schema import environment reach storage authorization permissions. Read the UX and authoring guides, Security and privacy, and OneLake prerequisites; none defines storage authorization as what the environment can reach. | Fix: Remove ', so the data a process can read is decided by the file and by what the environment can reach' from the first Data exposure bullet. Retain the documented statement that the backend is read from the JSON.
 -->

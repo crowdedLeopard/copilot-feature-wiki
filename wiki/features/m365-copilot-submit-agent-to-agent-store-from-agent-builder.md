@@ -109,15 +109,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 107 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 96
+  claims: 107
+  confirmed: 107
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -218,10 +220,11 @@ cost: Low. The submission workflow adds reviewer time; no submission-specific li
 impact: Medium. Makers who build agents and the admins who review requests notice it; users see approved agents under Built by your org.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Governance guidance; rationale: impact / behaviour: Approved agents are listed under Built by your org in the Agent Store. | Found: publishes it to the Agent Store under Built by your org | Fix: Add: 'Microsoft's current Copilot overview calls this the Plugins page, with Built by your org among its categories; the submission documentation still calls it Agent Store.' Cite https://learn.microsoft.com/copilot/manage/copilot-agent-store, which says Agent Store now appears as Plugins. | Source: https://learn.microsoft.com/plugins/agent-builder-submit-to-org-catalog
-- [supported, minor] What's changing: maker navigation / admin-path: The documented maker route is Microsoft 365 Copilot > All agents > agent > Edit > More > Submit to your org catalog. | Found: go to All agents, select the agent you want to submit, and then select Edit. ... In the agent authoring header, select the More ellipses (...), and then select Submit to your org catalog. | Fix: Retain the cited route and add: 'The current Copilot overview gives an alternative route: Plugins > Chat > Added > Manage all > agent > More options > Edit, then More > Submit to your org catalog.' Cite https://learn.microsoft.com/copilot/manage/copilot-agent-store#create-and-publish-agent-builder-agents. | Source: https://learn.microsoft.com/plugins/agent-builder-submit-to-org-catalog
+- [supported, minor] summary; What's changing; Governance guidance; rationale: impact / behaviour: Approved submissions appear under Built by your org in the Agent Store. | Found: Your admin approved the submission. The agent is available in the Agent Store under Built by your org. | Fix: Add: 'The submission documentation calls this Agent Store; Microsoft's current Copilot overview calls it Plugins, with agents in the Built by your org category.' Cite https://learn.microsoft.com/copilot/manage/copilot-agent-store, which states that Agent Store now appears as Plugins. | Source: https://learn.microsoft.com/plugins/agent-builder-submit-to-org-catalog
+- [supported, minor] What's changing: maker navigation / admin-path: The submission documentation gives Microsoft 365 Copilot > All agents > agent > Edit > More > Submit to your org catalog. | Found: go to All agents, select the agent you want to submit, and then select Edit. ... In the agent authoring header, select the More ellipses (...), and then select Submit to your org catalog. | Fix: Retain the cited route and add: 'The current Copilot overview instead gives Plugins > Chat > Added > Manage all > agent > More options > Edit, then More > Submit to your org catalog.' Cite https://learn.microsoft.com/copilot/manage/copilot-agent-store#create-and-publish-agent-builder-agents. | Source: https://learn.microsoft.com/plugins/agent-builder-submit-to-org-catalog
+- [supported, minor] Scope / role: The agent roles reference lists AI Administrator as authorised to install, modify, approve and manage agents. | Found: Role ... Install, modify, approve, and manage agent configurations ... AI Administrator | ✔ | ✔ | ✔ | Fix: Retain the dedicated roles reference and add: 'The Copilot overview instead names Global Admin or Teams Admin permissions in its prerequisites; the dedicated agent-management roles reference lists Global Administrator and AI Administrator for governance actions.' Cite https://learn.microsoft.com/copilot/manage/copilot-agent-store#prerequisites. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms
 - [supported, minor] Governance controls: Sharing / admin-path: Microsoft 365 admin center > Agents > Settings > Sharing controls who can share Agent Builder agents with the organisation. | Found: Org-wide sharing: In Agents > Settings > Sharing, control who can share agents built in Agent Builder with the organization. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents to sources; its Governance and admin controls section supplies the complete Sharing path. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents
 -->
