@@ -3,7 +3,7 @@
   "roadmapId": 564607,
   "title": "Microsoft 365 Copilot: MCP-based agents for US Government clouds",
   "status": "verified",
-  "date": "2026-12-14",
+  "date": "2026-12-18",
   "version": 5,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 71,
-    "confirmed": 71,
+    "claims": 75,
+    "confirmed": 75,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing accurately reports the roadmap launch while preserving Microsoft's conflicting government-cloud availability statements. The agent-blocking path, preview API restrictions and general licensing statements are supported; no actionable inaccuracies were found.",
+  "summary": "The roadmap facts, licensing statements and agent-blocking controls are supported. The briefing accurately reports conflicting government-cloud availability guidance rather than treating the roadmap launch as confirmation of unrestricted support.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; title",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap introduces support for MCP-based agents in Microsoft 365 Copilot.",
+      "claim": "The roadmap introduces MCP-based agent support in Microsoft 365 Copilot.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We’re introducing support for Model Context Protocol (MCP)-based agents in Microsoft 365 Copilot .",
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says users interact with these agents using familiar experiences.",
+      "claim": "The roadmap says users interact with these agents through familiar experiences.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "allows users to interact with these agents using familiar experiences.",
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "front matter: clouds; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists GCC, GCC High and DoD for this item.",
+      "claim": "The roadmap lists GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platforms are Desktop and Web.",
+      "claim": "The roadmap lists Desktop and Web platforms.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
@@ -136,75 +136,53 @@
     },
     {
       "n": 11,
-      "where": "front matter: defaultState; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated the arrival default for this government-cloud MCP enablement.",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-11-11T00:52:46.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: MCP government default Copilot; site:learn.microsoft.com/plugins MCP government rollout enabled default; 564607. Read the roadmap, known-issues, overview-declarative-agent, build-mcp-plugins and agent management pages; none states this item's arrival default.",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-11-11T00:52:46\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "Included is supported by the general licensing table's inclusion of custom actions in existing Copilot entitlements.",
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated the default state on arrival for this government-cloud MCP enablement.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/prerequisites",
-      "quote": "| Capability | Copilot Chat (no usage-based billing)\\* | Copilot Chat (usage-based billing)\\*\\* | Microsoft 365 Copilot (licensed) |\n| Custom actions | ✅ | ✅ | ✅ |",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot MCP agents GCC GCC High DoD enablement default rollout 564607; \"MCP\" \"GCC\" \"default\" \"agents\". Read roadmap, Known issues, MCP walkthrough, prerequisites and agent-management guidance; no item-specific default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The general licensing table includes custom actions in Copilot Chat without usage-based billing.",
+      "where": "Why it matters; rationale: impact",
+      "type": "absence",
+      "claim": "No source examined says this enablement changes existing behaviour for other users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/prerequisites",
-      "quote": "| Capability | Copilot Chat (no usage-based billing)\\* | Copilot Chat (usage-based billing)\\*\\* | Microsoft 365 Copilot (licensed) |\n| Custom actions | ✅ | ✅ | ✅ |",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot MCP agents GCC GCC High DoD enablement default rollout 564607. Read roadmap, MCP walkthrough, prerequisites, Known issues and Copilot service description; no statement of an automatic change to existing agents or other users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The general licensing table includes custom actions in licensed Microsoft 365 Copilot.",
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn does not specifically describe this roadmap item's government-cloud enablement.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/prerequisites",
-      "quote": "| Capability | Copilot Chat (no usage-based billing)\\* | Copilot Chat (usage-based billing)\\*\\* | Microsoft 365 Copilot (licensed) |\n| Custom actions | ✅ | ✅ | ✅ |",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot MCP agents GCC GCC High DoD enablement default rollout 564607. Read MCP walkthrough, plugin overview, national-cloud guidance, Known issues and service description; found general support guidance, not documentation of this item.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Usage limits apply to all included features in Copilot Chat without usage-based billing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/prerequisites",
-      "quote": "Copilot Chat (no usage-based billing)\\*\n\\* Usage limits apply to all included features.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Separate MCP-specific government licensing terms are not published in the researched Microsoft documentation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: MCP government licensing pricing; Microsoft 365 Copilot MCP government GCC GCCH DoD 564607 default rollout licensing government boundary. Read prerequisites, both service descriptions and known-issues; found general entitlements and restrictions, not separate terms for this item.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "An MCP plugin is a custom action within a declarative agent.",
+      "claim": "MCP plugins are custom actions for declarative agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/overview-plugins",
       "quote": "MCP and API plugins are custom actions that enable declarative agents in Microsoft 365 Copilot to interact with Model Context Protocol (MCP) servers",
@@ -212,32 +190,32 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The plugin manifest connects the declarative agent to a remote MCP server.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/build-mcp-plugins",
-      "quote": "The plugin manifest connects the agent to a remote MCP server;",
+      "quote": "The plugin manifest connects the agent to a remote MCP server",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
+      "n": 17,
       "where": "What's changing; Cost and licensing: Indirect costs",
       "type": "behaviour",
-      "claim": "The plugin manifest does not package or host the running MCP server.",
+      "claim": "The agent's plugin manifest does not package or host the running MCP server.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/build-mcp-plugins",
-      "quote": "The plugin manifest connects the agent to a remote MCP server; it doesn't package or host the running server.",
+      "quote": "it doesn't package or host the running server.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing",
-      "type": "default",
-      "claim": "Copilot dynamically resolves a declarative-agent MCP plugin's tools from the MCP server at runtime by default.",
+      "n": 18,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Copilot resolves an MCP action plugin's tools dynamically from the server at runtime by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/overview-plugins",
       "quote": "For plugins based on an MCP server, Copilot resolves the plugin's tools dynamically at runtime by default, directly from the MCP server.",
@@ -245,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 19,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "A developer can instead pin a fixed set of tools in the plugin manifest.",
+      "claim": "A developer can instead pin a fixed set of tools.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/overview-plugins",
       "quote": "When building the agent, a developer can optionally pin a fixed set of tools in the plugin manifest instead.",
@@ -256,32 +234,21 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Learn does not provide an item-specific description of this government-cloud MCP launch.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 564607; Microsoft 365 Copilot MCP government GCC GCCH DoD 564607 default rollout licensing government boundary. Opened build-mcp-plugins, overview-plugins, overview-declarative-agent, known-issues and the service descriptions; found general guidance, not an item-specific launch page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
+      "n": 20,
       "where": "What's changing; Open questions",
       "type": "availability",
-      "claim": "The Microsoft Copilot service description lists declarative agents as not currently available in DoD.",
+      "claim": "The Copilot service description lists declarative agents as not currently available in DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "| Declarative agents | Yes | Yes | Yes^8^ | Not currently available |",
+      "quote": "| Feature | Commercial/Worldwide | GCC | GCCH | DoD |\n| Declarative agents | Yes | Yes | Yes^7^ | Not currently available |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
+      "n": 21,
       "where": "What's changing; Open questions",
       "type": "availability",
-      "claim": "The service description limits GCC High declarative agents to Agent Builder creations and agents published through admin controls.",
+      "claim": "The Copilot service description limits GCC High declarative agents to Agent Builder creations and agents published through admin controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "GCC-High currently only supports declarative agents created using Agent Builder and those published via admin controls.",
@@ -289,21 +256,21 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 22,
       "where": "What's changing",
       "type": "availability",
-      "claim": "The declarative-agent overview instead describes limited DoD support only for pro-code agents built with Microsoft 365 Agents Toolkit.",
+      "claim": "The declarative-agent overview instead lists limited DoD support for pro-code agents built with Microsoft 365 Agents Toolkit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/overview-declarative-agent",
-      "quote": "Department of Defense (DoD): Limited support - only pro-code agents built with Microsoft 365 Agents Toolkit are supported. Agent Builder isn't available for declarative agents in DoD.",
+      "quote": "Department of Defense (DoD): Limited support - only pro-code agents built with Microsoft 365 Agents Toolkit are supported.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 23,
       "where": "What's changing",
       "type": "availability",
-      "claim": "The declarative-agent overview says GCCH supports pro-code agents built with Microsoft 365 Agents Toolkit.",
+      "claim": "The declarative-agent overview supports pro-code Microsoft 365 Agents Toolkit agents in GCCH.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/overview-declarative-agent",
       "quote": "Government Community Cloud High (GCCH): Pro-code agents built with Microsoft 365 Agents Toolkit are supported.",
@@ -311,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 24,
       "where": "What's changing",
       "type": "availability",
-      "claim": "The declarative-agent overview also says Agent Builder is available in GCCH.",
+      "claim": "The declarative-agent overview also lists Agent Builder as available in GCCH.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/overview-declarative-agent",
       "quote": "Agent Builder is also now available in GCCH.",
@@ -322,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 25,
       "where": "What's changing; Risk assessment: Security & identity; Open questions",
       "type": "availability",
-      "claim": "The known-issues page says authenticated custom actions are not currently supported in Microsoft 365 Government tenants.",
+      "claim": "Known issues lists authenticated custom actions as unsupported in Microsoft 365 Government tenants.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
       "quote": "The following features aren't currently supported in Microsoft 365 Government tenants:\n- Authenticated custom actions.",
@@ -333,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 26,
       "where": "What's changing; Cost and licensing: Meter",
       "type": "availability",
-      "claim": "The known-issues page lists usage billing for extensibility features as unsupported in Microsoft 365 Government tenants.",
+      "claim": "Known issues lists usage billing for extensibility features as unsupported in Microsoft 365 Government tenants.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
       "quote": "The following features aren't currently supported in Microsoft 365 Government tenants:\n- Support for usage billing for extensibility features.",
@@ -344,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 27,
       "where": "What's changing",
       "type": "availability",
-      "claim": "The known-issues page lists publishing agents through Microsoft 365 Agents Toolkit as unsupported in Microsoft 365 Government tenants.",
+      "claim": "Known issues lists publishing agents through Microsoft 365 Agents Toolkit as unsupported in Government tenants.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
       "quote": "The following features aren't currently supported in Microsoft 365 Government tenants:\n- Support for publishing agents via the Microsoft 365 Agents Toolkit.",
@@ -355,21 +322,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "An agent's MCP tool calls depend on its configured tools and the server's authentication and permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/overview-plugins",
-      "quote": "For a plugin with a pinned tool set, or for a REST API plugin, the agent uses the tools defined in the plugin manifest instead.\nIf the plugin's MCP server or API requires authentication, the plugin requests a token or API key from the token store.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
+      "n": 28,
       "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "The MCP integration sends tool requests to a separately hosted server outside Microsoft 365.",
+      "claim": "The agent sends MCP requests to a separately hosted server outside Microsoft 365.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/overview-plugins",
       "quote": "The agent sends a request to the plugin's MCP server or API, which is hosted outside of Microsoft 365.",
@@ -377,13 +333,57 @@
       "fix": null
     },
     {
+      "n": 29,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The remote server is supplied and maintained independently by its owner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/build-mcp-plugins",
+      "quote": "The GitHub MCP server is a remote MCP server, provided and maintained by GitHub",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "An agent invokes MCP tools made available through its configured plugin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/overview-plugins",
+      "quote": "The agent identifies a budget-related plugin from its available plugins that has an MCP server tool or API GetBudget to get budget details.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "MCP tool access is subject to the server's authentication requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/overview-plugins",
+      "quote": "If the plugin's MCP server or API requires authentication, the plugin requests a token or API key from the token store.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Plugin access remains subject to permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/data-privacy-security",
+      "quote": "A plugin doesn't grant a user access to data that the user or component isn't otherwise authorized to access.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 33,
       "where": "Risk assessment: Data exposure",
       "type": "absence",
-      "claim": "The researched Learn guidance does not establish how this item's remote MCP servers relate to the government-cloud boundary.",
+      "claim": "Learn does not specify how these separately hosted MCP servers relate to the government-cloud boundary.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: site:learn.microsoft.com/plugins MCP government boundary; Microsoft 365 Copilot MCP government GCC GCCH DoD 564607 default rollout licensing government boundary. Read data-privacy-security, overview-plugins and build-mcp-plugins; none establishes this launch's server boundary.",
+      "quote": "Searched: Microsoft 365 Copilot MCP server government cloud data boundary hosting; \"MCP\" \"government\" \"boundary\" \"Copilot\". Read plugin privacy guidance, MCP walkthrough and government overview excerpts; no boundary guarantee for these external MCP servers.",
       "severity": null,
       "fix": null
     },
@@ -391,7 +391,7 @@
       "n": 34,
       "where": "Risk assessment: Data exposure",
       "type": "availability",
-      "claim": "Learn says agents grounded in shared tenant work data are not currently available in GCC, GCCH or DoD.",
+      "claim": "The prerequisites page says agents grounded in shared tenant work data are unavailable in GCC, GCCH and DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/prerequisites",
       "quote": "Agents grounded in shared tenant work data aren't currently available in Microsoft 365 Government Community Cloud (GCC), Government Community Cloud High (GCCH), or Department of Defense (DoD) environments.",
@@ -402,7 +402,7 @@
       "n": 35,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The cited MCP walkthrough uses an OAuth client for its server authentication.",
+      "claim": "Learn's MCP walkthrough uses an OAuth client.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/build-mcp-plugins",
       "quote": "The GitHub MCP server requires each user to sign in before it returns data, so the plugin needs an OAuth client. In this guide, use OAuth (with static registration).",
@@ -413,7 +413,7 @@
       "n": 36,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "In that walkthrough, Copilot obtains an access token on behalf of the signed-in user each time the agent calls the MCP server.",
+      "claim": "In that walkthrough Copilot obtains an access token on behalf of the signed-in user for each MCP server call.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/build-mcp-plugins",
       "quote": "Copilot then uses the registration to obtain an access token on behalf of the signed-in user each time the agent calls the MCP server.",
@@ -435,7 +435,7 @@
       "n": 38,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The same page says to add authentication before production deployment.",
+      "claim": "The MCP apps page directs developers to add authentication before production deployment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/plugin-mcp-apps",
       "quote": "Add authentication before you deploy to production.",
@@ -446,7 +446,7 @@
       "n": 39,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "The Government restriction on authenticated custom actions includes authenticated MCP actions because Microsoft classifies MCP plugins as custom actions.",
+      "claim": "The Government restriction on authenticated custom actions includes authenticated MCP actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
       "quote": "The following features aren't currently supported in Microsoft 365 Government tenants:\n- Authenticated custom actions.",
@@ -457,7 +457,7 @@
       "n": 40,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "behaviour",
-      "claim": "MCP and API plugins can create data in a connected system when supported.",
+      "claim": "MCP and API plugins can create connected-system data when supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/overview-plugins",
       "quote": "when supported, create, update, and delete data and objects through natural language prompts.",
@@ -468,7 +468,7 @@
       "n": 41,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "behaviour",
-      "claim": "MCP and API plugins can update data in a connected system when supported.",
+      "claim": "MCP and API plugins can update connected-system data when supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/overview-plugins",
       "quote": "when supported, create, update, and delete data and objects through natural language prompts.",
@@ -479,7 +479,7 @@
       "n": 42,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "behaviour",
-      "claim": "MCP and API plugins can delete data in a connected system when supported.",
+      "claim": "MCP and API plugins can delete connected-system data when supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/overview-plugins",
       "quote": "when supported, create, update, and delete data and objects through natural language prompts.",
@@ -490,7 +490,7 @@
       "n": 43,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Dynamic discovery allows the tool set to change without repackaging and republishing the agent.",
+      "claim": "Dynamic discovery allows the server's tool set to change without repackaging or republishing the agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/overview-plugins",
       "quote": "Dynamic tool discovery means you get the latest tools the MCP server exposes without waiting for the agent to be repackaged and republished.",
@@ -499,9 +499,64 @@
     },
     {
       "n": 44,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model reflects the general custom-action entitlements, subject to the stated Government availability conflicts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/prerequisites",
+      "quote": "| Capability | Copilot Chat (no usage-based billing)* | Copilot Chat (usage-based billing)** | Microsoft 365 Copilot (licensed) |\n| Custom actions | ✅ | ✅ | ✅ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The general licensing table includes custom actions in Copilot Chat without usage-based billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/prerequisites",
+      "quote": "| Capability | Copilot Chat (no usage-based billing)* | Copilot Chat (usage-based billing)** | Microsoft 365 Copilot (licensed) |\n| Custom actions | ✅ | ✅ | ✅ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The general licensing table includes custom actions in licensed Microsoft 365 Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/prerequisites",
+      "quote": "| Capability | Copilot Chat (no usage-based billing)* | Copilot Chat (usage-based billing)** | Microsoft 365 Copilot (licensed) |\n| Custom actions | ✅ | ✅ | ✅ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Usage limits apply to all included features in Copilot Chat without usage-based billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/prerequisites",
+      "quote": "Copilot Chat (no usage-based billing)*\n* Usage limits apply to all included features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No separate MCP-specific Government licensing terms were found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot MCP government GCC GCCH licensing custom actions. Read prerequisites, MCP walkthrough, Known issues, Copilot service description and license-options excerpts; general entitlements and Government restrictions, not separate MCP Government terms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "The general agent prerequisites page identifies Copilot Credits as the consumption unit for usage-based billing.",
+      "claim": "Learn describes agent usage-based billing as consumption measured in Copilot Credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/prerequisites",
       "quote": "Usage-based billing (pay-as-you-go) - Tenants can enable agent access without a full license, with some limitations to agent configuration options. Consumption is measured in Copilot Credits.",
@@ -509,18 +564,7 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Cost and licensing: Meter; Scope; rationale: cost",
-      "type": "availability",
-      "claim": "The prerequisites page says usage-based billing is not supported in GCC.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/prerequisites",
-      "quote": "Usage-based billing isn't supported in Microsoft 365 Government Community Cloud High (GCCH) and Government Community Cloud (GCC) environments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
+      "n": 50,
       "where": "Cost and licensing: Meter; Scope; rationale: cost",
       "type": "availability",
       "claim": "The prerequisites page says usage-based billing is not supported in GCCH.",
@@ -531,68 +575,24 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "The prerequisites page's usage-based-billing restriction does not mention DoD.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: MCP government licensing pricing. Read prerequisites, including both Government notes: its billing note names GCC and GCCH; DoD appears in the shared-tenant-work-data note, not the usage-based-billing note.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[0].note; Cost and licensing; Governance controls",
-      "type": "licensing",
-      "claim": "Access to the Package Management API requires a Microsoft Agent 365 licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[0].note; Governance controls",
-      "type": "availability",
-      "claim": "The block operation is a preview Microsoft Graph beta API.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/overview",
-      "quote": "| Block (preview) | POST `/copilot/admin/catalog/packages/{id}/block` | Block a package to prevent its usage. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[0].note; Cost and licensing; Governance controls",
-      "type": "availability",
-      "claim": "The block API is unavailable in US Government L4.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| ✅ | ❌ | ❌ | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 51,
-      "where": "controls[0].note; Cost and licensing; Governance controls",
+      "where": "Cost and licensing: Meter; Scope; rationale: cost",
       "type": "availability",
-      "claim": "The block API is unavailable in US Government L5 (DoD).",
+      "claim": "The prerequisites page says usage-based billing is not supported in GCC.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| ✅ | ❌ | ❌ | ❌ |",
+      "source": "https://learn.microsoft.com/plugins/prerequisites",
+      "quote": "Usage-based billing isn't supported in Microsoft 365 Government Community Cloud High (GCCH) and Government Community Cloud (GCC) environments.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "The MCP walkthrough requires the general requirements for Copilot extensibility options.",
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The prerequisites page does not mention DoD in its usage-based-billing availability statement.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/build-mcp-plugins",
-      "quote": "Before you begin, make sure that you have the following prerequisites:\n- Requirements specified in Requirements for Copilot extensibility options",
+      "source": null,
+      "quote": "Searched: \"prerequisites\" \"usage-based billing\" \"DoD\" \"Copilot\". Read the full prerequisites page: its billing restriction names GCCH and GCC; DoD appears in the separate shared-tenant-work-data restriction.",
       "severity": null,
       "fix": null
     },
@@ -600,7 +600,18 @@
       "n": 53,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "The Toolkit-based walkthrough requires an administrator to allow sideloading custom apps.",
+      "claim": "The MCP walkthrough requires the Copilot extensibility prerequisites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/build-mcp-plugins",
+      "quote": "Before you begin, make sure that you have the following prerequisites:\n- Requirements specified in Requirements for Copilot extensibility options",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "The Toolkit-based walkthrough requires an administrator to permit custom-app sideloading.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/prerequisites",
       "quote": "To build agents with Agents Toolkit and other IDEs, you must have your admin enable the ability to sideload a custom app to your tenant.",
@@ -608,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 55,
       "where": "Scope",
       "type": "licensing",
-      "claim": "Microsoft 365 Copilot-licensed users receive agents with enhanced capabilities.",
+      "claim": "Microsoft 365 Copilot-licensed users have access to enhanced agent capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/prerequisites",
       "quote": "users with Microsoft 365 Copilot licenses have access to agents with enhanced capabilities, such as grounding with SharePoint data and Microsoft 365 Copilot connectors.",
@@ -619,24 +630,13 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 56,
       "where": "Scope",
       "type": "licensing",
-      "claim": "Users in tenants with Copilot Studio pay-as-you-go billing enabled receive agents with enhanced capabilities.",
+      "claim": "Users in tenants with Copilot Studio pay-as-you-go billing enabled can access enhanced agent capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/prerequisites",
-      "quote": "Users in tenants that have Copilot Studio pay-as-you-go billing enabled (consumed as Copilot Credits) and users with Microsoft 365 Copilot licenses have access to agents with enhanced capabilities",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Scope; Governance controls",
-      "type": "availability",
-      "claim": "The agent management guidance says publishing agents to the organisation is supported in GCCH.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps",
-      "quote": "Publishing agents to the organization is supported in Microsoft 365 Government Community Cloud High (GCCH) and Government Community Cloud Moderate (GCCM) environments.",
+      "quote": "Some agent capabilities are only available to users in tenants with Copilot Studio pay-as-you-go billing enabled (consumed as Copilot Credits) or users with Microsoft 365 Copilot licenses.",
       "severity": null,
       "fix": null
     },
@@ -644,7 +644,7 @@
       "n": 57,
       "where": "Scope; Governance controls",
       "type": "availability",
-      "claim": "The agent management guidance says publishing agents to the organisation is supported in GCCM.",
+      "claim": "The management page says publishing agents to the organisation is supported in GCCH.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps",
       "quote": "Publishing agents to the organization is supported in Microsoft 365 Government Community Cloud High (GCCH) and Government Community Cloud Moderate (GCCM) environments.",
@@ -653,20 +653,31 @@
     },
     {
       "n": 58,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Microsoft has not stated rollout mechanics specific to this roadmap item.",
+      "where": "Scope; Governance controls",
+      "type": "availability",
+      "claim": "The management page says publishing agents to the organisation is supported in GCCM.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 564607; site:learn.microsoft.com/plugins MCP government rollout enabled default. Read the roadmap, build-mcp-plugins, known-issues, overview-declarative-agent and management guidance; found cloud availability and general setup, not this item's rollout mechanics.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps",
+      "quote": "Publishing agents to the organization is supported in Microsoft 365 Government Community Cloud High (GCCH) and Government Community Cloud Moderate (GCCM) environments.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Microsoft has not stated rollout mechanics specific to this roadmap item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot MCP agents GCC GCC High DoD enablement default rollout 564607. Read roadmap, service description, Known issues, MCP walkthrough and prerequisites; no item-specific rollout procedure or window beyond the roadmap target.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
       "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Agents published by the organisation go through admin approval before being made available to members.",
+      "claim": "Agents published by the organisation go through admin approval.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps",
       "quote": "Before you make these agents available to members of your organization, these agents go through an admin approval to ensure compliance and readiness.",
@@ -674,19 +685,19 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[0].ui; Governance guidance: At rollout; Governance controls",
+      "n": 61,
+      "where": "controls[0].ui; Governance guidance: At rollout; Governance controls table",
       "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Agents > All agents > agent > Block > Block agent > Save reaches the organisation-wide agent-blocking control.",
+      "claim": "The block path is Microsoft 365 admin center > Agents > All agents > agent > Block > Block agent > Save.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select Agents > All agents.\nIn the All agents page, select an agent from the list of agents.\nIn the agent details pane that opens, immediately under the agent's name, select Block or Unblock.\nselect either Block agent or Unblock agent, and then select Save.",
+      "quote": "Select Agents > All agents.\nIn the All agents page, select an agent from the list of agents.\nIn the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[0].api; Governance controls",
+      "n": 62,
+      "where": "controls[0].api; Governance controls table",
       "type": "command",
       "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks the selected package.",
       "status": "supported",
@@ -696,10 +707,10 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 63,
       "where": "controls[0].governs; Governance controls",
       "type": "applicability",
-      "claim": "The general agent block control restricts use of the agent across the organisation.",
+      "claim": "The documented agent-blocking control restricts use across the whole organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "Block or unblock agents for the entire organization by using the same controls that work for any other app in the Microsoft 365 admin center.",
@@ -707,24 +718,13 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[0].scope; controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "The lifecycle action applies to the selected agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "These actions apply to the selected agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 64,
       "where": "controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "Blocking the selected agent does not necessarily block a shared MCP server.",
+      "claim": "Blocking applies to the selected agent and does not necessarily block a shared MCP server.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "If the agent is included in a plugin, don't assume the action also applies to the whole plugin package, its skills, shared MCP servers, or connections.",
+      "quote": "These actions apply to the selected agent. If the agent is included in a plugin, don't assume the action also applies to the whole plugin package, its skills, shared MCP servers, or connections.",
       "severity": null,
       "fix": null
     },
@@ -732,7 +732,7 @@
       "n": 65,
       "where": "controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "Agent blocking does not necessarily revoke connected-service permissions or credentials.",
+      "claim": "Blocking an agent does not necessarily revoke connected-service permissions or credentials.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "Agent approval or blocking doesn't necessarily grant or revoke connected-service permissions or credentials.",
@@ -741,45 +741,45 @@
     },
     {
       "n": 66,
-      "where": "Governance controls",
-      "type": "licensing",
-      "claim": "The Agent 365 service description includes tenant-wide access control for the named tool categories as a core Microsoft cloud subscription capability.",
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The block operation is a preview Microsoft Graph beta API.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "| Control which tools (Plugins, Skills, Connectors, Microsoft MCP servers) Copilot and Microsoft platform agents can access tenant-wide | Microsoft 365 admin center | Yes | Yes | Yes |",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/overview",
+      "quote": "| Block (preview) | POST /copilot/admin/catalog/packages/{id}/block | Block a package to prevent its usage. |",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
-      "where": "Governance controls",
-      "type": "availability",
-      "claim": "That service-description row marks tenant-wide tool-access control as available in GCC.",
+      "where": "controls[0].note; Cost and licensing: Indirect costs; Governance controls",
+      "type": "licensing",
+      "claim": "Access to the Package Management API requires a Microsoft Agent 365 licence.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "| Control which tools (Plugins, Skills, Connectors, Microsoft MCP servers) Copilot and Microsoft platform agents can access tenant-wide | Microsoft 365 admin center | Yes | Yes | Yes |",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 68,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The researched tool-governance documentation does not establish GCC High or DoD support for these agents' tool-access controls.",
+      "where": "controls[0].note; Cost and licensing: Indirect costs; Governance controls",
+      "type": "availability",
+      "claim": "The block API is not available in US Government L4.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: MCP GCC High controls; site:learn.microsoft.com/microsoft-agent-365 tools DoD. Read Agent 365 service description and manage-plugins-skills-mcp-servers: the former specifies GCC; the latter does not establish GCCH/DoD support for this launch.",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| ✅ | ❌ | ❌ | ❌ |",
       "severity": null,
       "fix": null
     },
     {
       "n": 69,
-      "where": "Governance controls; Open questions",
-      "type": "applicability",
-      "claim": "The Agent 365 tool-access statement does not establish that every MCP integration route is governed.",
+      "where": "controls[0].note; Cost and licensing: Indirect costs; Governance controls",
+      "type": "availability",
+      "claim": "The block API is not available in US Government L5 (DoD).",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "Control which tools (Plugins, Skills, Connectors, Microsoft MCP servers) Copilot and Microsoft platform agents can access tenant-wide",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| ✅ | ❌ | ❌ | ❌ |",
       "severity": null,
       "fix": null
     },
@@ -787,34 +787,78 @@
       "n": 70,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "The cited user-interface guidance gives no equivalent cloud-specific statement for blocking agents in DoD.",
+      "claim": "The UI guidance gives no equivalent explicit DoD availability assurance for agent blocking.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: site:learn.microsoft.com/microsoft-agent-365 tools DoD. Read agent-actions and manage-copilot-agents-integrated-apps: their cloud-specific note concerns publishing in GCCH and GCCM, not DoD blocking.",
+      "quote": "Searched: Agent 365 tool access controls Microsoft MCP servers GCC High DoD block agent permissions credentials. Read agent-actions and Manage agents: Government notes cover GCCH/GCCM publishing, not DoD blocking.",
       "severity": null,
       "fix": null
     },
     {
       "n": 71,
-      "where": "Why it matters; rationale: impact",
+      "where": "Governance controls; Open questions",
+      "type": "applicability",
+      "claim": "Agent 365 lists tenant-wide control of which Plugins, Skills, Connectors and Microsoft MCP servers Copilot and Microsoft platform agents can access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
+      "quote": "Control which tools (Plugins, Skills, Connectors, Microsoft MCP servers) Copilot and Microsoft platform agents can access tenant-wide",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls",
+      "type": "licensing",
+      "claim": "That tool-access control is listed as a core capability included with a Microsoft cloud subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
+      "quote": "| Control which tools (Plugins, Skills, Connectors, Microsoft MCP servers) Copilot and Microsoft platform agents can access tenant-wide | Microsoft 365 admin center | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "The service description lists that tenant-wide tool-access capability as available in GCC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
+      "quote": "| Control which tools (Plugins, Skills, Connectors, Microsoft MCP servers) Copilot and Microsoft platform agents can access tenant-wide | Microsoft 365 admin center | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls; Open questions",
       "type": "absence",
-      "claim": "The researched sources do not say this launch changes existing behaviour for other users.",
+      "claim": "That GCC listing does not establish support for these tool-access controls in GCC High or DoD.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 564607; site:learn.microsoft.com/plugins MCP government rollout enabled default. Read roadmap, known-issues, MCP walkthrough, declarative-agent overview and service descriptions; found an extensibility capability, not a statement changing existing users' behaviour.",
+      "quote": "Searched: Agent 365 tool access controls Microsoft MCP servers GCC High DoD block agent permissions credentials. Read Agent 365 service description and management search excerpts: the service table specifies GCC availability, not GCC High or DoD support for these controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The tool-access listing does not establish coverage of every MCP integration route.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Agent 365 tool access controls Microsoft MCP servers GCC High DoD block agent permissions credentials. Read Agent 365 service description and plugin-management excerpts: Microsoft MCP servers are named; coverage across all products or components is not guaranteed.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T10:22:11.270Z",
+    "at": "2026-12-18T18:47:59.070Z",
     "summary": {
       "links": 14,
-      "unreachable": 12,
+      "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -825,43 +869,43 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/plugins/overview-plugins",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/plugins/build-mcp-plugins",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/plugins/plugin-mcp-apps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/plugins/prerequisites",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
@@ -870,23 +914,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/plugins/data-privacy-security",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/plugins/overview-declarative-agent",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -910,9 +954,9 @@
         "side": "api",
         "governs": "Whether an agent is blocked for the whole organisation",
         "docs": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-        "reachable": false,
+        "reachable": true,
         "token": "/beta/copilot/admin",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -962,6 +1006,12 @@
     },
     {
       "date": "2026-11-26",
+      "status": "verified",
+      "version": 5,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified",
       "version": 5,
       "model": "gpt-6.1-sol"

@@ -18,7 +18,7 @@ defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "The roadmap item says organisers need a Teams Enterprise licence. The Teams events licensing overview lists Manage what attendees see under Advanced event features, which Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7 provide. No separate price is documented there."
+  notes: "The roadmap item says organisers need a Teams Enterprise licence. The Teams events licensing overview lists Manage what attendees see under Advanced event features, which Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7 provide. The Microsoft Teams Events service plan must be enabled to use advanced event features. No separate price is documented there."
 audiences: ["m365-admin","change-adoption"]
 tags: ["teams","teams-events","gcc","gcc-high","dod"]
 sources:
@@ -69,7 +69,7 @@ controls:
     note: "Blunt fallback: stops event creation and running scheduled events; it does not govern layouts."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-23"
+updated: "2026-12-18"
 roadmapModified: "2026-10-06T22:56:31"
 changes:
   - date: "2026-11-22"
@@ -88,19 +88,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 43 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-18"
+    note: "Corrected the licensing statements the check held: added that the Microsoft Teams Events service plan must be enabled to use advanced event features, in the licensing notes, Cost and licensing, the first Before rollout step and the cost rationale."
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-18"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 42
+  claims: 44
+  confirmed: 44
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "b6ea658bd1bbb150853434aecbe2fa32"
+  contradicted: 0
+  attempts: 0
+  hash: "2f2b429e06ab67148304ccf813ded41f"
 ---
 
 ## What's changing
@@ -134,7 +138,7 @@ Licensing is one lever an administrator holds. The roadmap ties the feature to a
 
 ## Cost and licensing
 
-The roadmap item says organisers need a Teams Enterprise licence. The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) says users must have a licence from the Advanced event features category to access the full set of Teams events features, and lists Manage what attendees see in the Advanced event features table. For Enterprise, that category covers Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7.
+The roadmap item says organisers need a Teams Enterprise licence. The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) says users must have a licence from the Advanced event features category to access the full set of Teams events features, and lists Manage what attendees see in the Advanced event features table. For Enterprise, that category covers Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7. The Microsoft Teams Events service plan must be enabled to use advanced event features.
 
 The same page says Teams Premium licences purchased after April 2026 don't directly provide access to these capabilities, so check organisers who hold only Teams Premium. The page lists no separate price or meter for Manage what attendees see. The indirect cost is administrator and support time to brief organisers and rehearse events.
 
@@ -151,7 +155,7 @@ The same page says Teams Premium licences purchased after April 2026 don't direc
 ## Governance guidance
 
 ### Before rollout
-- Identify which event organisers hold an Office 365 E1, E3, E5 or Microsoft 365 E3, E5, E7 licence, because the Teams events licensing overview places Manage what attendees see in the Advanced event features category.
+- Identify which event organisers hold an Office 365 E1, E3, E5 or Microsoft 365 E3, E5, E7 licence, because the Teams events licensing overview places Manage what attendees see in the Advanced event features category. The Microsoft Teams Events service plan must be enabled to use advanced event features.
 - Check which Events policies assign event creation to your organisers (see the controls table), so you know who is affected.
 - Tell organisers and presenters with production tool access that the layout options in Manage what attendees see now include Speaker focused, Content focused and Content only.
 
@@ -191,12 +195,6 @@ The two Events policies rows are the blunt controls that exist. They decide whet
 
 <!-- rationale
 risk: Low. The layouts change what attendees see on screen when content is shared; the roadmap describes no new data access, and only organisers and presenters with production tools see the options.
-cost: None. The Teams events licensing overview lists Manage what attendees see among the Advanced event features that Enterprise licences provide, and lists no separate price or meter for it.
+cost: None. The Teams events licensing overview lists Manage what attendees see among the Advanced event features that Enterprise licences provide, and lists no separate price or meter for it. The Microsoft Teams Events service plan must be enabled to use advanced event features.
 impact: Medium. Event organisers and presenters with production tools notice it, because it changes the layout choices in Manage what attendees see; attendees see only the resulting layout.
--->
-
-<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] licensing.notes; Cost and licensing; Governance guidance: Before rollout; rationale: cost / licensing: Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7 provide the advanced event capabilities described, with licence possession the only qualification given. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: Keep the Enterprise licence list, but append this qualification wherever those licences are presented as providing access, including licensing.notes, Cost and licensing, the first Before rollout bullet and the cost rationale: 'The Microsoft Teams Events service plan must be enabled to use advanced event features.' The prerequisite is stated at https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 -->

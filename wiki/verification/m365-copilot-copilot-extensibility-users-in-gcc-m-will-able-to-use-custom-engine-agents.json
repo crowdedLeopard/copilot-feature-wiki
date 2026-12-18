@@ -3,7 +3,7 @@
   "roadmapId": 501111,
   "title": "Microsoft 365 Copilot: custom engine agents for GCC users",
   "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "date": "2026-12-18",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,13 +22,13 @@
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: its roadmap facts, admin path, API and licensing statements are supported. Add a qualification to the Content Search and Purview statement: the Agent 365 service description separately marks agent activity audit logs and interaction eDiscovery as unavailable in GCC. Earlier verification annotations were treated as history, not evidence.",
+  "summary": "The roadmap facts, licensing statements and agent blocking instructions are supported. The discussion of Content Search should also report that the Agent 365 service description marks agent-interaction eDiscovery as unavailable in GCC, despite the general overview describing it.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap states that GCC-M users will be able to use custom engine agents.",
+      "claim": "The roadmap describes custom engine agents for GCC-M users.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users in GCC-M will be able to use custom engine agents.",
@@ -37,61 +37,17 @@
     },
     {
       "n": 2,
-      "where": "front matter: products; What's changing",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap cloud is GCC.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"GCC\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: status; summary; What's changing; Risk assessment; Governance guidance",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 7,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is August CY2026.",
@@ -102,10 +58,54 @@
       "fix": null
     },
     {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC as the cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"GCC\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: products; What's changing",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\n    \"Microsoft Copilot (Microsoft 365)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 8,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "The roadmap record has no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -116,7 +116,7 @@
       "n": 9,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap record has no more-info link.",
+      "claim": "The roadmap supplies no more-info link.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"moreInfoLink\": null",
@@ -125,17 +125,6 @@
     },
     {
       "n": 10,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on 2026-09-14T23:03:47.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-09-14T23:03:47\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
       "where": "What's changing; Why it matters; rationale: risk",
       "type": "behaviour",
       "claim": "Custom engine agents let developers bring their own orchestration.",
@@ -146,18 +135,18 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 11,
       "where": "What's changing; Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "Custom engine agents allow builders to choose AI models and services.",
+      "claim": "Builders can choose the AI models used by custom engine agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
-      "quote": "Flexible AI models – Choose from foundation models, fine-tuned models, or industry-specific AI to suit your use case.",
+      "quote": "**Flexible AI models** – Choose from foundation models, fine-tuned models, or industry-specific AI to suit your use case.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "Copilot Studio is a development route for custom engine agents.",
@@ -168,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "Microsoft 365 Agents SDK is a development route for custom engine agents.",
@@ -179,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "Teams SDK is a development route for custom engine agents.",
@@ -190,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 15,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "Microsoft Foundry is a development route for custom engine agents.",
@@ -201,13 +190,24 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 16,
       "where": "summary; What's changing",
       "type": "absence",
-      "claim": "Learn does not provide a GCC-specific custom engine agent feature page confirming this release.",
+      "claim": "Learn does not provide a GCC-specific description confirming this custom engine agent release.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: custom engine agents GCC availability default enable licensing; \"custom engine agents\" \"GCC\" \"enable\" and \"rollout\". Opened overview, prerequisites, known issues, Copilot service description and Copilot Studio US Government page; none describes this GCC-specific release.",
+      "quote": "Searched: custom engine agents GCC default enable licensing meter Copilot Chat GCC usage based billing; \"custom engine agents\" \"GCC\" \"enable\" default rollout. Opened overview, prerequisites, known issues and Microsoft Copilot service description; no GCC-specific release description.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The Microsoft Copilot service description lists declarative agents as available in GCC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "| [Declarative agents](/en-us/microsoft-365/copilot/extensibility/overview-declarative-agent) | Yes | Yes | Yes^7^ | Not currently available |",
       "severity": null,
       "fix": null
     },
@@ -215,62 +215,40 @@
       "n": 18,
       "where": "What's changing",
       "type": "availability",
-      "claim": "The Microsoft Copilot service description lists declarative agents as available in GCC.",
+      "claim": "The Microsoft Copilot service description lists Agent Builder as available in GCC.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "| Declarative agents | Yes | Yes | Yes^8^ | Not currently available |",
+      "quote": "| [Agent Builder](/en-us/microsoft-365/copilot/extensibility/agent-builder-build-agents) | Yes | Yes | Yes | Not currently available |",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "The Microsoft Copilot service description lists Agent Builder as available in GCC.",
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "The Microsoft Copilot service description has no custom engine agents availability row.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "| Agent Builder | Yes | Yes | Yes | Not currently available |",
+      "source": null,
+      "quote": "Searched: \"custom engine agents\" \"GCC\" \"licensing\" costs. Opened and read the complete Microsoft Copilot service description feature table; its Agents & extensibility rows are Declarative agents, Agent Builder, Microsoft 365 Copilot Connectors and Power Platform Connectors.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "The Microsoft Copilot service description has no custom engine agents row.",
+      "where": "front matter: defaultState; Why it matters; Scope; Open questions; rationale: risk",
+      "type": "default",
+      "claim": "The default state of this GCC custom engine agent release is not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"custom engine agents\" \"GCC\" \"rollout\". Opened and read the complete Microsoft Copilot service description, including its feature availability table and footnotes; its Agents & extensibility rows do not include custom engine agents.",
+      "quote": "Searched: \"custom engine agents\" \"GCC\" default admin switch rollout stages; \"custom engine agents\" \"GCC\" \"enable\" default rollout. Read roadmap, overview, prerequisites, government requirements, governance actions and service descriptions; none states this GCC release's arrival default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "Third-party services integrated through connectors or Azure Bot Service skills are outside Copilot Studio US Government compliance and data protection commitments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing-gcc",
-      "quote": "As a result, these third-party applications and services aren't covered by the Copilot Studio US Government compliance and data protection commitments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "front matter: defaultState; Why it matters; Scope; Open questions; rationale: risk",
-      "type": "default",
-      "claim": "Microsoft has not stated the on-arrival default or an administrator enablement requirement for this GCC release.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: custom engine agents GCC availability default enable licensing; \"custom engine agents\" \"GCC\" \"enable\". Read roadmap, overview, prerequisites, known issues, agent actions and both service descriptions; none states this release's default or a GCC-specific enablement switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
       "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Pro-code custom engine agent builders provide their own orchestration and hosting.",
+      "claim": "Pro-code custom engine agent developers provide orchestration and hosting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
       "quote": "For pro-code custom engine development, choose a supported SDK and provide your own orchestration and hosting.",
@@ -278,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 22,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Prompts sent to a pro-code custom engine agent reach builder-controlled processing components.",
+      "claim": "Prompts to a pro-code custom engine agent reach developer-controlled processing components.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/custom-engine-agent-architecture",
       "quote": "Components within your control enable prompt routing to multiple language models through multiple processing loops with complete output formatting control.",
@@ -289,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 23,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Copilot Studio provides a fully managed SaaS low-code route.",
+      "claim": "Copilot Studio is a fully managed SaaS platform for low-code custom engine agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
       "quote": "Copilot Studio is a fully managed SaaS platform that simplifies building custom engine agents",
@@ -300,7 +278,18 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 24,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Third-party services integrated through connectors or Azure Bot Service skills are outside Copilot Studio US Government compliance commitments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing-gcc",
+      "quote": "As a result, these third-party applications and services aren't covered by the Copilot Studio US Government compliance and data protection commitments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Learn says custom engine agent prompts and responses in Copilot Chat and Teams are stored under Microsoft 365 product terms.",
@@ -311,21 +300,32 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 26,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Learn says admins can use Content Search or Microsoft Purview to view and manage stored custom engine agent prompts and responses.",
+      "claim": "Learn says administrators can use Content Search or Microsoft Purview to view and manage stored custom engine agent interactions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
       "quote": "To view and manage this stored data, admins can use Content Search or Microsoft Purview.",
       "severity": "minor",
-      "fix": "Keep the overview attribution and append: 'The Microsoft Agent 365 service description separately marks audit logs of agent activities and eDiscovery (content search) of agent interactions as unavailable in GCC.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365; its corresponding feature row has GCC Availability 'No'."
+      "fix": "Keep the overview attribution and append: 'The Microsoft Agent 365 service description separately marks audit logs of agent activities and eDiscovery (content search) of agent interactions as unavailable in GCC.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365, whose corresponding row has GCC Availability 'No'."
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure; Scope",
+      "type": "availability",
+      "claim": "The prerequisites page says agents grounded in shared tenant work data are not currently available in GCC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
+      "quote": "Agents grounded in shared tenant work data aren't currently available in Microsoft 365 Government Community Cloud (GCC), Government Community Cloud High (GCCH), or Department of Defense (DoD) environments.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 28,
-      "where": "Risk assessment: Data exposure; Scope",
+      "where": "Risk assessment: Data exposure",
       "type": "availability",
-      "claim": "Agents grounded in shared tenant work data are not currently available in GCC.",
+      "claim": "The prerequisites page says agents grounded in shared tenant work data are not currently available in GCCH.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
       "quote": "Agents grounded in shared tenant work data aren't currently available in Microsoft 365 Government Community Cloud (GCC), Government Community Cloud High (GCCH), or Department of Defense (DoD) environments.",
@@ -336,7 +336,7 @@
       "n": 29,
       "where": "Risk assessment: Data exposure",
       "type": "availability",
-      "claim": "Agents grounded in shared tenant work data are not currently available in GCCH.",
+      "claim": "The prerequisites page says agents grounded in shared tenant work data are not currently available in DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
       "quote": "Agents grounded in shared tenant work data aren't currently available in Microsoft 365 Government Community Cloud (GCC), Government Community Cloud High (GCCH), or Department of Defense (DoD) environments.",
@@ -345,17 +345,6 @@
     },
     {
       "n": 30,
-      "where": "Risk assessment: Data exposure",
-      "type": "availability",
-      "claim": "Agents grounded in shared tenant work data are not currently available in DoD.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
-      "quote": "Agents grounded in shared tenant work data aren't currently available in Microsoft 365 Government Community Cloud (GCC), Government Community Cloud High (GCCH), or Department of Defense (DoD) environments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
       "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
       "type": "availability",
       "claim": "Publishing agents via Microsoft 365 Agents Toolkit is unsupported in Microsoft 365 Government tenants.",
@@ -366,7 +355,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 31,
       "where": "Risk assessment: Security & identity; Governance guidance: At rollout; Open questions",
       "type": "behaviour",
       "claim": "The known-issues table lists sensitivity labels as unsupported for Agents Toolkit and Agents SDK custom engine agents.",
@@ -377,13 +366,24 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 32,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Custom engine agents can programmatically trigger workflows.",
+      "claim": "The custom engine agent overview describes proactive automation across enterprise applications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
-      "quote": "Proactive automation – Programmatically trigger workflows and take actions across enterprise applications.",
+      "quote": "**Proactive automation** – Programmatically trigger workflows and take actions across enterprise applications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "availability",
+      "claim": "Copilot Studio's US Government page lists Triggers / Autonomous Agents as unavailable in GCC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing-gcc",
+      "quote": "| [Triggers / Autonomous Agents](authoring-triggers-about) | No | No |",
       "severity": null,
       "fix": null
     },
@@ -391,29 +391,7 @@
       "n": 34,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Custom engine agents can take actions across enterprise applications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
-      "quote": "Proactive automation – Programmatically trigger workflows and take actions across enterprise applications.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "availability",
-      "claim": "Copilot Studio's US Government page marks Triggers / Autonomous Agents as unavailable in GCC.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing-gcc",
-      "quote": "| Triggers / Autonomous Agents | No | No |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Proactive notifications are unsupported for Agents Toolkit and Agents SDK custom engine agents in Microsoft 365 Copilot.",
+      "claim": "Proactive notifications are unsupported in the scoped custom engine agent known-issues table.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
       "quote": "| Proactive notifications | Proactive notifications aren't supported. |",
@@ -421,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 35,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The known-issues table lists file attachments as unsupported.",
+      "claim": "File attachments are unsupported in the scoped custom engine agent known-issues table.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
       "quote": "Custom engine agents don't support file or image attachments in agent chats.",
@@ -432,21 +410,43 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 36,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The known-issues table lists image attachments as unsupported.",
+      "claim": "Image attachments are unsupported in the scoped custom engine agent known-issues table.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
-      "quote": "Custom engine agents don't support file or image attachments in agent chats. Images uploaded in chat aren't passed to the agent for processing.",
+      "quote": "Images uploaded in chat aren't passed to the agent for processing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "availability",
+      "claim": "The known-issues table lists Outlook as an unsupported host for the scoped custom engine agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
+      "quote": "Custom engine agents aren't supported in Outlook, Word, Excel, PowerPoint, and the Microsoft Edge browser.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "availability",
+      "claim": "The known-issues table lists Word as an unsupported host for the scoped custom engine agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
+      "quote": "Custom engine agents aren't supported in Outlook, Word, Excel, PowerPoint, and the Microsoft Edge browser.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Risk assessment: Change & support",
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "availability",
-      "claim": "The known-issues page lists Outlook as an unsupported custom engine agent host.",
+      "claim": "The known-issues table lists Excel as an unsupported host for the scoped custom engine agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
       "quote": "Custom engine agents aren't supported in Outlook, Word, Excel, PowerPoint, and the Microsoft Edge browser.",
@@ -455,9 +455,9 @@
     },
     {
       "n": 40,
-      "where": "Risk assessment: Change & support",
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "availability",
-      "claim": "The known-issues page lists Word as an unsupported custom engine agent host.",
+      "claim": "The known-issues table lists PowerPoint as an unsupported host for the scoped custom engine agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
       "quote": "Custom engine agents aren't supported in Outlook, Word, Excel, PowerPoint, and the Microsoft Edge browser.",
@@ -466,9 +466,9 @@
     },
     {
       "n": 41,
-      "where": "Risk assessment: Change & support",
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "availability",
-      "claim": "The known-issues page lists Excel as an unsupported custom engine agent host.",
+      "claim": "The known-issues table lists Microsoft Edge as an unsupported host for the scoped custom engine agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
       "quote": "Custom engine agents aren't supported in Outlook, Word, Excel, PowerPoint, and the Microsoft Edge browser.",
@@ -479,10 +479,10 @@
       "n": 42,
       "where": "Risk assessment: Change & support",
       "type": "availability",
-      "claim": "The known-issues page lists PowerPoint as an unsupported custom engine agent host.",
+      "claim": "The general comparison lists Teams as a custom engine agent host.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
-      "quote": "Custom engine agents aren't supported in Outlook, Word, Excel, PowerPoint, and the Microsoft Edge browser.",
+      "source": "https://learn.microsoft.com/plugins/agents-overview",
+      "quote": "**Channels:** Can run in Microsoft 365 Copilot and Microsoft 365 apps like Teams, Word, Excel, and Edge.",
       "severity": null,
       "fix": null
     },
@@ -490,21 +490,21 @@
       "n": 43,
       "where": "Risk assessment: Change & support",
       "type": "availability",
-      "claim": "The known-issues page lists Microsoft Edge as an unsupported custom engine agent host.",
+      "claim": "The general comparison, unlike the scoped known-issues table, lists Word as a custom engine agent host.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
-      "quote": "Custom engine agents aren't supported in Outlook, Word, Excel, PowerPoint, and the Microsoft Edge browser.",
+      "source": "https://learn.microsoft.com/plugins/agents-overview",
+      "quote": "**Channels:** Can run in Microsoft 365 Copilot and Microsoft 365 apps like Teams, Word, Excel, and Edge.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "Risk assessment; Scope; Governance guidance: At rollout",
-      "type": "applicability",
-      "claim": "The custom engine agent unsupported-feature table applies to agents built using Agents Toolkit and Agents SDK that run in Microsoft 365 Copilot.",
+      "where": "Risk assessment: Change & support",
+      "type": "availability",
+      "claim": "The general comparison, unlike the scoped known-issues table, lists Excel as a custom engine agent host.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
-      "quote": "The following table lists features that aren't currently supported for custom engine agents that run in Microsoft 365 Copilot. These issues apply to custom engine agents built using the Microsoft 365 Agents Toolkit and the Microsoft 365 Agents SDK.",
+      "source": "https://learn.microsoft.com/plugins/agents-overview",
+      "quote": "**Channels:** Can run in Microsoft 365 Copilot and Microsoft 365 apps like Teams, Word, Excel, and Edge.",
       "severity": null,
       "fix": null
     },
@@ -512,94 +512,61 @@
       "n": 45,
       "where": "Risk assessment: Change & support",
       "type": "availability",
-      "claim": "The general comparison lists Teams as a custom engine agent host.",
+      "claim": "The general comparison, unlike the scoped known-issues table, lists Edge as a custom engine agent host.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/agents-overview",
-      "quote": "Channels: Can run in Microsoft 365 Copilot and Microsoft 365 apps like Teams, Word, Excel, and Edge.",
+      "quote": "**Channels:** Can run in Microsoft 365 Copilot and Microsoft 365 apps like Teams, Word, Excel, and Edge.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Risk assessment: Change & support",
-      "type": "availability",
-      "claim": "The general comparison lists Word as a custom engine agent host, unlike the known-issues page.",
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "The prerequisites capability table lists custom engine agents for Copilot Chat without usage-based billing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/agents-overview",
-      "quote": "Channels: Can run in Microsoft 365 Copilot and Microsoft 365 apps like Teams, Word, Excel, and Edge.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
+      "quote": "| Capability | Copilot Chat (no usage-based billing)* | Copilot Chat (usage-based billing)** | Microsoft 365 Copilot (licensed) | ... | Custom engine agents | ✅ | ✅ | ✅ |",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "Risk assessment: Change & support",
-      "type": "availability",
-      "claim": "The general comparison lists Excel as a custom engine agent host, unlike the known-issues page.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The prerequisites capability table lists custom engine agents for Copilot Chat with usage-based billing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/agents-overview",
-      "quote": "Channels: Can run in Microsoft 365 Copilot and Microsoft 365 apps like Teams, Word, Excel, and Edge.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
+      "quote": "| Capability | Copilot Chat (no usage-based billing)* | Copilot Chat (usage-based billing)** | Microsoft 365 Copilot (licensed) | ... | Custom engine agents | ✅ | ✅ | ✅ |",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "Risk assessment: Change & support",
-      "type": "availability",
-      "claim": "The general comparison lists Edge as a custom engine agent host, unlike the known-issues page.",
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "The prerequisites capability table lists custom engine agents for licensed Microsoft 365 Copilot users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/agents-overview",
-      "quote": "Channels: Can run in Microsoft 365 Copilot and Microsoft 365 apps like Teams, Word, Excel, and Edge.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
+      "quote": "| Capability | Copilot Chat (no usage-based billing)* | Copilot Chat (usage-based billing)** | Microsoft 365 Copilot (licensed) | ... | Custom engine agents | ✅ | ✅ | ✅ |",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The prerequisites capability table lists custom engine agents for Copilot Chat users without usage-based billing.",
+      "claim": "The prerequisites table footnote says usage limits apply to all included features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
-      "quote": "| Capability | Copilot Chat (no usage-based billing)* | Copilot Chat (usage-based billing)** | Microsoft 365 Copilot (licensed) |\n| Custom engine agents | ✅ | ✅ | ✅ |",
+      "quote": "Usage limits apply to all included features.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
       "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The prerequisites capability table lists custom engine agents for Copilot Chat users with usage-based billing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
-      "quote": "| Capability | Copilot Chat (no usage-based billing)* | Copilot Chat (usage-based billing)** | Microsoft 365 Copilot (licensed) |\n| Custom engine agents | ✅ | ✅ | ✅ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "The prerequisites capability table lists custom engine agents for users with a Microsoft 365 Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
-      "quote": "| Capability | Copilot Chat (no usage-based billing)* | Copilot Chat (usage-based billing)** | Microsoft 365 Copilot (licensed) |\n| Custom engine agents | ✅ | ✅ | ✅ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Usage limits apply to all included features in the prerequisites table.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
-      "quote": "* Usage limits apply to all included features.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Cost and licensing",
-      "type": "licensing",
+      "type": "availability",
       "claim": "The prerequisites page describes Copilot Chat as available to all Microsoft 365 users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
@@ -608,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 51,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
+      "claim": "The Microsoft Copilot service description calls Microsoft 365 Copilot an add-on plan with licensing prerequisites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
@@ -619,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 52,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Usage-based billing is not supported in GCC, so that table column does not apply to a GCC tenant.",
+      "claim": "The prerequisites page excludes GCC from usage-based billing, so its usage-billing column does not apply there.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
       "quote": "Usage-based billing isn't supported in Microsoft 365 Government Community Cloud High (GCCH) and Government Community Cloud (GCC) environments.",
@@ -630,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 53,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Usage-based billing is not supported in GCCH.",
+      "claim": "The prerequisites page says usage-based billing is unsupported in GCCH.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
       "quote": "Usage-based billing isn't supported in Microsoft 365 Government Community Cloud High (GCCH) and Government Community Cloud (GCC) environments.",
@@ -641,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 54,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The custom engine agent overview tells builders to consider licensing, consumption and hosting costs.",
+      "claim": "The overview tells builders to consider licensing, consumption and hosting costs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
       "quote": "Consider licensing, consumption, and hosting costs associated with your custom engine agent.",
@@ -652,21 +619,21 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 55,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The custom engine agent overview publishes no figure for licensing, consumption or hosting costs.",
+      "claim": "The custom engine agent overview itself publishes no cost figure.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"custom engine agents\" \"GCC\" \"licensing\". Read the entire overview, especially Cost considerations; it names cost categories and links to cost guidance, but gives no price, rate or amount.",
+      "quote": "Searched: \"custom engine agents\" \"GCC\" \"licensing\" costs. Read the complete custom engine agents overview and followed its Plan licensing and cost link; the overview names cost categories but gives no price.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
+      "n": 56,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "A Microsoft 365 Copilot licence is not required to build custom engine agents using Teams SDK.",
+      "claim": "The FAQ says building custom engine agents using Teams SDK does not require a Microsoft 365 Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/faq",
       "quote": "You don't need a Microsoft 365 Copilot license to build custom engine agents by using Teams SDK.",
@@ -674,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 57,
       "where": "Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "The cost of Teams SDK custom engine agents depends on Azure services consumed in the app.",
+      "claim": "For Teams SDK custom engine agents, the FAQ says cost depends on Azure services consumed in the app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/faq",
       "quote": "Instead, the cost depends on the Azure services consumed in the app.",
@@ -685,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 58,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Licensing for Copilot Studio US Government plans is the same as for public cloud.",
+      "claim": "Copilot Studio US Government licensing is the same as for public cloud.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing-gcc",
       "quote": "Licensing for Copilot Studio US Government plans is the same as for public cloud.",
@@ -696,24 +663,57 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 59,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "No separate licence or meter specific to this GCC release is published, and the roadmap names none.",
+      "claim": "No separate licence specific to this GCC custom engine agent release is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"custom engine agents\" \"GCC\" \"licensing\". Read roadmap, prerequisites, FAQ, overview, Plan licensing and cost, Copilot service description and Copilot Studio US Government licensing; none names a separate licence or meter for this GCC release.",
+      "quote": "Searched: \"custom engine agents\" \"GCC\" \"licensing\" costs; custom engine agents GCC default enable licensing meter Copilot Chat GCC usage based billing. Read prerequisites, FAQ, overview, Plan licensing and cost, Copilot service description and Copilot Studio US Government requirements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No separate meter specific to this GCC custom engine agent release is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: custom engine agents GCC default enable licensing meter Copilot Chat GCC usage based billing; \"custom engine agents\" \"GCC\" \"licensing\" costs. Read prerequisites, FAQ, overview, Plan licensing and cost and Copilot Studio US Government requirements; no GCC-release-specific meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap names neither a licence nor a meter for the release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"description\": \"Users in GCC-M will be able to use custom engine agents.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Microsoft has not stated the staging of this GCC custom engine agent rollout.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"custom engine agents\" \"GCC\" default admin switch rollout stages; \"custom engine agents\" \"GCC\" \"enable\" default rollout. Read roadmap, overview, known issues, prerequisites and service descriptions; none gives GCC rollout stages.",
       "severity": null,
       "fix": null
     },
     {
       "n": 63,
       "where": "Scope",
-      "type": "absence",
-      "claim": "Microsoft has not documented how this GCC rollout is staged.",
+      "type": "availability",
+      "claim": "The governance page says GCCM supports publishing agents to the organisation.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"custom engine agents\" \"GCC\" \"rollout\". Read roadmap, overview, prerequisites, known issues and Microsoft Copilot service description; no release-specific staging, rollout wave or tenant sequence was stated.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Microsoft 365 for government Community Cloud High (GCCH) and Government Community Cloud Moderate (GCCM) environments support publishing agents to the organization.",
       "severity": null,
       "fix": null
     },
@@ -721,7 +721,7 @@
       "n": 64,
       "where": "Scope",
       "type": "availability",
-      "claim": "The agent governance page says GCCH supports publishing agents to the organization.",
+      "claim": "The governance page says GCCH supports publishing agents to the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "Microsoft 365 for government Community Cloud High (GCCH) and Government Community Cloud Moderate (GCCM) environments support publishing agents to the organization.",
@@ -730,17 +730,6 @@
     },
     {
       "n": 65,
-      "where": "Scope",
-      "type": "availability",
-      "claim": "The agent governance page says GCCM supports publishing agents to the organization.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Microsoft 365 for government Community Cloud High (GCCH) and Government Community Cloud Moderate (GCCM) environments support publishing agents to the organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
       "where": "Scope",
       "type": "behaviour",
       "claim": "Custom engine agents are supported in app manifest version 1.21 and later.",
@@ -751,35 +740,46 @@
       "fix": null
     },
     {
+      "n": 66,
+      "where": "Scope; Risk assessment; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "The custom engine known-issues table is scoped to agents built using Microsoft 365 Agents Toolkit and Microsoft 365 Agents SDK.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
+      "quote": "These issues apply to custom engine agents built using the Microsoft 365 Agents Toolkit and the Microsoft 365 Agents SDK.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 67,
-      "where": "controls[0].ui; Governance guidance: At rollout; Governance controls",
+      "where": "controls[0].ui; Governance controls table; Governance guidance: At rollout",
       "type": "admin-path",
       "claim": "The block control is at Microsoft 365 admin center > Agents > All agents > agent > Block > Block agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select Agents > All agents. ... select an agent from the list of agents. ... select Block or Unblock. ... In the Block agent or Unblock agent pane that opens, select either Block agent or Unblock agent, and then select Save.",
+      "quote": "Select **Agents** > **All agents**. ... select an agent from the list of agents. ... select **Block** or **Unblock**. ... select either **Block agent** or **Unblock agent**, and then select **Save**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 68,
-      "where": "controls[0].api; Governance controls",
+      "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package to prevent its usage.",
+      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage.\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
       "severity": null,
       "fix": null
     },
     {
       "n": 69,
-      "where": "controls[0].governs; Governance controls",
+      "where": "controls[0].governs; Governance controls; Governance guidance: After rollout",
       "type": "applicability",
-      "claim": "The admin center Block action restricts access to the selected agent across the organization.",
+      "claim": "The general Block action restricts access to the selected agent across the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Block and unblock | Restrict access to an agent across the organization, preventing any user from using it.",
+      "quote": "**Block and unblock** | Restrict access to an agent across the organization, preventing any user from using it.",
       "severity": null,
       "fix": null
     },
@@ -787,10 +787,10 @@
       "n": 70,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Blocking Agent Builder agents affects Microsoft Copilot and other hosts such as Outlook and Teams.",
+      "claim": "For Agent Builder and Copilot Studio agents, blocking affects Microsoft Copilot and other hosts such as Outlook and Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Blocking or unblocking an agent that you created by using Microsoft Copilot Agent Builder and Microsoft Copilot Studio affects its availability and functionality in Microsoft Copilot. It also affects availability and functionality in other host products",
+      "quote": "Blocking or unblocking an agent that you created by using Microsoft Copilot Agent Builder and Microsoft Copilot Studio affects its availability and functionality in Microsoft Copilot. It also affects availability and functionality in other host products, such as Microsoft Outlook, Microsoft Teams",
       "severity": null,
       "fix": null
     },
@@ -798,10 +798,10 @@
       "n": 71,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Blocking Copilot Studio agents affects Microsoft Copilot and other hosts such as Outlook and Teams.",
+      "claim": "For SharePoint agents, the documented Block action affects only Microsoft Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "It also affects availability and functionality in other host products, such as Microsoft Outlook, Microsoft Teams, or other Microsoft 365 applications.",
+      "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
       "severity": null,
       "fix": null
     },
@@ -809,7 +809,7 @@
       "n": 72,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Blocking SharePoint agents affects only their availability in Microsoft Copilot Chat.",
+      "claim": "For Microsoft Foundry agents, the documented Block action affects only Microsoft Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
@@ -818,53 +818,31 @@
     },
     {
       "n": 73,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Blocking Microsoft Foundry agents affects only their availability in Microsoft Copilot Chat.",
+      "where": "Governance controls; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "The cited governance action page does not describe blocking specifically for Agents SDK or Teams SDK builds.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
+      "source": null,
+      "quote": "Searched: \"custom engine agents\" \"Agents SDK\" \"Block\" \"Teams SDK\" admin center. Read the complete Governance and lifecycle actions page; its Block section names Agent Builder, Copilot Studio, SharePoint and Foundry, not Agents SDK or Teams SDK.",
       "severity": null,
       "fix": null
     },
     {
       "n": 74,
-      "where": "controls[0].note; Governance controls; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "The agent-actions page does not describe the Block action specifically for Agents SDK or Teams SDK builds.",
+      "where": "controls[0].note; Governance controls table and prose",
+      "type": "command",
+      "claim": "The Graph block operation is a beta API.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"custom engine agents\" \"Agents SDK\" \"block\" \"registry\". Opened agent-actions and searched its text for SDK; read the Block section, which names Agent Builder, Copilot Studio, SharePoint and Foundry, but not Agents SDK or Teams SDK.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "APIs under the `/beta` version are subject to change. Use of these APIs in production applications is not supported.",
       "severity": null,
       "fix": null
     },
     {
       "n": 75,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The printed Graph block API is beta.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "The Graph block call requires delegated CopilotPackages.ReadWrite.All permission.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "| Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available. |\n| Application | Not available. | Not available. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "controls[0].note; Governance controls",
+      "where": "controls[0].note; Governance controls table and prose",
       "type": "licensing",
-      "claim": "The Package Management API requires a Microsoft Agent 365 licence.",
+      "claim": "Access to the Graph Package Management API requires a Microsoft Agent 365 licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
@@ -872,54 +850,65 @@
       "fix": null
     },
     {
-      "n": 78,
+      "n": 76,
       "where": "Governance controls",
-      "type": "availability",
-      "claim": "The block API's national cloud table marks Global service as available.",
+      "type": "command",
+      "claim": "The Graph block API requires delegated CopilotPackages.ReadWrite.All permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| ✅ | ❌ | ❌ | ❌ |",
+      "quote": "| Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "The block API national-cloud table lists Global service as available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet | ... | ✅ | ❌ | ❌ | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "controls[0].note; Governance controls table and prose",
+      "type": "availability",
+      "claim": "The block API national-cloud table lists US Government L4 as unavailable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet | ... | ✅ | ❌ | ❌ | ❌ |",
       "severity": null,
       "fix": null
     },
     {
       "n": 79,
-      "where": "controls[0].note; Governance controls",
+      "where": "controls[0].note; Governance controls table and prose",
       "type": "availability",
-      "claim": "The block API is not available in US Government L4.",
+      "claim": "The block API national-cloud table lists US Government L5 (DOD) as unavailable.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| ✅ | ❌ | ❌ | ❌ |",
+      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet | ... | ✅ | ❌ | ❌ | ❌ |",
       "severity": null,
       "fix": null
     },
     {
       "n": 80,
-      "where": "controls[0].note; Governance controls",
-      "type": "availability",
-      "claim": "The block API is not available in US Government L5 (DOD).",
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The block API reference table has no GCC column.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| ✅ | ❌ | ❌ | ❌ |",
+      "source": null,
+      "quote": "Searched: custom engine agents GCC default enable licensing meter Copilot Chat GCC usage based billing. Read the complete copilotPackage: block reference; its cloud columns are Global service, US Government L4, US Government L5 (DOD) and China operated by 21Vianet.",
       "severity": null,
       "fix": null
     },
     {
       "n": 81,
       "where": "Governance controls",
-      "type": "absence",
-      "claim": "The block API reference has no GCC column in its national cloud table.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: GCC in the complete fetched copilotPackage: block reference. Its national cloud columns are Global service, US Government L4, US Government L5 (DOD), and China operated by 21Vianet; there is no GCC column.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "Governance controls",
       "type": "availability",
-      "claim": "The Agent 365 service description marks Graph API access to agent registry and governance actions as unavailable in GCC.",
+      "claim": "The Microsoft Agent 365 service description marks Graph registry and governance APIs unavailable in GCC.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
       "quote": "| Graph API provides access to agent registry, basic metadata and governance actions | Microsoft 365 admin center | No | Yes | No |",
@@ -927,33 +916,44 @@
       "fix": null
     },
     {
-      "n": 83,
+      "n": 82,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The mixed licensing model reflects the documented licensed and Copilot Chat access routes, with GCC usage-billing limitations stated separately.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
-      "quote": "| Capability | Copilot Chat (no usage-based billing)* | Copilot Chat (usage-based billing)** | Microsoft 365 Copilot (licensed) |\n| Custom engine agents | ✅ | ✅ | ✅ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "Variable cost is appropriate because pro-code custom engine agents can incur Azure service consumption costs.",
+      "claim": "The licensing model is mixed, reflecting the documented user-entitlement routes and separately consumed Azure services.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/faq",
       "quote": "You don't need a Microsoft 365 Copilot license to build custom engine agents by using Teams SDK. Instead, the cost depends on the Azure services consumed in the app.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 83,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "Variable cost is consistent with the documented Azure service consumption for pro-code custom engine agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/faq",
+      "quote": "Instead, the cost depends on the Azure services consumed in the app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "rationale: cost",
+      "type": "cost",
+      "claim": "External hosting for custom engine agents can incur additional direct costs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/agents-overview",
+      "quote": "**Hosting:** Require additional hosting outside of Microsoft 365, typically with cloud services such as Azure, at an additional cost.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T10:22:09.738Z",
+    "at": "2026-12-18T18:47:58.210Z",
     "summary": {
       "links": 13,
-      "unreachable": 10,
+      "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
@@ -968,28 +968,28 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing-gcc",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
@@ -1003,28 +1003,28 @@
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/faq",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/plugins/agents-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/custom-engine-agent-architecture",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/m365-agents-sdk",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -1069,6 +1069,12 @@
     },
     {
       "date": "2026-11-26",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

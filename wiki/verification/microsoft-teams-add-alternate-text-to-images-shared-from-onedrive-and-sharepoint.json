@@ -3,7 +3,7 @@
   "roadmapId": 571687,
   "title": "Microsoft Teams: alternate text for images shared from OneDrive and SharePoint",
   "status": "verified-with-gaps",
-  "date": "2026-11-29",
+  "date": "2026-12-18",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 52,
-    "confirmed": 52,
+    "claims": 56,
+    "confirmed": 56,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing accurately distinguishes the roadmap target from Microsoft's later Worldwide rollout schedule. The editing control, user-chosen default and Teams licensing basis are supported; the file-access statement needs one additional Microsoft citation.",
+  "summary": "The briefing accurately reports the roadmap target and Microsoft's later Worldwide rollout schedule. The editing controls, user-chosen default and Teams licensing basis remain supported; the file-access statement needs an additional Microsoft citation.",
   "claims": [
     {
       "n": 1,
@@ -37,6 +37,17 @@
     },
     {
       "n": 2,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -47,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: targetDate; What's changing; Scope; Governance guidance",
       "type": "record",
       "claim": "The roadmap target is November CY2026.",
@@ -58,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -69,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "General Availability is a listed release phase.",
@@ -80,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "Targeted Release is a listed release phase.",
@@ -91,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Desktop.",
@@ -102,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Mac.",
@@ -113,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Web.",
@@ -124,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -135,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap lists GCC.",
@@ -146,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap lists GCC High.",
@@ -157,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap lists DoD.",
@@ -168,10 +179,21 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-11-12T01:50:56.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-11-12T01:50:56\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "Users can add alt text to an image attachment while composing a Teams message.",
+      "claim": "Users can add alt text to an image attachment while composing a message.",
       "status": "supported",
       "source": "Message Center post MC1523086",
       "quote": "Users can add alt text to an image attachment while composing a message",
@@ -179,30 +201,30 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; controls[0].note; Risk assessment; Governance controls",
-      "type": "record",
-      "claim": "Users can add a description later by editing their sent message.",
-      "status": "supported",
-      "source": "Message Center post MC1523086",
-      "quote": "can add or update the description later by editing their sent message.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; controls[0].note; Risk assessment; Governance controls",
-      "type": "record",
-      "claim": "Users can update a description later by editing their sent message.",
-      "status": "supported",
-      "source": "Message Center post MC1523086",
-      "quote": "can add or update the description later by editing their sent message.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 17,
-      "where": "summary; What's changing; Governance guidance; rationale: impact",
+      "where": "What's changing; controls[0].note; Risk assessment; Governance guidance; Governance controls",
+      "type": "record",
+      "claim": "Users can add the description later by editing their sent message.",
+      "status": "supported",
+      "source": "Message Center post MC1523086",
+      "quote": "can add or update the description later by editing their sent message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; controls[0].note; Risk assessment; Governance guidance; Governance controls",
+      "type": "record",
+      "claim": "Users can update the description later by editing their sent message.",
+      "status": "supported",
+      "source": "Message Center post MC1523086",
+      "quote": "can add or update the description later by editing their sent message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "summary; What's changing; rationale: impact",
       "type": "record",
       "claim": "Screen readers can announce the saved description when users encounter the image in the Teams message.",
       "status": "supported",
@@ -212,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 20,
       "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The description is associated with the image in that Teams message.",
+      "claim": "The saved description is associated with the image in that Teams message.",
       "status": "supported",
       "source": "Message Center post MC1523086",
       "quote": "The description is associated with the image in that Teams message",
@@ -223,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 21,
       "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "record",
       "claim": "The description does not modify the original image file in OneDrive or SharePoint.",
@@ -234,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 22,
       "where": "What's changing; Scope: Who; rationale: impact",
       "type": "record",
-      "claim": "Affected users are Microsoft 365 users who share or receive OneDrive and SharePoint image attachments through Teams.",
+      "claim": "Affected people are Microsoft 365 users sharing or receiving OneDrive and SharePoint image attachments through Teams.",
       "status": "supported",
       "source": "Message Center post MC1523086",
       "quote": "Microsoft 365 users who share or receive image attachments stored in OneDrive and SharePoint through Microsoft Teams.",
@@ -245,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "What's changing; Scope: Platforms",
       "type": "record",
       "claim": "The notice names Teams on Windows.",
@@ -256,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "What's changing; Scope: Platforms",
       "type": "record",
       "claim": "The notice names Teams on Mac.",
@@ -267,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
       "where": "What's changing; Scope: Platforms",
       "type": "record",
       "claim": "The notice names Teams on the web.",
@@ -278,18 +300,7 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Scope: Platforms",
-      "type": "record",
-      "claim": "Mobile is not listed in either the roadmap or the notice.",
-      "status": "supported",
-      "source": "Message Center post MC1523086",
-      "quote": "Microsoft Teams (Windows, Mac, and web). Roadmap record: \"platforms\": [\"Desktop\", \"Mac\", \"Web\"].",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
+      "n": 26,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1523086 was published on 2026-10-23.",
@@ -300,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 27,
       "where": "What's changing; Scope: Timing; Governance guidance",
       "type": "record",
-      "claim": "Worldwide General Availability rollout begins in early December 2026 according to the notice.",
+      "claim": "The notice schedules Worldwide General Availability rollout to begin in early December 2026.",
       "status": "supported",
       "source": "Message Center post MC1523086",
       "quote": "General Availability (Worldwide): We will begin rolling out in early December 2026",
@@ -311,21 +322,21 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 28,
       "where": "What's changing; Scope: Timing; Governance guidance",
       "type": "record",
       "claim": "The notice expects Worldwide General Availability rollout to complete by mid-December 2026.",
       "status": "supported",
       "source": "Message Center post MC1523086",
-      "quote": "General Availability (Worldwide): We will begin rolling out in early December 2026 and expect to complete by mid-December 2026.",
+      "quote": "expect to complete by mid-December 2026.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; Scope: Clouds; Governance guidance; Open questions",
+      "n": 29,
+      "where": "What's changing; Scope: Clouds; Governance guidance: After rollout; Open questions",
       "type": "record",
-      "claim": "The notice's schedule covers Worldwide only and supplies no GCC, GCC High or DoD rollout schedule.",
+      "claim": "The notice supplies a Worldwide schedule only, not schedules for GCC, GCC High or DoD.",
       "status": "supported",
       "source": "Message Center post MC1523086",
       "quote": "[Rollout Schedule:] General Availability (Worldwide): We will begin rolling out in early December 2026 and expect to complete by mid-December 2026.",
@@ -333,68 +344,57 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "summary; Why it matters",
-      "type": "record",
-      "claim": "Microsoft's notice says no admin action is required.",
-      "status": "supported",
-      "source": "Message Center post MC1523086",
-      "quote": "No admin action is required.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 30,
-      "where": "Why it matters; Risk assessment: Change & support; Cost and licensing; Governance guidance",
+      "where": "Scope: Platforms",
       "type": "record",
-      "claim": "Microsoft recommends notifying help desk staff about the change.",
+      "claim": "Neither the roadmap nor the supplied notice lists mobile platforms.",
       "status": "supported",
       "source": "Message Center post MC1523086",
-      "quote": "You may want to: - Notify help desk staff and end users about the change.",
+      "quote": "Microsoft Teams (Windows, Mac, and web). Roadmap record: \"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Why it matters; Governance guidance",
+      "where": "summary; Why it matters",
       "type": "record",
-      "claim": "Microsoft recommends notifying end users about the change.",
+      "claim": "Microsoft's notice says no admin action is required.",
       "status": "supported",
       "source": "Message Center post MC1523086",
-      "quote": "You may want to: - Notify help desk staff and end users about the change.",
+      "quote": "No admin action is required. You may want to:",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Why it matters; Risk assessment; Cost and licensing; Governance guidance; rationale: cost",
+      "where": "Why it matters; Risk assessment: Change & support; Cost and licensing; Governance guidance",
       "type": "record",
-      "claim": "Microsoft recommends updating accessibility guidance to encourage concise, meaningful descriptions.",
+      "claim": "The notice recommends notifying help desk staff about the change.",
       "status": "supported",
       "source": "Message Center post MC1523086",
-      "quote": "Update your organization's accessibility guidance to encourage concise, meaningful descriptions when sharing images in Microsoft Teams.",
+      "quote": "Notify help desk staff and end users about the change.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this specific OneDrive and SharePoint image alt-text feature.",
+      "where": "Why it matters",
+      "type": "record",
+      "claim": "The notice recommends notifying end users about the change.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams OneDrive SharePoint image alternate text admin switch policy licensing pricing prerequisites MC1523086; \"Teams\" \"OneDrive\" \"alt text\". Opened accessibility-guide-admin and messaging-policies-in-teams; results covered surrounding products, not this feature.",
+      "source": "Message Center post MC1523086",
+      "quote": "Notify help desk staff and end users about the change.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Why it matters; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Microsoft's Teams accessibility guide for admins recommends sharing the guide on writing effective alt text.",
+      "where": "Why it matters; Risk assessment: Change & support; Cost and licensing; Governance guidance",
+      "type": "record",
+      "claim": "The notice recommends updating accessibility guidance to encourage concise, meaningful image descriptions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/accessibility-guide-admin",
-      "quote": "Share the link how to write effective alt text with your organization to help users understand non-text messages shared in chat.",
+      "source": "Message Center post MC1523086",
+      "quote": "Update your organization's accessibility guidance to encourage concise, meaningful descriptions when sharing images in Microsoft Teams.",
       "severity": null,
       "fix": null
     },
@@ -413,7 +413,7 @@
       "n": 36,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The notice describes no new permissions, sharing links or identities.",
+      "claim": "The notice describes no new permissions.",
       "status": "supported",
       "source": "Message Center post MC1523086",
       "quote": "The description is associated with the image in that Teams message; it does not modify the original image file in OneDrive or SharePoint.",
@@ -422,6 +422,171 @@
     },
     {
       "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The notice describes no new sharing links.",
+      "status": "supported",
+      "source": "Message Center post MC1523086",
+      "quote": "Adds support for alternate text on OneDrive/SharePoint-hosted images shared in Microsoft Teams, improving accessibility for users who rely on screen reader functionality.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The notice describes no new identities.",
+      "status": "supported",
+      "source": "Message Center post MC1523086",
+      "quote": "Who is affected: Microsoft 365 users who share or receive image attachments stored in OneDrive and SharePoint through Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The notice describes users adding descriptions, not generated or automatic alt text.",
+      "status": "supported",
+      "source": "Message Center post MC1523086",
+      "quote": "Users can add alt text to an image attachment while composing a message, and can add or update the description later by editing their sent message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Why it matters; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft's Teams accessibility guide recommends sharing its guide on writing effective alt text with users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/accessibility-guide-admin",
+      "quote": "Share the link how to write effective alt text with your organization to help users understand non-text messages shared in chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The editing control is at Teams admin center > Messaging policies > policy > Edit > Edit sent messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
+      "quote": "go to Messaging policies. Select the policy by clicking to the left of the policy name, and then select Edit. ... Edit sent messages - Use this setting to let users edit the messages that they sent in chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsMessagingPolicy -Identity <policy name> -AllowUserEditMessage $true allows users to edit their own messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+      "quote": "Module: MicrosoftTeams PowerShell module. -AllowUserEditMessage: Determines whether a user is allowed to edit their own messages. Set this to TRUE to allow. Set this to FALSE to prohibit. -Identity: Identity for the teams messaging policy you're modifying.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].ui and controls[1].api; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No separate tenant or policy switch for alternate text on OneDrive and SharePoint images in Teams is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams alternate text policy admin; Teams alt text admin PowerShell. Opened messaging-policies-in-teams, accessibility-guide-admin, Set-CsTeamsMessagingPolicy and Set-CsTeamsMessagingConfiguration; no feature-specific UI or parameter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The default state is user-opt-in: users choose to add descriptions without a documented separate admin switch.",
+      "status": "supported",
+      "source": "Message Center post MC1523086",
+      "quote": "Users can add alt text to an image attachment while composing a message ... No admin action is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included under the existing Teams licensing requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Users need a Teams license to use Teams for this messaging feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "You manage access to Teams at the user level by assigning or removing a Microsoft Teams product license. Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a licensing requirement specific to this alt-text option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams alt text license pricing; Teams OneDrive SharePoint images alternate text licensing requirements. Opened user-access and teams-add-on-licensing/microsoft-teams-add-on-licensing; read roadmap and MC1523086; no feature-specific licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter or price for this alt-text option is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams alt text license pricing; Teams OneDrive SharePoint images alternate text price. Opened Teams user-access and add-on licensing; read roadmap and MC1523086; search results supplied no meter or price for this option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this OneDrive and SharePoint image-alt-text feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams alt text; Teams alt text OneDrive; 571687 MC1523086. Opened accessibility-guide-admin and messaging-policies-in-teams; results concerned general alt text, cards and unrelated features, not documentation of this option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Roles",
+      "type": "absence",
+      "claim": "No admin role specific to enabling this change is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams alternate text policy admin; Teams alt text admin PowerShell; Teams alt text prerequisites. Read Teams role search excerpts, accessibility-guide-admin and MC1523086; no feature-specific admin role found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Roles",
+      "type": "absence",
+      "claim": "No prerequisite specific to this change is documented beyond the surrounding product requirements.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams alt text prerequisites; Teams OneDrive SharePoint images alternate text requirements. Read product prerequisite search excerpts, user-access, limits-specifications-teams and MC1523086; no additional prerequisite for this option found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
       "claim": "Access to the original shared file continues to depend on OneDrive and SharePoint file permissions.",
@@ -432,10 +597,10 @@
       "fix": "Add https://learn.microsoft.com/troubleshoot/microsoftteams/files/guests-cannot-access-files to sources for the OneDrive-and-SharePoint file-access sentence. Keep the existing Teams limits citation for the following SharePoint permissions statement."
     },
     {
-      "n": 38,
+      "n": 53,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "The Teams limits and specifications page says SharePoint permissions and file security options are automatically reflected within Teams.",
+      "claim": "Permissions and file security options set in SharePoint are automatically reflected within Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/limits-specifications-teams#storage",
       "quote": "Files shared within a conversation are automatically added to the document library, and permissions and file security options set in SharePoint are automatically reflected within Teams.",
@@ -443,162 +608,41 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The notice describes users writing descriptions, not generated or automatic alt text.",
-      "status": "supported",
-      "source": "Message Center post MC1523086",
-      "quote": "Users can add alt text to an image attachment while composing a message, and can add or update the description later by editing their sent message.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Edit sent messages is reached through Teams admin center > Messaging policies > policy > Edit > Edit sent messages.",
+      "n": 54,
+      "where": "controls[0].governs and controls[0].note; Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "Edit sent messages lets users edit messages they sent in chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
-      "quote": "go to Messaging policies. Select the policy by clicking to the left of the policy name, and then select Edit. ... Edit sent messages - Use this setting to let users edit the messages that they sent in chat.",
+      "quote": "Edit sent messages - Use this setting to let users edit the messages that they sent in chat.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "MicrosoftTeams PowerShell supports Set-CsTeamsMessagingPolicy -Identity <policy name> -AllowUserEditMessage $true to allow editing users' own messages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
-      "quote": "-AllowUserEditMessage: Determines whether a user is allowed to edit their own messages. Set this to TRUE to allow. Set this to FALSE to prohibit. -Identity: Identity for the teams messaging policy you're modifying.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[0].governs and note; Risk assessment; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "Edit sent messages is an existing user messaging control that allows editing sent chat messages, rather than a separate alt-text switch.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
-      "quote": "Messaging policies are used to control which chat and channel messaging features are available to users ... Edit sent messages - Use this setting to let users edit the messages that they sent in chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[1].ui and api; Why it matters; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No feature-specific tenant or policy switch for OneDrive and SharePoint image alt text in Teams is documented on the admin UI or automation surfaces as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"alt text\" \"images\" \"policy\"; \"Set-CsTeamsMessagingPolicy\" \"alternate text\" OneDrive SharePoint. Opened messaging-policies-in-teams, accessibility-guide-admin and Set-CsTeamsMessagingPolicy; no separate alt-text control or parameter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Governance controls",
+      "n": 55,
+      "where": "controls[0].scope; Governance controls",
       "type": "applicability",
       "claim": "Messaging policies apply per user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
-      "quote": "You can assign a policy directly to users, either individually or at scale through a batch assignment ... A user can only be assigned one messaging policy at a time.",
+      "quote": "You can assign a policy directly to users, either individually or at scale through a batch assignment (if supported for the policy type), or to a group that the users are members of (if supported for the policy type).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "front matter: licensing.model and notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The licensing model is included in the licence the Teams product already requires: users of this Teams messaging option need a Teams license.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "No licensing requirement specific to this alt-text option is published as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"alternate text\" \"license\" \"price\"; Teams OneDrive SharePoint image alternate text licensing pricing. Opened user-access and microsoft-teams-add-on-licensing; read roadmap and MC1523086. No feature-specific licence, meter or price found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The default state is user-opt-in: users choose to add descriptions, with no admin action required or documented feature-specific enabling switch.",
-      "status": "supported",
-      "source": "Message Center post MC1523086",
-      "quote": "Users can add alt text to an image attachment while composing a message ... No admin action is required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Scope: Roles",
-      "type": "absence",
-      "claim": "No admin role specific to this change is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"alternate text\" \"OneDrive\" prerequisites admin; Teams OneDrive SharePoint image alternate text prerequisites MC1523086. Opened accessibility-guide-admin and messaging-policies-in-teams; read roadmap and notice. No feature-specific admin role or prerequisite found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
+      "n": 56,
       "where": "Governance controls",
-      "type": "applicability",
+      "type": "behaviour",
       "claim": "A user can be assigned only one messaging policy at a time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
       "quote": "A user can only be assigned one messaging policy at a time.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No meter is documented for this alt-text option as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams OneDrive SharePoint image alternate text admin switch policy licensing pricing prerequisites MC1523086; \"Teams\" \"alternate text\" \"license\" \"price\". Opened user-access and microsoft-teams-add-on-licensing; read roadmap and notice. No feature-specific meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No price is documented for this alt-text option as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"alternate text\" \"license\" \"price\"; Teams OneDrive SharePoint image alternate text licensing pricing. Opened user-access and microsoft-teams-add-on-licensing; read roadmap and MC1523086. No feature-specific price found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Scope: Roles",
-      "type": "absence",
-      "claim": "No prerequisite specific to this change is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"alternate text\" \"OneDrive\" prerequisites admin. Opened accessibility-guide-admin and messaging-policies-in-teams; read roadmap and MC1523086. Search returned general Teams dependencies, not prerequisites specific to this change.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-29T07:02:24.977Z",
+    "at": "2026-12-18T18:47:54.790Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -680,6 +724,12 @@
     },
     {
       "date": "2026-11-22",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-29",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

@@ -52,6 +52,12 @@ sources:
   - title: "Whether the Microsoft 365 Admin agent is blocked or scoped to specific users or groups (Microsoft Graph)"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
     kind: "learn"
+  - title: "Update copilotPolicySetting"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update"
+    kind: "learn"
+  - title: "copilotPolicySetting resource type"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting"
+    kind: "learn"
 videos: []
 related: ["m365-copilot-m365-admin-center-usage-reports-copilot-chat-for-gcc-gcc-high-and-dod","m365-copilot-m365-admin-center-new-m365-copilot-usage-report-for-gcc-high-and-dod"]
 controls:
@@ -61,8 +67,11 @@ controls:
       surface: "Microsoft 365 admin center"
       path: "Copilot > Settings > User access > Microsoft Copilot in admin centers"
       docs: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
-    api: null
-    note: "Described for the commercial cloud; GCC presence of this setting is not confirmed. AI Administrator suggested; Global Reader can view only."
+    api:
+      kind: "graph"
+      call: "PATCH /beta/copilot/admin/policySettings/microsoft.copilot.allowinadmincenters"
+      docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update"
+    note: "Preview; tenant-level policies only. The request body sets value. Requires delegated CopilotPolicySettings.ReadWrite. The API reference lists the Global service as supported and US Government L4 and L5 as unsupported."
   - governs: "Whether the Microsoft 365 Admin agent is blocked or scoped to specific users or groups"
     scope: "agent"
     ui:
@@ -76,7 +85,7 @@ controls:
     note: "Preview; needs Agent 365 and CopilotPackages.ReadWrite.All. The Microsoft Agent 365 service description lists agent-registry Graph API governance capabilities as unavailable in GCC."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-18"
 roadmapModified: "2025-05-13T23:00:09"
 changes:
   - date: "2026-11-22"
@@ -97,19 +106,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 63 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-18"
+    note: "Corrected after verification: the admin-centre Copilot access setting now lists its preview Graph API (PATCH policySettings with the microsoft.copilot.allowinadmincenters identifier) in place of the statement that no API was documented."
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-18"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 62
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "d3784d0e575dd64c4c696651e1934e44"
+  contradicted: 0
+  attempts: 0
+  hash: "25c9e92b95a5581b83d5a29149cf80f8"
 ---
 
 ## What's changing
@@ -182,7 +195,7 @@ No price, meter or credit rate for this feature is stated on the roadmap item. T
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether eligible admins can use Copilot in supported admin centers</strong><br><small>Tenant</small><br><small class="controls__note">Described for the commercial cloud; GCC presence of this setting is not confirmed. AI Administrator suggested; Global Reader can view only.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › User access › Microsoft Copilot in admin centers <a href="https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether eligible admins can use Copilot in supported admin centers</strong><br><small>Tenant</small><br><small class="controls__note">Preview; tenant-level policies only. The request body sets value. Requires delegated CopilotPolicySettings.ReadWrite. The API reference lists the Global service as supported and US Government L4 and L5 as unsupported.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › User access › Microsoft Copilot in admin centers <a href="https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/admin/policySettings/microsoft.copilot.allowinadmincenters</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the Microsoft 365 Admin agent is blocked or scoped to specific users or groups</strong><br><small>Agent</small><br><small class="controls__note">Preview; needs Agent 365 and CopilotPackages.ReadWrite.All. The Microsoft Agent 365 service description lists agent-registry Graph API governance capabilities as unavailable in GCC.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Registry › Microsoft 365 Admin › Block <a href="https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -191,7 +204,7 @@ The commercial Admin agent page names Global Administrator or AI Administrator a
 
 The settings page says the settings you see depend on your licences, enabled features and rollout status, and that a setting's location or availability might differ. Learn says blocking the Admin agent restricts administrators in your tenant from invoking it through Microsoft Copilot Chat and admin surfaces, and that other admin functionality in the Microsoft 365 admin center is unaffected. The general agent-actions documentation instead gives Agents > All agents > agent > Block.
 
-The catalog package blocking API is documented in preview. Microsoft Learn documents no API for the Microsoft Copilot in admin centers access setting at the time of writing (November 2026).
+The catalog package blocking API is documented in preview. Microsoft documents a preview Graph API for the Microsoft Copilot in admin centers access setting using the microsoft.copilot.allowinadmincenters identifier.
 
 ## Open questions
 
@@ -204,10 +217,4 @@ The catalog package blocking API is documented in preview. Microsoft Learn docum
 risk: Low. It is an assistant for administrators; Learn's page for the commercial Admin agent says it works within the signed-in admin's role and asks for confirmation before changes. GCC behaviour is not yet described.
 cost: Medium. The roadmap requires the tenant to hold at least one Microsoft 365 Copilot add-on licence. The Admin agent documentation says admins need no additional licence, but does not separately describe GCC. Role review and communication add admin time.
 impact: Low. Only administrators who open the admin center would notice the Copilot button; end users are not affected.
--->
-
-<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; Governance controls table; Governance controls final paragraph / absence: Microsoft documents no API for the Microsoft Copilot in admin centers access setting. | Found: microsoft.copilot.allowinadmincenters | Control Admin Copilot availability in Microsoft 365 Admin Center | Fix: Replace controls[0].api null with kind graph, call 'PATCH /beta/copilot/admin/policySettings/microsoft.copilot.allowinadmincenters', and docs https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update. Add to its note: 'Preview; tenant-level policies only. The request body sets value. Requires delegated CopilotPolicySettings.ReadWrite. The API reference lists the Global service as supported and US Government L4 and L5 as unsupported.' Replace the dated no-API sentence with 'Microsoft documents a preview Graph API for this setting using the microsoft.copilot.allowinadmincenters identifier.' Cite both that method reference and https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting. Update the rendered table consistently. Do not invent a numeric value mapping: the references say the value format is setting-specific. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting
 -->

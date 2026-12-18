@@ -73,15 +73,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-18"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 69
+  claims: 73
+  confirmed: 72
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -191,10 +193,11 @@ cost: Low. The feature page names no licence or meter of its own, so the known c
 impact: Medium. People who use declarative agents with an MCP plugin get tool changes as soon as the publisher deploys them; administrators see only a banner on the agent's details page.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; controls[0].governs / applicability: The package-blocking API can govern an agent represented by a Copilot package. | Found: A package represents an agent or a tool, such as a plugin, MCP server, or skill, in the organization catalog. ... Block, unblock, and reassign ownership of packages. | Fix: Add 'Agent 365 Package Management API overview' at https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview to sources; it establishes that a package can represent an agent. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview
-- [supported, minor] Risk assessment: Change & support / behaviour: Audit records can associate plugin use with the agent interaction. | Found: AgentName | A friendly readable name of the agent. ... AISystemPlugin | Details of plugins or extensions enabled for the Copilot interaction. - Name is the name of the plugin that Copilot uses in generating the response. | Fix: Replace 'so tool use can be traced to the agent' with 'the records identify the agent and can include the plugin used in generating the response'. Add 'Audit logs for Copilot and AI applications' at https://learn.microsoft.com/purview/audit-copilot to sources; do not imply a complete per-tool invocation trail. | Source: https://learn.microsoft.com/purview/audit-copilot
-- [contradicted, minor] Governance guidance; Governance controls / consistency: The governance checklist instructs readers to check the discovery banner, search audit records and review MCP servers, but none has a corresponding controls-table row. | Found: Checklist: 'read the banner on the Data & tools tab'; 'Run a Purview audit search'; 'review the MCP server under Agents > Tools'. Table: only agent blocking and the absent discovery switch. | Fix: Remove the Before rollout bullet beginning 'Inventory declarative agents', the At rollout bullet beginning 'Run a Purview audit search', and the After rollout bullet beginning 'Re-check the Data & tools tab'. Remove ', and review the MCP server under Agents > Tools' from the After rollout block bullet. Keep the supported descriptions elsewhere; do not add rows.
+- [supported, minor] controls[0].api; controls[0].governs; Governance controls / applicability: Package blocking can govern an agent represented by that package. | Found: A package represents an agent or a tool, such as a plugin, MCP server, or skill, in the organization catalog. ... Admin blocks a package to prevent its usage across the organization. | Fix: Add 'Package Management API overview' at https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview to sources; it establishes that a package can represent an agent. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Tools resolved at runtime count toward the plugin limit. | Found: A plugin can include an unlimited number of functions or MCP tools. ... the tools resolved from the MCP server at runtime count toward this total. | Fix: Replace 'Tools resolved at runtime count toward the plugin limit.' with "Tools resolved at runtime count toward the plugin's total number of tools." The source describes an unlimited tool count with a response-quality guideline, not a hard tool-count cap. | Source: https://learn.microsoft.com/plugins/overview-plugins
+- [supported, minor] Risk assessment: Change & support / behaviour: Audit records allow tool use to be traced to the agent. | Found: AgentName | A friendly readable name of the agent. ... AISystemPlugin | Details of plugins or extensions enabled for the Copilot interaction. - Name is the name of the plugin that Copilot uses in generating the response. | Fix: Replace 'so tool use can be traced to the agent' with 'the records identify the agent and can include the plugin used in generating the response'. Add 'Audit logs for Copilot and AI applications' at https://learn.microsoft.com/purview/audit-copilot to sources. Do not imply a complete individual-tool invocation trail. | Source: https://learn.microsoft.com/purview/audit-copilot
+- [contradicted, minor] Governance guidance; Governance controls / consistency: Every control the governance checklist asks readers to check has a corresponding controls-table row. | Found: Checklist: 'read the banner on the Data & tools tab'; 'Run a Purview audit search'; 'review the MCP server under Agents > Tools'. Table: agent blocking and the absent discovery switch only. | Fix: Remove the Before rollout bullet beginning 'Inventory declarative agents', the At rollout bullet beginning 'Run a Purview audit search', and the After rollout bullet beginning 'Re-check the Data & tools tab'. Remove ', and review the MCP server under Agents > Tools' from the After rollout block bullet. Keep the supported descriptions elsewhere; do not add control rows.
 -->

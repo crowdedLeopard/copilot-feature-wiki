@@ -34,6 +34,9 @@ sources:
   - title: "Microsoft Copilot requirements"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements"
     kind: "learn"
+  - title: "Manage Copilot Chat"
+    url: "https://learn.microsoft.com/copilot/manage/manage-copilot-chat"
+    kind: "learn"
   - title: "Overview of Cloud Policy service for Microsoft 365"
     url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
     kind: "learn"
@@ -44,13 +47,13 @@ sources:
     url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
     kind: "learn"
 videos: []
-related: ["cloud-policy","m365-copilot-domain-exclusion-web-grounding","m365-copilot-code-blocks-in-m365-copilot"]
+related: ["cloud-policy","m365-copilot-code-blocks-in-m365-copilot"]
 controls:
   - governs: "Whether Copilot can use web search, the nearest documented control to answer cards"
     scope: "tenant"
     ui:
       surface: "Microsoft 365 Apps admin center"
-      path: "Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Allow web search in Copilot"
+      path: "Customization > Policy Management > Policy configurations > policy configuration > Choose the scope > Configure Settings > Allow web search in Copilot"
       docs: "https://learn.microsoft.com/copilot/plan/manage-public-web-access"
     api:
       kind: "graph"
@@ -64,7 +67,7 @@ controls:
     note: "Not yet documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-18"
 roadmapModified: "2026-09-10T23:01:27"
 changes:
   - date: "2026-11-23"
@@ -81,19 +84,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-18"
+    note: "Corrected the account statement: Microsoft documents that users can sign in to the Copilot app with a work or school account or a personal Microsoft account; removed the MSA open question and added the Policy configurations step to the web search path."
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-18"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 50
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "6a490b33676f4cb6575a4633715100e4"
+  contradicted: 0
+  attempts: 0
+  hash: "1dba275b3628a1b67a13f6ed0f2aa811"
 ---
 
 ## What's changing
@@ -118,7 +125,7 @@ The practical question for a service owner is whether the cards sit under the we
 
 **Security & identity**
 
-- The roadmap lists Entra and MSA users. Learn's Microsoft Copilot requirements page says users must have a work or school account in Microsoft Entra ID, so how the MSA reference relates to your tenant's users is not explained.
+- The roadmap lists Entra and MSA users. Learn's Microsoft Copilot requirements page says users must have a work or school account in Microsoft Entra ID. [Microsoft documents](https://learn.microsoft.com/copilot/manage/manage-copilot-chat#ensure-users-can-access-microsoft-copilot-chat) that users can sign in to the Copilot app with either a work or school account or a personal Microsoft account; chats, files, permissions, available experiences and protections remain separate according to the account used.
 
 **Autonomy & actions**
 
@@ -165,7 +172,7 @@ Learn's Microsoft Copilot requirements page says users must have a work or schoo
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Copilot can use web search, the nearest documented control to answer cards</strong><br><small>Tenant</small><br><small class="controls__note">Applies to Microsoft Copilot and Copilot Chat; not stated whether it covers answer cards. Preview TCM: applyOnce, microsoft.copilot.allowwebsearch, value 0, 1 or 2; fails if a group-level policy sets it. AI Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Allow web search in Copilot <a href="https://learn.microsoft.com/copilot/plan/manage-public-web-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot can use web search, the nearest documented control to answer cards</strong><br><small>Tenant</small><br><small class="controls__note">Applies to Microsoft Copilot and Copilot Chat; not stated whether it covers answer cards. Preview TCM: applyOnce, microsoft.copilot.allowwebsearch, value 0, 1 or 2; fails if a group-level policy sets it. AI Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › policy configuration › Choose the scope › Configure Settings › Allow web search in Copilot <a href="https://learn.microsoft.com/copilot/plan/manage-public-web-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Switch for answer cards on their own, separate from web search</strong><br><small>Tenant</small><br><small class="controls__note">Not yet documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -178,20 +185,10 @@ The API row uses Tenant Configuration Management (preview). Learn says the TCM s
 
 - Do answer cards come from the Bing search service, and does the **Allow web search in Copilot** policy turn them off? Watch the web search page on Microsoft Learn.
 - What is the default state on arrival, and will Microsoft send a Message Center post for this item?
-- How does the roadmap's reference to MSA users apply to a tenant whose users sign in with Entra accounts?
 - Will a licence or meter specific to answer cards be published, and will admin reporting or audit record card use?
 
 <!-- rationale
 risk: Low. The roadmap describes a display change for seven answer topics, and Microsoft Learn documents no new organisational data access for it. Web search to Bing is governed by a separate policy.
 cost: Low. The roadmap names no licence or meter, and the only cost the sources show is admin and communication time. A licence or meter specific to answer cards is not yet published.
 impact: Medium. The roadmap says the cards appear across Desktop, Mobile, Teams and Surface Devices, and Web, so users who ask about the seven topics will see new layouts in Copilot answers.
--->
-
-<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Security & identity; Open questions / absence: How the roadmap's reference to MSA users relates to tenant users is not explained. | Found: Users can sign in to the Microsoft Copilot app with a work or school account or a personal Microsoft account. Chats, files, permissions, available experiences, and protections remain separate based on the account used to sign in. | Fix: Replace the final clause of the Security & identity bullet with: 'Microsoft documents that users can sign in to the Copilot app with either a work or school account or a personal Microsoft account; chats, files, permissions, available experiences and protections remain separate according to the account used.' Cite https://learn.microsoft.com/copilot/manage/manage-copilot-chat#ensure-users-can-access-microsoft-copilot-chat and remove the corresponding MSA open question. Keep the roadmap's Entra and MSA scope unchanged. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat#ensure-users-can-access-microsoft-copilot-chat
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The web search policy is reached in the Microsoft 365 Apps admin center through Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Allow web search in Copilot. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. On the Choose the scope page ... On the Configure Settings page, select the policies that you want to include in the policy configuration. | Fix: In controls[0].ui.path and the rendered table, add the omitted page heading: 'Customization > Policy Management > Policy configurations > policy configuration > Choose the scope > Configure Settings > Allow web search in Copilot'. Keep the setting's existing docs link; the already-cited Cloud Policy overview supplies the navigation. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the web search configuration once using applyOnce. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors mode | monitorMode | The monitor mode. The possible values are: monitorOnly, applyOnce, unknownFutureValue. | Fix: Keep the method and path. In the note and rendered table, replace 'Preview TCM: applyOnce, microsoft.copilot.allowwebsearch, value 0, 1 or 2' with 'Preview TCM: set mode to applyOnce; in baseline.resources, set resourceType to microsoft.copilot.allowwebsearch and properties.value to the string 0, 1 or 2'. The create reference documents mode; the already-cited https://learn.microsoft.com/graph/utcm-copilot-resources documents resourceType and properties.value. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

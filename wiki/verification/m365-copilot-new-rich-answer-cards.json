@@ -2,37 +2,31 @@
   "slug": "m365-copilot-new-rich-answer-cards",
   "roadmapId": 567008,
   "title": "Microsoft Copilot: new rich answer cards for weather, sports, finance, images, video, places and news",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-18",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-18",
-    "reasons": [
-      "1 blocking finding (claim 33)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 51,
-    "confirmed": 50,
+    "claims": 60,
+    "confirmed": 60,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 2
+    "minor": 0
   },
-  "summary": "The briefing says Microsoft has not explained the relationship between personal and work accounts, but Microsoft now documents that both can sign in to the Copilot app and that their experiences and protections remain separate. The roadmap facts match; the web search navigation and automation note need only small clarifications.",
+  "summary": "The briefing passes: its rollout facts match the roadmap, and Microsoft documentation supports the web-search control and preview automation. It correctly distinguishes these general controls from the still-undocumented default, separate switch and feature-specific licensing for the new answer cards.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "title; front matter: products; What's changing",
       "type": "record",
       "claim": "Microsoft plans new rich answer cards in Microsoft Copilot (Microsoft 365).",
       "status": "supported",
@@ -45,7 +39,7 @@
       "n": 2,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap describes the answer cards as model-driven.",
+      "claim": "The planned answer cards are model-driven.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Surface new model-driven, dynamically placed Answer Cards",
@@ -56,7 +50,7 @@
       "n": 3,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "The roadmap describes the answer cards as dynamically placed.",
+      "claim": "The roadmap describes dynamically placed answer cards.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Surface new model-driven, dynamically placed Answer Cards",
@@ -65,9 +59,9 @@
     },
     {
       "n": 4,
-      "where": "title; What's changing; rationale: risk",
+      "where": "title; What's changing; rationale: risk; rationale: impact",
       "type": "record",
-      "claim": "The seven topics are weather, sports, finance, images, video, places and news.",
+      "claim": "The seven answer-card topics are weather, sports, finance, images, video, places and news.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "across top 7 segments: weather, sports, finance, images, video, places and news",
@@ -76,9 +70,9 @@
     },
     {
       "n": 5,
-      "where": "What's changing; Risk assessment: Security & identity; Scope",
+      "where": "What's changing; Risk assessment: Security & identity; Scope; Governance guidance",
       "type": "record",
-      "claim": "The roadmap includes Entra users.",
+      "claim": "The roadmap names both Entra and MSA users.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "for Entra & MSA users across all surfaces.",
@@ -87,17 +81,6 @@
     },
     {
       "n": 6,
-      "where": "What's changing; Risk assessment: Security & identity; Scope",
-      "type": "record",
-      "claim": "The roadmap includes MSA users.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "for Entra & MSA users across all surfaces.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "summary; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap describes the cards as spanning all surfaces.",
@@ -108,10 +91,21 @@
       "fix": null
     },
     {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The listed platforms are Desktop, Mobile, Teams and Surface Devices, and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mobile\", \"Teams and Surface Devices\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 8,
       "where": "front matter: status; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap status is Rolling out.",
+      "claim": "The roadmap status remains Rolling out.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
@@ -122,7 +116,7 @@
       "n": 9,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The target is September CY2026, a month already past on the run date.",
+      "claim": "The roadmap target is September CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"September CY2026\"",
@@ -133,7 +127,7 @@
       "n": 10,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The record provides no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -147,7 +141,7 @@
       "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
       "severity": null,
       "fix": null
     },
@@ -158,34 +152,23 @@
       "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "The listed platforms are Desktop, Mobile, Teams and Surface Devices, and Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Desktop\", \"Mobile\", \"Teams and Surface Devices\", \"Web\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
       "where": "Scope",
       "type": "record",
       "claim": "The record lists no US Government cloud.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
       "claim": "The roadmap record was last modified on 10 September 2026.",
@@ -196,29 +179,18 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 15,
       "where": "What's changing",
-      "type": "absence",
-      "claim": "No Message Center post was supplied for this item.",
+      "type": "record",
+      "claim": "The target month has passed while the supplied record still shows Rolling out.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: supplied task, pre-check file and roadmap record for Message Center posts and act-by dates; none was supplied.",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"targetDate\": \"September CY2026\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "summary; What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn has no page specifically documenting roadmap item 567008.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '567008' 'answer'; Microsoft Copilot 567008 new rich answer cards weather sports finance policy default licensing. Read release notes and web search guidance; answer-card results identify 500865, not 567008.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
+      "n": 16,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
       "claim": "The roadmap does not identify the source of card content or the data a card reads.",
@@ -229,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 17,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap does not specify what a card contains beyond its topic.",
+      "claim": "The roadmap does not describe what an individual card contains.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Surface new model-driven, dynamically placed Answer Cards across top 7 segments: weather, sports, finance, images, video, places and news for Entra & MSA users across all surfaces.",
@@ -240,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 18,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap does not say whether users can dismiss a card.",
@@ -251,13 +223,35 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The release notes for 21 April 2026 describe Bing answer cards such as Weather and Stocks under separate roadmap item 500865.",
+      "n": 19,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes informational cards without describing actions taken on a user's behalf.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "## April 21, 2026\nRich Bing web answer cards in Copilot Chat\nMicrosoft 365 Copilot now displays rich, interactive Bing web answer cards-such as Weather and Stocks-directly in chat responses\nRoadmap ID: 500865",
+      "source": "roadmap record",
+      "quote": "Surface new model-driven, dynamically placed Answer Cards across top 7 segments: weather, sports, finance, images, video, places and news for Entra & MSA users across all surfaces.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "No Message Center post was supplied for this item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: supplied pre-check, roadmap record and writer output for Message Center posts and message_center_post evidence; none was supplied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "summary; What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn has no page specifically documenting roadmap item 567008.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"567008\"; \"new rich answer cards weather sports finance images video places news Copilot\". Read release-notes results, web-search guidance and Copilot settings documentation; the answer-card release note identifies 500865, not 567008.",
       "severity": null,
       "fix": null
     },
@@ -265,10 +259,10 @@
       "n": 22,
       "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not stated whether item 567008 uses the same Bing content source as item 500865.",
+      "claim": "Microsoft does not state that item 567008 uses the same Bing source as the earlier answer cards.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Copilot model-driven dynamically placed answer cards default rollout permissions data source; 567008 new rich answer cards. Read release notes and manage-public-web-access; neither identifies 567008's source.",
+      "quote": "Searched: \"new rich answer cards weather sports finance images video places news Copilot\"; \"Copilot rich Bing answer cards admin web search disable\". Read release-notes excerpts and manage-public-web-access; neither identifies the source for 567008.",
       "severity": null,
       "fix": null
     },
@@ -276,40 +270,62 @@
       "n": 23,
       "where": "front matter: defaultState; Why it matters; Open questions",
       "type": "default",
-      "claim": "The default state of answer cards and any requirement for an administrator to enable them are not stated.",
+      "claim": "The default state of the new answer cards is not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Copilot 567008 new rich answer cards weather sports finance policy default licensing; model-driven dynamically placed answer cards default rollout permissions data source. Read roadmap, release notes and web search guidance; no feature-specific default.",
+      "quote": "Searched: \"Copilot\" \"answer cards\" \"default\"; \"Microsoft Copilot new rich answer cards administrator role default rollout license price credit meter\". Read roadmap, release-note excerpts and Copilot settings guidance; no default for 567008 was stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "controls[1].ui; controls[1].api; Governance controls",
+      "where": "Why it matters",
       "type": "absence",
-      "claim": "A dedicated answer-card switch separate from web search is not documented in either the admin UI or API.",
+      "claim": "No source found says an administrator must act before these cards arrive.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Copilot rich answer cards disable admin setting Microsoft Graph policy; 'answer cards' 'Graph' 'Copilot'. Read web search guidance, Cloud Policy overview and TCM Copilot resources; no dedicated card switch or API found.",
+      "quote": "Searched: \"Microsoft Copilot new rich answer cards administrator role default rollout license price credit meter\". Read roadmap, release-note excerpts and configure-copilot-admin-center; no required enabling action for 567008 was documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "Scope",
+      "where": "controls[0].note; Why it matters; Governance controls; Open questions",
       "type": "absence",
-      "claim": "A role specifically responsible for configuring answer cards is not stated.",
+      "claim": "The documentation does not establish whether Allow web search in Copilot controls the new answer cards.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Copilot model-driven dynamically placed answer cards default rollout permissions data source; rich answer cards disable admin setting Microsoft Graph policy. Read requirements, Cloud Policy and TCM guidance; roles are for general controls, not a card setting.",
+      "quote": "Searched: \"Copilot\" \"answer cards\" \"policy\"; \"Copilot rich Bing answer cards admin web search disable\". Read manage-public-web-access, Copilot settings guidance and release-note excerpts; none links this policy to item 567008.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
+      "where": "controls[1].ui; controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "No separate UI switch or API for answer cards on their own is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot\" \"answer cards\" \"policy\"; \"Copilot\" \"answer cards\" \"Graph\"; \"Copilot rich Bing answer cards admin web search disable\". Read Copilot settings, Cloud Policy, web-search and TCM resource references; no separate answer-card setting found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "A role specifically responsible for configuring the answer-card feature is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Microsoft Copilot new rich answer cards administrator role default rollout license price credit meter\". Read requirements, configure-copilot-admin-center and TCM role guidance; these describe general administration, not a setting or role specific to 567008.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "front matter: licensing.model; Cost and licensing",
       "type": "licensing",
-      "claim": "The included licensing model refers to the entitlement of the Copilot experience the user already has.",
+      "claim": "The included licensing model refers to the entitlement of the Copilot experience the user already accesses, not a separately published answer-card licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "Microsoft Copilot license | Required for licensed Microsoft Copilot capabilities | Not required for eligible users",
@@ -317,7 +333,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 29,
       "where": "front matter: licensing.notes; Cost and licensing; Scope",
       "type": "licensing",
       "claim": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
@@ -328,7 +344,7 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 30,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "A Microsoft Copilot licence is required for licensed Microsoft Copilot capabilities.",
@@ -339,42 +355,31 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No licence specific to answer cards is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot 'answer cards' license pricing default administrator Graph; Microsoft Copilot 567008 new rich answer cards weather sports finance policy default licensing. Read requirements and service description; neither names a card-specific licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "A credit rate or other meter specific to answer cards is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot 'answer cards' license pricing default administrator Graph. Read requirements, service description and returned Billing rates and management excerpts; the latter meter Copilot Studio agents, not these answer cards.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 31,
-      "where": "Cost and licensing",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "The requirements page documents no charge specifically for answer cards.",
+      "claim": "No licence specific to these answer cards is published in the sources found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot 'answer cards' license pricing default administrator Graph. Opened Microsoft Copilot requirements and the service description; neither publishes an answer-card price. This checks an absence of published pricing, not a promise of free use.",
+      "quote": "Searched: \"Copilot\" \"answer cards\" \"license\"; \"Copilot rich answer cards licensing pricing meter admin setting disable\". Read Microsoft Copilot requirements, copilot-license-options and overview; none names a licence specific to these cards.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No separate answer-card charge, credit rate or meter is published in the sources found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot rich answer cards licensing pricing meter admin setting disable\"; \"Microsoft Copilot new rich answer cards administrator role default rollout license price credit meter\". Read requirements, license options, pay-as-you-go overview and meters; no answer-card price or meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Risk assessment: Security & identity; Scope",
-      "type": "availability",
+      "type": "licensing",
       "claim": "The Microsoft Copilot requirements page says users must have a work or school account in Microsoft Entra ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
@@ -383,18 +388,106 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "How the roadmap's reference to MSA users relates to tenant users is not explained.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat#ensure-users-can-access-microsoft-copilot-chat",
-      "quote": "Users can sign in to the Microsoft Copilot app with a work or school account or a personal Microsoft account. Chats, files, permissions, available experiences, and protections remain separate based on the account used to sign in.",
-      "severity": "blocker",
-      "fix": "Replace the final clause of the Security & identity bullet with: 'Microsoft documents that users can sign in to the Copilot app with either a work or school account or a personal Microsoft account; chats, files, permissions, available experiences and protections remain separate according to the account used.' Cite https://learn.microsoft.com/copilot/manage/manage-copilot-chat#ensure-users-can-access-microsoft-copilot-chat and remove the corresponding MSA open question. Keep the roadmap's Entra and MSA scope unchanged."
+      "n": 34,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Users can sign in to the Microsoft Copilot app with a work or school account or a personal Microsoft account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "Users can sign in to the Microsoft Copilot app with a work or school account or a personal Microsoft account.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 34,
+      "n": 35,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Chats remain separate according to the account used to sign in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "Chats, files, permissions, available experiences, and protections remain separate based on the account used to sign in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Files remain separate according to the account used to sign in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "Chats, files, permissions, available experiences, and protections remain separate based on the account used to sign in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Permissions remain separate according to the account used to sign in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "Chats, files, permissions, available experiences, and protections remain separate based on the account used to sign in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Available experiences remain separate according to the account used to sign in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "Chats, files, permissions, available experiences, and protections remain separate based on the account used to sign in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Protections remain separate according to the account used to sign in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "Chats, files, permissions, available experiences, and protections remain separate based on the account used to sign in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The release notes describe the earlier rich Bing web answer cards under 21 April 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "April 21, 2026\nUpdates released between April 7, 2026, April 21, 2026\nMicrosoft 365 Copilot chat\nRich Bing web answer cards in Copilot Chat",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The earlier Bing answer-card release note identifies the separate roadmap item 500865.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Rich Bing web answer cards in Copilot Chat ... Roadmap ID: 500865",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "That earlier release note describes Bing web answer cards such as Weather and Stocks in chat responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Microsoft 365 Copilot now displays rich, interactive Bing web answer cards-such as Weather and Stocks-directly in chat responses to help users quickly access relevant, real-time information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "When Copilot searches the web, it sends a generated search query to the Bing search service.",
@@ -405,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 44,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Copilot also sends the user's client IP address with a web search request to Bing.",
+      "claim": "Copilot also sends the user's client IP address with a web-search request.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
       "quote": "When Copilot sends a web search request to the Bing search service, it also sends the user's client IP address, which Bing uses to help localize results, such as nearby weather and events.",
@@ -416,7 +509,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 45,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The Data Protection Addendum does not apply to generated web search queries.",
@@ -427,87 +520,76 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap describes information cards and no actions taken on a user's behalf.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Surface new model-driven, dynamically placed Answer Cards across top 7 segments: weather, sports, finance, images, video, places and news for Entra & MSA users across all surfaces.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no new organisational data access specifically for item 567008.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Copilot model-driven dynamically placed answer cards default rollout permissions data source; Microsoft Copilot 567008 new rich answer cards weather sports finance policy default licensing. Read release notes, requirements and web search guidance; no such feature-specific statement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The web search policy is reached in the Microsoft 365 Apps admin center through Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Allow web search in Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Under Customization, select Policy Management. On the Policy configurations page, select Create. On the Choose the scope page ... On the Configure Settings page, select the policies that you want to include in the policy configuration.",
-      "severity": "minor",
-      "fix": "In controls[0].ui.path and the rendered table, add the omitted page heading: 'Customization > Policy Management > Policy configurations > policy configuration > Choose the scope > Configure Settings > Allow web search in Copilot'. Keep the setting's existing docs link; the already-cited Cloud Policy overview supplies the navigation."
-    },
-    {
-      "n": 40,
-      "where": "controls[0].governs; controls[0].note; Governance controls; rationale: risk",
+      "n": 46,
+      "where": "controls[0].note; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Allow web search in Copilot governs web search for Microsoft Copilot and Copilot Chat and can target users or groups across the tenant.",
+      "claim": "Allow web search in Copilot governs web search in both Microsoft Copilot and Microsoft Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
-      "quote": "This policy allows IT admins to either turn on or turn off web search for users or user groups across the tenant they manage ... This policy applies to both Microsoft Copilot and Microsoft Copilot Chat.",
+      "quote": "The primary way that IT admins can control access to web search is by using the Allow web search in Copilot policy ... This policy applies to both Microsoft Copilot and Microsoft Copilot Chat.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[0].note; Why it matters; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The documentation does not establish whether the web search policy controls these answer cards.",
+      "n": 47,
+      "where": "controls[0].scope; Governance guidance",
+      "type": "applicability",
+      "claim": "Administrators can target the web-search policy to users or user groups across their tenant.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot 'answer cards' 'policy' '567008'; Microsoft Copilot rich answer cards disable admin setting Microsoft Graph policy. Read manage-public-web-access and TCM allowwebsearch; neither identifies these cards as web-search-backed.",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "This policy allows IT admins to either turn on or turn off web search for users or user groups across the tenant they manage",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[0].api; controls[0].note; Governance controls table",
+      "n": 48,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Allow web search in Copilot is reached in the Microsoft 365 Apps admin center through Customization > Policy Management > Policy configurations > policy configuration > Choose the scope > Configure Settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Under Customization, select Policy Management. ... On the Policy configurations page ... On the Choose the scope page ... On the Configure Settings page, select the policies that you want to include in the policy configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply the web search configuration once using applyOnce.",
+      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply the web-search baseline using applyOnce and the documented resource value.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors\nmode | monitorMode | The monitor mode. The possible values are: monitorOnly, applyOnce, unknownFutureValue.",
-      "severity": "minor",
-      "fix": "Keep the method and path. In the note and rendered table, replace 'Preview TCM: applyOnce, microsoft.copilot.allowwebsearch, value 0, 1 or 2' with 'Preview TCM: set mode to applyOnce; in baseline.resources, set resourceType to microsoft.copilot.allowwebsearch and properties.value to the string 0, 1 or 2'. The create reference documents mode; the already-cited https://learn.microsoft.com/graph/utcm-copilot-resources documents resourceType and properties.value."
-    },
-    {
-      "n": 43,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The TCM Copilot resources are in preview and use Microsoft Graph beta.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "This article lists the Copilot resource types supported in preview for monitoring and snapshots through the Tenant Configuration Management (TCM) APIs in Microsoft Graph beta.",
+      "quote": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 50,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The Tenant Configuration Management resources used here are documented as preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "Supported Copilot resources for Tenant Configuration Management (preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The configuration-monitor operation supports applyOnce to apply a desired-state baseline once.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
       "where": "controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "The TCM resource type for this web search setting is microsoft.copilot.allowwebsearch.",
+      "claim": "The web-search resource type is microsoft.copilot.allowwebsearch.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "\"resourceType\": \"microsoft.copilot.allowwebsearch\"",
@@ -515,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 53,
       "where": "controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "The web search resource accepts value 0, 1 or 2.",
+      "claim": "The web-search resource has a value property accepting 0, 1 or 2.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "value | Write | String | Controls web search. 0 enables it in Microsoft 365 Copilot and Microsoft 365 Copilot Chat. 1 disables it in both. 2 disables it in Microsoft 365 Copilot Work mode while enabling it in Microsoft 365 Copilot Web mode and Microsoft 365 Copilot Chat.",
@@ -526,7 +608,7 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 54,
       "where": "Governance controls",
       "type": "applicability",
       "claim": "TCM supports these Copilot settings only in tenant-level policies in the Microsoft 365 Apps admin center.",
@@ -537,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 55,
       "where": "controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "A group-level policy configuring the target setting causes TCM monitoring, snapshots, remediation and applyOnce to fail for that resource.",
+      "claim": "If the target setting is configured in a group-level policy, TCM monitoring, snapshots, remediation and applyOnce fail for that resource.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "Before using TCM, ensure that the target setting isn't configured in any group-level policy in that admin center. If it is, monitoring, snapshots, remediation, and applyOnce fail for that resource.",
@@ -548,7 +630,7 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 56,
       "where": "controls[0].note; Governance controls",
       "type": "role",
       "claim": "AI Administrator is the least-privileged signed-in user role for remediation and applyOnce of these Copilot resources.",
@@ -559,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 57,
       "where": "Governance guidance: Before rollout",
       "type": "default",
-      "claim": "For the listed commercial scope, unconfigured Allow web search in Copilot leaves web search available unless Allow the use of additional optional connected experiences in Office is Disabled.",
+      "claim": "For the listed commercial cloud, unconfigured Allow web search in Copilot leaves web search available unless Allow the use of additional optional connected experiences in Office is Disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
       "quote": "If the IT admin doesn't configure the Allow web search in Copilot policy, web search will be available to users in both Microsoft Copilot and Microsoft Copilot Chat, unless the IT admin has set the Allow the use of additional optional connected experiences in Office policy to Disabled.",
@@ -570,32 +652,43 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 58,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "A user-level Web content toggle exists for web search.",
+      "claim": "A user-level Web content toggle exists.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
-      "quote": "The Web content toggle gives users control over whether Microsoft Copilot includes real-time web content in responses and is now available to both Microsoft Copilot and Microsoft Copilot Chat users.",
+      "quote": "Admin controls and a user-level Web content toggle are available for eligible Microsoft Copilot and Microsoft Copilot Chat users.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 59,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "If an administrator turns web search off, the Web content toggle is turned off and dimmed.",
+      "claim": "When an administrator turns off web search, the Web content toggle is turned off and appears dimmed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
       "quote": "If the IT admin turns off web search, the Web content toggle is turned off and appears dimmed. Users can't turn on the toggle to use web search.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 60,
+      "where": "rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no new organisational data access specific to these answer cards.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"567008\"; \"new rich answer cards weather sports finance images video places news Copilot\". Read release-note excerpts, web-search data handling and Copilot requirements; no new organisational data access specific to 567008 was described.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-18T17:43:17.631Z",
+    "at": "2026-12-18T18:47:46.611Z",
     "summary": {
-      "links": 7,
+      "links": 9,
       "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 1,
@@ -625,6 +718,11 @@
         "status": 200
       },
       {
+        "url": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+        "ok": true,
+        "status": 200
+      },
+      {
         "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
         "ok": true,
         "status": 200
@@ -636,6 +734,11 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat#ensure-users-can-access-microsoft-copilot-chat",
         "ok": true,
         "status": 200
       }
@@ -650,6 +753,7 @@
         "segments": [
           "Customization",
           "Policy Management",
+          "Policy configurations",
           "policy configuration",
           "Choose the scope",
           "Configure Settings",
@@ -658,6 +762,7 @@
         "missing": [
           "Customization",
           "Policy Management",
+          "Policy configurations",
           "policy configuration",
           "Choose the scope",
           "Configure Settings"
@@ -697,6 +802,12 @@
     {
       "date": "2026-12-03",
       "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-18",
+      "status": "held",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

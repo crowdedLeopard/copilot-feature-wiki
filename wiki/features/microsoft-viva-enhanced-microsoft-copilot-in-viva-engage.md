@@ -117,15 +117,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -242,12 +244,12 @@ cost: Variable. The Copilot pane requires a Microsoft Copilot licence; Cowork ta
 impact: Medium. Licensed Copilot users who open Viva Engage on the web or desktop see the Copilot pane change; users without a Copilot licence and admins configuring Engage are not affected.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; controls[1].api; Why it matters; Governance controls; Open questions / absence: There is no separately documented Engage-specific admin UI or API switch for the enhanced Copilot pane. | Found: Searched: Viva Engage enhanced Microsoft Copilot disable separate setting Microsoft Graph PowerShell feature access management AI summarization. Opened enhanced setup, Engage setup and feature-access-management. Setup says no separate setting; VFAM links AI Summarization to the setup page. | Fix: Keep the null row and add: 'The feature-access-management table still lists Engage AI Summarization and links to this setup page, although the enhanced Copilot setup page says there is no separate Engage setting.' Cite https://learn.microsoft.com/viva/feature-access-management.
+- [supported, minor] controls[1].ui; controls[1].api; Why it matters; Governance controls; Open questions / absence: There is no separately documented Engage-specific admin UI or API switch for the enhanced Copilot pane. | Found: Searched: Viva Engage enhanced Microsoft Copilot disable separate setting Microsoft Graph PowerShell feature access management AI summarization. Opened enhanced setup, Engage setup, feature-access-management and engage-ai-summarization; no separate enhanced-pane control found. | Fix: Keep the null row and add: 'The feature-access-management table still lists Engage AI Summarization and links to this setup page, although the enhanced Copilot setup page says there is no separate Engage setting.' Cite https://learn.microsoft.com/viva/feature-access-management.
+- [supported, minor] Cost and licensing: Licence / licensing: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education subscription plans. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. | Fix: Keep the sentence and add: 'You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. The Copilot experiences available to each user depend on the Microsoft 365 apps and services license. Make sure users have licenses for the Microsoft 365 apps and services where they plan to use Copilot.' | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
 - [supported, minor] controls[2].note; Governance guidance: At rollout; Governance controls / applicability: Block on the plugin's Users tab prevents tenant users from accessing the Cowork plugin. | Found: Select Block: No users in your tenant can access the plugin. ... Blocking takes effect for new conversations. Conversations already in progress that use the plugin continue until they end. | Fix: Add to controls[2].note and the At rollout blocking advice: 'Blocking takes effect for new conversations. Conversations already in progress that use the plugin continue until they end.' | Source: https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins
-- [supported, minor] Cost and licensing: Licence / licensing: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education subscriptions. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. | Fix: Keep the sentence and add: 'You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. The Copilot experiences available to each user depend on the Microsoft 365 apps and services license. Make sure users have licenses for the Microsoft 365 apps and services where they plan to use Copilot.' | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
 - [supported, minor] Governance guidance: Before rollout, licence-holder checklist / admin-path: Billing > Licenses is where administrators review Copilot licence holders. | Found: In the admin center, go to the Billing > Licenses page. ... Select a product. ... If a license is assigned to a group, the group name appears in the list instead of individual users. | Fix: Expand the checklist route to 'Billing > Licenses > product'. Add: 'For group-based assignments, view the assigned group's members under Teams & groups > Active teams & groups.' | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
 - [supported, minor] Governance guidance: Before rollout and At rollout; Risk assessment: Autonomy & actions / admin-path: Agents > Tools is where administrators govern Engage Cowork plugin availability, restriction and blocking. | Found: select Agents > Tools. ... Find the plugin you want to manage and go to the Users tab. ... Available to specific users or groups ... Select Block | Fix: Expand the abbreviated governance and risk-section routes to 'Agents > Tools > plugin > Users > Available to specific users or groups' for restriction and 'Agents > Tools > plugin > Users > Block' for blocking. | Source: https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins
 -->

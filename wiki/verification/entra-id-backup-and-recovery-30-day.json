@@ -3,7 +3,7 @@
   "roadmapId": 567885,
   "title": "Microsoft Entra ID: extended 30-day backup and recovery through Microsoft 365 Backup",
   "status": "verified-with-gaps",
-  "date": "2026-11-28",
+  "date": "2026-12-18",
   "version": 7,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 102,
-    "confirmed": 101,
+    "claims": 111,
+    "confirmed": 110,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 1,
     "minor": 2
   },
-  "summary": "The briefing passes: the documented default, licensing, price, recovery controls and roadmap target are supported. The assertion that every Microsoft 365 permission depends on identity remains unconfirmed; the billing path stops early, and the synced-object limitation needs to acknowledge differing Microsoft documentation.",
+  "summary": "The administrator controls, opt-in default, licensing and prices are supported by Microsoft's documentation, including the updated Backup overview. One broad statement about permissions remains unconfirmed; minor corrections would complete the billing path and acknowledge conflicting guidance about synchronized objects.",
   "claims": [
     {
       "n": 1,
@@ -42,7 +42,7 @@
       "claim": "December CY2026 is the roadmap target, not a confirmed availability date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"December CY2026\"",
+      "quote": "\"status\": \"In development\", \"targetDate\": \"December CY2026\"",
       "severity": null,
       "fix": null
     },
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed on the roadmap.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed on the roadmap item.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -94,7 +94,7 @@
       "n": 7,
       "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap lists Microsoft 365, Microsoft 365 admin center and Microsoft Entra.",
+      "claim": "The roadmap products are Microsoft 365, Microsoft 365 admin center and Microsoft Entra.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft 365\", \"Microsoft 365 admin center\", \"Microsoft Entra\"]",
@@ -103,20 +103,9 @@
     },
     {
       "n": 8,
-      "where": "front matter: roadmapModified",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-09-01T22:59:38.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-09-01T22:59:38\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "title; What's changing",
-      "type": "record",
-      "claim": "The item describes point-in-time recovery of tenant Entra objects to a rolling historical 30-day point.",
+      "claim": "The roadmap describes point-in-time recovery of tenant Entra objects to a last known good state within a rolling 30-day history.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This capability allows customers and ISV apps to do a point in time restore of Entra objects to a last known good state to a rolling historical 30-day point.",
@@ -124,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing",
+      "n": 9,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
       "type": "record",
-      "claim": "The planned customer surface is the Microsoft 365 Backup native app in the Microsoft 365 admin center.",
+      "claim": "The roadmap identifies the Microsoft 365 Backup native app in the Microsoft 365 admin center as a customer experience.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "some user recovery actions will be possible via the M365 Backup native app UX in the M365 Admin center.",
@@ -135,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 10,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
       "type": "record",
-      "claim": "The roadmap plans Entra backup and recovery through Microsoft 365 Backup Storage platform APIs for ISV apps.",
+      "claim": "The roadmap describes ISV apps providing recovery through Microsoft 365 Backup Storage platform APIs.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enable extended 30-day backup and recovery for a tenant's Entra objects via the Microsoft 365 Backup native app or M365 Backup Storage platform APIs.",
@@ -146,8 +135,8 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "n": 11,
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
       "claim": "The roadmap says advanced recovery features are currently limited to the Entra admin portal.",
       "status": "supported",
@@ -157,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "What's changing; Risk assessment: Change & support; Open questions",
       "type": "record",
-      "claim": "The roadmap plans some user recovery actions in the Microsoft 365 Backup native app.",
+      "claim": "The roadmap says some user recovery actions will be possible in the Microsoft 365 Backup native app.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "some user recovery actions will be possible via the M365 Backup native app UX in the M365 Admin center.",
@@ -168,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says existing seven-day recovery with P1 and P2 is already generally available.",
+      "claim": "The roadmap says the existing seven-day recovery with P1 and P2 is already generally available.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "the existing 7-day recovery that comes with a customer's P1 & P2 licenses is already generally available",
@@ -179,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "What's changing",
       "type": "record",
-      "claim": "Existing seven-day recovery is independent of this roadmap item.",
+      "claim": "The roadmap says the existing seven-day recovery is independent of this item.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "the existing 7-day recovery that comes with a customer's P1 & P2 licenses is already generally available and is independent of this roadmap item.",
@@ -190,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "summary; What's changing; controls[0].note; Cost and licensing",
+      "n": 15,
+      "where": "summary; What's changing; Cost and licensing; Open questions",
       "type": "availability",
-      "claim": "Microsoft Learn documents Entra Backup and Recovery Premium in preview.",
+      "claim": "Microsoft Learn documents Microsoft Entra Backup and Recovery Premium as a preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-overview",
       "quote": "Microsoft Entra Backup and Recovery Premium is in public preview.",
@@ -201,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing",
+      "n": 16,
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Premium is an optional plan.",
+      "claim": "Premium is optional.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/backup/overview",
       "quote": "Premium (preview): An optional, consumption-based plan that retains up to 30 days of backup history.",
@@ -212,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "summary; What's changing",
+      "n": 17,
+      "where": "summary; What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Premium retains up to 30 days of backups.",
+      "claim": "Premium retains up to 30 days of backup history.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/backup/backup-recovery-plans",
       "quote": "Up to 30 days of daily backups.",
@@ -223,65 +212,21 @@
       "fix": null
     },
     {
+      "n": 18,
+      "where": "summary; What's changing; front matter: licensing",
+      "type": "behaviour",
+      "claim": "Standard retains up to seven days of backup history.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/backup/overview",
+      "quote": "The Standard plan takes backups of supported objects automatically, once a day, and retains up to seven days of backup history.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 19,
-      "where": "front matter: defaultState; summary; Why it matters; controls[0].note; rationale: risk",
-      "type": "default",
-      "claim": "Premium is off by default and requires administrator enablement, so admin-opt-in describes its default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/backup/backup-recovery-plans",
-      "quote": "The Premium plan is in preview and must be turned on in the Microsoft 365 admin center. ... Off by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: licensing.model; What's changing; Cost and licensing",
-      "type": "licensing",
-      "claim": "Premium uses consumption billing through Microsoft 365 Backup.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/backup/backup-recovery-plans",
-      "quote": "Consumption-based billing at $0.025 USD per protected object per month.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: licensing.notes; Cost and licensing; controls[1].note",
-      "type": "licensing",
-      "claim": "Premium requires at least one SharePoint license or a license that includes SharePoint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/backup/overview",
-      "quote": "To use the Premium plan, the tenant has at least one SharePoint license or a license that includes SharePoint.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Entra ID P1 or P2 licenses are not required for Premium.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/backup/overview",
-      "quote": "Microsoft Entra ID P1 or P2 licenses aren't required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance; controls[1].note",
-      "type": "licensing",
-      "claim": "The Standard plan is included with and requires Microsoft Entra ID P1 or P2.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/backup/overview",
-      "quote": "To use the Standard plan, the tenant has Microsoft Entra ID P1 or P2 licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Standard backups of supported objects are automatic and taken once per day.",
+      "claim": "Standard backups of supported objects are taken automatically once a day.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/backup/overview",
       "quote": "The Standard plan takes backups of supported objects automatically, once a day",
@@ -289,18 +234,7 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "summary; What's changing; Cost and licensing; Open questions",
-      "type": "behaviour",
-      "claim": "The Entra overview gives Standard up to seven days of backup history.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/backup/overview",
-      "quote": "retains up to seven days of backup history.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Administrators can view available backups.",
@@ -311,21 +245,21 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 21,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "A difference report compares a backup with the current tenant state.",
+      "claim": "Difference reports compare a backup with the current tenant state.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/backup/overview",
-      "quote": "Before recovering objects to a previous state, compare the current state of your tenant with a backup and review changed attributes and links.",
+      "source": "https://learn.microsoft.com/entra/backup/backup-difference-report-recovery-model",
+      "quote": "Create a difference report to compare the current state of your tenant with a selected backup.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Administrators can recover supported objects.",
+      "claim": "Administrators can recover supported directory objects.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/backup/overview",
       "quote": "Recover objects: Recover all supported objects, selected object types, or specific object IDs.",
@@ -333,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Administrators can review recovery history.",
@@ -344,13 +278,79 @@
       "fix": null
     },
     {
+      "n": 24,
+      "where": "What's changing; Scope: Objects",
+      "type": "behaviour",
+      "claim": "Users are supported objects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/backup/scope-supported-objects-limitations",
+      "quote": "Recovery for user objects supports these properties:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Scope: Objects",
+      "type": "behaviour",
+      "claim": "Groups are supported objects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/backup/scope-supported-objects-limitations",
+      "quote": "Recovery for group objects supports these properties:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Scope: Objects",
+      "type": "behaviour",
+      "claim": "Applications are supported objects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/backup/scope-supported-objects-limitations",
+      "quote": "Recovery for application objects supports these properties:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Scope: Objects",
+      "type": "behaviour",
+      "claim": "Service principals are supported objects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/backup/scope-supported-objects-limitations",
+      "quote": "Recovery for service principal objects supports these properties:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Conditional Access policies are supported objects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/backup/scope-supported-objects-limitations",
+      "quote": "All properties of conditional access policies are in scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Named locations are supported objects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/backup/scope-supported-objects-limitations",
+      "quote": "All properties of named location policies are in scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 30,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Supported objects include users.",
+      "claim": "Selected authentication method policies are supported.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/backup/overview",
-      "quote": "Supported objects include users, groups, apps, service principals",
+      "source": "https://learn.microsoft.com/entra/backup/scope-supported-objects-limitations",
+      "quote": "Recovery supports these authentication method policies:",
       "severity": null,
       "fix": null
     },
@@ -358,10 +358,10 @@
       "n": 31,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Supported objects include groups.",
+      "claim": "Selected authorization policy properties are supported.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/backup/overview",
-      "quote": "Supported objects include users, groups, apps, service principals",
+      "source": "https://learn.microsoft.com/entra/backup/scope-supported-objects-limitations",
+      "quote": "Recovery for authorization policy objects supports these properties:",
       "severity": null,
       "fix": null
     },
@@ -369,84 +369,18 @@
       "n": 32,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Supported objects include apps.",
+      "claim": "Agent ID is covered through its underlying user and service principal objects.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/backup/overview",
-      "quote": "Supported objects include users, groups, apps, service principals",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-view-edit-policies",
+      "quote": "The solution also supports Agent ID because it consists of user and service principal objects with distinct types and characteristics.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Supported objects include service principals.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/backup/overview",
-      "quote": "Supported objects include users, groups, apps, service principals",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Supported objects include Conditional Access policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/backup/overview",
-      "quote": "Conditional Access policies, named locations, authentication method policy, authentication strength policies, and authorization policy (selected properties).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Supported objects include named locations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/backup/overview",
-      "quote": "Conditional Access policies, named locations, authentication method policy, authentication strength policies, and authorization policy (selected properties).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Supported authentication method policy properties are included.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/backup/scope-supported-objects-limitations",
-      "quote": "Recovery supports these authentication method policies: ... Email one-time password (OTP) ... FIDO2 passkey ... Authenticator app",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Selected authorization policy properties are supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/backup/scope-supported-objects-limitations",
-      "quote": "Recovery for authorization policy objects supports these properties: ... blockMsolPowerShell ... guestUserRoleId",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Agent ID is covered through underlying user and service principal objects.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/backup/scope-supported-objects-limitations",
-      "quote": "An agent's user account is a user object. An agent identity blueprint is an application object. Agent identities and agent identity blueprint principals are service principal objects.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "The Graph backup overview states five days, unlike the Entra overview's seven days.",
+      "claim": "The Microsoft Graph backup overview says five days of Entra backup history, unlike the Entra overview's seven.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/tenants-backup-recovery-overview?view=graph-rest-1.0",
       "quote": "Microsoft Entra automatically creates one backup snapshot per day and retains up to five days of history.",
@@ -454,18 +388,18 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 34,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Thirty-day soft-deletion retention is distinct from backup-history retention.",
+      "claim": "The soft-deletion retention window is distinct from the backup-history window.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/backup/overview",
-      "quote": "Soft-deleted users, Microsoft 365 Groups, cloud security groups, application registrations, and service principals can be restored for 30 days. ... Backup and Recovery restores supported properties and links from retained backups and complements soft-delete recovery.",
+      "quote": "Soft-deleted users, Microsoft 365 Groups, cloud security groups, application registrations, and service principals can be restored for 30 days.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 35,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Soft-deleted users can be restored for 30 days.",
@@ -476,29 +410,29 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 36,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Soft-deleted Microsoft 365 Groups can be restored for 30 days.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/backup/overview",
-      "quote": "Soft-deleted users, Microsoft 365 Groups, cloud security groups, application registrations, and service principals can be restored for 30 days.",
+      "source": "https://learn.microsoft.com/entra/identity/users/groups-restore-deleted",
+      "quote": "When you delete a Microsoft 365 group or cloud security group in Microsoft Entra ID, the deleted group is retained but not visible for 30 days from the deletion date.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 37,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Soft-deleted cloud security groups can be restored for 30 days, subject to the stated preview exclusions.",
+      "claim": "Soft-deleted cloud security groups can be restored for 30 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/users/groups-restore-deleted",
-      "quote": "the deleted group is retained but not visible for 30 days from the deletion date.",
+      "quote": "When you delete a Microsoft 365 group or cloud security group in Microsoft Entra ID, the deleted group is retained but not visible for 30 days from the deletion date.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 38,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Soft-deleted application registrations can be restored for 30 days.",
@@ -509,7 +443,7 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 39,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Soft-deleted service principals can be restored for 30 days.",
@@ -520,7 +454,7 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 40,
       "where": "What's changing",
       "type": "availability",
       "claim": "Soft delete and restore for cloud security groups is in preview.",
@@ -531,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 41,
       "where": "What's changing",
       "type": "availability",
-      "claim": "Cloud security group soft delete and restore is available only in public clouds.",
+      "claim": "Soft delete and restore for cloud security groups is available only in public clouds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/users/groups-restore-deleted",
       "quote": "Soft delete and restore for cloud security groups is in preview and available only in public clouds.",
@@ -542,7 +476,7 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 42,
       "where": "What's changing",
       "type": "availability",
       "claim": "Security-group soft delete is unsupported for EDU tenants using OneDrive for Business storage.",
@@ -553,41 +487,41 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 43,
       "where": "What's changing",
       "type": "availability",
       "claim": "Security-group soft delete is unsupported for audience targeting with classic web parts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/users/groups-restore-deleted",
-      "quote": "Audience targeting with classic web parts (all tenancies)",
+      "quote": "Soft delete for security groups isn't supported in the following scenarios: ... Audience targeting with classic web parts (all tenancies)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 44,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Every other Microsoft 365 permission depends on identity.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Microsoft Entra Microsoft 365 every permission identity access authorization. Read Entra data-residency and search passages from Graph identity-network-access overview, What is Microsoft Entra and Manage access to an application; none states this universal dependency.",
+      "quote": "Searched: Microsoft Entra Microsoft 365 every permission identity access authorization. Read Entra data residency and Learn excerpts for Manage access to an application, What is Microsoft Entra, and Graph identity-network-access overview; none states this universal dependency.",
       "severity": "major",
-      "fix": "Remove 'Identity is the layer that every other Microsoft 365 permission depends on, and' and capitalise 'Soft delete' in the first sentence of Why it matters."
+      "fix": "Remove 'Identity is the layer that every other Microsoft 365 permission depends on, and' and capitalize 'Soft delete' at the start of the remaining sentence."
     },
     {
-      "n": 51,
+      "n": 45,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Soft delete does not roll back incorrect attribute changes to an object that still exists.",
+      "claim": "Soft deletion alone does not roll back incorrect changes to objects that still exist.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/backup/soft-deletion",
-      "quote": "When an object that supports soft deletion is deleted, Microsoft Entra doesn't immediately remove it from the directory. Instead, it transitions into a soft-deleted state",
+      "quote": "When combined with soft deletion, Microsoft Entra Backup and Recovery enables organizations to recover from unintended or malicious attribute changes and deletions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Why it matters; controls[0].note",
+      "n": 46,
+      "where": "Why it matters; controls[0].note; Governance controls",
       "type": "behaviour",
       "claim": "Premium's backup recovery window is fixed at 30 days.",
       "status": "supported",
@@ -597,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 47,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Premium history accumulates with daily backups rather than appearing immediately at enablement.",
+      "claim": "Premium history accumulates after daily backups rather than providing 30 days immediately on enablement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-overview",
       "quote": "Premium backup history accumulates after each daily backup cycle; enabling Premium doesn't immediately provide 30 days of history.",
@@ -608,8 +542,8 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Why it matters; Scope",
+      "n": 48,
+      "where": "Why it matters; Scope: Objects",
       "type": "behaviour",
       "claim": "Premium supports the same object types as Standard.",
       "status": "supported",
@@ -619,21 +553,21 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Why it matters; Scope; Governance guidance",
+      "n": 49,
+      "where": "Why it matters; Scope: Objects",
       "type": "behaviour",
-      "claim": "Premium and Standard support recovery of all supported objects, selected object types or specific object IDs.",
+      "claim": "Premium supports the same recovery scope as Standard.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/backup/backup-recovery-plans",
-      "quote": "Recover all supported objects, selected object types, or specific object IDs. ... The same recovery scope as the Standard plan.",
+      "quote": "The same recovery scope as the Standard plan.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Why it matters; Scope; Risk assessment: Data exposure",
+      "n": 50,
+      "where": "Why it matters; Scope: Objects",
       "type": "behaviour",
-      "claim": "Recovery is limited to supported properties listed in the supported-objects article.",
+      "claim": "Recovery is limited to the supported properties in Microsoft's supported-objects article.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/backup/scope-supported-objects-limitations",
       "quote": "Recovery applies only to supported properties listed in this article and doesn't imply full object rollback.",
@@ -641,7 +575,40 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 51,
+      "where": "front matter: defaultState; summary; Why it matters; controls[0].note; rationale: risk",
+      "type": "default",
+      "claim": "Premium is off by default and requires administrator enablement, so admin-opt-in is the correct default state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/backup/backup-recovery-plans",
+      "quote": "The Premium plan is in preview and must be turned on in the Microsoft 365 admin center. ... Off by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "If Premium is not enabled, existing Standard recovery continues for licensed tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/backup/backup-recovery-plans",
+      "quote": "Available automatically for tenants with Microsoft Entra ID P1 or P2 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Backups contain supported directory objects and properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/backup/scope-supported-objects-limitations",
+      "quote": "Only the supported properties listed for each object type are included in backup, difference reports, and recovery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Existing backup data stays in the same geo-location as the Entra tenant.",
@@ -652,32 +619,32 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 55,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Entra Backup and Recovery snapshots are stored in Microsoft-managed Azure storage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/fundamentals/data-residency",
-      "quote": "snapshots of certain directory data at regular intervals, which are stored in Microsoft-managed Azure storage",
+      "quote": "Microsoft automatically takes snapshots of certain directory data at regular intervals, which are stored in Microsoft-managed Azure storage",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
+      "n": 56,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Snapshot storage is replicated to multiple datacenters in the same region as the tenant.",
+      "claim": "The residency documentation referenced for Entra Premium says snapshots replicate to multiple datacenters in the same region as the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/fundamentals/data-residency",
-      "quote": "replicated to multiple datacenters in the same region as the tenant.",
+      "quote": "stored in Microsoft-managed Azure storage and replicated to multiple datacenters in the same region as the tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 57,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Restoring a soft-deleted user reinstates attributes.",
+      "claim": "Restoring a soft-deleted user reinstates their attributes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/backup/recover-user-secrets",
       "quote": "If the user was soft-deleted, restoring them reinstates their attributes, group memberships, licenses, and assignments.",
@@ -685,7 +652,7 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 58,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Restoring a soft-deleted user reinstates group memberships.",
@@ -696,7 +663,7 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 59,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Restoring a soft-deleted user reinstates licenses.",
@@ -707,7 +674,7 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 60,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Restoring a soft-deleted user reinstates assignments.",
@@ -718,7 +685,7 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 61,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Service principal recovery restores OAuth2 permission grants where the recovered service principal is the target object.",
@@ -729,7 +696,7 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 62,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Service principal recovery restores app role assignments where the recovered service principal is the target object.",
@@ -740,10 +707,10 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Risk assessment: Security & identity; Scope",
+      "n": 63,
+      "where": "Risk assessment: Security & identity; Scope: Roles",
       "type": "role",
-      "claim": "Recovering objects requires the Microsoft Entra Backup Administrator role.",
+      "claim": "Recovering objects requires Microsoft Entra Backup Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/backup/recover-objects",
       "quote": "To recover objects, you need the Microsoft Entra Backup Administrator role.",
@@ -751,10 +718,10 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 64,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Global Administrator includes Microsoft Entra Backup Administrator permissions.",
+      "claim": "Global Administrator includes all Microsoft Entra Backup Administrator permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/backup/overview",
       "quote": "All the permissions of Microsoft Entra Backup Administrator are included in the Global Administrator role.",
@@ -762,8 +729,8 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Risk assessment: Security & identity; Scope",
+      "n": 65,
+      "where": "Risk assessment: Security & identity; Scope: Roles",
       "type": "role",
       "claim": "The Microsoft 365 Backup role table lists Global Administrator and Microsoft Entra Backup Administrator for Entra.",
       "status": "supported",
@@ -773,10 +740,10 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Risk assessment: Security & identity; Scope",
+      "n": 66,
+      "where": "Risk assessment: Security & identity; Scope: Roles",
       "type": "role",
-      "claim": "Microsoft Entra Backup Administrator is the least-privileged role for enabling Premium.",
+      "claim": "Microsoft Entra Backup Administrator is the least-privileged role that can enable Premium.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/backup/overview",
       "quote": "Microsoft Entra Backup Administrator is the least-privileged role that can turn on Premium for your tenant.",
@@ -784,21 +751,21 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 67,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Recovery soft-deletes in-scope objects added since the backup.",
+      "claim": "Recovery soft-deletes in-scope objects added after the selected backup.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/backup/backup-difference-report-recovery-model",
-      "quote": "| Object was added | Backup and Recovery soft-deletes the object |",
+      "source": "https://learn.microsoft.com/entra/backup/soft-deletion",
+      "quote": "During recovery, Backup and Recovery soft deletes new objects added after the selected backup.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
+      "n": 68,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Recovery updates changed objects to supported backup values.",
+      "claim": "Recovery reverts supported updated objects to their backup values.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/backup/backup-difference-report-recovery-model",
       "quote": "| Object was updated | Backup and Recovery updates the object to the backup value |",
@@ -806,18 +773,40 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Risk assessment: Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "Permissions for the roadmap's ISV Entra recovery through Backup Storage platform APIs are not yet published.",
+      "n": 69,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Recovery can be scoped by object type.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Entra Premium Backup Storage ISV app permissions restore. Read backupRestoreRoot and tenants-backup-recovery overview, recoveryJobs reference and search results; they document existing APIs, not the roadmap's Entra Backup Storage ISV recovery integration.",
+      "source": "https://learn.microsoft.com/entra/backup/backup-difference-report-recovery-model",
+      "quote": "By object type: Recover only objects of a certain type, such as users, groups, applications, service principals, or Conditional Access policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
+      "n": 70,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Recovery can be scoped by object ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/backup/backup-difference-report-recovery-model",
+      "quote": "By object ID: Supply the object type and object ID to recover a specific object.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Permissions for the roadmap's ISV Entra restore through Backup Storage platform APIs are not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Entra Backup Storage permissions. Opened Backup overview, backupRestoreRoot, Graph backup overview and Entra recovery API overview. Entra directory/recovery permissions are documented; no Entra restore operation or permissions under Backup Storage were found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Hard-deleted objects cannot be recovered.",
@@ -828,7 +817,7 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 73,
       "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "Changes to on-premises synced objects, except group memberships, are excluded from recovery.",
@@ -836,10 +825,10 @@
       "source": "https://learn.microsoft.com/entra/backup/scope-supported-objects-limitations",
       "quote": "Any changes made to on-premises synced objects (except group memberships) appear in difference reports, but are automatically excluded from recovery.",
       "severity": "minor",
-      "fix": "After this limitation, add: 'The recovery-model article instead says on-premises synchronized objects cannot be recovered, without stating the group-membership exception.' Cite https://learn.microsoft.com/entra/backup/backup-difference-report-recovery-model."
+      "fix": "After this limitation add: 'The recovery-model article instead says on-premises synchronized objects cannot be recovered, without stating the group-membership exception.' Cite https://learn.microsoft.com/entra/backup/backup-difference-report-recovery-model."
     },
     {
-      "n": 75,
+      "n": 74,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Manager changes are outside recovery scope.",
@@ -850,7 +839,7 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 75,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Sponsor changes are outside recovery scope.",
@@ -861,7 +850,7 @@
       "fix": null
     },
     {
-      "n": 77,
+      "n": 76,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Group ownership changes are outside recovery scope.",
@@ -872,7 +861,7 @@
       "fix": null
     },
     {
-      "n": 78,
+      "n": 77,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Only one job can run at a time.",
@@ -883,8 +872,52 @@
       "fix": null
     },
     {
+      "n": 78,
+      "where": "front matter: licensing; Cost and licensing; Scope; controls[1].note; Governance controls",
+      "type": "licensing",
+      "claim": "Standard is included with, and requires, Microsoft Entra ID P1 or P2 licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/backup/backup-recovery-plans",
+      "quote": "Included with Microsoft Entra ID P1 and P2 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 79,
-      "where": "Cost and licensing; summary; rationale: cost",
+      "where": "front matter: licensing; Cost and licensing; controls[1].note",
+      "type": "licensing",
+      "claim": "Premium requires at least one SharePoint license or a license that includes SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/backup/backup-recovery-plans",
+      "quote": "The tenant must have at least one SharePoint license or a license that includes SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "front matter: licensing; Cost and licensing",
+      "type": "licensing",
+      "claim": "Premium does not require Microsoft Entra ID P1 or P2 licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/backup/backup-recovery-plans",
+      "quote": "Microsoft Entra ID P1 and P2 licenses aren't required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "front matter: licensing.model and cost; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Premium uses consumption billing through Microsoft 365 Backup, supporting the consumption model and variable cost rating.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
+      "quote": "Microsoft Entra Backup and Recovery Premium uses consumption-based pricing. ... When purchased through Microsoft 365 Backup, usage is converted into GB-based billing units for billing purposes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "summary; Cost and licensing; rationale: cost",
       "type": "cost",
       "claim": "Premium costs $0.025 USD per protected Microsoft Entra object per month.",
       "status": "supported",
@@ -894,10 +927,10 @@
       "fix": null
     },
     {
-      "n": 80,
+      "n": 83,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Protected-object usage is represented as GB-based billing units, not backup storage consumed.",
+      "claim": "Entra protected-object usage is represented as GB-based commerce billing units, not backup storage consumed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
       "quote": "For commerce billing, protected-object usage is represented as GB-based billing units. These units don't indicate the amount of backup storage consumed.",
@@ -905,10 +938,10 @@
       "fix": null
     },
     {
-      "n": 81,
+      "n": 84,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "SharePoint, OneDrive and Exchange backup has a separate $0.15/GiB/month protected-content list price.",
+      "claim": "Backup for SharePoint, OneDrive and Exchange is separately metered at a list price of $0.15/GiB/month of protected content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
       "quote": "The list price is $0.15/GiB/month of protected content.",
@@ -916,10 +949,10 @@
       "fix": null
     },
     {
-      "n": 82,
+      "n": 85,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "An ISV solution built on Microsoft 365 Backup Storage charges the customer for its application.",
+      "claim": "A partner providing an ISV solution on Backup Storage charges the customer for its application.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
       "quote": "If you're using a partner (ISV) solution built on the Microsoft 365 Backup Storage platform, you'll be charged solely by them for their application.",
@@ -927,10 +960,10 @@
       "fix": null
     },
     {
-      "n": 83,
+      "n": 86,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Customers using such an ISV solution receive no separate Microsoft charge for Backup Storage consumption.",
+      "claim": "The partner-solution customer receives no separate Microsoft bill for Backup Storage consumption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
       "quote": "You won't receive a separate bill or charge directly from Microsoft for the Backup Storage consumption.",
@@ -938,21 +971,54 @@
       "fix": null
     },
     {
-      "n": 84,
-      "where": "Scope",
+      "n": 87,
+      "where": "Scope: Existing recovery",
       "type": "availability",
-      "claim": "Existing recovery supports workforce tenants, not External ID or Azure AD B2C tenants.",
+      "claim": "Existing recovery is available for workforce tenants only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/backup/overview",
-      "quote": "The tenant is a workforce tenant. External ID and Azure AD B2C tenants aren't supported.",
+      "quote": "The tenant is a workforce tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 85,
-      "where": "Scope; controls[1].note",
+      "n": 88,
+      "where": "Scope: Existing recovery",
+      "type": "availability",
+      "claim": "External ID tenants are unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/backup/overview",
+      "quote": "External ID and Azure AD B2C tenants aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Scope: Existing recovery",
+      "type": "availability",
+      "claim": "Azure AD B2C tenants are unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/backup/overview",
+      "quote": "External ID and Azure AD B2C tenants aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "controls[1].note; Scope: Roles",
       "type": "role",
-      "claim": "Microsoft Entra Backup Reader can view backups, comparisons and recovery history.",
+      "claim": "Microsoft Entra Backup Reader and Microsoft Entra Backup Administrator can view backups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/backup/overview",
+      "quote": "Microsoft Entra Backup Reader: Can view backups ... Microsoft Entra Backup Administrator: Has all the permissions of Microsoft Entra Backup Reader",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Microsoft Entra Backup Reader can view comparisons.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/backup/overview",
       "quote": "Microsoft Entra Backup Reader: Can view backups, view comparisons of changed objects between the backup state and the current state, and review recovery history.",
@@ -960,43 +1026,54 @@
       "fix": null
     },
     {
-      "n": 86,
-      "where": "Scope; controls[1].note",
+      "n": 92,
+      "where": "Scope: Roles",
       "type": "role",
-      "claim": "Microsoft Entra Backup Administrator has Reader permissions and can initiate difference reports and recovery.",
+      "claim": "Microsoft Entra Backup Reader can review recovery history.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/backup/overview",
-      "quote": "Has all the permissions of Microsoft Entra Backup Reader, plus can initiate difference reports, trigger recovery for changed objects, and set up the Premium plan.",
+      "quote": "Microsoft Entra Backup Reader: Can view backups, view comparisons of changed objects between the backup state and the current state, and review recovery history.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 87,
+      "n": 93,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Microsoft Entra Backup Administrator can initiate difference reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/backup/overview",
+      "quote": "Microsoft Entra Backup Administrator: Has all the permissions of Microsoft Entra Backup Reader, plus can initiate difference reports",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
       "where": "controls[0].ui; Governance controls table; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "Premium enablement follows Microsoft 365 admin center > Settings > Microsoft 365 Backup > Entra > Set up policy > Overview > Policy Settings > Review Entra backup policy > Create policy.",
+      "claim": "Enablement uses Microsoft 365 admin center > Settings > Microsoft 365 Backup > Entra > Set up policy > Overview > Policy Settings > Review Entra backup policy > Create policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-view-edit-policies",
-      "quote": "Select Settings. ... Select Microsoft 365 Backup ... in the Entra section, select Set up policy. ... On the Overview page ... Policy Settings page ... On the Review Entra backup policy page ... select Create policy",
+      "quote": "Select Settings. ... Select Microsoft 365 Backup ... in the Entra section, select Set up policy. ... On the Overview page ... Policy Settings ... On the Review Entra backup policy page ... select Create policy",
       "severity": null,
       "fix": null
     },
     {
-      "n": 88,
-      "where": "controls[0].api; Governance controls prose",
+      "n": 95,
+      "where": "controls[0].api; Governance controls",
       "type": "absence",
-      "claim": "No Premium-specific enablement API is documented at the time of writing in November 2026.",
+      "claim": "No Premium-specific enablement API is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Graph backupRestore Entra Premium enable entraProtectionPolicy API. Read backupRestoreRoot, backup policy article and search results for enable, activate and Entra recovery overview; no Entra Premium policy creation or enablement operation is stated.",
+      "quote": "Searched: Microsoft Entra Backup Recovery Premium enable API protection policy Microsoft Graph; Entra Premium API enablement. Read plans, overview, backup-view-edit-policies, backupRestoreRoot and Entra recovery API overview; no Premium enablement operation found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 89,
+      "n": 96,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Backups are viewed at Microsoft Entra admin center > Backup and recovery > Backups.",
+      "claim": "Existing backups are viewed at Microsoft Entra admin center > Backup and recovery > Backups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/backup/overview",
       "quote": "browse to the Microsoft Entra admin center and select Backup and recovery in the left navigation pane. ... Backups: Browse available backups.",
@@ -1004,10 +1081,10 @@
       "fix": null
     },
     {
-      "n": 90,
+      "n": 97,
       "where": "controls[1].api; Governance controls table and prose",
       "type": "command",
-      "claim": "GET /v1.0/directory/recovery/snapshots lists available backup snapshots.",
+      "claim": "GET /v1.0/directory/recovery/snapshots lists available tenant backup snapshots.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/entrarecoveryservices-recovery-list-snapshots?view=graph-rest-1.0",
       "quote": "Get a list of available backup snapshot objects for the tenant. ... GET https://graph.microsoft.com/v1.0/directory/recovery/snapshots",
@@ -1015,18 +1092,18 @@
       "fix": null
     },
     {
-      "n": 91,
+      "n": 98,
       "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
       "claim": "Recovery starts at Microsoft Entra admin center > Backup and recovery > Backups > backup > Recover backup > Recover.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/backup/recover-objects",
-      "quote": "Sign in to the Microsoft Entra admin center ... Go to Backup and recovery > Backups. Select a backup and select Recover backup. ... Select Recover to start the recovery job.",
+      "quote": "Go to Backup and recovery > Backups. Select a backup and select Recover backup. ... (Optional) Apply scoping filters ... Select Recover to start the recovery job.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 92,
+      "n": 99,
       "where": "controls[2].api; Governance controls table and prose",
       "type": "command",
       "claim": "POST /v1.0/directory/recovery/snapshots/{snapshot-id}/recoveryJobs starts recovery to a snapshot state.",
@@ -1037,8 +1114,8 @@
       "fix": null
     },
     {
-      "n": 93,
-      "where": "controls[2].note; Risk assessment: Security & identity; Scope",
+      "n": 100,
+      "where": "controls[2].note; Risk assessment: Security & identity; Scope: Roles",
       "type": "role",
       "claim": "Entra Backup Administrator is the least-privileged role for the recovery API.",
       "status": "supported",
@@ -1048,18 +1125,29 @@
       "fix": null
     },
     {
-      "n": 94,
-      "where": "controls[2].note",
+      "n": 101,
+      "where": "controls[2].note; Governance controls table",
       "type": "admin-path",
-      "claim": "Backup and recovery > Recovery History is the cancellation and history surface, rather than the restore-start route.",
+      "claim": "Running recovery jobs are canceled from Backup and recovery > Recovery History.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/backup/recover-objects",
-      "quote": "Cancel a recovery ... Go to Backup and recovery > Recovery History. ... Select the in-progress recovery job, and then select Cancel.",
+      "quote": "Go to Backup and recovery > Recovery History. ... Select the in-progress recovery job, and then select Cancel.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 95,
+      "n": 102,
+      "where": "controls[2].note; Governance controls table",
+      "type": "absence",
+      "claim": "Recovery History is not the route for starting restores.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/entra/backup/ \"Recovery History\" \"start\". Read recover-objects: recovery starts from Difference reports or Backups; Recovery History is documented for viewing jobs and canceling an in-progress job.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 103,
       "where": "controls[3].ui; Governance controls table",
       "type": "admin-path",
       "claim": "Microsoft 365 admin center > Billing > Pay-as-you-go > Billing policies > Add a billing policy is the billing-policy setup route.",
@@ -1067,24 +1155,24 @@
       "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
       "quote": "go to Billing > Pay-as-you-go. ... On the Billing policies tab, select Add a billing policy. ... On the Review and create policy page ... select Create policy.",
       "severity": "minor",
-      "fix": "Extend the path to 'Billing > Pay-as-you-go > Billing policies > Add a billing policy > Billing details > Choose users > Budget > Review and create policy > Create policy'. Setting a budget is optional; choosing users is automatically All users for Backup."
+      "fix": "Extend the path to 'Billing > Pay-as-you-go > Billing policies > Add a billing policy > Billing details > Choose users > Budget > Review and create policy > Create policy'. The budget is optional and All users is applied automatically for Backup."
     },
     {
-      "n": 96,
+      "n": 104,
       "where": "controls[3].api; Governance controls table",
       "type": "absence",
-      "claim": "No automation equivalent is documented for creating the native Microsoft 365 Backup Billing-node pay-as-you-go policy.",
+      "claim": "No API equivalent is documented for the native Microsoft 365 Backup pay-as-you-go billing-policy setup control.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Backup pay-as-you-go billing policy create API PowerShell; Microsoft Graph create billingPolicy Microsoft 365 Backup pay-as-you-go native billing policy API. Read Billing-node guide and returned references; New-SPOAppBillingPolicy is for third-party application billing.",
+      "quote": "Searched: Microsoft 365 Backup pay as you go billing policy create API PowerShell. Read billing-node setup, Backup setup and third-party billing. New-SPOAppBillingPolicy configures partner-application billing, not this native billing-policy wizard; no equivalent found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 97,
-      "where": "controls[3].note; Governance controls prose",
+      "n": 105,
+      "where": "controls[3].note; Governance controls",
       "type": "applicability",
-      "claim": "Billing-node instructions are for GCC and new Backup customers; existing customers are directed to the Setup node.",
+      "claim": "The cited Billing-node instructions are for GCC and new Microsoft 365 Backup customers only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
       "quote": "Government Community Cloud (GCC) and new Microsoft 365 Backup customers only: Existing backup customers must use the Setup node to set up pay-as-you-go billing.",
@@ -1092,21 +1180,21 @@
       "fix": null
     },
     {
-      "n": 98,
-      "where": "controls[3].note",
-      "type": "behaviour",
-      "claim": "The Microsoft 365 Backup setup article documents optional migration of existing billing to the new experience.",
+      "n": 106,
+      "where": "controls[3].note; Governance controls",
+      "type": "applicability",
+      "claim": "Existing customers can retain Setup-node billing management or optionally migrate to the new billing experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
-      "quote": "Existing customers who onboarded to Backup before April 1, 2026 who are interested in splitting Microsoft 365 Backup consumption into multiple Azure subscriptions can now migrate their billing management",
+      "quote": "Existing customers in Setup can use the below steps to view or edit your existing billing setup. ... Existing customers who onboarded to Backup before April 1, 2026 ... can now migrate their billing management",
       "severity": null,
       "fix": null
     },
     {
-      "n": 99,
-      "where": "Governance controls prose",
+      "n": 107,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "No signed-in user or application, even with the highest privileges, can turn off, delete or modify Standard backups.",
+      "claim": "No signed-in user or application can turn off Standard backups, even with the highest admin privileges.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/backup/overview",
       "quote": "No signed-in user or application, even with the highest admin privileges, can turn off, delete, or modify Standard plan backups in the tenant.",
@@ -1114,41 +1202,52 @@
       "fix": null
     },
     {
-      "n": 100,
-      "where": "Governance controls prose",
+      "n": 108,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "No signed-in user or application can delete Standard backups, even with the highest admin privileges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/backup/overview",
+      "quote": "No signed-in user or application, even with the highest admin privileges, can turn off, delete, or modify Standard plan backups in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 109,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "No signed-in user or application can modify Standard backups, even with the highest admin privileges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/backup/overview",
+      "quote": "No signed-in user or application, even with the highest admin privileges, can turn off, delete, or modify Standard plan backups in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 110,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The Entra viewing and recovery paths apply to retained Standard and Premium backups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/backup/backup-recovery-plans",
+      "quote": "Both plans support the same backup, difference-report, and recovery capabilities. ... Retained Standard and Premium backups can appear together and are sorted by date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 111,
+      "where": "Governance controls",
       "type": "availability",
-      "claim": "The Graph backup overview labels Entra recovery APIs beta-only, although the snapshot reference documents v1.0.",
+      "claim": "The Graph backup overview labels Entra recovery APIs beta-only despite the snapshot reference documenting v1.0.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/tenants-backup-recovery-overview?view=graph-rest-1.0",
       "quote": "Microsoft Entra Backup and Recovery ... Available on beta only.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 101,
-      "where": "Governance controls prose",
-      "type": "applicability",
-      "claim": "The Entra viewing and recovery controls apply to retained Standard and Premium backups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/backup/backup-recovery-plans",
-      "quote": "Both plans support the same backup, difference-report, and recovery capabilities. ... Existing Premium backups remain available for difference reports and recovery jobs until they expire.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 102,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The variable cost rating describes the documented protected-object consumption meter.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
-      "quote": "Microsoft Entra Backup and Recovery Premium uses consumption-based pricing. The price is $0.025 USD per protected Microsoft Entra object per month.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-28T02:20:48.438Z",
+    "at": "2026-12-18T18:47:56.950Z",
     "summary": {
       "links": 19,
       "unreachable": 0,
@@ -1375,6 +1474,12 @@
     },
     {
       "date": "2026-11-21",
+      "status": "verified-with-gaps",
+      "version": 7,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-28",
       "status": "verified-with-gaps",
       "version": 7,
       "model": "gpt-6.1-sol"
