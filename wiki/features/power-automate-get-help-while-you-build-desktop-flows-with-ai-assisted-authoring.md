@@ -111,16 +111,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 77 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
-  unconfirmed: 0
+  claims: 77
+  confirmed: 76
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "96274b652d68f2a57b23335492325e96"
@@ -223,8 +225,12 @@ cost: Low. The only cost the sources show is admin and maker time; licensing for
 impact: Medium. Makers who build desktop flows in Power Automate for desktop notice it; flow users and other staff do not see the designer.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] What's changing / behaviour: The planned AI-assisted authoring feature builds on Copilot in Power Automate for desktop. | Found: Searched: "Power Automate" "AI-assisted authoring" licensing default data processing availability; "AI-assisted authoring" "desktop". Opened Copilot for desktop and its FAQ. Neither these pages nor the roadmap identifies the planned feature as an extension of Copilot. | Fix: Replace 'It builds on Copilot in Power Automate for desktop, which Learn already documents:' with 'For background, Learn already documents Copilot in Power Automate for desktop:'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance guidance: Before rollout; Governance controls table / admin-path: The repair prerequisite gives Power Platform admin center > Copilot > Settings > Power Automate > Copilot in Power Automate > On. | Found: In Power Platform admin center, go to Copilot > Settings. Under the Power Automate section, select Copilot in Power Automate, and then enable the On check box in the displayed pane. | Fix: The cited repair page supports the printed route, but https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub#settings additionally describes selecting an environment or group and Edit setting. Reconcile controls[0].ui, its table cell and the checklist as 'Copilot > Settings > Power Automate > Copilot in Power Automate > environment > Edit setting > On'. Both pages are already cited. | Source: https://learn.microsoft.com/power-automate/desktop-flows/ai-assisted-ui-automation-repair#how-to-turn-on-and-use-the-feature
+- [supported, minor] Why it matters; Risk assessment; rationale: risk / behaviour: Desktop flows automate work on users' desktops, files and applications. | Found: It allows you to automate both legacy applications, such as terminal emulators, modern web and desktop applications, Excel files, and folders. You can interact with the machine by using application UI elements, images, or coordinates. | Fix: Add https://learn.microsoft.com/power-automate/desktop-flows/introduction to sources and cite it for the desktop-flow background in Why it matters. | Source: https://learn.microsoft.com/power-automate/desktop-flows/introduction
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The repair prerequisite gives Power Platform admin center > Copilot > Settings > Power Automate > Copilot in Power Automate > On. | Found: In Power Platform admin center, go to Copilot > Settings. Under the Power Automate section, select Copilot in Power Automate, and then enable the On check box in the displayed pane. | Fix: Reconcile the cited repair route with the already-cited https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub#settings, which additionally requires selecting an environment or group and Edit setting. Use 'Copilot > Settings > Power Automate > Copilot in Power Automate > environment > Edit setting > On' in controls[0].ui, its rendered table cell and the Before rollout checklist. | Source: https://learn.microsoft.com/power-automate/desktop-flows/ai-assisted-ui-automation-repair#how-to-turn-on-and-use-the-feature
+- [supported, minor] Open questions: rule violations / behaviour: Administrators can configure existing Flow checker rules. | Found: Administrators and users with the appropriate permissions can: 1. Enable or disable rules. 2. Configure severity levels (error, warning, info). 3. Configure custom values for rules that support parameters, such as thresholds and limits (Power Automate portal only). | Fix: Add https://learn.microsoft.com/power-automate/desktop-flows/static-analysis#rule-management to sources and link 'Flow checker rules an administrator configures' to it. | Source: https://learn.microsoft.com/power-automate/desktop-flows/static-analysis#rule-management
 -->

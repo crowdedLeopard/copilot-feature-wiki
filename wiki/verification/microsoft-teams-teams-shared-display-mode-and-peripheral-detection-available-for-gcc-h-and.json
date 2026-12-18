@@ -3,7 +3,7 @@
   "roadmapId": 553592,
   "title": "Microsoft Teams: shared display mode and BYOD peripheral detection in GCC High and DoD",
   "status": "verified-with-gaps",
-  "date": "2026-12-04",
+  "date": "2026-12-18",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,51 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 79,
-    "confirmed": 79,
+    "claims": 87,
+    "confirmed": 87,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: the roadmap facts, collection controls and published reporting entitlements are supported. Two minor qualifications remain: Microsoft pages differ on the minimum PowerShell module version and the role-assignment button label.",
+  "summary": "The briefing passes: its roadmap facts, licensing qualifications and documented controls are supported. Two minor qualifications remain: Microsoft pages differ on the minimum PowerShell module version and the role-assignment button label. The changed Government Channel release notes do not contradict the briefing.",
   "claims": [
     {
       "n": 1,
-      "where": "title; What's changing",
+      "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "Shared display mode is available in GCC High and DoD.",
+      "claim": "The roadmap lists the feature as Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Microsoft Teams: Teams shared display mode and peripheral detection available for GCC-H and DoD environments",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "BYOD peripheral detection is available for inventory management and reporting through Teams Rooms Pro Management.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Additionally, peripheral detection for bring-your-own-device spaces is available for inventory management and reporting through the Teams Rooms Pro Management portal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: status; What's changing",
-      "type": "record",
-      "claim": "The roadmap status is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -69,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is March CY2026.",
@@ -80,10 +58,32 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: clouds; What's changing; Scope",
+      "n": 4,
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record lists GCC High and DoD clouds.",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; title; What's changing; Scope",
+      "type": "record",
+      "claim": "GCC High is a cloud listed for this change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; title; What's changing; Scope",
+      "type": "record",
+      "claim": "DoD is a cloud listed for this change.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"GCC High\", \"DoD\"]",
@@ -94,7 +94,7 @@
       "n": 7,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists Desktop and Mac platforms.",
+      "claim": "Desktop is a platform listed for this change.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
@@ -103,240 +103,119 @@
     },
     {
       "n": 8,
-      "where": "front matter: previewDate",
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The record provides no preview date.",
+      "claim": "Mac is a platform listed for this change.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft defines a BYOD room as a room without a Microsoft Teams Rooms system or Surface Hub.",
+      "where": "title; What's changing",
+      "type": "record",
+      "claim": "The roadmap announces shared display mode availability for the named government environments.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "In the Pro Management portal specifically, that means any room that does not have a Microsoft Teams Room or Surface Hub.",
+      "source": "roadmap record",
+      "quote": "Shared display mode in Teams is now available in government CCC-H and DoD environments, enabling more seamless and private meeting hosting from your PC.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "summary; What's changing",
-      "type": "behaviour",
-      "claim": "The BYOD experience uses room peripherals connected to the user's own computer.",
+      "where": "title; What's changing",
+      "type": "record",
+      "claim": "The same roadmap change includes BYOD peripheral detection for portal inventory management and reporting.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "using signals provided by the Teams client application when users plug those peripherals into their computers and take meetings that have room bookings.",
+      "source": "roadmap record",
+      "quote": "Additionally, peripheral detection for bring-your-own-device spaces is available for inventory management and reporting through the Teams Rooms Pro Management portal.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "summary; What's changing; Risk assessment: Data exposure; rationale: impact",
-      "type": "behaviour",
-      "claim": "Shared display mode extends a pop-out view-only meeting stage onto the room TV.",
+      "where": "front matter: defaultState",
+      "type": "absence",
+      "claim": "Microsoft does not state one overall arrival default for the combined shared-display and peripheral-detection change.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/governmentchannel",
-      "quote": "The Shared display mode provides users the ability to extend their Teams meeting via a pop-out view-only version of the stage onto the TV screen in BYOD meeting rooms.",
+      "source": null,
+      "quote": "Searched: Teams shared display mode BYOD licensing admin control default; shared display mode default disable. Read roadmap, governmentchannel, bring-your-own-device and bookable-desks. They give separate collection and ingestion defaults, not one default for both features.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Shared display mode keeps the host desktop for the host's viewing only.",
+      "where": "front matter: licensing.model; licensing.notes; rationale: cost",
+      "type": "licensing",
+      "claim": "The add-on licensing model reflects the qualifying portal licence and the BYOD analytics entitlement.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/governmentchannel",
-      "quote": "This gives the host of the room the peace of mind their desktop is for their viewing only, giving them the flexibility to multi-task or work privately on their host desktop.",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
+      "quote": "Associating a Teams Shared Space license or Teams Shared Space – Single Space license to these room accounts enables valuable usage analytics in Teams Rooms Pro Management portal and Places Management Web app.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing; Why it matters; Governance guidance",
-      "type": "behaviour",
-      "claim": "Plugging in room-associated peripherals automatically activates BYOD end-user experiences.",
+      "where": "front matter: licensing.notes; Cost and licensing: Portal access",
+      "type": "licensing",
+      "claim": "The BYOD page requires at least one Pro, Premium or Teams Shared Device licence for portal access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "Users who plug-in room associated peripherals will have BYOD end user experiences automatically activated for the best meeting room experience.",
+      "quote": "To have access to the portal, you'll need at least one pro, premium, or Teams Shared Device (TSD) license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "summary; What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Peripheral discovery uses data sent by users' Teams clients to Pro Management.",
+      "where": "front matter: licensing.notes; Cost and licensing: Usage reports",
+      "type": "licensing",
+      "claim": "Assigning Shared Space or Shared Space - Single Space to a BYOD room account enables its usage analytics.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "Peripherals are automatically discovered using your users' Teams client to send device data to Pro Management portal.",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
+      "quote": "Associating a Teams Shared Space license or Teams Shared Space – Single Space license to these room accounts enables valuable usage analytics in Teams Rooms Pro Management portal and Places Management Web app.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; rationale: risk",
-      "type": "behaviour",
-      "claim": "Connected displays and USB audio/video peripherals are scanned on entering a meeting's prejoin screen.",
+      "where": "front matter: licensing.notes; Cost and licensing: Usage reports",
+      "type": "licensing",
+      "claim": "A Shared Space licensed device in the BYOD room grants analytics without another Single Space licence.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "When a user enters the prejoin screen of a meeting, any connected displays and USB audio/video peripherals are scanned and transmitted to the cloud.",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
+      "quote": "Customers who use a Teams Shared Space licensed device in a BYOD room, such as a Teams panel, are already granted access to autorelease capability and usage analytics for the BYOD room. No additional Shared Space - Single Space license is required.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing; Why it matters; rationale: risk",
-      "type": "behaviour",
-      "claim": "The scanned peripheral data is transmitted to the cloud.",
+      "where": "front matter: licensing.notes; Cost and licensing: Shared display mode; Open questions",
+      "type": "absence",
+      "claim": "No licence specific to shared display mode is published in the checked Microsoft documentation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "any connected displays and USB audio/video peripherals are scanned and transmitted to the cloud.",
+      "source": null,
+      "quote": "Searched: Teams shared display mode BYOD licensing admin control default; shared display mode policy license. Read governmentchannel, bring-your-own-device and teams-shared-device-license; none names a licence specific to shared display mode.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The personal device filter requires five unique internal users before a peripheral is available for management.",
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "absence",
+      "claim": "No admin UI for setting the client DeviceDataCollection policy is documented in the checked sources.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "This filter requires that each peripheral be used by at least five unique users internal to the same organization before making the peripheral available for management.",
+      "source": null,
+      "quote": "Searched: CsTeamsBYODAndDesksPolicy DeviceDataCollection UI admin center; DeviceDataCollection Teams admin center. Read bring-your-own-device and bookable-desks: they document PowerShell for this policy, not an admin UI.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Peripherals can be manually associated with rooms.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "Manually associate peripherals to rooms individually",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Pro Management can automatically associate peripherals with rooms without manual association.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "Pro Management portal is capable of automatically associating peripherals to BYOD rooms by using signals provided by the Teams client application",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; rationale: impact",
-      "type": "behaviour",
-      "claim": "The portal reports BYOD room usage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "View usage, quality, and peripheral status reports for BYOD rooms.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The portal reports BYOD room meeting quality.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "Meeting performance | Percentage of meetings rated as “Good” out of the total meetings in the room.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Peripheral status reports identify potentially offline or moved peripherals per room.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "Tells you if a peripheral that is usually seen in the room is offline or has been moved to another room so you can proactively react to issues",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The client sends product ID, vendor ID and serial-number signals with usage, quality and status data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "This association is anchored around a peripheral ID, which is a combination of the peripheral's product ID, vendor ID, and serial number.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Microsoft states that this collection gathers no personally identifiable data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "No personally identifiable data is collected",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[0].scope; Risk assessment; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "DeviceDataCollection is a Teams BYOD and desks policy setting that can govern users or groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "should you feel that this data collection is inappropriate for certain users or groups in your organization, you may use the following PowerShell commands to configure this policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Why it matters",
-      "type": "default",
-      "claim": "The Bookable Desks page documents the shared collection policy as off by default in government clouds.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
-      "quote": "For government clouds, this policy is off by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[0].governs; Governance controls",
-      "type": "applicability",
-      "claim": "Disabling DeviceDataCollection stops BYOD and desk information flowing to the service for affected users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "Disabling this setting for certain users will cause BYOD and desk information to cease flowing to the service.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[0].note; Why it matters; Governance controls",
-      "type": "applicability",
-      "claim": "Disabling collection also stops automatic activation of BYOD end-user experiences for those users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "The Teams BYOD and Desk solution requires peripheral data sent from users to automatically activate BYOD end user experiences and generate reports for BYOD peripherals, BYOD rooms, and Bookable Desks.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[0].api",
+      "where": "controls[0].api; Governance controls: first row",
       "type": "command",
-      "claim": "Set-CsTeamsBYODAndDesksPolicy -Identity <policy name> -DeviceDataCollection Disabled disables collection.",
+      "claim": "Set-CsTeamsBYODAndDesksPolicy -Identity <policy name> -DeviceDataCollection Disabled disables client collection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
       "quote": "Set-CsTeamsBYODAndDesksPolicy -Identity \"Test\" -DeviceDataCollection Disabled",
@@ -344,51 +223,84 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[0].ui",
-      "type": "absence",
-      "claim": "An admin UI for the client DeviceDataCollection policy is not documented.",
+      "n": 19,
+      "where": "controls[0].scope; Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "The client collection policy can be applied to users or groups rather than only tenant-wide.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: DeviceDataCollection Teams admin center; Teams shared display mode admin disable policy. Read BYOD rooms, Bookable Desks and Teams settings and policies reference; no client collection UI documented.",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "should you feel that this data collection is inappropriate for certain users or groups in your organization, you may use the following PowerShell commands to configure this policy.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[0].note; Governance controls",
+      "n": 20,
+      "where": "Why it matters; Governance controls: closing paragraph",
       "type": "behaviour",
+      "claim": "Disabling DeviceDataCollection stops BYOD and desk information flowing to the service for the affected users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "Disabling this setting for certain users will cause BYOD and desk information to cease flowing to the service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Client peripheral data is required for automatic activation of BYOD end-user experiences, so disabling collection stops that automatic activation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "The Teams BYOD and Desk solution requires peripheral data sent from users to automatically activate BYOD end user experiences and generate reports for BYOD peripherals, BYOD rooms, and Bookable Desks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Governance controls: closing paragraph",
+      "type": "command",
       "claim": "The PowerShell setting requires MicrosoftTeams module version 6.5.0 or later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
       "quote": "First, ensure that your Microsoft Teams module is on version 6.5.0 or higher.",
       "severity": "minor",
-      "fix": "Keep the requirement but add to the note: 'The Bookable Desks page says 6.5.0 or higher; the BYOD rooms page says greater than 6.5.0, although its update instruction refers to versions older than 6.5.0.' Cite https://learn.microsoft.com/microsoftteams/rooms/bookable-desks and https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device."
+      "fix": "Keep the requirement and append: 'The Bookable Desks page says 6.5.0 or higher; the BYOD rooms page says greater than 6.5.0, although its update instruction refers to versions older than 6.5.0.' Cite https://learn.microsoft.com/microsoftteams/rooms/bookable-desks and https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device."
     },
     {
-      "n": 32,
-      "where": "controls[1].ui",
+      "n": 23,
+      "where": "controls[1].ui; Governance controls: second row",
       "type": "admin-path",
-      "claim": "The portal ingestion setting is at Settings > General > BYOD Rooms and Desk management.",
+      "claim": "The portal ingestion control is at Settings > General > BYOD Rooms and Desk management in the Teams Rooms Pro Management portal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "## Settings ... BYOD Rooms and Desk management ... This setting option is located under the General tab in Teams Pro Management portal and controls if peripheral data is ingested into the cloud service.",
+      "quote": "## Settings ... **BYOD Rooms and Desk management** ... This setting option is located under the **General** tab in Teams Pro Management portal and controls if peripheral data is ingested into the cloud service.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[1].governs; controls[1].scope; Governance controls",
+      "n": 24,
+      "where": "controls[1].api; Governance controls: second row",
+      "type": "absence",
+      "claim": "No API or PowerShell equivalent for the portal's ingestion switch is documented in the checked sources.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Pro Management portal BYOD Rooms Desk management ingestion API PowerShell; Teams Rooms Pro Management BYOD Graph settings API. Read bring-your-own-device and bookable-desks. The documented client policy is not the portal ingestion switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].scope; Governance controls: closing paragraph",
       "type": "applicability",
-      "claim": "BYOD Rooms and Desk management controls peripheral-data ingestion into the portal's cloud service tenant-wide.",
+      "claim": "The portal ingestion setting governs the cloud service's BYOD and desk data at tenant scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "controls if peripheral data is ingested into the cloud service. ... Disabling this setting will stop showing any reports for BYOD rooms or Desks, and also remove the display of any devices in the Inventory section",
+      "quote": "This setting option is located under the General tab in Teams Pro Management portal and controls if peripheral data is ingested into the cloud service.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 26,
       "where": "controls[1].note; Why it matters; rationale: risk",
       "type": "default",
       "claim": "The portal ingestion setting is enabled by default.",
@@ -399,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[1].note; Governance controls",
+      "n": 27,
+      "where": "controls[1].note; Governance controls: closing paragraph",
       "type": "behaviour",
-      "claim": "Turning ingestion off hides BYOD room and desk reports.",
+      "claim": "Turning off portal ingestion hides the BYOD room and desk reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
       "quote": "Disabling this setting will stop showing any reports for BYOD rooms or Desks",
@@ -410,21 +322,21 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[1].note; Governance controls",
+      "n": 28,
+      "where": "controls[1].note; Governance controls: closing paragraph",
       "type": "behaviour",
-      "claim": "Turning ingestion off removes devices from the displayed inventory.",
+      "claim": "Turning off portal ingestion hides devices from Inventory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "also remove the display of any devices in the Inventory section",
+      "quote": "and also remove the display of any devices in the Inventory section",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Governance controls",
+      "n": 29,
+      "where": "Governance controls: closing paragraph",
       "type": "behaviour",
-      "claim": "Devices continue to exist in the database after ingestion is disabled.",
+      "claim": "Devices remain in the database when the ingestion switch hides them.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
       "quote": "though those devices will continue to exist in the database.",
@@ -432,21 +344,32 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[1].api",
+      "n": 30,
+      "where": "controls[2].ui; Governance controls: third row",
+      "type": "admin-path",
+      "claim": "The Pro Manager assignment path is Settings > Roles > Teams Rooms Pro Manager > Assignments > Add.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service",
+      "quote": "Navigate to Settings > Roles and then select Teams Rooms Pro Manager. ... Under Teams Rooms Pro Manager, select the Assignments tab and then select Add.",
+      "severity": "minor",
+      "fix": "Keep the access-page path and append to controls[2].note: 'The RBAC page instead labels the button Add assignment.' Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac#assign-a-role."
+    },
+    {
+      "n": 31,
+      "where": "controls[2].api; Governance controls: third row",
       "type": "absence",
-      "claim": "An API or automation equivalent for the portal ingestion switch is not documented.",
+      "claim": "No automation operation for assigning the portal's Teams Rooms Pro Manager role is documented in the checked sources.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: BYOD Rooms and Desk management API PowerShell; Teams Pro Management BYOD ingestion tenant configuration PowerShell MicrosoftTeams API. Read BYOD rooms and search results; none documents automation of this portal switch.",
+      "quote": "Searched: Teams Rooms Pro Manager role assignment automation API Microsoft Graph; Teams Rooms Pro Manager role PowerShell API. Read enrolling-mtrp-managed-service and rooms-pro-rbac. General Entra role APIs do not document this portal-native role.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[2].governs; Risk assessment: Security & identity; Scope; Governance guidance",
+      "n": 32,
+      "where": "controls[2].governs; Risk assessment: Security & identity; Scope: Roles; Governance guidance",
       "type": "role",
-      "claim": "Teams Rooms Pro Manager has access to every room and feature, including inventory, in the portal.",
+      "claim": "Teams Rooms Pro Manager has full portal access, including rooms, features and inventory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
       "quote": "Teams Rooms Pro Manager: Has full access to the Microsoft Teams Rooms Pro Management portal.",
@@ -454,21 +377,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[2].ui; Risk assessment: Security & identity",
-      "type": "admin-path",
-      "claim": "The Pro Manager assignment path is Settings > Roles > Teams Rooms Pro Manager > Assignments > Add.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service",
-      "quote": "Navigate to Settings > Roles and then select Teams Rooms Pro Manager. ... select the Assignments tab and then select Add.",
-      "severity": "minor",
-      "fix": "Keep the access-page path and add to the row note: 'The RBAC page instead labels the button Add assignment.' Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac#assign-a-role."
-    },
-    {
-      "n": 41,
-      "where": "controls[2].note; controls[2].scope",
+      "n": 33,
+      "where": "controls[2].note; Governance controls: third row",
       "type": "role",
-      "claim": "The Teams Rooms Pro Manager assignment applies to all rooms and room groups.",
+      "claim": "The Pro Manager assignment described by the access page applies to all rooms and room groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service",
       "quote": "The assignment will apply to all rooms and room groups.",
@@ -476,65 +388,318 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[2].api",
+      "n": 34,
+      "where": "controls[3]; Governance controls: fourth row; Open questions",
       "type": "absence",
-      "claim": "Automation for assigning the portal's Teams Rooms Pro Manager role is not documented.",
+      "claim": "No separate admin switch for shared display mode itself is documented in the checked Microsoft sources.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Rooms Pro Manager Graph assignment; Teams Rooms Pro Management roles PowerShell API assignment automation. Read access and RBAC pages; results document portal assignment, not an API for this portal role.",
+      "quote": "Searched: Teams shared display mode BYOD licensing admin control default; shared display mode default disable; shared display mode policy license. Read governmentchannel and bring-your-own-device. The latter documents collection affecting automatic activation, not a separate display-mode switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing: BYOD definition",
+      "type": "behaviour",
+      "claim": "Microsoft defines a BYOD room in this portal as a room without a Microsoft Teams Room or Surface Hub.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "In the Pro Management portal specifically, that means any room that does not have a Microsoft Teams Room or Surface Hub.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: summary; What's changing: BYOD definition",
+      "type": "behaviour",
+      "claim": "The BYOD experience uses the user's computer connected to room peripherals and a room display.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "Pro Management portal is capable of automatically associating peripherals to BYOD rooms by using signals provided by the Teams client application when users plug those peripherals into their computers and take meetings that have room bookings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing: Shared display mode; Risk assessment: Data exposure; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Shared display mode extends a pop-out view-only meeting stage onto the room's TV screen.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/governmentchannel",
+      "quote": "The Shared display mode provides users the ability to extend their Teams meeting via a pop-out view-only version of the stage onto the TV screen in BYOD meeting rooms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing: Shared display mode",
+      "type": "behaviour",
+      "claim": "Shared display mode lets the host keep their own desktop private while extending meeting content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/governmentchannel",
+      "quote": "This gives the host of the room the peace of mind their desktop is for their viewing only, giving them the flexibility to multi-task or work privately on their host desktop.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing: Shared display mode; Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "Plugging in peripherals associated with a room automatically activates the BYOD end-user experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "Users who plug-in room associated peripherals will have BYOD end user experiences automatically activated for the best meeting room experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: summary; What's changing: Peripheral detection; rationale: impact",
+      "type": "behaviour",
+      "claim": "The Teams client discovers peripherals and sends device data to the Pro Management portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "Peripherals are automatically discovered using your users' Teams client to send device data to Pro Management portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing: Peripheral detection; rationale: risk",
+      "type": "behaviour",
+      "claim": "Teams scans connected displays and USB audio/video peripherals when a user enters meeting prejoin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "When a user enters the prejoin screen of a meeting, any connected displays and USB audio/video peripherals are scanned and transmitted to the cloud.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing: Peripheral detection; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "The scanned peripheral data is transmitted to the cloud.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "any connected displays and USB audio/video peripherals are scanned and transmitted to the cloud.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "controls[3]; Open questions",
-      "type": "absence",
-      "claim": "A separate admin switch for shared display mode itself is not documented.",
+      "where": "What's changing: Peripheral detection",
+      "type": "behaviour",
+      "claim": "The personal device filter requires at least five unique users before a peripheral becomes available for management.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams shared display mode admin disable policy; Teams shared display mode disable admin policy automatic default. Read BYOD rooms, Government Channel and Teams settings and policies reference; no separate admin switch documented.",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "This filter requires that each peripheral be used by at least five unique users internal to the same organization before making the peripheral available for management.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "front matter: defaultState",
-      "type": "absence",
-      "claim": "The combined feature's arrival default is not stated, distinct from the documented collection and ingestion defaults.",
+      "where": "What's changing: Peripheral detection",
+      "type": "behaviour",
+      "claim": "The users counted by the personal device filter must be internal to the same organisation.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams BYOD shared display mode default government GCC High DoD. Read roadmap, Government Channel, BYOD rooms and Bookable Desks; collection is off in government and portal ingestion on, but no combined arrival default is stated.",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "at least five unique users internal to the same organization",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "front matter: licensing.model; cost; rationale: cost",
-      "type": "licensing",
-      "claim": "The add-on licensing model and medium cost reflect separately licensed portal/reporting entitlements for selected rooms.",
+      "where": "What's changing: Peripheral detection",
+      "type": "behaviour",
+      "claim": "Peripherals can be manually associated with rooms.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
-      "quote": "Associating a Teams Shared Space license or Teams Shared Space – Single Space license to these room accounts enables valuable usage analytics in Teams Rooms Pro Management portal and Places Management Web app.",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "Manually associate peripherals to rooms individually",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "front matter: licensing.notes; Cost and licensing: Portal access; rationale: cost",
-      "type": "licensing",
-      "claim": "Portal access requires at least one Pro, Premium or Teams Shared Device licence according to the BYOD page.",
+      "where": "What's changing: Peripheral detection; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The portal can automatically associate peripherals with rooms.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "To have access to the portal, you'll need at least one pro, premium, or Teams Shared Device (TSD) license.",
+      "quote": "Let Pro management portal automatically associate peripherals for you (recommended)",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
+      "where": "What's changing: Peripheral detection; rationale: impact",
+      "type": "behaviour",
+      "claim": "The portal provides BYOD room usage reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "View usage, quality, and peripheral status reports for BYOD rooms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "What's changing: Peripheral detection",
+      "type": "behaviour",
+      "claim": "The portal provides BYOD room quality reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "View usage, quality, and peripheral status reports for BYOD rooms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What's changing: Peripheral detection",
+      "type": "behaviour",
+      "claim": "Peripheral status reports can flag peripherals as potentially offline.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "if peripheral B were to suddenly stop sending signals during usage, the report would flag peripheral B as being potentially offline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What's changing: Peripheral detection",
+      "type": "behaviour",
+      "claim": "Peripheral status reports can mark a peripheral as moved to another room.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "The system also looks for a peripheral that moved from one room to another via auto-association. In this case, the peripheral will be marked as moved.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The peripheral identifier sent by the client includes product ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "This association is anchored around a peripheral ID, which is a combination of the peripheral's product ID, vendor ID, and serial number.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The peripheral identifier sent by the client includes vendor ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "a peripheral ID, which is a combination of the peripheral's product ID, vendor ID, and serial number.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The client sends signals for the serial-number-based identifier along with usage, quality and status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "the Teams client application on your users' computer will send device signals required to construct this peripheral ID along with usage, quality, and peripheral status information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft states that this client collection gathers no personally identifiable data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "No personally identifiable data is collected",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Auto association does not require an admin to manually verify each association.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "While Microsoft doesn't require nor recommend manual verification of auto associations, we have provided a tracking functionality for your organization should that be useful.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Autonomy & actions; Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "BYOD auto association requires a minimum of five unique users' signals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "Auto association requires that multiple unique users provide these signals in order to ensure accuracy. ... with a minimum of five unique signals and no maximum.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Autonomy & actions; Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "Admins can raise the auto-association signal threshold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "the threshold for how many signals it requires before associating is configurable ... with a minimum of five unique signals and no maximum.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Autonomy & actions; Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "Auto association can be turned off in portal settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "Auto association can be turned off for your organization in Pro Management portal's settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "A peripheral must provide a unique serial number to be manageable in the portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "In order for a BYOD peripheral to be manageable in Pro Management portal, the serial number must be unique.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft advises checking serial-number uniqueness with peripheral manufacturers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "Check with your peripheral manufacturer to see if the peripherals used in your organization satisfy this requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Nonunique peripheral data can cause usage errors or overcounting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "Microsoft can't guarantee that peripherals provide unique data like serial numbers, and this may cause errors or overcounting of usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
       "where": "Cost and licensing: Usage reports",
       "type": "licensing",
-      "claim": "The BYOD page says a Teams Shared Device licence unlocks the BYOD room usage report.",
+      "claim": "The BYOD rooms page says a Teams Shared Device licence unlocks the usage report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
       "quote": "A Teams Shared Device license is required to unlock the Bring Your Own Device room usage report.",
@@ -542,10 +707,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 63,
       "where": "Cost and licensing: Usage reports",
       "type": "licensing",
-      "claim": "The BYOD page says only rooms with Teams Shared Devices or Pro licences appear in the usage report.",
+      "claim": "The BYOD rooms page says only rooms with Teams Shared Devices or Pro licences appear in the report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
       "quote": "Only rooms with Teams Shared Devices or Pro licenses are shown in the Bring Your Own Device usage report.",
@@ -553,54 +718,10 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "front matter: licensing.notes; Cost and licensing: Usage reports",
-      "type": "licensing",
-      "claim": "Assigning Teams Shared Space to a BYOD room account enables its usage analytics.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
-      "quote": "Associating a Teams Shared Space license or Teams Shared Space – Single Space license to these room accounts enables valuable usage analytics in Teams Rooms Pro Management portal and Places Management Web app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "front matter: licensing.notes; Cost and licensing: Usage reports",
-      "type": "licensing",
-      "claim": "Assigning Teams Shared Space - Single Space to a BYOD room account also enables its usage analytics.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
-      "quote": "Associating a Teams Shared Space license or Teams Shared Space – Single Space license to these room accounts enables valuable usage analytics",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "front matter: licensing.notes; Cost and licensing: Usage reports",
-      "type": "licensing",
-      "claim": "A Teams Shared Space licensed device in a BYOD room grants room usage analytics.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
-      "quote": "Customers who use a Teams Shared Space licensed device in a BYOD room, such as a Teams panel, are already granted access to autorelease capability and usage analytics for the BYOD room.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Cost and licensing: Usage reports",
-      "type": "licensing",
-      "claim": "That licensed-device scenario needs no additional Shared Space - Single Space licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
-      "quote": "No additional Shared Space - Single Space license is required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
+      "n": 64,
       "where": "Cost and licensing: Licence name and price",
-      "type": "licensing",
-      "claim": "Before April 2026, Microsoft Teams Shared Space was called Microsoft Teams Shared Devices.",
+      "type": "date",
+      "claim": "The Shared Space licence was called Microsoft Teams Shared Devices before April 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
       "quote": "Prior to April 2026, this license was called Microsoft Teams Shared Devices license.",
@@ -608,40 +729,29 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 65,
       "where": "Cost and licensing: Licence name and price",
       "type": "cost",
-      "claim": "The licensing page gives a Shared Space licence price of $8.",
+      "claim": "A single $8 Shared Space licence can enable four bookable desks or BYOD rooms.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
-      "quote": "a single $8 Shared Space license can be used to enable 4 bookable desks or bring your own device (BYOD) rooms.",
+      "quote": "Aside from Teams devices, a single $8 Shared Space license can be used to enable 4 bookable desks or bring your own device (BYOD) rooms.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 66,
       "where": "Cost and licensing: Licence name and price",
       "type": "licensing",
-      "claim": "One paid Shared Space licence can enable four bookable desks or BYOD rooms through the described space allocation.",
+      "claim": "The four-space entitlement comprises one paid licence and three additional $0 Single Space licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
-      "quote": "a single $8 Shared Space license can be used to enable 4 bookable desks or bring your own device (BYOD) rooms.",
+      "quote": "When a Teams Shared Space license is provisioned for a bookable desk or BYOD room, the admin will see three additional $0 Microsoft Teams Shared Space - Single Space licenses that can be allocated to three additional bookable desks or BYOD rooms.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Cost and licensing: Licence name and price",
-      "type": "cost",
-      "claim": "Provisioning the paid licence for a desk or BYOD room provides three additional $0 Single Space licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
-      "quote": "When a Teams Shared Space license is provisioned for a bookable desk or BYOD room, the admin will see three additional $0 Microsoft Teams Shared Space - Single Space licenses",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
+      "n": 67,
       "where": "Cost and licensing: Licence name and price",
       "type": "licensing",
       "claim": "Acquiring Single Space licences requires an MCA billing account.",
@@ -652,7 +762,7 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 68,
       "where": "Cost and licensing: Licence name and price",
       "type": "licensing",
       "claim": "Single Space licences are not available through a MOSA billing account.",
@@ -663,10 +773,10 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 69,
       "where": "Cost and licensing: Licence name and price",
       "type": "availability",
-      "claim": "Teams Shared Space licences are available to GCC High and DoD tenants.",
+      "claim": "The Shared Space licence is available to GCC High tenants.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
       "quote": "The Teams Shared Space license is available to purchase worldwide to commercial, public sector, GCC, GCC High, and DoD tenants.",
@@ -674,86 +784,20 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "front matter: licensing.notes; Cost and licensing: Shared display mode; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn publishes no licence specific to shared display mode.",
+      "n": 70,
+      "where": "Cost and licensing: Licence name and price",
+      "type": "availability",
+      "claim": "The Shared Space licence is available to DoD tenants.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: shared display mode license; Teams shared display mode licensing Teams Premium required. Read Government Channel, BYOD rooms, Shared Space and Teams Premium licensing; no shared-display-specific entitlement stated.",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
+      "quote": "The Teams Shared Space license is available to purchase worldwide to commercial, public sector, GCC, GCC High, and DoD tenants.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Risk assessment: Autonomy & actions; Governance controls",
-      "type": "behaviour",
-      "claim": "BYOD auto association has a minimum threshold of five unique users' signals.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "Auto association requires that multiple unique users provide these signals ... with a minimum of five unique signals and no maximum.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Risk assessment: Autonomy & actions; Governance controls",
-      "type": "behaviour",
-      "claim": "Administrators can raise the BYOD auto-association threshold.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "the threshold for how many signals it requires before associating is configurable ... with a minimum of five unique signals and no maximum.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Risk assessment: Autonomy & actions; Governance controls",
-      "type": "applicability",
-      "claim": "Auto association can be turned off in Pro Management portal settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "Auto association can be turned off for your organization in Pro Management portal's settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Risk assessment: Change & support; Scope; Governance guidance",
-      "type": "behaviour",
-      "claim": "A BYOD peripheral needs a unique serial number to be manageable in the portal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "In order for a BYOD peripheral to be manageable in Pro Management portal, the serial number must be unique.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Nonunique peripheral data can cause errors or overcounted usage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "Microsoft can't guarantee that peripherals provide unique data like serial numbers, and this may cause errors or overcounting of usage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Risk assessment: Change & support; Governance guidance",
-      "type": "behaviour",
-      "claim": "Microsoft recommends checking peripheral serial-number uniqueness with manufacturers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-      "quote": "Check with your peripheral manufacturer to see if the peripherals used in your organization satisfy this requirement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
+      "n": 71,
       "where": "Scope: Rooms",
-      "type": "behaviour",
+      "type": "applicability",
       "claim": "Auto association requires a room account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
@@ -762,10 +806,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 72,
       "where": "Scope: Rooms",
-      "type": "behaviour",
-      "claim": "Auto association requires rooms to be bookable through Exchange.",
+      "type": "applicability",
+      "claim": "Auto association requires the room to be bookable through Exchange.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
       "quote": "Auto association only works for rooms that have a room account, are bookable via Exchange and visible in the GAL",
@@ -773,10 +817,10 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 73,
       "where": "Scope: Rooms",
-      "type": "behaviour",
-      "claim": "Auto association requires rooms to be visible in the global address list.",
+      "type": "applicability",
+      "claim": "Auto association requires the room to be visible in the global address list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
       "quote": "are bookable via Exchange and visible in the GAL",
@@ -784,10 +828,10 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 74,
       "where": "Scope: Rooms",
-      "type": "behaviour",
-      "claim": "Auto association uses audio, video, display or dock peripherals with unique serial numbers.",
+      "type": "applicability",
+      "claim": "Auto association supports audio, video, display or dock peripherals with unique serial numbers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
       "quote": "and has audio, video, display, or dock peripherals with unique serial numbers.",
@@ -795,21 +839,21 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 75,
       "where": "Scope: Portal",
       "type": "admin-path",
-      "claim": "GCC High customers access Pro Management at devices.gov.teams.microsoft.us.",
+      "claim": "GCC High tenants use devices.gov.teams.microsoft.us for portal access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service",
-      "quote": "GCC-High customers use this link",
+      "quote": "Log in to the Teams Rooms Pro Management portal (GCC-High customers use this link [https://devices.gov.teams.microsoft.us/])",
       "severity": null,
       "fix": null
     },
     {
-      "n": 72,
+      "n": 76,
       "where": "Scope: Portal",
       "type": "admin-path",
-      "claim": "The portal page gives devices.dod.teams.microsoft.us for DoD.",
+      "claim": "The portal page gives devices.dod.teams.microsoft.us for DoD access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/managed-meeting-rooms-portal",
       "quote": "Microsoft Teams Rooms Pro Management Portal is now available for DoD cloud environment customers. Admins can access it at https://devices.dod.teams.microsoft.us/.",
@@ -817,10 +861,10 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Scope: Conflicting sources",
+      "n": 77,
+      "where": "Scope: Conflicting sources; Risk assessment: Change & support; Open questions",
       "type": "availability",
-      "claim": "The portal page lists commercial, GCC, GCC-High and DoD availability.",
+      "claim": "The Pro Management portal page lists commercial, GCC, GCC-High and DoD availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/managed-meeting-rooms-portal",
       "quote": "This feature is only available in the commercial, GCC, GCC-High and DoD clouds as of now.",
@@ -828,10 +872,10 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 78,
       "where": "Scope: Conflicting sources; Risk assessment: Change & support; Open questions",
       "type": "availability",
-      "claim": "The Pro Management service page conflicts with the portal page by excluding DoD from its supported clouds.",
+      "claim": "The Pro Management service page instead lists supported clouds as all Microsoft clouds except DoD and Office 365 operated by 21Vianet.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-management",
       "quote": "Supported clouds | All Microsoft clouds except DoD and Office 365 operated by 21Vianet.",
@@ -839,10 +883,10 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 79,
       "where": "Scope: Roles",
       "type": "role",
-      "claim": "The access page lists Global Administrator, Teams Administrator, Teams Devices Administrator and Global Reader as portal access roles.",
+      "claim": "The access page lists Global Administrator as a portal-access role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service",
       "quote": "Microsoft Entra built-in roles: Global Administrator, Teams Administrator, Teams Devices Administrator, Global Reader.",
@@ -850,10 +894,43 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 80,
       "where": "Scope: Roles",
       "type": "role",
-      "claim": "AU-scoped Teams Administrator or Teams Devices Administrator assignments do not grant portal access.",
+      "claim": "The access page lists Teams Administrator as a portal-access role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service",
+      "quote": "Microsoft Entra built-in roles: Global Administrator, Teams Administrator, Teams Devices Administrator, Global Reader.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The access page lists Teams Devices Administrator as a portal-access role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service",
+      "quote": "Microsoft Entra built-in roles: Global Administrator, Teams Administrator, Teams Devices Administrator, Global Reader.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The access page lists Global Reader as a portal-access role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service",
+      "quote": "Microsoft Entra built-in roles: Global Administrator, Teams Administrator, Teams Devices Administrator, Global Reader.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Administrative Unit scoped Teams Administrator or Teams Devices Administrator assignments do not grant portal access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service",
       "quote": "A Teams Administrator or a Teams Devices Administrator assigned to an Administrative Unit (AU), won't able to access Teams Rooms Pro Management portal, as AUs aren't yet supported.",
@@ -861,7 +938,7 @@
       "fix": null
     },
     {
-      "n": 77,
+      "n": 84,
       "where": "Scope: Roles",
       "type": "role",
       "claim": "Global Reader has read-only portal access.",
@@ -872,10 +949,10 @@
       "fix": null
     },
     {
-      "n": 78,
-      "where": "Governance controls",
+      "n": 85,
+      "where": "Governance controls: closing paragraph",
       "type": "behaviour",
-      "claim": "Delete Device Data deletes device-management data for a specific user.",
+      "claim": "Delete Device Data deletes device management data for a specific user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
       "quote": "Delete Device Data ... This setting option enables admins to delete all device management data for a specific user.",
@@ -883,26 +960,37 @@
       "fix": null
     },
     {
-      "n": 79,
-      "where": "Governance controls",
+      "n": 86,
+      "where": "Governance controls: closing paragraph",
       "type": "role",
-      "claim": "Custom roles can grant inventory-management access and permission to associate peripherals with rooms or desks.",
+      "claim": "Custom roles can grant inventory management and peripheral-association permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
       "quote": "You can create roles and grant other users permission to access inventory management and associate peripherals to rooms or desks.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Why it matters",
+      "type": "default",
+      "claim": "The Bookable Desks page documents the shared TeamsBYODAndDesks collection policy as off by default in government clouds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "For government clouds, this policy is off by default.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T06:08:52.545Z",
+    "at": "2026-12-18T15:23:18.459Z",
     "summary": {
       "links": 9,
-      "unreachable": 8,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -913,43 +1001,43 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/governmentchannel",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/managed-meeting-rooms-portal",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-management",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -958,33 +1046,29 @@
         "side": "api",
         "governs": "Whether the Teams client sends peripheral data for BYOD discovery and automatic room experiences",
         "docs": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsBYODAndDesksPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether peripheral data is ingested into the Pro Management portal",
         "docs": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "General",
           "BYOD Rooms and Desk management"
         ],
-        "missing": [
-          "Settings",
-          "General",
-          "BYOD Rooms and Desk management"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Who can manage all rooms and features in the Pro Management portal",
         "docs": "https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Roles",
@@ -992,13 +1076,7 @@
           "Assignments",
           "Add"
         ],
-        "missing": [
-          "Settings",
-          "Roles",
-          "Teams Rooms Pro Manager",
-          "Assignments",
-          "Add"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -1012,6 +1090,12 @@
     },
     {
       "date": "2026-11-27",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-04",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

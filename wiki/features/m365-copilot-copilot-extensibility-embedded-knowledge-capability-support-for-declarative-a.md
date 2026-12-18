@@ -95,15 +95,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -196,8 +198,9 @@ cost: Variable. Embedded file content needs a Microsoft 365 Copilot licence or u
 impact: Medium. Developers and makers who build declarative agents use it, and users who can access those agents see the results.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls; Governance guidance / admin-path: The agent blocking route is Microsoft 365 admin center > Agents > All agents > agent > Block. | Found: Select Agents > All agents. In the All agents page, select an agent from the list of agents. In the agent details pane that opens, immediately under the agent's name, select Block or Unblock. | Fix: Change the front-matter and rendered-table UI path to 'Agents > All agents > Registry > agent > Block'. The cited agent-actions page supplies the blocking steps; https://learn.microsoft.com/microsoft-agent-365/admin/agent-details says Registry is selected on arrival, and https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview explicitly includes Registry in the inventory path. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
+- [supported, minor] What's changing / behaviour: Agent Builder's embedded-file limits differ from the manifest limits. | Found: You can add up to 20 files as knowledge sources. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-add-knowledge to sources for the existing statement that Agent Builder has different limits. Its 20-file limit differs from the cited manifest's 10-file limit; no new limits need to be added to the prose. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-add-knowledge
+- [supported, minor] controls[0].ui; Governance controls; Governance guidance / admin-path: Agent blocking is at Microsoft 365 admin center > Agents > All agents > agent > Block. | Found: Select Agents > All agents. 3. In the All agents page, select an agent from the list of agents. 4. In the agent details pane that opens, immediately under the agent's name, select Block or Unblock. | Fix: Change the front-matter and rendered-table UI path to 'Agents > All agents > Registry > agent > Block'. The cited agent-actions page supplies the final steps; the already-cited https://learn.microsoft.com/microsoft-agent-365/admin/agent-details says Registry is selected on arrival, and https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview includes Registry in the inventory path. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
 -->

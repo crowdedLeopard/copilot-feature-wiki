@@ -3,7 +3,7 @@
   "roadmapId": 557975,
   "title": "Microsoft Teams: one-time email passcodes to verify external presenters in events",
   "status": "verified-with-gaps",
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 43,
-    "confirmed": 41,
+    "claims": 44,
+    "confirmed": 42,
     "unconfirmed": 1,
     "contradicted": 1,
     "blocker": 0,
     "major": 1,
     "minor": 4
   },
-  "summary": "Pass with a descriptive gap: Microsoft does not substantiate the blanket claim that this feature performs no actions on its own. The roadmap facts, administrator path and PowerShell command are supported. The default-behaviour wording should acknowledge Microsoft's reserved right to enforce email verification for service protection.",
+  "summary": "The administrator path, PowerShell command, verification choices and roadmap details are supported. The blanket statement that the feature performs no actions on its own is unsupported; smaller corrections should qualify the opt-in wording for Microsoft's service-protection exception and clarify licensing and reference-documentation caveats.",
   "claims": [
     {
       "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "Teams events can require identity verification for anonymous external presenters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
+      "quote": "As an admin, you can control whether anonymous and unverified external presenters must verify their identity before joining events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -36,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is April CY2026.",
@@ -47,21 +58,10 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 4,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "General Availability is a listed release phase.",
+      "claim": "The roadmap release phases are General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -70,17 +70,6 @@
     },
     {
       "n": 5,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "Targeted Release is a listed release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -91,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "Desktop is the only platform listed in the roadmap record.",
@@ -102,54 +91,109 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "summary; What's changing; Scope: Who",
-      "type": "availability",
-      "claim": "Events up to 1,000 attendees include webinars.",
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "Controls whether users with this policy can create events with up to 1,000 attendees, such as webinars.",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-07-07T23:01:01.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-07-07T23:01:01\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "summary; What's changing; Scope: Who",
-      "type": "availability",
-      "claim": "Events optimized for large audiences include town halls.",
+      "where": "controls[0].ui; Governance controls; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The control is in Teams admin center > Meetings > Events policies > policy > Verify external presenters before joining an event.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "Controls whether users with this policy can create events optimized for large audiences, such as town halls.",
+      "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
+      "quote": "go to **Meetings** > **Events policies**.\n2. Select an existing policy or create a new one.\n3. In the **Verify external presenters before joining an event** dropdown list",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing; Why it matters; Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "External presenters who have not signed in are treated as anonymous users.",
+      "where": "controls[0].api; What's changing; Governance guidance: At rollout; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -ExternalPresenterJoinVerification EOTP requires presenter verification.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
-      "quote": "External presenters whose identities aren't verified are treated as anonymous users in the event. This includes external presenters who aren’t signed in with a personal Microsoft account or a work or school account.",
-      "severity": null,
-      "fix": null
+      "quote": "To require external presenters to verify their identity before joining events created by organizers with this policy, run the following command:\nSet-CsTeamsEventsPolicy -Identity <policy name> -ExternalPresenterJoinVerification EOTP",
+      "severity": "minor",
+      "fix": "Keep the command. Append to the existing cmdlet-reference caveat: 'The cmdlet reference still describes the events policy as preview, although the feature's roadmap status is Launched.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy, which says 'this policy is currently still in preview'."
     },
     {
       "n": 11,
-      "where": "What's changing; summary",
-      "type": "behaviour",
-      "claim": "When verification is required, presenters with personal Microsoft accounts are asked to sign in.",
+      "where": "controls[0].governs and scope; Scope: Policy level; Governance controls",
+      "type": "applicability",
+      "claim": "The user-level events policy governs events created by organisers assigned that policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
-      "quote": "External presenters who have a personal Microsoft account or a work or school account are asked to sign in before they join an event.",
+      "quote": "When organizers with this policy create events, external presenters must verify their identity before joining",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing; summary",
+      "where": "controls[0].note; What's changing; Governance controls",
+      "type": "command",
+      "claim": "The policy value Yes, verify accounts corresponds to PowerShell value EOTP.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
+      "quote": "| Yes, verify accounts | EOTP | When organizers with this policy create events, external presenters must verify their identity before joining",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].note; What's changing; Governance controls",
+      "type": "command",
+      "claim": "The policy value No verification needed corresponds to PowerShell value None.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
+      "quote": "| No verification needed | None | **This is the default value**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The normal policy default leaves verification to the organiser, supporting user-opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
+      "quote": "| No verification needed | None | **This is the default value**. When organizers with this policy create events, they can decide whether external presenters must verify their identity before joining. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "default",
+      "claim": "When policy does not require verification, the organiser's Meeting options default is No verification needed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
+      "quote": "When verification isn't required, organizers can choose whether to require verification for external presenters by using the following Meeting options settings: ... **No verification needed** (Default)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "When verification is required, presenters with work or school accounts are asked to sign in.",
+      "claim": "When verification is required, presenters with personal Microsoft or work or school accounts are asked to sign in.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
       "quote": "External presenters who have a personal Microsoft account or a work or school account are asked to sign in before they join an event.",
@@ -157,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Risk assessment: Data exposure; Change & support",
+      "n": 17,
+      "where": "summary; What's changing; Risk assessment: Data exposure and Change & support",
       "type": "behaviour",
-      "claim": "Presenters without an account receive their one-time passcode by email when verification is required.",
+      "claim": "Presenters without an account receive a one-time passcode by email when verification is required.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
       "quote": "If they don't have an account, external presenters receive a one-time passcode in email and must enter it to join.",
@@ -168,21 +212,21 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 18,
       "where": "What's changing; Risk assessment: Change & support; rationale: impact",
       "type": "behaviour",
-      "claim": "An accountless presenter must enter the emailed passcode before joining when verification is required.",
+      "claim": "Presenters using the emailed passcode must enter it before joining.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
-      "quote": "If they don't have an account, external presenters receive a one-time passcode in email and must enter it to join.",
+      "quote": "external presenters receive a one-time passcode in email and must enter it to join.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
+      "n": 19,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "After completing the verification flow and joining, a Verified label appears next to the presenter's name.",
+      "claim": "A Verified label appears next to the presenter's name after the passcode join process.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
       "quote": "After joining, a **Verified** label is displayed next to their name.",
@@ -190,131 +234,54 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "controls[0]: governs and scope; Scope: Policy level; summary",
-      "type": "applicability",
-      "claim": "The events policy verification setting applies to events created by organisers assigned that policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
-      "quote": "When organizers with this policy create events, external presenters must verify their identity before joining by signing in to their personal Microsoft account or their work or school account, or by entering a one-time email passcode.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "The control is at Teams admin center > Meetings > Events policies > policy > Verify external presenters before joining an event.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
-      "quote": "Go to **Meetings** > **Events policies**. ... Select an existing policy or create a new one. ... In the **Verify external presenters before joining an event** dropdown list, select **Yes verify accounts** or **No verification needed**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[0].api; What's changing; Governance guidance: At rollout; Governance controls",
-      "type": "command",
-      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -ExternalPresenterJoinVerification EOTP requires verification.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
-      "quote": "To require external presenters to verify their identity before joining events created by organizers with this policy, run the following command: ... Set-CsTeamsEventsPolicy -Identity <policy name> -ExternalPresenterJoinVerification EOTP",
-      "severity": "minor",
-      "fix": "Keep the command. Append to the existing reference-documentation caveat: 'The cmdlet reference still describes the events policy as preview, although this feature's roadmap item is Launched.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy."
-    },
-    {
-      "n": 19,
-      "where": "controls[0].note; What's changing; Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The policy value Yes, verify accounts maps to EOTP and requires presenters to verify.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
-      "quote": "Yes, verify accounts | EOTP | When organizers with this policy create events, external presenters must verify their identity before joining",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 20,
-      "where": "controls[0].note; What's changing; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "The events policy defaults to No verification needed, represented by None in PowerShell.",
+      "where": "What's changing; Why it matters; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "With verification required, organisers can choose Yes verify accounts, only allowing invited presenters to join.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
-      "quote": "No verification needed | None | **This is the default value**.",
+      "quote": "Organizers can control access by using the following Meeting options settings:\n- **Yes verify accounts, only allowing invited presenters to join**",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "front matter: defaultState; summary; Why it matters; Governance guidance: After rollout",
-      "type": "default",
-      "claim": "Under the default policy, verification is an organiser opt-in choice.",
+      "where": "What's changing; Why it matters; Risk assessment: Security & identity; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The alternative verified mode lets uninvited users holding the link join through the lobby.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
-      "quote": "No verification needed | None | **This is the default value**. When organizers with this policy create events, they can decide whether external presenters must verify their identity before joining.",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "This distinction for event organizers gives them the ability to lock down an event to only the invited external presenters or be more flexible by allowing uninvited users with the link to join through the lobby.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "Why it matters; What's changing",
+      "where": "What's changing",
       "type": "default",
-      "claim": "When the policy does not require verification, the organiser's Meeting options default to No verification needed.",
+      "claim": "When verification is required, letting uninvited users with the link join the lobby is the default organiser mode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
-      "quote": "When verification isn't required, organizers can choose whether to require verification for external presenters ... **No verification needed** (Default)",
+      "quote": "**Yes verify accounts, letting uninvited users with the link join the lobby** (Default)",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "What's changing; Why it matters; Governance guidance: At rollout",
+      "where": "What's changing; Risk assessment: Security & identity; Governance controls",
       "type": "behaviour",
-      "claim": "Organisers can select a verified mode allowing only invited presenters to join.",
+      "claim": "An organiser cannot select No verification needed when the assigned policy requires verification.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
-      "quote": "**Yes verify accounts, only allowing invited presenters to join**",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "**(c)** No verification. (This option will only be available if the tenant admin has also set the policy to no verification.)",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "What's changing; Why it matters; Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Organisers can select a verified mode allowing uninvited users holding the link to join the lobby.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
-      "quote": "**Yes verify accounts, letting uninvited users with the link join the lobby**",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing",
-      "type": "default",
-      "claim": "When verification is required, the default organiser mode permits uninvited link holders to join the lobby.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
-      "quote": "### Verification required for external presenters ... **Yes verify accounts, letting uninvited users with the link join the lobby** (Default)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Requiring verification in the policy removes the organiser's No verification needed choice.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/teams-admin#may-20,-2026",
-      "quote": "(c) No verification. (This option will only be available if the tenant admin has also set the policy to no verification.)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
       "where": "What's changing; Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "External presenters signing in with personal Microsoft accounts are always placed in the lobby when verification is required.",
+      "claim": "Presenters signing in with personal Microsoft accounts always enter the lobby when verification is required.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
       "quote": "External presenters who join by signing in with a personal Microsoft account are always placed in the lobby when verification is required.",
@@ -322,57 +289,90 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing: roadmap and release notes paragraph",
-      "type": "date",
-      "claim": "Microsoft's Teams admin release notes list this feature under May 20, 2026.",
+      "n": 25,
+      "where": "Why it matters; Risk assessment: Security & identity; rationale: risk",
+      "type": "behaviour",
+      "claim": "External presenters whose identities are not verified, including those not signed in, are treated as anonymous users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/teams-admin#may-20,-2026",
-      "quote": "## May 20, 2026\n5. **One-Time Email Passcodes for External Presenters in Teams Events:**",
+      "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
+      "quote": "external presenters whose identities aren't verified are treated as anonymous users in the event. This includes external presenters who aren't signed in with a personal Microsoft account or a work or school account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "summary; What's changing; Why it matters; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "No verification needed at policy level allows organisers to require verification for their own events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
+      "quote": "When verification isn't required, organizers can choose whether to require verification for external presenters by using the following Meeting options settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The administrator's setting determines whether verification is mandatory, while organisers select between the two verified access modes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
+      "quote": "Organizers can control access by using the following Meeting options settings:\n- **Yes verify accounts, only allowing invited presenters to join**\n- **Yes verify accounts, letting uninvited users with the link join the lobby** (Default)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The Teams administrator release notes list this feature under May 20, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "## May 20, 2026\n... **One-Time Email Passcodes for External Presenters in Teams Events:** This feature enables One-Time Email Passcodes to provide an easy way for tenant administrators and event organizers to verify the anonymous, external presenters invited to their events.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not document verification-specific recording or failed-passcode audit/report fields beyond the visible Verified label.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams external presenter join verification audit attendance report passcode expiration attempts; external presenters verification audit. Read feature page, attendance-report page and Purview Teams audit guidance; searched audit-log-activities for presenter, passcode and verification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature performs no actions on its own.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams external presenter verification autonomous actions Meeting options verify accounts settings. Read feature documentation and release-note passages; neither states this blanket absence of autonomous actions.",
+      "severity": "major",
+      "fix": "Remove 'No change: the feature performs no actions on its own.'"
+    },
+    {
+      "n": 31,
       "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Presenter join verification is included in Teams events rather than marked as a Premium add-on.",
+      "claim": "Presenter join verification is included in Teams events rather than marked as a separate Premium capability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison",
       "quote": "| [Join verification for external presenters](events-external-presenter-join-verification) | Not applicable | ![Image of a checkmark for yes.](/en-us/office/media/icons/success-teams.png) | ![Image of a checkmark for yes.](/en-us/office/media/icons/success-teams.png) |",
       "severity": "minor",
-      "fix": "Keep licensing.model as included. Add to the licensing notes and Cost and licensing: 'Teams events require an eligible Teams licence; Microsoft's Teams events licensing overview lists Microsoft 365 Business Basic, Business Standard and Business Premium among foundational event licences.' Cite https://learn.microsoft.com/microsoftteams/events-licensing. This states the product requirement, not entitlement to every event capability."
-    },
-    {
-      "n": 30,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
-      "type": "availability",
-      "claim": "The feature comparison lists presenter join verification for events up to 1,000 attendees.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison",
-      "quote": "| Feature | Meetings | Events up to 1,000 attendees | Events optimized for large audiences | ... | [Join verification for external presenters](events-external-presenter-join-verification) | Not applicable | ![Image of a checkmark for yes.]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
-      "type": "availability",
-      "claim": "The feature comparison lists presenter join verification for events optimized for large audiences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison",
-      "quote": "| [Join verification for external presenters](events-external-presenter-join-verification) | Not applicable | ![Image of a checkmark for yes.](/en-us/office/media/icons/success-teams.png) | ![Image of a checkmark for yes.](/en-us/office/media/icons/success-teams.png) |",
-      "severity": null,
-      "fix": null
+      "fix": "Keep licensing.model as included. Name the underlying product licence requirement in the licensing notes and Cost and licensing: 'Teams events require an eligible Teams licence; Microsoft's Teams events licensing overview lists Microsoft 365 Business Basic, Business Standard and Business Premium among licences with foundational event features.' Cite https://learn.microsoft.com/microsoftteams/events-licensing. Do not imply those licences include every advanced event feature."
     },
     {
       "n": 32,
-      "where": "Scope: Who",
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "availability",
-      "claim": "The feature comparison lists join verification for external presenters as not applicable to meetings.",
+      "claim": "The feature comparison ticks presenter join verification for both events up to 1,000 attendees and events optimised for large audiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison",
-      "quote": "| [Join verification for external presenters](events-external-presenter-join-verification) | Not applicable |",
+      "quote": "| [Join verification for external presenters](events-external-presenter-join-verification) | Not applicable | ![Image of a checkmark for yes.](/en-us/office/media/icons/success-teams.png) | ![Image of a checkmark for yes.](/en-us/office/media/icons/success-teams.png) |",
       "severity": null,
       "fix": null
     },
@@ -380,7 +380,7 @@
       "n": 33,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The same comparison marks anonymous-user email-code verification in ordinary meetings as Premium.",
+      "claim": "The same comparison marks anonymous-user email-code verification in meetings as Premium.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison",
       "quote": "| [Anonymous users can join a meeting after verifying](anonymous-users-in-meetings#anonymous-users-can-join-a-meeting-after-verifying-with-an-email-code-teams-premium) | Premium |",
@@ -391,10 +391,10 @@
       "n": 34,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft publishes no meter specific to this feature.",
+      "claim": "Microsoft publishes no meter specific to presenter join verification.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams ExternalPresenterJoinVerification licensing price meter email passcode verification. Opened events-external-presenter-join-verification, meetings-events-feature-comparison and events-licensing; none specifies a presenter-verification meter.",
+      "quote": "Searched: Teams external presenters join verification licensing price meter service protection email one time passcode. Read join-verification documentation, meetings-events-feature-comparison and events-licensing; none names a meter for presenter verification.",
       "severity": null,
       "fix": null
     },
@@ -402,10 +402,10 @@
       "n": 35,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft publishes no separate licence specific to presenter join verification.",
+      "claim": "Microsoft publishes no separate licence for this feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams ExternalPresenterJoinVerification licensing price meter email passcode verification. Opened the feature page, feature comparison and events-licensing; no separate presenter-verification licence is specified.",
+      "quote": "Searched: Teams external presenters join verification licensing price meter service protection email one time passcode. Read feature, comparison and events-licensing pages; none specifies a separate presenter-verification licence.",
       "severity": null,
       "fix": null
     },
@@ -413,100 +413,111 @@
       "n": 36,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft publishes no separate price or charge specific to presenter join verification.",
+      "claim": "Microsoft publishes no separate price or charge for this feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams ExternalPresenterJoinVerification licensing price meter email passcode verification. Opened the feature page, feature comparison and events-licensing; no separate presenter-verification price or charge is specified.",
+      "quote": "Searched: Teams external presenters join verification licensing price meter service protection email one time passcode. Read feature, comparison and events-licensing pages; none publishes a separate presenter-verification price or charge.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "controls[0].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The Set-CsTeamsEventsPolicy reference does not list ExternalPresenterJoinVerification.",
+      "where": "What's changing; Scope: Who",
+      "type": "behaviour",
+      "claim": "The event categories discussed include webinars among events up to 1,000 attendees and town halls among events optimised for large audiences.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"ExternalPresenterJoinVerification\" \"Set-CsTeamsEventsPolicy\". Opened the feature page and Set-CsTeamsEventsPolicy reference; searched the full reference for ExternalPresenterJoinVerification, with no match. The feature page documents the parameter.",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "Controls whether users with this policy can create events with up to 1,000 attendees, such as webinars. ... Controls whether users with this policy can create events optimized for large audiences, such as town halls.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not describe verification-specific records beyond the Verified label.",
+      "where": "Scope: Who",
+      "type": "availability",
+      "claim": "The feature comparison lists presenter join verification as not applicable to meetings.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"external presenters\" \"verification\" \"audit\"; Teams external presenter join verification audit log attendance report passcode expiration attempts. Opened feature, attendance-report and audit pages; searched audit-log-activities for presenter, passcode, verification and eOTP.",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison",
+      "quote": "| [Join verification for external presenters](events-external-presenter-join-verification) | Not applicable |",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The feature performs no actions on its own.",
-      "status": "unsupported",
+      "where": "controls[0].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The Set-CsTeamsEventsPolicy reference does not list ExternalPresenterJoinVerification.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: Teams external presenters verification autonomous actions Meeting options verify accounts settings; \"external presenters\" \"verification\" \"autonomous\". Opened the feature page and read Teams admin release-note excerpts; neither states this blanket absence.",
-      "severity": "major",
-      "fix": "Remove 'No change: the feature performs no actions on its own.' Replace it with 'When verification is required, external presenters must sign in or enter an emailed one-time passcode before joining.'"
+      "quote": "Searched: ExternalPresenterJoinVerification throughout the fetched Set-CsTeamsEventsPolicy reference; no match. Read its syntax and description. The feature page independently documents the parameter and EOTP/None commands.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 40,
-      "where": "Why it matters; rationale: risk and impact",
-      "type": "default",
-      "claim": "Nothing changes by default until an administrator or organiser opts into verification.",
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents the organiser-side verification choice through its Meeting options labels without a fuller organiser navigation procedure.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
-      "quote": "No verification needed | None | **This is the default value**. ... **No verification needed** (Default)",
-      "severity": "minor",
-      "fix": "Narrow 'Nothing changes by default' and equivalent absolute opt-in wording to 'By default, neither the events policy nor the organiser's Meeting options require verification.' Add: 'Microsoft reserves the right to enforce email one-time passcode verification for external event participants to protect service health and guard against fraud or abuse. This enforcement is a service protection measure, not a licensed capability, and is not tied to a specific SKU tier.' Cite https://learn.microsoft.com/microsoftteams/events-licensing#service-protection."
+      "source": null,
+      "quote": "Searched: external presenters Meeting options verification. Read the feature page and release-note passage; they list the organiser choices but not a fuller route. Search excerpts also returned the Teams settings and policies reference with Meeting options wording.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 41,
-      "where": "Governance controls: paragraph after table",
+      "where": "Open questions: passcode validity",
       "type": "absence",
-      "claim": "The feature's organiser-side documentation gives the Meeting options labels without a fuller navigation path.",
+      "claim": "The validity period for this event-presenter email passcode is not documented in the checked material.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"external presenters\" \"Meeting options\" \"verification\" \"steps\"; Teams external presenters verification autonomous actions Meeting options verify accounts settings. Opened the feature page and read release notes; they name the Meeting options settings, not a fuller route.",
+      "quote": "Searched: Teams external presenter join verification audit attendance report passcode expiration attempts; external presenters passcode valid attempts. Read feature page and release notes; returned Entra B2B OTP documentation describes a different authentication scenario.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Governance controls: paragraph after table",
-      "type": "behaviour",
-      "claim": "The administrator policy requires verification or allows organiser choice, while organisers select the verified admission mode.",
+      "where": "Open questions: passcode attempts",
+      "type": "absence",
+      "claim": "The allowed number of passcode attempts for this event-presenter feature is not documented in the checked material.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/teams-admin#may-20,-2026",
-      "quote": "Based on what the admin has set for the tenant, the event organizer will have another set of options available to them ... (a) Verify external presenters, only allowing invited accounts to join; (b) Verify external presenters, allowing uninvited users to join the lobby",
+      "source": null,
+      "quote": "Searched: Teams external presenter join verification audit attendance report passcode expiration attempts; external presenters passcode valid attempts. Read feature documentation and release notes; no attempt limit for this feature was stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
+      "where": "Why it matters; rationale: risk and impact",
+      "type": "default",
+      "claim": "Nothing changes by default until an administrator or organiser opts into verification.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
+      "quote": "| No verification needed | None | **This is the default value**. When organizers with this policy create events, they can decide whether external presenters must verify their identity before joining. |",
+      "severity": "minor",
+      "fix": "Narrow 'Nothing changes by default' and equivalent absolute opt-in wording to 'By default, neither the events policy nor the organiser's Meeting options require verification.' Add the qualification: 'Microsoft reserves the right to enforce email one-time passcode verification for external event participants as a service-protection measure against fraud or abuse, independent of SKU tier.' Cite https://learn.microsoft.com/microsoftteams/events-licensing#service-protection. The reservation does not establish that the normal documented defaults have changed."
+    },
+    {
+      "n": 44,
       "where": "Governance guidance: At rollout; Governance controls",
       "type": "consistency",
       "claim": "Every control the governance checklist directs readers to set is represented in the controls table.",
       "status": "contradicted",
       "source": "page",
-      "quote": "'Tell organisers which Meeting options choice to use: invited presenters only, or uninvited users with the link to the lobby.' The table contains only the administrator events-policy control, not the organiser's Meeting options control.",
+      "quote": "Checklist: 'Tell organisers which Meeting options choice to use: invited presenters only, or uninvited users with the link to the lobby.' The controls table has only the administrator events-policy control.",
       "severity": "minor",
-      "fix": "Remove the At rollout bullet 'Tell organisers which Meeting options choice to use: invited presenters only, or uninvited users with the link to the lobby.' Retain the behaviour description and existing administrator policy row; do not add a control row."
+      "fix": "Remove the At rollout bullet 'Tell organisers which Meeting options choice to use: invited presenters only, or uninvited users with the link to the lobby.' Keep the verified behaviour descriptions and existing administrator control row; do not add a row."
     }
   ],
   "precheck": {
-    "at": "2026-12-17T10:08:18.595Z",
+    "at": "2026-12-18T15:23:16.706Z",
     "summary": {
       "links": 6,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -517,28 +528,28 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/set-up-events",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/teams-admin",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -547,26 +558,22 @@
         "side": "ui",
         "governs": "Whether external presenters must verify before joining events created by organisers with the policy",
         "docs": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Meetings",
           "Events policies",
           "Verify external presenters before joining an event"
         ],
-        "missing": [
-          "Meetings",
-          "Events policies",
-          "Verify external presenters before joining an event"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether external presenters must verify before joining events created by organisers with the policy",
         "docs": "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsEventsPolicy",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -574,6 +581,12 @@
   "history": [
     {
       "date": "2026-11-29",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-17",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

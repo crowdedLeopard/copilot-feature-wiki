@@ -103,18 +103,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 62 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-17"
+  status: "held"
+  date: "2026-12-18"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 62
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "ec71bb19a6adcea3ecab208f0930718e"
 ---
 
@@ -209,4 +211,11 @@ The Graph call is a preview Tenant Configuration Management API in the beta vers
 risk: Medium. One share action can reach a whole team, and Microsoft Learn does not say whether the org-wide Sharing setting in the Microsoft 365 admin center applies to sharing with a team.
 cost: Low. Sharing creates admin and support work; no separate price or meter for the sharing action is published. Using the shared agent can incur Copilot Credits under pay-as-you-go, depending on its capabilities.
 impact: Medium. Agent owners and the members of the teams they pick notice it, because members are told in the team's main channel when the notification is sent.
+-->
+
+<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance guidance: At rollout / licensing: Pay-as-you-go users can access agents without a full Copilot licence, without stating the additional billing-policy and group prerequisites for SharePoint knowledge. | Found: For agents that use SharePoint files as knowledge sources, the billing policy must be connected to the SharePoint agents service and users must be in the security group assigned to the billing policy. | Fix: After the pay-as-you-go access sentence in At rollout, add: 'For agents that use SharePoint files as knowledge sources, the billing policy must be connected to the SharePoint agents service, and users must belong to the security group assigned to that billing policy.' This qualification is documented at https://learn.microsoft.com/plugins/prerequisites#agent-capabilities-and-licensing-models. | Source: https://learn.microsoft.com/plugins/prerequisites
+- [contradicted, blocker] Governance guidance: At rollout / licensing: The new Copilot Studio sharing page requires a Microsoft Copilot Studio per-user licence without restricting that requirement to a particular sharing workflow. | Found: For the earlier viewing-and-testing workflow, recipients need a Copilot Studio per-user license. | Fix: Replace 'the new Copilot Studio sharing page separately requires a Microsoft Copilot Studio per-user licence' with 'the Copilot Studio sharing page requires a Copilot Studio per-user licence for recipients in the earlier viewing-and-testing workflow, and says authoring access, editing permission and entitlement to use a published agent are not interchangeable'. Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent
 -->
