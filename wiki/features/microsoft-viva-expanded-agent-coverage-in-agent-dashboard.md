@@ -148,15 +148,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 109 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
 version: 7
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-18"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 109
-  confirmed: 108
+  claims: 100
+  confirmed: 99
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -261,9 +263,11 @@ cost: Low. The known cost of this expansion is admin time to review access and e
 impact: Medium. Leaders, analysts and admins with Agent Dashboard access would see third-party agent figures.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] licensing.notes; Cost and licensing; Governance guidance: Before rollout / licensing: The Agent Dashboard page requires at least 50 assigned Microsoft Copilot licences for the current Agent 365 Dashboard view. | Found: Copilot Agent Dashboard: Your organization must have at least 50 Microsoft Copilot licenses assigned and have agent activity. Agent 365 Dashboard: The same licensing requirements as the Copilot Agent Dashboard view. | Fix: After this licensing requirement, add: 'Microsoft's Copilot Dashboard licence table also lists Agent Dashboard access with at least 50 assigned Viva Insights licences, whereas the Agent Dashboard page specifies 50 Copilot licences.' Cite https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard alongside https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every monitoring control the governance checklist asks readers to check appears in the controls table. | Found: Checklist: Compare sessions shown in the dashboard with the Activity tab of a synced third-party agent. Table: Agent Dashboard access, web app access, non-public-agent visibility, and third-party coverage switch only. | Fix: Remove the After rollout bullet beginning 'Compare sessions shown in the dashboard with the Activity tab': this monitoring step has no corresponding row in the controls table.
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Connected platform connections are read-only by design. | Found: Connected platform connections are read-only by design: ... The only exceptions are lifecycle actions, such as delete or suspend, that an administrator takes on a synchronized agent in Agent 365. | Fix: After 'connections are read-only by design', add 'except administrator-initiated lifecycle actions such as delete or suspend, which require separate, optional source-platform permissions'. The same cited Connected platforms page documents this qualification. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms
+- [supported, minor] licensing.notes; Cost and licensing; Governance guidance: Before rollout / licensing: The Agent Dashboard page requires at least 50 assigned Microsoft Copilot licences for the current Agent 365 Dashboard view. | Found: Copilot Agent Dashboard: Your organization must have at least 50 Microsoft Copilot licenses assigned and have agent activity. Agent 365 Dashboard: The same licensing requirements as the Copilot Agent Dashboard view. | Fix: After the requirement, add: 'Microsoft's Copilot Dashboard licence table also lists Agent Dashboard access with at least 50 assigned Viva Insights licences, whereas the Agent Dashboard page specifies 50 Copilot licences.' Cite https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard, already listed in sources. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
+- [supported, minor] Governance guidance: After rollout / behaviour: Registry Activity monitoring depends on observability support on the connected platform. | Found: The platform supports observability. Check the Management table and the platform's sign-in-method limitations. Amazon Bedrock connections that use workload identity federation don't collect activity yet. | Fix: Remove the After rollout bullet beginning 'Compare sessions shown in the dashboard with the Activity tab'. This also resolves the checklist/table mismatch without adding sign-in-method prerequisites for a separate monitoring surface. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/third-party-agent-observability
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every monitoring control that the governance checklist asks readers to check has a controls-table row. | Found: Checklist: Compare sessions shown in the dashboard with the Activity tab of a synced third-party agent. Table: Agent Dashboard access, web app access, non-public-agent visibility, and third-party coverage switch only. | Fix: Remove the After rollout bullet beginning 'Compare sessions shown in the dashboard with the Activity tab'. It asks readers to use a monitoring control that has no controls-table row.
 -->

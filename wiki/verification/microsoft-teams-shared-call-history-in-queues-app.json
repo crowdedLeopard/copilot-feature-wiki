@@ -3,7 +3,7 @@
   "roadmapId": 530579,
   "title": "Microsoft Teams: shared call history for call queues in the Queues app",
   "status": "verified-with-gaps",
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 62,
-    "confirmed": 60,
+    "claims": 58,
+    "confirmed": 56,
     "unconfirmed": 1,
     "contradicted": 1,
     "blocker": 0,
     "major": 1,
     "minor": 4
   },
-  "summary": "The roadmap details, licensing prerequisites and both governance controls are supported. The blanket statement that shared call history has no automated actions is not documented and should be removed; Microsoft also gives conflicting guidance about channel-based queues.",
+  "summary": "The roadmap facts, licensing requirements and governance commands are supported. Remove the undocumented blanket claim that there are no automated actions, acknowledge Microsoft's conflicting guidance on channel-based queues, and cite the source for personal history and status updates.",
   "claims": [
     {
       "n": 1,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "The Queues app supports shared history for missed calls in a queue.",
+      "claim": "Shared call history includes missed calls in a queue.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Queues app now supports shared history for all missed, incoming, and outgoing calls in a queue.",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "Shared history includes incoming calls in the queue.",
+      "claim": "Shared call history includes incoming calls in a queue.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Queues app now supports shared history for all missed, incoming, and outgoing calls in a queue.",
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "Shared history includes outgoing calls in the queue.",
+      "claim": "Shared call history includes outgoing calls in a queue.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Queues app now supports shared history for all missed, incoming, and outgoing calls in a queue.",
@@ -59,9 +59,20 @@
     },
     {
       "n": 4,
-      "where": "What's changing; Why it matters",
+      "where": "front matter: defaultState; What's changing; Why it matters; Governance controls; rationale: risk, impact",
+      "type": "default",
+      "claim": "Shared call history is admin-opt-in, enabled by configuring and assigning a Shared Call History template.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
+      "quote": "Select the call queue you want to have shared call history for.\n3. On the General info tab, scroll to find the Shared call history template section.\n4. Select the appropriate Shared Call History template from the dropdown.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says a Teams admin enables shared history and chooses access for all queue members or authorized users only.",
+      "claim": "The roadmap says admins choose access for all queue members or only authorized users.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Shared history can be enabled by your Teams admin, who can choose to grant access to either: All members of the queue, or  Only authorized users",
@@ -69,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -80,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is January CY2026.",
@@ -91,21 +102,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "General Availability is a listed release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 8,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "Targeted Release is a listed release phase.",
+      "claim": "The roadmap release phases are General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -116,7 +116,7 @@
       "n": 9,
       "where": "front matter: platforms; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Desktop.",
+      "claim": "The roadmap lists Desktop and Mac.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
@@ -125,17 +125,6 @@
     },
     {
       "n": 10,
-      "where": "front matter: platforms; summary; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Mac.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -146,76 +135,32 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: defaultState; Why it matters; Governance controls; rationale",
-      "type": "default",
-      "claim": "Shared history is admin-opt-in rather than automatically enabled for queues.",
+      "n": 11,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap specifies no preview date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Shared history can be enabled by your Teams admin, who can choose to grant access to either: All members of the queue, or  Only authorized users",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "The roadmap feature belongs to Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Shared history is included within the Queues app licensing prerequisites named by the briefing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
-      "quote": "Users require Queues App to access the features described in this article. See Queues App licensing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "summary; licensing.notes; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "Queues app users require a Teams Phone licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
-      "quote": "Users must have a Teams Phone and a Teams Premium license to use Queues app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "summary; licensing.notes; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "All Queues app users require Teams Premium.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing",
-      "quote": "All Queues App users require a Teams Premium license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "licensing.notes; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "Users require the Queues app to access shared call history.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-shared-call-history",
-      "quote": "Users require Queues App to access the features described in this article. See Queues App licensing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate price or meter for shared call history at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"shared call history\" pricing meter license. Opened Shared Call History planning and template setup, Manage Queues app, and Voice applications prerequisites and licensing; none publishes a separate shared-history price or meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The missed-call history includes callers who abandon.",
+      "claim": "Missed calls include callers who abandon the queue.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
       "quote": "Abandoned calls - the caller hangs up before being answered or before timing out.",
@@ -223,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Missed calls include callers sent to shared voicemail on timeout.",
+      "claim": "Missed calls include calls sent to shared voicemail by timeout, overflow or no-agents handling.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
       "quote": "Call exceptions - calls that receive the timeout, overflow, or no agents treatment where the destination is Shared voicemail.",
@@ -234,29 +179,7 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Missed calls include callers sent to shared voicemail on overflow.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
-      "quote": "Call exceptions - calls that receive the timeout, overflow, or no agents treatment where the destination is Shared voicemail.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Missed calls include callers sent to shared voicemail by the no-agents treatment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
-      "quote": "Call exceptions - calls that receive the timeout, overflow, or no agents treatment where the destination is Shared voicemail.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
+      "n": 15,
       "where": "What's changing; Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Authorized users and representatives can see shared voicemails when shared history is enabled.",
@@ -267,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Risk assessment; Governance guidance",
+      "n": 16,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Shared history shows call-log status as in progress, resolved or unresolved.",
+      "claim": "Shared history displays call-log statuses of in progress, resolved or unresolved.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-shared-call-history",
       "quote": "Status of each call log, whether it's in-progress, resolved, or unresolved.",
@@ -278,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 17,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Shared history shows call times.",
+      "claim": "Shared history displays call times and duration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-shared-call-history",
       "quote": "Call times and duration.",
@@ -289,21 +212,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 18,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Shared history shows call duration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-shared-call-history",
-      "quote": "Call times and duration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Shared history shows call participants.",
+      "claim": "Shared history displays call participants.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-shared-call-history",
       "quote": "Call participants.",
@@ -311,18 +223,18 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 19,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Representatives can call back customers whose calls they missed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-shared-call-history",
-      "quote": "With Shared Call History for call queues, representatives can:\n- Call back customers whose calls they missed.",
+      "quote": "Call back customers whose calls they missed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 20,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Representatives can call back customers who left voicemails.",
@@ -333,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Shared history shows the last 3,000 entries or six months of calls per voice application.",
+      "claim": "Shared history shows the last 3,000 entries per voice application.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-shared-call-history",
       "quote": "Shared Call History shows the last 3,000 entries, or 6 months of calls, per voice application.",
@@ -344,106 +256,117 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[0].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Teams admin center > Voice > Templates and resources > Templates > Shared call history > Add > Incoming missed calls permission reaches the missed-call visibility control.",
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The history window is alternatively described as 6 months of calls per voice application.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
-      "quote": "go to Voice > Templates and resources.\n2. Select Templates.\n3. Select Shared call history as the template type.\n4. Select Add to create a new Shared Call History template.",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-shared-call-history",
+      "quote": "Shared Call History shows the last 3,000 entries, or 6 months of calls, per voice application.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 23,
+      "where": "controls[0].ui; controls[0].note; What's changing; Governance controls",
+      "type": "admin-path",
+      "claim": "Teams admin center > Voice > Templates and resources > Templates > Shared call history > Add reaches Incoming missed calls permission and Answered and outbound calls permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
+      "quote": "go to Voice > Templates and resources.\n2. Select Templates.\n3. Select Shared call history as the template type.\n4. Select Add",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "controls[0].api; Governance controls",
       "type": "command",
-      "claim": "New-CsSharedCallHistoryTemplate with Name, Description, IncomingMissedCalls AuthorizedUsersOnly and AnsweredAndOutboundCalls AuthorizedUsersOnly creates the specified access template.",
+      "claim": "New-CsSharedCallHistoryTemplate -Name <String> -Description <String> -IncomingMissedCalls AuthorizedUsersOnly -AnsweredAndOutboundCalls AuthorizedUsersOnly creates the template with the stated access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-cssharedcallhistorytemplate?view=teams-ps",
-      "quote": "New-CsSharedCallHistoryTemplate\n    -Name <String>\n    -Description <String>\n    [-IncomingMissedCalls <Object>]\n    [-AnsweredAndOutboundCalls <Object>]\n    [-IncomingRedirectedCalls <Object>]",
+      "quote": "New-CsSharedCallHistoryTemplate\n    -Name <String>\n    -Description <String>\n    [-IncomingMissedCalls <Object>]\n    [-AnsweredAndOutboundCalls <Object>]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[1].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The template setup page gives Voice > Call queues > call queue > General info > Shared call history template in Teams admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
-      "quote": "go to Voice > Call queues.\n2. Select the call queue you want to have shared call history for.\n3. On the General info tab, scroll to find the Shared call history template section.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[1].api; Governance controls; Governance guidance",
-      "type": "command",
-      "claim": "Set-CsCallQueue -Identity <Guid> -SharedCallQueueHistoryTemplateId <String> applies a shared-history template to a queue.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue?view=teams-ps",
-      "quote": "Set-CsCallQueue\n    -Identity <Guid>\n    [-SharedCallQueueHistoryTemplateId <String>]\nThe SharedCallQueueHistoryTemplateId parameter indicates the Shared Call History template to apply to the call queue.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[0].note; What's changing; Governance controls",
-      "type": "admin-path",
-      "claim": "The template form also has an Answered and outbound calls permission control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
-      "quote": "8. Select the appropriate Answered and outbound calls permission level.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
+      "n": 25,
       "where": "controls[0].note; What's changing; Governance controls",
       "type": "command",
       "claim": "IncomingMissedCalls accepts None, AuthorizedUsersOnly and AuthorizedUsersAndAgents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-cssharedcallhistorytemplate?view=teams-ps",
-      "quote": "-IncomingMissedCalls\nWho sees Call Queue incoming missed calls and shared voicemails in the shared call history.\nSupported values: None | AuthorizedUsersOnly | AuthorizedUsersAndAgents",
+      "quote": "Who sees Call Queue incoming missed calls and shared voicemails in the shared call history.\n\nSupported values: None | AuthorizedUsersOnly | AuthorizedUsersAndAgents",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 26,
       "where": "controls[0].note; What's changing; Governance controls",
       "type": "command",
       "claim": "AnsweredAndOutboundCalls accepts None, AuthorizedUsersOnly and AuthorizedUsersAndAgents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-cssharedcallhistorytemplate?view=teams-ps",
-      "quote": "-AnsweredAndOutboundCalls\nWho sees Call Queue answered and outbound calls in the shared call history.\nSupported values: None | AuthorizedUsersOnly | AuthorizedUsersAndAgents",
+      "quote": "Who sees Call Queue answered and outbound calls in the shared call history.\n\nSupported values: None | AuthorizedUsersOnly | AuthorizedUsersAndAgents",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 27,
       "where": "controls[0].note; What's changing; Why it matters; Governance controls",
       "type": "default",
       "claim": "IncomingMissedCalls defaults to None.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-cssharedcallhistorytemplate?view=teams-ps",
-      "quote": "-IncomingMissedCalls\nWho sees Call Queue incoming missed calls and shared voicemails in the shared call history.\nSupported values: None | AuthorizedUsersOnly | AuthorizedUsersAndAgents\nDefault value: | None",
+      "quote": "-IncomingMissedCalls\nWho sees Call Queue incoming missed calls and shared voicemails in the shared call history.\nSupported values: None | AuthorizedUsersOnly | AuthorizedUsersAndAgents\nDefault value: None",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 28,
       "where": "controls[0].note; What's changing; Why it matters; Governance controls",
       "type": "default",
       "claim": "AnsweredAndOutboundCalls defaults to None.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-cssharedcallhistorytemplate?view=teams-ps",
-      "quote": "-AnsweredAndOutboundCalls\nWho sees Call Queue answered and outbound calls in the shared call history.\nSupported values: None | AuthorizedUsersOnly | AuthorizedUsersAndAgents\nDefault value: | None",
+      "quote": "-AnsweredAndOutboundCalls\nWho sees Call Queue answered and outbound calls in the shared call history.\nSupported values: None | AuthorizedUsersOnly | AuthorizedUsersAndAgents\nDefault value: None",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 29,
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "One Shared Call History template can be used by multiple call queues.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
+      "quote": "The same Shared Call History template can be used across multiple call queues.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Changing a template changes all call queues that reference it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
+      "quote": "When a Shared Call History template is changed, all the call queues that reference the template are also changed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "When exception handling redirects a call from queue A to queue B, its missed and answered history is associated with queue B.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
+      "quote": "If a call arrives in call queue A and exception handling (overflow, timeout, no agents) redirects it to call queue B, the missed and answered call history is associated with call queue B.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
       "where": "Why it matters; Risk assessment: Data exposure; Scope; rationale: risk",
       "type": "role",
       "claim": "AuthorizedUsersAndAgents grants visibility to queue representatives as well as authorized users.",
@@ -454,43 +377,21 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "What's changing; Governance guidance; Governance controls",
-      "type": "behaviour",
-      "claim": "One shared-history template can be used by multiple call queues.",
+      "n": 33,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "Authorized users are assigned to individual call queues in the Authorized users step.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
-      "quote": "The same Shared Call History template can be used across multiple call queues.",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue",
+      "quote": "Step 8: Authorized users\nAuthorized users specifies the users who are authorized to make changes to this call queue.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure; Governance guidance",
-      "type": "behaviour",
-      "claim": "Changing a shared-history template changes every queue that references it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
-      "quote": "When a Shared Call History template is changed, all the call queues that reference the template are also changed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Exception handling that redirects a call from queue A to queue B associates its missed and answered history with queue B.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
-      "quote": "If a call arrives in call queue A and exception handling (overflow, timeout, no agents) redirects it to call queue B, the missed and answered call history is associated with call queue B.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
+      "n": 34,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Up to 15 authorized users can be assigned per call queue.",
+      "claim": "A call queue can have up to 15 authorized users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-authorized-users",
       "quote": "There's a maximum of 15 authorized users per each Auto attendant or Call queue.",
@@ -498,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 35,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "role",
-      "claim": "Authorized users need an assigned Teams voice applications policy enabling their configuration changes.",
+      "claim": "Authorized users need an assigned Teams voice applications policy to make the allowed configuration changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-authorized-users",
       "quote": "you need to create a Teams voice applications policy that turns on the change functionality that the user needs and to assign that policy to the user.",
@@ -509,7 +410,7 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 36,
       "where": "Risk assessment: Security & identity",
       "type": "role",
       "claim": "All authorized users must be Enterprise Voice enabled.",
@@ -520,19 +421,19 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 37,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Shared call history has no automated actions.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: \"shared call history\" \"automated actions\" \"automatically\"; \"shared call history\" \"no automated actions\". Opened shared-history planning, call-queue template setup and View call history in the Queues app; none states this blanket exclusion.",
+      "quote": "Searched: \"shared call history\" \"automated actions\" \"automatically\". Read shared-history planning, call-queue template setup and View call history in the Queues app; none states this blanket exclusion.",
       "severity": "major",
-      "fix": "Remove \"No automated actions.\" Keep the documented statements about updating call status and calling customers back."
+      "fix": "Remove \"No automated actions.\" Keep the documented statements about call-log status and calling customers back."
     },
     {
-      "n": 47,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Users can update call-log status.",
       "status": "supported",
@@ -542,18 +443,29 @@
       "fix": "Cite https://support.microsoft.com/en-us/teams/calling/view-call-history-in-the-queues-app-in-microsoft-teams for updating call status and add it to sources."
     },
     {
-      "n": 48,
+      "n": 39,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Call-log status is visible to others with access to the shared history.",
+      "claim": "People who share the queue history can see the call-log status as it changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-shared-call-history",
-      "quote": "When enabled, Shared Call History for call queues allows authorized users and representatives to see the following activity for the queue: [...] Status of each call log, whether it's in-progress, resolved, or unresolved.",
+      "quote": "When enabled, Shared Call History for call queues allows authorized users and representatives to see the following activity for the queue:\n- Status of each call log, whether it's in-progress, resolved, or unresolved.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 40,
+      "where": "controls[1].note; Risk assessment: Change & support; Scope; Governance guidance",
+      "type": "applicability",
+      "claim": "Conference mode must be enabled for shared call history.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
+      "quote": "Prerequisites\n- Conference mode is enabled on the call queue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "controls[1].note; Risk assessment: Change & support; Scope; Governance guidance; Open questions",
       "type": "applicability",
       "claim": "Shared call history is unavailable when a Teams channel is used for queue membership.",
@@ -564,21 +476,10 @@
       "fix": "Add: \"Microsoft's supported configurations table lists Shared Call History as supported for channel-based call queues, whereas the Set-CsCallQueue reference says it is unavailable; the documentation disagrees.\" Cite https://learn.microsoft.com/microsoftteams/aa-cq-reference-limits-supported-configurations#call-queues and add it to sources."
     },
     {
-      "n": 50,
-      "where": "controls[1].note; Risk assessment: Change & support; Scope; Governance guidance",
-      "type": "applicability",
-      "claim": "Conference mode must be enabled for shared call history.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue?view=teams-ps",
-      "quote": "The SharedCallQueueHistoryTemplateId parameter indicates the Shared Call History template to apply to the call queue.\nNote\n`-ConferenceMode` must be set to $true",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
+      "n": 42,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "It can take up to 48 hours after Teams Premium licensing for the Queues app to become available.",
+      "claim": "After Teams Premium licensing, the Queues app can take up to 48 hours to appear.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
       "quote": "Once a user is licensed for Teams Premium, it can take up to 48 hours for Queues app to be available in the Teams client.",
@@ -586,10 +487,43 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 43,
+      "where": "licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Users require the Queues app to access shared call history.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
+      "quote": "Users require Queues App to access the features described in this article. See Queues App licensing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "summary; licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Each Queues app user needs Teams Phone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "Users must have a Teams Phone and a Teams Premium license to use Queues app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "summary; licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Each Queues app user needs Teams Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing",
+      "quote": "All Queues App users require a Teams Premium license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Call queue services require at least one Teams Phone licence.",
+      "claim": "Enabling call queue services requires at least one Teams Phone licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing",
       "quote": "At least one Teams Phone license to enable Teams Phone Agent, Auto Attendant, and Call Queue services.",
@@ -597,7 +531,7 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 47,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Each resource account requires a free Microsoft Teams Phone Resource Account licence.",
@@ -608,7 +542,29 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 48,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price or meter for shared call history at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"shared call history\" \"price\" \"meter\" licensing. Read shared-history planning, template setup, Manage Queues app and Voice applications prerequisites and licensing; no separate shared-history price or meter was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Shared history is included as an option inside the licensed Queues app, whose users require Teams Phone and Teams Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "Users must have a Teams Phone and a Teams Premium license to use Queues app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "Scope: Who",
       "type": "applicability",
       "claim": "Users must belong to at least one call queue to use the Queues app.",
@@ -619,32 +575,21 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 51,
       "where": "Scope: Platforms",
       "type": "availability",
-      "claim": "The Queues app supports Teams desktop, Mac, VDI, touch Teams phones and iOS and Android clients.",
+      "claim": "The Queues app supports Teams desktop, Mac, VDI, touch Teams phones, iOS and Android, but not web clients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
-      "quote": "The Queues app is currently supported on Teams desktop, Mac, and Virtualized Desktop Infrastructure (VDI) clients, Teams phones (touch devices only), and iOS and Android mobile clients.",
+      "quote": "The Queues app is currently supported on Teams desktop, Mac, and Virtualized Desktop Infrastructure (VDI) clients, Teams phones (touch devices only), and iOS and Android mobile clients. It's not supported on web clients.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Scope: Platforms",
-      "type": "availability",
-      "claim": "The Queues app is not supported on web clients.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
-      "quote": "It's not supported on web clients.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
+      "n": 52,
       "where": "Scope: Also covers auto attendants",
       "type": "applicability",
-      "claim": "Shared Call History templates are used for auto attendants as well as call queues.",
+      "claim": "The Shared Call History template is used for both call queues and auto attendants.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
       "quote": "The Shared Call History template is used for both call queues and auto attendants.",
@@ -652,21 +597,32 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "What's changing: instead of only their own; Why it matters: today's behaviour",
-      "type": "default",
-      "claim": "Personal history is the default and shows only a user's own calls until shared history is enabled.",
+      "n": 53,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The template setup page gives Teams admin center > Voice > Call queues > call queue > General info > Shared call history template.",
       "status": "supported",
-      "source": "https://support.microsoft.com/en-us/teams/calling/view-call-history-in-the-queues-app-in-microsoft-teams",
-      "quote": "Personal call history (default)\nPersonal call history shows only your own calls.\nShared call history (optional)\nA Teams admin must turn on shared call history.",
-      "severity": "minor",
-      "fix": "Cite https://support.microsoft.com/en-us/teams/calling/view-call-history-in-the-queues-app-in-microsoft-teams for the personal-history default and add it to sources."
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
+      "quote": "go to Voice > Call queues.\n2. Select the call queue you want to have shared call history for.\n3. On the General info tab, scroll to find the Shared call history template section.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 59,
+      "n": 54,
+      "where": "controls[1].api; Governance guidance: At rollout; Governance controls",
+      "type": "command",
+      "claim": "Set-CsCallQueue -Identity <Guid> -SharedCallQueueHistoryTemplateId <String> applies the template to a queue.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue?view=teams-ps",
+      "quote": "Set-CsCallQueue\n    -Identity <Guid>\n    [-SharedCallQueueHistoryTemplateId <String>]\nThe SharedCallQueueHistoryTemplateId parameter indicates the Shared Call History template to apply to the call queue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
       "where": "controls[1].note; Governance controls; Open questions",
       "type": "date",
-      "claim": "The template setup page's August 17, 2026 change log says assignment moved to the Templates step.",
+      "claim": "The template setup page's August 17, 2026 change log says assignment moved to Templates, despite its General info instructions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
       "quote": "August 17, 2026\n- Assigning templates to a call queue has moved to the new Templates step.",
@@ -674,10 +630,10 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 56,
       "where": "Governance controls",
       "type": "admin-path",
-      "claim": "The call queue setup page places shared-history template selection under Step 7 - Templates.",
+      "claim": "The call queue setup page puts the shared call history template in Step 7 - Templates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue",
       "quote": "Step 7: Templates\nSet the Shared call history for call queue template (optional)\nSelect an existing template from the dropdown or Create a new template.",
@@ -685,30 +641,30 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Governance controls; Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "A call queue's Authorized users step determines who is authorized for that queue.",
+      "n": 57,
+      "where": "What's changing: instead of only their own; Why it matters: today's behaviour",
+      "type": "default",
+      "claim": "Personal history showing only a user's own calls remains the default until an admin turns on shared history.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue",
-      "quote": "Step 8: Authorized users\nAuthorized users specifies the users who are authorized to make changes to this call queue. You can determine the capabilities that the users have through Teams voice applications policies assigned to your users.",
-      "severity": null,
-      "fix": null
+      "source": "https://support.microsoft.com/en-us/teams/calling/view-call-history-in-the-queues-app-in-microsoft-teams",
+      "quote": "Personal call history (default)\nPersonal call history shows only your own calls.\nShared call history (optional)\nA Teams admin must turn on shared call history.",
+      "severity": "minor",
+      "fix": "Cite https://support.microsoft.com/en-us/teams/calling/view-call-history-in-the-queues-app-in-microsoft-teams for the personal-history default and add it to sources."
     },
     {
-      "n": 62,
+      "n": 58,
       "where": "Governance guidance: Before rollout; Governance controls",
       "type": "consistency",
-      "claim": "Every control the governance checklist asks readers to check has a controls-table row.",
+      "claim": "Every control the governance checklist asks administrators to check is represented in the controls table.",
       "status": "contradicted",
       "source": "page",
       "quote": "confirm each has conference mode on [...] Who sees a call queue's missed calls and its answered and outbound calls in shared call history [...] Which call queues use a Shared Call History template",
       "severity": "minor",
-      "fix": "The Before rollout first bullet asks admins to check Conference mode, but neither controls row governs that setting. Remove that checklist instruction; keep the documented prerequisite statements. Do not add a control row."
+      "fix": "Replace the first Before rollout bullet with \"List the call queues whose staff would benefit from a shared history.\" Retain the documented prerequisites in Scope. The checklist asks readers to check Conference mode but neither existing table row governs it. Do not add a control row."
     }
   ],
   "precheck": {
-    "at": "2026-12-17T07:40:56.376Z",
+    "at": "2026-12-18T09:02:55.482Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -827,6 +783,12 @@
     },
     {
       "date": "2026-12-16",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-17",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

@@ -201,14 +201,16 @@ changes:
     note: "Corrected the maker-credential admin path: it runs through the environment's settings only; environment groups use the Control maker credential options (preview) rule under the group's Rules tab."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 123 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 111 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-17"
+  date: "2026-12-18"
   version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 123
-  confirmed: 123
+  claims: 111
+  confirmed: 111
   unconfirmed: 0
   contradicted: 0
   attempts: 0

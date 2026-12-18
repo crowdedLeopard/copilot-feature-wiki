@@ -97,15 +97,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-18"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -207,8 +209,9 @@ cost: Low. The only cost the sources show is admin time to review licences; Queu
 impact: Medium. Calling representatives and supervisors who use the Queues app on Teams mobile are the people who see the new View recap option; other users do not.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Governance guidance: At rollout / record: The notice says users open a recorded call from shared call history on mobile after rollout. | Found: After rollout: - Users can open a recorded call from shared call history and select View recap to review AI-generated notes, key discussion points, and recommended follow-up tasks. | Fix: After the mobile workflow sentence, add: 'The Learn supported-configurations reference still marks Shared Call History as unsupported on Teams Mobile App; MC1558032 specifically describes this mobile workflow.' Cite https://learn.microsoft.com/microsoftteams/aa-cq-reference-limits-supported-configurations#call-queue-feature-compatibility-by-device-type, whose table has 'Shared Call History | Y | N | N | N | N | N | See Note 15' beneath the Teams Desktop, Teams Web and Teams Mobile App headings.
+- [supported, minor] What's changing; Governance guidance: At rollout / record: The notice says mobile users open a recorded call from shared call history after rollout. | Found: Users can open a recorded call from shared call history and select View recap to review AI-generated notes, key discussion points, and recommended follow-up tasks. | Fix: After the mobile workflow sentence, add: 'The Learn supported-configurations reference still marks Shared Call History as unsupported on Teams Mobile App; MC1558032 specifically describes this mobile workflow.' Cite https://learn.microsoft.com/microsoftteams/aa-cq-reference-limits-supported-configurations#call-queue-feature-compatibility-by-device-type, whose device table says 'Shared Call History | Y | N | N | N | N | N | See Note 15'.
+- [supported, minor] Scope: Platforms and clouds / availability: The Queues app management page says iOS and Android mobile clients are supported. | Found: The Queues app is currently supported on Teams desktop, Mac, and Virtualized Desktop Infrastructure (VDI) clients, Teams phones (touch devices only), and iOS and Android mobile clients. | Fix: After the sentence about Queues app support on iOS and Android, add: 'The Teams Premium overview's platform table still lists Mobile as No for the Queues app, in conflict with the Queues app management page.' Cite https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#platform-support-for-queues-app. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
 -->

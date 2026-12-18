@@ -154,15 +154,17 @@ changes:
     note: "Corrected the blocking statements: the admin-centre Block action applies to the selected agent across the organisation; the open question now concerns only the Package Management API block call's coverage of Agent2Agent registrations."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 88 statements confirmed"
 version: 8
 verification:
   status: "verified"
-  date: "2026-12-17"
+  date: "2026-12-18"
   version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 91
+  claims: 88
+  confirmed: 88
   unconfirmed: 0
   contradicted: 0
   attempts: 0

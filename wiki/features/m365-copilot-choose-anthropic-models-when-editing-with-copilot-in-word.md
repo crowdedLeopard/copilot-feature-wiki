@@ -129,15 +129,17 @@ changes:
     note: "Corrected the default state to on: the August 25, 2026 Word [Web] release notes say Sonnet 5 is the default for higher reasoning tasks in Word."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-16"
+  status: "verified-with-gaps"
+  date: "2026-12-18"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -234,4 +236,11 @@ The Anthropic setting is a provider-level control: it decides access to Claude a
 risk: Medium. Document content sent to Claude is processed by Anthropic as a Microsoft subprocessor; for eligible EU Data Boundary customers, Claude Opus 5.5 and Sonnet 5.5 are the models processed within the boundary since December 9, 2026. The provider-level access setting covers it.
 cost: Low. Microsoft documents no meter for this choice; the cost shown by the sources is admin time and user communication. Microsoft's service description lists Edit with Copilot in Word as a Microsoft 365 Copilot (Premium) feature requiring a Microsoft 365 Copilot licence.
 impact: Medium. People who edit Word documents with Copilot see Anthropic models as an option in the model menu; others notice nothing.
+-->
+
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing, final paragraph / behaviour: Microsoft identifies the Message center post by the title Action may be required: Claude models in Microsoft Copilot. | Found: with a title that starts with "Action may be required: Claude models in Microsoft Copilot." | Fix: Replace the final sentence with: Microsoft points administrators to a Message center post sent on November 9, 2026 with a title that starts with "Action may be required: Claude models in Microsoft Copilot". | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
+- [supported, minor] Why it matters; Risk assessment: Data exposure; Governance guidance: Before rollout; rationale: risk / availability: Since December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the boundary. | Found: As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. | Fix: After the EU Data Boundary discussion in Why it matters, add: Microsoft's Copilot Studio model-availability page separately says "Claude models are currently processed outside the EU Data Boundary", differing from the Claude models page's December 9, 2026 commitment for eligible customers using Opus 5.5 and Sonnet 5.5. Link that sentence to https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability#eu-data-boundary. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
 -->

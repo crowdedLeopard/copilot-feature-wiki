@@ -100,18 +100,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-16"
+  status: "held"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 71
+  claims: 71
+  confirmed: 69
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "820159894ca1ef68eb44eb3d21666ec5"
 ---
 
@@ -223,9 +225,11 @@ cost: Variable. Microsoft Learn says agents grounded in SharePoint data need a M
 impact: Medium. Agent builders and site owners notice first, followed by anyone who uses an agent grounded in a list; most users see no change until such an agent is shared with them.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; Scope; Governance guidance: At rollout / licensing: Users in tenants with Copilot Studio pay-as-you-go billing enabled have access to agents grounded in SharePoint data. | Found: For agents that use SharePoint files as knowledge sources, the billing policy must be connected to the SharePoint agents service and users must be in the security group assigned to the billing policy. | Fix: Qualify the pay-as-you-go description with: 'Pay-as-you-go requires an Azure subscription and billing policy setup in the Microsoft 365 admin center. For agents that use SharePoint files as knowledge sources, the billing policy must be connected to the SharePoint agents service and users must belong to the security group assigned to that policy.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites. Preserve the word 'files': this passage does not establish those file-specific conditions for lists. In licensing.notes, replace the unconditional pay-as-you-go entitlement with 'Pay-as-you-go access is subject to the billing-policy and user-access requirements described under Cost and licensing.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: SharePoint lists commonly hold structured operational records such as requests and trackers. | Found: Many organizations store important operational and business data in SharePoint lists, such as help desk tickets, course catalogs, backlogs, and more. | Fix: Remove the uncited introductory clause 'Lists often hold structured records such as registers, requests and trackers, so' and begin the paragraph 'An agent that can read a list gives people a new route to that data in conversation.' | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-sharepoint-lists
-- [contradicted, minor] Governance guidance; Governance controls / consistency: The governance checklist asks readers to check permissions, Restricted SharePoint Search and licensing or billing controls without corresponding control rows. | Found: 'check who can open each'; 'Check that Restricted SharePoint Search is not enabled'; 'Confirm which users hold a Microsoft 365 Copilot licence'. Table: Restricted Content Discovery, agent blocking, list-specific switch absence. | Fix: Remove the Before rollout bullet beginning 'Identify the SharePoint sites and OneDrive lists', and the At rollout bullets beginning 'Check that Restricted SharePoint Search' and 'Confirm which users hold'. These checklist controls have no table rows; retain their factual explanations elsewhere and do not add rows.
+- [supported, minor] Why it matters / behaviour: Lists commonly hold structured operational records such as requests and trackers. | Found: Many organizations store important operational and business data in SharePoint lists, such as help desk tickets, course catalogs, backlogs, and more. | Fix: Remove the uncited introductory clause 'Lists often hold structured records such as registers, requests and trackers, so' and begin the paragraph 'An agent that can read a list gives people a new route to that data in conversation.' | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-sharepoint-lists
+- [contradicted, minor] Governance guidance; Governance controls / consistency: The governance checklist asks readers to check list permissions, Restricted SharePoint Search, licence assignments and pay-as-you-go setup, but none has a corresponding control row. | Found: check who can open each; Check that Restricted SharePoint Search is not enabled; Confirm which users hold a Microsoft 365 Copilot licence, and whether pay-as-you-go billing is set up | Fix: The checklist's list-permission, Restricted SharePoint Search, licence-assignment and pay-as-you-go-setup checks have no matching controls-table rows. Do not treat the existing Restricted Content Discovery or agent-blocking rows as documenting those controls.
 -->

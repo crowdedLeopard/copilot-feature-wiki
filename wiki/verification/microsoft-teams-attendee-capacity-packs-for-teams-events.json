@@ -3,7 +3,7 @@
   "roadmapId": 558856,
   "title": "Microsoft Teams: Attendee Capacity Packs raise event capacity above 3,000 attendees",
   "status": "verified-with-gaps",
-  "date": "2026-12-16",
+  "date": "2026-12-18",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,19 +14,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 51,
-    "confirmed": 50,
+    "claims": 52,
+    "confirmed": 51,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The licensing, capacity limits, prerequisites and management controls are supported by Microsoft documentation, and the rollout details match the roadmap. Minor corrections should include selecting the organiser in the assignment route and remove the concurrent-event monitoring instruction that has no matching controls row.",
+  "summary": "The licensing, capacity limits, prerequisites and controls are supported by the current Microsoft documentation, and the rollout details match the roadmap record. Two minor corrections remain: include organiser selection in the assignment route, and remove the concurrent-event monitoring checklist step that has no corresponding control row.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: licensing.model; licensing.notes; summary; Cost and licensing; rationale: cost",
+      "where": "front matter: licensing; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "Attendee Capacity Packs are add-on licences for Teams Enterprise.",
       "status": "supported",
@@ -37,20 +37,9 @@
     },
     {
       "n": 2,
-      "where": "front matter: defaultState; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "The pack is admin-opt-in: an administrator must assign it before the organiser can use its capacity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage",
-      "quote": "The organizer or organizers with the assigned pack can schedule events up to the maximum attendee capacity of the pack.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "title; summary; What's changing",
       "type": "behaviour",
-      "claim": "Packs raise the maximum event capacity an organiser can set, up to 100,000 attendees.",
+      "claim": "A pack raises the maximum capacity an organiser can set for a Teams event, up to 100,000 attendees.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
       "quote": "Teams Attendee Capacity Packs are add-on licenses for Teams Enterprise that let event organizers host events for up to 100,000 attendees.",
@@ -58,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: licensing.notes; What's changing",
       "type": "licensing",
-      "claim": "Packs are sold in sizes of 5,000, 10,000, 20,000, 35,000, 50,000, 75,000 and 100,000 attendees.",
+      "claim": "The available pack sizes are 5,000, 10,000, 20,000, 35,000, 50,000, 75,000 and 100,000 attendees.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
       "quote": "They can be purchased to support 5,000, 10,000, 20,000, 35,000, 50,000, 75,000, and 100,000 event attendees.",
@@ -69,18 +58,18 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "summary; What's changing; Why it matters; Scope",
       "type": "licensing",
-      "claim": "Teams Enterprise includes events with reactions, raise hand, polls and Q&A for up to 3,000 attendees without a pack.",
+      "claim": "Teams Enterprise includes events with engagement features such as reactions, raise hand, polls and Q&A for up to 3,000 attendees without a pack.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
-      "quote": "With Teams Enterprise, event organizers can:\n- Host events with capabilities to engage with audiences (including reactions, raise hand, polls, and Q&A) for up to 3,000 attendees.",
+      "quote": "With Teams Enterprise, event organizers can:\n\n- Host events with capabilities to engage with audiences (including reactions, raise hand, polls, and Q&A) for up to 3,000 attendees.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "What's changing; Why it matters",
       "type": "licensing",
       "claim": "Teams Enterprise includes view-only events with Q&A for up to 10,000 attendees.",
@@ -91,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "summary; What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "Administrators assign packs to individual organisers in the Teams admin center.",
+      "claim": "An administrator assigns packs to organisers in the Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
       "quote": "As an admin, you assign attendee pack licenses and view and manage assignments in the Teams admin center.",
@@ -102,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "What's changing; Cost and licensing: Term",
       "type": "licensing",
-      "claim": "An organiser can schedule unlimited events within the pack capacity while the licence is assigned and active through the contract term.",
+      "claim": "An organiser can schedule unlimited events while the pack is assigned and active through the contract term.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
       "quote": "Organizers can schedule an unlimited number of events as long as the license is assigned to them and is active through the contract term.",
@@ -113,8 +102,8 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: licensing.notes; What's changing; controls[0].note; Governance guidance",
+      "n": 8,
+      "where": "front matter: licensing.notes; controls[0].note; What's changing; Cost and licensing",
       "type": "licensing",
       "claim": "Each organiser can hold only one attendee pack at a time.",
       "status": "supported",
@@ -124,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 9,
       "where": "What's changing; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Pack capacity replaces rather than adds to base capacity, so a 20,000 pack permits 20,000, not 23,000 attendees.",
+      "type": "licensing",
+      "claim": "Pack capacity replaces rather than adds to base capacity, so a 20,000 pack permits 20,000 attendees, not 23,000.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
       "quote": "The attendee capacities included with Teams Enterprise and an attendee pack aren't combined. For example, an organizer with a 20,000 attendee pack license can host events with engagement capabilities for up to 20,000 attendees (not 23,000).",
@@ -135,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The limit counts attendees in the event at the same time.",
+      "claim": "The attendee limit counts attendees in the event at the same time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
       "quote": "The attendee limit is based on the number of attendees currently in the event at the same time.",
@@ -146,8 +135,8 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Scope",
+      "n": 11,
+      "where": "What's changing; Scope: Who",
       "type": "behaviour",
       "claim": "Organisers, co-organisers and presenters do not count toward the attendee limit.",
       "status": "supported",
@@ -157,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "What's changing; Risk assessment: Data exposure, Autonomy & actions; rationale: risk",
       "type": "behaviour",
-      "claim": "A pack only licenses increased capacity and unlocks no additional feature capabilities or autonomous actions.",
+      "claim": "The pack increases event capacity only and unlocks no other features or autonomous actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
       "quote": "Attendee packs increase capacity for Teams events. They don't unlock any other feature capabilities.",
@@ -168,21 +157,21 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "What's changing",
       "type": "date",
-      "claim": "The packs accompany the April 2026 licensing change moving event features from Teams Premium to Teams Enterprise.",
+      "claim": "The packs arrive with the April 2026 licensing change moving event features from Teams Premium to Teams Enterprise.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/licensing-updates-extend-access-to-advanced-capabilities-in-microsoft-teams-and-/4488312",
-      "quote": "The full slate of changes will go into effect on April 1, 2026:\n... Attendee Capacity Pack add-on licenses for Teams events start from 5,000, and go up to 100,000 attendees",
+      "quote": "The full slate of changes will go into effect on April 1, 2026:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; Scope: Transition; Governance guidance: Before rollout",
+      "n": 14,
+      "where": "What's changing; Why it matters; Scope: Transition; Governance guidance: Before rollout",
       "type": "licensing",
-      "claim": "Organisers with an active Teams Premium licence purchased before 1 April 2026 retain 100,000-attendee events until their current Premium term ends.",
+      "claim": "Organisers with an active Teams Premium licence purchased before 1 April 2026 retain 100,000-attendee events until their current term ends.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
       "quote": "Organizers with an active Teams Premium license purchased before April 1, 2026, can continue to host events for up to 100,000 attendees until their current Teams Premium term ends.",
@@ -190,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 15,
       "where": "What's changing; Why it matters; Governance guidance: Before rollout",
       "type": "licensing",
-      "claim": "After the legacy Premium term expires, events with engagement features above 3,000 attendees need an appropriately sized pack.",
+      "claim": "After the legacy Teams Premium term expires, events with engagement features above 3,000 attendees require an appropriately sized pack.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
       "quote": "After April 1, 2026, when your Teams Premium term expires, events with capabilities to engage with audiences that have more than 3,000 attendees require an attendee pack sized to the desired attendee capacity.",
@@ -201,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 16,
       "where": "front matter: status; What's changing; Scope: Release",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -212,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 17,
       "where": "front matter: releasePhase; What's changing; Scope: Release",
       "type": "record",
-      "claim": "The roadmap release phases are General Availability and Targeted Release.",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -223,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 18,
       "where": "front matter: platforms; What's changing; Scope: Platforms",
       "type": "record",
-      "claim": "The roadmap lists Desktop as the platform.",
+      "claim": "The roadmap platform is Desktop.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\"]",
@@ -234,18 +223,18 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "front matter: targetDate, previewDate; What's changing; Scope: Release",
+      "n": 19,
+      "where": "front matter: targetDate; What's changing; Scope: Release",
       "type": "record",
-      "claim": "The roadmap target is April CY2026, with no preview date.",
+      "claim": "The roadmap target is April CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"April CY2026\", \"previewDate\": null",
+      "quote": "\"targetDate\": \"April CY2026\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 20,
       "where": "front matter: clouds; Scope: Clouds; Open questions",
       "type": "record",
       "claim": "The roadmap lists only Worldwide (Standard Multi-Tenant).",
@@ -256,13 +245,24 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Scope: Clouds; Open questions",
-      "type": "availability",
-      "claim": "Learn lists availability in commercial, worldwide public sector, EDU, GCC, GCC High, DoD and nonprofit environments.",
+      "n": 21,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Managing attendee packs in the Teams admin center requires the Global Administrator role.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
-      "quote": "Attendee packs are available in commercial, worldwide public sector, EDU, GCC, GCC High, DoD, and nonprofit environments.",
+      "source": "https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage",
+      "quote": "You must be assigned the Global Administrator role to access the License Management section and manage all licensing capabilities in the Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Teams Administrators have read-only License Management access and cannot create, modify or remove assignments there.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage",
+      "quote": "Users assigned the Teams Administrator role can access the License Management section in read-only mode and can't create, modify, or remove license assignments or settings.",
       "severity": null,
       "fix": null
     },
@@ -270,7 +270,7 @@
       "n": 23,
       "where": "Why it matters; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Capacity is enforced when attendees join at event time, preventing attendance beyond the limit.",
+      "claim": "Capacity enforcement occurs when attendees join at event time using the organiser's assigned pack, and attendees beyond capacity cannot join.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
       "quote": "Attendee join enforcement occurs at event time based on the attendee pack assigned to the organizer.",
@@ -301,9 +301,9 @@
     },
     {
       "n": 26,
-      "where": "Why it matters; Risk assessment: Change & support; controls[1].note",
+      "where": "controls[1].note; Why it matters; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Removing a pack can leave upcoming events unable to run at their originally scheduled capacity.",
+      "claim": "Removing a pack can leave upcoming events ineligible to run at their originally scheduled capacity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
       "quote": "If an attendee pack is removed after an event is scheduled, the upcoming event might no longer be eligible to run at the originally scheduled capacity.",
@@ -312,12 +312,12 @@
     },
     {
       "n": 27,
-      "where": "Risk assessment: Change & support; controls[1].note; Governance guidance: After rollout",
+      "where": "controls[1].note; Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Teams warns the administrator about affected upcoming events when a pack is removed, including removal as part of reassignment.",
+      "claim": "Teams displays an administrator warning about the impact of removing a pack from an organiser with upcoming events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
-      "quote": "When an admin removes an attendee pack from an organizer who has upcoming events:\n- A warning message is displayed in the Teams admin center explaining the potential impact.",
+      "quote": "When an admin removes an attendee pack from an organizer who has upcoming events:\n\n- A warning message is displayed in the Teams admin center explaining the potential impact.",
       "severity": null,
       "fix": null
     },
@@ -334,9 +334,9 @@
     },
     {
       "n": 29,
-      "where": "Risk assessment: Change & support; controls[1].note",
+      "where": "controls[1].note; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Teams emails the organiser after a pack is removed.",
+      "claim": "Teams emails the organiser when the pack is removed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
       "quote": "The organizer receives an email notification that informs them the attendee pack was removed with a list of affected events.",
@@ -345,28 +345,6 @@
     },
     {
       "n": 30,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "Global Administrator is required to manage licensing in the Teams admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage",
-      "quote": "You must be assigned the Global Administrator role to access the License Management section and manage all licensing capabilities in the Teams admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "Teams Administrators have read-only access to the License Management section.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage",
-      "quote": "Users assigned the Teams Administrator role can access the License Management section in read-only mode and can't create, modify, or remove license assignments or settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
       "where": "Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "An organisation can host up to 50 concurrent events across all organisers.",
@@ -377,13 +355,35 @@
       "fix": null
     },
     {
+      "n": 31,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The events licensing overview places the pack-enabled 100,000-attendee capability under Advanced event features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "With an Attendee Capacity Pack, organizers can scale events up to 100,000 attendees.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Advanced event features category includes Office 365 E1, E3 and E5 and Microsoft 365 E3, E5 and E7.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "| Enterprise | Not applicable | Office 365 E1, E3, E5Microsoft 365 E3, E5, E7 |",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 33,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The Advanced event features category lists Office 365 E1/E3/E5, Microsoft 365 E3/E5/E7, Office 365 and Microsoft 365 A3/A5 for Faculty, and Teams Premium Legacy.",
+      "claim": "The Advanced event features category includes Office 365 and Microsoft 365 A3 and A5 for Faculty.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "Office 365 E1, E3, E5Microsoft 365 E3, E5, E7\nOffice 365 A3 for Faculty, A5 for FacultyMicrosoft 365 A3 for Faculty, A5 for Faculty\nTeams Premium Legacy",
+      "quote": "Office 365 A3 for Faculty, A5 for FacultyMicrosoft 365 A3 for Faculty, A5 for Faculty",
       "severity": null,
       "fix": null
     },
@@ -391,10 +391,10 @@
       "n": 34,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The licensing overview puts support for up to 100,000 attendees through a pack under Advanced event features.",
+      "claim": "The Advanced event features category includes Teams Premium Legacy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "With an Attendee Capacity Pack, organizers can scale events up to 100,000 attendees.",
+      "quote": "| Other | Microsoft Teams ExploratoryMicrosoft Teams TrialMicrosoft Teams Essentials | Teams Premium Legacy |",
       "severity": null,
       "fix": null
     },
@@ -405,7 +405,7 @@
       "claim": "The Microsoft Teams Events service plan must be enabled for users assigned a pack.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage",
-      "quote": "Your organization enabled the Microsoft Teams Events service plan for users who are assigned an attendee pack.",
+      "quote": "Your organization assigned a base license from the advanced event features category and enabled the Microsoft Teams Events service plan for users who are assigned an attendee pack.",
       "severity": null,
       "fix": null
     },
@@ -413,10 +413,10 @@
       "n": 36,
       "where": "Scope: Prerequisite; Cost and licensing: How it is bought",
       "type": "licensing",
-      "claim": "Purchasing Attendee Capacity Pack add-on licences is a prerequisite for managing packs.",
+      "claim": "The organisation must purchase Attendee Capacity Pack add-on licences before assigning packs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage",
-      "quote": "Before you manage attendee packs in the Teams admin center, make sure the following prerequisites are met:\n- Your organization purchased Attendee Capacity Pack add-on licenses.",
+      "quote": "Before you manage attendee packs in the Teams admin center, make sure the following prerequisites are met:\n\n- Your organization purchased Attendee Capacity Pack add-on licenses.",
       "severity": null,
       "fix": null
     },
@@ -424,7 +424,7 @@
       "n": 37,
       "where": "Cost and licensing: How it is bought",
       "type": "licensing",
-      "claim": "An organisation can buy multiple packs of different sizes.",
+      "claim": "An organisation can purchase several packs of different sizes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage",
       "quote": "An organization can purchase multiple packs of varying sizes and assign them to different organizers.",
@@ -435,7 +435,7 @@
       "n": 38,
       "where": "Cost and licensing: How it is bought",
       "type": "behaviour",
-      "claim": "If the organisation has no active packs, the Teams Events page offers a redirect to purchase them in the Microsoft 365 admin center.",
+      "claim": "With no active packs, the Teams Events page redirects to purchasing packs in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage",
       "quote": "If there are no active attendee packs in your organization, you see this page with a redirect to purchase attendee packs in the Microsoft 365 admin center.",
@@ -446,7 +446,7 @@
       "n": 39,
       "where": "Cost and licensing: How it is bought; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "A pack can be reassigned to another organiser by removing it from its current organiser and assigning it to the other.",
+      "claim": "An administrator can remove a pack from one organiser and reassign it to another.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
       "quote": "To reassign an attendee pack, first remove the pack from the current organizer, and then assign it to a different organizer.",
@@ -455,9 +455,9 @@
     },
     {
       "n": 40,
-      "where": "controls[1].note",
+      "where": "controls[1].note; Governance controls table",
       "type": "behaviour",
-      "claim": "A removed pack returns to the available inventory.",
+      "claim": "Removing a pack returns it to available inventory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage",
       "quote": "The pack is returned to the available attendee pack inventory and can be reassigned to another organizer.",
@@ -466,42 +466,53 @@
     },
     {
       "n": 41,
-      "where": "controls[0].note",
-      "type": "behaviour",
-      "claim": "Assigning a different pack to an organiser replaces their existing pack assignment.",
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft Learn describes pack sizes but does not publish pack prices.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage",
-      "quote": "Assigning a different pack to an organizer who is already assigned a pack replaces the existing assignment.",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com \"Attendee Capacity Pack\" price pricing monthly annual. Opened attendee-capacity-pack, attendee-capacity-pack-manage, events-licensing and microsoft-teams-add-on-licensing; read eCDN FAQ pricing search excerpt. No pack price found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "controls[0].ui; Governance guidance: At rollout; Governance controls table",
-      "type": "admin-path",
-      "claim": "The assignment route is Teams admin center > Add-on Licenses > Teams Events > Licenses > Assign to new users > Assign Add-on licenses > Attendee pack.",
+      "where": "Scope: Clouds; Open questions",
+      "type": "availability",
+      "claim": "Learn lists availability in commercial, worldwide public sector, EDU, GCC, GCC High, DoD and nonprofit environments.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage",
-      "quote": "In the Search for a user field, search for and select the organizer or organizers you want to assign the pack to.\nFor each individual user, select the pack size that you want to assign in the Attendee pack column.",
-      "severity": "minor",
-      "fix": "Include the organiser selection in both printed assignment routes: 'Teams admin center > Add-on Licenses > Teams Events > Licenses > Assign to new users > Assign Add-on licenses > organizer > Attendee pack'. Select the organiser using the Search for a user field before choosing the pack size, as documented at https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage."
-    },
-    {
-      "n": 43,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /v1.0/users/{id}/assignLicense assigns a purchased licence to an individual user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0",
-      "quote": "Add or remove licenses for the user to enable or disable their use of Microsoft cloud offerings that the company has licenses to.\nPOST /users/{id | userPrincipalName}/assignLicense",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
+      "quote": "Attendee packs are available in commercial, worldwide public sector, EDU, GCC, GCC High, DoD, and nonprofit environments.",
       "severity": null,
       "fix": null
     },
     {
+      "n": 43,
+      "where": "controls[0].ui; Governance guidance: At rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "Assignment is at Teams admin center > Add-on Licenses > Teams Events > Licenses > Assign to new users > Assign Add-on licenses > Attendee pack.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage",
+      "quote": "In the Search for a user field, search for and select the organizer or organizers you want to assign the pack to. For each individual user, select the pack size that you want to assign in the Attendee pack column.",
+      "severity": "minor",
+      "fix": "Include the target organiser in controls[0].ui.path and both printed assignment routes: 'Teams admin center > Add-on Licenses > Teams Events > Licenses > Assign to new users > Assign Add-on licenses > organizer > Attendee pack'. Select the organiser using Search for a user before choosing the pack size, as documented at https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage."
+    },
+    {
       "n": 44,
+      "where": "controls[0].api; controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/users/{id}/assignLicense assigns a purchased licence using addLicenses with its skuId.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0",
+      "quote": "POST /users/{id | userPrincipalName}/assignLicense\naddLicenses | assignedLicense collection | A collection of assignedLicense objects that specify the licenses to add.\n\"skuId\": \"84a661c4-e949-4bd2-a560-ed7766fcaf2b\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The removal route is Teams admin center > Add-on Licenses > Teams Events > Licenses > organizer > Remove.",
+      "claim": "Pack removal is at Teams admin center > Add-on Licenses > Teams Events > Licenses > organizer > Remove.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage",
       "quote": "In the Teams admin center, go to Add-on Licenses > Teams Events.\nOn the Licenses tab, select the organizer in the table, and then select Remove.",
@@ -509,73 +520,51 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /v1.0/users/{id}/assignLicense removes a purchased licence from an individual user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0",
-      "quote": "Add or remove licenses for the user to enable or disable their use of Microsoft cloud offerings that the company has licenses to.\nPOST /users/{id | userPrincipalName}/assignLicense",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 46,
-      "where": "controls[0].note",
+      "where": "controls[1].api; controls[1].note; Governance controls table",
       "type": "command",
-      "claim": "The assignLicense request identifies licences to add through addLicenses objects containing skuId.",
+      "claim": "POST /v1.0/users/{id}/assignLicense removes licences using removeLicenses containing their skuIds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0",
-      "quote": "\"addLicenses\": [\n        {\n            \"disabledPlans\": [\n                \"8a256a2b-b617-496d-b51b-e76466e88db0\"\n            ],\n            \"skuId\": \"84a661c4-e949-4bd2-a560-ed7766fcaf2b\"",
+      "quote": "POST /users/{id | userPrincipalName}/assignLicense\nremoveLicenses | Guid collection | A collection of skuIds that identify the licenses to remove. Required. Can be an empty collection.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "controls[1].note",
-      "type": "command",
-      "claim": "The removeLicenses property contains the skuIds of the licences to remove.",
+      "where": "front matter: defaultState; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The pack is admin-opt-in: its increased capacity becomes usable after an administrator assigns it to an organiser.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0",
-      "quote": "removeLicenses | Guid collection | A collection of skuIds that identify the licenses to remove. Required. Can be an empty collection.",
+      "source": "https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage",
+      "quote": "The organizer or organizers with the assigned pack can schedule events up to the maximum attendee capacity of the pack.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "Governance controls",
+      "where": "Governance controls: closing paragraph",
       "type": "admin-path",
-      "claim": "The Teams Events page under Add-on Licenses supports viewing inventory, managing assignments and monitoring pack usage.",
+      "claim": "Teams admin center > Add-on Licenses > Teams Events is the documented location for pack inventory, assignments, changes, removal and usage monitoring.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage",
-      "quote": "You can view your attendee pack inventory, assign and manage licenses, and view your event inventory to monitor how attendee packs are used across your organization.",
+      "quote": "As an admin, you manage Attendee Capacity Packs for your event organizers on the Teams Events page of the Teams admin center. You can view your attendee pack inventory, assign and manage licenses, and view your event inventory to monitor how attendee packs are used across your organization.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "Governance controls",
-      "type": "behaviour",
+      "where": "Governance controls: closing paragraph",
+      "type": "applicability",
       "claim": "Microsoft documents general Teams add-on licence assignment through Microsoft Graph PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses",
-      "quote": "Use PowerShell to assign licenses to users in bulk.\n... Install the Microsoft Graph PowerShell Module.\n... Set-MgUserLicense -UserId $user -AddLicenses $addLicenses -RemoveLicenses @()",
+      "quote": "Install the Microsoft Graph PowerShell Module.\nSet-MgUserLicense -UserId $user -AddLicenses $addLicenses -RemoveLicenses @()",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "front matter: licensing.notes; Cost and licensing: Not yet published; rationale: cost; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn gives pack sizes but publishes no pack prices on the pages checked.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Attendee Capacity Pack\" price pricing monthly annual. Opened Attendee Capacity Pack for Teams events, Manage Attendee Capacity Pack add-on licenses, Teams events licensing overview and Microsoft Teams add-on licenses; none states pack prices.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
       "where": "Governance guidance: After rollout",
       "type": "consistency",
       "claim": "The checklist instructs readers to monitor concurrent events without a corresponding monitoring control row.",
@@ -584,10 +573,32 @@
       "quote": "'Watch the number of concurrent events against the 50-event organisation limit' has no matching row; the table covers only 'Which organisers hold an attendee pack, and of what size' and 'Removal of an attendee pack from an organiser'.",
       "severity": "minor",
       "fix": "Remove the checklist bullet 'Watch the number of concurrent events against the 50-event organisation limit around company-wide announcements.' Keep the documented 50-event limit in Risk assessment."
+    },
+    {
+      "n": 51,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Assigning a different pack to an organiser replaces their existing pack assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage",
+      "quote": "Assigning a different pack to an organizer who is already assigned a pack replaces the existing assignment.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-16T07:12:16.148Z",
+    "at": "2026-12-18T09:02:50.041Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -715,6 +726,12 @@
       "date": "2026-12-16",
       "status": "held",
       "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-16",
+      "status": "verified-with-gaps",
+      "version": 4,
       "model": "gpt-6.1-sol"
     }
   ]

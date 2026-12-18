@@ -136,14 +136,16 @@ changes:
     note: "Corrected: consent is one route to Graph data, not the only one; user consent settings and the admin consent workflow need no extra licence; Graph app-role and reviewer roles narrowed; admin paths completed."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -228,8 +230,10 @@ Microsoft lists restricted user consent settings and the admin consent workflow 
 - When will the Medium and High permission classifications leave preview, and what will consent policies do with them?
 - Is there a way to see, before granting, which agents built on Work IQ or Copilot Studio will ask for which Graph permissions?
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters: Work IQ SharePoint Tools example / applicability: Work IQ SharePoint Tools depend on consented application permissions. | Found: To use the new tools during the preview period, you can either grant consent for the new scopes for your tenant's existing Work IQ CLI application or use a new application registration with the new scopes. | Fix: Add these Microsoft pages to sources for the existing examples: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq ; https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/permissions ; https://learn.microsoft.com/graph/api/workhoursandlocationssetting-get?view=graph-rest-1.0 . | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq
+- [supported, minor] What it is: The admin consent workflow / behaviour: The consent request goes by email to designated reviewers. | Found: Selected users will receive email notifications for requests - Enable or disable email notifications to the reviewers when a request is made. | Fix: Replace 'The request goes by email to designated reviewers' with 'If email notifications are enabled, designated reviewers receive the request by email'. | Source: https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow
+- [supported, minor] Why it matters: Work IQ SharePoint Tools example / applicability: Work IQ SharePoint Tools depend on consent grants. | Found: To use the new tools during the preview period, you can either grant consent for the new scopes for your tenant's existing Work IQ CLI application or use a new application registration with the new scopes. | Fix: Add the Microsoft pages relied on but absent from sources: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq ; https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/permissions ; https://learn.microsoft.com/graph/api/workhoursandlocationssetting-get?view=graph-rest-1.0 . Also cite https://learn.microsoft.com/entra/identity/enterprise-apps/admin-consent-workflow-overview when acknowledging the conflicting reviewer guidance. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq
+- [supported, minor] Risks and limits: Reviewer lists lag / behaviour: New reviewers do not see older consent requests. | Found: People designated as reviewers can view incoming requests in the My Pending tab after they're set as reviewers. Any new reviewers aren't able to act on existing or expired admin consent requests. | Fix: Replace 'new reviewers do not see older requests' with 'Microsoft documentation disagrees about new reviewers: the workflow configuration article says they are not assigned earlier requests, while the workflow overview says they can view and act on all pending requests, including earlier ones'. Cite https://learn.microsoft.com/entra/identity/enterprise-apps/admin-consent-workflow-overview alongside the configuration article. | Source: https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow
 -->

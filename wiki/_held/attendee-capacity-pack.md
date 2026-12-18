@@ -93,17 +93,19 @@ changes:
     note: "Corrected: the 3,000-attendee baseline and pack assignment now state that the Microsoft Teams Events service plan must be enabled; the assignment path now includes selecting the organiser."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 87 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-16"
+  status: "held"
+  date: "2026-12-18"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 95
+  claims: 87
+  confirmed: 86
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "1780c14e38a172c966a3642726096921"
 ---
 
@@ -190,8 +192,10 @@ Usage is watched on the Usage reports tab of the Teams Events page (Add-on Licen
 - Does a pack raise view-only events above 10,000 attendees? The licensing overview says such events need a pack, while the capacity comparison lists 10,000 view-only participants for events.
 - Can an organiser with a foundational events licence, such as Microsoft 365 Business, use a pack?
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Open questions: foundational licence eligibility / absence: Whether an organiser with only a foundational events licence such as Microsoft 365 Business can use a pack is undocumented. | Found: Your organization assigned a base license from the advanced event features category and enabled the Microsoft Teams Events service plan for users who are assigned an attendee pack. | Fix: Remove the open-question bullet 'Can an organiser with a foundational events licence, such as Microsoft 365 Business, use a pack?' In Cost and licensing replace 'The Microsoft Teams Events service plan must be enabled for users assigned a pack.' with 'Users assigned a pack must have a base licence from the advanced event features category and the Microsoft Teams Events service plan enabled.' The prerequisite is documented at https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage#prerequisites, and https://learn.microsoft.com/microsoftteams/events-licensing#teams-events-capabilities-by-license places Microsoft 365 Business Basic, Business Standard and Business Premium in the foundational category. | Source: https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risks and limits: Features stop before capacity / behaviour: Registration is documented up to 1,000 attendees. | Found: | Registration | Up to 1,000 attendees | | Fix: Replace the registration sentence with: 'The capacity comparison lists registration up to 1,000 attendees, while the Teams events licensing overview lists up to 3,000 attendees for advanced-licence events with registration and engagement capabilities.' The differing table is at https://learn.microsoft.com/microsoftteams/events-licensing#teams-events-limits-by-license; both pages are already cited. | Source: https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison
+- [supported, minor] Risks and limits: Features stop before capacity / behaviour: Registration is documented up to 1,000 attendees. | Found: | [Registration](manage-registration-form-events) | Up to 1,000 attendees | | Fix: Replace the registration sentence with: 'The capacity comparison lists registration up to 1,000 attendees, while the Teams events licensing overview lists up to 3,000 attendees for advanced-licence events with registration and engagement capabilities.' The differing table is at https://learn.microsoft.com/microsoftteams/events-licensing#teams-events-limits-by-license; both pages are already cited. | Source: https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison
 -->

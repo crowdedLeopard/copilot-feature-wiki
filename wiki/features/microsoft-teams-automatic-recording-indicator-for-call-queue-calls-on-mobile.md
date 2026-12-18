@@ -92,15 +92,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -199,9 +201,9 @@ cost: Low. The only cost the sources show is admin time to brief representatives
 impact: Medium. Calling reps who answer automatically recorded call queue calls in Teams on Android or iOS will see new banner wording; other users and other calls are not affected.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / admin-path: The parenthetical route Voice > Templates and resources > Templates locates the recording template controls. | Found: go to Voice > Templates and resources. Select Templates. Select Automatic Recording as the template type. Select Add to create a new Automatic Recording template. | Fix: Extend the parenthetical route to 'Teams admin center > Voice > Templates and resources > Templates > Automatic Recording > Add', matching the complete route already in controls[1].ui. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic
-- [supported, minor] Governance guidance: Before rollout / admin-path: Voice > Call queue > queue > Templates tab locates the assigned automatic recording template. | Found: On the Templates tab, scroll to find the Automatic recording template section. | Fix: Extend the checklist route to 'Teams admin center > Voice > Call queue > queue > Templates tab > Automatic recording template', matching controls[0].ui. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic
+- [supported, minor] Risk assessment: Autonomy & actions / admin-path: Voice > Templates and resources > Templates locates the recording template controls. | Found: go to Voice > Templates and resources. Select Templates. Select Automatic Recording as the template type. Select Add to create a new Automatic Recording template. | Fix: Replace the parenthetical route with 'Teams admin center > Voice > Templates and resources > Templates > Automatic Recording > Add', matching controls[1].ui. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic
+- [supported, minor] Governance guidance: Before rollout / admin-path: Voice > Call queue > queue > Templates tab locates the assigned automatic recording template. | Found: go to Voice > Call queue. Select the call queue you want to have automatic recording for. On the Templates tab, scroll to find the Automatic recording template section. | Fix: Replace the checklist route with 'Teams admin center > Voice > Call queue > queue > Templates tab > Automatic recording template', matching controls[0].ui. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic
 -->

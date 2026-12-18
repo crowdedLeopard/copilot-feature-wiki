@@ -162,10 +162,12 @@ changes:
     note: "Corrected: added that the Microsoft Teams Events service plan must be enabled to use advanced event features and for users assigned an attendee pack."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-18"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -279,8 +281,9 @@ cost: Medium. Events above 3,000 attendees with engagement features need an Atte
 impact: Medium. Noticed by the organisers, producers and audiences of events above 20,000 attendees, such as all-company town halls, rather than by most users.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].api / command: POST /v1.0/users/{id}/assignLicense is the general Microsoft Graph operation for assigning user licences, including the pack licence. | Found: Add or remove licenses for the user to enable or disable their use of Microsoft cloud offerings that the company has licenses to. ... POST /users/{id | userPrincipalName}/assignLicense | Fix: Append to controls[3].note: 'The request body uses addLicenses to specify licences to add and removeLicenses to specify skuIds to remove.' These properties are documented at https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0 and are already explained in the prose. | Source: https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0
+- [supported, minor] controls[3].api / command: POST /v1.0/users/{id}/assignLicense is the general Graph operation for assigning a user a licence, used here for attendee packs. | Found: Add or remove licenses for the user to enable or disable their use of Microsoft cloud offerings that the company has licenses to. ... POST /users/{id | userPrincipalName}/assignLicense | Fix: Append to controls[3].note: 'The request body uses addLicenses to specify licences to add and removeLicenses to specify skuIds to remove.' These properties are documented at https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0 and are already explained in the prose. | Source: https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0
+- [supported, minor] controls[4].api; Governance controls / command: The reactions how-to prints Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowMeetingReactions Disabled to set the default to Off. | Found: Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowMeetingReactions Disabled | Fix: Replace the call in controls[4].api and its rendered table with 'Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowMeetingReactions $false', using the Boolean type and 'Set to false' instruction at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps. Retain the prose noting that the how-to prints Disabled; the two cited Microsoft pages disagree. | Source: https://learn.microsoft.com/microsoftteams/manage-reactions-meetings
 -->

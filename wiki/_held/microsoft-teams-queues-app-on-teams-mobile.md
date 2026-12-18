@@ -129,18 +129,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 53 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-17"
+  status: "held"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 54
+  claims: 53
+  confirmed: 51
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "d6dff194772ca5095d21e7df56dfa879"
 ---
 
@@ -236,8 +238,10 @@ cost: Medium. Microsoft's Queues app page requires both a Teams Phone and a Team
 impact: Medium. Call queue representatives and supervisor leads who already hold the Queues app licences notice it; other Teams users do not get the app.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[5].ui; controls[5].note; Governance controls table; Governance guidance: After rollout / admin-path: The authorised-users control is presented at Teams admin center > Voice > Call queues > Add > Advanced setup > Authorized users without its conditional SharePoint site-administrator prerequisite. | Found: To assign an automatic recording template to a call queue or manage its authorized users list, the Teams administrator must also be a SharePoint site administrator for the site used by the template. | Fix: Keep the documented path and call. Append to controls[5].note and the corresponding rendered table note: 'For a call queue with an automatic recording template assigned, the Teams administrator managing its authorised users must also be a SharePoint site administrator for the site used by that template.' Add the same qualification to the existing After rollout authorised-users review bullet. This qualification is documented at https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue and explained at https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic#call-queue-management-and-sharepoint-interaction. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency: The prepare action rating fits a launched, default-on change rated medium cost that requires administrative decisions. | Found: action: "prepare"; status: "launched"; defaultState: "on"; cost: "medium". The action scale calls for act-now when a launched change reaches users automatically and requires a control or decision with medium-or-higher risk or cost. | Fix: Change action from "prepare" to "act-now": the change is launched and enabled by default for eligible users, while the briefing rates cost medium and asks administrators to review queue opt-out settings and supervisor permissions.
+- [contradicted, minor] front matter: action / consistency: The prepare action rating fits the briefing's launched, default-on change with medium cost and controls to review. | Found: action: "prepare"; status: "launched"; defaultState: "on"; cost: "medium". The action scale specifies act-now for a launched change reaching users without admin action when a control or decision is needed and risk or cost is medium or higher. | Fix: Change action from 'prepare' to 'act-now': this launched change is enabled by default for eligible users, the briefing rates its cost medium, and it asks administrators to review queue opt-out settings and supervisor permissions.
 -->

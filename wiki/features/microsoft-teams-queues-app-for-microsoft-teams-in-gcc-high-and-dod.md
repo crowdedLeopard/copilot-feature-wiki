@@ -164,17 +164,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-17"
+  status: "verified-with-gaps"
+  date: "2026-12-18"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 95
+  claims: 92
+  confirmed: 91
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "50f03a2ca3a5a4519f46de9ed1a498c3"
 ---
@@ -278,4 +280,10 @@ If nobody acts, licensed users get the app but authorised users have no configur
 risk: Medium. Licensed, voice-enabled users get the app by default, and leads can be given powers to change queue routing and to listen in on or take over agents' calls; those powers stay off until an admin assigns a custom voice applications policy.
 cost: Medium. Every Queues app user needs a Teams Premium licence, a per-user Teams add-on, as well as a Teams Phone licence.
 impact: Medium. Call queue agents and leads notice it: the app reaches users who hold both Teams Premium and Teams Phone, are voice enabled and belong to a call queue.
+-->
+
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist's instruction to check voice enablement has a matching control in the controls table. | Found: Before rollout: "checking they also hold Teams Phone and are voice enabled". The table covers licence assignment, authorised users, voice applications policy settings and Microsoft apps, but not Enterprise Voice enablement. | Fix: In the first Before rollout bullet, remove "and are voice enabled" from the checklist instruction. That check has no controls-table row; leave the documented voice-enabled prerequisite elsewhere unchanged.
 -->
