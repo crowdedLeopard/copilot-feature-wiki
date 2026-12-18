@@ -112,18 +112,20 @@ changes:
     note: "Added that Teams Administrators assigned to an administrative unit can't access the Pro Management portal; removed the report navigation step from the after-rollout checklist."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 77 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-18"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 83
+  claims: 77
+  confirmed: 76
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "162ba543f1073b82da89c92f4e7b861c"
 ---
 
@@ -221,9 +223,12 @@ cost: Medium. Room reports, where the flags appear, need qualifying licensing su
 impact: Low. Only administrators and facilities staff with Pro Management portal access see the reports.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Desks; Open questions: future desk-report licensing / absence: Licensing for desk reports after preview is not yet published. | Found: To enable utilization analytics, a desk must have at least one associated peripheral device and a Teams Shared Space or Teams Shared Space - Single Space license. | Fix: Remove 'Licensing for desk reports after preview is not yet published.' Replace it with: 'The December 16, 2026 Teams admin release notes require at least one associated peripheral and a Teams Shared Space or Teams Shared Space - Single Space licence for desk utilization analytics, while the bookable-desks FAQ still describes preview reports as free to access.' Cite https://learn.microsoft.com/officeupdates/teams-admin and https://learn.microsoft.com/microsoftteams/rooms/bookable-desks. Replace the licensing open question with 'How does the bookable-desks FAQ statement about free preview reports align with the December 16, 2026 release-note requirement for licensed desk utilization analytics?' Neither source establishes a preview-exit date. | Source: https://learn.microsoft.com/officeupdates/teams-admin
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: The BYOD page describes a personal device filter requiring five unique internal users before a peripheral becomes available for management. | Found: This filter requires that each peripheral be used by at least five unique users internal to the same organization before making the peripheral available for management. | Fix: Replace the filter clause with 'The BYOD rooms page describes a personal device filter requiring at least five unique internal users before a BYOD peripheral is available for management.' Do not generalise this to desks: https://learn.microsoft.com/microsoftteams/rooms/bookable-desks says 'Once two unique users have plugged into a device on a desk, it automatically surfaces in the Devices tab for association.' | Source: https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device
-- [supported, minor] Open questions: peripheral notifications / behaviour: Teams Rooms incidents can generate notifications or tickets. | Found: There are occasions when a particular device or peripheral is in a known state where you don't want tickets or notifications generated. Using the Suppress ticket functionality, will silence any notification about that particular signal. | Fix: Add https://learn.microsoft.com/microsoftteams/rooms/managed-meeting-rooms-portal to sources for the Teams Rooms incident-notification comparison, or remove 'as Teams Rooms incidents do' from the question. | Source: https://learn.microsoft.com/microsoftteams/rooms/managed-meeting-rooms-portal
+- [supported, minor] Risk assessment: Data exposure / behaviour: The BYOD page describes a personal device filter requiring at least five unique internal users before a peripheral is available for management. | Found: This filter requires that each peripheral be used by at least five unique users internal to the same organization before making the peripheral available for management. | Fix: Narrow the filter clause to: 'The BYOD rooms page describes a personal device filter requiring at least five unique internal users before a BYOD peripheral is available for management.' Do not generalise it to desks: https://learn.microsoft.com/microsoftteams/rooms/bookable-desks says a desk device surfaces after two unique users plug in. | Source: https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Desks / licensing: The bookable-desks FAQ says preview usage reports do not require a licence to access. | Found: These reports are currently in preview and don't require a license to access. | Fix: Keep the FAQ attribution, but append in licensing.notes and the Desks paragraph: 'The December 16, 2026 Teams admin release notes instead say desk utilization analytics requires at least one associated peripheral and a Teams Shared Space or Teams Shared Space - Single Space licence.' Cite https://learn.microsoft.com/officeupdates/teams-admin. Do not infer a preview-exit date. | Source: https://learn.microsoft.com/microsoftteams/rooms/bookable-desks
+- [supported, minor] Open questions: peripheral notifications / behaviour: Teams Rooms incidents can generate notifications or tickets. | Found: There are occasions when a particular device or peripheral is in a known state where you don't want tickets or notifications generated. Using the Suppress ticket functionality, will silence any notification about that particular signal. | Fix: Add https://learn.microsoft.com/microsoftteams/rooms/managed-meeting-rooms-portal to sources for the Teams Rooms comparison, or remove 'as Teams Rooms incidents do' from the question. | Source: https://learn.microsoft.com/microsoftteams/rooms/managed-meeting-rooms-portal
 -->

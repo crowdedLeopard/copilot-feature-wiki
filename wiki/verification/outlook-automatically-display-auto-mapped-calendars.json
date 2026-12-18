@@ -3,7 +3,7 @@
   "roadmapId": 415168,
   "title": "Outlook: auto-mapped calendars appear automatically in new Outlook for Windows",
   "status": "verified-with-gaps",
-  "date": "2026-12-16",
+  "date": "2026-12-18",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 43,
-    "confirmed": 43,
+    "claims": 42,
+    "confirmed": 42,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: its roadmap facts, licensing, calendar-display behaviour and controls are supported. The updated access-control article still confirms the shared-mailbox policy requirement; the only correction is to cite the permissions reference already named in the prose.",
+  "summary": "The briefing passes: the automatic calendar display, roadmap details, licensing and documented Exchange controls are supported. Add the missing citation for the Exchange permissions reference; the uncertainty about AutoMapping controlling the new calendar list remains appropriately qualified.",
   "claims": [
     {
       "n": 1,
-      "where": "Title; summary; What's changing; Why it matters; Governance guidance; rationale: impact",
+      "where": "title; summary; What's changing; Why it matters; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "Users switching from classic Outlook to new Outlook for Windows automatically see their auto-mapped calendars.",
+      "claim": "Users switching from classic Outlook to new Outlook for Windows automatically see their auto-mapped calendars without adding them manually.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users will be able to automatically see their auto-mapped calendars when toggling from classic Outlook to the new. #newoutlookforwindows",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap item is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -70,31 +70,9 @@
     },
     {
       "n": 5,
-      "where": "front matter: clouds; What's changing; Scope; Open questions",
-      "type": "record",
-      "claim": "The roadmap lists only Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Desktop.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -102,13 +80,35 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: products",
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap identifies Outlook as the product.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Outlook\"]",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platform is Desktop, and the description identifies new Outlook for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]; \"description\": \"Users will be able to automatically see their auto-mapped calendars when toggling from classic Outlook to the new. #newoutlookforwindows\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-08-26T22:50:58.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-08-26T22:50:58\"",
       "severity": null,
       "fix": null
     },
@@ -116,7 +116,7 @@
       "n": 9,
       "where": "front matter: defaultState; What's changing; Why it matters",
       "type": "default",
-      "claim": "The calendar-display change is on automatically for its intended users without a separate administrator enablement step.",
+      "claim": "The calendar-display change is on automatically for the users it targets.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
       "quote": "Shared calendars assigned by your admin now appear automatically in your calendar list.",
@@ -127,7 +127,7 @@
       "n": 10,
       "where": "front matter: licensing.model and licensing.notes",
       "type": "licensing",
-      "claim": "The feature belongs to the existing Outlook desktop-app entitlement, represented by the included licensing model.",
+      "claim": "The licensing model is included in the existing desktop-app entitlement required for new Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
@@ -136,9 +136,9 @@
     },
     {
       "n": 11,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope: Licences",
+      "where": "Cost and licensing; Scope: Licences; front matter: licensing.notes",
       "type": "licensing",
-      "claim": "Using classic or new Outlook for Windows with a Microsoft 365 work mailbox requires a qualifying desktop-app licence.",
+      "claim": "Using classic or new Outlook for Windows with a Microsoft 365 work mailbox requires a plan that includes the Microsoft 365 desktop apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
@@ -149,18 +149,51 @@
       "n": 12,
       "where": "front matter: licensing.notes; Cost and licensing; Scope: Licences",
       "type": "licensing",
-      "claim": "Microsoft 365 Frontline accounts cannot be added to new Outlook and must use web or mobile Outlook.",
+      "claim": "Microsoft 365 Frontline accounts cannot be added to new Outlook and must use the web and mobile versions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook?\n\nNo.",
+      "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook? No. ... Users with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing; Why it matters; Governance guidance; controls[0].governs",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence for this calendar-display feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook \"auto-mapped\" calendars licensing pricing meter. Opened Understand licensing in new Outlook for Windows and Release notes for Outlook for Windows (new); no separate feature licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no feature-specific price.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook \"auto-mapped\" calendars licensing pricing meter. Opened Understand licensing in new Outlook for Windows and Release notes for Outlook for Windows (new); no feature-specific price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no feature-specific meter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook \"auto-mapped\" calendars licensing pricing meter. Opened Understand licensing in new Outlook for Windows and Release notes for Outlook for Windows (new); no feature-specific meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Why it matters; controls[0].governs; Governance guidance; Governance controls",
       "type": "behaviour",
-      "claim": "Full Access grants normally cause Autodiscover to open the mailbox automatically in the delegate's Outlook profile.",
+      "claim": "By default, an individual Full Access grant uses Autodiscover to automatically open the mailbox in the delegate's Outlook profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
       "quote": "By default, the mailbox auto-mapping feature uses Autodiscover to automatically open the mailbox in the delegate's Outlook profile (in addition to their own mailbox).",
@@ -168,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Scope: Users; controls[0].note; Governance guidance",
+      "n": 17,
+      "where": "What's changing; Scope: Users; controls[0].note; Governance controls; Governance guidance",
       "type": "behaviour",
-      "claim": "Auto-mapping follows individual Full Access grants, not grants to groups.",
+      "claim": "Auto-mapping works for individual Full Access grants, not group grants, including grants to mail-enabled security groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
       "quote": "Auto-mapping will only work for individual users granted the proper permissions and will not work for any kind of group.",
@@ -179,10 +212,43 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "Risk assessment: Data exposure",
+      "n": 18,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The new Outlook release notes list automatic display of admin-assigned shared calendars under June 5, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "## June 5, 2026\nShared calendars assigned by your admin now appear automatically in your calendar list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The release-note entry does not link its calendar-display statement to this roadmap item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Shared calendars assigned by your admin\". Opened Release notes for Outlook for Windows (new), including June 5, 2026; the calendar entry has no roadmap link or item number.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Beyond the release-note line, Microsoft Learn does not describe this specific automatic-calendar-display feature as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"auto-mapped calendars\"; Outlook \"AutoMapping\" \"new Outlook\" calendars; \"Shared calendars assigned by your admin\". Opened release notes and Manage permissions for recipients; found general delegation material, not further feature documentation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Data exposure; Why it matters; Scope: Users; rationale: risk",
       "type": "behaviour",
-      "claim": "Full Access allows a delegate to open a mailbox and view, add and remove its contents.",
+      "claim": "Full Access lets a delegate open the mailbox and view, add and remove its contents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
       "quote": "Allows the delegate to open the mailbox, and view, add and remove the contents of the mailbox. Doesn't allow the delegate to send messages from the mailbox.",
@@ -190,62 +256,18 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing: release notes date",
-      "type": "date",
-      "claim": "The release-note entry about administrator-assigned shared calendars appears under June 5, 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "## June 5, 2026\n\n- You can now move emails in bulk when exporting to PST files.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing: release notes quotation",
-      "type": "behaviour",
-      "claim": "The new Outlook release notes say administrator-assigned shared calendars now appear automatically in the calendar list.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "Shared calendars assigned by your admin now appear automatically in your calendar list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing: release notes attribution",
-      "type": "absence",
-      "claim": "The June 5 release-note entry does not explicitly link that behaviour to roadmap item 415168.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: release-notes-outlook-new text for '415168', 'auto.map', 'Shared calendars' and 'June 5'; opened and read the June 5 entry, which contains no item link.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing: documentation gap",
-      "type": "absence",
-      "claim": "Beyond the release-note line, Microsoft Learn does not describe this specific automatic-calendar-display feature at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"new Outlook\" \"auto-mapped calendars\"' and '\"auto-mapped calendars\" -site:learn.microsoft.com/answers'; read release notes, recipient-permissions, delegate-access and automapping-removal pages; no further feature-specific description.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
+      "n": 22,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes a display change for already auto-mapped calendars, not a new permission grant.",
+      "claim": "The roadmap describes a display change for already auto-mapped calendars rather than a new permission grant.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Users will be able to automatically see their auto-mapped calendars when toggling from classic Outlook to the new.",
+      "quote": "Users will be able to automatically see their auto-mapped calendars when toggling from classic Outlook to the new. #newoutlookforwindows",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The roadmap item describes no new identity or sign-in behaviour.",
@@ -256,21 +278,21 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The change described by the roadmap displays calendars rather than performing actions on their contents.",
+      "claim": "The described feature displays calendars rather than taking autonomous actions on their contents.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Users will be able to automatically see their auto-mapped calendars when toggling from classic Outlook to the new.",
+      "quote": "Users will be able to automatically see their auto-mapped calendars when toggling from classic Outlook to the new. #newoutlookforwindows",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Microsoft documents possible Outlook startup performance problems when many mailboxes are auto-mapped.",
+      "claim": "Microsoft documents that auto-mapping many Full Access mailboxes can cause Outlook startup performance issues.",
       "status": "supported",
       "source": "https://learn.microsoft.com/outlook/troubleshoot/profiles-and-accounts/remove-automapping-for-shared-mailbox",
       "quote": "If the user has full access permission to many mailboxes, automapping might cause performance issues when Outlook starts.",
@@ -278,21 +300,21 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 26,
       "where": "Risk assessment: Change & support",
       "type": "absence",
-      "claim": "Microsoft has not stated how the new Outlook calendar-display feature performs for a user with many auto-mapped mailboxes.",
+      "claim": "Microsoft has not stated how the new calendar-display behaviour performs with many auto-mapped mailboxes.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"new Outlook\" \"automapping\" \"performance\"'; read the returned performance and automapping excerpts and new Outlook release notes. The startup warning concerns classic Outlook; no corresponding new Outlook feature statement was found.",
+      "quote": "Searched: new Outlook many auto mapped mailboxes performance startup. Opened How to remove automapping for a shared mailbox and Release notes for Outlook for Windows (new); results describe classic Outlook performance, not this new Outlook case.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 27,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Administrator-mapped shared mailboxes are added as shared folders by default in new Outlook for Windows.",
+      "type": "default",
+      "claim": "Admin-mapped shared mailboxes are added as shared folders by default in new Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office/dev/add-ins/outlook/delegate-access",
       "quote": "In new Outlook on Windows, by default, shared mailboxes that are automatically mapped by an administrator are added as shared folders.",
@@ -300,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 28,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Users must promote an administrator-mapped shared mailbox to a full account before managing its mailbox settings.",
+      "claim": "Users must promote an admin-mapped shared mailbox to a full account to manage its settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office/dev/add-ins/outlook/delegate-access",
       "quote": "This means that while a user can read and send messages from the shared mailbox, they can't manage the mailbox settings. To manage the settings, a user must promote the shared mailbox to a full account.",
@@ -311,40 +333,7 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence specific to automatic display of auto-mapped calendars.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Automatically display auto-mapped calendars\" licensing price documentation' and 'Outlook auto mapped shared calendar feature additional license pricing meter'; read licensing-options and release-notes-outlook-new; no feature-specific licence was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate price for this calendar-display feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Automatically display auto-mapped calendars\" licensing price documentation' and 'Outlook auto mapped shared calendar feature additional license pricing meter'; read licensing-options and release notes; no separate feature price was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 29,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no meter specific to this calendar-display feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Outlook auto mapped shared calendar feature additional license pricing meter'; read licensing-options, release notes and recipient-permissions guidance; no feature-specific meter was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
       "where": "Scope: Roles; Governance guidance: At rollout",
       "type": "role",
       "claim": "Microsoft states that only an Exchange admin can disable automapping.",
@@ -355,7 +344,7 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 30,
       "where": "Scope: Prerequisite for shared mailboxes; Governance guidance: Before rollout",
       "type": "applicability",
       "claim": "Access to shared mailboxes in new Outlook is controlled by Outlook on the web mailbox policy settings, not CAS mailbox settings.",
@@ -366,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[0].ui; Governance controls: first row",
+      "n": 31,
+      "where": "controls[0].ui; Governance controls: first table row",
       "type": "admin-path",
-      "claim": "Full Access is assigned in Exchange admin center at Recipients > Mailboxes > mailbox > Mailbox Delegation > Read and manage (Full Access) > Edit > Add members.",
+      "claim": "Full Access can be assigned at Exchange admin center > Recipients > Mailboxes > mailbox > Mailbox Delegation > Read and manage (Full Access) > Edit > Add members.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
       "quote": "In the EAC, click Recipients ... Mailboxes ... select the mailbox ... Click Mailbox Delegation ... Read and manage (Full Access) ... click Edit under the appropriate permission, and then click ... Add members.",
@@ -377,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[0].api; Governance controls: first row",
+      "n": 32,
+      "where": "controls[0].api; Governance controls: first table row; Risk assessment: Data exposure",
       "type": "command",
-      "claim": "Add-MailboxPermission -Identity <MailboxIdentity> -User <DelegateIdentity> -AccessRights FullAccess -InheritanceType All assigns Full Access.",
+      "claim": "Add-MailboxPermission -Identity <MailboxIdentity> -User <DelegateIdentity> -AccessRights FullAccess -InheritanceType All grants Full Access through Exchange Online PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
       "quote": "Add-MailboxPermission -Identity <MailboxIdentity> -User <DelegateIdentity> -AccessRights FullAccess -InheritanceType All [-AutoMapping $false]",
@@ -388,10 +377,21 @@
       "fix": null
     },
     {
+      "n": 33,
+      "where": "controls[1].ui; Governance controls: second table row",
+      "type": "absence",
+      "claim": "An admin UI for disabling auto-mapping on a Full Access grant is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Exchange Online disable automapping user interface Full Access; \"auto-mapping\" \"Exchange admin center\" disable UI. Opened Manage permissions for recipients and How to remove automapping for a shared mailbox; disabling the grant's auto-mapping is documented through PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 34,
-      "where": "controls[1].api; Governance controls: second row; Governance guidance",
+      "where": "controls[1].api; Governance controls: second table row; Governance guidance",
       "type": "command",
-      "claim": "Add-MailboxPermission -Identity <MailboxIdentity> -User <DelegateIdentity> -AccessRights FullAccess -InheritanceType All -AutoMapping $false grants Full Access without auto-mapping.",
+      "claim": "Add-MailboxPermission -Identity <MailboxIdentity> -User <DelegateIdentity> -AccessRights FullAccess -InheritanceType All -AutoMapping $false grants Full Access with auto-mapping disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
       "quote": "Use the Add-MailboxPermission cmdlet in Exchange Online PowerShell to assign the Full Access permission with the -AutoMapping $false setting.",
@@ -400,9 +400,9 @@
     },
     {
       "n": 35,
-      "where": "controls[1].note; Governance guidance; Governance controls: closing paragraph",
+      "where": "controls[1].note; Governance guidance; Governance controls",
       "type": "behaviour",
-      "claim": "To disable automapping for an existing Full Access grant, remove the permission and grant it again with automapping disabled.",
+      "claim": "The documented procedure for disabling auto-mapping on an existing grant removes Full Access and grants it again with auto-mapping disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/outlook/troubleshoot/profiles-and-accounts/remove-automapping-for-shared-mailbox",
       "quote": "To disable automapping on a mailbox, use Exchange Online PowerShell to remove the user's full access permissions from the mailbox, and then add the user's full access permissions back to the mailbox, but with automapping disabled.",
@@ -411,64 +411,53 @@
     },
     {
       "n": 36,
-      "where": "controls[1].ui; Governance controls: second row",
+      "where": "controls[1].note; Governance controls; Open questions",
       "type": "absence",
-      "claim": "An admin UI for setting AutoMapping on a retained Full Access grant is not documented.",
+      "claim": "Microsoft has not explicitly confirmed that the Full Access grant's AutoMapping value controls the new Outlook calendar list.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Exchange automapping disable admin center UI Full Access AutoMapping'; read manage-permissions-for-recipients and remove-automapping-for-shared-mailbox. EAC manages permissions; the documented AutoMapping choice is in PowerShell, not an EAC switch.",
+      "quote": "Searched: Outlook \"AutoMapping\" \"new Outlook\" calendars; \"Shared calendars assigned by your admin\". Opened Manage permissions for recipients, the automapping-removal article, and new Outlook release notes; none explicitly connects the flag to the new calendar list.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "controls[1].note; Governance controls: closing paragraph; Open questions",
+      "where": "controls[2].ui; Governance controls: third table row",
       "type": "absence",
-      "claim": "Microsoft has not explicitly established that the grant's AutoMapping value governs the new Outlook calendar list.",
+      "claim": "An admin UI for the Outlook on the web mailbox policy's new Outlook access setting is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Outlook \"AutoMapping\" \"calendar\" new Outlook calendars disable admin UI'; read Add-MailboxPermission, recipient-permissions, automapping-removal, delegate-access and release notes. They do not specify the flag's effect on the new calendar-list feature.",
+      "quote": "Searched: \"OneWinNativeOutlookEnabled\" \"admin center\" policy UI; new Outlook OneWinNativeOutlookEnabled OwaMailboxPolicy Exchange admin center UI automapping disable. Opened Enable or disable user access to Outlook for Windows in Exchange Online; this setting is documented through PowerShell.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "controls[2].api; Governance controls: third row and closing paragraph",
+      "where": "controls[2].api; Governance controls: third table row",
       "type": "command",
-      "claim": "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled $false disables new Outlook access for mailboxes using that policy.",
+      "claim": "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled $false disables new Outlook mailbox access through the specified policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
-      "quote": "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled <$true | $false | $null>\n\nThe value False for the OneWinNativeOutlookEnabled property means access is disabled.",
+      "quote": "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled <$true | $false | $null>\nThe value False for the OneWinNativeOutlookEnabled property means access is disabled.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "controls[2].governs and note; Governance controls: third row and closing paragraph",
+      "where": "controls[2].governs and note; Governance controls",
       "type": "applicability",
-      "claim": "The policy controls new Outlook mailbox access generally for its assigned mailboxes, rather than only this calendar-display feature.",
+      "claim": "The policy setting blocks access to affected mailboxes in new Outlook altogether, not just automatic calendar display.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
-      "quote": "The value you specify in the Outlook on the web mailbox policy affects all current and future mailboxes that have the policy applied to them.",
+      "quote": "The value you specify in the Outlook on the web mailbox policy affects all current and future mailboxes that have the policy applied to them.\nThe cmdlets determine whether users can open their work or school mailboxes in Outlook for Windows.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "controls[2].ui; Governance controls: third row",
-      "type": "absence",
-      "claim": "An admin UI for the policy's OneWinNativeOutlookEnabled setting is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'OneWinNativeOutlookEnabled \"admin center\" \"policy\"'; read enable-disable-employee-access-new-outlook and configure-outlook-web-app-mailbox-policy-properties. Neither gives a UI setting for OneWinNativeOutlookEnabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
       "where": "Governance guidance: Before rollout",
       "type": "command",
-      "claim": "Get-MailboxPermission in Exchange Online PowerShell can identify delegates holding Full Access.",
+      "claim": "Get-MailboxPermission in Exchange Online PowerShell can identify Full Access delegates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
       "quote": "Get-MailboxPermission <MailboxIdentity> | where {$_.AccessRights -like 'Full*'} | Format-Table User,Deny,IsInherited,AccessRights -Auto",
@@ -476,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 41,
       "where": "Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "An administrator can remove Full Access delegates in the Exchange admin center under Mailbox Delegation.",
+      "type": "behaviour",
+      "claim": "Full Access grants can be removed in the Exchange admin center under Mailbox Delegation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
       "quote": "To remove a permission from a delegate, select the delegate in the list under the appropriate permission, and then click Delete > Confirm.",
@@ -487,7 +476,7 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 42,
       "where": "Governance controls: Roles sentence",
       "type": "role",
       "claim": "The Mailbox settings and Outlook on the web mailbox policies entries in Feature permissions in Exchange Online identify the relevant permissions.",
@@ -495,18 +484,18 @@
       "source": "https://learn.microsoft.com/exchange/permissions-exo/feature-permissions",
       "quote": "| Mailbox settings | Organization Management <br> Recipient Management |\n| Outlook on thew web mailbox policies | Organization Management <br> Recipient Management |",
       "severity": "minor",
-      "fix": "Add 'Feature permissions in Exchange Online' at https://learn.microsoft.com/exchange/permissions-exo/feature-permissions to sources and link that title in the Roles sentence."
+      "fix": "Add 'Feature permissions in Exchange Online' at https://learn.microsoft.com/exchange/permissions-exo/feature-permissions to sources and link that title in the Governance controls Roles sentence."
     }
   ],
   "precheck": {
-    "at": "2026-12-16T07:12:22.868Z",
+    "at": "2026-12-18T13:22:56.871Z",
     "summary": {
       "links": 8,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 3,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -522,28 +511,28 @@
       },
       {
         "url": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/outlook/troubleshoot/profiles-and-accounts/remove-automapping-for-shared-mailbox",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/profiles-and-accounts/add-shared-mailbox-as-additional-account",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office/dev/add-ins/outlook/delegate-access",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
@@ -557,7 +546,7 @@
         "side": "ui",
         "governs": "Which delegates hold Full Access on a mailbox, and so have it auto-mapped by default",
         "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Recipients",
           "Mailboxes",
@@ -567,42 +556,34 @@
           "Edit",
           "Add members"
         ],
-        "missing": [
-          "Recipients",
-          "Mailboxes",
-          "mailbox",
-          "Mailbox Delegation",
-          "Read and manage",
-          "Edit",
-          "Add members"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Which delegates hold Full Access on a mailbox, and so have it auto-mapped by default",
         "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-        "reachable": false,
+        "reachable": true,
         "token": "Add-MailboxPermission",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether a Full Access grant is auto-mapped into the delegate's Outlook",
         "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-        "reachable": false,
+        "reachable": true,
         "token": "Add-MailboxPermission",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether mailboxes under an Outlook on the web mailbox policy can be opened in new Outlook for Windows",
         "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-OwaMailboxPolicy",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -628,6 +609,12 @@
     },
     {
       "date": "2026-12-12",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-16",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

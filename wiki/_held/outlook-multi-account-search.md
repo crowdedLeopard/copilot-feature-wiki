@@ -107,18 +107,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-12"
+  status: "held"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 58
+  confirmed: 57
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "783bfc0f45fa18b4545a239ccfca3289"
 ---
 
@@ -216,8 +218,11 @@ cost: Low. Outlook on the web comes with every Exchange Online plan in Microsoft
 impact: Medium. People who work across more than one mailbox, such as shared-mailbox teams and delegates, will notice; single-mailbox users are unlikely to.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Open questions: Standard Release availability; What's changing; summary / absence: Whether multi-account search is available in Standard Release remains an open question. | Found: ## December 17, 2026 - You can now search across multiple mailboxes at once. | Fix: In What's changing, add: "Microsoft's December 17, 2026 Standard Release notes for new Outlook for Windows also say users can now search across multiple mailboxes at once; the roadmap still lists In development and Web." In the summary, replace the Targeted Release sentence with: "Standard Release notes for new Outlook for Windows list it from December 17, 2026; no admin setting is documented." Replace the first Open questions bullet with: "Is multi-account search available in Outlook on the web? Watch the roadmap item and Message center." Retain both release-note sources and the distinction between automatic delivery and an unstated default search scope. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: New Outlook for Windows / licensing: After adding an account with a qualifying desktop-app licence, users can add secondary Business Basic or E1 accounts without desktop-app licences. | Found: Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1. | Fix: Append: "Microsoft's Supported accounts in new Outlook for Windows page says accounts with SKUs lacking Outlook client-app licences are not supported; that statement differs from the licensing page's explicit allowance for secondary accounts." Cite https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types alongside the licensing page. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: The Exchange Online service description says user subscriptions are not required for shared mailboxes. | Found: User subscriptions are not required for conference rooms and shared mailboxes. | Fix: After the shared-mailbox subscription statement, add: "Microsoft's shared-mailbox guidance separately requires additional licences for mailboxes over 50 GB, expanded archiving and litigation hold, and says advanced features might require licences." Cite https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes#before-creating-a-shared-mailbox. | Source: https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description
+- [supported, minor] Cost and licensing: New Outlook for Windows / licensing: The new Outlook licensing page permits secondary Business Basic or E1 accounts after an account with a qualifying desktop-app licence is added. | Found: Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1. | Fix: Append: "Microsoft's Supported accounts in new Outlook for Windows page says accounts with SKUs lacking Outlook client-app licences are not supported; that statement differs from the licensing page's explicit allowance for secondary accounts." Cite https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types alongside the licensing page. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
 -->

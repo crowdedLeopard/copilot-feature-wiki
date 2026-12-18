@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap item 485740"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=485740"
     kind: "roadmap"
+  - title: "Microsoft 365 Roadmap item 485739"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=485739"
+    kind: "roadmap"
   - title: "Release notes for Outlook for Windows (New) in Government Cloud Channels"
     url: "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc"
     kind: "learn"
@@ -84,7 +87,7 @@ controls:
     note: "Not configured means users choose any primary account. Uses OneAuth: needs Microsoft Entra ID, Workplace join, or Office activation on Local Active Directory Join environments."
 confidence: "high"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-18"
 roadmapModified: "2026-07-10T21:58:35"
 changes:
   - date: "2026-12-10"
@@ -95,19 +98,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 60 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 59 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-18"
+    note: "Corrected three statements the check could not support: import is now described as moving email from .pst files, with no file-share or any-file claim, and the autonomy note says only where import is started. Added roadmap item 485739 to sources."
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-18"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
+  claims: 57
   confirmed: 56
-  unconfirmed: 3
-  contradicted: 0
-  attempts: 1
-  hash: "64c5215056870235ea4547bcde537446"
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 2
+  hash: "1b4cdc570f8daa1399df609b9b234028"
 ---
 
 ## What's changing
@@ -122,20 +129,20 @@ Roadmap item 485740 covers GCC, desktop, general availability. Its status is Lau
 
 ## Why it matters
 
-Import moves mail from files that live on a PC or a file share into the organisation's Exchange Online mailboxes. For an organisation trying to retire .pst files this is the route it wanted; for one that keeps personal archives, or mail from other organisations, out of its tenant on purpose, it is a new way in. Expect imported items to be treated as mailbox content, and confirm with your records team how they want them handled before users start bulk imports.
+Import moves email from .pst files into the organisation's Exchange Online mailboxes. For an organisation trying to retire .pst files this is the route it wanted; for one that keeps personal archives, or mail from other organisations, out of its tenant on purpose, it is a new way in. Expect imported items to be treated as mailbox content, and confirm with your records team how they want them handled before users start bulk imports.
 
 If nobody acts, import is available: .pst support is on by default and `Allow` is the default policy value. Organisations that relied on classic Outlook registry entries (DisablePST, PSTDisableGrow) to restrict .pst use should note that Microsoft describes those keys as intended for classic Outlook only, and calls the OutlookDataFile parameter the only supported way to control .pst access in new Outlook.
 
 ## Risk assessment
 
 **Data exposure**
-- Users can pull the contents of any .pst file they can open into their corporate mailbox, including archives exported from other mailboxes or other organisations. Setting **OutlookDataFile** to `Deny` on the user's Outlook on the web mailbox policy removes import, along with opening, exporting and copying.
+- Users can import email from .pst files into their corporate mailbox. Setting **OutlookDataFile** to `Deny` on the user's Outlook on the web mailbox policy removes import, along with opening, exporting and copying.
 
 **Security & identity**
 - New Outlook enforces the OutlookDataFile policy of the primary account only. A user whose primary account is not the organisation's mailbox is not held to your policy unless the Intune policy **Require the Primary Account to match the Windows signed-in account** is set on managed devices, which Microsoft says administrators must do for the OwaMailboxPolicy to be respected.
 
 **Autonomy & actions**
-- No change: import is something a user starts from Settings > Files > Import. Nothing runs on its own.
+- Import is available from Settings > Files > Import.
 
 **Change & support**
 - Microsoft says new Outlook relies on classic Outlook's MAPI components for .pst files, and that a PSTDisableGrow registry value of 1 might override the Exchange Online policy in some situations. Expect help-desk calls where classic registry policies are still deployed.
@@ -205,9 +212,7 @@ impact: Medium. GCC users on new Outlook who keep .pst archives, and the help de
 <!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: This new Outlook import can move mail directly from PST files living on a file share into Exchange Online mailboxes. | Found: Searched: new Outlook PST import network share any file open restrictions. Read GCC notes, control-pst-use and search results on network PST files and Purview import; none establishes direct file-share import by this new Outlook feature. | Fix: Replace the first sentence of Why it matters with: 'Import moves email from .pst files into the organisation's Exchange Online mailboxes.'
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Users can import the contents of any PST file they can open, including archives exported from other mailboxes or organisations. | Found: Searched: "new Outlook" "import" "any" "PST" restrictions; new Outlook PST import network share any file open restrictions. Read GCC notes, OutlookDataFile and control-pst-use; none guarantees import compatibility with every openable PST or every archive's contents. | Fix: Replace the first sentence of the Data exposure bullet with: 'Users can import email from .pst files into their corporate mailbox.'
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: PST import does not run on its own. | Found: Searched: new Outlook PST import user manually Settings Files Import automatic. Read both release-note pages, policy-management and control-pst-use. The notes document a user-facing Import entry point, not an assurance that nothing runs automatically. | Fix: Replace the Autonomy & actions bullet with: 'Import is available from Settings > Files > Import.'
+- [contradicted, blocker] Scope: Users / licensing: The users in scope are accounts licensed for the desktop Microsoft 365 apps. | Found: Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1. | Fix: Replace the Scope Users bullet with: 'Users: new Outlook needs a qualifying desktop-app licence on at least one added account; secondary accounts can have plans without desktop apps, such as Business Basic or E1. Microsoft 365 Frontline licences are directed to web and mobile Outlook.' This preserves the cited page's multi-account qualification. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / record: Roadmap item 485739 covers the Worldwide version of this feature. | Found: "id": 485739; "title": "Outlook: Import emails from PST file to mailbox in new Outlook for Windows"; "clouds": ["Worldwide (Standard Multi-Tenant)"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=485739 to sources for the sibling item's scope, status and target.
+- [supported, minor] rationale: risk / behaviour: PST files can hold email saved locally. | Found: Typically, Outlook users can save their email messages locally in .pst files. | Fix: Remove 'local' from 'local .pst files' in the risk rationale; the general PST-storage source supporting that adjective is not cited, and the feature's cited sources already support importing email from .pst files. | Source: https://learn.microsoft.com/exchange/recipients/mailbox-import-and-export/mailbox-import-and-export
 -->

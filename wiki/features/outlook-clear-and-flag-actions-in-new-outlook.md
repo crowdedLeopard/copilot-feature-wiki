@@ -96,15 +96,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-18"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -199,8 +201,9 @@ cost: Low. The actions come with the Outlook the user already has. Microsoft pub
 impact: Low. Only users who add the new actions to their own rules notice a change.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; controls[0].governs; Scope: Prerequisite / applicability: Users can create and edit inbox rules in new Outlook and Outlook on the web wherever their mailbox policy enables Inbox Rules. | Found: Inbox Rules: If set to Enabled, a user can create and edit custom rules in Outlook on the web and the new Outlook for Windows. | Fix: In Why it matters, replace 'and can do so wherever their Outlook on the web mailbox policy allows inbox rules, which is the default' with 'subject to their account entitlement and Outlook on the web mailbox policy'. Add: 'Microsoft documentation differs on kiosk-plan entitlement: its kiosk troubleshooting article says inbox rules are unavailable in Microsoft 365 kiosk plans, while the Exchange Online service description lists Inbox rules among features available to all plans, including Kiosk.' Cite https://learn.microsoft.com/troubleshoot/exchange/administration/you-dont-have-permissions-to-update-the-options-you-specified-error and https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy
+- [supported, minor] controls[0].governs; Why it matters; Scope: Prerequisite; Governance guidance: Before rollout / applicability: Enabling Inbox Rules in the user's mailbox policy allows rule creation and editing in Outlook on the web and new Outlook. | Found: Inbox Rules: If set to Enabled, a user can create and edit custom rules in Outlook on the web and the new Outlook for Windows. | Fix: In Why it matters, replace 'and can do so wherever their Outlook on the web mailbox policy allows inbox rules, which is the default' with 'subject to their account entitlement and Outlook on the web mailbox policy'. Add: 'Microsoft documentation differs on kiosk-plan entitlement: its kiosk troubleshooting article says inbox rules are unavailable in Microsoft 365 kiosk plans, while the Exchange Online service description lists Inbox rules among features available to all plans, including Kiosk.' Cite https://learn.microsoft.com/troubleshoot/exchange/administration/you-dont-have-permissions-to-update-the-options-you-specified-error and https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy
+- [supported, minor] Risk assessment: Autonomy & actions; Governance guidance: At rollout / behaviour: Inbox rules automatically act on matching incoming messages without users checking each message. | Found: Exchange mailboxes come equipped with features to help users organize their incoming mail automatically. These features all operate on the server without user intervention | Fix: Add https://learn.microsoft.com/exchange/client-developer/exchange-web-services/inbox-management-and-ews-in-exchange to sources to support the general statement about automatic inbox-rule processing; no change to the warning is needed. | Source: https://learn.microsoft.com/exchange/client-developer/exchange-web-services/inbox-management-and-ews-in-exchange
 -->

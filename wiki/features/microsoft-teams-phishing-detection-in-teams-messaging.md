@@ -95,10 +95,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -212,8 +214,8 @@ cost: Low. Each Teams user already needs a Teams licence, and no licence or mete
 impact: High. Detection arrives without admin action and changes default Teams messaging behaviour for its intended scenarios; for most users its focus is external first-contact chats.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance controls; Governance guidance; Open questions / applicability: Microsoft has not confirmed that the documented content-based phishing switch governs this AI detection. | Found: This feature has not been released. This setting enables content-based phishing detection for Teams messages in the tenant. | Fix: Replace the unconfirmed-applicability wording with: 'The reference documents this parameter as enabling content-based phishing detection for Teams messages in the tenant, but says the feature has not been released. MC1519866 says no new admin configuration is required.' Retain the rollout pause and do not claim the parameter is operational. Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration
+- [supported, minor] controls[0].note; Governance controls; Governance guidance; Open questions / applicability: Microsoft has not confirmed that the documented content-based phishing setting governs this AI detection. | Found: This feature has not been released. This setting enables content-based phishing detection for Teams messages in the tenant. | Fix: Replace the unconfirmed-applicability wording with: 'The reference documents this parameter as enabling content-based phishing detection for Teams messages in the tenant, but says the feature has not been released. MC1519866 says no new admin configuration is required.' Retain the rollout pause and do not claim the parameter is operational. Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration
 -->

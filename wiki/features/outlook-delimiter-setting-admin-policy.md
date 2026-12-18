@@ -71,15 +71,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 36 statements not yet confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 36 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 34 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-18"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
-  confirmed: 35
+  claims: 34
+  confirmed: 33
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -174,8 +176,8 @@ cost: Low. The only cost the sources show is admin time to run one cmdlet and te
 impact: Low. This is an administrator-configured recipient-delimiter default. The roadmap lists Web; whether the tenant default also affects new Outlook for Windows is not stated for this parameter.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / default: Learn establishes that $true is the recipient-delimiter value that applies when nothing is set. | Found: Searched: RecipientDelimiters; "RecipientDelimiters" "override" "default". Read roadmap, Set-OrganizationConfig and Government Cloud release notes. The reference calls $true the default and lists Default value: None, but does not explain an unconfigured tenant policy's enforcement. | Fix: Replace the risk rationale with: "Low. The policy sets a mail-composition preference, and the cited sources describe no new data access. Microsoft has not stated whether the tenant policy starts enforcing on arrival, so this assessment assumes today's behaviour continues." Keep defaultState as unknown.
+- [unsupported, minor] rationale: risk / default: Learn establishes that $true is the value that applies when nothing is set. | Found: Searched: "RecipientDelimiters"; Outlook recipient delimiters tenant default policy user setting precedence enforcement. Read roadmap and RecipientDelimiters reference: it calls $true the default and separately lists None, but does not state what an unconfigured tenant policy enforces. | Fix: Replace the risk rationale with: "Low. The policy sets a mail-composition preference, and the cited sources describe no new data access. Microsoft has not stated whether the tenant policy starts enforcing on arrival, so this assessment assumes today's behaviour continues." Keep defaultState as unknown.
 -->

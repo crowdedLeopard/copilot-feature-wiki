@@ -78,15 +78,17 @@ changes:
     note: "Corrected held statements: cited the June 2026 Teams admin release notes, fixed the administrative-unit and role-assignment wording, narrowed claims on default behaviour, plan contents and purchase costs, and completed two portal paths."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -178,8 +180,8 @@ cost: Low. The roadmap says it is available with Teams Rooms Pro, the licence th
 impact: Low. Only administrators who use the Teams Rooms Pro Management portal notice it. The roadmap describes no change to meetings or room devices.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Portal role assignment follows Settings > Roles > role > Assignments > Add assignment > General settings > Members > Scope in the Teams Rooms Pro Management portal. | Found: expand Settings > Roles. ... Select the role you want to assign. ... select Assignments > Add assignment. ... On the General settings page ... On the Members page ... On the Scope page, in the Search for room or room group box | Fix: Extend controls[0].ui.path and its rendered table path to 'Settings > Roles > role > Assignments > Add assignment > General settings > Members > Scope > Search for room or room group', naming the scope-selection control documented at https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac#assign-a-role. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Portal role assignment follows Settings > Roles > role > Assignments > Add assignment > General settings > Members > Scope. | Found: expand **Settings** > **Roles**. ... Select the role you want to assign. ... select **Assignments** > **Add assignment**. ... On the **Scope** page, in the **Search for room or room group** box | Fix: Extend controls[0].ui.path and the corresponding rendered table path to 'Settings > Roles > role > Assignments > Add assignment > General settings > Members > Scope > Search for room or room group', naming the scope-selection field documented at https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac#assign-a-role. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac
 -->
