@@ -87,15 +87,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-18"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 43
+  claims: 45
+  confirmed: 44
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -191,10 +193,11 @@ cost: Low. New Outlook needs a plan that includes the desktop Microsoft 365 apps
 impact: Low. Only users who open .pst files in new Outlook for Windows notice the change, typically people moving from classic Outlook with local archives.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk and impact / behaviour: PST files are a local data store outside the server mailbox that users can hold on their own devices. | Found: The Microsoft Exchange Server 4.0 team created .pst files to let users maintain a copy of their messages on their local computers. | Fix: Add https://learn.microsoft.com/troubleshoot/outlook/data-files/limits-using-pst-files-over-lan-wan to sources for the local-storage premise. | Source: https://learn.microsoft.com/troubleshoot/outlook/data-files/limits-using-pst-files-over-lan-wan
-- [supported, minor] Open questions: GCC first-delivery build / absence: Government Cloud release notes do not identify which build first delivered read-only access to PST contacts. | Found: Searched the full Government Cloud release notes for PST and contacts. December 5, 2025, version 20251128003.09 states 'Contacts from PST files now appear in the People Hub'; no entry identifies the first read-only contact-access build. | Fix: Replace 'The Government Cloud release notes do not list it at the time of writing.' with 'The Government Cloud release notes list PST contacts in the People Hub on December 5, 2025 (version 20251128003.09), but do not identify the first build for read-only contact access.'
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to compare classic PST registry controls, but those controls have no table row. | Found: After rollout: 'compare the user's mailbox policy with the classic PST registry keys on the device.' The table contains OutlookDataFile, the primary-account requirement and a separate PST-contact switch gap, not classic PST registry controls. | Fix: Replace the first After rollout bullet with 'Review helpdesk tickets about .pst contacts that fail to appear, and compare the user's mailbox policy with the intended OutlookDataFile value.' This removes the instruction to review classic registry controls that have no table row.
+- [supported, minor] What's changing; Scope: Clouds / record: Roadmap item 485755 covers the same read-only PST contact feature for Worldwide. | Found: "id": 485755; "title": "Outlook: Read-only access to contacts within a PST file in new Outlook for Windows"; "clouds": ["Worldwide (Standard Multi-Tenant)"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=485755 to sources for the Worldwide comparison; its local roadmap record confirms this statement.
+- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk and impact / behaviour: PST files provide a local data store outside the server mailbox that users can hold on their own devices. | Found: The Microsoft Exchange Server 4.0 team created .pst files to let users maintain a copy of their messages on their local computers. | Fix: Add https://learn.microsoft.com/troubleshoot/outlook/data-files/limits-using-pst-files-over-lan-wan to sources for the local-storage premise. | Source: https://learn.microsoft.com/troubleshoot/outlook/data-files/limits-using-pst-files-over-lan-wan
+- [supported, minor] Open questions: first GCC build / absence: The Government Cloud release notes do not identify the first build delivering read-only PST contact access. | Found: Searched: Government Cloud release notes for PST and contacts. June 6, 2025 lists PST profile cards; December 5, 2025 (20251128003.09) says 'Contacts from PST files now appear in the People Hub'; neither identifies the first read-only access build. | Fix: Replace 'The Government Cloud release notes do not list it at the time of writing.' with 'The Government Cloud release notes list PST contacts in the People Hub on December 5, 2025 (version 20251128003.09), but do not identify the first build for read-only contact access.'
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist directs readers to review classic PST registry controls that have no corresponding controls-table row. | Found: Checklist: 'compare the user's mailbox policy with the classic PST registry keys on the device.' The table has OutlookDataFile, the primary-account requirement and a separate PST-contact-switch gap, but no classic PST registry controls. | Fix: Replace the first After rollout bullet with 'Review helpdesk tickets about .pst contacts that fail to appear, and compare the user's mailbox policy with the intended OutlookDataFile value.'
 -->

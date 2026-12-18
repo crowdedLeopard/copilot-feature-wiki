@@ -3,7 +3,7 @@
   "roadmapId": 564614,
   "title": "Microsoft Teams: Meeting Recaps app gathers recent meeting recaps in one place",
   "status": "verified-with-gaps",
-  "date": "2026-12-15",
+  "date": "2026-12-18",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 68,
-    "confirmed": 68,
+    "claims": 67,
+    "confirmed": 67,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The roadmap facts, licensing, default availability and control references are supported. Minor corrections should complete the app-pinning path and identify the article that labels audio recap Public preview.",
+  "summary": "The briefing passes: the roadmap facts, licensing, defaults and governance controls are supported. Two minor corrections remain: name the correct article for audio recap's preview status, and finish the pinning path by selecting Meeting Recaps.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products, roadmapId; title",
+      "where": "front matter: roadmapId, products; title",
       "type": "record",
-      "claim": "Roadmap item 564614 concerns the Microsoft Teams meeting recap app.",
+      "claim": "Roadmap item 564614 describes the Microsoft Teams meeting recap app.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"id\": 564614, \"title\": \"Microsoft Teams: Meeting recap app\"",
@@ -37,7 +37,7 @@
     },
     {
       "n": 2,
-      "where": "front matter: status; What's changing; Scope",
+      "where": "front matter: status; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
@@ -70,9 +70,9 @@
     },
     {
       "n": 5,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "The listed release phases are General Availability and Targeted Release.",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -81,7 +81,7 @@
     },
     {
       "n": 6,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
@@ -92,9 +92,9 @@
     },
     {
       "n": 7,
-      "where": "front matter: platforms; What's changing; Scope",
+      "where": "front matter: platforms; What's changing",
       "type": "record",
-      "claim": "The roadmap platforms are Desktop, Mac and Web.",
+      "claim": "The roadmap lists Desktop, Mac and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
@@ -105,7 +105,7 @@
       "n": 8,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-09-02T22:56:59.",
+      "claim": "The roadmap record was modified at 2026-09-02T22:56:59.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-09-02T22:56:59\"",
@@ -114,9 +114,31 @@
     },
     {
       "n": 9,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The app is available without admin action, consistent with defaultState on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
+      "quote": "The app is preinstalled in Teams but isn't pinned by default. Users can pin the app themselves, or admins can pin the app for users through an app setup policy in the Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Mixed licensing describes homepage access for all Teams users and additional licences for AI recap experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
+      "quote": "All Teams users can access the Meeting Recaps app homepage. Users can view meetings in a list or grid layout and use search and filters to find meeting recaps.\n\nSome recap experiences require additional licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "title; What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "The Meeting Recaps app centralises recent meeting recaps.",
+      "claim": "The Meeting Recaps app centralises users' recent meeting recaps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
       "quote": "The Meeting Recaps app in Microsoft Teams provides a centralized view of meeting recaps, making it easier for users to find, filter, and catch up on their recent meetings.",
@@ -124,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 12,
       "where": "summary; What's changing",
       "type": "behaviour",
-      "claim": "Users can find recaps with search and filters.",
+      "claim": "Users can search and filter meeting recaps in the app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
       "quote": "Users can view meetings in a list or grid layout and use search and filters to find meeting recaps.",
@@ -135,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 13,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The app supports intelligent text recap.",
@@ -146,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The app supports video recap.",
@@ -157,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 15,
       "where": "summary; What's changing; Why it matters",
       "type": "behaviour",
       "claim": "The app supports audio recap.",
@@ -168,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 16,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
       "claim": "Audio recap can combine several meetings into one podcast-style summary.",
@@ -179,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: impact",
+      "n": 17,
+      "where": "summary; What's changing",
       "type": "default",
-      "claim": "The app is on arrival available without administrator action because it is preinstalled in Teams.",
+      "claim": "The app is preinstalled in Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
       "quote": "The app is preinstalled in Teams but isn't pinned by default.",
@@ -190,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 18,
       "where": "What's changing; Why it matters; rationale: impact",
       "type": "default",
       "claim": "The app is not pinned by default.",
@@ -201,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 19,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Users can pin the app themselves.",
@@ -212,21 +234,21 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Scope; Governance guidance: At rollout; controls[1].governs",
+      "n": 20,
+      "where": "What's changing; Scope: Configuration; Governance guidance: At rollout; controls[1].governs",
       "type": "applicability",
-      "claim": "Administrators can pin Meeting Recaps to users' Teams app bar through global or custom app setup policies.",
+      "claim": "Admins can pin Meeting Recaps to users' Teams app bar using app setup policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
-      "quote": "The apps you add to a policy are pinned to the Teams app bar, where users can quickly access them.\n\nYou can edit the global (Org-wide default) policy or create and assign a custom app setup policy.",
+      "quote": "By using app setup policies, you can customize Teams to pin apps for users in your organization. The apps you add to a policy are pinned to the Teams app bar, where users can quickly access them.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Why it matters; Cost and licensing; Scope; rationale: cost, impact",
-      "type": "licensing",
-      "claim": "All Teams users can access the Meeting Recaps homepage.",
+      "n": 21,
+      "where": "front matter: licensing.notes; What's changing; Why it matters; Cost and licensing; Scope; rationales",
+      "type": "availability",
+      "claim": "All Teams users can open the Meeting Recaps homepage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
       "quote": "All Teams users can access the Meeting Recaps app homepage.",
@@ -234,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The homepage provides list and grid layouts.",
@@ -245,8 +267,8 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "summary; What's changing; Risk assessment; Scope; controls[2].governs; rationale: risk",
+      "n": 23,
+      "where": "summary; What's changing; Risk assessment; Scope; Governance guidance; controls[2].governs; rationale: risk",
       "type": "behaviour",
       "claim": "Only recorded or transcribed meetings appear in the app.",
       "status": "supported",
@@ -256,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "summary; What's changing; Risk assessment; Scope; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "The app displays meetings from the previous 30 days.",
@@ -267,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Risk assessment; Governance guidance: At rollout",
+      "n": 25,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The homepage's Missed status depends on meeting attendance report data.",
+      "claim": "The Missed status depends on meeting attendance report data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
       "quote": "The accuracy of the Missed status on the Meeting Recaps homepage depends on the availability and completeness of Teams meeting attendance report data.",
@@ -278,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 26,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The Missed status can be inaccurate when attendance reporting is disabled by policy.",
+      "claim": "Disabling attendance reporting can make the Missed status inaccurate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
       "quote": "If attendance reporting is disabled by policy or for a meeting, or if an attendee isn't included in the report, the status might be inaccurate.",
@@ -289,10 +311,43 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Scope: Platforms",
+      "n": 27,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Teams admin release notes list the Recap app under July 29, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "## July 29, 2026 [...] **Recap app — one place for all your past recaps:** This feature brings all your meeting recaps into one place, making them easier to find, filter, and catch up on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Scope: Platforms; Open questions",
       "type": "availability",
-      "claim": "The app is available on Teams desktop for Windows and Mac and on Teams web.",
+      "claim": "The app's admin article describes mobile support as coming soon.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
+      "quote": "The app is available in Teams desktop for Windows and Mac and Teams web clients. Mobile support is coming soon.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Governance guidance: After rollout; Open questions",
+      "type": "availability",
+      "claim": "Microsoft still marks audio recap Public preview, attributed to the intelligent recap admin article.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "### Audio recap\n\nNote\n\nThis feature is currently in Public preview.",
+      "severity": "minor",
+      "fix": "In What's changing, Governance guidance and Open questions, replace references to 'the intelligent recap admin article' as the source of audio recap's preview status with 'Intelligent recap for Teams calls, meetings, and events', linking to https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings#audio-recap. Manage intelligent recap for Teams meetings does not carry this notice."
+    },
+    {
+      "n": 30,
+      "where": "Scope: Platforms; What's changing",
+      "type": "availability",
+      "claim": "The Meeting Recaps app supports Teams desktop for Windows and Mac and Teams web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
       "quote": "The app is available in Teams desktop for Windows and Mac and Teams web clients.",
@@ -300,41 +355,8 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Scope; Open questions",
-      "type": "availability",
-      "claim": "The admin article describes mobile support as coming soon.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
-      "quote": "Mobile support is coming soon.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "Teams admin release notes list the recap app under July 29, 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/teams-admin#july-29,-2026",
-      "quote": "## July 29, 2026\n2. Recap app — one place for all your past recaps: This feature brings all your meeting recaps into one place, making them easier to find, filter, and catch up on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing; Governance guidance: After rollout; Open questions",
-      "type": "availability",
-      "claim": "Microsoft still labels audio recap Public preview, attributed to the intelligent recap admin article.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
-      "quote": "### Audio recap\n\nNote\n\nThis feature is currently in Public preview.",
-      "severity": "minor",
-      "fix": "Replace 'the intelligent recap admin article' with 'Intelligent recap for Teams calls, meetings, and events' in What's changing, Governance guidance and Open questions, linking to https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings#audio-recap. Manage intelligent recap for Teams meetings does not carry the audio preview notice."
-    },
-    {
-      "n": 29,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing: AI recaps; rationale: cost",
       "type": "licensing",
       "claim": "Audio recap requires a Microsoft Copilot licence.",
       "status": "supported",
@@ -344,8 +366,8 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing: AI recaps; rationale: cost",
       "type": "licensing",
       "claim": "Video recap requires a Microsoft Copilot licence.",
       "status": "supported",
@@ -355,8 +377,8 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing: AI recaps; rationale: cost",
       "type": "licensing",
       "claim": "Intelligent text recap requires Teams Premium or a Microsoft Copilot licence.",
       "status": "supported",
@@ -366,76 +388,54 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "summary; Why it matters; Risk assessment; Scope; Governance guidance",
-      "type": "licensing",
-      "claim": "Users without either relevant AI entitlement can open the homepage but not its AI recaps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
-      "quote": "All Teams users can access the Meeting Recaps app homepage.\n\nSome recap experiences require additional licenses.\n\nIntelligent text recap requires a Teams Premium or Microsoft Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Security & identity; Cost and licensing",
-      "type": "licensing",
-      "claim": "Users without Microsoft Copilot can still open transcripts they have permission to view.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
-      "quote": "Users without a Microsoft Copilot license can still access meeting transcripts that they have permission to view.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 34,
-      "where": "Cost and licensing: Licence",
+      "where": "summary; Why it matters; Risk assessment: Change & support; Governance guidance",
       "type": "licensing",
-      "claim": "Intelligent recap needs a Microsoft 365 subscription including Teams, or Microsoft 365 without Teams plus a separate Teams licence.",
+      "claim": "Users without either AI recap entitlement can open the homepage but cannot use its AI recap experiences.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
-      "quote": "You must assign your users a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams license.",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
+      "quote": "AI-generated recap experiences, including audio recap and video recap, require a Microsoft Copilot license.\n\nIntelligent text recap requires a Teams Premium or Microsoft Copilot license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is mixed: the homepage is available to Teams users while AI experiences require additional licences.",
+      "where": "Why it matters; Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Audio recap creates content stored in the user's OneDrive.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
-      "quote": "All Teams users can access the Meeting Recaps app homepage.\n\nSome recap experiences require additional licenses.",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Audio recaps are stored for 60 days within a user's OneDrive under Documents (or My files if accessing online) > Recordings > AudioRecaps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The medium cost rating reflects additional licences for users who need AI recap experiences.",
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "The app's admin article does not specify whether invitations, attendance or recap access determine a user's meeting list.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
-      "quote": "Some recap experiences require additional licenses.\n\nAI-generated recap experiences, including audio recap and video recap, require a Microsoft Copilot license.",
+      "source": null,
+      "quote": "Searched: \"Meeting Recaps app\" permissions sharing meetings invited attended list. Opened learn.microsoft.com/microsoftteams/manage-meeting-recaps-app in full; it states recorded/transcribed and 30-day requirements but not which relationship populates a user's list.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "No meter is documented for the Meeting Recaps app.",
+      "where": "Risk assessment: Data exposure; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Audio recaps are stored for 60 days.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Meeting Recaps app\" \"meter\" licensing billing; \"Meeting Recaps app\" \"billing\" \"license\". Read manage-meeting-recaps-app and intelligent-recap-calls-meetings licensing sections; results documented licences, not an app meter.",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Audio recaps are stored for 60 days within a user's OneDrive under Documents (or My files if accessing online) > Recordings > AudioRecaps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Why it matters; Risk assessment: Data exposure; Cost and licensing; Governance guidance",
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Audio recap produces content stored in the user's OneDrive.",
+      "claim": "Audio recaps are stored under Documents > Recordings > AudioRecaps in the user's OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
       "quote": "Audio recaps are stored for 60 days within a user's OneDrive under Documents (or My files if accessing online) > Recordings > AudioRecaps.",
@@ -444,34 +444,34 @@
     },
     {
       "n": 39,
-      "where": "Risk assessment: Data exposure; Cost and licensing; Governance guidance",
-      "type": "behaviour",
-      "claim": "Audio recaps are stored for 60 days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
-      "quote": "Audio recaps are stored for 60 days within a user's OneDrive",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Audio recaps are stored under Documents > Recordings > AudioRecaps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
-      "quote": "under Documents (or My files if accessing online) > Recordings > AudioRecaps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "An audio recap can summarise up to eight meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
-      "quote": "Audio recaps create a single content summary of up to eight meetings",
+      "quote": "Audio recaps create a single content summary of up to eight meetings, allowing users to stay informed on the day's key discussions, critical decisions, and actionable takeaways.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The Meeting Recaps admin article describes no new permission or sharing setting for the app.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Meeting Recaps app\" permissions sharing meetings invited attended list; \"Meeting Recaps app\" admin block manage apps pinning. Opened learn.microsoft.com/microsoftteams/manage-meeting-recaps-app in full; no new permission or sharing setting is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity; Cost and licensing: AI recaps",
+      "type": "licensing",
+      "claim": "Users without Microsoft Copilot can still open transcripts they have permission to view.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
+      "quote": "Users without a Microsoft Copilot license can still access meeting transcripts that they have permission to view.",
       "severity": null,
       "fix": null
     },
@@ -493,7 +493,7 @@
       "claim": "Video recaps use AI-generated summaries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
-      "quote": "This feature combines AI-generated summaries with short video clips from the recording",
+      "quote": "This feature combines AI-generated summaries with short video clips from the recording, highlighting important moments while preserving the meeting's overall tone and flow.",
       "severity": null,
       "fix": null
     },
@@ -523,7 +523,7 @@
       "n": 46,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Audio chapters can be skipped because of transcription quality.",
+      "claim": "Audio recap chapters can be skipped because of transcription quality.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
       "quote": "Occasionally, some chapters might fail to generate due to transcription quality or technical issues. These chapters are skipped in the final episode.",
@@ -532,9 +532,31 @@
     },
     {
       "n": 47,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Intelligent recap requires a Microsoft 365 subscription including Teams or a Microsoft 365 no-Teams subscription plus a separate Teams licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "You must assign your users a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is documented for the Meeting Recaps app.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Meeting Recaps app\" pricing meter billing license; Teams intelligent recap audio meeting recap app metered pricing Microsoft 365 Copilot licensing. Read manage-meeting-recaps-app and intelligent-recap-calls-meetings and returned licensing excerpts; none names an app meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
       "where": "Cost and licensing: Indirect costs",
       "type": "behaviour",
-      "claim": "Video recap data is added to the recording file.",
+      "claim": "Video recap data is added to the original meeting recording file.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
       "quote": "Video recap data is stored as part of the original Teams meeting recording file in OneDrive or SharePoint.",
@@ -542,7 +564,7 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 50,
       "where": "Cost and licensing: Indirect costs",
       "type": "behaviour",
       "claim": "Video recap allows up to 100 highlights per recording.",
@@ -553,7 +575,7 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 51,
       "where": "Scope: Meetings",
       "type": "availability",
       "claim": "Audio recap is only available for scheduled meetings.",
@@ -564,51 +586,18 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The Meeting Recaps admin article describes no new permission or sharing setting for the app.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Meeting Recaps\" \"permission\" \"sharing\" \"app\". Read all of manage-meeting-recaps-app: it documents transcript permissions and pinning, not a new app permission or sharing setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "The admin article does not specify whether invitation, attendance or recap permissions decide which meetings populate a user's list.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Meeting Recaps app\" block access permissions which meetings list. Read all of manage-meeting-recaps-app: it specifies recorded or transcribed meetings from 30 days, but no invitation, attendance or access-based list rule.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 52,
-      "where": "Governance controls: closing prose; Open questions",
-      "type": "absence",
-      "claim": "The Meeting Recaps admin article documents pinning as its sole app-specific control, leaving blocking through Manage apps open.",
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "Intelligent recap is under Teams admin center > Meetings > Meeting policies > policy > Copilot and other AI > Intelligent recap.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Meeting Recaps app\" block access permissions which meetings list. Read all of manage-meeting-recaps-app: its only configuration procedure is Pin the Meeting Recaps app for your users; it gives no Manage apps blocking procedure.",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "go to Meetings > Meeting policies.\n2. Select the policy you want to change.\n3. Under Copilot and other AI, choose one of the Intelligent recap options: For all meetings, Only for transcribed meetings, or Off.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "controls[0].ui; Governance controls: first row",
-      "type": "admin-path",
-      "claim": "Intelligent recap is reached at Teams admin center > Meetings > Meeting policies > policy > Copilot and other AI > Intelligent recap.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
-      "quote": "go to Meetings > Meeting policies.\n2. Select the policy you want to change.\n3. Under Copilot and other AI, choose one of the Intelligent recap options",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
       "where": "controls[0].api; Governance controls: first row",
       "type": "command",
       "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowIntelligentRecap $false turns off intelligent recap.",
@@ -619,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[0].governs, scope; Governance controls: closing prose; rationale: risk",
+      "n": 54,
+      "where": "controls[0].governs, scope; Governance controls; Governance guidance; rationale: risk",
       "type": "applicability",
-      "claim": "The organiser's assigned Teams meeting policy controls intelligent recap for meetings they create.",
+      "claim": "The organiser's assigned meeting policy controls intelligent recap for meetings they create.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
       "quote": "As an admin, you use Teams meeting policies to control intelligent recap for meetings created by organizers who are assigned the policy.",
@@ -630,8 +619,8 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[0].note; Governance controls: closing prose",
+      "n": 55,
+      "where": "controls[0].note; Governance controls",
       "type": "behaviour",
       "claim": "Intelligent recap policy changes apply to newly created meetings.",
       "status": "supported",
@@ -641,10 +630,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 56,
       "where": "controls[0].note; Governance controls: first row",
       "type": "availability",
-      "claim": "The admin centre meeting type controls are rolling out and might not be in every tenant.",
+      "claim": "The admin centre's meeting type controls are rolling out and may not yet be available in every tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
       "quote": "The meeting type controls are currently rolling out and might not be available in your tenant yet.",
@@ -652,107 +641,85 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Governance controls: closing prose",
-      "type": "default",
-      "claim": "Intelligent recap is enabled by default in Teams meeting policies.",
+      "n": 57,
+      "where": "controls[1].ui; Governance controls: second row",
+      "type": "admin-path",
+      "claim": "The app pinning route is Teams admin center > Teams apps > Setup policies > policy > Pinned apps > Add apps.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
-      "quote": "Intelligent recap is enabled by default in Teams meeting policies.",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
+      "quote": "go to Teams apps > Setup policies.\n2. Select the Global (Org-wide default) policy or select Add to create a new policy.\n3. Under Pinned apps, select Add apps.\n4. Search for and select Meeting Recaps, and then select Add.",
+      "severity": "minor",
+      "fix": "Set controls[1].ui.path and the corresponding rendered table path to 'Teams apps > Setup policies > policy > Pinned apps > Add apps > Meeting Recaps'. The current route reaches the correct selection surface but stops before choosing the app."
+    },
+    {
+      "n": 58,
+      "where": "controls[1].api; Governance controls: second row",
+      "type": "command",
+      "claim": "Set-CsTeamsAppSetupPolicy -Identity <policy name> -PinnedAppBarApps <PinnedApp[]> is documented for app-bar pinning, with the printed warning to use the admin centre instead.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
+      "quote": "Set-CsTeamsAppSetupPolicy -Identity 'Set-Test' -PinnedAppBarApps $PinnedAppBarApps\n\nStep 1: Create new teams app setup policy named \"Set-Test\". Step 2: Set ActivityApp, ChatApp, TeamsApp as PinnedAppBarApps. Step 3: Settings to pin these apps to the app bar in Teams client.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "Governance controls: closing prose",
+      "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "Policy changes do not affect existing recaps from meetings with saved transcripts.",
+      "claim": "The app setup policy cmdlet reference requires policy creation and modification in the admin centre rather than with the cmdlet.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
-      "quote": "Existing recaps from meetings with saved transcripts aren't affected by policy changes.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
+      "quote": "The existence of this cmdlet is being documented for completeness, but do not use this cmdlet. We require that all creation and modification of app setup polices (not including the assignment or removal of policies from users) happens in the Microsoft Teams & Skype for Business Admin Center",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "controls[1].ui; Governance controls: second row",
+      "where": "controls[2].ui; Governance controls: third row",
       "type": "admin-path",
-      "claim": "The pinning route is Teams admin center > Teams apps > Setup policies > policy > Pinned apps > Add apps.",
+      "claim": "Meeting transcription is under Teams admin center > Meetings > Meeting policies > policy > Transcription.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app",
-      "quote": "go to Teams apps > Setup policies.\n2. Select the Global (Org-wide default) policy or select Add to create a new policy.\n3. Under Pinned apps, select Add apps.\n4. Search for and select Meeting Recaps, and then select Add.",
-      "severity": "minor",
-      "fix": "Set controls[1].ui.path and its rendered table path to 'Teams apps > Setup policies > policy > Pinned apps > Add apps > Meeting Recaps'. The existing route reaches the correct selection surface but stops before choosing the app."
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "go to Meetings > Meeting policies.\n2. Select the policy that you want to edit or create a new one. [...] 3. Toggle Transcription On or Off. This setting is On by default for new policies.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 61,
-      "where": "controls[1].api; Governance controls: second row",
+      "where": "controls[2].api; Governance controls: third row",
       "type": "command",
-      "claim": "The MicrosoftTeams cmdlet Set-CsTeamsAppSetupPolicy has Identity and PinnedAppBarApps parameters for app-bar pins, with a PinnedApp array.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true allows meeting transcription.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
-      "quote": "Set-CsTeamsAppSetupPolicy\n    [[-Identity] <XdsIdentity>]\n    [-PinnedAppBarApps <Microsoft.Teams.Policy.Administration.Cmdlets.Core.PinnedApp[]>]\n\nPinning an app displays the app in the app bar in Teams client.",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "To allow specific users in your organization to transcribe, run the following commands:\n\n1. Create a new policy:\n\nSet-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowTranscription $true",
       "severity": null,
       "fix": null
     },
     {
       "n": 62,
-      "where": "controls[1].note; Governance controls: second row and closing prose",
-      "type": "behaviour",
-      "claim": "Microsoft's reference tells administrators not to use this cmdlet and to create or modify app setup policies in the admin centre instead.",
+      "where": "controls[2].note; Governance controls: third row",
+      "type": "default",
+      "claim": "Transcription is on by default for new meeting policies.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
-      "quote": "The existence of this cmdlet is being documented for completeness, but do not use this cmdlet. We require that all creation and modification of app setup polices",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Toggle Transcription On or Off. This setting is On by default for new policies.",
       "severity": null,
       "fix": null
     },
     {
       "n": 63,
-      "where": "controls[2].ui; Governance controls: third row",
-      "type": "admin-path",
-      "claim": "Transcription is reached at Teams admin center > Meetings > Meeting policies > policy > Transcription.",
+      "where": "Governance guidance: Before rollout; Governance controls; controls[2].scope; rationale: risk",
+      "type": "applicability",
+      "claim": "The meeting organiser must have transcription enabled for the meeting to include a transcript.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "go to Meetings > Meeting policies.\n2. Select the policy that you want to edit or create a new one.\n3. Toggle Transcription On or Off.",
+      "quote": "Transcription is both a per-organizer and per-user policy setting. For meetings and events to include transcripts, the organizer must have this setting turned on.",
       "severity": null,
       "fix": null
     },
     {
       "n": 64,
-      "where": "controls[2].api; Governance controls: third row",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true allows meeting transcription under the policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Set-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowTranscription $true",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[2].governs, scope; rationale: risk",
-      "type": "applicability",
-      "claim": "The transcription policy governs users' ability to transcribe meetings and applies per organiser and per user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Transcription is both a per-organizer and per-user policy setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Governance guidance: Before rollout; Governance controls: closing prose",
-      "type": "applicability",
-      "claim": "The organiser must have transcription enabled for the meeting to include a transcript.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "For meetings and events to include transcripts, the organizer must have this setting turned on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Governance guidance: Before rollout; Governance controls: closing prose",
+      "where": "Governance guidance: Before rollout; Governance controls; controls[2].governs, scope",
       "type": "applicability",
       "claim": "The user starting the recording or transcript must also have transcription enabled.",
       "status": "supported",
@@ -762,19 +729,41 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "controls[2].note; Governance controls: third row",
+      "n": 65,
+      "where": "Governance controls",
       "type": "default",
-      "claim": "Transcription is on by default for new meeting policies.",
+      "claim": "Intelligent recap is enabled by default in Teams meeting policies.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Toggle Transcription On or Off. This setting is On by default for new policies.",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "Intelligent recap is enabled by default in Teams meeting policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Intelligent recap policy changes do not affect existing recaps from meetings with saved transcripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "Existing recaps from meetings with saved transcripts aren't affected by policy changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The Meeting Recaps admin article documents pinning as its only app-specific control.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Meeting Recaps app\" admin block manage apps pinning. Opened learn.microsoft.com/microsoftteams/manage-meeting-recaps-app in full; its control section is Pin the Meeting Recaps app for your users. It describes no app-specific blocking or user-limiting setting.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-15T19:45:27.614Z",
+    "at": "2026-12-18T12:23:38.876Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -902,6 +891,12 @@
     },
     {
       "date": "2026-12-08",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-15",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

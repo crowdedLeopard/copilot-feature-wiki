@@ -72,7 +72,7 @@ controls:
     note: "The roadmap describes showing or hiding the app bar as each user's choice."
 confidence: "medium"
 created: "2026-12-11"
-updated: "2026-12-11"
+updated: "2026-12-18"
 roadmapModified: "2026-05-27T23:15:50"
 changes:
   - date: "2026-12-11"
@@ -87,19 +87,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 52 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-18"
+    note: "Corrected: removed unsupported statements that the redesign does not change which apps users can run or open; the cost rationale now says no separate licence, add-on or meter is documented; extended the setup policy route to Pinned apps."
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-18"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 50
-  unconfirmed: 2
+  claims: 48
+  confirmed: 47
+  unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "25bcc63d36ac4e7c208d8771c48534e3"
+  attempts: 0
+  hash: "94106e0731f2c37f38f5655bb779e41d"
 ---
 
 ## What's changing
@@ -114,7 +118,7 @@ The roadmap record lists the item as **Launched**, for General Availability and 
 
 The app bar is where Teams app setup policies put the apps an organisation pins for its users: the setup policies page says pinned agents and apps show on the left side of the Teams desktop client. Confirm how administrator-pinned apps remain visible or reachable when users hide the bar before relying on pinning to drive adoption.
 
-The roadmap lists the change as Launched, so the work is communication. Expect helpdesk calls from people who hid the app bar by accident, and expect training material and screenshots that show the old overflow menu to be out of date. Nothing in the redesign changes which apps a user is allowed to run.
+The roadmap lists the change as Launched, so the work is communication. Expect helpdesk calls from people who hid the app bar by accident, and expect training material and screenshots that show the old overflow menu to be out of date.
 
 ## Risk assessment
 
@@ -122,7 +126,7 @@ The roadmap lists the change as Launched, so the work is communication. Expect h
 - The roadmap describes layout and navigation changes; it does not describe new data access.
 
 **Security & identity**
-- No change to what users can open. The setup policies page states that pinning respects other governance controls and that agents and apps aren't available to users who aren't allowed to use them, so app availability set under Teams apps > Manage apps still decides access.
+- The setup policies page states that pinning respects other governance controls and that agents and apps aren't available to users who aren't allowed to use them, so app availability set under Teams apps > Manage apps still decides access.
 
 **Autonomy & actions**
 - The roadmap describes layout and navigation changes, not automated actions.
@@ -152,7 +156,7 @@ The roadmap lists the change as Launched, so the work is communication. Expect h
 
 ### Before rollout
 - Brief helpdesk staff that users can now hide the Teams desktop app bar themselves, so a missing app bar is likely to be a user choice rather than a fault or a policy change.
-- Check which apps the Global (Org-wide default) and custom app setup policies pin to the app bar (Teams admin center > Teams apps > Setup policies), so their owners can check discoverability in the redesigned client.
+- Check which apps the Global (Org-wide default) and custom app setup policies pin to the app bar (Teams admin center > Teams apps > Setup policies > policy > Edit > Pinned apps), so their owners can check discoverability in the redesigned client.
 - Decide, for each setup policy, whether User pinning stays on; turning it off removes users' existing pins and leaves only the apps admins pin.
 
 ### At rollout
@@ -192,15 +196,12 @@ The Set-CsTeamsAppSetupPolicy reference lists the parameters below, but tells ad
 
 <!-- rationale
 risk: Low. A layout change to the Teams desktop app bar: the roadmap describes layout and navigation changes, and the apps it shows are still governed by app availability and setup policies.
-cost: Low. Part of the Teams desktop client, which the Teams service description makes available on all supported plans; the only cost is helpdesk and training time.
+cost: Low. Part of the Teams desktop client, which the Teams service description makes available on all supported plans; no separate licence, add-on or meter is documented for this change; budget for helpdesk and training time.
 impact: High. The roadmap describes a redesign of Teams desktop navigation, including a user choice to hide the app bar.
 -->
 
-<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: final sentence; Risk assessment: Security & identity / behaviour: Nothing in the redesign changes which apps a user is allowed to run or open. | Found: Searched: '"Teams" "app bar" redesign permissions'; read teams-admin, teams-app-setup-policies and manage-apps. Existing governance is documented, but no text states this redesign changes no access permissions. | Fix: Remove 'Nothing in the redesign changes which apps a user is allowed to run.' from Why it matters and 'No change to what users can open.' from Security & identity. Retain the sourced explanation that pinning respects governance controls.
-- [unsupported, blocker] rationale: cost / cost: The only cost of the redesign is helpdesk and training time. | Found: Searched: 'Teams simplified app bar licensing price meter add-on permissions access'; read teams-service-description, teams-admin feature entry and Teams add-on licensing excerpts. They do not state that this redesign has no direct charge; no separate charge is documented. | Fix: Replace 'the only cost is helpdesk and training time' with 'no separate licence, add-on or meter is documented for this change; budget for helpdesk and training time'. Keep the low cost rating and the existing Teams service-description citation.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, second bullet / admin-path: Teams admin center > Teams apps > Setup policies is the route given for checking which apps policies pin. | Found: Sign in to the Teams admin center and go to Teams apps > Setup policies. Choose the policy you want to edit and then select Edit. Under Pinned apps, select Add apps. | Fix: Extend the parenthetical route to 'Teams admin center > Teams apps > Setup policies > policy > Edit > Pinned apps'. The cited page https://learn.microsoft.com/microsoftteams/teams-app-setup-policies documents these steps; the current route stops on the policy list. | Source: https://learn.microsoft.com/microsoftteams/teams-app-setup-policies
+- [unsupported, major] summary / behaviour: The redesigned app bar has a shorter overflow menu. | Found: Searched: 'Teams simplified app bar View more apps hide app bar May 20 2026' and '"View more apps"'; opened learn.microsoft.com/officeupdates/teams-admin. Its May 20 entry says 'less cluttered', not shorter or fewer entries. | Fix: In the summary, replace 'a shorter overflow menu' with 'a less cluttered overflow menu'.
 -->
