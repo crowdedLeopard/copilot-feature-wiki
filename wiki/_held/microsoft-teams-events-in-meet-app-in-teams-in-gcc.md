@@ -105,18 +105,20 @@ changes:
     note: "Corrected the advanced-licence capacity statement to say the Microsoft Teams Events service plan must be enabled; removed statements that Microsoft does not describe event discovery."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-16"
+  status: "held"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 54
+  confirmed: 53
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "3bd9609be93dffdc8bdd89b8c0544b40"
 ---
 
@@ -210,4 +212,10 @@ These are the existing Teams events policy settings, which Learn says continue t
 risk: Medium. The app reaches every Teams user, and an events policy left at its defaults lets anyone, anonymous users included, attend events organisers create from it; the events policies cover this but need checking.
 cost: Low. Microsoft's events licensing overview says all eligible Teams licences include the foundational event features; the cost shown is admin time and communication. Attendee Capacity Packs are an optional add-on for larger events.
 impact: High. Learn says the Events app is preinstalled for all Teams users, so every user sees the rename and organisers meet a new creation flow.
+-->
+
+<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Add-on / licensing: Attendee Capacity Packs are add-on licences that let organisers host events up to 100,000 attendees, without stating the qualifying base-licence requirement. | Found: Your organization must have a base license from the advanced event features category to purchase attendee packs. | Fix: After the first sentence of the Add-on paragraph, add: "Your organisation must have a base licence from the advanced event features category to purchase attendee packs." This prerequisite is stated at https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack; retain the existing caveat that the GCC plan mapping is not published. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack
 -->

@@ -15,7 +15,7 @@ risk: "low"
 cost: "medium"
 impact: "medium"
 defaultState: "on"
-action: "prepare"
+action: "act-now"
 licensing:
   model: "add-on"
   notes: "Users need both a Teams Phone and a Teams Premium licence to use the Queues app (Manage Queues app page). Supervisor actions such as opting representatives in or out also need Teams Premium (voice applications policies page)."
@@ -111,10 +111,10 @@ controls:
       kind: "powershell"
       call: "Set-CsCallQueue -Identity <Guid> -AuthorizedUsers @(\"<user GUID>\")"
       docs: "https://learn.microsoft.com/powershell/module/teams/set-cscallqueue"
-    note: "Per call queue, up to 15 authorised users. Users must also have a voice applications policy assigned."
+    note: "Per call queue, up to 15 authorised users, who also need a voice applications policy. With an automatic recording template assigned, the Teams administrator must also be a SharePoint site administrator for the template's site."
 confidence: "medium"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-18"
 roadmapModified: "2026-08-05T22:47:32"
 changes:
   - date: "2026-12-10"
@@ -131,19 +131,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 53 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-18"
+    note: "Corrected: added the SharePoint site administrator prerequisite for managing a call queue's authorised users when an automatic recording template is assigned; action raised to act-now."
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-18"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 51
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "d6dff194772ca5095d21e7df56dfa879"
+  contradicted: 0
+  attempts: 0
+  hash: "5c0bb6f98fa09d212fe2a249a5936d0e"
 ---
 
 ## What's changing
@@ -202,7 +206,7 @@ For licensed, voice-enabled users the Queues app is on by default, and Microsoft
 - Tell helpdesk staff that Microsoft's pages disagree on mobile support, and point them to the Manage Queues app page.
 
 ### After rollout
-- Check each queue's authorised users list (15 at most) against who actually supervises it.
+- Check each queue's authorised users list (15 at most) against who actually supervises it. For a call queue with an automatic recording template assigned, the Teams administrator managing its authorised users must also be a SharePoint site administrator for the site used by that template.
 
 ## Governance controls
 
@@ -216,7 +220,7 @@ For licensed, voice-enabled users the Queues app is on by default, and Microsoft
 <tr><td data-label="Control"><strong>Queues app on Teams mobile separately from desktop</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no mobile-only setting for the Queues app at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether authorised users can change a representative's opt-in status</strong><br><small>User</small><br><small class="controls__note">Default is False. Requires Teams Premium and Queues App for the authorised user.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Voice applications policies › policy › Edit › Opt agent in/out of queue <a href="https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsVoiceApplicationsPolicy -Identity &lt;policy name&gt; -AllowCallQueueAgentOptChange $false</code> <a href="https://learn.microsoft.com/powershell/module/teams/set-csteamsvoiceapplicationspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether representatives can opt themselves out of taking calls from a queue</strong><br><small class="controls__note">Per call queue. The admin page gives this route when adding a queue.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Call queues › Add › Advanced setup › Agent selection › Call agents can opt out of taking calls <a href="https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsCallQueue -Identity &lt;Guid&gt; -AllowOptOut $false</code> <a href="https://learn.microsoft.com/powershell/module/teams/set-cscallqueue" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users are authorised to make changes to a call queue</strong><br><small class="controls__note">Per call queue, up to 15 authorised users. Users must also have a voice applications policy assigned.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Call queues › Add › Advanced setup › Authorized users <a href="https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsCallQueue -Identity &lt;Guid&gt; -AuthorizedUsers @(&quot;&lt;user GUID&gt;&quot;)</code> <a href="https://learn.microsoft.com/powershell/module/teams/set-cscallqueue" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users are authorised to make changes to a call queue</strong><br><small class="controls__note">Per call queue, up to 15 authorised users, who also need a voice applications policy. With an automatic recording template assigned, the Teams administrator must also be a SharePoint site administrator for the template's site.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Call queues › Add › Advanced setup › Authorized users <a href="https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsCallQueue -Identity &lt;Guid&gt; -AuthorizedUsers @(&quot;&lt;user GUID&gt;&quot;)</code> <a href="https://learn.microsoft.com/powershell/module/teams/set-cscallqueue" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -236,12 +240,4 @@ For licensed, voice-enabled users the Queues app is on by default, and Microsoft
 risk: Low. What supervisors can change from a phone is set by voice applications policies, and the global policy disables every configuration change until an admin assigns a custom one.
 cost: Medium. Microsoft's Queues app page requires both a Teams Phone and a Teams Premium licence per user; it names no separate licence for the mobile clients.
 impact: Medium. Call queue representatives and supervisor leads who already hold the Queues app licences notice it; other Teams users do not get the app.
--->
-
-<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[5].ui; controls[5].note; Governance controls table; Governance guidance: After rollout / admin-path: The authorised-users control is presented at Teams admin center > Voice > Call queues > Add > Advanced setup > Authorized users without its conditional SharePoint site-administrator prerequisite. | Found: To assign an automatic recording template to a call queue or manage its authorized users list, the Teams administrator must also be a SharePoint site administrator for the site used by the template. | Fix: Keep the documented path and call. Append to controls[5].note and the corresponding rendered table note: 'For a call queue with an automatic recording template assigned, the Teams administrator managing its authorised users must also be a SharePoint site administrator for the site used by that template.' Add the same qualification to the existing After rollout authorised-users review bullet. This qualification is documented at https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue and explained at https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic#call-queue-management-and-sharepoint-interaction. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency: The prepare action rating fits the briefing's launched, default-on change with medium cost and controls to review. | Found: action: "prepare"; status: "launched"; defaultState: "on"; cost: "medium". The action scale specifies act-now for a launched change reaching users without admin action when a control or decision is needed and risk or cost is medium or higher. | Fix: Change action from 'prepare' to 'act-now': this launched change is enabled by default for eligible users, the briefing rates its cost medium, and it asks administrators to review queue opt-out settings and supervisor permissions.
 -->

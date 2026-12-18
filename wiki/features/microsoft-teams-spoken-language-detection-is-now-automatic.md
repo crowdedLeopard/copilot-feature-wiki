@@ -103,15 +103,17 @@ changes:
     note: "Corrected statements that manual spoken language selection is gone: Microsoft Support documents a participant override from Auto-detect. Added the organiser licence Microsoft Support names for multilingual speech recognition and the alternative licences for translated captions."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-13"
+  date: "2026-12-18"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0

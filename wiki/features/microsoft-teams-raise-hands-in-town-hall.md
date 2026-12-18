@@ -105,15 +105,17 @@ changes:
     note: "Corrected: the Licence paragraph now notes that the Advanced event features category includes Manage what attendees see, in place of the statement that no licence was named; removed the related open question and the licence-check checklist step."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-16"
+  date: "2026-12-18"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0

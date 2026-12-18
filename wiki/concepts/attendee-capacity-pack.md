@@ -4,8 +4,8 @@ title: "Teams Attendee Capacity Pack: how many people can an organiser's event h
 slug: "attendee-capacity-pack"
 summary: "An add-on licence assigned to one Teams event organiser that raises the maximum capacity of their interactive events above 3,000 attendees, in fixed sizes up to 100,000. Administrators use it to decide who can run large events and at what size."
 created: "2026-12-06"
-updated: "2026-12-16"
-version: 3
+updated: "2026-12-18"
+version: 4
 tags: ["attendee-capacity-pack","teams","teams-events","licensing","cost-management","admin-controls","teams-premium"]
 covers: []
 sources:
@@ -77,7 +77,7 @@ controls:
       docs: "https://learn.microsoft.com/microsoftteams/set-up-events"
     note: "Default is Everyone."
 confidence: "high"
-dependents: 8
+dependents: 9
 changes:
   - date: "2026-12-06"
     note: "New page explaining Teams Attendee Capacity Packs: sizes, assignment rules, limits, and the events policy settings that decide whether a pack can be used."
@@ -95,18 +95,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 87 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-18"
+    note: "Corrected: pack holders now need a base licence from the advanced event features category as well as the Microsoft Teams Events service plan; removed the open question on foundational licences; the registration limit now notes the licensing overview's differing figure."
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 94 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-18"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 86
+  claims: 94
+  confirmed: 94
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "1780c14e38a172c966a3642726096921"
+  contradicted: 0
+  attempts: 0
+  hash: "3671daa74f274c5140e4753a446bd6d5"
 ---
 
 ## What it is
@@ -141,7 +145,7 @@ Capacity is not the same as features. Some event features stop well below the pa
 
 ## Cost and licensing
 
-- The pack is an add-on licence for Teams Enterprise, bought per pack size; the inventory in the Teams admin center counts licences purchased for each size. The Microsoft Teams Events service plan must be enabled for users assigned a pack.
+- The pack is an add-on licence for Teams Enterprise, bought per pack size; the inventory in the Teams admin center counts licences purchased for each size. Users assigned a pack must have a base licence from the advanced event features category and the Microsoft Teams Events service plan enabled.
 - Where a tenant has no active packs, the Teams Events page redirects to purchase in the Microsoft 365 admin center.
 - Packs are available in commercial, worldwide public sector, EDU, GCC, GCC High, DoD and nonprofit environments.
 - Organisers with an active Teams Premium licence bought before 1 April 2026 can host events for up to 100,000 attendees until that Teams Premium term ends. See [Teams Premium](/concepts/teams-premium/).
@@ -152,7 +156,7 @@ Capacity is not the same as features. Some event features stop well below the pa
 - **Removing a pack can break scheduled events.** An upcoming event might no longer be eligible to run at its scheduled capacity. The admin center shows a warning and the organiser is emailed, but the event is still enforced against the pack held at event time.
 - **Upgrading does not resize events.** Capacity is not updated automatically when a larger pack is assigned; the organiser must edit each event.
 - **Reassignment is remove-then-assign.** Taking a pack from one organiser to give to another leaves the first organiser's large events exposed.
-- **Features stop before capacity.** Chat, reactions, raise hand and polls are documented up to 20,000 attendees and are turned off in the scheduling form above that; Ultra-Low Latency and 1080p are documented up to 20,000 attendees; attendee mic and camera stop at 1,000. Registration is documented up to 1,000 attendees.
+- **Features stop before capacity.** Chat, reactions, raise hand and polls are documented up to 20,000 attendees and are turned off in the scheduling form above that; Ultra-Low Latency and 1080p are documented up to 20,000 attendees; attendee mic and camera stop at 1,000. The capacity comparison lists registration up to 1,000 attendees, while the Teams events licensing overview lists up to 3,000 attendees for advanced-licence events with registration and engagement capabilities.
 - **Tenant ceiling.** An organisation can host up to 50 concurrent events across all organisers, whatever packs it holds.
 - **Event type is fixed.** Organisers choose interactive or view-only when scheduling and cannot switch; they must create a new event.
 - **Events policy can block the pack.** Events with more than 1,000 attendees are always optimised for a large audience. Where an organiser's events policy has Events optimized for a large audience off, they can create events only up to 1,000 attendees, so a pack assigned to them cannot be used.
@@ -190,12 +194,3 @@ Usage is watched on the Usage reports tab of the Teams Events page (Add-on Licen
 - What does each pack size cost, and can packs be bought for a term shorter than the base subscription?
 - What is the SKU identifier for each attendee pack size, for use with Microsoft Graph licence assignment?
 - Does a pack raise view-only events above 10,000 attendees? The licensing overview says such events need a pack, while the capacity comparison lists 10,000 view-only participants for events.
-- Can an organiser with a foundational events licence, such as Microsoft 365 Business, use a pack?
-
-<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: foundational licence eligibility / absence: Whether an organiser with only a foundational events licence such as Microsoft 365 Business can use a pack is undocumented. | Found: Your organization assigned a base license from the advanced event features category and enabled the Microsoft Teams Events service plan for users who are assigned an attendee pack. | Fix: Remove the open-question bullet 'Can an organiser with a foundational events licence, such as Microsoft 365 Business, use a pack?' In Cost and licensing replace 'The Microsoft Teams Events service plan must be enabled for users assigned a pack.' with 'Users assigned a pack must have a base licence from the advanced event features category and the Microsoft Teams Events service plan enabled.' The prerequisite is documented at https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage#prerequisites, and https://learn.microsoft.com/microsoftteams/events-licensing#teams-events-capabilities-by-license places Microsoft 365 Business Basic, Business Standard and Business Premium in the foundational category. | Source: https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risks and limits: Features stop before capacity / behaviour: Registration is documented up to 1,000 attendees. | Found: | [Registration](manage-registration-form-events) | Up to 1,000 attendees | | Fix: Replace the registration sentence with: 'The capacity comparison lists registration up to 1,000 attendees, while the Teams events licensing overview lists up to 3,000 attendees for advanced-licence events with registration and engagement capabilities.' The differing table is at https://learn.microsoft.com/microsoftteams/events-licensing#teams-events-limits-by-license; both pages are already cited. | Source: https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison
--->

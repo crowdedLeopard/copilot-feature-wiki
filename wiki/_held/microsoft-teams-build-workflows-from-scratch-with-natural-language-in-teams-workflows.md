@@ -122,18 +122,20 @@ changes:
     note: "Added that organisations not yet migrated to unified app management must also allow the Workflows app on the Integrated apps page in Microsoft 365 admin center."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-15"
+  status: "held"
+  date: "2026-12-18"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 60
+  confirmed: 59
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "bbf3fbbc618a353a173494512f5cffc6"
 ---
 
@@ -225,4 +227,10 @@ Microsoft Learn documents no setting, in the Teams admin center or in PowerShell
 risk: Medium. AI will draft steps that run under configured connections in the default environment; the data policy on that environment and the Workflows app controls cover the result, but how the AI drafting is processed and governed is not yet documented.
 cost: Low. Microsoft Learn states there are no additional licensing requirements when you use Power Automate with Teams; whether the AI drafting carries any licence or meter of its own is not yet published.
 impact: Medium. Noticed by people who build their own workflows in the Teams Workflows app, and by the admins and help desk who support the flows they create.
+-->
+
+<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: Office 365 seeded rights cover standard-connector workflows in the default environment without an environment-dependent licensing qualification. | Found: Users who run cloud flows in managed environments need qualifying coverage even if the flow uses only standard connectors. Power Apps Premium or Power Automate Premium can satisfy this requirement; | Fix: Qualify the seeded-rights statement in licensing.notes and the Cost and licensing paragraph, and the no-additional-licensing statement in the cost rationale, with: 'If the default environment is a managed environment, users running cloud flows need qualifying coverage even with standard connectors; Office 365 seeded rights alone do not satisfy that requirement. Power Apps Premium or Power Automate Premium can satisfy it, and other qualifying licenses or flow-level capacity can also provide coverage.' Cite https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs and https://learn.microsoft.com/power-platform/admin/managed-environment-licensing. The default environment can be managed, as documented at https://learn.microsoft.com/power-platform/guidance/adoption/secure-default-environment#enable-managed-environments. | Source: https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs
 -->

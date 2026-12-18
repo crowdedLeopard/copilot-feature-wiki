@@ -121,10 +121,10 @@ controls:
       kind: "graph"
       call: "PATCH /beta/copilot/costManagement/spendingPolicies/{id}"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update"
-    note: "The request body sets periodLimit and perUserLimit. Users who hit a limited monthly budget lose access until credits reset on the first of the month."
+    note: "The request body sets periodLimit and perUserLimit. Users who hit a limited monthly budget lose access until credits reset on the first of the month. This Graph API is beta; Microsoft does not support its use in production applications."
 confidence: "high"
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-18"
 roadmapModified: "2026-12-04T23:55:00"
 changes:
   - date: "2026-12-05"
@@ -139,19 +139,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 80 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-18"
+    note: "Corrected the data exposure point: WorkIQ.Read reaches content within the user's permissions and tenant policies, and encrypted files cannot be read; noted that the spending policy update API is beta."
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-18"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 79
+  claims: 86
+  confirmed: 86
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "c3298f61bde3f26cee0ab5ecbda2c0ad"
+  contradicted: 0
+  attempts: 0
+  hash: "f5cebf327eaa31b218f3435a0b32acf2"
 ---
 
 ## What's changing
@@ -171,7 +175,7 @@ Work IQ has to be enabled and an app's `WorkIQ.Read` or `WorkIQ.Act` scope conse
 ## Risk assessment
 
 **Data exposure**
-- `WorkIQ.Read` lets an app read whatever SharePoint and OneDrive content the signed-in user can reach, including recent and shared files. Sites that are overshared today become reachable to any consented app the user runs; scopes do not widen access beyond the user's permissions.
+- `WorkIQ.Read` lets an app read SharePoint and OneDrive information within the signed-in user's permissions and applicable tenant policies, including recent and shared files; encrypted files cannot be read. Sites that are overshared today become reachable to any consented app the user runs; scopes do not widen access beyond the user's permissions.
 - `WorkIQ.Act` scenarios include sharing files through links and email notifications, so an agent can extend access to content without the user opening SharePoint. The default policy's control areas include whether collection reads are bounded to reduce large-scale data extraction risk; exact policy behaviour can depend on tenant configuration.
 
 **Security & identity**
@@ -233,7 +237,7 @@ Work IQ has to be enabled and an app's `WorkIQ.Read` or `WorkIQ.Act` scope conse
 <tr><td data-label="Control"><strong>Which apps may use WorkIQ.Read or WorkIQ.Act to reach SharePoint Tools</strong><br><small>App</small><br><small class="controls__note">Both scopes need admin consent; the body sets scope and consentType. Consent lets all users in unless the app requires user assignment. Cloud Application, Application or AI Administrator can grant it.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Enterprise apps › All applications › application › Security › Permissions › Grant admin consent <a href="https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/oauth2PermissionGrants</code> <a href="https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Work IQ MCP policy on or off for the tenant, including whether write operations are allowed</strong><br><small>Tenant</small><br><small class="controls__note">Tenant-level only in the initial release; write operations are blocked by default. Changes can take up to 24 hours to apply.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Policy <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether users in a spending policy can consume Copilot Credits on Work IQ API</strong><br><small>Group</small><br><small class="controls__note">The request body sets state; disabled retains the service entry in a disabled state; disabling the last enabled service is refused with 409 atLeastOneServiceRequired. Auto-apply new services is on by default for new policies.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Agents and services <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings/{serviceId}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Monthly policy limit and per-user limit for Copilot Credits spent on Work IQ API</strong><br><small>Group</small><br><small class="controls__note">The request body sets periodLimit and perUserLimit. Users who hit a limited monthly budget lose access until credits reset on the first of the month.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Spending limits <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Monthly policy limit and per-user limit for Copilot Credits spent on Work IQ API</strong><br><small>Group</small><br><small class="controls__note">The request body sets periodLimit and perUserLimit. Users who hit a limited monthly budget lose access until credits reset on the first of the month. This Graph API is beta; Microsoft does not support its use in production applications.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Spending limits <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -254,12 +258,8 @@ cost: Variable. Work IQ API usage is billed through usage-based billing in Copil
 impact: Low. Only developers and the users of apps an admin has consented to notice it; custom agents and apps reach the tools through the Work IQ MCP interface.
 -->
 
-<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure / applicability: WorkIQ.Read lets an app read whatever SharePoint and OneDrive content the signed-in user can reach. | Found: These capabilities are read-only, so `WorkIQ.Read` is enough to use them. ... Files protected by encryption can't be read, so agents don't receive content from encrypted files. | Fix: Replace the first sentence of the Data exposure bullet with: 'WorkIQ.Read lets an app read SharePoint and OneDrive information within the signed-in user's permissions and applicable tenant policies, including recent and shared files; encrypted files cannot be read.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Why it matters; Scope; Governance controls / applicability: An administrator must separately enable Work IQ before an agent can reach these tools. | Found: An organization administrator must [enable Work IQ in your organization](enable-work-iq) before these permissions can be used by applications. | Fix: Qualify the separate enablement assertion in each named location: 'The permissions reference requires administrator enablement; the Work IQ MCP overview says the service principal is created automatically on first use, with manual provisioning needed in some cases. Both scopes require admin consent.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview, which states: 'The Work IQ service principal is created automatically in the tenant when you use Work IQ for the first time.' Keep admin-opt-in because the scopes still require admin consent. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/permissions
-- [supported, minor] controls[3].api; controls[3].note; Governance controls table / command: PATCH /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings/{serviceId} changes service access using the state property. | Found: PATCH /copilot/costManagement/spendingPolicies/{id}/serviceSettings/{serviceId} The `state` property can be updated. APIs under the `/beta` version are subject to change. Use of these APIs in production applications is not supported. | Fix: Append to controls[3].note and the matching rendered note: 'This Microsoft Graph API is beta; Microsoft does not support its use in production applications.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update
-- [supported, minor] controls[4].api; controls[4].note; Governance controls table / command: PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates policy and per-user limits using periodLimit and perUserLimit. | Found: PATCH /copilot/costManagement/spendingPolicies/{id} The following properties can be updated: `displayName`, `periodLimit`, `perUserLimit`, and `billingMethods`. Use of these APIs in production applications is not supported. | Fix: Append to controls[4].note and the matching rendered note: 'This Microsoft Graph API is beta; Microsoft does not support its use in production applications.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
+- [supported, minor] summary; What's changing; Why it matters; Scope; Governance controls / default: Work IQ must first be enabled by an administrator before an app can use SharePoint Tools. | Found: An organization administrator must enable Work IQ in your organization before these permissions can be used by applications. | Fix: After the enablement prerequisite, add: 'Microsoft's Work IQ MCP overview also says the service principal is created automatically on first use, with manual provisioning needed in some corner cases such as configuring policy before first use.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview#authentication alongside the existing setup guide; retain the administrator-consent requirement. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/permissions
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 565131,
   "title": "Microsoft Teams: choose between several phone lines when calling from Teams mobile",
   "status": "verified",
-  "date": "2026-12-16",
+  "date": "2026-12-18",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,73 +14,51 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 79,
-    "confirmed": 79,
+    "claims": 77,
+    "confirmed": 77,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing's roadmap facts, licensing, prerequisites and control rows are supported. It accurately reports the disagreement between Microsoft's mobile release notes and the multi-line configuration page, and the corrected assignment command supports the stated PowerShell minimum.",
+  "summary": "The briefing passes: its roadmap facts, licensing, controls and documented limitations are supported. It accurately reports the unresolved disagreement between the mobile release announcement and the configuration page, rather than promising that outbound alternate-line calling works on every mobile client.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; title; summary; rationale: risk",
+      "where": "front matter: title, products; title",
       "type": "record",
-      "claim": "The roadmap describes making calls using multiple assigned numbers from a mobile device.",
+      "claim": "This roadmap change is Microsoft Teams multi-line calling on Teams mobile.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Make and receive calls using multiple assigned phone numbers directly from your mobile device",
+      "quote": "\"title\": \"Microsoft Teams: Multi-line Calling on Teams Mobile\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing",
+      "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap describes receiving mobile calls using multiple assigned numbers.",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Make and receive calls using multiple assigned phone numbers directly from your mobile device",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing; title; summary",
+      "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap describes choosing the line for each mobile call.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "choose the right line for every call",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The mobile change has unified call history across lines.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "with unified call history and seamless switching across all your lines.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: status; What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap status is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is July CY2026.",
@@ -91,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 5,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record gives no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -102,18 +80,7 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
+      "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -124,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 7,
       "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
       "type": "record",
       "claim": "Android is a listed platform.",
@@ -135,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 8,
       "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
       "type": "record",
       "claim": "iOS is a listed platform.",
@@ -146,51 +113,51 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: roadmapModified",
+      "n": 9,
+      "where": "summary; What's changing; Why it matters; rationale: risk",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-09-02T22:56:59.",
+      "claim": "The mobile change enables making and receiving calls using multiple assigned phone numbers.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-09-02T22:56:59\"",
+      "quote": "Make and receive calls using multiple assigned phone numbers directly from your mobile device",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "The mobile capability lets users choose the line for each call.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "choose the right line for every call",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: roadmap description",
+      "type": "record",
+      "claim": "The roadmap describes unified call history across the lines.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "with unified call history and seamless switching across all your lines.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; summary; Why it matters; Risk assessment: Data exposure; rationale: impact",
+      "type": "behaviour",
+      "claim": "Alternate lines are additional phone numbers an administrator assigns to an individual Teams Phone user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
+      "quote": "Multi-line phone numbers are categorized as alternate line in Teams Phone and are additional phone numbers assigned to a user.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "front matter: products; title",
-      "type": "record",
-      "claim": "This roadmap item concerns Microsoft Teams.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: defaultState; summary; Why it matters; Governance controls; rationale: impact",
-      "type": "default",
-      "claim": "Use requires administrator assignment of alternate lines, supporting admin-opt-in and excluding users without them.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "Multi-line phone numbers are categorized as alternate line in Teams Phone and are additional phone numbers assigned to a user. Administrators can assign up to 11 phone numbers",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "summary; What's changing; Scope",
-      "type": "applicability",
-      "claim": "Multi-line applies to users with Teams Phone.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "This article describes how to configure multi-line for users with Teams Phone in Microsoft Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
       "where": "What's changing; Scope: Limits",
       "type": "behaviour",
       "claim": "A user can have one primary line.",
@@ -201,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 14,
       "where": "What's changing; Scope: Limits",
       "type": "behaviour",
       "claim": "A user can have up to nine alternate lines.",
@@ -212,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 15,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "The assigned numbers can be from different countries.",
+      "claim": "A user's numbers can come from different countries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "These numbers can be in different countries or use different PSTN connectivity types",
@@ -223,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 16,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "The assigned numbers can use different PSTN connection types.",
+      "claim": "A user's numbers can use different PSTN connection types.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "any mix of Calling Plan (CP), Direct Routing (DR), Operator Connect (OC), and Teams Phone Mobile (maximum of one).",
@@ -234,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Governance guidance; Open questions",
+      "n": 17,
+      "where": "What's changing; Governance guidance: At rollout, After rollout; Open questions",
       "type": "availability",
-      "claim": "The multi-line configuration page still labels Teams mobile support Coming soon, unlike the roadmap and release notes.",
+      "claim": "The configuration page still marks Teams mobile multi-line support as coming soon.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "Teams mobile (iOS/Android) | Coming soon. Mobile app support for alternate lines is planned for a future update.",
@@ -245,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing",
+      "n": 18,
+      "where": "What's changing: configuration-page account",
       "type": "behaviour",
-      "claim": "The configuration page says alternate lines can receive inbound mobile calls.",
+      "claim": "The configuration page says alternate lines can receive inbound calls on Teams mobile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "For now, on Teams mobile (iOS/Android), alternate lines can receive inbound calls",
@@ -256,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Open questions",
+      "n": 19,
+      "where": "What's changing: configuration-page account",
       "type": "behaviour",
-      "claim": "The configuration page says alternate lines cannot be selected for outbound mobile calls.",
+      "claim": "The configuration page says alternate lines cannot be selected for outbound calls on Teams mobile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "alternate lines can receive inbound calls but cannot be selected for outbound calls or shown any multi-line options.",
@@ -267,13 +234,46 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing",
+      "n": 20,
+      "where": "What's changing: configuration-page account",
       "type": "behaviour",
-      "claim": "The configuration page says mobile shows no multi-line options.",
+      "claim": "The configuration page says Teams mobile does not show multi-line options.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "alternate lines can receive inbound calls but cannot be selected for outbound calls or shown any multi-line options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Desktop and web users can select an outbound line through Call As.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
+      "quote": "Supported on Teams desktop, Teams web, and Teams Phone devices. Users can choose any assigned line for outbound calls via the Call As dropdown or line-specific tabs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Desktop and web users can select a line through line-specific tabs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
+      "quote": "Teams for Windows, Mac, and web fully support multi-line calling. Each alternate number appears as a separate tab in the Calls app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The configuration page documents a unified call-history list for calls from all lines.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
+      "quote": "Supported (unified). All calls from all lines appear in a single call history with identifiers showing which number was used.",
       "severity": null,
       "fix": null
     },
@@ -281,29 +281,7 @@
       "n": 24,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Desktop users can select an outbound line through Call As or line-specific tabs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "Supported on Teams desktop, Teams web, and Teams Phone devices. Users can choose any assigned line for outbound calls via the Call As dropdown or line-specific tabs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Web users can select an outbound line through Call As or line-specific tabs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "Supported on Teams desktop, Teams web, and Teams Phone devices. Users can choose any assigned line for outbound calls via the Call As dropdown or line-specific tabs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Unified call history identifies which number was used.",
+      "claim": "Call-history identifiers show which phone number was used.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "All calls from all lines appear in a single call history with identifiers showing which number was used.",
@@ -311,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 25,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "All lines share one voicemail box.",
@@ -322,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 26,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Voicemail notifications do not identify the number dialled.",
+      "claim": "Voicemail notifications do not identify which number the caller dialled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "Notifications don't indicate which number the caller dialed.",
@@ -333,32 +311,32 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "The August 12, 2026 Teams admin release notes describe mobile multi-line calling in the roadmap's terms.",
+      "n": 27,
+      "where": "What's changing: August 12 release notes",
+      "type": "date",
+      "claim": "The August 12, 2026 Teams admin release notes repeat the high-level mobile multi-line announcement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/teams-admin#august-12,-2026",
-      "quote": "August 12, 2026\nMulti-line Calling on Teams Mobile: This feature enables you to make and receive calls using multiple assigned phone numbers directly from your mobile device - choose the right line for every call, with unified call history and seamless switching across all your lines.",
+      "quote": "August 12, 2026\nMulti-line Calling on Teams Mobile: This feature enables you to make and receive calls using multiple assigned phone numbers directly from your mobile device",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Why it matters; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Alternate lines allow different outgoing caller IDs.",
+      "n": 28,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "availability",
+      "claim": "The mobile announcement and roadmap disagree with the configuration page about outbound alternate-line availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "One person can present different outgoing caller IDs (or \"lines\") and receive calls on multiple business numbers",
+      "quote": "Coming soon. Mobile app support for alternate lines is planned for a future update. For now, on Teams mobile (iOS/Android), alternate lines can receive inbound calls but cannot be selected for outbound calls",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Why it matters; Risk assessment; controls[1].note; Governance guidance; rationale: risk",
+      "n": 29,
+      "where": "controls[1].note; Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "applicability",
-      "claim": "Applicable alternate-number policies must be assigned at number level and do not fall back to user policies.",
+      "claim": "Applicable alternate-line policies must be assigned at number level and do not fall back to user policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "These policies must be set at number level and won't fall back to user assigned policies.",
@@ -366,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Security & identity; controls[1]; Governance guidance",
+      "n": 30,
+      "where": "controls[1]; Why it matters; Risk assessment: Security & identity; Governance guidance",
       "type": "applicability",
-      "claim": "The Calling Line Identity policy controls outbound caller ID on an alternate number.",
+      "claim": "A number-level Calling Line Identity policy controls outbound caller ID on an alternate line.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "Calling Line Identity (Caller ID) Policy | Controls outbound caller ID masking or replacement for calls made on the alternate line.",
@@ -377,8 +355,8 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risk assessment: Autonomy & actions; controls[1]; Governance guidance",
+      "n": 31,
+      "where": "controls[1]; Risk assessment: Autonomy & actions; Governance guidance; rationale: risk",
       "type": "applicability",
       "claim": "OnlineDialOutPolicy restricts outbound dialling per alternate number.",
       "status": "supported",
@@ -388,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Risk assessment: Autonomy & actions; controls[1].note",
-      "type": "applicability",
-      "claim": "OnlineDialOutPolicy cannot be assigned through TAC and uses Teams PowerShell.",
+      "n": 32,
+      "where": "controls[1].note; Risk assessment: Autonomy & actions",
+      "type": "admin-path",
+      "claim": "OnlineDialOutPolicy cannot be assigned through Teams admin center and must be assigned with Teams PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "Dial Out Restriction (OnlineDialOutPolicy) | Restricts outbound dialing permissions per number. This policy isn't available to be assigned via TAC. Use Teams PowerShell module.",
@@ -399,21 +377,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[1].note",
+      "n": 33,
+      "where": "controls[1]; Risk assessment: Autonomy & actions; Governance guidance: Before rollout",
       "type": "applicability",
-      "claim": "Shared Call Routing policy assignment is PowerShell-only rather than TAC.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "Shared Call Routing Policy | Enables assigning a soft phone number that uses Shared Calling for call routing. This policy isn't available to be assigned via TAC. Use Teams PowerShell module.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: Before rollout; controls[1]",
-      "type": "applicability",
-      "claim": "Direct Routing alternate numbers require an Online Voice Routing Policy.",
+      "claim": "Direct Routing alternate numbers require a number-level Online Voice Routing Policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "Online Voice Routing Policy | Required for alternate phone numbers with Direct Routing.",
@@ -421,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 34,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Calls to and from Direct Routing numbers fail without a voice routing policy.",
+      "claim": "Calls to and from Direct Routing alternate numbers fail without a voice routing policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "Without a voice routing policy, calls to and from Direct Routing numbers fail.",
@@ -432,10 +399,21 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 35,
+      "where": "controls[1]; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Direct Routing alternate numbers require a number-level Emergency Call Routing Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
+      "quote": "Emergency Call Routing Policy | Required for alternate phone numbers with Direct Routing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "An alternate number's emergency location must match that number's country.",
+      "claim": "The alternate-number assignment procedure requires an emergency location matching that number's country.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "Assign an emergency location for the alternate number. This location must match the alternate phone number's country location for proper emergency call handling.",
@@ -443,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 37,
       "where": "Risk assessment: Change & support",
       "type": "availability",
-      "claim": "The configuration page says the alternate Teams Phone Mobile SIM first-run experience is not yet available.",
+      "claim": "The configuration page says the Teams Phone Mobile SIM first-run experience for alternate numbers is not yet available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "Teams Phone Mobile (SIM) First Run experience and native dialer support for alternate Teams Phone Mobile number isn't yet available.",
@@ -454,7 +432,7 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 38,
       "where": "Risk assessment: Change & support; Open questions",
       "type": "availability",
       "claim": "The configuration page says native dialler support for an alternate Teams Phone Mobile number is not yet available.",
@@ -465,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risk assessment: Change & support",
+      "n": 39,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "availability",
-      "claim": "The configuration page links SIM first-run and native dialler release to Teams mobile support.",
+      "claim": "Learn says those Teams Phone Mobile capabilities are to be released alongside Teams mobile support.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "This feature is to be released along with support for Teams mobile (iOS/Android).",
@@ -476,7 +454,7 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 40,
       "where": "Risk assessment: Change & support; Scope: Out of scope",
       "type": "availability",
       "claim": "Multi-line is not supported for users located in India.",
@@ -487,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "n": 41,
+      "where": "front matter: licensing.model, licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The included licensing model reflects alternate lines having the same licensing requirements as the primary number.",
+      "claim": "The included licensing model reflects that alternate lines have the same licence requirements as the primary number.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "Alternate lines have the same licensing requirements as the user's primary phone number.",
@@ -498,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 42,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The Teams Phone combination supports Direct Routing, Operator Connect and Teams Phone Mobile numbers.",
+      "claim": "The supported Teams Phone licence combination covers Direct Routing, Operator Connect and Teams Phone Mobile numbers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "Teams Phone | Direct Routing, Operator Connect, Teams Phone Mobile",
@@ -509,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 43,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Teams Phone with Calling Plan supports those number types plus Calling Plan.",
+      "claim": "The supported Teams Phone with Calling Plan combination also covers Calling Plan numbers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "Teams Phone with Calling Plan | Direct Routing, Operator Connect, Teams Phone Mobile, Calling Plan",
@@ -520,32 +498,32 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 44,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No separate licence specific to the mobile experience is published.",
+      "claim": "No separate licence specific to mobile multi-line calling is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams multi-line calling mobile licensing price meter alternate lines. Read multi-line licensing requirements and mobile limitations, the Teams Calling features licence table search excerpt, and August 12 Teams admin release notes; no mobile-specific licence stated.",
+      "quote": "Searched: 'Teams multi-line mobile licensing additional license price meter charges'; read Configure Multi-line in Microsoft Teams and Microsoft Teams add-on licenses, including the feature's licence table. No separate mobile multi-line licence was stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 45,
       "where": "Cost and licensing: Meters and indirect costs; rationale: cost",
       "type": "absence",
-      "claim": "No feature-specific meter or mobile-specific charge is published.",
+      "claim": "No meter or mobile-specific charge is published for the multi-line feature itself.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams multi-line calling mobile licensing price meter alternate lines. Read multi-line requirements, licensing and forwarding-cost passages, Teams Calling features search excerpt, and mobile admin release notes; no feature-specific meter or mobile charge stated.",
+      "quote": "Searched: 'Teams multi-line mobile licensing additional license price meter charges'; read multi-line and Teams add-on licensing pages and pricing search excerpts. PSTN connectivity charges are documented, but no meter for the mobile multi-line capability was stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 46,
       "where": "Cost and licensing: Meters and indirect costs",
       "type": "behaviour",
-      "claim": "Alternate-line forwarding follows the primary line's forwarding.",
+      "claim": "Call forwarding on alternate lines follows forwarding on the primary line.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "If a user forwards the primary line to any phone number or delegate, calls to alternate lines are also forwarded to same phone number or delegate.",
@@ -553,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 47,
       "where": "Cost and licensing: Meters and indirect costs",
       "type": "cost",
-      "claim": "Forwarding can cause additional cost depending on licensing.",
+      "claim": "Forwarding alternate-line calls can incur extra cost depending on licensing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "Depending on licensing, this action may result in extra cost.",
@@ -564,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Scope: Users; controls[0].note",
+      "n": 48,
+      "where": "controls[0].note; Scope: Users",
       "type": "behaviour",
-      "claim": "A user needs a primary line assigned from their usage location before alternate-line assignment.",
+      "claim": "A primary line from the user's usage location must be assigned before an alternate line.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "Users must have a primary line assigned from their usage location before an alternate line can be assigned.",
@@ -575,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 49,
       "where": "Scope: Users",
       "type": "behaviour",
-      "claim": "Users must be voice enabled for alternate lines.",
+      "claim": "Users must be voice enabled to use alternate lines.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "Users must be \"voice enabled\" for alternate lines.",
@@ -586,7 +564,7 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 50,
       "where": "Scope: Limits",
       "type": "behaviour",
       "claim": "At most one Teams Phone Mobile number can be assigned to a user.",
@@ -597,43 +575,43 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Scope: Roles to configure; controls[0].note; Governance controls",
+      "n": 51,
+      "where": "controls[0].note; Scope: Roles to configure; Governance controls",
       "type": "role",
-      "claim": "Teams Administrator is one of the roles that can configure multi-line.",
+      "claim": "Teams Administrator is an accepted role for multi-line configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "Admin role: You must have one of the following roles: Teams Administrator; Teams Communications Administrator; Teams Telephony Administrator",
+      "quote": "Admin role: You must have one of the following roles:\nTeams Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].note; Scope: Roles to configure; Governance controls",
+      "type": "role",
+      "claim": "Teams Communications Administrator is an accepted role for multi-line configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
+      "quote": "Admin role: You must have one of the following roles:\nTeams Administrator\nTeams Communications Administrator\nTeams Telephony Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[0].note; Scope: Roles to configure; Governance controls",
+      "type": "role",
+      "claim": "Teams Telephony Administrator is an accepted role for multi-line configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
+      "quote": "Admin role: You must have one of the following roles:\nTeams Administrator\nTeams Communications Administrator\nTeams Telephony Administrator",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "Scope: Roles to configure; controls[0].note; Governance controls",
-      "type": "role",
-      "claim": "Teams Communications Administrator is one of the roles that can configure multi-line.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "Admin role: You must have one of the following roles: Teams Administrator; Teams Communications Administrator; Teams Telephony Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Scope: Roles to configure; controls[0].note; Governance controls",
-      "type": "role",
-      "claim": "Teams Telephony Administrator is one of the roles that can configure multi-line.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "Admin role: You must have one of the following roles: Teams Administrator; Teams Communications Administrator; Teams Telephony Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Scope: Clouds; controls[1].note",
+      "where": "controls[1].note; Scope: Clouds",
       "type": "availability",
-      "claim": "Set-CsPhoneNumberPolicyAssignment is documented for commercial cloud instances only.",
+      "claim": "Set-CsPhoneNumberPolicyAssignment is documented as available only in commercial cloud instances.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberpolicyassignment",
       "quote": "The cmdlet is only available in commercial cloud instances.",
@@ -641,7 +619,7 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 55,
       "where": "Scope: Out of scope",
       "type": "behaviour",
       "claim": "Alternate numbers cannot be added to call queues.",
@@ -652,7 +630,7 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 56,
       "where": "Scope: Out of scope",
       "type": "behaviour",
       "claim": "Alternate numbers cannot be added to auto attendants.",
@@ -663,7 +641,7 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 57,
       "where": "Scope: Out of scope",
       "type": "behaviour",
       "claim": "Per-line delegation is not yet supported.",
@@ -674,32 +652,32 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[0].ui; Governance controls table",
+      "n": 58,
+      "where": "controls[0].ui; Governance controls: first table row",
       "type": "admin-path",
-      "claim": "Alternate-line assignment is at Teams admin center > Users > Manage users > user > Account > Assigned phone number > Assign alternate phone number.",
+      "claim": "Teams admin center exposes alternate-number assignment at Users > Manage users > user > Account > Assigned phone number > Assign alternate phone number.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "From the Teams admin center, go to Users > Manage users. Select a user. From the user's Account tab, under Assigned phone number, select Assign alternate phone number.",
+      "quote": "From the Teams admin center, go to Users > Manage users.\nSelect a user.\nFrom the user's Account tab, under Assigned phone number, select Assign alternate phone number.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[0].api; Governance controls table",
+      "n": 59,
+      "where": "controls[0].api; Governance controls: first table row",
       "type": "command",
-      "claim": "Set-CsPhoneNumberAssignment -Identity <user> -PhoneNumber <number> -PhoneNumberType <type> -AssignmentCategory Alternate assigns an alternate line.",
+      "claim": "Set-CsPhoneNumberAssignment -Identity <user> -PhoneNumber <number> -PhoneNumberType <type> -AssignmentCategory Alternate assigns an alternate number using valid parameter names.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberassignment",
-      "quote": "use -PhoneNumber instead of -TelephoneNumber and -PhoneNumberType instead of -NumberType. Version 7.9.0 (and 7.8.1-preview) introduced the newer names and kept the earlier names as aliases.\nassign an alternate line by using -AssignmentCategory Alternate",
+      "quote": "Version 7.9.0 (and 7.8.1-preview) introduced the newer names and kept the earlier names as aliases.\nassign an alternate line by using -AssignmentCategory Alternate.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[0].note; Governance controls; writer evidence",
+      "n": 60,
+      "where": "controls[0].note; Governance controls",
       "type": "command",
-      "claim": "Alternate-number assignment requires Teams PowerShell 7.6.0 or later.",
+      "claim": "Alternate-line assignment requires Teams PowerShell module 7.6.0 or later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberassignment",
       "quote": "Alternate number assignment was introduced in Teams PowerShell module 7.6.0.",
@@ -707,90 +685,112 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[1].ui; Governance controls table",
+      "n": 61,
+      "where": "controls[1].ui; Governance controls: second table row",
       "type": "admin-path",
-      "claim": "Initial number-policy assignment is at Teams admin center > Users > Manage users > user > Account > Assigned phone number > alternate number > Policies > Assign policy.",
+      "claim": "Teams admin center exposes new alternate-number policy assignment at Users > Manage users > user > Account > Assigned phone number > alternate number > Policies > Assign policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "go to Users > Manage users. Select a user. From the user's Account tab, find the alternate phone number you want to configure under Assigned phone number section. On the alternate number card, look at the Policies section: If no policies are assigned, you see Assign policy link.",
+      "quote": "From the user's Account tab, find the alternate phone number you want to configure under Assigned phone number section.\nOn the alternate number card, look at the Policies section:\nIf no policies are assigned, you see Assign policy link.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[1].api; Governance guidance; Governance controls: second table row",
+      "type": "command",
+      "claim": "Set-CsPhoneNumberPolicyAssignment -TelephoneNumber <number> -PolicyType <policy type> -PolicyName <policy name> assigns the specified policy to a telephone number.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberpolicyassignment",
+      "quote": "This cmdlet assigns a policy to a specific telephone number in Microsoft Teams.\nSet-CsPhoneNumberPolicyAssignment\n    [-TelephoneNumber <String>]\n    [-PolicyType <String>]\n    [-PolicyName <String>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[1].note",
+      "type": "admin-path",
+      "claim": "Shared Call Routing policy assignment is PowerShell-only rather than available through Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
+      "quote": "Shared Call Routing Policy | Enables assigning a soft phone number that uses Shared Calling for call routing. This policy isn't available to be assigned via TAC. Use Teams PowerShell module.",
       "severity": null,
       "fix": null
     },
     {
       "n": 64,
-      "where": "controls[1].api; Governance controls table; Governance guidance",
-      "type": "command",
-      "claim": "Set-CsPhoneNumberPolicyAssignment -TelephoneNumber <number> -PolicyType <policy type> -PolicyName <policy name> assigns the number-level policies described.",
+      "where": "controls[2].ui; Governance guidance: Before rollout; Governance controls: third table row",
+      "type": "admin-path",
+      "claim": "Teams admin center > Voice > Phone Numbers > Assigned as shows number assignment categories for inventory.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberpolicyassignment",
-      "quote": "Set-CsPhoneNumberPolicyAssignment [-TelephoneNumber <String>] [-PolicyType <String>] [-PolicyName <String>]\nCallingLineIdentity; OnlineDialOutPolicy; OnlineVoiceRoutingPolicy; TeamsEmergencyCallingPolicy; TeamsEmergencyCallRoutingPolicy",
+      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
+      "quote": "In the Teams admin center, go to Voice > Phone Numbers.\nLook for the Assigned as column in the table. This column shows the assignment category for each number:",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
-      "where": "controls[2].ui; Governance controls table; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "The Teams admin center > Voice > Phone Numbers > Assigned as column inventories number assignment categories.",
+      "where": "controls[2].api; Governance controls: third table row",
+      "type": "command",
+      "claim": "Get-CsPhoneNumberAssignment -AssignedPstnTargetId <user> lists phone numbers assigned to that user for monitoring.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "In the Teams admin center, go to Voice > Phone Numbers. Look for the Assigned as column in the table. This column shows the assignment category for each number",
+      "quote": "The following PowerShell script views all the phone numbers assigned to user1@contoso.com:\nGet-CsPhoneNumberAssignment -AssignedPstnTargetId user1@contoso.com",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "Get-CsPhoneNumberAssignment -AssignedPstnTargetId <user> lists the phone numbers assigned to a user.",
+      "where": "controls[2].note; Governance controls: third table row",
+      "type": "behaviour",
+      "claim": "The inventory displays Primary, Alternate and Private assignment categories.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "The following PowerShell script views all the phone numbers assigned to user1@contoso.com: Get-CsPhoneNumberAssignment -AssignedPstnTargetId user1@contoso.com",
+      "quote": "Primary: the user's main phone number\nAlternate: an additional multi-line number\nPrivate: a private line number",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
-      "where": "controls[2].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "The inventory exposes Primary, Alternate and Private assignment categories.",
+      "where": "controls[3].ui, controls[3].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No tenant-wide or mobile-only multi-line switch is documented on the admin UI or automation surface.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "This column shows the assignment category for each number: Primary: the user's main phone number; Alternate: an additional multi-line number; Private: a private line number",
+      "source": null,
+      "quote": "Searched: 'Teams multi-line mobile tenant-wide mobile-only enable disable switch Set-CsTeamsCallingPolicy alternate lines'; opened multi-line and Set-CsTeamsCallingPolicy. Results document per-user number assignment, not a tenant-wide or mobile-only multi-line switch.",
       "severity": null,
       "fix": null
     },
     {
       "n": 68,
-      "where": "controls[3]; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No tenant-wide or mobile-only multi-line switch is documented for either UI or automation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams mobile multi-line alternate lines tenant policy enable disable mobile automatic rollout app version. Read multi-line configuration and number-policy sections, mobile admin release notes, and searched Set-CsTeamsCallingPolicy text for alternate, multi.line and mobile; no switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
       "where": "Governance controls",
       "type": "absence",
       "claim": "The Set-CsTeamsCallingPolicy reference lists no alternate-line parameter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: alternate|multi.line|mobile, case-insensitively, in the fetched https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy reference; no matches.",
+      "quote": "Searched: fetched Set-CsTeamsCallingPolicy reference text for 'multi.?line|alternate|mobile' case-insensitively; no matches. Also searched Learn for 'Teams multi-line mobile tenant-wide mobile-only enable disable switch Set-CsTeamsCallingPolicy alternate lines'.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated a minimum mobile app version or whether existing alternate-line users need a further step for the line picker.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams multi-line mobile line picker automatically minimum app version admin enable rollout'; read multi-line and Teams admin release notes. The mobile announcement gives no version or enablement procedure; the configuration page still says coming soon.",
       "severity": null,
       "fix": null
     },
     {
       "n": 70,
-      "where": "Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether an app update automatically provides the mobile line picker to existing alternate-line users or requires another step.",
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "Learn says multi-line management through Microsoft Graph is not yet available.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams mobile multi-line alternate lines tenant policy enable disable mobile automatic rollout app version. Read multi-line mobile limitations and assignment guidance and August 12, 2026 Teams admin release notes; neither explains picker activation or a minimum app version.",
+      "source": "https://learn.microsoft.com/microsoftteams/multi-line",
+      "quote": "Graph API | Not yet Supported. Multi-line management via Graph API isn't yet available; admins must use PowerShell or TAC to manage alternate phone numbers.",
       "severity": null,
       "fix": null
     },
@@ -798,7 +798,7 @@
       "n": 71,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Changing an alternate number removes its policies, which must be reassigned as applicable.",
+      "claim": "Changing an alternate number removes all policies associated with that number.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "When you change an alternate phone number, all policies previously assigned to that number are automatically removed. You'll need to reassign policies to the new number (as applicable) after the change.",
@@ -809,7 +809,7 @@
       "n": 72,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Unassigning an alternate number removes its associated policies.",
+      "claim": "Unassigning an alternate number removes all policies associated with that number.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "Unassigning or changing an alternate phone number removes all policies associated with that number.",
@@ -820,10 +820,10 @@
       "n": 73,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Removal of the primary line also removes all alternate lines.",
+      "claim": "Removal of a primary line also removes the user's alternate lines.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "Removal of primary line also removes all alternate lines from the user.",
+      "quote": "Removal of primary line also removes all alternate lines from the user. The primary line can be removed from the user by a system provisioning event",
       "severity": null,
       "fix": null
     },
@@ -831,7 +831,7 @@
       "n": 74,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Licence removal is a provisioning event that can remove the primary line.",
+      "claim": "Licence removal is a provisioning event that can remove a user's primary line.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "The primary line can be removed from the user by a system provisioning event such as license removal",
@@ -842,7 +842,7 @@
       "n": 75,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "A primary usage-location change can remove the primary line.",
+      "claim": "A primary usage-location change can remove a user's primary line.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
       "quote": "The primary line can be removed from the user by a system provisioning event such as license removal, phone number port-out, phone number migration between number types, and user's primary usage location change.",
@@ -851,51 +851,29 @@
     },
     {
       "n": 76,
-      "where": "Governance controls",
-      "type": "availability",
-      "claim": "Learn says multi-line management through Microsoft Graph is not yet available.",
+      "where": "front matter: defaultState; Why it matters; controls[3].note; Governance controls",
+      "type": "default",
+      "claim": "The capability is admin-opt-in through per-user alternate-number assignment; users without alternate assignments are out of scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "Multi-line management via Graph API isn't yet available; admins must use PowerShell or TAC to manage alternate phone numbers.",
+      "quote": "Multi-line phone numbers are categorized as alternate line in Teams Phone and are additional phone numbers assigned to a user.\nAlternate lines can be configured in the Teams admin center or with PowerShell.",
       "severity": null,
       "fix": null
     },
     {
       "n": 77,
-      "where": "writer evidence; front matter: latest change note",
-      "type": "command",
-      "claim": "The newer assignment parameter names were introduced in version 7.9.0, also appearing in 7.8.1-preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberassignment",
-      "quote": "Version 7.9.0 (and 7.8.1-preview) introduced the newer names and kept the earlier names as aliases.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "writer evidence; controls[0].api",
-      "type": "command",
-      "claim": "Before the rename, including version 7.5.0, the assignment parameter names were PhoneNumber and PhoneNumberType, retained as aliases in newer versions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberassignment",
-      "quote": "In Microsoft Teams PowerShell 7.5.0 and other releases before the parameter rename, use -PhoneNumber instead of -TelephoneNumber and -PhoneNumberType instead of -NumberType. Version 7.9.0 (and 7.8.1-preview) introduced the newer names and kept the earlier names as aliases.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "Governance guidance: Before rollout; controls[1]",
+      "where": "controls[1]: governs",
       "type": "applicability",
-      "claim": "Direct Routing alternate numbers require an Emergency Call Routing Policy at number level.",
+      "claim": "Emergency Calling Policy can be assigned per alternate number to govern emergency notification and routing behaviour.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/multi-line",
-      "quote": "Emergency Call Routing Policy | Required for alternate phone numbers with Direct Routing.",
+      "quote": "Emergency Calling Policy | Defines emergency calling notification and routing behavior per number.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-16T10:01:55.479Z",
+    "at": "2026-12-18T10:13:18.803Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -1042,6 +1020,12 @@
       "date": "2026-12-16",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-16",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

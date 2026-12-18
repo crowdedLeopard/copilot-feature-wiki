@@ -129,15 +129,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-18"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 91
+  claims: 94
+  confirmed: 94
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -247,9 +249,9 @@ cost: Variable. The 10 December 2026 announcement says ERP MCP calls move to usa
 impact: Medium. Finance and operations users who are given access notice a new Copilot switcher and pane; other Microsoft 365 users are not affected unless the agent is deployed to them.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls / command: POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage imports the prepared Feature management package to configure pane availability. | Found: POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage ... string packageUrl ... The URL of the data package ... bool execute ... Set this parameter to True to run the target step. | Fix: Append to controls[1].note: 'The request body sets packageUrl to the prepared Feature management data package URL and execute to True; the package sets Enabled to Yes for M365 Copilot Chat.' The entity is documented at https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/get-started/feature-management/feature-management-overview#data-entities. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-api#importfrompackage
-- [supported, minor] controls[3].api; Governance controls / command: POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage imports the prepared security configuration package for pane access. | Found: Use the ImportFromPackage API to start an import from the data package you upload to the Blob storage associated with your implementation. ... bool execute ... Set this parameter to True to run the target step. | Fix: Append to controls[3].note: 'The request body sets packageUrl to the prepared security configuration data package URL and execute to True; the package contains the role customization and any required duty or privilege customizations.' The entities are documented at https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/import-export-customized-security. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-api#importfrompackage
+- [supported, minor] controls[1].api; controls[1].note; Governance controls / command: POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage can import a prepared Feature management package to configure pane availability. | Found: POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage string packageUrl | The URL of the data package bool execute | Set this parameter to True to run the target step. | Fix: Append to controls[1].note: 'The request body sets packageUrl to the prepared Feature management data package URL and execute to True; the package sets Enabled to Yes for M365 Copilot Chat.' The entity behavior is documented at https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/get-started/feature-management/feature-management-overview#data-entities. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-api#importfrompackage
+- [supported, minor] controls[3].api; controls[3].note; Governance controls / command: POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage can import a prepared security customization package for pane access. | Found: Use the ImportFromPackage API to start an import from the data package you upload to the Blob storage associated with your implementation. bool execute | Set this parameter to True to run the target step. | Fix: Append to controls[3].note: 'The request body sets packageUrl to the prepared security configuration data package URL and execute to True; the package contains the role customization and any required duty or privilege customizations.' The entities are documented at https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/import-export-customized-security. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-api#importfrompackage
 -->

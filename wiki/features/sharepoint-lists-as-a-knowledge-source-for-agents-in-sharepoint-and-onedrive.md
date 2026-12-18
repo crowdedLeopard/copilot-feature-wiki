@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "Microsoft Learn says users with Microsoft 365 Copilot licences, or users in tenants with Copilot Studio pay-as-you-go billing enabled (consumed as Copilot Credits), have access to agents grounded in SharePoint data."
+  notes: "Microsoft Learn says users with Microsoft 365 Copilot licences have access to agents grounded in SharePoint data. Pay-as-you-go access is subject to the billing-policy and user-access requirements described under Cost and licensing."
 audiences: ["m365-admin","service-owner","security","maker"]
 tags: ["sharepoint","onedrive","sharepoint-lists","sharepoint-agents","agent-builder","knowledge-grounding","restricted-content-discovery","agent-governance"]
 sources:
@@ -81,7 +81,7 @@ controls:
     note: "Microsoft Learn documents no such list-specific setting at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-25"
-updated: "2026-12-08"
+updated: "2026-12-18"
 roadmapModified: "2026-12-08T00:18:46"
 changes:
   - date: "2026-11-25"
@@ -102,19 +102,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-18"
+    note: "Corrected the pay-as-you-go licensing statements: added the Azure subscription, billing policy and security group requirements from the extensibility prerequisites page, and removed an uncited opening clause in Why it matters."
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-18"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 69
+  claims: 77
+  confirmed: 76
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "820159894ca1ef68eb44eb3d21666ec5"
+  contradicted: 1
+  attempts: 0
+  hash: "9c8104634bad9c9c23449bc1a4840f94"
 ---
 
 ## What's changing
@@ -129,7 +133,7 @@ The way agents are created in SharePoint and OneDrive is also changing. Microsof
 
 ## Why it matters
 
-Lists often hold structured records such as registers, requests and trackers, so an agent that can read one gives people a new route to that data in conversation. Microsoft's upgrade page says access to an agent does not grant access to its underlying SharePoint or OneDrive content and that users need permission to both the agent and the knowledge sources it uses. In practice, that makes list and site permissions the main control, and any oversharing already present on a list becomes easier to find.
+An agent that can read a list gives people a new route to that data in conversation. Microsoft's upgrade page says access to an agent does not grant access to its underlying SharePoint or OneDrive content and that users need permission to both the agent and the knowledge sources it uses. In practice, that makes list and site permissions the main control, and any oversharing already present on a list becomes easier to find.
 
 If nobody acts, no source says existing behaviour changes: a builder has to choose a list for an agent. Plan for the first agents that do, because Microsoft Learn describes no way to disable agent creation separately from agents themselves, so your levers are site-level discovery, agent access and agent blocking.
 
@@ -157,7 +161,7 @@ If nobody acts, no source says existing behaviour changes: a builder has to choo
 
 ## Cost and licensing
 
-Microsoft's extensibility prerequisites page says users with Microsoft 365 Copilot licences, and users in tenants with Copilot Studio pay-as-you-go billing enabled (consumed as Copilot Credits), have access to agents with enhanced capabilities such as grounding with SharePoint data. For pay-as-you-go users, the same page says usage billing applies to agents grounded in tenant data, while agents grounded in public data or instructions are free to use.
+Microsoft's extensibility prerequisites page says users with Microsoft 365 Copilot licences, and users in tenants with Copilot Studio pay-as-you-go billing enabled (consumed as Copilot Credits), have access to agents with enhanced capabilities such as grounding with SharePoint data. For pay-as-you-go users, the same page says usage billing applies to agents grounded in tenant data, while agents grounded in public data or instructions are free to use. Pay-as-you-go requires an Azure subscription and billing policy setup in the Microsoft 365 admin center. For agents that use SharePoint files as knowledge sources, the billing policy must be connected to the SharePoint agents service and users must belong to the security group assigned to that policy.
 
 The meter is Copilot Credits, charged through usage-based billing. The same page points to the Copilot Studio billing rates and management page for rates. This briefing states no rate for lists.
 
@@ -171,7 +175,7 @@ The roadmap record lists Worldwide (Standard Multi-Tenant) as the cloud and Web 
 
 The documented limits for lists in Agent Builder are one list per agent, 20,000 items and 50 MB of raw text. A builder needs access to the list, and the people who use the agent need access to both the agent and the list.
 
-On licensing, Microsoft's page ties grounding on SharePoint data to a Microsoft 365 Copilot licence or to tenant pay-as-you-go billing. Restricted Content Discovery applies to SharePoint sites only, and Microsoft's Restricted Content Discovery page says it is not supported for OneDrive sites.
+On licensing, Microsoft's page ties grounding on SharePoint data to a Microsoft 365 Copilot licence or to tenant pay-as-you-go billing, which is subject to the billing-policy and user-access requirements described under Cost and licensing. Restricted Content Discovery applies to SharePoint sites only, and Microsoft's Restricted Content Discovery page says it is not supported for OneDrive sites.
 
 ## Governance guidance
 
@@ -186,7 +190,7 @@ On licensing, Microsoft's page ties grounding on SharePoint data to a Microsoft 
 
 - Test an agent grounded in a list with a user who can open the agent but not the list, and confirm the answers leave out the list content.
 - Check that Restricted SharePoint Search is not enabled where builders are expected to use SharePoint as a knowledge source.
-- Confirm which users hold a Microsoft 365 Copilot licence, and whether pay-as-you-go billing is set up for those who do not.
+- Confirm which users hold a Microsoft 365 Copilot licence, and for those who do not, whether pay-as-you-go billing meets the billing-policy and user-access requirements described under Cost and licensing.
 
 ### After rollout
 
@@ -225,11 +229,8 @@ cost: Variable. Microsoft Learn says agents grounded in SharePoint data need a M
 impact: Medium. Agent builders and site owners notice first, followed by anyone who uses an agent grounded in a list; most users see no change until such an agent is shared with them.
 -->
 
-<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; Scope; Governance guidance: At rollout / licensing: Users in tenants with Copilot Studio pay-as-you-go billing enabled have access to agents grounded in SharePoint data. | Found: For agents that use SharePoint files as knowledge sources, the billing policy must be connected to the SharePoint agents service and users must be in the security group assigned to the billing policy. | Fix: Qualify the pay-as-you-go description with: 'Pay-as-you-go requires an Azure subscription and billing policy setup in the Microsoft 365 admin center. For agents that use SharePoint files as knowledge sources, the billing policy must be connected to the SharePoint agents service and users must belong to the security group assigned to that policy.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites. Preserve the word 'files': this passage does not establish those file-specific conditions for lists. In licensing.notes, replace the unconditional pay-as-you-go entitlement with 'Pay-as-you-go access is subject to the billing-policy and user-access requirements described under Cost and licensing.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: Lists commonly hold structured operational records such as requests and trackers. | Found: Many organizations store important operational and business data in SharePoint lists, such as help desk tickets, course catalogs, backlogs, and more. | Fix: Remove the uncited introductory clause 'Lists often hold structured records such as registers, requests and trackers, so' and begin the paragraph 'An agent that can read a list gives people a new route to that data in conversation.' | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-sharepoint-lists
-- [contradicted, minor] Governance guidance; Governance controls / consistency: The governance checklist asks readers to check list permissions, Restricted SharePoint Search, licence assignments and pay-as-you-go setup, but none has a corresponding control row. | Found: check who can open each; Check that Restricted SharePoint Search is not enabled; Confirm which users hold a Microsoft 365 Copilot licence, and whether pay-as-you-go billing is set up | Fix: The checklist's list-permission, Restricted SharePoint Search, licence-assignment and pay-as-you-go-setup checks have no matching controls-table rows. Do not treat the existing Restricted Content Discovery or agent-blocking rows as documenting those controls.
+- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls table / consistency: The checklist asks readers to check list permissions and Restricted SharePoint Search, but neither control has a table row. | Found: Checklist: 'check who can open each'; 'Check that Restricted SharePoint Search is not enabled'. Table: Restricted Content Discovery; agent blocking; list-specific switch. | Fix: The Before rollout permission-review step and the At rollout Restricted SharePoint Search check have no matching controls-table rows. Record this checklist/table mismatch; do not add control rows as part of this correction.
 -->

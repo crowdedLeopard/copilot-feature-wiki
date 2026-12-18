@@ -109,10 +109,12 @@ changes:
     note: "Corrected: custom event emails now also note that the Microsoft Teams Events service plan must be enabled; added the February 2025 admin release notes and the events policy's preview label."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-16"
+  date: "2026-12-18"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

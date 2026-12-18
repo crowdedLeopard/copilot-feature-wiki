@@ -104,15 +104,17 @@ changes:
     note: "Corrected the alternate-line assignment command to use -PhoneNumber and -PhoneNumberType, the parameter names that work from Teams PowerShell 7.6.0; -TelephoneNumber and -NumberType arrived in 7.9.0."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-16"
+  date: "2026-12-18"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 79
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
   contradicted: 0
   attempts: 0

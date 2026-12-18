@@ -78,15 +78,17 @@ changes:
     note: "Corrected: removed the unsupported claim about where flagged or soonest-due mail appears, and replaced 'Learn does not describe this feature' with the November 17, 2026 release note on Flag Due Date sorting (roadmap item 564803)."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 36 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-13"
+  date: "2026-12-18"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 41
+  claims: 36
+  confirmed: 36
   unconfirmed: 0
   contradicted: 0
   attempts: 0

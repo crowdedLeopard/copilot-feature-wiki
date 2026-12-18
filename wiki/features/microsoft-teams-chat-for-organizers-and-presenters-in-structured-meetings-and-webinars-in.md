@@ -87,10 +87,12 @@ changes:
     note: "Corrected: narrowed the statement about Learn coverage of the event group chat for webinars and structured meetings to the Manage chat for Teams events page."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-18"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -188,8 +190,8 @@ cost: Low. Microsoft's events licensing page says eligible Teams licences includ
 impact: Low. Only organisers, co-organisers and presenters of webinars and structured meetings on Teams desktop and Mac would notice; attendees are not part of this chat.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout / admin-path: The checklist directs readers to Teams admin center > Meetings > Meeting policies to check Meeting chat. | Found: In the left navigation of the Teams admin center, go to Meetings > Meeting policies. ... Select the policy you want to edit. ... Go to the Meeting engagement section. ... Set Meeting chat | Fix: Complete the checklist's parenthetical path to 'Teams admin center > Meetings > Meeting policies > policy > Meeting engagement > Meeting chat', matching controls[1].ui and https://learn.microsoft.com/microsoftteams/manage-meeting-chat. | Source: https://learn.microsoft.com/microsoftteams/manage-meeting-chat
+- [supported, minor] Governance guidance: Before rollout / admin-path: The checklist directs readers to Teams admin center > Meetings > Meeting policies to check Meeting chat. | Found: go to Meetings > Meeting policies. ... Select the policy you want to edit. ... Go to the Meeting engagement section. ... Set Meeting chat to your chosen value | Fix: Replace the checklist's parenthetical path with 'Teams admin center > Meetings > Meeting policies > policy > Meeting engagement > Meeting chat', matching controls[1].ui and https://learn.microsoft.com/microsoftteams/manage-meeting-chat. | Source: https://learn.microsoft.com/microsoftteams/manage-meeting-chat
 -->

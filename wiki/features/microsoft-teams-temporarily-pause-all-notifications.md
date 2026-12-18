@@ -68,15 +68,17 @@ changes:
     note: "Corrected the Data exposure bullet and risk rationale to say only that the notice describes pausing without changing existing notification settings; status updated to Launched per the roadmap record."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-15"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0

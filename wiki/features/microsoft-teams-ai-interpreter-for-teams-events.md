@@ -123,15 +123,17 @@ changes:
     note: "Corrected the default voice note: the Interpreter guide gives Enabled as the default, while the Set-CsTeamsMeetingPolicy reference lists Enabled (default) but Disabled in its Default value table."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-16"
+  date: "2026-12-18"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 83
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
   contradicted: 0
   attempts: 0

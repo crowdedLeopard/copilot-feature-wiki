@@ -3,7 +3,7 @@
   "roadmapId": 168524,
   "title": "Microsoft Teams: webinar co-organisers can edit details, publish and cancel the event",
   "status": "verified",
-  "date": "2026-12-16",
+  "date": "2026-12-18",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,13 +22,13 @@
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: its roadmap facts, admin paths, PowerShell calls and licensing qualifications are supported. It accurately reports the disagreement between Teams release notes and the Graph documentation about co-organiser publishing and cancellation rights.",
+  "summary": "The briefing is supported by the roadmap record and the Microsoft documentation checked on December 18, 2026. The updated Teams admin release notes still confirm the co-organiser rights, and the briefing accurately distinguishes those rights from the organiser-only operations described in the Graph documentation.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Governance guidance; rationale: risk",
+      "where": "title; summary; What's changing; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "Teams webinar co-organisers can edit webinar details, as the organiser can.",
+      "claim": "Webinar co-organisers can edit webinar details, as the organiser can.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Co-organizers can edit webinar details, publish the event, and cancel the event, similar to the organizer.",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "title; summary; What's changing; Governance guidance",
       "type": "record",
-      "claim": "Teams webinar co-organisers can publish the event, as the organiser can.",
+      "claim": "Webinar co-organisers can publish the event, as the organiser can.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Co-organizers can edit webinar details, publish the event, and cancel the event, similar to the organizer.",
@@ -48,9 +48,9 @@
     },
     {
       "n": 3,
-      "where": "title; summary; What's changing; Why it matters; Risk assessment; Governance guidance",
+      "where": "title; summary; What's changing; Risk assessment; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "Teams webinar co-organisers can cancel the event, as the organiser can.",
+      "claim": "Webinar co-organisers can cancel the event, as the organiser can.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Co-organizers can edit webinar details, publish the event, and cancel the event, similar to the organizer.",
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "What's changing",
       "type": "date",
-      "claim": "Microsoft's February 13, 2025 Teams admin release notes also document these co-organiser rights.",
+      "claim": "The February 13, 2025 Teams admin release notes document these rights under Co-organizer experience updates in webinars and town halls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/teams-admin#february-13,-2025",
       "quote": "## February 13, 2025\n- **Co-organizer experience updates in webinars and town halls:** Coorganizer can edit event details, publish, and cancel the event, similar to the organizer.",
@@ -92,12 +92,12 @@
     },
     {
       "n": 7,
-      "where": "front matter: previewDate",
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
       "severity": null,
       "fix": null
     },
@@ -105,7 +105,7 @@
       "n": 8,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "claim": "The roadmap lists GCC.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
@@ -116,7 +116,7 @@
       "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platforms are Desktop, Mac and Web.",
+      "claim": "The roadmap lists Desktop.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
@@ -125,9 +125,31 @@
     },
     {
       "n": 10,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists General Availability, Targeted Release (Entire Organization) and Targeted Release (Select People).",
+      "claim": "The roadmap lists General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release (Entire Organization)\", \"Targeted Release (Select People)\"]",
@@ -135,76 +157,43 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "Scope",
+      "n": 13,
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap description names webinars, not town halls.",
+      "claim": "The roadmap lists Targeted Release (Entire Organization).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Co-organizers can edit webinar details, publish the event, and cancel the event, similar to the organizer.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The default state on arrival is not stated, represented by unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams webinar co-organizer updates 168524 admin action automatically enabled default; site:learn.microsoft.com \"168524\" \"automatically\". Read the roadmap, February 2025 release notes, Plan for Teams events and Set-CsTeamsEventsPolicy; no default for this rights update stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether admin action is needed for this rights update to take effect.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams webinar co-organizer updates 168524 admin action automatically enabled default. Opened the February 2025 Teams admin release notes, Plan for Teams events and Set-CsTeamsEventsPolicy and read the roadmap; none specifies an activation action for this update.",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release (Entire Organization)\", \"Targeted Release (Select People)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "controls[0]; summary; Why it matters; Governance controls",
-      "type": "absence",
-      "claim": "No separate tenant admin UI or API control over webinar co-organiser editing, publishing and cancellation rights is documented.",
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Targeted Release (Select People).",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams webinar co-organizer permissions policy PowerShell Set-CsTeamsEventsPolicy restrict coorganizer; site:learn.microsoft.com/microsoftteams \"co-organizer\" \"admin\" \"publish\". Opened Plan for Teams events and Set-CsTeamsEventsPolicy; no separate rights switch found.",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release (Entire Organization)\", \"Targeted Release (Select People)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls",
-      "type": "behaviour",
-      "claim": "The events planning page lists admin control over choosing co-organisers as No control.",
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not stated the change's default state or whether administrator action is needed on arrival.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
-      "quote": "| [Choose co-organizers](https://support.microsoft.com/office/schedule-a-meeting-in-microsoft-teams-943507a9-8583-4c58-b5d2-8ec8265e04e5) | No control | Can assign different roles in an event to give users specific permissions. |",
+      "source": null,
+      "quote": "Searched: Teams webinar co-organizer updates default enabled admin action 168524; \"co-organizer\" \"webinars\" \"automatically\" \"admin\". Opened roadmap record, teams-admin, plan-events and Set-CsTeamsEventsPolicy; found no explicit arrival/default statement.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "controls[0].note; Why it matters; Risk assessment: Security & identity; rationale: risk",
-      "type": "role",
-      "claim": "The organiser chooses co-organisers per event.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
-      "quote": "| [Choose co-organizers](https://support.microsoft.com/office/schedule-a-meeting-in-microsoft-teams-943507a9-8583-4c58-b5d2-8ec8265e04e5) | No control | Can assign different roles in an event to give users specific permissions. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
       "where": "What's changing",
       "type": "role",
-      "claim": "The Graph webinar use-case page describes creating webinars as organiser-only.",
+      "claim": "The Graph webinar use-case page says only the organiser can create webinar events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/cloud-communications-virtual-events-webinar-usecases",
       "quote": "Just like in Teams, only the organizer can create, publish, and cancel webinar events. The create webinar API only supports delegated permissions on behalf of the organizer.",
@@ -212,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 17,
       "where": "What's changing; Risk assessment; Scope; Governance guidance; Open questions",
       "type": "role",
-      "claim": "The Graph webinar use-case page still describes publishing webinars as organiser-only, unlike the Teams update.",
+      "claim": "The Graph webinar documentation describes publishing webinar events as organiser-only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/cloud-communications-virtual-events-webinar-usecases",
       "quote": "Just like in Teams, only the organizer can create, publish, and cancel webinar events.",
@@ -223,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 18,
       "where": "What's changing; Risk assessment; Scope; Governance guidance; Open questions",
       "type": "role",
-      "claim": "The Graph cancel reference still says only the organiser can cancel a webinar, unlike the Teams update.",
+      "claim": "The Graph cancel reference describes cancelling a webinar as organiser-only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/virtualeventwebinar-cancel",
       "quote": "Only the **Organizer** can cancel a webinar.",
@@ -234,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 19,
       "where": "What's changing",
-      "type": "role",
-      "claim": "The Graph webinar use-case page allows co-organisers to update webinars through the update API.",
+      "type": "behaviour",
+      "claim": "The Graph webinar use-case page says co-organisers can update webinars through the update API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/cloud-communications-virtual-events-webinar-usecases",
       "quote": "Like in Teams, coorganizers can update webinars. To update webinars, use the [Update webinar API](/en-us/graph/api/virtualeventwebinar-update) with delegated permissions on behalf of the coorganizer.",
@@ -245,7 +234,29 @@
       "fix": null
     },
     {
+      "n": 20,
+      "where": "controls[0].note; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "type": "role",
+      "claim": "Organisers choose co-organisers per event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "| Feature | Admins | Organizers |\n| [Choose co-organizers](https://support.microsoft.com/office/schedule-a-meeting-in-microsoft-teams-943507a9-8583-4c58-b5d2-8ec8265e04e5) | No control | Can assign different roles in an event to give users specific permissions. |",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 21,
+      "where": "controls[0]; summary; Why it matters; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "No separate admin UI or policy parameter for webinar co-organiser permissions is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams webinar co-organizer permissions admin control policy disable publish cancel Set-CsTeamsEventsPolicy. Opened plan-events (Choose co-organizers: No control) and Set-CsTeamsEventsPolicy; searched the reference for co-organizer, cancel, permissions and rights; no matches.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Publishing makes a webinar visible to its audience.",
@@ -256,8 +267,8 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "controls[2].governs; controls[2].note; Risk assessment: Data exposure; Governance controls",
+      "n": 23,
+      "where": "controls[2].governs; controls[2].note; Risk assessment; Governance controls; rationale: risk",
       "type": "applicability",
       "claim": "Who can attend events up to 1k attendees governs webinars created by organisers assigned the policy.",
       "status": "supported",
@@ -267,8 +278,8 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "controls[2].note; Risk assessment: Data exposure",
+      "n": 24,
+      "where": "controls[2].note; Risk assessment; Governance controls",
       "type": "default",
       "claim": "Who can attend events up to 1k attendees defaults to Everyone.",
       "status": "supported",
@@ -278,32 +289,21 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 25,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "No change to sign-in or identity is described for this co-organiser rights update.",
+      "claim": "No change to sign-in or identity is described for this update.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams webinar co-organizer edit publish cancel update sign-in identity authentication changes. Read the roadmap, February 2025 release notes, Plan for Teams events and Graph webinar use cases; none describes a sign-in or identity change for this update.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[3].governs; Risk assessment: Autonomy & actions; Governance guidance",
-      "type": "role",
-      "claim": "Organisers and co-organisers can edit event email templates when email editing is allowed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-email-communications",
-      "quote": "You can control whether event organizers and co-organizers can edit email templates for their events.",
+      "quote": "Searched: Teams webinar co-organizer permissions licensing price meter additional license sign in identity. Opened roadmap record, teams-admin's February 13, 2025 entry, plan-events and Graph webinar use cases; found no sign-in or identity change attributed to this update.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "controls[3].governs; Risk assessment: Autonomy & actions; Governance guidance",
+      "where": "controls[3].governs; Risk assessment: Autonomy & actions; Governance controls",
       "type": "behaviour",
-      "claim": "Event cancellation is one of the editable event email templates.",
+      "claim": "Event cancellation is among the email templates organisers and co-organisers can edit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-email-communications",
       "quote": "Organizers and co-organizers can edit the following email communication templates:\n- Registration confirmation\n- Pending approval\n- Waitlisting\n- Registration rejected\n- Registration cancellation\n- Event cancellation",
@@ -312,9 +312,9 @@
     },
     {
       "n": 27,
-      "where": "controls[3]; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Turning Customize event emails Off prevents organisers and co-organisers from editing event email templates.",
+      "where": "controls[3].governs; Risk assessment; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Turning off Customize event emails prevents organisers and co-organisers from editing event email templates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-email-communications",
       "quote": "| Off | Disabled | Organizers and co-organizers can’t edit any email templates for their events. |",
@@ -323,18 +323,7 @@
     },
     {
       "n": 28,
-      "where": "controls[3].note",
-      "type": "default",
-      "claim": "Customize event emails defaults to On, equivalent to Enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-email-communications",
-      "quote": "| On | Enabled | **This is the default value.** Organizers and co-organizers can edit all email templates for their events. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[3].note; Risk assessment: Autonomy & actions",
+      "where": "controls[3].note; Risk assessment: Autonomy & actions; Governance controls",
       "type": "licensing",
       "claim": "Custom event emails require an organiser licence in the Advanced event features category.",
       "status": "supported",
@@ -344,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[3].note; Risk assessment: Autonomy & actions",
+      "n": 29,
+      "where": "controls[3].note; Risk assessment: Autonomy & actions; Governance controls",
       "type": "licensing",
-      "claim": "The Microsoft Teams Events service plan must be enabled to use these advanced event features.",
+      "claim": "The Microsoft Teams Events service plan must be enabled to use the advanced custom email capability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "To use advanced event features, the Microsoft Teams Events service plan must be enabled.",
@@ -355,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "n": 30,
+      "where": "front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "All eligible Teams licences include the foundational capabilities needed to create and run events.",
+      "claim": "The included licensing model rests on eligible Teams licences including the foundational capabilities to create and run events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "All eligible Teams licenses include the foundational capabilities needed to create and run events, engage attendees, review attendance reports, and publish event recordings.",
@@ -366,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 31,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft lists event capabilities by the organiser's licence.",
+      "claim": "The Teams events licensing overview lists event capabilities by the organiser's licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "Event capabilities and attendee capacity vary based on the organizer's license.",
@@ -377,43 +366,32 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The co-organiser rights update is treated as included within the product's existing Teams licensing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "All eligible Teams licenses include the foundational capabilities needed to create and run events, engage attendees, review attendance reports, and publish event recordings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
+      "n": 32,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No licence or add-on specific to co-organiser permissions is published in the licensing overview or named in the roadmap.",
+      "claim": "No licence or add-on specific to the co-organiser permissions update is published in the checked sources.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams webinar co-organizer edit publish cancel license pricing metered; site:learn.microsoft.com/microsoftteams \"co-organizer\" \"license\" webinar. Read Teams events licensing overview, Plan for Teams events and the roadmap; no separate co-organiser entitlement specified.",
+      "quote": "Searched: Teams webinar co-organizer permissions licensing price meter additional license sign in identity. Opened events-licensing, plan-events, the roadmap record and the February 13, 2025 admin release notes; found no licence or add-on specific to these co-organiser rights.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 33,
       "where": "Cost and licensing",
       "type": "absence",
       "claim": "No meter is documented specifically for this co-organiser permissions change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams webinar co-organizer edit publish cancel license pricing metered; site:learn.microsoft.com/microsoftteams webinar co-organizer permissions pricing meter billing. Opened Teams events licensing overview and Plan for Teams events; neither names a meter for these permissions.",
+      "quote": "Searched: Teams webinar co-organizer permissions licensing price meter additional license sign in identity. Opened events-licensing, plan-events, the roadmap record and the February 13, 2025 admin release notes; found no meter for this permissions update.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[1].governs; Scope: Who",
+      "n": 34,
+      "where": "Scope: Who; controls[1].governs; Governance controls",
       "type": "behaviour",
-      "claim": "Webinars are the events with up to 1,000 attendees covered by these webinar policy settings.",
+      "claim": "Webinars are covered by the events-up-to-1,000-attendees policy category used in the briefing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
       "quote": "Controls whether users with this policy can create events with up to 1,000 attendees, such as webinars.",
@@ -421,10 +399,43 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Scope: Prerequisite; Governance controls; rationale: risk",
+      "n": 35,
+      "where": "Scope: Who",
+      "type": "record",
+      "claim": "The roadmap item names webinars and does not mention town halls.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Teams: Co-organizer updates in Webinars\"\n\"description\": \"Co-organizers can edit webinar details, publish the event, and cancel the event, similar to the organizer.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].governs and note; Scope: Prerequisite; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "The Events up to 1k attendees setting must allow the organiser to create a webinar.",
+      "claim": "Events up to 1k attendees controls whether organisers with the policy can create webinars.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "| **Events up to 1k attendees** (On,Off) | `-AllowWebinars` (Enabled,Disabled) | Controls whether users with this policy can create events with up to 1,000 attendees, such as webinars. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The creation control is at Teams admin center > Meetings > Events policies > policy > Events up to 1k attendees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "In the left navigation of the Teams admin center, go to **Meetings** > **Events policies**.\nSelect an existing policy or create a new one.\nFor events with up to 1,000 attendees, such as webinars, turn the **Events up to 1k attendees** toggle **On** or **Off**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled prevents organisers with the policy from creating webinars.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
       "quote": "To prevent organizers with this policy from creating events with up to 1,000 attendees, run the following command:\nSet-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled",
@@ -432,21 +443,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[1].scope; controls[1].note; controls[3].scope; Governance controls",
-      "type": "applicability",
-      "claim": "Teams events policy settings apply at user level to users assigned the policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamseventspolicy",
-      "quote": "User-level policy for tenant admin to configure options for customizing Teams events experiences. Use this cmdlet to update an existing policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 39,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "Turning Events up to 1k attendees Off after a user schedules an event means that user cannot run or start it.",
+      "claim": "Turning Events up to 1k attendees off after a user schedules an event means they cannot run or start that event.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
       "quote": "If you change the value to **Off** after a user schedules an event, they can't run or start the event.",
@@ -455,42 +455,20 @@
     },
     {
       "n": 40,
-      "where": "controls[1].ui",
+      "where": "controls[2].ui; Governance controls",
       "type": "admin-path",
-      "claim": "The scheduling control is at Teams admin center > Meetings > Events policies > policy > Events up to 1k attendees.",
+      "claim": "The attendance control is at Teams admin center > Meetings > Events policies > policy > Who can attend events up to 1k attendees.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "In the left navigation of the Teams admin center, go to **Meetings** > **Events policies**.\nSelect an existing policy or create a new one.\nFor events with up to 1,000 attendees, such as webinars, turn the **Events up to 1k attendees** toggle **On** or **Off**.",
+      "quote": "In the left navigation of the Teams admin center, go to **Meetings** > **Events policies**.\nSelect an existing policy or create a new one.\nFor events with up to 1,000 attendees, such as webinars, in the **Who can attend events up to 1k attendees**dropdown list",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "controls[1].api",
+      "where": "controls[2].api; Governance controls",
       "type": "command",
-      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled disables creation of webinars by organisers with that policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "To prevent organizers with this policy from creating events with up to 1,000 attendees, run the following command:\nSet-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "The attendance control is at Teams admin center > Meetings > Events policies > policy > Who can attend events up to 1k attendees.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "In the left navigation of the Teams admin center, go to **Meetings** > **Events policies**.\nSelect an existing policy or create a new one.\nFor events with up to 1,000 attendees, such as webinars, in the **Who can attend events up to 1k attendees**dropdown list, select one of the following:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[2].api",
-      "type": "command",
-      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -EventAccessType EveryoneInCompanyExcludingGuests restricts attendance to users in the organisation, excluding guests.",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -EventAccessType EveryoneInCompanyExcludingGuests restricts attendance for webinars created by organisers with the policy to in-tenant users excluding guests.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
       "quote": "To only allow users in your organization to attend events with up to 1,000 attendees created by organizers with this policy, run the following command:\nSet-CsTeamsEventsPolicy -Identity <policy name> -EventAccessType EveryoneInCompanyExcludingGuests",
@@ -498,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[3].ui",
+      "n": 42,
+      "where": "controls[3].ui; Governance controls",
       "type": "admin-path",
-      "claim": "Email editing is controlled at Teams admin center > Meetings > Events policies > policy > Customize event emails.",
+      "claim": "The email-editing control is at Teams admin center > Meetings > Events policies > policy > Customize event emails.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-email-communications",
       "quote": "In the left navigation of the Teams admin center, go to **Meetings** > **Events policies**.\nSelect an existing policy or create a new one.\nTurn the **Customize event emails** toggle **On** or **Off**.",
@@ -509,8 +487,8 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[3].api",
+      "n": 43,
+      "where": "controls[3].api; Governance controls",
       "type": "command",
       "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowEmailEditing Disabled prevents organisers and co-organisers from editing event email templates.",
       "status": "supported",
@@ -520,7 +498,18 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 44,
+      "where": "controls[3].note; Governance controls",
+      "type": "default",
+      "claim": "Customize event emails defaults to On, corresponding to Enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-email-communications",
+      "quote": "| On | Enabled | **This is the default value.** Organizers and co-organizers can edit all email templates for their events. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "The Set-CsTeamsEventsPolicy reference labels the events policy as still in preview.",
@@ -531,10 +520,21 @@
       "fix": null
     },
     {
+      "n": 46,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record specifies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 47,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified on 2026-10-14T23:01:02.",
+      "claim": "The roadmap record modification timestamp is 2026-10-14T23:01:02.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-10-14T23:01:02\"",
@@ -543,7 +543,7 @@
     }
   ],
   "precheck": {
-    "at": "2026-12-16T10:01:53.522Z",
+    "at": "2026-12-18T10:13:17.565Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -687,6 +687,12 @@
       "date": "2026-12-16",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-16",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]
