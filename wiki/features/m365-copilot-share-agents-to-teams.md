@@ -53,7 +53,7 @@ sources:
     url: "https://learn.microsoft.com/microsoftteams/standard-channels"
     kind: "learn"
 videos: []
-related: ["declarative-agents","app-management","microsoft-copilot-studio-agent-sharing-amongst-makers"]
+related: ["declarative-agents","app-management"]
 controls:
   - governs: "Who can share Agent Builder agents with the whole organisation"
     scope: "tenant"
@@ -84,7 +84,7 @@ controls:
     note: "No setting specific to this option is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-25"
-updated: "2026-11-25"
+updated: "2026-12-18"
 roadmapModified: "2026-04-10T21:45:06"
 changes:
   - date: "2026-11-25"
@@ -105,19 +105,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 62 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-18"
+    note: "Correction: added the billing-policy and security-group prerequisites for pay-as-you-go access to SharePoint-grounded agents, and limited the Copilot Studio per-user licence requirement to the earlier viewing-and-testing sharing workflow."
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-18"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 60
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "ec71bb19a6adcea3ecab208f0930718e"
+  contradicted: 0
+  attempts: 0
+  hash: "554de04dda4768ca839c8a5883e7e2e2"
 ---
 
 ## What's changing
@@ -175,7 +179,7 @@ To set the Graph-based controls below, Learn says AI Administrator is the least-
 - Brief makers that sharing an agent does not share its knowledge: SharePoint and OneDrive permissions and sensitivity labels still apply, and uploaded files are embedded knowledge that can ground responses for anyone with access to the agent, subject to the embedded content's sensitivity-label permissions.
 
 ### At rollout
-- Confirm recipients have the licence or billing-enabled access required for the agent's capabilities. The prerequisites page allows pay-as-you-go users to access agents without a full Copilot licence; the new Copilot Studio sharing page separately requires a Microsoft Copilot Studio per-user licence.
+- Confirm recipients have the licence or billing-enabled access required for the agent's capabilities. The prerequisites page allows pay-as-you-go users to access agents without a full Copilot licence. For agents that use SharePoint files as knowledge sources, the billing policy must be connected to the SharePoint agents service, and users must belong to the security group assigned to that billing policy. The Copilot Studio sharing page requires a Copilot Studio per-user licence for recipients in the earlier viewing-and-testing workflow, and says authoring access, editing permission and entitlement to use a published agent are not interchangeable.
 - Decide whether org-wide sharing should stay on its default, All users, remembering that No users still allows sharing with specific individuals.
 
 ### After rollout
@@ -211,11 +215,4 @@ The Graph call is a preview Tenant Configuration Management API in the beta vers
 risk: Medium. One share action can reach a whole team, and Microsoft Learn does not say whether the org-wide Sharing setting in the Microsoft 365 admin center applies to sharing with a team.
 cost: Low. Sharing creates admin and support work; no separate price or meter for the sharing action is published. Using the shared agent can incur Copilot Credits under pay-as-you-go, depending on its capabilities.
 impact: Medium. Agent owners and the members of the teams they pick notice it, because members are told in the team's main channel when the notification is sent.
--->
-
-<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: At rollout / licensing: Pay-as-you-go users can access agents without a full Copilot licence, without stating the additional billing-policy and group prerequisites for SharePoint knowledge. | Found: For agents that use SharePoint files as knowledge sources, the billing policy must be connected to the SharePoint agents service and users must be in the security group assigned to the billing policy. | Fix: After the pay-as-you-go access sentence in At rollout, add: 'For agents that use SharePoint files as knowledge sources, the billing policy must be connected to the SharePoint agents service, and users must belong to the security group assigned to that billing policy.' This qualification is documented at https://learn.microsoft.com/plugins/prerequisites#agent-capabilities-and-licensing-models. | Source: https://learn.microsoft.com/plugins/prerequisites
-- [contradicted, blocker] Governance guidance: At rollout / licensing: The new Copilot Studio sharing page requires a Microsoft Copilot Studio per-user licence without restricting that requirement to a particular sharing workflow. | Found: For the earlier viewing-and-testing workflow, recipients need a Copilot Studio per-user license. | Fix: Replace 'the new Copilot Studio sharing page separately requires a Microsoft Copilot Studio per-user licence' with 'the Copilot Studio sharing page requires a Copilot Studio per-user licence for recipients in the earlier viewing-and-testing workflow, and says authoring access, editing permission and entitlement to use a published agent are not interchangeable'. Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent
 -->

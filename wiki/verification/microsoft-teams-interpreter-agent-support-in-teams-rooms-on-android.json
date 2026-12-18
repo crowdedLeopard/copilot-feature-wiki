@@ -3,7 +3,7 @@
   "roadmapId": 562665,
   "title": "Microsoft Teams Rooms on Android: Interpreter agent for real-time meeting translation",
   "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "date": "2026-12-18",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,22 +22,44 @@
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: its roadmap facts, licensing and meeting-policy commands are supported, and it explicitly reports Microsoft's conflicting Android support statements. Two minor qualifications remain: conflicting voice-simulation defaults in Microsoft's documentation, and additional language support announced in the Teams admin release notes.",
+  "summary": "The briefing passes: its roadmap facts, room licensing and PowerShell controls are supported, and it explicitly reports Microsoft's conflicting Android support statements. Two minor qualifications remain: another Microsoft page adds Traditional Chinese, and the PowerShell reference contradicts itself about the voice-simulation default.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing; Scope: Rollout",
+      "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap status is Rolling out.",
+      "claim": "The roadmap describes Interpreter becoming available in Teams Rooms on Android licensed for Teams Rooms Pro.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "quote": "It's now available in Teams Rooms on Android licensed for Teams Rooms Pro.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: targetDate; What's changing; Scope: Rollout",
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap describes real-time translation allowing participants to listen to a Teams meeting in their chosen language.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The Interpreter agent acts as a translator in Microsoft Teams meetings, allowing participants to listen to the meeting in their chosen language with real-time translation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is August CY2026.",
       "status": "supported",
@@ -47,7 +69,40 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\",\n    \"GCC\",\n    \"GCC High\",\n    \"DoD\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Teams and Surface Devices.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Teams and Surface Devices\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -58,54 +113,10 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: clouds; What's changing; Scope: Clouds; Open questions",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: platforms; Scope: Clouds",
-      "type": "record",
-      "claim": "The roadmap platform is Teams and Surface Devices.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Teams and Surface Devices\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Teams.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
+      "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified on August 20, 2026.",
+      "claim": "The roadmap record was modified at 2026-08-20T22:38:45.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-08-20T22:38:45\"",
@@ -113,32 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "title; summary; What's changing; Scope: Users and licences",
-      "type": "record",
-      "claim": "The roadmap describes Interpreter as available in Teams Rooms on Android licensed for Teams Rooms Pro.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "It's now available in Teams Rooms on Android licensed for Teams Rooms Pro.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 10,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "Interpreter translates Teams meetings in real time so participants can listen in their chosen language.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The Interpreter agent acts as a translator in Microsoft Teams meetings, allowing participants to listen to the meeting in their chosen language with real-time translation",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; Scope: Rollout; Governance guidance: At rollout",
-      "type": "availability",
-      "claim": "The Android release notes introduce Interpreter support in build 1449/1.0.96.2026249711.",
+      "where": "What's changing; Scope; Governance guidance: At rollout",
+      "type": "date",
+      "claim": "The Android release notes introduce Interpreter support in build 1449/1.0.96.2026249711, dated September 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
       "quote": "### 1449/1.0.96.2026249711 (September 2026)\n\nIntroduced in this update:\n\n- **Interpreter agent support during meetings**",
@@ -146,19 +135,8 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Scope: Rollout",
-      "type": "date",
-      "claim": "The release notes date build 1449/1.0.96.2026249711 to September 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
-      "quote": "### 1449/1.0.96.2026249711 (September 2026)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "summary; What's changing; controls[0]; Governance controls",
+      "n": 11,
+      "where": "summary; controls[0].governs; What's changing; Governance controls",
       "type": "applicability",
       "claim": "The Teams meeting policy controls Interpreter in Teams Rooms on Android.",
       "status": "supported",
@@ -168,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 12,
       "where": "What's changing; Risk assessment: Change & support; Open questions",
       "type": "behaviour",
-      "claim": "The Android release notes report fixing Interpreter appearing on the console despite its policy being disabled.",
+      "claim": "The Android release notes record a fix for Interpreter appearing on the console despite its policy being disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
       "quote": "Resolved an issue where Interpreter was shown on the in-meeting console despite the interpreter policy being set to disabled.",
@@ -179,8 +157,8 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 13,
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "Interpreter performs real-time speech-to-speech translation.",
       "status": "supported",
@@ -190,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 14,
       "where": "What's changing: supported languages",
       "type": "behaviour",
       "claim": "The Interpreter admin page lists Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese and Spanish for speaking and listening.",
@@ -201,10 +179,10 @@
       "fix": "After the language list, add: \"Microsoft's Teams admin release notes for May 20, 2026 also say Traditional Chinese is officially supported.\" Cite https://learn.microsoft.com/officeupdates/teams-admin#may-20,-2026, which states \"Traditional Chinese is now officially supported.\""
     },
     {
-      "n": 17,
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Participants can choose simulated personal voices or preset automated voices.",
+      "claim": "Participants can choose simulated personal speech or a preset automated voice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "participants can choose to have Interpreter **simulate their own voice** when translating to others or select one of the following **preset automated voices**: Ava (female), Andrew (male), Fable Turbo (neutral).",
@@ -212,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 16,
       "where": "What's changing",
       "type": "default",
       "claim": "Ava is the default when an automated voice is selected.",
@@ -223,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "summary; What's changing; Risk assessment: Change & support; Open questions",
+      "n": 17,
+      "where": "summary; What's changing; Open questions",
       "type": "availability",
-      "claim": "The Interpreter admin page still explicitly lists Teams Rooms on Android as unsupported.",
+      "claim": "The Interpreter admin page still lists Microsoft Teams Rooms on Android as unsupported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "### Not supported\n\nInterpreter isn't supported on the following platforms and clients:\n\n- 1:1 PSTN calls (Public Switched Telephone Network)\n- Teams events\n- Microsoft Teams Rooms on Android",
@@ -234,21 +212,32 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 18,
       "where": "What's changing; Scope: Related platforms",
       "type": "availability",
       "claim": "The Interpreter admin page lists Teams Rooms on Windows as supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "### Supported\n\nInterpreter is supported on the following platforms and clients:\n\n- 1:1 Teams-to-Teams VoIP calls\n- Teams desktop (Windows and Mac)\n- Teams mobile (iOS and Android)\n- Teams web (Chrome, Microsoft Edge, Safari, and Firefox)\n- Teams Rooms on Windows",
+      "quote": "Interpreter is supported on the following platforms and clients:\n\n- 1:1 Teams-to-Teams VoIP calls\n- Teams desktop (Windows and Mac)\n- Teams mobile (iOS and Android)\n- Teams web (Chrome, Microsoft Edge, Safari, and Firefox)\n- Teams Rooms on Windows",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "front matter: defaultState; controls[0].note; Why it matters; rationale: risk",
+      "n": 19,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "availability",
+      "claim": "The roadmap and Android release notes disagree with the Interpreter admin page about Android availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Interpreter isn't supported on the following platforms and clients:\n\n- 1:1 PSTN calls (Public Switched Telephone Network)\n- Teams events\n- Microsoft Teams Rooms on Android",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState; Why it matters; controls[0].note; rationale: risk",
       "type": "default",
-      "claim": "Interpreter is allowed by default because the AIInterpreter meeting-policy parameter defaults to Enabled.",
+      "claim": "Interpreter availability is on by default through the enabled AIInterpreter meeting-policy parameter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "The org-wide **`-AIInterpreter`** parameter controls whether your users can use simultaneous or consecutive interpretation during meetings in your organization. **This parameter is enabled by default.**",
@@ -256,19 +245,19 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost",
+      "n": 21,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The Rooms feature is included with Teams Rooms Pro.",
+      "claim": "Room interpretation is included in Teams Rooms Pro.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
-      "quote": "20 hours of interpretation included per room account per month with a Teams Rooms Pro license.",
+      "quote": "20 hours of interpretation included per room account per month with a Teams Rooms Pro license. Access beyond included hours is subject to available capacity.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "front matter: licensing.notes; Risk assessment: Security & identity; Cost and licensing: Licence",
+      "n": 22,
+      "where": "front matter: licensing.notes; Risk assessment: Security & identity; Cost and licensing",
       "type": "licensing",
       "claim": "For Teams Rooms devices, Teams Rooms Pro is required in place of the Microsoft Copilot licence.",
       "status": "supported",
@@ -278,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Risk assessment: Security & identity; Cost and licensing: Licence",
+      "n": 23,
+      "where": "Risk assessment: Security & identity; Cost and licensing",
       "type": "licensing",
-      "claim": "The Interpreter prerequisites include an eligible Microsoft 365 base licence.",
+      "claim": "The Interpreter page lists an eligible Microsoft 365 base licence as a prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "An eligible *Microsoft 365*base license.",
@@ -289,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Risk assessment: Security & identity; Cost and licensing: Licence",
+      "n": 24,
+      "where": "Risk assessment: Security & identity; Cost and licensing",
       "type": "licensing",
-      "claim": "The Interpreter prerequisites include an eligible Teams licence.",
+      "claim": "The Interpreter page lists an eligible Teams licence as a prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "An eligible *Microsoft Teams*license.",
@@ -300,9 +289,9 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence; Open questions; rationale: cost",
-      "type": "cost",
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "licensing",
       "claim": "The release notes include 20 hours of interpretation per room account per month with Teams Rooms Pro.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
@@ -311,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "front matter: licensing.notes; Cost and licensing: Beyond the included hours; Open questions",
-      "type": "cost",
-      "claim": "The release notes say access beyond the included hours is subject to available capacity.",
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "licensing",
+      "claim": "The release notes say access beyond included interpretation hours is subject to available capacity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
       "quote": "Access beyond included hours is subject to available capacity.",
@@ -322,18 +311,18 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 27,
       "where": "Cost and licensing: Beyond the included hours; Open questions",
-      "type": "cost",
-      "claim": "The Interpreter admin page also says access beyond the included hours is subject to available capacity.",
+      "type": "licensing",
+      "claim": "The Interpreter admin page also says access beyond included hours is subject to available capacity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "20 hours of interpretation is included per user per month with a Microsoft Copilot license. Access beyond the hours included is subject to available capacity.",
+      "quote": "Access beyond the hours included is subject to available capacity.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
+      "n": 28,
       "where": "Cost and licensing: Meter",
       "type": "cost",
       "claim": "Consecutive interpretation is usage-based and consumes Copilot Credits.",
@@ -344,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 29,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "Consecutive interpretation charges the eligible meeting organiser's applicable billing policy.",
+      "claim": "Consecutive interpretation is charged to the eligible meeting organiser's applicable billing policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "The eligible meeting organizer's applicable billing policy is charged for consecutive interpretation.",
@@ -355,7 +344,7 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 30,
       "where": "Cost and licensing: Meter",
       "type": "role",
       "claim": "Only the meeting organiser can turn on consecutive interpretation.",
@@ -366,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 31,
       "where": "Cost and licensing: Meter",
       "type": "behaviour",
-      "claim": "The organiser must use Teams desktop to turn on consecutive interpretation.",
+      "claim": "Consecutive interpretation is activated using Teams desktop.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "Only the meeting organizer can turn on consecutive interpretation, using Teams desktop.",
@@ -377,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 32,
       "where": "Cost and licensing: Meter",
       "type": "availability",
-      "claim": "Simultaneous interpretation is the mode documented for Teams Rooms.",
+      "claim": "Simultaneous interpretation is the interpretation mode documented for Teams Rooms.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "### Simultaneous interpretation\n\nSimultaneous interpretation is supported in Teams calls (VoIP only), Teams meetings, and Teams Rooms.",
@@ -388,10 +377,21 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 33,
       "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "A bot sends meeting audio for cloud processing and returns translations.",
+      "claim": "A bot sends meeting audio for cloud-based processing, so interpretation audio leaves the room device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "A bot transmits meeting audio for cloud-based processing and returns translations instantly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Learn says the bot returns translations instantly.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "A bot transmits meeting audio for cloud-based processing and returns translations instantly.",
@@ -413,7 +413,7 @@
       "n": 36,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Biometric data are never stored by voice simulation.",
+      "claim": "Biometric data are never stored when Interpreter simulates a user's voice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "**Voice samples or biometric data are never stored.**",
@@ -423,17 +423,28 @@
     {
       "n": 37,
       "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The Interpreter admin page describes translation output, not other actions on tenant data.",
+      "type": "behaviour",
+      "claim": "Interpreter generates translated speech on participants' behalf.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Interpreter agent Teams meeting translation actions tenant data tools files'; read https://learn.microsoft.com/microsoftteams/interpreter-agent-teams in full, including How Interpreter works. No other tenant-data actions are described there.",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Text-to-speech (TTS)- Produces translated speech in the chosen language. TTS can simulate the speaker's voice or use a predefined voice based on user preference and the admin policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Risk assessment: Autonomy & actions / default",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The Interpreter admin page describes translation output, not other actions on tenant data.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Interpreter agent Teams meeting translation bot actions tenant data cloud audio processing'; opened https://learn.microsoft.com/microsoftteams/interpreter-agent-teams in full. Its mechanism describes speech recognition, translation and speech output, not other tenant-data actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Autonomy & actions",
       "type": "default",
       "claim": "The Interpreter admin page says voice simulation is enabled by default.",
       "status": "supported",
@@ -443,87 +454,43 @@
       "fix": "After the voice-simulation default sentence, add: \"The Interpreter admin page says voice simulation defaults to Enabled; the Set-CsTeamsMeetingPolicy reference also labels Enabled as the default in its value list, but its parameter-properties table says Disabled. Check the assigned policy.\" Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps."
     },
     {
-      "n": 39,
+      "n": 40,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Voice simulation makes other participants hear translated speech in a simulated version of the speaker's voice.",
+      "claim": "Users can choose an automated voice instead of the default simulated voice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Voice simulation generates translated speech in your user's voice, allowing other participants to hear translations as if they're speaking their language directly.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Scope: Related platforms",
-      "type": "availability",
-      "claim": "The Interpreter admin page lists Teams events as unsupported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Interpreter isn't supported on the following platforms and clients:\n\n- 1:1 PSTN calls (Public Switched Telephone Network)\n- Teams events",
+      "quote": "All participants in an Interpreter-enabled meeting can also select an automated voice.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "Scope: Related platforms",
-      "type": "availability",
-      "claim": "The Interpreter admin page lists 1:1 PSTN calls as unsupported.",
+      "where": "controls[0].api; Governance guidance: At rollout; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AIInterpreter Disabled disables meeting interpretation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Interpreter isn't supported on the following platforms and clients:\n\n- 1:1 PSTN calls (Public Switched Telephone Network)",
+      "quote": "To turn off Interpreter for your entire organization, use the following script:\n\n```PowerShell\nSet-CsTeamsMeetingPolicy -Identity <policy name> -AIInterpreter Disabled\n```",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Scope: Related platforms",
-      "type": "availability",
-      "claim": "The Interpreter admin page lists using personal peripherals with Teams Rooms as unsupported.",
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "AIInterpreter Enabled turns meeting interpretation back on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "### Not supported\n\nInterpreter isn't supported on the following platforms and clients:\n\n- 1:1 PSTN calls (Public Switched Telephone Network)\n- Teams events\n- Microsoft Teams Rooms on Android\n- Using personal peripherals with Microsoft Teams Rooms",
+      "quote": "To turn on Interpreter for your entire organization, use the following script:\n\n```PowerShell\nSet-CsTeamsMeetingPolicy -Identity <policy name> -AIInterpreter Enabled\n```",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "controls[0].ui; Governance controls",
-      "type": "absence",
-      "claim": "An admin UI for controlling Interpreter availability is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Interpreter\" \"Teams admin center\" \"meeting policies\"'; opened interpreter-agent-teams, Teams admin release notes and Set-CsTeamsMeetingPolicy. The feature guide requires PowerShell; no Interpreter availability UI path was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[0].api; Governance guidance: At rollout; Governance controls",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AIInterpreter Disabled turns off Interpreter in meetings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "To turn off Interpreter for your entire organization, use the following script:\n\n```PowerShell\nSet-CsTeamsMeetingPolicy -Identity <policy name> -AIInterpreter Disabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[0].note; Governance controls",
-      "type": "command",
-      "claim": "Setting AIInterpreter to Enabled turns Interpreter back on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "To turn on Interpreter for your entire organization, use the following script:\n\n```PowerShell\nSet-CsTeamsMeetingPolicy -Identity <policy name> -AIInterpreter Enabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
       "where": "controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "The meeting-policy AIInterpreter parameter controls simultaneous and consecutive interpretation.",
+      "claim": "The meeting-policy AIInterpreter setting covers simultaneous and consecutive interpretation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "The meeting policy setting to turn Interpreter on or off applies to both modes.",
@@ -531,65 +498,43 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "controls[0].note; Governance guidance: Before rollout; Governance controls",
-      "type": "applicability",
-      "claim": "Interpreter is configured per meeting policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AIInterpreter Disabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Governance controls",
-      "type": "licensing",
-      "claim": "Enabling Interpreter in the meeting policy does not replace consecutive interpretation's licensing prerequisites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Turning on Interpreter through this policy doesn't replace the licensing and Copilot Credits spending policy prerequisites for consecutive interpretation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Enabling Interpreter in the meeting policy does not replace consecutive interpretation's Copilot Credits spending-policy prerequisites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Turning on Interpreter through this policy doesn't replace the licensing and Copilot Credits spending policy prerequisites for consecutive interpretation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[1].ui; Governance controls",
+      "n": 44,
+      "where": "controls[0].ui; Governance controls",
       "type": "absence",
-      "claim": "An admin UI for the voice-simulation policy and its default voice option is not documented.",
+      "claim": "An admin UI for the Interpreter meeting-policy availability control is not documented; Learn requires PowerShell.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"VoiceSimulationInInterpreter\" \"admin center\"' and 'Teams Interpreter AIInterpreter VoiceSimulationInInterpreter Teams admin center manage settings voice simulation'; read interpreter-agent-teams and Set-CsTeamsMeetingPolicy. Only PowerShell admin configuration was found.",
+      "quote": "Searched: 'Teams Interpreter AIInterpreter VoiceSimulationInInterpreter Teams admin center UI PowerShell meeting policy Android Rooms'; opened https://learn.microsoft.com/microsoftteams/interpreter-agent-teams. It requires PowerShell; no admin UI path found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[1].api; controls[1].note; Governance guidance: At rollout; Governance controls",
+      "n": 45,
+      "where": "controls[1].api; Governance guidance: At rollout; Governance controls",
       "type": "command",
       "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -VoiceSimulationInInterpreter VoiceSimulationDisabled hides Simulate my voice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "To hide the **Simulate my voice** option, use the following script:\n\n```PowerShell\nSet-CsTeamsMeetingPolicy -Identity <policy name> -VoiceSimulationInInterpreter VoiceSimulationDisabled",
+      "quote": "To hide the **Simulate my voice** option, use the following script:\n\n```PowerShell\nSet-CsTeamsMeetingPolicy -Identity <policy name> -VoiceSimulationInInterpreter VoiceSimulationDisabled\n```",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[1].note; Risk assessment: Data exposure; Governance guidance: At rollout",
+      "n": 46,
+      "where": "controls[1].ui; Governance controls",
+      "type": "absence",
+      "claim": "An admin UI for the voice-simulation policy control is not documented; Learn requires PowerShell.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Interpreter agent Teams Rooms Android admin center disable voice simulation user interface AIInterpreter VoiceSimulationInInterpreter'; opened https://learn.microsoft.com/microsoftteams/interpreter-agent-teams and Teams admin release notes. No admin UI path for this setting found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].note; Governance guidance: At rollout; Governance controls",
       "type": "behaviour",
-      "claim": "VoiceSimulationInInterpreter Enabled selects simulated voice by default.",
+      "claim": "VoiceSimulationInInterpreter Enabled selects Simulate my voice as the default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "**Enabled**: Sets the default value for **Choose your voice when interpreted** to **Simulate my voice**.",
@@ -597,10 +542,21 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 48,
+      "where": "controls[1].note; Governance guidance: At rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "VoiceSimulationInInterpreter Disabled selects Automated voice as the default without prohibiting simulation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "**Disabled**: Sets the default value for **Choose your voice when interpreted** to **Automated voice**. ... All participants in an Interpreter-enabled meeting can select another automated voice or choose to have Interpreter simulate their own voice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
       "where": "controls[1].note; Governance controls",
       "type": "applicability",
-      "claim": "The voice-simulation policy applies only to simultaneous interpretation.",
+      "claim": "VoiceSimulationInInterpreter applies only to simultaneous interpretation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "The voice simulation setting and the calling policy settings below apply only to simultaneous interpretation.",
@@ -608,41 +564,85 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 50,
       "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The calling-policy AIInterpreter parameter governs supported 1:1 VoIP calls rather than room meetings.",
+      "type": "licensing",
+      "claim": "Enabling the meeting policy does not replace consecutive interpretation's licensing and Copilot Credits spending-policy prerequisites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "The **`-AIInterpreter`** parameter controls whether your users with a Microsoft Copilot license can use Interpreter during 1:1 VoIP calls in your organization.",
+      "quote": "Turning on Interpreter through this policy doesn't replace the licensing and Copilot Credits spending policy prerequisites for consecutive interpretation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The Interpreter page documents AIInterpreter on the Teams calling policy for 1:1 VoIP calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Set-CsTeamsCallingPolicy -Identity <policy name> -AIInterpreter Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The calling-policy Interpreter control is for calls rather than room meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "| Teams meetings | [CsTeamsMeetingPolicy](/en-us/powershell/module/teams/set-csteamsmeetingpolicy) |\n| 1:1 Teams VoIP calls | [CsTeamsCallingPolicy](/en-us/powershell/module/microsoftteams/set-csteamscallingpolicy) |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope: Related platforms",
+      "type": "availability",
+      "claim": "The Interpreter page lists Teams events as unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Interpreter isn't supported on the following platforms and clients:\n\n- 1:1 PSTN calls (Public Switched Telephone Network)\n- Teams events",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Related platforms",
+      "type": "availability",
+      "claim": "The Interpreter page lists 1:1 PSTN calls as unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Interpreter isn't supported on the following platforms and clients:\n\n- 1:1 PSTN calls (Public Switched Telephone Network)",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "Open questions: cloud coverage",
-      "type": "absence",
-      "claim": "The Android Interpreter release-note entry does not split its availability by cloud.",
+      "where": "Scope: Related platforms",
+      "type": "availability",
+      "claim": "The Interpreter page lists using personal peripherals with Teams Rooms as unsupported.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams Rooms Android Interpreter 2026249711 GCC GCC High DoD release notes'; read rooms-release-note, including the Android introduction and Interpreter entry. That entry gives no cloud-specific availability breakdown.",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "### Not supported\n\nInterpreter isn't supported on the following platforms and clients:\n\n- 1:1 PSTN calls (Public Switched Telephone Network)\n- Teams events\n- Microsoft Teams Rooms on Android\n- Using personal peripherals with Microsoft Teams Rooms",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "controls[1].note; Risk assessment: Data exposure; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "VoiceSimulationInInterpreter Disabled selects automated voice by default.",
+      "where": "Open questions: clouds",
+      "type": "absence",
+      "claim": "The Android Interpreter release-note entry does not split availability by cloud.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "**Disabled**: Sets the default value for **Choose your voice when interpreted** to **Automated voice**.",
+      "source": null,
+      "quote": "Searched the fetched Teams Rooms release notes for 'Interpreter' and read the complete Android 1449/1.0.96.2026249711 entry at https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note. It names no cloud-specific availability.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T01:51:56.828Z",
+    "at": "2026-12-18T17:43:20.295Z",
     "summary": {
       "links": 3,
       "unreachable": 0,
@@ -706,6 +706,12 @@
     },
     {
       "date": "2026-11-30",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

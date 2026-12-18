@@ -79,18 +79,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 51
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "6a490b33676f4cb6575a4633715100e4"
 ---
 
@@ -185,9 +187,11 @@ cost: Low. The roadmap names no licence or meter, and the only cost the sources 
 impact: Medium. The roadmap says the cards appear across Desktop, Mobile, Teams and Surface Devices, and Web, so users who ask about the seven topics will see new layouts in Copilot answers.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Security & identity; Open questions / absence: How the roadmap's reference to MSA users relates to tenant users is not explained. | Found: Users can sign in to the Microsoft Copilot app with a work or school account or a personal Microsoft account. Chats, files, permissions, available experiences, and protections remain separate based on the account used to sign in. | Fix: Replace the final clause of the Security & identity bullet with: 'Microsoft documents that users can sign in to the Copilot app with either a work or school account or a personal Microsoft account; chats, files, permissions, available experiences and protections remain separate according to the account used.' Cite https://learn.microsoft.com/copilot/manage/manage-copilot-chat#ensure-users-can-access-microsoft-copilot-chat and remove the corresponding MSA open question. Keep the roadmap's Entra and MSA scope unchanged. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat#ensure-users-can-access-microsoft-copilot-chat
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The web search policy is reached in the Microsoft 365 Apps admin center through Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Allow web search in Copilot. | Found: Under **Customization**, select **Policy Management**. On the **Policy configurations** page, select **Create**. On the **Choose the scope** page On the **Configure Settings** page, select the policies | Fix: Add the omitted page heading in controls[0].ui.path and the rendered table: 'Customization > Policy Management > Policy configurations > policy configuration > Choose the scope > Configure Settings > Allow web search in Copilot'. Keep the existing docs link for the setting; the already-cited Cloud Policy overview supplies the navigation. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the web search configuration once using applyOnce. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | mode | monitorMode | The monitor mode. The possible values are: `monitorOnly`, `applyOnce`, `unknownFutureValue`. | Fix: Keep the method and path. Replace 'Preview TCM: applyOnce, microsoft.copilot.allowwebsearch, value 0, 1 or 2' in the note and rendered table with 'Preview TCM: set mode to applyOnce; in baseline.resources, set resourceType to microsoft.copilot.allowwebsearch and properties.value to the string 0, 1 or 2'. The create reference documents mode; the already-cited https://learn.microsoft.com/graph/utcm-copilot-resources documents resourceType and properties.value. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The web search policy is reached in the Microsoft 365 Apps admin center through Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Allow web search in Copilot. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. On the Choose the scope page ... On the Configure Settings page, select the policies that you want to include in the policy configuration. | Fix: In controls[0].ui.path and the rendered table, add the omitted page heading: 'Customization > Policy Management > Policy configurations > policy configuration > Choose the scope > Configure Settings > Allow web search in Copilot'. Keep the setting's existing docs link; the already-cited Cloud Policy overview supplies the navigation. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the web search configuration once using applyOnce. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors mode | monitorMode | The monitor mode. The possible values are: monitorOnly, applyOnce, unknownFutureValue. | Fix: Keep the method and path. In the note and rendered table, replace 'Preview TCM: applyOnce, microsoft.copilot.allowwebsearch, value 0, 1 or 2' with 'Preview TCM: set mode to applyOnce; in baseline.resources, set resourceType to microsoft.copilot.allowwebsearch and properties.value to the string 0, 1 or 2'. The create reference documents mode; the already-cited https://learn.microsoft.com/graph/utcm-copilot-resources documents resourceType and properties.value. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

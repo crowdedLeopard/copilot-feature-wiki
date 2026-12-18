@@ -85,15 +85,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 70 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 65 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 64 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 62
+  claims: 64
+  confirmed: 61
   unconfirmed: 2
   contradicted: 1
   attempts: 0
@@ -199,12 +201,12 @@ cost: Low. The only cost the sources show is admin time to choose requirements a
 impact: Low. The score appears in the Teams admin center for admins who review apps and agents; the Learn page describes no change for end users.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] controls[1].note; Governance controls table and prose / behaviour: Allowing or blocking an app does not change its evaluation score. | Found: Searched: Teams evaluation score requirements recalculate every score allow block score changes. Read org-trust-standard, manage-apps and Update-M365TeamsApp; none guarantees score invariance after an availability change, and scoring eligibility depends on availability. | Fix: Delete 'does not change it' from the existing allow or block row's note in front matter and the table. Replace 'That row governs availability of the app, not the evaluation score itself.' with 'That row governs availability of the app; evaluation criteria are configured separately on Evaluation score settings.'
-- [unsupported, major] Governance guidance: After rollout / behaviour: Editing or removing a requirement recalculates every score. | Found: Searched: Teams evaluation score requirements recalculate every score allow block score changes. Read org-trust-standard and returned excerpts: they say changes alter how evaluation scores are calculated, not that every score is recalculated. | Fix: Replace the bullet with 'Review the requirement list when policy changes, because editing or removing a requirement changes how evaluation scores are calculated.'
+- [unsupported, major] controls[1].note; Governance controls table and prose / behaviour: Allowing or blocking an app does not change its evaluation score. | Found: Searched: Teams evaluation score allowing blocking app changes score recalculate every score. Read org-trust-standard, manage-apps and Update-M365TeamsApp; none states score invariance after availability changes, and eligibility depends on availability. | Fix: Delete 'does not change it' from controls[1].note and the corresponding table note. Replace 'That row governs availability of the app, not the evaluation score itself.' with 'That row governs availability of the app; evaluation criteria are configured separately on Evaluation score settings.'
+- [unsupported, major] Governance guidance: After rollout / behaviour: Editing or removing a requirement recalculates every score. | Found: Searched: Teams evaluation score allowing blocking app changes score recalculate every score. Read org-trust-standard and feature excerpts; they say requirement changes change how scores are calculated, not that every score is recalculated. | Fix: Replace the bullet with 'Review the requirement list when policy changes, because editing or removing a requirement changes how evaluation scores are calculated.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; What's changing; Governance guidance; Governance controls / admin-path: Evaluation criteria are configured at Teams admin center > Teams apps > Evaluation score settings. | Found: In the left navigation, go to Teams apps. Select Evaluation score settings. ... On the Evaluation score settings page, select Add. | Fix: For the add-requirements operation, extend the existing UI path to 'Teams apps > Evaluation score settings > Add'. The current path reaches the correct settings page but stops before its action. | Source: https://learn.microsoft.com/microsoftteams/org-trust-standard
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: Every control the governance checklist asks administrators to check is represented in the controls table. | Found: Checklist: 'checking org-wide app settings and app-centric user access as well'; the two table rows govern evaluation requirements and individual app Allow or Block, not these additional controls. | Fix: Remove 'checking org-wide app settings and app-centric user access as well' from the At rollout bullet. Retain the prerequisites in the existing allow or block row's note and the Governance controls prose; do not add rows.
+- [supported, minor] controls[0].ui; What's changing; Governance guidance; Governance controls / admin-path: The evaluation requirements control is at Teams admin center > Teams apps > Evaluation score settings. | Found: In the left navigation, go to Teams apps. ... Select Evaluation score settings. ... On the Evaluation score settings page, select Add. | Fix: For adding requirements, extend controls[0].ui.path and the corresponding table path to 'Teams apps > Evaluation score settings > Add'. The existing path reaches the correct settings page but stops before its add action. | Source: https://learn.microsoft.com/microsoftteams/org-trust-standard
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: Every control the governance checklist asks administrators to check is represented in the controls table. | Found: Checklist: 'checking org-wide app settings and app-centric user access as well'; table rows: 'Which requirements the organisation scores apps and agents against' and 'Whether an individual app or agent is allowed or blocked for the organisation'. | Fix: Remove 'checking org-wide app settings and app-centric user access as well' from the At rollout bullet. Retain the prerequisites in the existing allow or block row's note and the Governance controls prose; do not add rows.
 -->

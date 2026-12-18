@@ -87,15 +87,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -203,9 +205,9 @@ cost: Variable. Microsoft's prerequisites page says users with a Microsoft 365 C
 impact: Medium. Makers who build agents see a new knowledge option, and anyone using an agent grounded in a list gets answers drawn from it; admins see no new setting.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; summary; Cost and licensing; Scope; rationale: cost / licensing: The licensing model is mixed: SharePoint knowledge is available with a Microsoft 365 Copilot licence or tenant usage-based billing. | Found: Custom knowledge: SharePoint data | ❌ | ✅ | ✅ | Fix: Add to Cost and licensing: 'The prerequisites page supports licence or usage-based access, but https://learn.microsoft.com/plugins/knowledge-sources#sharepoint-and-onedrive separately says SharePoint and OneDrive knowledge sources require the signed-in user to have an active Microsoft 365 Copilot licence and requests fail without one.' Cite that page as a conflicting Microsoft statement; retain the model supported by the cited prerequisites page. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites
-- [supported, minor] Why it matters / behaviour: Microsoft documents that admins cannot disable Agent Builder creation separately while keeping agents enabled. | Found: Creating agents in Agent Builder is a core Copilot capability when agents are enabled. Admins can't disable agent creation in Agent Builder separately while keeping agents enabled. | Fix: Replace 'Microsoft's Agent Builder page states' in Why it matters with 'Microsoft's Share and manage agents built in Agent Builder page states'; the cited sharing page, not the knowledge page, contains this restriction. | Source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
+- [supported, minor] Why it matters / behaviour: Microsoft documents that admins cannot disable Agent Builder creation separately while keeping agents enabled. | Found: Creating agents in Agent Builder is a core Copilot capability when agents are enabled. Admins can't disable agent creation in Agent Builder separately while keeping agents enabled. | Fix: In Why it matters, replace "Microsoft's Agent Builder page states" with "Microsoft's Share and manage agents built in Agent Builder page states"; that cited sharing page contains the restriction. | Source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
+- [supported, minor] front matter: licensing; summary; Cost and licensing; Scope; rationale: cost / licensing: The licensing model is mixed: the prerequisites page permits SharePoint knowledge with a Microsoft 365 Copilot licence or tenant usage-based billing. | Found: | Custom knowledge: SharePoint data | ❌ | ✅ | ✅ | | Fix: Add to Cost and licensing: "The prerequisites page supports licence or usage-based access, but Microsoft's Add knowledge sources to your declarative agent page separately says SharePoint and OneDrive knowledge sources require the signed-in user to have an active Microsoft 365 Copilot licence and requests fail without one." Cite https://learn.microsoft.com/plugins/knowledge-sources#sharepoint-and-onedrive as conflicting Microsoft guidance; retain the mixed model supported by the prerequisites page. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites
 -->

@@ -86,18 +86,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 43 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-30"
+  status: "held"
+  date: "2026-12-18"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 43
+  confirmed: 42
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "b6ea658bd1bbb150853434aecbe2fa32"
 ---
 
@@ -191,4 +193,10 @@ The two Events policies rows are the blunt controls that exist. They decide whet
 risk: Low. The layouts change what attendees see on screen when content is shared; the roadmap describes no new data access, and only organisers and presenters with production tools see the options.
 cost: None. The Teams events licensing overview lists Manage what attendees see among the Advanced event features that Enterprise licences provide, and lists no separate price or meter for it.
 impact: Medium. Event organisers and presenters with production tools notice it, because it changes the layout choices in Manage what attendees see; attendees see only the resulting layout.
+-->
+
+<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] licensing.notes; Cost and licensing; Governance guidance: Before rollout; rationale: cost / licensing: Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7 provide the advanced event capabilities described, with licence possession the only qualification given. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: Keep the Enterprise licence list, but append this qualification wherever those licences are presented as providing access, including licensing.notes, Cost and licensing, the first Before rollout bullet and the cost rationale: 'The Microsoft Teams Events service plan must be enabled to use advanced event features.' The prerequisite is stated at https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 -->

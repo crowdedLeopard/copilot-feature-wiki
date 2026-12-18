@@ -76,17 +76,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 41
+  claims: 44
+  confirmed: 43
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "c2ec4d8fa179af24a8c0b9b06cc5e528"
 ---
@@ -184,11 +186,12 @@ cost: Low. The only cost the sources show is admin time and user communication; 
 impact: High. The default changes for every user who has never set the preference, across meetings, calls, events and Microsoft Teams Rooms devices.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; summary; What's changing; Governance guidance; rationale: impact / record: Microsoft is changing the live captions profanity filter default from On to Off. | Found: We are updating the default profanity filter setting for live captions from On to Off | Fix: Keep the roadmap statement. Add: 'The Microsoft Support captions article still says "Obscenities are obscured by asterisks", which differs from the roadmap and June 2026 release notes.' Cite https://support.microsoft.com/en-us/office/use-live-captions-in-microsoft-teams-meetings-4be2d304-f675-4b57-8347-cbd000a21260.
+- [supported, minor] title; summary; What's changing; Governance guidance; rationale: impact / record: Microsoft is changing the live captions profanity filter default from On to Off. | Found: We are updating the default profanity filter setting for live captions from On to Off | Fix: Keep the attributed roadmap statement. Add: 'The Microsoft Support captions article still says "Obscenities are obscured by asterisks", which differs from the roadmap and June 2026 release notes.' Cite https://support.microsoft.com/en-us/office/use-live-captions-in-microsoft-teams-meetings-4be2d304-f675-4b57-8347-cbd000a21260.
 - [supported, minor] front matter: platforms; What's changing; Scope / record: The roadmap lists Android, Desktop, iOS, Mac, Teams and Surface Devices, and Web. | Found: "platforms": ["Android", "Desktop", "iOS", "Mac", "Teams and Surface Devices", "Web"] | Fix: Keep the attributed roadmap scope. Add in Scope: 'The Microsoft Support captions article separately says captions are not yet available in government clouds on the Teams mobile app; this differs from the roadmap scope.' Cite https://support.microsoft.com/en-us/office/use-live-captions-in-microsoft-teams-meetings-4be2d304-f675-4b57-8347-cbd000a21260.
-- [supported, minor] Why it matters; Open questions / absence: The pages read give no explicit settings menu path for the user's captions profanity preference. | Found: Searched: live captions profanity settings admin; captions profanity settings filter. Read meeting/call captions, Support captions, Rooms/Copilot overview and release notes; general caption settings are documented, but no explicit profanity-preference route was found. | Fix: Replace 'Which settings menu holds the preference, and whether an admin can set it centrally, is not documented in the pages read, so confirm both before telling users where to click.' with 'The pages read give no explicit menu path for the user profanity preference or usable admin setting for the captions profanity filter; release notes disagree about administrator control, so confirm both before telling users where to click.'
-- [supported, minor] Governance controls / behaviour: The November 04, 2026 Teams admin release note says a meeting policy controls profanity masking in live transcription and saved meeting transcripts. | Found: Teams admins can use a meeting policy to control whether profane words are masked in live transcription and saved meeting transcripts. | Fix: Keep the attributed release-note statement. Add: 'The Set-CsTeamsMeetingPolicy reference, however, still says of FilterProfanityInTranscript: "This feature has not been fully released yet, so the setting will have no effect."' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps. | Source: https://learn.microsoft.com/officeupdates/teams-admin
+- [supported, minor] Why it matters; Open questions / absence: Whether an admin can set the captions profanity preference centrally is not documented in the pages read. | Found: Searched: Teams live captions profanity filter preference settings admin policy PowerShell. Read Rooms release notes, meeting/call captions, Teams admin notes and Set-CsTeamsMeetingPolicy: no usable captions-filter path or call; release notes disagree about admin control. | Fix: Replace the final sentence of Why it matters with: 'The pages read give no explicit menu path for the user profanity preference or usable admin setting for the captions profanity filter; release notes disagree about administrator control, so confirm both before telling users where to click.'
+- [supported, minor] Governance controls / behaviour: The November 04, 2026 Teams admin release note says a meeting policy controls profanity masking in live transcription and saved meeting transcripts. | Found: ## November 04, 2026 Teams admins can use a meeting policy to control whether profane words are masked in live transcription and saved meeting transcripts. | Fix: Keep the attributed release-note statement. Add: 'The Set-CsTeamsMeetingPolicy reference, however, still says of FilterProfanityInTranscript: "This feature has not been fully released yet, so the setting will have no effect."' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps. | Source: https://learn.microsoft.com/officeupdates/teams-admin
+- [contradicted, minor] front matter: action / consistency: The prepare action rating fits the briefing's verified facts and the assessment scale. | Found: action: "prepare"; risk: "medium"; status: "launched". Why it matters: "This is a default change that arrives without any admin action". After rollout asks readers to decide whether to disable captions for groups with strict conduct requirements. | Fix: Set action to 'act-now': the change is launched, reaches users automatically, is rated medium risk, and the briefing identifies a current policy decision. The scale reserves prepare for remaining lead time or a low-risk, low-cost communication change.
 -->

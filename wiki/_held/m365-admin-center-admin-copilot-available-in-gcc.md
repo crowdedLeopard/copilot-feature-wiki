@@ -95,18 +95,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 63 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-14"
+  status: "held"
+  date: "2026-12-18"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 63
+  confirmed: 62
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "d3784d0e575dd64c4c696651e1934e44"
 ---
 
@@ -202,4 +204,10 @@ The catalog package blocking API is documented in preview. Microsoft Learn docum
 risk: Low. It is an assistant for administrators; Learn's page for the commercial Admin agent says it works within the signed-in admin's role and asks for confirmation before changes. GCC behaviour is not yet described.
 cost: Medium. The roadmap requires the tenant to hold at least one Microsoft 365 Copilot add-on licence. The Admin agent documentation says admins need no additional licence, but does not separately describe GCC. Role review and communication add admin time.
 impact: Low. Only administrators who open the admin center would notice the Copilot button; end users are not affected.
+-->
+
+<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].api; Governance controls table; Governance controls final paragraph / absence: Microsoft documents no API for the Microsoft Copilot in admin centers access setting. | Found: microsoft.copilot.allowinadmincenters | Control Admin Copilot availability in Microsoft 365 Admin Center | Fix: Replace controls[0].api null with kind graph, call 'PATCH /beta/copilot/admin/policySettings/microsoft.copilot.allowinadmincenters', and docs https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update. Add to its note: 'Preview; tenant-level policies only. The request body sets value. Requires delegated CopilotPolicySettings.ReadWrite. The API reference lists the Global service as supported and US Government L4 and L5 as unsupported.' Replace the dated no-API sentence with 'Microsoft documents a preview Graph API for this setting using the microsoft.copilot.allowinadmincenters identifier.' Cite both that method reference and https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting. Update the rendered table consistently. Do not invent a numeric value mapping: the references say the value format is setting-specific. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting
 -->

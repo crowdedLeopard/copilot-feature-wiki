@@ -87,15 +87,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-18"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -201,9 +203,9 @@ cost: Low. The only cost the sources show is admin time to review the policy; no
 impact: High. Behaviour changes by default for people signed in to Edge with a work account, but only for pop-ups that Microsoft 365 sites open to Microsoft sign-in endpoints.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: final paragraph, Microsoft Graph operation / command: Graph beta provides PATCH /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings/{deviceManagementConfigurationSettingId} to update an Intune configuration setting. | Found: PATCH /deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings/{deviceManagementConfigurationSettingId} settingInstance | Setting Instance | Fix: After the Graph operation sentence, add: 'The request body carries the setting in settingInstance.' | Source: https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-update?view=graph-rest-beta
-- [supported, minor] What's changing: final paragraph; Scope: Rollout; Open questions: roadmap status / availability: Learn documents version 148 support despite the roadmap's In development status and November CY2026 target. | Found: ## Version 148.0.3967.54: May 07, 2026 (Stable) Allow M365 authentication popups in work profiles This is a controlled feature rollout. If you don't see this feature, check back as we continue our rollout. | Fix: Replace the documentation-ahead sentence with: 'The policy page documents version 148 support, and Edge Stable release notes for version 148.0.3967.54 (May 07, 2026) list this feature as a controlled feature rollout. These differ from the roadmap's In development status and November CY2026 target, which remains a plan rather than a confirmed release date.' Cite https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel
+- [supported, minor] What's changing: final paragraph; Scope: Rollout; Open questions: roadmap status / availability: Published version 148 policy documentation is ahead of the roadmap's In development status and November CY2026 target. | Found: ## Version 148.0.3967.54: May 07, 2026 (Stable) Allow M365 authentication popups in work profiles This is a controlled feature rollout. If you don't see this feature, check back as we continue our rollout. | Fix: Replace the documentation-ahead sentence with: 'The policy page documents version 148 support, and Edge Stable release notes for version 148.0.3967.54 (May 07, 2026) list this feature as a controlled feature rollout. These differ from the roadmap's In development status and November CY2026 target, which remains a plan rather than a confirmed release date.' Cite https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel and add it to sources. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel
+- [supported, minor] Governance controls: final paragraph, Microsoft Graph operation / command: Microsoft Graph beta supports PATCH /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings/{deviceManagementConfigurationSettingId} to update an Intune configuration setting. | Found: Microsoft supports Intune /beta APIs PATCH /deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings/{deviceManagementConfigurationSettingId} settingInstance | Setting Instance | Fix: After the Graph operation sentence, add: 'The request body carries the setting in settingInstance.' | Source: https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-update?view=graph-rest-beta
 -->

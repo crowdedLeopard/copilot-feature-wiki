@@ -105,15 +105,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 79
+  claims: 84
+  confirmed: 82
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -229,10 +231,10 @@ cost: Variable. Cowork consumes Copilot Credits, including for skill calls; lega
 impact: Medium. Legal teams are the intended users, but the Word plugin is enabled for all Microsoft 365 Copilot commercial subscribers in Word desktop, so any licensed user can meet it.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope: Clouds and platforms / record: A separate roadmap item covers the GCC Word legal plugin. | Found: Item 571885: "title": "Word: legal plugin", "clouds": ["GCC"], "platforms": ["Desktop"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=571885 to sources for the separate GCC roadmap claim.
+- [supported, minor] What's changing; Scope: Clouds and platforms / record: A separate roadmap item covers the GCC Word legal plugin. | Found: "id": 571885, "title": "Word: legal plugin"; "clouds": ["GCC"]; "platforms": ["Desktop"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=571885 to sources for the separate GCC roadmap claim; its local roadmap record confirms it. | Source: https://www.microsoft.com/microsoft-365/roadmap?id=571885
 - [contradicted, minor] Governance guidance: At rollout, deployment bullet; Governance controls / consistency: The checklist's deployment instruction is represented by a controls-table row. | Found: Tell legal-team users to add the legal plugin in Cowork, or deploy it to them from the same page. The table covers Word availability, Cowork blocking and Cowork visibility, not deployment. | Fix: Remove ', or deploy it to them from the same page' from the At rollout checklist bullet.
-- [contradicted, minor] Governance guidance: Before rollout, licence bullet; Governance controls / consistency: The checklist's licence-assignment check is represented by a controls-table row. | Found: Confirm which legal-team users hold Microsoft 365 Copilot licences, as MC1509799 asks and Learn requires for Cowork plugins. The table contains no licence-assignment control. | Fix: Remove the Before rollout bullet 'Confirm which legal-team users hold Microsoft 365 Copilot licences, as MC1509799 asks and Learn requires for Cowork plugins.' Retain the licence requirement in Cost and licensing.
+- [contradicted, minor] Governance guidance: Before rollout, licence bullet; Governance controls / consistency: The checklist's license-assignment check is represented by a controls-table row. | Found: Confirm which legal-team users hold Microsoft 365 Copilot licences, as MC1509799 asks and Learn requires for Cowork plugins. The table contains no license-assignment control. | Fix: Remove the Before rollout bullet 'Confirm which legal-team users hold Microsoft 365 Copilot licences, as MC1509799 asks and Learn requires for Cowork plugins.' Retain the license requirement in Cost and licensing.
 -->
