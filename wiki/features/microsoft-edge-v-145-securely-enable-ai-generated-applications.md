@@ -65,10 +65,12 @@ changes:
     note: "Corrected Why it matters: it no longer calls EdgeSafeHostingExtensionEnabled the only documented way to stop the automatic install, only that the policy controlled it."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-13"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"

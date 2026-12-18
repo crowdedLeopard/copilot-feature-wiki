@@ -107,15 +107,17 @@ changes:
     note: "Corrected: the summary no longer says nothing else needs configuring, the impact rationale matches the unstated default, the custom role path now reaches the assignment step, and the checklist no longer tells admins to grant an app permission."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 79
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -211,8 +213,8 @@ cost: Low. Advanced hunting comes with the Defender licences on Microsoft's prer
 impact: Low. Only compliance and security administrators who report on Endpoint DLP device health notice the change; no source reviewed states that existing user or device behaviour changes.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance guidance: Before rollout / admin-path: Per-device configuration and policy sync status is reached through Microsoft Purview portal > Settings > Device onboarding > Devices. | Found: Sign in to the Microsoft Purview portal > Settings (gear icon in the upper right corner) > Device onboarding > Devices. Select a device to open the details pane for more information on the configuration status. | Fix: Extend controls[1].ui.path to 'Settings > Device onboarding > Devices > device'. The cited page opens an individual device's details pane for its configuration and policy sync status: https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync. | Source: https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync
+- [supported, minor] controls[1].ui; Governance controls; Governance guidance: Before rollout / admin-path: Per-device configuration and policy sync status is reached through Microsoft Purview portal > Settings > Device onboarding > Devices. | Found: Sign in to the Microsoft Purview portal > Settings (gear icon in the upper right corner) > Device onboarding > Devices. Select a device to open the details pane for more information on the configuration status. | Fix: Extend controls[1].ui.path and the corresponding rendered control path to 'Settings > Device onboarding > Devices > device'. The cited page opens the individual device's details pane for its configuration and policy sync status. Leave the checklist's route to the device list unchanged. | Source: https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync
 -->

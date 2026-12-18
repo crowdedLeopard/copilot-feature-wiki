@@ -104,15 +104,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-18"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 86
+  claims: 89
+  confirmed: 89
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -212,8 +214,8 @@ cost: Variable. Desktop flow runs in pay-as-you-go environments are metered per 
 impact: Medium. Makers and operators who run desktop flows on machines notice it; the roadmap names no change for other users.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The cloud-trigger page describes an unattended add-on for unattended desktop runs. | Found: or an unattended add-on (for unattended runs). The user who needs to have the appropriate license is the creator of the connection. | Fix: After the cloud-trigger licensing paragraph, add: 'The licensing overview additionally states that, when the invoking cloud flow operates under a Process licence, the user whose desktop flow connection is used needs Power Automate Premium or another user licence with desktop flows entitlement.' This additional requirement is documented at https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types under Power Automate Process and is not explained by the older trigger-page wording. | Source: https://learn.microsoft.com/power-automate/desktop-flows/trigger-desktop-flows
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The cloud-trigger page describes an unattended add-on for unattended desktop runs. | Found: or an unattended add-on (for unattended runs). The user who needs to have the appropriate license is the creator of the connection. | Fix: After the cloud-trigger licensing paragraph, add: 'The licensing overview also states that, for attended or unattended desktop runs invoked by a cloud flow operating under a Process licence, the user whose desktop flow connection is used needs Power Automate Premium or another user licence with desktop flows entitlement.' The additional requirement is in the Power Automate Process entitlement at https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types; the older trigger page omits it. | Source: https://learn.microsoft.com/power-automate/desktop-flows/trigger-desktop-flows
 -->

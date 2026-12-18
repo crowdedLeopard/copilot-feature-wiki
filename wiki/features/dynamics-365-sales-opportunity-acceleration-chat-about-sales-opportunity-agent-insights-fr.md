@@ -99,15 +99,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-18"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 85
+  claims: 77
+  confirmed: 76
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -204,8 +206,9 @@ cost: Low. Sales agent needs the licences Learn lists, and Sales Opportunity Age
 impact: Medium. Sellers who use Sales agent in Microsoft 365 Copilot notice it; admins are affected only through access settings, licensing and agent capacity.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance controls: feature-specific switch absence / consistency: The prose reports a missing feature-specific switch, but the controls table does not represent that absence as the standard requires. | Found: Learn documents no switch specific to opportunity research in chat ... Table rows: Which users and apps can use Sales agent; Whether Sales Chat is available in a CRM environment. | Fix: Remove the sentence 'Learn documents no switch specific to opportunity research in chat, so these existing Sales agent settings are what an admin has today.' Retain the narrower question in Open questions; do not add a control row.
+- [supported, minor] What's changing; Risk assessment: Data exposure / behaviour: Sales Opportunity Agent draws on meetings. | Found: The sections you see depend on administrator configuration and available data. The agent can use CRM data, email, synchronized meeting activities, and web research. | Fix: In What's changing and Risk assessment, replace 'CRM, emails, meetings and web research' with 'available CRM data, emails, synchronized meeting activities and web research'. Replace 'email- and meeting-derived content' with 'email- and synchronized-meeting-activity-derived content'. The current overview narrows the meeting source without changing the controls this briefing gives. | Source: https://learn.microsoft.com/dynamics365/sales/sales-opportunity-agent
+- [contradicted, minor] Governance controls: feature-specific switch absence / consistency: The prose states that a feature-specific switch is undocumented, but the table does not represent that absence as required by the governance-controls standard. | Found: Learn documents no switch specific to opportunity research in chat ... Table: Which users and apps can use Sales agent; Whether Sales Chat is available in a CRM environment. | Fix: Remove 'Learn documents no switch specific to opportunity research in chat, so these existing Sales agent settings are what an admin has today.' Retain the feature-specific switch question in Open questions; do not add a control row.
 -->

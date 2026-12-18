@@ -97,15 +97,17 @@ changes:
     note: "Correction: removed the statements that Learn names no column for a policy's enforcement level or strictness, and dropped governance checklist steps that had no matching control row."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-04"
+  date: "2026-12-18"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
   contradicted: 0
   attempts: 0

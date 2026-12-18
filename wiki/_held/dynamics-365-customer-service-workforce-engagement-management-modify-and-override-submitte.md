@@ -95,18 +95,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-11"
+  status: "held"
+  date: "2026-12-18"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 57
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "229e9eb0e201c4ffc2f3135497ae66b5"
 ---
 
@@ -198,4 +200,10 @@ The Regenerate evaluation summary setting is documented as controlling whether e
 risk: Medium. Anyone with the Quality Admin or Quality Manager role, or the override privilege, can rewrite a recorded score, so role assignment is the control that matters.
 cost: Variable. Quality evaluation needs Copilot credits set up and Dynamics 365 agents bill by consumption; Learn publishes no rate specific to editing a submitted evaluation.
 impact: Low. Supervisors and quality administrators use the Edit action; edited scores can change what reports show.
+-->
+
+<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Scope / role: Quality evaluation itself needs the Quality Manager, Quality Evaluator and Quality Administrator roles assigned. | Found: Assign the Quality Administrator, Quality Manager, or Quality Evaluator role. | Fix: In Scope, replace 'Quality evaluation itself needs the Quality Manager, Quality Evaluator and Quality Administrator roles assigned' with 'Quality evaluation itself requires the Quality Administrator, Quality Manager or Quality Evaluator role'. Microsoft lists alternative roles, not a requirement to assign all three: https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent#prerequisites. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent
 -->

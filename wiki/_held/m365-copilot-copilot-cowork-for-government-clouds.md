@@ -121,18 +121,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 77 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-16"
+  status: "held"
+  date: "2026-12-18"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 83
+  claims: 77
+  confirmed: 75
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "1f5e1edd323323a81d8c73bfc6754c8a"
 ---
 
@@ -233,4 +235,13 @@ The web search automation is the preview Tenant Configuration Management (TCM) A
 risk: Medium. Cowork acts on mail, calendar, Teams and files, and Microsoft's GCC page says every action needs explicit approval, with Always allow as a user option. Purview features are not yet supported in GCC.
 cost: Variable. Cowork needs a Microsoft 365 GCC Copilot licence and is billed on usage, so Copilot Credits consumption is the meter. The GCC page gives no Cowork credit rate.
 impact: Low. Microsoft's GCC page has admins turn Cowork on by adding users to a spending policy, so the people who notice are the groups an admin chooses.
+-->
+
+<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: GCC differences / behaviour: The GCC page lists GPT-6.1 models. | Found: Models | GPT 6.2 Sol hosted in Azure Government. Image Gen 2.6 available. Anthropic models aren't available. | Fix: Replace 'GPT-6.1 models hosted in Azure Government' with 'GPT 6.2 Sol hosted in Azure Government', as stated at https://learn.microsoft.com/copilot/cowork/cowork-government. | Source: https://learn.microsoft.com/copilot/cowork/cowork-government
+- [contradicted, blocker] What's changing: device access; Scope: Clouds and platforms / availability: The GCC page lists device access as Web. | Found: Device Access | Copilot Cowork is available on the Web and mobile. | Fix: In What's changing, replace 'device access is listed as web' with 'device access is listed as Web and mobile'. In Scope, replace 'lists Web' with 'lists Web and mobile'. Keep the separate attribution of mobile progress checks and approvals to the overview. Source: https://learn.microsoft.com/copilot/cowork/cowork-government. | Source: https://learn.microsoft.com/copilot/cowork/cowork-government
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].note; Governance controls: row 3; Governance guidance / default: GCC local browsing is governed by the default-off Local Browsing Allowed policy. | Found: In GCC, local browsing is governed by the default-off Local Browsing Allowed policy. ... The web address and admin click path below describe the worldwide experience. | Fix: Retain the sourced policy statement but add: 'Microsoft's GCC article now says local browser use works the same in GCC as worldwide, while the local-browser article still describes a default-off Local Browsing Allowed policy and labels its admin path worldwide-only; confirm the government configuration before enabling it.' Cite https://learn.microsoft.com/copilot/cowork/cowork-government and https://learn.microsoft.com/copilot/cowork/cowork-local-browser. | Source: https://learn.microsoft.com/copilot/cowork/cowork-local-browser
 -->

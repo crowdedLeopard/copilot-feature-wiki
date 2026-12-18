@@ -47,7 +47,7 @@ controls:
       kind: "powershell"
       call: "Set-CsPhoneNumberAssignment -Identity <user> -TelephoneNumber <number> -NumberType <type> -AssignmentCategory Alternate"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberassignment"
-    note: "Teams Administrator, Teams Communications Administrator or Teams Telephony Administrator. The user needs a primary line first. Teams PowerShell module 7.6.0 or later."
+    note: "Teams Administrator, Teams Communications Administrator or Teams Telephony Administrator. The user needs a primary line first. Teams PowerShell module 7.9.0 or later for the parameter names shown here."
   - governs: "Policies applied to an individual alternate number"
     scope: "other"
     ui:
@@ -72,7 +72,7 @@ controls:
     note: "The Assigned as column and its Alternate filter show alternate numbers. For Operator Connect numbers, the ability to set or change the emergency location depends on the operator; contact the operator for details."
 confidence: "high"
 created: "2026-11-24"
-updated: "2026-11-25"
+updated: "2026-12-18"
 roadmapModified: "2026-04-27T23:15:13"
 changes:
   - date: "2026-11-24"
@@ -91,19 +91,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 87 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-18"
+    note: "Corrected the Teams PowerShell module version: alternate-line assignment arrived in 7.6.0, but the -TelephoneNumber and -NumberType names shown here need 7.9.0 or later (or 7.8.1-preview)."
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
+version: 4
 verification:
-  status: "held"
-  date: "2026-12-17"
-  version: 3
+  status: "verified"
+  date: "2026-12-18"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 86
+  claims: 95
+  confirmed: 95
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "23148ca1fe0d7e693c9221cdf8b2c493"
+  contradicted: 0
+  attempts: 0
+  hash: "aebd2abfe420d417581b236b0682cb30"
 ---
 
 ## What's changing
@@ -162,7 +166,7 @@ The indirect cost is admin time: assigning each number, setting its emergency lo
 
 **Cloud and platforms.** The roadmap lists Worldwide (Standard Multi-Tenant) and the platforms Desktop, Mac and Web. Learn says Teams for Windows, Mac and web fully support multi-line calling and that Teams mobile support for outbound alternate-line use is coming soon. Learn says multi-line is not supported for users in India.
 
-**Prerequisites.** Teams PowerShell module 7.6.0 or later to use the updated Set-CsPhoneNumberAssignment cmdlet for alternate lines.
+**Prerequisites.** Alternate-line assignment was introduced in Teams PowerShell module 7.6.0; the -TelephoneNumber and -NumberType names shown here require version 7.9.0 or later (or 7.8.1-preview).
 
 **Rollout.** MC1253752 planned Targeted Release from early April 2026, with expected completion by late April 2026, and General Availability (Worldwide) from late April 2026, with expected completion by mid-May 2026. The feature stays off for a user until an admin assigns an alternate number.
 
@@ -171,7 +175,7 @@ The indirect cost is admin time: assigning each number, setting its emergency lo
 ### Before rollout
 
 - Decide which users need several business numbers and who approves requests, then confirm each has a primary line and a Teams Phone licence.
-- Check that the Teams PowerShell module is version 7.6.0 or later wherever scripts assign alternate lines.
+- Check that the Teams PowerShell module is version 7.9.0 or later wherever scripts use the parameter names shown here.
 - List the number-level policies each alternate number needs (tenant dial plan, emergency policies, caller ID, voice routing) because they do not fall back to the user's policies.
 - Exclude users located in India and plan other cases that Learn lists as unsupported: call queues, auto attendants and per-line delegation.
 
@@ -195,7 +199,7 @@ The indirect cost is admin time: assigning each number, setting its emergency lo
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether a user has alternate phone numbers, and which</strong><br><small>User</small><br><small class="controls__note">Teams Administrator, Teams Communications Administrator or Teams Telephony Administrator. The user needs a primary line first. Teams PowerShell module 7.6.0 or later.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › Manage users › user › Account tab › Assigned phone number › Assign alternate phone number <a href="https://learn.microsoft.com/microsoftteams/multi-line" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsPhoneNumberAssignment -Identity &lt;user&gt; -TelephoneNumber &lt;number&gt; -NumberType &lt;type&gt; -AssignmentCategory Alternate</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberassignment" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a user has alternate phone numbers, and which</strong><br><small>User</small><br><small class="controls__note">Teams Administrator, Teams Communications Administrator or Teams Telephony Administrator. The user needs a primary line first. Teams PowerShell module 7.9.0 or later for the parameter names shown here.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › Manage users › user › Account tab › Assigned phone number › Assign alternate phone number <a href="https://learn.microsoft.com/microsoftteams/multi-line" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsPhoneNumberAssignment -Identity &lt;user&gt; -TelephoneNumber &lt;number&gt; -NumberType &lt;type&gt; -AssignmentCategory Alternate</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberassignment" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Policies applied to an individual alternate number</strong><br><small class="controls__note">Number-level policies do not fall back to the user's policies. Dial Out Restriction and Shared Call Routing Policy are PowerShell only. Assign policy appears when none are assigned; otherwise Edit policy opens the Edit policies panel.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › Manage users › user › Account tab › Assigned phone number › alternate number › Policies › Assign policy › Assign policies <a href="https://learn.microsoft.com/microsoftteams/multi-line" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsPhoneNumberPolicyAssignment -TelephoneNumber &lt;number&gt; -PolicyType &lt;policy type&gt; -PolicyName &lt;policy name&gt;</code> <a href="https://learn.microsoft.com/microsoftteams/multi-line" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Emergency locations assigned to alternate numbers</strong><br><small class="controls__note">The Assigned as column and its Alternate filter show alternate numbers. For Operator Connect numbers, the ability to set or change the emergency location depends on the operator; contact the operator for details.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Phone Numbers › phone number › Edit › Assign/unassign › Emergency location <a href="https://learn.microsoft.com/microsoftteams/multi-line" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsPhoneNumberAssignment -TelephoneNumber &lt;number&gt; -LocationId &lt;location id&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberassignment" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -218,10 +222,4 @@ The multi-line page uses -PhoneNumber and -PhoneNumberType, which the cmdlet ref
 risk: Medium. Alternate lines add numbers that need their own emergency location, and several policies must be set per number because they do not fall back to the user's policies.
 cost: Low. Learn says alternate lines have the same licensing requirements as the user's primary number, so the visible cost is admin time; forwarding calls may add cost depending on licensing.
 impact: Low. Only users an admin gives extra numbers notice it; Microsoft's notice says the feature is off by default and the admin must configure it.
--->
-
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; Scope: Prerequisites; Governance guidance: Before rollout / consistency: The stated minimum module version, 7.6.0, suffices for the commands printed with -TelephoneNumber and -NumberType. | Found: Page: "Teams PowerShell module 7.6.0 or later." Reference: "Version 7.9.0 (and 7.8.1-preview) introduced the newer names and kept the earlier names as aliases." | Fix: In controls[0].note replace 'Teams PowerShell module 7.6.0 or later.' with 'Teams PowerShell module 7.9.0 or later for the parameter names shown here.' Replace Scope's Prerequisites sentence with 'Alternate-line assignment was introduced in Teams PowerShell module 7.6.0; the -TelephoneNumber and -NumberType names shown here require version 7.9.0 or later (or 7.8.1-preview).' Replace the Before rollout module-version bullet with 'Check that the Teams PowerShell module is version 7.9.0 or later wherever scripts use the parameter names shown here.' The cited cmdlet reference documents this distinction at https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberassignment. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberassignment
 -->

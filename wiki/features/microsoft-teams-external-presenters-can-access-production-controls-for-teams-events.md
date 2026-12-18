@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "Production controls are included in Advanced event features, with event capabilities determined by the organiser licence; enterprise licences listed are Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7. Microsoft has not published a licence requirement specific to the external presenter holding production control."
+  notes: "Production controls are included in Advanced event features, with event capabilities determined by the organiser licence; enterprise licences listed are Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7. To use advanced event features, the Microsoft Teams Events service plan must be enabled. No licence specific to the external presenter holding production control is published."
 audiences: ["m365-admin","security","service-owner","change-adoption"]
 tags: ["teams","teams-events","guest-access","cross-tenant","admin-controls","gcc","gcc-high","dod"]
 sources:
@@ -50,7 +50,7 @@ sources:
     url: "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison"
     kind: "learn"
 videos: []
-related: ["microsoft-teams-external-presenter-support-for-event-group-chat","meeting-policy","microsoft-teams-teams-events-attendance-and-engagement-report-policy"]
+related: ["microsoft-teams-external-presenter-support-for-event-group-chat","meeting-policy"]
 controls:
   - governs: "Who has control of production tools in an event (organiser setting)"
     scope: "other"
@@ -84,7 +84,7 @@ controls:
     note: "Existing control; turning it Off after scheduling stops users running or starting the event. It does not target external presenters or production control."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-25"
+updated: "2026-12-18"
 roadmapModified: "2026-08-05T22:47:32"
 changes:
   - date: "2026-11-18"
@@ -105,19 +105,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-18"
+    note: "Added the licensing overview's requirement that the Microsoft Teams Events service plan be enabled to use advanced event features, which include production controls."
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
-  date: "2026-12-17"
-  version: 3
+  status: "verified-with-gaps"
+  date: "2026-12-18"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 68
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "f15f3f114e4096f03e6c26d97453c163"
+  contradicted: 0
+  attempts: 0
+  hash: "9838f5ad5c8b6d0c87623272f37b603d"
 ---
 
 ## What's changing
@@ -156,7 +160,7 @@ The decision sits with each organiser. The Teams events planning page lists "Who
 
 Microsoft has not published a licence requirement or price specific to external presenters holding production control (Not yet published). The roadmap record and MC1443517 name no licence and no meter.
 
-The Teams events licensing overview groups licences into Foundational and Advanced event features. It says Advanced event features include "production controls", and that to access the full set of Teams events features users must have a licence from the Advanced category. It lists Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7 for Enterprise. Event capabilities depend on the organiser's licence; production controls are Advanced event features. Microsoft has not published a licence requirement specific to the external presenter holding production control.
+The Teams events licensing overview groups licences into Foundational and Advanced event features. It says Advanced event features include "production controls", and that to access the full set of Teams events features users must have a licence from the Advanced category. It lists Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7 for Enterprise. To use advanced event features, the Microsoft Teams Events service plan must be enabled. Event capabilities depend on the organiser's licence; production controls are Advanced event features. Microsoft has not published a licence requirement specific to the external presenter holding production control.
 
 The indirect cost is admin and organiser time: briefing organisers, agreeing which vendors may be trusted and updating training. No meter is documented for this feature at the time of writing (November 2026).
 
@@ -216,10 +220,8 @@ cost: Low. The only cost the sources show is admin and organiser time; licensing
 impact: Low. Only organisers who work with external producers and the presenters they pick notice it, and Microsoft's notice says existing events and configurations are not changed automatically.
 -->
 
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: The briefing presents the Advanced-category organiser licence requirement without the service-plan qualification for using production controls. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: Keep licensing.model as included and keep the existing licence list. Add to licensing.notes and the Advanced event features paragraph in Cost and licensing: 'To use advanced event features, the Microsoft Teams Events service plan must be enabled.' The cited https://learn.microsoft.com/microsoftteams/events-licensing now explicitly requires this. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls table / command: Set-CsTeamsEventsPolicy -Identity <policy name> -ExternalPresenterJoinVerification EOTP requires external presenter verification. | Found: To require external presenters to verify their identity before joining events created by organizers with this policy ... Set-CsTeamsEventsPolicy -Identity <policy name> -ExternalPresenterJoinVerification EOTP | Fix: Keep the call. Add to controls[1].note and the matching table note: 'The join-verification guide documents this parameter, but the cmdlet reference currently omits it and describes the events policy as still in preview.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps for that sentence. | Source: https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification
+- [supported, minor] controls[1].note; Risk assessment: Security & identity; Open questions / applicability: Join verification is documented as a general external-presenter control, while the briefing leaves its production-control applicability unconfirmed. | Found: When organizers with this policy create events, external presenters must verify their identity before joining by signing in to their personal Microsoft account or their work or school account, or by entering a one-time email passcode. | Fix: Replace 'Microsoft has not confirmed it covers production control' in controls[1].note with 'When set to EOTP, external presenters joining events created by organisers with this policy must verify their identity by signing in or entering a one-time email passcode.' Retain the separate statement that the default is No verification needed. Source: https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification. | Source: https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification
 -->

@@ -110,15 +110,17 @@ changes:
     note: "Corrected: advanced hunting under Unified RBAC also needs Response (manage); removed the unsupported claim about undoing a release; noted the Choose members route for empty role groups; qualified Action center retention."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-18"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-18"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 52
+  claims: 61
+  confirmed: 60
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -221,9 +223,9 @@ cost: Low. The Take action wizard lists release of quarantined messages under De
 impact: Low. Only security operations staff with remediation permissions use the option; recipients notice only when a released message arrives in their Inbox.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api and note / command: POST /beta/roleManagement/defender/roleAssignments creates a Defender role assignment. | Found: To create role assignment for a Defender provider: POST /roleManagement/defender/roleAssignments APIs under the `/beta` version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported. | Fix: Keep the call unchanged. Add to controls[1].note: 'The request body uses roleDefinitionId for the existing role and principalIds for its assignees. This Microsoft Graph beta API is subject to change and is not supported for production applications.' These properties appear in the cited method's request examples. | Source: https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta
-- [contradicted, minor] Governance guidance: custom detection review, Threat Explorer filter and Action center / consistency: The governance checklist asks readers to review three controls that have no corresponding controls-table rows. | Found: Review every custom detection rule ... Filter Threat Explorer on **Additional action** > **Quarantine release** ... Check the unified Action center ... The checklist steps ... are not covered by rows in the controls table. | Fix: Remove the checklist bullet beginning 'Review every custom detection rule', the bullet beginning 'Filter Threat Explorer', and the bullet beginning 'Check the unified Action center'. Remove the final Governance controls paragraph acknowledging these missing rows. Do not add control rows.
+- [supported, minor] controls[1].api and note; Governance controls table / command: POST /beta/roleManagement/defender/roleAssignments assigns an existing Defender role to its assignees. | Found: POST https://graph.microsoft.com/beta/roleManagement/defender/roleAssignments APIs under the `/beta` version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported. | Fix: Keep the call unchanged. Add to controls[1].note and the rendered note: 'The request body uses roleDefinitionId for the existing role and principalIds for its assignees. This Microsoft Graph beta API is subject to change and is not supported for production applications.' The cited method's Defender request example documents those properties. | Source: https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta
+- [contradicted, minor] Governance guidance; Governance controls: final paragraph / consistency: The governance checklist is not fully represented in the controls table. | Found: Review every custom detection rule ... Filter Threat Explorer on **Additional action** > **Quarantine release** ... Check the unified Action center ... The checklist steps ... are not covered by rows in the controls table. | Fix: Remove the checklist bullet beginning 'Review every custom detection rule', the bullet beginning 'Filter Threat Explorer', and the bullet beginning 'Check the unified Action center'. Remove the final Governance controls paragraph acknowledging their missing rows. Do not add control rows.
 -->
