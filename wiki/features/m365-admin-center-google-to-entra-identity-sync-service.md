@@ -70,15 +70,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 80
+  claims: 82
+  confirmed: 81
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -186,8 +188,8 @@ cost: Low. Admin time is the only cost the sources show; users then need licence
 impact: Low. Administrators of a tenant moving from Google Workspace use it, and Learn limits it to tenants with fewer than 300 licensed users.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls / consistency: The governance checklist's report monitoring, licence assignment and destination membership review steps are not represented in the controls table. | Found: Checklist: "Download the user, group and member sync reports"; "Assign licences"; "Compare each destination group's members and owners". Table: starting sync; domain mapping; absent tenant-wide disable/restriction switch. | Fix: Record that the At rollout report-download and licence-assignment steps and the After rollout destination-membership review step have no corresponding controls-table rows. Do not add rows as part of this correction.
+- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls / consistency: The checklist's report-download, licence-assignment and destination-membership-review steps have no corresponding controls-table rows. | Found: Checklist: "Download the user, group and member sync reports"; "Assign licences"; "Compare each destination group's members and owners". Controls table: starting sync; domain mapping; absent tenant-wide disable/restriction switch. | Fix: Record that the At rollout report-download and licence-assignment steps and the After rollout destination-membership review step have no corresponding controls-table rows. Do not add rows as part of this correction.
 -->

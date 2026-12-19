@@ -118,15 +118,17 @@ changes:
     note: "Corrected: Graph review set creation supports application permissions; removed an unsupported 'no change to access' claim; refined Reviewer and eDiscovery Administrator wording; noted the cases dashboard caveat on the premium toggle; added roadmap item 558858."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-28"
+  status: "verified-with-gaps"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -220,4 +222,10 @@ The indirect cost is people's time: more review sets in a case mean more materia
 risk: Low. The change raises a ceiling inside existing premium eDiscovery cases; review set content stays in Microsoft-managed case storage.
 cost: Low. Review sets are a premium eDiscovery feature tied to E5 subscriptions, and Microsoft says customers don't pay directly for review set storage; the cost that remains is reviewers' and administrators' time.
 impact: Low. Only eDiscovery managers, administrators and reviewers working in premium cases notice the higher ceiling.
+-->
+
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Security & identity / role: A Reviewer can tag review set documents in cases where they are a member. | Found: Reviewers can view and tag documents but cannot perform other case management tasks. | Fix: Remove 'and tag' from the Reviewer sentence. The cited Graph page supports tagging, but https://learn.microsoft.com/purview/edisc-permissions says users need Review and Manage review set tags to manage tags and expressly says guest users in the Reviewer role group cannot perform review set tagging. | Source: https://learn.microsoft.com/graph/api/security-ediscoverycase-post-reviewsets?view=graph-rest-1.0
 -->

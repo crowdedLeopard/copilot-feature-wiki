@@ -74,10 +74,12 @@ changes:
     note: "New briefing: launched PDF previewer for label-protected PDFs in Outlook for iOS, with the Exchange Online PDF encryption setting and the documented gaps."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-19"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -174,10 +176,10 @@ cost: Low. The only cost the sources show is admin and helpdesk time; Microsoft 
 impact: Medium. Outlook for iOS users who receive label-protected PDFs notice the change, as does the helpdesk that supports them.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; summary; What's changing; Scope; Governance guidance / record: The Outlook for iOS PDF previewer now supports sensitivity-label protected PDFs. | Found: MIP-label protected PDFs are now supported in the PDF previewer along with a built-in control's toolbar for easier navigation. | Fix: Add to What's changing: 'The Outlook for iOS and Android FAQ still says iOS native attachment preview does not support rights management and reports an error for rights-protected attachments; the roadmap now describes protected-PDF support.' The FAQ passage is at https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq#architecture-and-security.
+- [supported, minor] title; summary; What's changing; Governance guidance / record: Outlook for iOS now supports sensitivity-label protected PDFs in its PDF previewer. | Found: MIP-label protected PDFs are now supported in the PDF previewer along with a built-in control's toolbar for easier navigation. | Fix: Add to What's changing: 'The Outlook for iOS and Android FAQ still says iOS native attachment preview does not support rights management and reports an error for rights-protected attachments; the roadmap now describes protected-PDF support.' The conflicting passage is at https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq#architecture-and-security.
 - [supported, minor] What's changing / behaviour: MIP means Microsoft Information Protection. | Found: Are you looking for Microsoft Purview Information Protection, formerly Microsoft Information Protection (MIP)? | Fix: Replace '(MIP is Microsoft Information Protection)' with '(MIP is the former name Microsoft Information Protection, now Microsoft Purview Information Protection)' and add https://learn.microsoft.com/azure/information-protection/what-is-information-protection to sources. | Source: https://learn.microsoft.com/azure/information-protection/what-is-information-protection
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown. | Found: commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications: Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3, Office 365 Enterprise E5 | Fix: Set licensing.model to 'included'. Prepend to licensing.notes: 'The Outlook mobile FAQ documents commercial-use subscriptions including Office 365 Enterprise E3 and E5. It also allows Office 365 Enterprise E1, F1 and A1, Microsoft 365 Business Basic and Exchange Online-only subscriptions on devices with integrated screens 10.1 inches diagonally or less.' Retain the existing previewer-specific licensing gap and Information Protection licensing notes; the FAQ is already cited. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq
+- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown. | Found: commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications | Fix: Set licensing.model to 'included'. Prepend to licensing.notes: 'Outlook mobile commercial use requires an Office 365 or Microsoft 365 subscription including Office desktop applications, such as Office 365 Enterprise E3 or E5; E1, Office 365 F1 or A1, Microsoft 365 Business Basic and Exchange Online-only subscriptions cover devices with integrated screens 10.1 inches diagonally or less.' Retain the feature-specific licensing gap and Purview licensing notes. The cited Outlook mobile FAQ supplies this product-level requirement. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq
 -->

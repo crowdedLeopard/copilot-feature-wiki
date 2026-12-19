@@ -69,16 +69,18 @@ changes:
     note: "Corrected the cost rating from none to low: the known cost is helpdesk communication time, and Microsoft has not published a separate price or meter for this option."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 39 statements confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-28"
+  status: "verified-with-gaps"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 39
-  unconfirmed: 0
+  claims: 46
+  confirmed: 45
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "c13d9911e3477fe396e397db3011a893"
@@ -163,4 +165,10 @@ The roadmap item describes this as a choice each user makes per folder. Outlook 
 risk: Low. A per-folder display choice in the user's own folder pane; the roadmap item describes no new data access, sharing or automation.
 cost: Low. The known cost is helpdesk communication time; Microsoft has not published a separate price or meter for this option.
 impact: Low. Only users who right-click a folder and switch its count notice a difference; the roadmap says nothing else changes.
+-->
+
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Why it matters; Risk assessment: Change & support / behaviour: Switching a busy folder from unread count to total count will show a much larger number. | Found: Searched: Outlook new Outlook web per-folder unread total item count right click default sync folder 563807. Read the roadmap and Graph mailFolder properties; they define total and unread counts but do not guarantee a larger difference. | Fix: Replace the larger-number assertion in both sections with: 'A total item count can be mistaken for an unread-mail backlog.' Keep this as the wiki's support-risk analysis, not a guaranteed numerical effect.
 -->

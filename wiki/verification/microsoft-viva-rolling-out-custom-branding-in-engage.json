@@ -3,7 +3,7 @@
   "roadmapId": 568364,
   "title": "Viva Engage: tenant-wide custom branding from a Brand center in the Engage admin center",
   "status": "verified-with-gaps",
-  "date": "2026-11-28",
+  "date": "2026-12-19",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 54,
-    "confirmed": 52,
+    "claims": 62,
+    "confirmed": 60,
     "unconfirmed": 0,
     "contradicted": 2,
     "blocker": 0,
     "major": 0,
     "minor": 6
   },
-  "summary": "The branding behaviour, licensing, roadmap facts and documented controls are supported by Microsoft's sources. Minor corrections should distinguish optional branding from automatic personal-theme retirement, complete the theme-control guidance and clarify the role-assignment API.",
+  "summary": "The briefing passes: Microsoft supports the branding behaviour, licensing, default state and published controls. Minor corrections should acknowledge automatic personal-theme retirement in the action rating, align impact with tenant-wide visibility, and complete the organisation-theme path and role-assignment notes.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; title; summary; Risk assessment",
+      "where": "summary; What's changing; controls[0]; Governance guidance",
+      "type": "behaviour",
+      "claim": "An administrator can set a brand name for Viva Engage.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
+      "quote": "Brand center in the Viva Engage admin center — Set your brand name, upload your logos, and choose your theme color in one place.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Engage-level administrators can configure a tenant-wide brand name, large and small logos and theme colour.",
+      "claim": "Engage-level admins can add large and small logos.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Engage-level admins can configure a brand name, add large and small logos, and a theme color that is applied consistently for all users in the tenant.",
@@ -36,32 +47,43 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "controls[0].ui; title; What's changing; Governance guidance; Governance controls",
-      "type": "admin-path",
-      "claim": "The Brand center in the Viva Engage admin center is the location for configuring and publishing branding.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
-      "quote": "It's configured from a new Brand center in the Viva Engage admin center, and nothing changes for users in the tenant until an admin publishes it.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 3,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "Custom branding is administrator opt-in and branding changes do not reach users until published.",
+      "where": "summary; What's changing; controls[0]; Governance guidance",
+      "type": "behaviour",
+      "claim": "An administrator can choose a theme colour for Viva Engage.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
-      "quote": "It's configured from a new Brand center in the Viva Engage admin center, and nothing changes for users in the tenant until an admin publishes it.",
+      "quote": "Set your brand name, upload your logos, and choose your theme color in one place.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "summary; What's changing; Scope; Why it matters; rationale: impact",
+      "where": "controls[0].ui; title; What's changing; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The branding control is Brand center in the Viva Engage admin center.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
+      "quote": "It's configured from a new Brand center in the Viva Engage admin center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "default",
+      "claim": "Custom branding is admin-opt-in: branding changes do not reach users until an administrator publishes them.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
+      "quote": "nothing changes for users in the tenant until an admin publishes it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "summary; What's changing; Scope: Platforms; rationale: impact",
       "type": "availability",
-      "claim": "Branding applies on Engage web, the Engage app in Teams and the iOS and Android mobile apps.",
+      "claim": "Published branding applies to Viva Engage on the web.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
       "quote": "Custom Branding is an admin-managed capability that applies a tenant-wide brand name, logos, and theme color across Viva Engage on the web, Engage app in Teams, and in the iOS and Android mobile apps.",
@@ -69,7 +91,40 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
+      "where": "summary; What's changing; Scope: Platforms; Governance guidance; rationale: impact",
+      "type": "availability",
+      "claim": "Published branding applies inside the Engage app in Teams.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
+      "quote": "Your brand carries across the Engage web experience, the Engage app in Teams, and the Engage mobile apps on iOS and Android",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Scope: Platforms; Why it matters; Risk assessment",
+      "type": "availability",
+      "claim": "Published branding applies to the Engage iOS mobile app.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
+      "quote": "Your brand carries across the Engage web experience, the Engage app in Teams, and the Engage mobile apps on iOS and Android",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Scope: Platforms; Why it matters; Risk assessment",
+      "type": "availability",
+      "claim": "Published branding applies to the Engage Android mobile app.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
+      "quote": "Your brand carries across the Engage web experience, the Engage app in Teams, and the Engage mobile apps on iOS and Android",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Administrators can pick a colour from the existing theme palette.",
@@ -80,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 11,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Administrators can supply their own hex colour value.",
+      "claim": "Administrators can add their own hex colour value.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
       "quote": "Pick from the existing theme palette or add your own hex value with the + under Themes.",
@@ -91,8 +146,8 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "What's changing; Governance guidance; Cost and licensing",
+      "n": 12,
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Administrators can preview branding on web, mobile and the Engage app in Teams before publishing.",
       "status": "supported",
@@ -102,21 +157,32 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What's changing; Governance guidance",
+      "n": 13,
+      "where": "What's changing; controls[0].note; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Discarding unpublished changes returns to the last published branding version.",
+      "claim": "Publishing makes the agreed branding visible to the organisation.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
-      "quote": "When it's right, publish it to the organization. If it doesn't look right, discard changes to go back to the last published version.",
+      "quote": "When it's right, publish it to the organization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing; Scope; Why it matters; Risk assessment; controls[0]",
+      "n": 14,
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "This release provides one brand name, logo set and theme colour for the entire tenant, rather than separate divisional branding.",
+      "claim": "Discard changes drops unpublished changes and returns to the last published version.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
+      "quote": "If it doesn't look right, discard changes to go back to the last published version.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope: Who sees it; Risk assessment: Change & support; Why it matters",
+      "type": "behaviour",
+      "claim": "This release has one tenant-wide brand name, logo set and theme colour for the entire network, not separate divisional designs.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
       "quote": "Custom Branding is tenant-wide in this release — one brand name, logo set, and theme color across the entire network.",
@@ -124,21 +190,32 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing; Why it matters; Risk assessment; controls[2].note; Governance controls",
-      "type": "applicability",
+      "n": 16,
+      "where": "What's changing; Why it matters; controls[2].note; Risk assessment; Governance controls",
+      "type": "behaviour",
       "claim": "Published Engage branding takes precedence over the Microsoft 365 organisation theme inside Engage.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
-      "quote": "Simply said, Branding set in Engage always has higher priority than M365 organizational theme, and wins in the case that both are applied.",
+      "quote": "Branding set in Engage always has higher priority than M365 organizational theme, and wins in the case that both are applied.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
+      "n": 17,
+      "where": "What's changing; Why it matters; controls[2]; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "An existing Microsoft 365 organisation theme remains the Engage fallback until branding is published.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
+      "quote": "Your Microsoft 365 organization theme stays in effect until you publish Custom Branding in Engage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "What's changing; controls[2]; Governance guidance",
-      "type": "applicability",
-      "claim": "Before Engage branding is published, the Microsoft 365 organisation theme's navigation bar colour applies to the Engage web header.",
+      "type": "behaviour",
+      "claim": "Without published branding, the organisation theme's navigation bar colour applies to the Engage web header.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
       "quote": "if an organizational theme was applied in a tenant (and no branding has been published), the navigation bar color will continue to be applied to the Engage web header",
@@ -146,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 19,
       "where": "What's changing",
-      "type": "applicability",
-      "claim": "Before Engage branding is published, the Microsoft 365 organisation theme's accent colour applies to Engage web buttons and links.",
+      "type": "behaviour",
+      "claim": "Without published branding, the organisation theme's accent colour applies to buttons and links in Engage web.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
       "quote": "the Accent color will be applied to components such as buttons and links in the Web app.",
@@ -157,21 +234,21 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 20,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Without Engage branding or a Microsoft 365 organisation theme, users see the default Engage experience.",
+      "claim": "With neither published Engage branding nor a Microsoft 365 organisation theme, users see the default Engage experience.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
-      "quote": "If Branding is not set in Engage, then we attempt to pick the org theme set in M365 admin center. If the tenant has no M365 org theme either, then the users in that tenant see the default Engage experience.",
+      "quote": "If the tenant has no M365 org theme either, then the users in that tenant see the default Engage experience.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: impact",
+      "n": 21,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Cost and licensing; rationale: impact",
       "type": "behaviour",
-      "claim": "Personal user themes are being retired with the branding rollout, separately announced in MC1162958.",
+      "claim": "Personal user themes are being retired with the branding rollout, independently of whether an administrator publishes branding.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
       "quote": "User themes are being deprecated with the roll out of Branding (announced in a separate communication, MC1162958).",
@@ -179,10 +256,21 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 22,
+      "where": "What's changing; Risk assessment; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft's announcement identifies MC1162958 as the separate communication about user-theme retirement.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
+      "quote": "User themes are being deprecated with the roll out of Branding (announced in a separate communication, MC1162958).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft suggests notifying users that individual user themes will be removed.",
+      "claim": "The announcement suggests notifying users that their individual themes will be removed.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
       "quote": "You may want to notify your users that individual user themes will be removed.",
@@ -190,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 24,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -201,21 +289,21 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 25,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
+      "n": 26,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target is August CY2026.",
+      "claim": "The roadmap target date is August CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"August CY2026\"",
@@ -223,7 +311,29 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 27,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "The roadmap platforms are Android, iOS and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Android\", \"iOS\", \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -234,32 +344,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Android, iOS and Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"iOS\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
+      "n": 30,
       "where": "What's changing",
       "type": "date",
-      "claim": "The announcement says rollout begins at the end of August 2026.",
+      "claim": "The announcement says rollout began at the end of August 2026.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
       "quote": "Custom Branding is rolling out worldwide, beginning end of August 2026 and expected to complete by mid-September 2026.",
@@ -267,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 31,
       "where": "What's changing",
       "type": "date",
-      "claim": "The announcement gives expected rollout completion as mid-September 2026.",
+      "claim": "The announcement expected rollout to complete by mid-September 2026.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
       "quote": "Custom Branding is rolling out worldwide, beginning end of August 2026 and expected to complete by mid-September 2026.",
@@ -278,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 32,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "The announcement points administrators to Message center post MC1447681.",
+      "claim": "The announcement points administrators to MC1447681 for admin details.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
       "quote": "Admin details are in Message Center post MC1447681, and the feature is tracked as Microsoft 365 Roadmap ID 568364.",
@@ -289,32 +377,21 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn has no dedicated page documenting the Brand center feature yet.",
+      "n": 33,
+      "where": "front matter: licensing.model and notes; Cost and licensing; front matter: cost; rationale: cost",
+      "type": "licensing",
+      "claim": "Custom Branding is included for all Engage customers, supporting the included licensing model and none direct-cost rating.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage custom branding Brand center Microsoft Learn navigation publish network verified administrator; Viva Engage Brand center navigation. Read setup, role and tenant pages; results link to the announcement, not a dedicated Brand center guide.",
-      "severity": "minor",
-      "fix": "Replace 'Microsoft Learn has no page for the feature yet' with 'The Microsoft Learn setup page links to the announcement rather than documenting the Brand center configuration steps.'"
-    },
-    {
-      "n": 26,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The Viva Engage setup page links to the custom-branding announcement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/setup",
-      "quote": "See Make Viva Engage feel more like your organization with custom branding.",
+      "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
+      "quote": "It is available to all Engage customers and does not require premium Viva suite or C&C bundle licenses.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
+      "n": 34,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Custom Branding is available to all Engage customers without premium Viva Suite or Viva Employee Communications and Communities licences.",
+      "claim": "Custom Branding does not require a premium Microsoft Viva Suite licence.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
       "quote": "It is available to all Engage customers and does not require premium Viva suite or C&C bundle licenses.",
@@ -322,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "front matter: licensing.model",
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Custom Branding is included for existing Engage customers.",
+      "claim": "Custom Branding does not require a Microsoft Viva Employee Communications and Communities licence.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
       "quote": "It is available to all Engage customers and does not require premium Viva suite or C&C bundle licenses.",
@@ -333,21 +410,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The cost rating is none because branding is available to existing Engage customers without the premium bundles.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
-      "quote": "It is available to all Engage customers and does not require premium Viva suite or C&C bundle licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
+      "n": 36,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Global administrators and Engage administrators need neither a Viva Engage Core nor premium licence to access the Engage admin center.",
+      "claim": "Global administrators and Engage administrators need no Viva Engage Core or premium licence to access the Engage admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
       "quote": "Microsoft 365 Global administrators and Engage administrators don't require a Viva Engage Core or premium license to access the Engage website, the Engage Admin center, or legacy network admin center.",
@@ -355,73 +421,73 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment; Scope; controls[1]; Governance guidance",
+      "n": 37,
+      "where": "Scope: Who configures it; Risk assessment: Security & identity; controls[1].governs",
       "type": "role",
-      "claim": "The Engage Administrator role is called Yammer administrator in Microsoft Entra ID.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
-      "quote": "Engage Administrator | Configures and manages all aspects of Viva Engage including tenant settings, core and premium features, badges enablement, and compliance. This role is also referred to as Yammer administrator in Microsoft Entra ID.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Scope; Risk assessment; controls[1].note; Governance guidance",
-      "type": "role",
-      "claim": "The announcement restricts branding setup to a Viva Engage administrator with Engage admin center access.",
+      "claim": "The announcement says only a Viva Engage administrator with access to the Engage admin center can set up branding.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
-      "quote": "Only a Viva Engage administrator that can has access to the Engage admin center can set up Branding. Branding is applied to users only once an admin publishes it for the tenant.",
+      "quote": "Only a Viva Engage administrator that can has access to the Engage admin center can set up Branding.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 38,
+      "where": "controls[1].note; Risk assessment: Security & identity; Scope: Who configures it; Governance guidance",
+      "type": "role",
+      "claim": "Engage Administrator is called Yammer administrator in Microsoft Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "This role is also referred to as Yammer administrator in Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The Entra role-assignment route is Identity > Roles & admins > role > Add assignments.",
+      "claim": "Assign an Entra role in Microsoft Entra admin center through Identity > Roles & admins > role > Add assignments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "Browse to Identity > Roles & admins. Select a role name to open the role. Don't add a check mark next to the role. Select Add assignments and then select the users, groups, or agent identities you want to assign to this role.",
+      "quote": "Browse to Identity > Roles & admins. ... Select a role name to open the role. ... Select Add assignments and then select the users, groups, or agent identities you want to assign to this role.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 40,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns an Entra directory role.",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns the chosen Entra directory role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments\n{\n    \"@odata.type\": \"#microsoft.graph.unifiedRoleAssignment\",\n    \"principalId\": \"<Object ID of user or group>\",\n    \"roleDefinitionId\": \"<ID of role definition>\",\n    \"directoryScopeId\": \"/\"\n}",
+      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments\n{\n \"@odata.type\": \"#microsoft.graph.unifiedRoleAssignment\",\n \"principalId\": \"<Object ID of user or group>\",\n \"roleDefinitionId\": \"<ID of role definition>\",\n \"directoryScopeId\": \"/\"\n}",
       "severity": "minor",
-      "fix": "Keep the call unchanged. Add to controls[1].note: 'The request body sets roleDefinitionId to the Yammer Administrator role definition, principalId to the assignee, and directoryScopeId to / for tenant scope.' The cited Entra role-assignment page documents these properties."
+      "fix": "Keep the call unchanged. Add to controls[1].note: 'The request body sets roleDefinitionId to the Yammer Administrator role definition, principalId to the assignee, and directoryScopeId to / for tenant scope.' These properties are documented at https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal."
     },
     {
-      "n": 35,
+      "n": 41,
       "where": "controls[1].note; Governance controls",
       "type": "role",
-      "claim": "Assigning the Yammer Administrator role requires at least Privileged Role Administrator.",
+      "claim": "Assigning the Yammer Administrator role through Entra requires at least Privileged Role Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
       "quote": "Sign in to the Microsoft Entra admin center as at least a Privileged Role Administrator.",
       "severity": "minor",
-      "fix": "Keep the Entra requirement, but add: 'The Engage administrator-role page lists a Microsoft 365 Global administrator under Who can assign, whereas the Entra tenant-role assignment guide requires at least Privileged Role Administrator.' Cite https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions and https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal."
+      "fix": "Keep the Entra requirement and add: 'The Engage administrator-role page lists a Microsoft 365 Global administrator under Who can assign, whereas the Entra tenant-role assignment guide requires at least Privileged Role Administrator.' Cite https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions alongside https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal."
     },
     {
-      "n": 36,
-      "where": "controls[2].ui; Governance guidance; Governance controls table",
+      "n": 42,
+      "where": "controls[2].ui; Governance controls table; Governance guidance: Before rollout",
       "type": "admin-path",
       "claim": "Microsoft 365 organisation themes are reached through Settings > Org Settings > Organization profile > Custom themes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/setup/customize-your-organization-theme",
-      "quote": "In the admin center, go to the Settings > Org Settings page, and then choose the Organization profile tab. On the Organization profile tab, select Custom themes.",
+      "quote": "In the admin center, go to the Settings > Org Settings page, and then choose the Organization profile tab. ... On the Organization profile tab, select Custom themes.",
       "severity": "minor",
-      "fix": "The printed path correctly reaches the theme list. For the colour-setting control, extend controls[2].ui.path to 'Settings > Org Settings > Organization profile > Custom themes > Default Theme > Colors'. The cited page says to select Default Theme and documents Navigation bar color and Accent color on Colors. The checklist's inspection path can remain unchanged."
+      "fix": "For the colour-setting control, extend controls[2].ui.path to 'Settings > Org Settings > Organization profile > Custom themes > Default Theme > Colors', as documented at https://learn.microsoft.com/microsoft-365/admin/setup/customize-your-organization-theme. The checklist's theme-inspection path can remain unchanged."
     },
     {
-      "n": 37,
+      "n": 43,
       "where": "controls[2].note; Governance controls",
       "type": "role",
       "claim": "Only Global Administrators can customise Microsoft 365 organisation themes.",
@@ -432,7 +498,40 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 44,
+      "where": "Scope: Separate setting",
+      "type": "behaviour",
+      "claim": "The Teams app store can customise the Engage app name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "From the Teams app store, you can customize the appearance for the following Viva Engage properties: ... app name",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Separate setting",
+      "type": "behaviour",
+      "claim": "The Teams app store can customise the Engage app's accent colour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "From the Teams app store, you can customize the appearance for the following Viva Engage properties: ... accent color",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope: Separate setting",
+      "type": "behaviour",
+      "claim": "Teams app-store customisations do not affect branding inside the Viva Engage experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "Currently, customizations don't affect the Viva Engage app branding that appears within the Viva Engage experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
       "where": "Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "Microsoft 365 themes recommend a 4.5:1 contrast ratio.",
@@ -443,40 +542,7 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Scope: Separate setting",
-      "type": "behaviour",
-      "claim": "The Viva Engage app's name can be customised through the Teams app store.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/setup",
-      "quote": "From the Teams app store, you can customize the appearance for the following Viva Engage properties: app name; app description; app icons; accent color.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Scope: Separate setting",
-      "type": "behaviour",
-      "claim": "The Viva Engage app's accent colour can be customised through the Teams app store.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/setup",
-      "quote": "From the Teams app store, you can customize the appearance for the following Viva Engage properties: app name; app description; app icons; accent color.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Scope: Separate setting",
-      "type": "applicability",
-      "claim": "Teams-store app customisations do not change branding inside the Engage experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/setup",
-      "quote": "Currently, customizations don't affect the Viva Engage app branding that appears within the Viva Engage experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
+      "n": 48,
       "where": "Governance controls",
       "type": "admin-path",
       "claim": "The Engage admin center is reached from Viva Engage through Settings > Admin center.",
@@ -487,140 +553,162 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 49,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Microsoft Graph's Viva Engage API covers communities, roles and user following.",
+      "claim": "Microsoft Graph's Viva Engage API covers communities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-beta",
-      "quote": "The Microsoft Graph API enables apps to manage communities and roles in Viva Engage. Viva Engage supports user following functionality that enables employees to connect with colleagues and stay updated on their activities within the platform.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "No branding-setting or publishing API is documented, including in the Viva Engage Microsoft Graph API.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage custom branding publish theme API Microsoft Graph Yammer REST PowerShell. Read Graph Engage overview (beta) and Yammer Core APIs; neither lists a branding operation. Search results describe messages, users, communities and roles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[2].api",
-      "type": "absence",
-      "claim": "No API for the Microsoft 365 suite-header organisation theme is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 organization custom themes suite header PowerShell Microsoft Graph API; Microsoft 365 Custom themes API navigation. Read customize-your-organization-theme and Graph organizationalBrandingTheme (beta); the latter configures sign-in pages, not suite-header themes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not explicitly stated whether the Network Administrator or Verified Administrator roles can publish the new branding.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage custom branding Brand center Microsoft Learn navigation publish network verified administrator. Read announcement FAQ, Engage admin roles and tenant settings. The FAQ does not explicitly name Network or Verified roles for branding.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Open questions",
-      "type": "behaviour",
-      "claim": "Engage tenant settings have an existing Tenant logo setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/configure-viva-engage",
-      "quote": "Tenant logo | An Engage admin, network admin, or verified admin can upload the organization's logo to the Viva Engage tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Open questions",
-      "type": "behaviour",
-      "claim": "The existing Tenant logo appears on users' home feeds.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/configure-viva-engage",
-      "quote": "The logo appears on every user’s home feed and on the Leadership corner header.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Open questions",
-      "type": "behaviour",
-      "claim": "The existing Tenant logo appears on the Leadership corner header.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/configure-viva-engage",
-      "quote": "The logo appears on every user’s home feed and on the Leadership corner header.",
+      "quote": "The Microsoft Graph API enables apps to manage communities and roles in Viva Engage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "Open questions",
-      "type": "absence",
-      "claim": "A specific audit event for publishing or discarding custom branding is not established by the documentation.",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft Graph's Viva Engage API covers role management.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage custom branding audit publish; Viva Engage activities branding theme. Read announcement and Learn search excerpts from track-engage-events and audit-log-activities; results document other network-setting events, not branding publish/discard events.",
+      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-beta",
+      "quote": "The Microsoft Graph API enables apps to manage communities and roles in Viva Engage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "Open questions",
-      "type": "absence",
-      "claim": "Brand center logo-file limits are not yet documented in a Microsoft Learn guide.",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft Graph's Viva Engage API covers user following.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage Brand center logo limit; Viva Engage Brand center navigation. Read announcement, setup and tenant configuration pages; results cover tenant-logo and unrelated branding limits, not Brand center logo-file limits.",
+      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-beta",
+      "quote": "Viva Engage supports user following functionality that enables employees to connect with colleagues and stay updated on their activities within the platform.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Branding is shown in light and dark modes on mobile.",
+      "where": "controls[0].api; Governance controls table; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no API or automation operation for setting or publishing tenant-wide Engage branding.",
       "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
-      "quote": "Branded Engage mobile app in light mode\nBranded Engage mobile app in dark mode",
+      "source": null,
+      "quote": "Searched: Viva Engage custom branding Brand center Microsoft Graph REST API PowerShell. Opened the announcement, setup and Graph engagement-api-overview beta; read v1.0 search excerpts. No tenant-branding operation appeared.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "front matter: action; Why it matters",
-      "type": "consistency",
-      "claim": "The action rating review treats the entire described change as optional despite automatic personal-theme retirement.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "action: \"review\"\nThe change users will notice regardless is the retirement of personal user themes, which the announcement suggests telling users about.",
-      "severity": "minor",
-      "fix": "Set action to 'prepare': the briefing includes a user-theme retirement that arrives without administrator publishing and calls for communications. Keep defaultState as 'admin-opt-in' for the custom-branding control."
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft documents no API or automation operation for the Microsoft 365 organisation theme used by the Engage web header.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 suite header custom organization themes navigation bar accent color PowerShell API. Opened Microsoft 365 theme guide and Graph organizationalBranding and organizationalBrandingTheme resources; the Graph resources govern Entra sign-in pages, not suite-header themes.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 54,
-      "where": "front matter: impact; rationale: impact",
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn has no dedicated guide for configuring the Brand center feature yet.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage custom branding Brand center navigation publish network verified administrator. Opened setup, tenant and role pages. Setup describes branding at a high level and links to the announcement, not a dedicated Brand center configuration guide.",
+      "severity": "minor",
+      "fix": "Replace 'Microsoft Learn has no page for the feature yet' with 'The Microsoft Learn setup page links to the announcement rather than documenting the Brand center configuration steps.' The setup page is https://learn.microsoft.com/viva/engage/setup."
+    },
+    {
+      "n": 55,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The announcement names Brand center and its admin center but gives no intervening navigation steps.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage custom branding Brand center navigation publish network verified administrator. Opened and read the full announcement; it names Brand center in the Viva Engage admin center but gives no intervening navigation labels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The cited documentation does not explicitly say whether Network Administrator or Verified Administrator can publish the new tenant branding.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage custom branding Brand center navigation publish network verified administrator. Opened announcement, roles and tenant settings. Announcement says Viva Engage administrator; tenant settings discuss legacy Tenant logo, not publishing Brand center branding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "The existing Tenant logo in Engage tenant settings appears on users' home feeds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/configure-viva-engage",
+      "quote": "The logo appears on every user's home feed and on the Leadership corner header.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "The existing Tenant logo appears on the Leadership corner header.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/configure-viva-engage",
+      "quote": "The logo appears on every user's home feed and on the Leadership corner header.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The announcement shows branded mobile experiences in both light and dark mode.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
+      "quote": "Branded Engage mobile app in light mode ... Branded Engage mobile app in dark mode",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risk assessment: Data exposure; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "The described feature is cosmetic branding rather than a new autonomous action or data-access mechanism.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/Viva_Engage_Blog/make-viva-engage-feel-more-like-your-organization-custom-branding-available-now/4547595",
+      "quote": "Custom Branding is an admin-managed capability that applies a tenant-wide brand name, logos, and theme color across Viva Engage on the web, Engage app in Teams, and in the iOS and Android mobile apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "front matter: action; Why it matters",
       "type": "consistency",
-      "claim": "Impact is medium even though the rationale describes a tenant-wide change visible to every Engage user.",
+      "claim": "The review action rating treats the described change as wholly optional despite its automatic personal-theme retirement.",
       "status": "contradicted",
       "source": "page",
-      "quote": "impact: \"medium\"\nimpact: Medium. Once published, every Engage user sees the brand on web, Teams and mobile, and users who chose a personal theme lose it as user themes are retired.",
+      "quote": "action: \"review\"; The change users will notice regardless is the retirement of personal user themes, which the announcement suggests telling users about.",
       "severity": "minor",
-      "fix": "Set impact to 'high' and replace the rationale with 'High. Once published, every Engage user sees the brand on web, Teams and mobile; personal user themes are also retired with the rollout.' This matches the scale's most-users definition."
+      "fix": "Set action to 'prepare': the briefing includes personal-theme retirement that arrives independently of publishing and calls for user communications. Keep defaultState as 'admin-opt-in' for the custom-branding control."
+    },
+    {
+      "n": 62,
+      "where": "front matter: impact; rationale: impact",
+      "type": "consistency",
+      "claim": "The medium impact rating conflicts with the rationale's tenant-wide user visibility under the standard's most-users definition.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "impact: \"medium\"; impact: Medium. Once published, every Engage user sees the brand on web, Teams and mobile, and users who chose a personal theme lose it as user themes are retired.",
+      "severity": "minor",
+      "fix": "Set impact to 'high' and replace the impact rationale with 'High. Once published, every Engage user sees the brand on web, Teams and mobile; personal user themes are also retired with the rollout.'"
     }
   ],
   "precheck": {
-    "at": "2026-11-28T02:20:35.955Z",
+    "at": "2026-12-19T22:25:38.526Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -724,5 +812,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-11-28",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

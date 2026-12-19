@@ -4,7 +4,7 @@ slug: "microsoft-purview-dspm-new-microsoft-purview-data-security-posture-manage
 roadmapId: 561036
 topic: "governance"
 products: ["Microsoft Purview"]
-summary: "Microsoft plans a new Purview DSPM experience with guided workflows, AI agents, partner data signals and wider oversharing checks. Security admins should plan roles, prerequisites and agent costs; the arrival default is not stated."
+summary: "Microsoft plans a new Purview DSPM experience with guided workflows, AI agents, partner data signals and wider oversharing checks. Security admins should plan roles, prerequisites and agent costs; DSPM analytics require explicit opt-in."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["GCC","GCC High","DoD"]
@@ -14,11 +14,11 @@ previewDate: null
 risk: "medium"
 cost: "variable"
 impact: "medium"
-defaultState: "unknown"
+defaultState: "admin-opt-in"
 action: "prepare"
 licensing:
   model: "mixed"
-  notes: "The DSPM prerequisites name no licence ('a supporting license'). The Posture Agent page requires Microsoft 365 E5 with SCUs provisioned (per-seat plus pay-as-you-go); the Security Copilot inclusion page says eligible E5 customers get included SCU capacity for core Purview agentic scenarios. Agent SCU rate: not yet published."
+  notes: "The DSPM prerequisites name no licence ('a supporting license'). The Posture Agent page requires Microsoft 365 E5 with SCUs provisioned (per-seat plus pay-as-you-go); the Security Copilot inclusion page says eligible E5 customers get included SCU capacity for core Purview agentic scenarios. A fixed SCU consumption per agent run is not published; consumption depends on analysis complexity."
 audiences: ["security","compliance","m365-admin"]
 tags: ["dspm","purview","oversharing","security-copilot","microsoft-fabric","sharepoint","dlp","gcc","gcc-high","dod"]
 sources:
@@ -95,10 +95,10 @@ controls:
       path: "DSPM > Actions > Setup tasks > Integrate with partner solutions"
       docs: "https://learn.microsoft.com/purview/data-security-posture-management-setup"
     api: null
-    note: "Preview. Connect to the Microsoft Sentinel content hub first."
+    note: "Preview. Connect to the Microsoft Sentinel content hub first. The DSPM overview says Salesforce via Varonis, Databricks via BigID, Snowflake via Cyera and Google Cloud Platform via OneTrust are no longer supported."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-21"
+updated: "2026-12-19"
 roadmapModified: "2026-10-08T23:04:12"
 changes:
   - date: "2026-11-21"
@@ -121,19 +121,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 109 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-19"
+    note: "Corrected after verification: default set to admin opt-in per the DSPM application card, partner integrations no longer supported noted, SCU wording narrowed to per-run consumption, and four checklist steps without control rows removed."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 109 statements not yet confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-19"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 109
-  confirmed: 104
+  confirmed: 108
   unconfirmed: 0
-  contradicted: 5
-  attempts: 1
-  hash: "bbd9cfa031876ba4cd4bd2ca8426d6d0"
+  contradicted: 1
+  attempts: 0
+  hash: "479cb75ffdc881543d3804e61bcb0217"
 ---
 
 ## What's changing
@@ -144,11 +148,11 @@ Microsoft Learn already documents a **current** version of DSPM that matches muc
 
 For oversharing, Learn documents a default data risk assessment that runs weekly for the top 100 SharePoint sites (Microsoft 365 tab) or the top 100 Fabric workspaces (Fabric tab). Fabric assessments need a one-time setup with an Entra-registered app. Custom Microsoft 365 assessments can scan at item level, currently for SharePoint sites only, with per-item actions: **Resolve**, **Apply sensitivity label**, **Notify** and **Remove sharing link**. A bulk action to disable overshared links is not described on the Learn pages for these assessments at the time of writing (November 2026).
 
-Learn also says AI agents can take direct action on detected risks, such as removing public sharing links, applying DLP policies or revoking permissions, with actions reviewed, approved or customised by admins and audited. The Data Security Posture Agent is in preview, and partner integration through Microsoft Sentinel data lake is in preview.
+Learn also says AI agents can take direct action on detected risks, such as removing public sharing links, applying DLP policies or revoking permissions, with actions reviewed, approved or customised by admins and audited. The Data Security Posture Agent is in preview, and partner integration through Microsoft Sentinel data lake is in preview. The setup page still describes these integrations as preview, but the [current DSPM overview](https://learn.microsoft.com/purview/data-security-posture-management-learn-about) says Salesforce via Varonis, Databricks via BigID, Snowflake via Cyera and Google Cloud Platform via OneTrust are no longer supported.
 
 ## Why it matters
 
-This is a redesign of a tool your security team may already use, so the practical risk is a gap between the page they know and the one the roadmap describes. Microsoft has not stated what happens to existing tenants on arrival, so plan from what the roadmap and Learn say rather than assuming nothing changes.
+This is a redesign of a tool your security team may already use, so the practical risk is a gap between the page they know and the one the roadmap describes. Microsoft documents explicit opt-in before DSPM processes organisational data; the transition of existing tenants to the government-cloud roadmap release is not stated.
 
 The cost and exposure sit in the new options. The posture agent consumes SCUs each time it runs, Fabric scanning needs an Entra app with Fabric admin API access, Microsoft 365 item-level scanning needs an Entra app with broad Microsoft Graph application permissions, and remediation actions can cut off legitimate access to files. Decide who may use these before January CY2027, not after the first assessment runs.
 
@@ -185,7 +189,7 @@ The cost and exposure sit in the new options. The posture agent consumes SCUs ea
 
 **Indirect cost.** Admin time for the Entra app and Fabric admin portal setup, plus site owners' time handling item-level notifications.
 
-**Not yet published.** An SCU rate for this agent, and a licence statement specific to the new DSPM experience.
+**Not yet published.** A fixed SCU consumption per agent run, and a licence statement specific to the new DSPM experience.
 
 ## Scope
 
@@ -204,19 +208,15 @@ The cost and exposure sit in the new options. The posture agent consumes SCUs ea
 - Plan which few people will hold the Compliance Administrator role or role group to create assessments, with view-only roles for analysts.
 - Identify who would prepare the Entra app (Application Administrator, Cloud Application Administrator or Privileged Role Administrator) and the Fabric Admin API settings (a Fabric administrator), if you plan Fabric or item-level scans.
 - Decide whether to use the Data Security Posture Agent (preview), and confirm Microsoft 365 E5 and SCU provisioning with your finance owner first.
-- List which administrators sit in administrative units, because restricted administrators cannot create one-click policies.
 
 ### At rollout
 
 - Open Solutions > DSPM in the Microsoft Purview portal, accept the setup tasks that apply, and allow a day or so before expecting data; the DSPM application card allows up to three days for initial processing, and the oversharing page specifies a four-day delay for the first default SharePoint assessment.
-- Review the weekly default data risk assessment results for SharePoint and, if configured, Fabric.
 - Limit custom item-level assessments to the SharePoint sites you intend to remediate, and agree with site owners before using **Remove sharing link**.
 - Treat the partner integration setup task as preview and test it with one partner first.
 
 ### After rollout
 
-- Check audit records of automated actions taken by AI agents in DSPM (guidance outside the controls table, which has no audit row).
-- Compare the Posture Agent's SCU consumption with the budget you agreed (guidance outside the controls table, which has no SCU monitoring row).
 - Return to DSPM at least every 60 days so data refresh is not paused.
 - Watch Message center and the DSPM Learn page for the rollout date, cloud availability and licence statement.
 
@@ -230,7 +230,7 @@ The cost and exposure sit in the new options. The posture agent consumes SCUs ea
 <tr><td data-label="Control"><strong>Connecting Fabric workspaces to data risk assessments</strong><br><small>Tenant</small><br><small class="controls__note">Needs an Entra app and Fabric Admin API settings first; Fabric administrator and an Entra application role are involved.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>DSPM › Discover › Data risk assessments › Fabric › Set config <a href="https://learn.microsoft.com/purview/data-security-posture-management-oversharing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Item-level scanning for custom Microsoft 365 assessments</strong><br><small>Tenant</small><br><small class="controls__note">Select Authenticate to enter the Entra app. SharePoint sites only, up to 10 sites.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>DSPM › Discover › Data risk assessments › Create custom assessment › Scan level › Item-level <a href="https://learn.microsoft.com/purview/data-security-posture-management-oversharing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether the Data Security Posture Agent is active</strong><br><small>Agent</small><br><small class="controls__note">Deactivate agent is under the ellipsis next to Edit agent. Preview feature.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Agents › Explore agents › View agent › ellipsis next to Edit agent › Deactivate agent <a href="https://learn.microsoft.com/purview/copilot-in-purview-posture-agent-get-started" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Partner solution integration through Microsoft Sentinel data lake</strong><br><small>Tenant</small><br><small class="controls__note">Preview. Connect to the Microsoft Sentinel content hub first.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>DSPM › Actions › Setup tasks › Integrate with partner solutions <a href="https://learn.microsoft.com/purview/data-security-posture-management-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Partner solution integration through Microsoft Sentinel data lake</strong><br><small>Tenant</small><br><small class="controls__note">Preview. Connect to the Microsoft Sentinel content hub first. The DSPM overview says Salesforce via Varonis, Databricks via BigID, Snowflake via Cyera and Google Cloud Platform via OneTrust are no longer supported.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>DSPM › Actions › Setup tasks › Integrate with partner solutions <a href="https://learn.microsoft.com/purview/data-security-posture-management-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -242,7 +242,7 @@ Deactivating the Posture Agent makes it inactive but does not uninstall it. The 
 
 - When does the new DSPM experience reach existing tenants, and what happens to the DSPM and DSPM for AI (classic) pages when it does? Watch the roadmap item and Message center.
 - Is the new experience, including the agents and partner integrations, available in GCC, GCC High and DoD as the roadmap lists? Watch the DSPM Learn pages and the Purview government planning pages.
-- Which licence covers DSPM itself, and what is the SCU rate for the Posture Agent?
+- Which licence covers DSPM itself, and is there a fixed SCU consumption per agent run for the Posture Agent?
 - How will bulk disabling of overshared SharePoint links work: which role, which scope and which audit events? Watch the data risk assessments page.
 - Which fields does our selected partner exchange through Microsoft Sentinel data lake, and who can see them?
 
@@ -252,15 +252,8 @@ cost: Variable. The Data Security Posture Agent (preview) needs Microsoft 365 E5
 impact: Medium. Security and compliance teams meet a new DSPM experience, and SharePoint site owners can receive item-level notifications; most end users do not notice it.
 -->
 
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState; summary; Why it matters / default: The DSPM arrival default is unknown because Microsoft has not stated it. | Found: Data Security Posture Management requires explicit opt-in before processing organizational data. Analytics in both Insider Risk Management and DLP must be enabled before Data Security Posture Management can generate insights. | Fix: Set defaultState to 'admin-opt-in' for the documented DSPM processing behaviour. Replace the summary's final clause with 'DSPM analytics require explicit opt-in.' In Why it matters, replace the blanket default-unknown statement with 'Microsoft documents explicit opt-in before DSPM processes organisational data; the transition of existing tenants to the government-cloud roadmap release is not stated.' Keep migration timing as the narrower open question, not as an absence of a documented processing default. | Source: https://learn.microsoft.com/purview/data-security-posture-management-application-card
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Data exposure; controls[3].note; Scope / availability: Learn describes partner integration through Microsoft Sentinel data lake as available in preview. | Found: Integrate with partner solutions: This options is in preview. Set up Microsoft Sentinel data lake to integrate partner solutions and centralize security posture monitoring across all data sources. | Fix: Add after the partner-preview statement: 'The setup page still describes these integrations as preview, but the current DSPM overview says Salesforce via Varonis, Databricks via BigID, Snowflake via Cyera and Google Cloud Platform via OneTrust are no longer supported.' Cite https://learn.microsoft.com/purview/data-security-posture-management-learn-about and repeat that qualification in controls[3].note instead of presenting the listed partner integrations as an unqualified current option. | Source: https://learn.microsoft.com/purview/data-security-posture-management-setup
-- [supported, minor] front matter: licensing.notes; Cost and licensing: Not yet published; Open questions / absence: An SCU rate specific to the Posture Agent is not yet published. | Found: Searched: Data Security Posture Agent SCU rate. Read agent licensing, inclusion and application-card excerpts; no fixed consumption per run. Inclusion publishes a general $6 USD per-SCU expansion option, not a fixed agent-run rate. | Fix: Replace 'Agent SCU rate: not yet published' with 'A fixed SCU consumption per agent run is not published; consumption depends on analysis complexity.' Use 'fixed SCU consumption per agent run' instead of 'SCU rate' in Cost and licensing and Open questions, so the page does not imply that the general SCU price is unpublished.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instructs readers to check AI-agent audit records, but the controls table has no audit control. | Found: Check audit records of automated actions taken by AI agents in DSPM (guidance outside the controls table, which has no audit row). The table lists Fabric configuration, item-level scanning, agent deactivation and partner integration. | Fix: Remove the After rollout bullet beginning 'Check audit records of automated actions taken by AI agents in DSPM'. Calling it guidance outside the table does not satisfy the checklist-to-controls requirement; do not add a row in this correction.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instructs readers to compare SCU consumption with a budget, but the controls table has no usage-monitoring control. | Found: Compare the Posture Agent's SCU consumption with the budget you agreed (guidance outside the controls table, which has no SCU monitoring row). The table has only configuration and deactivation rows. | Fix: Remove the After rollout bullet beginning 'Compare the Posture Agent's SCU consumption with the budget you agreed'. Do not add a consumption-monitoring row in this correction.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist instructs readers to review weekly default assessment results, but no row covers reviewing default assessments. | Found: Review the weekly default data risk assessment results for SharePoint and, if configured, Fabric. The assessment rows govern connecting Fabric workspaces and selecting custom item-level scanning, not reviewing default assessment results. | Fix: Remove the At rollout bullet beginning 'Review the weekly default data risk assessment results'. Do not add a monitoring row in this correction.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist instructs readers to take stock of administrators in administrative units, but no row covers administrative-unit scoping. | Found: List which administrators sit in administrative units, because restricted administrators cannot create one-click policies. The controls table has no administrative-unit or administrator-scoping row. | Fix: Remove the Before rollout bullet beginning 'List which administrators sit in administrative units'. Retain the independently supported limitation in Risk assessment; do not add a row in this correction.
+- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist tells administrators to accept applicable initial setup tasks, but the controls table has no row for the initial auditing and analytics setup. | Found: accept the setup tasks that apply; table rows: Connecting Fabric workspaces; Item-level scanning; Whether the Data Security Posture Agent is active; Partner solution integration | Fix: Remove 'accept the setup tasks that apply, and' from the first At rollout bullet. The initial auditing and analytics setup mentioned by that instruction has no corresponding control row.
 -->

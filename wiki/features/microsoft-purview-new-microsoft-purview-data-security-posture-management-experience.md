@@ -130,15 +130,17 @@ changes:
     note: "Corrected: default state is now admin opt-in, since DSPM requires explicit opt-in before processing organisational data; the scheduled Posture Agent sentence now says each run consumes SCUs and deactivating stops the agent."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 133 statements confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 141 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-28"
+  status: "verified-with-gaps"
+  date: "2026-12-19"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 133
-  confirmed: 133
+  claims: 141
+  confirmed: 141
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -249,4 +251,11 @@ Cost now depends on which parts you use: the Posture Agent draws on SCUs every r
 risk: Medium. Agents and item-level remediation can label files and remove SharePoint sharing links, and item-level scanning needs an Entra app with Files.ReadWrite.All and Sites.ReadWrite.All; each piece is set up by an admin.
 cost: Variable. The Posture Agent consumes Security Compute Units (SCUs) each run, proactive AI insights consume Data Security Investigations compute units, and some options need Purview pay-as-you-go billing.
 impact: Low. The new experience is used by security and compliance admins; site owners can receive oversharing notices and users can lose access through removed sharing links.
+-->
+
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: status; What's changing / record: Roadmap item 532728 is Launched. | Found: "status": "Launched" | Fix: Keep the roadmap status, but add: 'The roadmap marks the experience Launched, while the Microsoft Purview overview still describes DSPM as preview.' Cite https://learn.microsoft.com/purview/purview, whose Data security section says 'Now in preview, Microsoft Data Security Posture Management (DSPM)'.
+- [supported, minor] summary; What's changing; Scope: Data sources; controls[4]; Cost and licensing / applicability: Partner integration supplies non-Microsoft signals through Microsoft Sentinel data lake. | Found: Set up Microsoft Sentinel data lake to integrate partner solutions and centralize security posture monitoring across all data sources. | Fix: Add this qualification to the partner paragraph and controls[4].note: 'The setup page still describes these integrations, but the DSPM overview says Salesforce via Varonis, Databricks via BigID, Snowflake via Cyera and Google Cloud Platform via OneTrust are no longer supported.' The overview is https://learn.microsoft.com/purview/data-security-posture-management-learn-about. Treat the four partners as the initial list, not an assurance of current availability. | Source: https://learn.microsoft.com/purview/data-security-posture-management-setup
 -->

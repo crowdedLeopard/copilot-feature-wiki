@@ -88,15 +88,17 @@ changes:
     note: "Corrected after verification: the Autonomy & actions bullet now keeps to what the roadmap description says, and the redirect sentence uses the support article's wording."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-11-29"
+  date: "2026-12-19"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 79
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0

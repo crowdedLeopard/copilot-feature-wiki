@@ -67,6 +67,12 @@ sources:
   - title: "Audit record of review sets created in eDiscovery cases (ReviewSetAdded) (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog"
     kind: "learn"
+  - title: "ediscoveryCaseSettings resource type"
+    url: "https://learn.microsoft.com/graph/api/resources/security-ediscoverycasesettings?view=graph-rest-1.0"
+    kind: "learn"
+  - title: "Update ediscoveryCaseSettings"
+    url: "https://learn.microsoft.com/graph/api/security-ediscoverycasesettings-update?view=graph-rest-1.0"
+    kind: "learn"
 videos: []
 related: ["ediscovery","microsoft-purview-compliance-portal-ediscovery-advanced-review-set-explorer","role-groups","auditing","microsoft-purview-compliance-portal-ediscovery-premium-cmk-customer-managed-keys-encryptio"]
 controls:
@@ -87,8 +93,11 @@ controls:
       surface: "Microsoft Purview portal"
       path: "eDiscovery > Cases > case > Case settings > Premium features > eDiscovery (Premium)"
       docs: "https://learn.microsoft.com/purview/edisc-settings-cases"
-    api: null
-    note: "Per case. Another Learn page says access to premium features isn't governed by the case settings toggle."
+    api:
+      kind: "graph"
+      call: "PATCH /v1.0/security/cases/ediscoveryCases/{ediscoveryCaseId}/settings"
+      docs: "https://learn.microsoft.com/graph/api/security-ediscoverycasesettings-update?view=graph-rest-1.0"
+    note: "Per case. The request body sets caseType to standard or premium (premium: advanced features for E5 tenants). Not explicitly equated with the portal toggle, which another Learn page says doesn't govern premium access."
   - governs: "Audit record of review sets created in eDiscovery cases (ReviewSetAdded)"
     scope: "tenant"
     ui:
@@ -102,7 +111,7 @@ controls:
     note: "ReviewSetAdded is listed under eDiscovery activities on the Audit log activities page. Enter ReviewSetAdded in Activities - operations names."
 confidence: "medium"
 created: "2026-11-28"
-updated: "2026-11-28"
+updated: "2026-12-19"
 roadmapModified: "2026-05-01T21:45:13"
 changes:
   - date: "2026-11-28"
@@ -123,19 +132,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-19"
+    note: "Corrected: the per-case premium features control now gives its Microsoft Graph call (PATCH case settings, request body caseType) in place of Not yet documented."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 67 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 5
 verification:
   status: "held"
   date: "2026-12-19"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 71
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "fc91714b4b337a48ca8e481cb18035c3"
+  claims: 67
+  confirmed: 66
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 2
+  hash: "cdaef94d19ce1f8fe35a35b26ccc983a"
 ---
 
 ## What's changing
@@ -204,7 +217,7 @@ The flip side is that each review set is another copy of collected content. Stor
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Who can create and manage eDiscovery cases and access case data</strong><br><small>Tenant</small><br><small class="controls__note">Assigning needs Organization Management or the Role Management role. The cmdlet runs in Security &amp; Compliance PowerShell and takes a mail-enabled security group.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Role groups › Role groups for Microsoft Purview solutions › eDiscovery Manager › Edit › Manage eDiscovery Manager › Choose users <a href="https://learn.microsoft.com/purview/edisc-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember &quot;eDiscoveryManager&quot; -Member &lt;name of security group&gt;</code> <a href="https://learn.microsoft.com/purview/edisc-permissions" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether premium eDiscovery features, under which the 100 limit is listed, are on for a case</strong><br><small class="controls__note">Per case. Another Learn page says access to premium features isn't governed by the case settings toggle.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>eDiscovery › Cases › case › Case settings › Premium features › eDiscovery (Premium) <a href="https://learn.microsoft.com/purview/edisc-settings-cases" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether premium eDiscovery features, under which the 100 limit is listed, are on for a case</strong><br><small class="controls__note">Per case. The request body sets caseType to standard or premium (premium: advanced features for E5 tenants). Not explicitly equated with the portal toggle, which another Learn page says doesn't govern premium access.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>eDiscovery › Cases › case › Case settings › Premium features › eDiscovery (Premium) <a href="https://learn.microsoft.com/purview/edisc-settings-cases" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/security/cases/ediscoveryCases/{ediscoveryCaseId}/settings</code> <a href="https://learn.microsoft.com/graph/api/security-ediscoverycasesettings-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Audit record of review sets created in eDiscovery cases (ReviewSetAdded)</strong><br><small>Tenant</small><br><small class="controls__note">ReviewSetAdded is listed under eDiscovery activities on the Audit log activities page. Enter ReviewSetAdded in Activities - operations names.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search › Activities - operations names <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog -StartDate &lt;start date&gt; -EndDate &lt;end date&gt; -Operations ReviewSetAdded</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -231,7 +244,7 @@ impact: Low. Only eDiscovery managers, administrators and reviewers who work in 
 <!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].api / absence: No automation is documented for setting whether a case has premium eDiscovery features. | Found: PATCH /security/cases/ediscoveryCases/{ediscoveryCaseId}/settings ... caseType ... The type of the eDiscovery case. The possible values are: standard, premium, unknownFutureValue. | Fix: Replace controls[1].api null with kind 'graph', call 'PATCH /v1.0/security/cases/ediscoveryCases/{ediscoveryCaseId}/settings', and docs 'https://learn.microsoft.com/graph/api/security-ediscoverycasesettings-update?view=graph-rest-1.0'. Add to its note: 'The request body sets caseType to standard or premium; Graph describes premium as a case with advanced features for E5 tenants. Microsoft does not explicitly equate this property with the portal toggle.' Preserve the existing note about the conflicting portal guidance and cite https://learn.microsoft.com/graph/api/resources/security-ediscoverycasesettings?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/security-ediscoverycasesettings-update?view=graph-rest-1.0
+- [unsupported, blocker] controls[1].api; Governance controls table / command: PATCH /v1.0/security/cases/ediscoveryCases/{ediscoveryCaseId}/settings with caseType automates whether the portal's per-case premium features are on. | Found: Searched: eDiscovery caseType premium case settings toggle Graph premium features; "caseType" "premium" "enable" eDiscovery settings. Read Graph update/resource and Purview case settings/management pages: caseType is documented, but not as this toggle. | Fix: Set controls[1].api to null for the portal toggle. Replace its note with: 'Per case. Learn's case-settings page describes this portal toggle, while its case-management page says the toggle does not govern premium access. Microsoft Graph documents updating caseType, but does not document it as automation for this toggle.' Remove the Graph call from this row in the rendered table; do not claim that no Graph case-settings operation exists.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Licence / licensing: According to the permissions page, administrators, compliance officers and legal personnel working in cases don't need an E5 licence. | Found: Administrators, compliance officers, or legal personnel who are assigned to cases as members and use premium eDiscovery features to collect, view, and analyze data don't need an E5 license. | Fix: Add: 'The Microsoft Purview service description separately says both the user whose data is analysed and the administrator performing premium analysis must have the appropriate licence or add-on; Get started with eDiscovery says both admins and users working with cases require Microsoft 365 Enterprise E3 or E5.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-purview-ediscovery and https://learn.microsoft.com/purview/edisc-get-started. | Source: https://learn.microsoft.com/purview/edisc-permissions
+- [supported, minor] Cost and licensing / licensing: Administrators, compliance officers and legal staff assigned to cases do not need an E5 licence. | Found: Administrators, compliance officers, or legal personnel who are assigned to cases as members and use premium eDiscovery features to collect, view, and analyze data don't need an E5 license. | Fix: Add: 'The Microsoft Purview service description gives different guidance: when premium features are used, both the user whose data is analysed and the administrator performing the analysis must have the appropriate licence or add-on.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-purview-ediscovery. | Source: https://learn.microsoft.com/purview/edisc-permissions
 -->

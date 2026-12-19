@@ -91,15 +91,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -196,8 +198,8 @@ cost: Low. The only cost the sources show is admin time and review of migrated g
 impact: Low. Only tenants moving from Google Workspace and their administrators are affected, plus the members of any migrated group; nothing is described as changing for other tenants.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; controls[2].note; Governance controls table / admin-path: Teams & groups > Active teams & groups > group > Membership reaches owner and member management in the Microsoft 365 admin center. | Found: expand Teams & groups ... Active teams & groups. ... Click the name of the group ... On the Membership tab, choose if you want to manage Owners or Members. ... Choose Add to add someone or click X to remove someone. | Fix: Complete controls[2].ui.path and its rendered table path as 'Teams & groups > Active teams & groups > group > Membership > Owners or Members > Add or X'. Retain the note explaining that Add adds someone and X removes someone, as documented at https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups. | Source: https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups
+- [supported, minor] controls[2].ui; Governance controls table / Owners and members / admin-path: Teams & groups > Active teams & groups > group > Membership reaches destination-group owner and member management. | Found: expand Teams & groups ... Active teams & groups. ... Click the name of the group ... On the Membership tab, choose if you want to manage Owners or Members. ... Choose Add to add someone or click X to remove someone. | Fix: Set controls[2].ui.path and the rendered table path to 'Teams & groups > Active teams & groups > group > Membership > Owners or Members > Add or X'. Retain the note that Add adds someone and X removes someone, as documented at https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups. | Source: https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups
 -->

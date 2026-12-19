@@ -93,18 +93,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 74 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 75 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 76 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-29"
+  status: "held"
+  date: "2026-12-19"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 74
+  claims: 76
+  confirmed: 72
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "54159bc43ec78b9ff49e8c0795e94147"
 ---
 
@@ -200,11 +202,14 @@ cost: Low. The Learn page names no meter or charge for organizational messages; 
 impact: Low. Admins notice first, because they author and target messages; end users see something only when a message is scheduled for them on a Windows device.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Cost and licensing: first paragraph / behaviour: The Learn page describes admin time as a cost of organizational messages. | Found: Searched: organizational messages admin time cost configure author schedule. Read the full organizational messages page and FAQ and the enable-users search excerpt. They describe configuration and authoring work but do not state admin time as a cost. | Fix: Replace 'The cost it describes is licences for the advanced features and admin time.' with 'The page describes licence requirements for advanced features. Plan for admin time to configure delivery policies and author messages.'
+- [unsupported, major] Cost and licensing: first paragraph / behaviour: The Learn page describes admin time as a cost of organizational messages. | Found: Searched: "organizational messages" "admin time" "cost"; organizational messages licensing hybrid joined cost meter Copilot credits admin time. Read organizational messages page, FAQ and enable-users excerpts; they describe configuration work, not admin time as a cost. | Fix: Replace 'The cost it describes is licences for the advanced features and admin time.' with 'The page describes licence requirements for advanced features. Plan for admin time to configure delivery policies and author messages.'
+- [contradicted, blocker] front matter: licensing.notes / licensing: Advanced features need Microsoft 365 E3 or E5, Office 365 E3 or E5, or Windows Enterprise E3 or E5. | Found: Microsoft 365 E3, E5, or E7 license; Office 365 E3, Office 365 E5, or Office 365 E7 license; Windows Enterprise E3, E5, or E7 license | Fix: Replace licensing.notes with 'Learn says advanced features (fully customised messages, group-level targeting) require the tenant to have at least one Microsoft 365 E3, E5 or E7, Office 365 E3, E5 or E7, or Windows Enterprise E3, E5 or E7 licence. Pre-made messages might still be available without them.' | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365
+- [contradicted, blocker] Cost and licensing: second paragraph / licensing: The FAQ says Windows custom messages require Windows E3 or E5, or Microsoft 365 E3 or E5. | Found: Windows custom messages require Windows Enterprise E3, E5, or E7, or Microsoft 365 E3, E5, or E7. | Fix: Replace that clause with 'Windows custom messages require Windows Enterprise E3, E5 or E7, or Microsoft 365 E3, E5 or E7', as stated at https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq. | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq
+- [contradicted, blocker] Cost and licensing: second paragraph / licensing: The FAQ says Teams custom messages require Office 365 E3 or E5, or Microsoft 365 E3 or E5. | Found: Microsoft Teams custom messages require Office 365 E3, E5, or E7, or Microsoft 365 E3, E5, or E7. | Fix: Replace that clause with 'Teams custom messages require Office 365 E3, E5 or E7, or Microsoft 365 E3, E5 or E7', as stated at https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq. | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: row 1 / admin-path: The printed Intune settings catalog route reaches Enable delivery of organizational messages (User). | Found: In the **Configuration settings** page, select **+ Add settings**. ... Under **Browse by category**, select **Experience** ... When the **Settings name** section appears: ... **Enable delivery of organizational messages (User)** | Fix: Set controls[0].ui.path and its rendered route to 'Devices > Manage devices > Configuration > Policies > Create > New Policy > Platform > Windows 10 and later > Profile type > Settings catalog > Create > Basics > Configuration settings > Add settings > Settings picker > Browse by category > Experience > Settings name > Enable delivery of organizational messages (User)'. The omitted labels are headings and non-deciding wizard stages, not missing choices. | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365
-- [supported, minor] controls[1].ui; Governance controls: row 2 / admin-path: The printed Microsoft 365 admin center route reaches the Organizational Messages Writer role checkbox. | Found: In the user's details pane, select **Manage roles** under **Roles**. ... In the **Manage admin roles** pane, select **Admin center access**, and then select **Show all by category**. ... In the **Other** section, select the checkbox next to **Organizational Messages Writer** | Fix: Set controls[1].ui.path and its rendered route to 'Show all > Users > Active users > user > Roles > Manage roles > Manage admin roles > Admin center access > Show all by category > Other > Organizational Messages Writer'. The omitted Manage admin roles pane heading is not a missing selectable step. | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq
+- [supported, minor] controls[0].ui; Governance controls: row 1 / admin-path: The printed Intune settings catalog path reaches Enable delivery of organizational messages (User). | Found: In the **Configuration settings** page, select **+ Add settings**. ... In the **Settings picker** pane: ... Under **Browse by category**, select **Experience** ... When the **Settings name** section appears: ... **Enable delivery of organizational messages (User)** | Fix: Set controls[0].ui.path and its rendered route to 'Devices > Manage devices > Configuration > Policies > Create > New Policy > Platform > Windows 10 and later > Profile type > Settings catalog > Create > Basics > Configuration settings > Add settings > Settings picker > Browse by category > Experience > Settings name > Enable delivery of organizational messages (User)'. The omissions are headings and a non-deciding wizard stage, not missing choices. | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365
+- [supported, minor] controls[1].ui; Governance controls: row 2 / admin-path: The printed Microsoft 365 admin center path reaches the Organizational Messages Writer role checkbox. | Found: select **Manage roles** under **Roles**. ... In the **Manage admin roles** pane, select **Admin center access**, and then select **Show all by category**. ... In the **Other** section, select the checkbox next to **Organizational Messages Writer** | Fix: Set controls[1].ui.path and its rendered route to 'Show all > Users > Active users > user > Roles > Manage roles > Manage admin roles > Admin center access > Show all by category > Other > Organizational Messages Writer'. The omitted Manage admin roles pane heading is not a missing selectable step. | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq
 -->

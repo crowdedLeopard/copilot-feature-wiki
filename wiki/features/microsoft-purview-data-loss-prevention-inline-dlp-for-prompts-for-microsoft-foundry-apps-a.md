@@ -87,7 +87,7 @@ controls:
     note: "Read-only monitoring. Needs the Audit Logs or View-Only Audit Logs role. Run the cmdlet in Exchange Online PowerShell."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-21"
+updated: "2026-12-19"
 roadmapModified: "2026-06-17T23:15:06"
 changes:
   - date: "2026-11-20"
@@ -106,19 +106,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 74 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 78 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-19"
+    note: "Corrected after verification: removed the unsupported sentence calling the API route separate from the planned inline enforcement, and the At rollout step now reviews, rather than enables, Purview Data Security in Foundry."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 78 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-19"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 78
-  confirmed: 76
-  unconfirmed: 2
+  confirmed: 77
+  unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "d8c94c9f4cee278445f0b9ac75dfd965"
+  attempts: 0
+  hash: "35ef653607f903072115a63e22371d1e"
 ---
 
 ## What's changing
@@ -129,7 +133,7 @@ The roadmap status is In development, with a preview target of May CY2026 and a 
 
 Microsoft Learn does not describe this roadmap feature by name. What it documents today, on its Purview page for Microsoft Foundry, is that "Support today is only available for a DLP policy that blocks prompts based on sensitive information types", configured with a PowerShell cmdlet scoped to a specific Entra-registered AI app. Learn also says Purview data security policies for Foundry interactions apply to API calls that use Microsoft Entra ID authentication with a user-context token, or that explicitly include user context. Whether general availability changes either point is not stated.
 
-For this documented route, the app must integrate with Microsoft Purview APIs and enforce the returned policy actions; enabling Purview and supplying user context alone does not establish prompt blocking. Learn's tutorial says the app sends a content activity for policy evaluation and returns policy actions the app must enforce. This API-based route is separate from the inline enforcement the roadmap plans.
+For this documented route, the app must integrate with Microsoft Purview APIs and enforce the returned policy actions; enabling Purview and supplying user context alone does not establish prompt blocking. Learn's tutorial says the app sends a content activity for policy evaluation and returns policy actions the app must enforce.
 
 ## Why it matters
 
@@ -174,7 +178,7 @@ MC1304291 names Purview admins, Microsoft Foundry admins, and organisations buil
 - Choose the sensitive information types the first policy will look for, using the existing sensitive information types in Purview.
 
 ### At rollout
-- Enable Microsoft Purview Data Security in Foundry for the subscription (row 2 of the controls table).
+- Review whether Microsoft Purview Data Security is enabled for the subscription in Foundry (row 2 of the controls table).
 - Create the DLP policy and rule for each Foundry app through the PowerShell route (row 1), after confirming that the app integrates with Purview APIs and enforces returned policy actions, starting with the policy mode MC1304291's simulation advice points to if the cmdlet allows it.
 - Tell Foundry app owners which prompts may now be blocked and who to contact.
 
@@ -213,9 +217,10 @@ cost: Variable. Microsoft's Foundry page requires Purview pay-as-you-go billing,
 impact: Low. Purview admins and Foundry app builders set this up; end users notice only if a policy blocks a prompt.
 -->
 
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: final sentence / behaviour: The API-based route is separate from the inline enforcement planned by the roadmap. | Found: Searched: Microsoft Foundry inline DLP prompts API based route separate roadmap 558565. Read ai-azure-foundry and use-the-api, including evaluateInline; no passage establishes that this route is separate from the planned feature. | Fix: Remove the sentence 'This API-based route is separate from the inline enforcement the roadmap plans.'
-- [unsupported, blocker] Governance guidance: At rollout, first bullet / admin-path: Administrators can enable Purview Data Security for a subscription using row 2's Foundry Compliance route. | Found: Searched: Microsoft Foundry Powered by Microsoft Purview enable toggle. Read ai-azure-foundry, ai-onboarding and how-to-manage-compliance-security. The row's cited route says to review enabled state; it gives no step that enables the integration there. | Fix: Replace the bullet with 'Review whether Microsoft Purview Data Security is enabled for the subscription in Foundry (row 2 of the controls table).' The cited page documents reviewing the state, not changing it.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: A blocked prompt in an app that calls the model in a workflow can surface as a failed step for the app owner. | Found: Searched: Foundry blocked prompt workflow audit DLP. Opened ai-azure-foundry and use-the-api; neither states workflow-step failure behaviour. Search results about Prompt Shields and desktop-flow DLP describe different controls. | Fix: Replace the sentence with: 'Test how each app handles a blocked prompt before enforcing the policy.'
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].note; Governance controls table / role: Searching audit records requires the Audit Logs or View-Only Audit Logs role. | Found: You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log. ... To access audit cmdlets, you must be assigned the Audit Logs or View-Only Audit Logs roles in the Exchange admin center. | Fix: Replace the role sentence in controls[2].note with: 'Needs the Audit Logs or View-Only Audit Logs role in the Microsoft Purview portal for UI searches, and in the Exchange admin center for audit cmdlets.' Keep the Exchange Online PowerShell sentence. | Source: https://learn.microsoft.com/purview/audit-search
 -->

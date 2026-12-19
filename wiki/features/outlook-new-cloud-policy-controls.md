@@ -85,17 +85,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 61 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 57
-  unconfirmed: 0
-  contradicted: 0
+  claims: 61
+  confirmed: 59
+  unconfirmed: 1
+  contradicted: 1
   attempts: 0
   hash: "0591575570c2fca6597e592835997a14"
 ---
@@ -191,8 +193,10 @@ cost: Low. Admin time to design and test policies is the only cost the sources s
 impact: Low. Admins configure it; users notice only the Outlook settings an admin chooses to set or lock for their group, and Microsoft has not yet said which settings are covered.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls / admin-path: Customization > Policy Management > Policy configurations > Create > Choose the scope > specific groups > Configure Settings reaches the general Cloud Policy settings wizard in the Microsoft 365 Apps admin center. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. To add groups, select Add Groups and choose the relevant groups. On the Configure Settings page, select the policies that you want to include in the policy configuration. | Fix: Set controls[0].ui.path and its rendered path to 'Customization > Policy Management > Policy configurations > Create > Choose the scope > specific groups > Add Groups > groups > Configure Settings'. Keep the note identifying this as the general wizard rather than documented settings for this roadmap item. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] controls[0].ui; Governance controls / admin-path: Customization > Policy Management > Policy configurations > Create > Choose the scope > specific groups > Configure Settings reaches the general Cloud Policy wizard. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... To add groups, select Add Groups and choose the relevant groups. ... On the Configure Settings page, select the policies | Fix: Set controls[0].ui.path and its rendered path to 'Customization > Policy Management > Policy configurations > Create > Choose the scope > specific groups > Add Groups > groups > Configure Settings'. Keep the note that this is the general wizard, not documented settings for this item. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [unsupported, minor] rationale: impact / default: Users notice only the Outlook settings an administrator chooses to set or lock for their group. | Found: Searched: "Cloud Policy" "Outlook" "defaults" "automatically"; Outlook on the web new Outlook Cloud Policy default values users change roadmap 571199 supported settings default licensing. Roadmap, overview, policy-management and All Accounts do not say this extension changes nothing without admin ac | Fix: Replace the impact rationale with: 'Low. Admins configure Cloud Policy; Microsoft has not stated what happens on arrival or which Outlook settings this item adds.' Keep defaultState as unknown rather than asserting that only administrator-selected settings can affect users.
+- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist tells administrators to set policy priority, but the controls table does not identify the priority control. | Found: Create a policy configuration for the pilot group only, and set priority so a broad policy does not override it. | Table rows cover the settings wizard, All Accounts, and mailbox-policy signatures; none identifies Reorder priority. | Fix: Replace the checklist bullet with 'Create a policy configuration for the pilot group only.' This removes the unmatched priority-setting instruction without adding a control row.
 -->
