@@ -132,15 +132,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-19"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -234,9 +236,9 @@ cost: Low. Administration effort; licensing for the management server is not yet
 impact: Medium. Developers and integrators are the main users; agents built on the servers affect end users.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: premium connectors / licensing: Whether premium connectors require a licence depends on the consuming product and its licence. | Found: Users with the free plan or one of the Microsoft 365 license plans can only access standard connectors, but most of the other license plans and trials provide access to premium connectors. | Fix: Add https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs to sources for this general statement. The already-cited Copilot Studio billing page separately states that its standalone subscription connects to data using premium connectors. | Source: https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: Connector data policy configuration starts at Security > Data and privacy > Data policy > New Policy in Power Platform admin center. | Found: select Security ... Data and privacy. ... select Data policy. ... select New Policy ... In the Prebuilt connectors section, select a Blockable connector ... Select Configure connectors and then Connector actions. | Fix: The path reaches the correct policy wizard but stops early. Replace controls[3].ui.path and its rendered path with 'Security > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Configure connectors > Connector actions > Allow or Deny', as documented at https://learn.microsoft.com/power-platform/admin/connector-action-control. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
+- [supported, minor] Cost and licensing: premium connectors / licensing: Whether premium connectors require a licence depends on the consuming product and its licence. | Found: Users with the free plan or one of the Microsoft 365 license plans can only access standard connectors, but most of the other license plans and trials provide access to premium connectors. | Fix: Add https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs to sources for this general statement. The cited Copilot Studio billing page separately states: 'The standalone Copilot Studio subscription lets you build agents on any supported channel and connect to any data using premium connectors.' | Source: https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: Connector data policy configuration starts at Power Platform admin center > Security > Data and privacy > Data policy > New Policy. | Found: select **Security** ... select **Data and privacy**. ... select **Data policy**. ... select **New Policy** ... In the **Prebuilt connectors** section, select a *Blockable* connector ... Select **Configure connectors** and then **Connector actions**. | Fix: Replace controls[3].ui.path and the corresponding rendered path with 'Security > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Configure connectors > Connector actions > Allow or Deny', as documented at https://learn.microsoft.com/power-platform/admin/connector-action-control. The current path reaches the correct wizard but stops before its connector controls. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
 -->

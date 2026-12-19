@@ -76,18 +76,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 73 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 59 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-14"
+  status: "held"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 57
+  claims: 65
+  confirmed: 62
   unconfirmed: 2
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "20d64a577d21f2c33fb3397c297c48b0"
 ---
 
@@ -180,10 +182,12 @@ cost: Low. The cost the sources show is admin and organiser time for communicati
 impact: Medium. Organisers of meetings with presenters and webinars, and the production staff they designate, will see a new option in meeting options; other users will not.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: Advanced event features are available with Office 365 E1, E3 and E5 and Microsoft 365 E3, E5 and E7, without stating the required service-plan qualification. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: In licensing.notes and the first Cost and licensing paragraph, add immediately after the listed licences: 'The Microsoft Teams Events service plan must be enabled to use advanced event features.' The requirement is stated at https://learn.microsoft.com/microsoftteams/events-licensing. Retain the qualification that separate licensing for the dropdown is not specified. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown because no separate entitlement for the new dropdown is published. | Found: Advanced event features: These licenses provide the full Teams events feature set. They include the foundational capabilities plus advanced features such as event workflows, customization, production controls, monitoring, insights, and higher engagement event capacity. | Fix: Set licensing.model to 'included'. Retain the existing notes naming Office 365 E1, E3 and E5 and Microsoft 365 E3, E5 and E7 and the qualification that separate dropdown licensing is not specified. The cited https://learn.microsoft.com/microsoftteams/events-licensing supplies the product-level entitlement for this new option. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
-- [unsupported, minor] rationale: impact / behaviour: Designated production staff will see the new dropdown in meeting options. | Found: Searched: Microsoft Teams production tools dropdown visibility designated production staff meeting options. Read MC1443520, town hall Support and Graph beta onlineMeetingBase. Staff are affected, but none states that designation makes the dropdown visible to them. | Fix: Replace the impact rationale with: 'Medium. Organisers of meetings with presenters and webinars will see a new option in meeting options; Microsoft also identifies designated production staff as affected.'
-- [unsupported, minor] rationale: impact / behaviour: Users other than organisers and designated production staff will not see the new option. | Found: Searched: Microsoft Teams production tools dropdown visibility designated production staff meeting options. Read MC1443520, town hall Support and Graph beta onlineMeetingBase; none states this exhaustive visibility restriction for the dropdown. | Fix: Remove 'other users will not' from the impact rationale. Use: 'Medium. Organisers of meetings with presenters and webinars will see a new option in meeting options; Microsoft also identifies designated production staff as affected.'
+- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown because no separate entitlement for the new dropdown is published. | Found: Advanced event features: These licenses provide the full Teams events feature set. They include the foundational capabilities plus advanced features such as event workflows, customization, production controls, monitoring, insights, and higher engagement event capacity. | Fix: Set licensing.model to 'included': the cited events licensing overview supplies the product-level entitlement, including production controls, for this new option. Retain the narrower qualification that separate dropdown licensing is not specified; apply the service-plan qualification identified in the licensing-notes finding. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
+- [unsupported, minor] rationale: impact / behaviour: Designated production staff will see the new dropdown in meeting options. | Found: Searched: Who has control of production tools default specific people; production tools onlineMeeting Graph. Read MC1443520, full Support procedure and Graph beta meetingOptionsWebUrl documentation: staff are affected, but designation is not documented as showing them the dropdown. | Fix: Replace the impact rationale with: 'Medium. Organisers of meetings with presenters and webinars will see a new option in meeting options; Microsoft also identifies designated production staff as affected.' MC1443520 supports both statements.
+- [unsupported, minor] rationale: impact / behaviour: Users other than organisers and designated production staff will not see the new option. | Found: Searched: Who has control of production tools default specific people; production tools onlineMeeting Graph. Read MC1443520, Support production tools and Graph beta onlineMeetingBase: none states this exhaustive restriction on dropdown visibility. | Fix: Remove 'other users will not'. Use the replacement impact rationale: 'Medium. Organisers of meetings with presenters and webinars will see a new option in meeting options; Microsoft also identifies designated production staff as affected.'
 -->

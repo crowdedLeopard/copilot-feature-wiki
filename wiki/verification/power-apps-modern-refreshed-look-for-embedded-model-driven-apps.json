@@ -3,7 +3,7 @@
   "roadmapId": 571682,
   "title": "Power Apps: modern, refreshed look reaches embedded model-driven apps on the semiannual channel",
   "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "date": "2026-12-19",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 48,
-    "confirmed": 47,
+    "claims": 50,
+    "confirmed": 49,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 4
   },
-  "summary": "The roadmap details, release-channel controls, default state and product-level licensing model are supported. Minor corrections should acknowledge conflicting licensing guidance, cite Microsoft's no-data-or-permissions-impact statement, and remove a checklist step whose controls have no table rows.",
+  "summary": "The roadmap facts, always-enabled default, environment release-channel control and API are supported. Minor corrections should acknowledge conflicting licensing guidance, cite the source for unchanged data and permissions, and remove a checklist instruction for controls missing from the table.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; What's changing; Scope",
+      "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "This Power Apps change applies to model-driven apps.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Power Apps\"]; Applies to\nModel-driven apps",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "title; summary; What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "The change extends consistent Fluent styling and interaction patterns to model-driven content embedded inside another host.",
+      "claim": "The change extends the modern, refreshed look to embedded model-driven app experiences inside another host.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Extends the modern, refreshed look to embedded app experiences so model-driven app content retains consistent Fluent styling and interaction patterns when it appears inside another host.",
@@ -47,10 +36,21 @@
       "fix": null
     },
     {
+      "n": 2,
+      "where": "summary; What's changing; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "Embedded model-driven content retains consistent Fluent styling and interaction patterns.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "model-driven app content retains consistent Fluent styling and interaction patterns when it appears inside another host.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 3,
       "where": "What's changing; Why it matters; Scope; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "The roadmap says the embedded look was previously enabled for the monthly channel with release 2602.1.",
+      "claim": "The roadmap says this was previously enabled for the monthly channel with release 2602.1.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This was previously enabled for the monthly channel with the 2602.1 release",
@@ -59,9 +59,9 @@
     },
     {
       "n": 4,
-      "where": "title; summary; What's changing; Scope; Governance guidance: Before rollout",
+      "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap enables the embedded look on the semiannual channel with release 2609.3.",
+      "claim": "The roadmap enables this for the semiannual channel with release 2609.3.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "is now being enabled for the semiannual channel with the 2609.3 release.",
@@ -70,12 +70,12 @@
     },
     {
       "n": 5,
-      "where": "front matter: defaultState; summary; What's changing; Risk assessment; Scope; rationale: impact",
-      "type": "default",
-      "claim": "The default state is on: the roadmap's feature scope is Users (always enabled), without users choosing the new look.",
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap's Applies to field is Model-driven apps.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Feature Scope\nUsers (always enabled)",
+      "quote": "Applies to\nModel-driven apps",
       "severity": null,
       "fix": null
     },
@@ -83,10 +83,10 @@
       "n": 6,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
       "severity": null,
       "fix": null
     },
@@ -94,10 +94,10 @@
       "n": 7,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
       "severity": null,
       "fix": null
     },
@@ -108,7 +108,7 @@
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\",\n    \"GCC\",\n    \"GCC High\"\n  ]",
       "severity": null,
       "fix": null
     },
@@ -119,7 +119,7 @@
       "claim": "The roadmap lists GCC.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\",\n    \"GCC\",\n    \"GCC High\"\n  ]",
       "severity": null,
       "fix": null
     },
@@ -130,7 +130,7 @@
       "claim": "The roadmap lists GCC High.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\",\n    \"GCC\",\n    \"GCC High\"\n  ]",
       "severity": null,
       "fix": null
     },
@@ -141,7 +141,7 @@
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\",\n  \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
@@ -158,17 +158,50 @@
     },
     {
       "n": 13,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "Learn says the New Look wave 1 became mandatory for all users by the April 2026 semiannual release.",
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
-      "quote": "By the April 2026 semiannual release, all users must use the New Look (wave 1 of the modernization arc).",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Risk assessment; rationale: impact",
+      "type": "default",
+      "claim": "The look is on for its intended users without their choosing it, as the roadmap's Users (always enabled) scope states.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Feature Scope\nUsers (always enabled)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-10-13T23:01:05.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-10-13T23:01:05\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Learn says the New Look wave 1 became mandatory for all users by the April 2026 semiannual release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
+      "quote": "By the **April 2026 semiannual release**, all users must use the **New Look** (wave 1 of the modernization arc).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Learn says makers can no longer switch a model-driven app back to the classic look.",
@@ -179,29 +212,40 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 18,
       "where": "What's changing",
       "type": "date",
-      "claim": "Learn's modern-look page says the mail app will be enabled on the semi-annual channel with the October 2026 update.",
+      "claim": "The modern-look page says the mail app will be enabled on the semi-annual channel with the October 2026 update.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
-      "quote": "The mail app supports the modern, refreshed look. It's on by default for environments on the monthly channel as part of the February 2026 release, and will be enabled on the semi-annual channel with the October 2026 update.",
+      "quote": "The mail app supports the modern, refreshed look. It's on by default for environments on the [monthly channel](../maker/model-driven-apps/channel-overview) as part of the February 2026 release, and will be enabled on the semi-annual channel with the October 2026 update.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
+      "n": 19,
       "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Learn does not identify this embedded modern-look experience by name or enumerate its host apps.",
+      "claim": "Microsoft Learn does not describe this embedded experience under that name or identify its embedded hosts.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"embedded\" \"modern, refreshed look\" host setting; read modern-fluent-design, channel-overview and channel-change. Results describe browser, mail and mobile experiences, not named embedded hosts for this roadmap item.",
+      "quote": "Searched: \"embedded\" \"modern\" \"look\" model-driven apps. Opened modern-fluent-design, channel-overview and channel-change; results described mobile, the mail app, or canvas apps embedded in model-driven forms, not this embedded model-driven experience.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 20,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft recommends the semi-annual channel for users needing more training and extensive testing before end-user-impacting features roll out.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "For users in your organization where more training and extensive testing are needed before rollout out of new end user impacting features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "record",
       "claim": "The roadmap describes a styling change and names no new data access.",
@@ -212,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 22,
       "where": "Why it matters; Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap description names no permission, role or sign-in change.",
+      "claim": "The roadmap description mentions no permission, role or sign-in change.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Extends the modern, refreshed look to embedded app experiences so model-driven app content retains consistent Fluent styling and interaction patterns when it appears inside another host.",
@@ -223,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 23,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap description names no automated action.",
+      "claim": "The roadmap description mentions no automated action.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Extends the modern, refreshed look to embedded app experiences so model-driven app content retains consistent Fluent styling and interaction patterns when it appears inside another host.",
@@ -234,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 24,
       "where": "Why it matters",
       "type": "record",
       "claim": "The roadmap record describes no change to spend.",
@@ -245,29 +289,18 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Microsoft recommends the semi-annual channel where users need more training and testing before end-user-impacting features arrive.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
-      "quote": "For users in your organization where more training and extensive testing are needed before rollout out of new end user impacting features.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
+      "n": 25,
       "where": "Risk assessment: Change & support; Governance guidance: Before rollout; Open questions",
       "type": "behaviour",
-      "claim": "Learn lists classic theme customizations as no longer honored by the modern look.",
+      "claim": "Learn lists classic theme customisations as no longer honoured by the modern look.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
-      "quote": "With the modern, refreshed look, Power Apps no longer honors classic theme customizations.",
+      "quote": "With the modern, refreshed look, Power Apps no longer honors [classic theme customizations](../maker/model-driven-apps/create-themes-organization-branding).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 26,
       "where": "Risk assessment: Change & support; Governance guidance: Before rollout; Open questions",
       "type": "behaviour",
       "claim": "Learn says only SVG custom icons are supported in navigation with the modern look.",
@@ -278,46 +311,13 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The licensing FAQ says model-driven apps are premium apps by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq",
-      "quote": "Model-driven apps use Dataverse and are premium apps by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The licensing FAQ says every model-driven app user needs a license providing Power Apps premium use rights.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq",
-      "quote": "Every user who runs a model-driven app needs a license that provides Power Apps premium use rights.",
-      "severity": "minor",
-      "fix": "Retain the FAQ attribution. Add to Cost and licensing: \"Learn's app-sharing page separately says that users assigned the Environment Maker security role don't require licenses to use model-driven apps; the two pages differ on this exception.\" Add https://learn.microsoft.com/power-apps/maker/model-driven-apps/share-model-driven-app to sources. That page states: \"Users who have the Environment Maker security role assigned don't require licenses to use model-driven apps.\""
-    },
-    {
-      "n": 26,
-      "where": "front matter: licensing.model; rationale: cost",
-      "type": "licensing",
-      "claim": "The refresh is an included option within the product's existing Power Apps premium-use entitlement, not a separately documented add-on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq",
-      "quote": "Every user who runs a model-driven app needs a license that provides Power Apps premium use rights.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 27,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft names no license, price or meter specific to this visual refresh.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The visual refresh is an included option within model-driven apps covered by Power Apps premium use rights.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"embedded\" \"modern\" \"model-driven apps\" \"look\" licensing price meter. Read modern-fluent-design and powerapps-licensing-faq and the pay-as-you-go-meters search excerpt. These describe the look or general app entitlements, not a refresh-specific charge.",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq",
+      "quote": "Model-driven apps use Dataverse and are premium apps by default. Every user who runs a model-driven app needs a license that provides Power Apps premium use rights.",
       "severity": null,
       "fix": null
     },
@@ -325,65 +325,65 @@
       "n": 28,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The FAQ links to the Power Platform Licensing Guide for the complete current list of qualifying licenses.",
+      "claim": "Learn's licensing FAQ says model-driven apps are premium apps by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq",
-      "quote": "For the complete and current list of qualifying licenses that provide premium Power Apps use rights, refer to the Microsoft Power Platform Licensing Guide.",
+      "quote": "Model-driven apps use Dataverse and are premium apps by default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "The semi-annual channel enables generally available features in April and October.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Learn's licensing FAQ says every model-driven app user needs a licence providing Power Apps premium use rights.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
-      "quote": "The semi-annual channel turns on generally available (GA) ready features twice a year, in April and October.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq",
+      "quote": "Every user who runs a model-driven app needs a license that provides Power Apps premium use rights.",
+      "severity": "minor",
+      "fix": "Retain the FAQ attribution. Add: \"Learn's app-sharing page separately says users assigned the Environment Maker security role don't require licenses to use model-driven apps; the pages differ on this exception.\" Cite https://learn.microsoft.com/power-apps/maker/model-driven-apps/share-model-driven-app, which states that exception."
     },
     {
       "n": 30,
-      "where": "Scope; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Semi-annual builds follow a gradual weekly rollout, so environments receive the build on different dates.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft names no licence specific to this visual refresh.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
-      "quote": "Because builds roll out to the region groups over successive weekends, the date an environment receives a given build depends on its region group.",
+      "source": null,
+      "quote": "Searched: Power Apps modern refreshed look embedded license price meter. Opened modern-fluent-design and powerapps-licensing-faq; read licensing overview and meter search excerpts. These give product entitlements, not a licence specific to this refresh.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "A URL override is checked first when determining the effective release channel.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no price specific to this visual refresh.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
-      "quote": "The order of checks to determine which setting controls the channel is:\n1. URL override.",
+      "source": null,
+      "quote": "Searched: Power Apps modern refreshed look embedded license price meter. Opened modern-fluent-design and powerapps-licensing-faq; read pay-as-you-go-meters search excerpts. No refresh-specific price appeared.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Scope; controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "A user channel override is checked before app and environment release-channel settings.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft names no meter specific to this visual refresh.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
-      "quote": "2. User channel override.\n3. App release channel value other than Auto (for example, Monthly, Semi-annual).\n4. Environment release channel value other than Auto (for example, Monthly, Semi-annual).",
+      "source": null,
+      "quote": "Searched: Power Apps modern refreshed look embedded license price meter. Opened modern-fluent-design and powerapps-licensing-faq; read pay-as-you-go-meters search excerpts. The Power Apps per-app meter is documented, but no refresh-specific meter appeared.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Scope; controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "An explicit app release channel other than Auto is checked before the environment release channel.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing FAQ links to the Microsoft Power Platform Licensing Guide for the full current list of qualifying licences.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
-      "quote": "3. App release channel value other than Auto (for example, Monthly, Semi-annual).\n4. Environment release channel value other than Auto (for example, Monthly, Semi-annual).",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq",
+      "quote": "For the complete and current list of qualifying licenses that provide premium Power Apps use rights, refer to the [Microsoft Power Platform Licensing Guide](https://go.microsoft.com/fwlink/?linkid=2085130).",
       "severity": null,
       "fix": null
     },
@@ -391,40 +391,73 @@
       "n": 34,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "The non-Auto environment release channel is the next check after a non-Auto app channel.",
+      "claim": "The semi-annual channel turns on GA-ready features in April and October.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
-      "quote": "4. Environment release channel value other than Auto (for example, Monthly, Semi-annual).",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "The *semi-annual channel* turns on generally available (GA) ready features twice a year, in April and October.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The environment channel control is at Power Platform admin center > Manage > Environments > environment > Settings > Product > Behavior > Release channel > Model-driven app release channel.",
+      "where": "Scope; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Semi-annual releases follow a gradual weekly rollout rather than arriving everywhere on one date.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/settings-behavior",
-      "quote": "select Manage. ... select Environments. ... select an environment. ... select Settings. ... Expand Product, and then select Behavior.\n## Release channel\n| Model-driven app release channel |",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "Like the monthly channel, each semi-annual release follows the gradual weekly rollout across the same region groups, starting with the first release region and reaching each subsequent region group on the following weekend.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "PATCH /organizations(<organizationid>) updates the Organization row used for the environment's release channel.",
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "An environment receives the feature when its build arrives according to its rollout schedule.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
-      "quote": "| `Update`Event: True | `PATCH` /organizations(*organizationid*)See Update |",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "Because builds roll out to the region groups over successive weekends, the date an environment receives a given build depends on its region group.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
+      "where": "Scope; controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Learn checks URL override, user override, non-Auto app channel and non-Auto environment channel in that order.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "1. URL override.\n2. User channel override.\n3. App release channel value other than Auto (for example, Monthly, Semi-annual).\n4. Environment release channel value other than Auto (for example, Monthly, Semi-annual).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The environment channel is at Power Platform admin center > Manage > Environments > environment > Settings > Product > Behavior > Release channel > Model-driven app release channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/settings-behavior",
+      "quote": "select **Manage** ... select **Environments** ... select an environment ... select **Settings** ... Expand **Product**, and then select **Behavior**.\n## Release channel\n| Model-driven app release channel",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /organizations(<organizationid>) updates the organization record used to set its release channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
+      "quote": "| `Update`Event: True | `PATCH` /organizations(*organizationid*)See [Update](/en-us/powerapps/developer/data-platform/webapi/update-delete-entities-using-web-api#basic-update)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
       "where": "controls[0].note; Governance controls",
       "type": "role",
-      "claim": "Updating the environment behavior setting requires the System Administrator security role or equivalent permissions.",
+      "claim": "Changing the environment behaviour setting requires the System Administrator security role or equivalent permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/settings-behavior",
       "quote": "Make sure you have the System Administrator security role or equivalent permissions to update the settings.",
@@ -432,95 +465,84 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "The request-body property releasechannel is the writable Organization column that changes the environment channel.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
-      "quote": "## Writable columns/attributes\nThese columns/attributes return true for either IsValidForCreate or IsValidForUpdate (usually both).\n- ReleaseChannel\n### ReleaseChannel\n| LogicalName | `releasechannel` |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "The releasechannel value 3 selects the Semi-annual channel.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
-      "quote": "#### ReleaseChannel Choices/Options\n| Value | Label |\n| 3 | Semi-annual channel |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[0].governs; Governance controls",
-      "type": "applicability",
-      "claim": "The release-channel control governs when model-driven app features arrive rather than switching this specific look on or off.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
-      "quote": "You can control how often the users in your organization get these new features by specifying the release channel.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 41,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The channel-change page says model-driven apps in Power Platform environments use Monthly when the app channel is Auto, regardless of the environment channel.",
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The request body sets the writable releasechannel property to 3 for Semi-annual channel.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
-      "quote": "Model-driven apps in Power Platform environments use Monthly when the app release channel is Auto regardless of the environment release channel. All model-driven apps in Power Platform environments need to set the app release channel explicitly.",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
+      "quote": "## Writable columns/attributes\nThese columns/attributes return true for either **IsValidForCreate** or **IsValidForUpdate** (usually both).\n### ReleaseChannel\n| LogicalName | `releasechannel` |\n| 3 | **Semi-annual channel** |",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Makers can set the app release channel in the app designer or the Solutions area.",
+      "where": "controls[0].governs; Governance controls",
+      "type": "applicability",
+      "claim": "The release channel controls when model-driven app features arrive rather than acting as a switch specific to this look.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
-      "quote": "Use the app channel to override the release channel for a model-driven app by using Power Apps app designer or the Solutions area.",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "You can control how often the users in your organization get these new features by specifying the release channel.\n\nThe release channel settings described in this article apply to model-driven apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "Governance controls; Open questions",
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The modern-look page says admins can turn off the New Look with the New look for model driven apps app setting.",
+      "claim": "Learn says model-driven apps in Power Platform environments use Monthly when their app channel is Auto regardless of the environment channel.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
-      "quote": "Admins can turn off the New Look for all users by updating the New look for model driven apps app setting.",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "Model-driven apps in Power Platform environments use **Monthly** when the app release channel is **Auto** regardless of the environment release channel. All model-driven apps in Power Platform environments need to set the app release channel explicitly.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "Governance controls; Open questions",
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The app-settings page says the New Look setting is hidden and ignored when the New Look becomes mandatory.",
+      "claim": "Makers can set the app release channel through the app designer or Solutions area.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/app-properties",
-      "quote": "This setting is hidden and ignored with the 2026 Wave 1 release when the new look becomes mandatory.",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "Use the app channel to override the release channel for a model-driven app by using Power Apps [app designer](model-driven-app-glossary#app-designer) or the **Solutions** area.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
       "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Neither the modern-look page nor the app-settings page explicitly states whether the New Look setting covers this embedded experience.",
+      "type": "behaviour",
+      "claim": "The modern-look page says admins can turn off the New Look using the New look for model driven apps app setting.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"embedded\" \"modern, refreshed look\" host setting. Read modern-fluent-design and app-properties, including Revert to the classic look and Features; neither identifies this embedded experience as within the setting's scope.",
+      "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
+      "quote": "Admins can turn off the New Look for all users by updating the **New look for model driven apps** app setting.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
+      "where": "Governance controls; Open questions",
+      "type": "behaviour",
+      "claim": "The app settings page instead says the New Look setting is hidden and ignored when the New Look becomes mandatory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/app-properties",
+      "quote": "This setting is hidden and ignored with the **2026 Wave 1** release when the new look becomes mandatory.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Neither the modern-look page nor the app settings page says whether that rollback setting covers embedded app experiences.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"embedded\" \"modern\" \"look\" model-driven apps. Opened modern-fluent-design and app-properties in full. Their New Look setting descriptions do not identify embedded model-driven hosts or specify rollback coverage for them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
       "where": "rationale: risk",
       "type": "behaviour",
       "claim": "Learn says the modern-look change does not affect data.",
@@ -528,10 +550,10 @@
       "source": "https://learn.microsoft.com/power-platform/important-changes-coming#deprecation-of-the-classic-look-for-model-driven-apps",
       "quote": "There is no impact on app logic, data, or permissions.",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/power-platform/important-changes-coming#deprecation-of-the-classic-look-for-model-driven-apps to sources for the risk rationale's statement that Learn says the modern look does not change data."
+      "fix": "Add https://learn.microsoft.com/power-platform/important-changes-coming#deprecation-of-the-classic-look-for-model-driven-apps to sources for the rationale's statement that Learn says the change does not affect data."
     },
     {
-      "n": 47,
+      "n": 49,
       "where": "rationale: risk",
       "type": "behaviour",
       "claim": "Learn says the modern-look change does not affect permissions.",
@@ -539,10 +561,10 @@
       "source": "https://learn.microsoft.com/power-platform/important-changes-coming#deprecation-of-the-classic-look-for-model-driven-apps",
       "quote": "There is no impact on app logic, data, or permissions.",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/power-platform/important-changes-coming#deprecation-of-the-classic-look-for-model-driven-apps to sources for the risk rationale's statement that Learn says the modern look does not change permissions; this is the same source addition as for data."
+      "fix": "Add https://learn.microsoft.com/power-platform/important-changes-coming#deprecation-of-the-classic-look-for-model-driven-apps to sources for the rationale's statement that Learn says the change does not affect permissions; this is the same source addition as for data."
     },
     {
-      "n": 48,
+      "n": 50,
       "where": "Governance guidance: Before rollout; Governance controls table",
       "type": "consistency",
       "claim": "Every control the governance checklist asks readers to inspect has a corresponding controls-table row.",
@@ -550,16 +572,16 @@
       "source": "page",
       "quote": "Check whether any app or user in those environments overrides the environment channel; see the note under the table for the order Learn gives. ... When the look arrives: the model-driven app release channel for an environment",
       "severity": "minor",
-      "fix": "Remove the Before rollout bullet beginning 'Check whether any app or user in those environments overrides the environment channel'; the app and user override checks have no corresponding controls-table rows. Retain the explanatory qualifications below the table."
+      "fix": "Remove the Before rollout bullet beginning \"Check whether any app or user in those environments overrides the environment channel\" because the app and user override controls have no table rows. Retain the explanatory qualifications below the table."
     }
   ],
   "precheck": {
-    "at": "2026-12-14T07:35:23.774Z",
+    "at": "2026-12-19T09:12:34.865Z",
     "summary": {
       "links": 8,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
       "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
@@ -572,38 +594,38 @@
       },
       {
         "url": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/settings-behavior",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/app-properties",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -612,7 +634,7 @@
         "side": "ui",
         "governs": "When the look arrives: the model-driven app release channel for an environment",
         "docs": "https://learn.microsoft.com/power-platform/admin/settings-behavior",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage",
           "Environments",
@@ -622,14 +644,22 @@
           "Release channel",
           "Model-driven app release channel"
         ],
-        "missing": []
+        "missing": [
+          "Manage",
+          "Environments",
+          "Settings",
+          "Product",
+          "Behavior",
+          "Release channel",
+          "Model-driven app release channel"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "When the look arrives: the model-driven app release channel for an environment",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
-        "reachable": true,
+        "reachable": false,
         "token": "PATCH /organizations(<organizationid>)",
         "found": false
       }
@@ -657,6 +687,12 @@
     },
     {
       "date": "2026-12-07",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

@@ -2,154 +2,72 @@
   "slug": "power-apps-start-sharepoint-connected-canvas-apps-with-a-modern-responsive-template-previe",
   "roadmapId": 580458,
   "title": "Power Apps: modern responsive template for canvas apps created from SharePoint lists",
-  "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "status": "held",
+  "date": "2026-12-19",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-19",
+    "reasons": [
+      "1 blocking finding (claim 63)"
+    ]
+  },
   "counts": {
-    "claims": 71,
-    "confirmed": 71,
-    "unconfirmed": 0,
+    "claims": 76,
+    "confirmed": 75,
+    "unconfirmed": 1,
     "contradicted": 0,
-    "blocker": 0,
+    "blocker": 1,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing is supported by the roadmap and Microsoft documentation. Two minor corrections remain: complete the data-policy navigation path and replace the unnecessary caveat about whether general connector policies cover generated apps.",
+  "summary": "Hold: the automation row points to policy creation without documentation showing how the printed call sets the connector combinations it claims to govern. Microsoft documents a separate connector-classification command. The roadmap facts and licensing statements are supported; the data-policy path and applicability note also need minor corrections.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; Scope",
+      "where": "summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Power Apps as the product.",
+      "claim": "Power Apps is updating the canvas-app generation experience for SharePoint and Microsoft Lists lists.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Power Apps\"]",
+      "quote": "the updated SharePoint/Microsoft Lists app-from-data experience gives makers responsive record browsing with grid and list views",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: status; What's changing",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The updated template provides responsive record browsing with grid and list views.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\"",
+      "quote": "responsive record browsing with grid and list views",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "front matter: targetDate; What's changing; Open questions",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap target is February CY2027, not a committed availability date.",
+      "claim": "The updated template provides separate screens for creating and editing records.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"February CY2027\"; \"status\": \"In development\"",
+      "quote": "plus separate screens for creating and editing records",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "front matter: previewDate; What's changing",
+      "where": "What's changing; Why it matters; Change & support; rationale: risk",
       "type": "record",
-      "claim": "The roadmap preview target is November CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"November CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The record lists both General Availability and Preview release phases.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing; Scope; Open questions",
-      "type": "record",
-      "claim": "The roadmap describes public preview in early-release environments.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "During public preview in early-release environments, the updated SharePoint/Microsoft Lists app-from-data experience gives makers responsive record browsing",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "The change updates the app-from-data experience for SharePoint and Microsoft Lists lists.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "the updated SharePoint/Microsoft Lists app-from-data experience",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The updated experience provides responsive record browsing with grid and list views.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "gives makers responsive record browsing with grid and list views",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The updated template has separate screens for creating and editing records.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "plus separate screens for creating and editing records.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "The generated app is a standalone canvas app, not an embedded customized SharePoint form.",
+      "claim": "The result is a standalone canvas app, not an embedded SharePoint customized form.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "It creates a standalone canvas app, not an embedded SharePoint customized form.",
@@ -157,18 +75,7 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "Why it matters; Governance guidance; rationale: risk",
-      "type": "record",
-      "claim": "Connector and formula delegation limits still apply.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Connector and formula delegation limits still apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
+      "n": 5,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The updated template uses responsive containers.",
@@ -179,7 +86,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 6,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The updated template uses a modern Data Grid.",
@@ -190,7 +97,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 7,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The updated template uses modern forms.",
@@ -201,7 +108,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 8,
       "where": "What's changing; Scope",
       "type": "behaviour",
       "claim": "The generated layout depends on the template available in the maker's environment.",
@@ -212,8 +119,8 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing",
+      "n": 9,
+      "where": "What's changing; Open questions",
       "type": "behaviour",
       "claim": "Learn also describes a responsive single-screen template combining browsing and editing.",
       "status": "supported",
@@ -223,18 +130,29 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "Microsoft has not stated which template an environment gets by default or what happens on arrival.",
+      "n": 10,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated which template each environment gets by default.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: modern-controls template environment default; SharePoint canvas app updated template default admin rollout. Read app-from-sharepoint and Manage feature settings; neither specifies template assignment or arrival defaults. The roadmap states preview scope, not a default.",
+      "quote": "Searched: SharePoint canvas app updated modern responsive template default environment availability admin switch. Read app-from-sharepoint in full and environment refresh-cadence search results; no template-selection default found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A view switch on the records screen chooses between grid and list views.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
+      "quote": "Use the view switch on the records screen to choose a grid or a list",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Grid view displays records in columns.",
@@ -245,7 +163,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 13,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The grid edit action appears when exactly one row is selected.",
@@ -256,10 +174,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "List view is a compact list whose items open record details.",
+      "claim": "List view is a compact list from which an item's details can be opened.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
       "quote": "List | Review a compact list and open an item to view its details.",
@@ -267,63 +185,140 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The new-record form uses one column below an app width of 768.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
-      "quote": "The new-record form uses one column below an app width of 768",
+      "quote": "The new-record form uses one column below an app width of `768`",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The new-record form uses two columns at app widths of 768 or greater.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
-      "quote": "and two columns at widths of 768 or greater.",
+      "quote": "two columns at widths of `768` or greater",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The app-from-list Learn page does not mark itself as preview.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: read the complete Create a canvas app with data from a list page at learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint for preview or prerelease markings; none appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview target is November CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"November CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is February CY2027, not a committed availability date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2027\", \"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and no other clouds.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists both General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap describes public preview in early-release environments.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "During public preview in early-release environments",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The app-from-list Learn page does not itself mark the template as preview.",
+      "where": "Why it matters; Before rollout; rationale: risk",
+      "type": "record",
+      "claim": "Connector and formula delegation limits still apply.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: preview in the complete fetched Create a canvas app with data from a list article. It describes the updated template without a preview designation; the briefing separately reports the roadmap's Preview phase.",
+      "source": "roadmap record",
+      "quote": "Connector and formula delegation limits still apply.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Why it matters; Governance guidance",
+      "where": "Why it matters; Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Generated counts and collection-backed results do not guarantee that every record in a large list is loaded.",
+      "claim": "The generated canvas app connects to the list the maker selects.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
-      "quote": "Generated counts and collection-backed results don't guarantee that every record in a large list is loaded.",
+      "quote": "Select a list or select the sample list you created earlier, and then select Create app. ... When you create the app, Power Apps Studio opens with a generated app connected to your list.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "Why it matters; Risk assessment / Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "The app is connected to the list the maker selects.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
-      "quote": "Select a list ... and then select Create app. ... Power Apps Studio opens with a generated app connected to your list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment / Data exposure",
+      "where": "Data exposure",
       "type": "behaviour",
       "claim": "Adding or editing information in the app updates the source list.",
       "status": "supported",
@@ -333,19 +328,19 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Risk assessment / Data exposure",
+      "n": 28,
+      "where": "Data exposure",
       "type": "applicability",
-      "claim": "Data-source permissions and connections, not the visual template, govern access to the list data.",
+      "claim": "Access to the underlying data depends on source permissions and connections rather than on the template.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/share-app",
-      "quote": "For a shared app to function as you expect, you must also manage permissions for the data source or sources on which the app is based",
+      "quote": "For a shared app to function as you expect, you must also manage permissions for the data source or sources on which the app is based ... You might also need to share other resources ... such as flows, gateways, or connections.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risk assessment / Data exposure",
+      "n": 29,
+      "where": "Data exposure",
       "type": "behaviour",
       "claim": "Grid view filters a generated collection.",
       "status": "supported",
@@ -355,30 +350,30 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment / Data exposure",
+      "n": 30,
+      "where": "Data exposure",
       "type": "behaviour",
       "claim": "List view filters the connected data source.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
-      "quote": "while list view filters the connected data source.",
+      "quote": "while list view filters the connected data source",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Data exposure; After rollout",
+      "type": "behaviour",
+      "claim": "Generated counts and collection-backed results do not guarantee that all large-list records are loaded.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
+      "quote": "Generated counts and collection-backed results don't guarantee that every record in a large list is loaded.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Risk assessment / Data exposure; Governance guidance",
-      "type": "behaviour",
-      "claim": "A large list can yield different filtered results between grid and list views.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
-      "quote": "Grid view filters a generated collection, while list view filters the connected data source. ... Generated counts and collection-backed results don't guarantee that every record in a large list is loaded.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment / Data exposure; Governance guidance / At rollout",
+      "where": "Data exposure; At rollout",
       "type": "behaviour",
       "claim": "Microsoft advises checking the same filter in both views.",
       "status": "supported",
@@ -388,43 +383,54 @@
       "fix": null
     },
     {
+      "n": 33,
+      "where": "Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the updated standalone template changes existing generated apps.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Apps SharePoint updated template existing apps; SharePoint responsive app-from-data existing apps rollout. Read app-from-sharepoint and SharePoint forms integration search results; the existing-form statement concerns embedded forms, not this template.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 34,
-      "where": "Risk assessment / Security & identity",
+      "where": "Security & identity; rationale: risk",
       "type": "absence",
       "claim": "No new identity or permission model is described for this template.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint updated template identity autonomous Power Apps; SharePoint canvas app connection users permissions read write list identity. Read app-from-sharepoint, Share a canvas app, and SharePoint connector reference; no template-specific identity model was stated.",
+      "quote": "Searched: SharePoint modern-controls template identity permissions autonomous. Read app-from-sharepoint, share-app and connection-sharepoint-online; found no template-specific identity or permission model.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Risk assessment / Security & identity; rationale: impact",
+      "where": "Security & identity",
       "type": "behaviour",
-      "claim": "The generated canvas app uses normal canvas-app publishing and sharing.",
+      "claim": "The generated app uses normal canvas-app sharing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/share-app",
-      "quote": "Before you share an app, you must save it (not locally) and then publish it. ... Whenever you make changes, you must save and publish the app again if you want others to see those changes.",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
+      "quote": "After you create an app, you can play, save, share, and publish it.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "controls[0].note; Why it matters; Governance controls",
+      "where": "controls[0].note; Why it matters; Security & identity; Governance controls",
       "type": "applicability",
-      "claim": "Data policies govern connector combinations for apps in their environment scope, but the row calls their application to this template unconfirmed.",
+      "claim": "Data policies govern connector use in their environments, but the control row calls their application to this template unconfirmed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
       "quote": "After this policy is saved, any Power Apps or Power Automate maker, who is part of the data policy's environment, can create an app or a flow that shares data between SharePoint or Salesforce.",
       "severity": "minor",
-      "fix": "Replace controls[0].note and the matching rendered note with: 'Applies to Power Apps apps in the environments covered by the policy. Governs connector combinations, not template availability.' The cited policy scope includes generated canvas apps."
+      "fix": "Replace controls[0].note and the rendered note with 'Applies to Power Apps apps in the environments covered by the policy. Governs connector combinations, not template availability.' The cited policy scope includes these generated canvas apps."
     },
     {
       "n": 37,
-      "where": "Risk assessment / Security & identity",
+      "where": "Security & identity; Governance controls",
       "type": "applicability",
-      "claim": "The walkthrough's Business classification prevents combining SharePoint with connectors in Non-business or Blocked groups.",
+      "claim": "Classifying SharePoint as Business prevents combining it with Non-business or Blocked connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
       "quote": "By moving the Salesforce and SharePoint connectors to the Business data group, you're preventing users from creating flows and apps that combine these two connectors with any of the connectors in the Non-business or Blocked groups.",
@@ -433,31 +439,31 @@
     },
     {
       "n": 38,
-      "where": "Risk assessment / Security & identity; Governance controls",
+      "where": "Security & identity; Governance controls",
       "type": "absence",
-      "claim": "Microsoft documents no different data-policy treatment for this template.",
+      "claim": "Microsoft documents no special data-policy treatment for this template.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint canvas app updated modern responsive template admin enable disable; read app-from-sharepoint and Manage data policies. The policy page covers Power Apps apps in scope and states no generated-template exception.",
+      "quote": "Searched: SharePoint canvas app updated modern responsive template admin switch; New-DlpPolicy NewPolicy classification. Read app-from-sharepoint and prevent-data-loss; the latter covers Power Apps apps generally and states no template exception.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Risk assessment / Autonomy & actions",
+      "where": "Autonomy & actions",
       "type": "absence",
-      "claim": "The template documentation describes no autonomous or agent behavior.",
+      "claim": "No autonomous or agent behavior is described for the template.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint updated template identity autonomous Power Apps. Read app-from-sharepoint, particularly Browse and select records and Create or edit a record; these describe user actions and form handlers, not autonomous or agent actions.",
+      "quote": "Searched: SharePoint modern-controls template identity permissions autonomous. Read app-from-sharepoint in full; it describes user-operated browsing and form actions, not autonomous or agent behavior.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Risk assessment / Autonomy & actions",
+      "where": "Autonomy & actions",
       "type": "behaviour",
-      "claim": "People use the form screens to create and edit records.",
+      "claim": "People create and edit records through the generated form screens.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
       "quote": "Use the new-record action to open the form screen for a new item. Use a list item or the grid's edit action to open an existing record.",
@@ -466,20 +472,20 @@
     },
     {
       "n": 41,
-      "where": "Risk assessment / Autonomy & actions",
+      "where": "Autonomy & actions",
       "type": "behaviour",
-      "claim": "The save action calls SubmitForm on the generated form.",
+      "claim": "The form's save action calls SubmitForm.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
-      "quote": "Its save action calls SubmitForm on the generated form.",
+      "quote": "Its save action calls `SubmitForm` on the generated form.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Risk assessment / Autonomy & actions",
+      "where": "Autonomy & actions",
       "type": "behaviour",
-      "claim": "The form's OnFailure action shows an error notification.",
+      "claim": "The generated form's OnFailure action shows an error notification.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
       "quote": "Its OnFailure action shows an error notification.",
@@ -488,9 +494,9 @@
     },
     {
       "n": 43,
-      "where": "Risk assessment / Change & support; Governance guidance / At rollout",
+      "where": "Change & support; At rollout",
       "type": "behaviour",
-      "claim": "Microsoft advises preserving generated bindings, navigation, and form success and failure actions unless intentionally replacing their behavior.",
+      "claim": "Microsoft advises preserving the generated DataSource when customizing unless intentionally replacing its behavior.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
       "quote": "When you customize these screens, preserve the generated DataSource, Item, navigation formulas, and form success and failure actions unless you intentionally replace their behavior.",
@@ -499,9 +505,42 @@
     },
     {
       "n": 44,
-      "where": "Risk assessment / Change & support",
+      "where": "Change & support; At rollout",
       "type": "behaviour",
-      "claim": "Generated control and screen names can vary, so older tutorial names may not match.",
+      "claim": "Microsoft advises preserving the generated Item unless intentionally replacing its behavior.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
+      "quote": "preserve the generated DataSource, Item, navigation formulas, and form success and failure actions unless you intentionally replace their behavior",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Change & support; At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft advises preserving generated navigation formulas unless intentionally replacing their behavior.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
+      "quote": "preserve the generated DataSource, Item, navigation formulas, and form success and failure actions unless you intentionally replace their behavior",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Change & support; At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft advises preserving generated form success and failure actions unless intentionally replacing their behavior.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
+      "quote": "preserve the generated DataSource, Item, navigation formulas, and form success and failure actions unless you intentionally replace their behavior",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Change & support",
+      "type": "behaviour",
+      "claim": "Generated control and screen names can vary from older tutorials.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
       "quote": "The generated control and screen names can vary, so use the names in your app rather than names from an older tutorial.",
@@ -509,29 +548,18 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment / Change & support",
-      "type": "behaviour",
-      "claim": "Learn points to separate SharePoint forms integration guidance for customized embedded forms.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
-      "quote": "It isn't the same as a customized list form hosted inside SharePoint. For that experience, see Understand SharePoint forms integration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
+      "n": 48,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
       "claim": "Microsoft has not published template-specific licensing terms.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint template Power Apps licensing meter; app-from-sharepoint template licensing. Read app-from-sharepoint, Power Apps licensing FAQs, Licensing overview, and Pay-as-you-go meters; found general Power Apps entitlements, not separate template terms.",
+      "quote": "Searched: SharePoint updated template licensing meter; app-from-sharepoint template license. Read app-from-sharepoint, powerapps-licensing-faq, pricing-billing-skus and pay-as-you-go-meters; found general Power Apps rules, not separate template terms.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 49,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Building canvas apps does not require a license.",
@@ -542,7 +570,7 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 50,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Running apps requires appropriate Power Apps entitlements.",
@@ -553,10 +581,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 51,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Some Microsoft 365 licenses include Power Apps rights for Microsoft 365 data and standard connectors.",
+      "claim": "Some Microsoft 365 licenses include Power Apps use rights for Microsoft 365 data and standard connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/pricing-billing-skus",
       "quote": "Some Microsoft 365 licenses include limited Power Apps and Power Automate use rights. These use rights are intended for scenarios that use Microsoft 365 data and standard connectors.",
@@ -564,21 +592,21 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 52,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Premium capabilities can require additional entitlements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq",
-      "quote": "Some examples of features that require premium entitlements include: premium connectors, Dataverse entities, on-premises data gateways, custom APIs, etc.",
+      "quote": "Some examples of features that require premium entitlements include: premium connectors, Dataverse entities, on-premises data gateways, custom APIs",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 53,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Managed Environments can require additional qualifying entitlements, including for standard apps.",
+      "claim": "Managed Environments can require additional entitlements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq",
       "quote": "When you activate managed environments in an environment, all active usage requires a qualifying license ... This requirement includes users who run standard apps",
@@ -586,10 +614,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 54,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The feature article's prerequisites name Microsoft 365 and Microsoft Power Platform subscriptions without naming a specific plan.",
+      "claim": "The app-from-list prerequisite names a subscription to Microsoft 365 and Microsoft Power Platform.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
       "quote": "Use SharePoint and Power Apps with a subscription to Microsoft 365 and Microsoft Power Platform.",
@@ -597,21 +625,32 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 55,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The feature page's prerequisites name no specific plan.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: read the complete Prerequisites section of app-from-sharepoint; it says 'a subscription to Microsoft 365 and Microsoft Power Platform' and names no particular plan or SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
       "claim": "Microsoft documents no separate template-specific meter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint template Power Apps licensing meter. Read app-from-sharepoint, Licensing overview for Microsoft Power Platform, and Pay-as-you-go meters, including Power Apps per-app; found the general app meter, not a template-specific meter.",
+      "quote": "Searched: SharePoint updated template licensing meter; app-from-sharepoint template license. Read app-from-sharepoint, powerapps-licensing-faq, pricing-billing-skus and pay-as-you-go-meters; found the general Power Apps per-app meter, not a template-specific meter.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
+      "n": 57,
       "where": "Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "When Power Apps pay-as-you-go is enabled, its general per-app meter can bill canvas-app usage through the linked Azure subscription.",
+      "type": "applicability",
+      "claim": "The general Power Apps per-app pay-as-you-go meter can bill generated canvas apps through the linked Azure subscription where enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters",
       "quote": "Azure meters bill your Azure subscription for your usage of Power Platform services. ... The Power Apps per-app meter provides access to both canvas, and model-driven apps for authenticated users.",
@@ -619,10 +658,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 58,
       "where": "Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "The Power Apps per-app meter is $10 per active user/app/month.",
+      "claim": "The Power Apps per-app meter bills $10 per active user/app/month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters",
       "quote": "Power Apps per-app ... $10 per active user/app/month",
@@ -630,10 +669,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 59,
       "where": "Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Power Apps per-user license holders are not counted in the per-app meter.",
+      "claim": "Users with Power Apps per-user licenses are excluded from the per-app meter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters",
       "quote": "If a user has a Power Apps per-user license, the user isn't counted in the meter.",
@@ -641,10 +680,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 60,
       "where": "Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Users with Microsoft 365 licenses providing Power Apps rights are excluded from the meter when using standard-connector apps.",
+      "claim": "Qualifying Microsoft 365 Power Apps users running standard-connector apps are excluded from the meter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters",
       "quote": "If a user has a Microsoft 365 license, which provides access to Power Apps and is using an app with standard connectors, the user is also not counted in the meter.",
@@ -652,46 +691,13 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 61,
       "where": "Cost and licensing",
       "type": "record",
-      "claim": "The supplied roadmap record states no licensing requirement.",
+      "claim": "The roadmap record states no licensing requirement.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "It creates a standalone canvas app, not an embedded SharePoint customized form. Connector and formula delegation limits still apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Governance guidance / At rollout",
-      "type": "behaviour",
-      "claim": "Microsoft's pre-sharing checks include previewing both views at narrow and wide widths.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
-      "quote": "Before sharing the generated app: 1. Preview both grid and list views at narrow and wide widths.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Governance guidance / At rollout",
-      "type": "behaviour",
-      "claim": "Microsoft's pre-sharing checks include creating and saving a test record and checking the source list.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
-      "quote": "Create a test record, save it, and confirm the values in the source list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Governance guidance / At rollout",
-      "type": "behaviour",
-      "claim": "Microsoft's pre-sharing checks include editing the test record and checking the source list.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
-      "quote": "Open that record, edit it, and confirm the changes in the source list.",
+      "quote": "During public preview in early-release environments ... Connector and formula delegation limits still apply.",
       "severity": null,
       "fix": null
     },
@@ -704,24 +710,68 @@
       "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
       "quote": "Select Security in the navigation pane. ... under Settings, select Data and privacy. ... select the Data policy section. Select + New Policy.",
       "severity": "minor",
-      "fix": "Extend controls[0].ui.path and the matching rendered path to 'Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > SharePoint > Move to Business', following the cited walkthrough to the connector classification control."
+      "fix": "Extend controls[0].ui.path and the rendered path to 'Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > SharePoint > Move to Business' to reach the documented connector-classification control."
     },
     {
       "n": 63,
       "where": "controls[0].api; Governance controls",
       "type": "command",
-      "claim": "New-DlpPolicy -NewPolicy $NewPolicy creates a DLP policy from the policy object in Microsoft.PowerApps.Administration.PowerShell.",
+      "claim": "New-DlpPolicy -NewPolicy $NewPolicy is the documented automation for deciding which connectors apps may combine.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: New-DlpPolicy connectorGroups; New-DlpPolicy NewPolicy classification; DLPPolicyDefinition connector. Read New-DlpPolicy and Add-ConnectorsToPolicy references. The former documents policy creation, not connector-group settings in the supplied object.",
+      "severity": "blocker",
+      "fix": "Replace controls[0].api.call and the rendered call with 'Add-ConnectorsToPolicy -PolicyName <policy-guid> -Connectors <connector-objects> -Classification Confidential'. Set api.docs to https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy and cite it. Add to the row note: 'Confidential assigns the supplied connectors to Business; each connector object requires id, type and name.' Replace 'The PowerShell cmdlet in the table creates a policy from a policy object' with 'The PowerShell cmdlet in the table adds or moves connectors to the Business group of the specified policy'."
+    },
+    {
+      "n": 64,
+      "where": "controls[1].ui and controls[1].api; summary; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant or environment UI switch or API for turning this updated template on or off.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy",
-      "quote": "Module: Microsoft.PowerApps.Administration.PowerShell Module. ... New-DlpPolicy -NewPolicy $NewPolicy ... Creates a new policy with the $NewPolicy object.",
+      "source": null,
+      "quote": "Searched: SharePoint canvas app updated modern responsive template admin switch; SharePoint template Set-AdminPowerAppEnvironment; Power Platform API canvas SharePoint template. Read app-from-sharepoint and PowerShell search results; form-environment routing is not a template switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
+      "n": 65,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The updated template's arrival default is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint canvas app updated modern responsive template default environment availability admin switch. Read the roadmap record and app-from-sharepoint; neither states an automatic rollout default or an administrator opt-in requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, reflecting licensed use rights and consumption billing options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/pricing-billing-skus",
+      "quote": "Microsoft Power Platform capabilities can be licensed through standalone licenses, use rights included with other Microsoft products, capacity add-ons, or pay-as-you-go meters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The variable cost rating reflects the documented Power Apps per-app pay-as-you-go meter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters",
+      "quote": "Power Apps per-app ... $10 per active user/app/month",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
       "where": "Governance controls",
       "type": "command",
-      "claim": "Get-DlpPolicy retrieves existing DLP policies.",
+      "claim": "Get-DlpPolicy retrieves existing data policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/get-dlppolicy",
       "quote": "The Get-DlpPolicy cmdlet retrieves policy objects for the logged in admin's tenant.",
@@ -729,54 +779,32 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[1]; summary; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no tenant or environment UI switch or API to enable or disable this updated template.",
+      "n": 69,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "New-DlpPolicy -NewPolicy creates a policy from the supplied policy object.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Apps SharePoint list app template admin disable enable modern responsive; Power Platform PowerShell API settings SharePoint app from data template availability. Read app-from-sharepoint and searched Manage feature settings for SharePoint, template, modern, and canvas.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy",
+      "quote": "New-DlpPolicy -NewPolicy $NewPolicy ... Creates a new policy with the `$NewPolicy` object.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Why it matters; Open questions",
-      "type": "absence",
-      "claim": "The sources do not state that existing generated apps change when this template arrives.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint canvas app updated modern responsive template existing apps rollout; app-from-sharepoint template rollout. Read the roadmap description and app-from-sharepoint; both describe app creation, without stating conversion of existing generated apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Scope; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated how or when environments outside the described early-release preview receive the template.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint canvas app updated template default environment admin rollout; app-from-sharepoint template rollout. Read roadmap and app-from-sharepoint: early-release preview and a target month are given, but no environment assignment or deployment sequence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
+      "n": 70,
       "where": "Scope",
       "type": "admin-path",
-      "claim": "Makers can start the app in Power Apps using Start with data > SharePoint.",
+      "claim": "In Power Apps, Start with data > SharePoint starts creating an app from a list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
-      "quote": "From the home screen, select Start with data. ... On the Create an app page, select SharePoint.",
+      "quote": "Sign in to Power Apps. ... From the home screen, select Start with data. ... On the Create an app page, select SharePoint.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
+      "n": 71,
       "where": "Scope",
       "type": "admin-path",
-      "claim": "Makers can start the app from an open list using Integrate > Power Apps > Create an app.",
+      "claim": "From a SharePoint or Lists list, Integrate > Power Apps > Create an app starts app creation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
       "quote": "Open a list in either SharePoint or Lists. ... Select Integrate > Power Apps > Create an app.",
@@ -784,37 +812,70 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The mixed licensing model reflects general licensed and pay-as-you-go Power Apps access.",
+      "n": 72,
+      "where": "What's changing; Scope; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated the detailed timing or mechanism by which other environments receive the template.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters",
-      "quote": "The Power Apps per-app meter enables users to use any type of app without needing to have a Power Apps license. ... If a user has a Power Apps per-user license, the user isn't counted in the meter.",
+      "source": null,
+      "quote": "Searched: SharePoint canvas app updated modern responsive template default environment availability; SharePoint responsive app-from-data existing apps rollout. Read app-from-sharepoint and roadmap record; only environment-dependent layouts and roadmap month targets are stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
-      "where": "front matter: cost; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "The variable cost rating reflects the documented general Power Apps per-app usage meter.",
+      "n": 73,
+      "where": "At rollout; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Microsoft's pre-sharing checks include previewing both views at narrow and wide widths.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters",
-      "quote": "Power Apps per-app ... $10 per active user/app/month",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
+      "quote": "Before sharing the generated app: ... Preview both grid and list views at narrow and wide widths.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "At rollout; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Microsoft's pre-sharing checks include creating and saving a test record and checking it in the source list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
+      "quote": "Create a test record, save it, and confirm the values in the source list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "At rollout; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Microsoft's pre-sharing checks include editing a test record and confirming the change in the source list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
+      "quote": "Open that record, edit it, and confirm the changes in the source list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Other users see a maker's app changes after the maker publishes them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/share-app",
+      "quote": "Whenever you make changes, you must save and publish the app again if you want others to see those changes.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T09:01:11.281Z",
+    "at": "2026-12-19T09:12:35.074Z",
     "summary": {
       "links": 9,
-      "unreachable": 0,
+      "unreachable": 8,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -825,43 +886,43 @@
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/canvas-apps/app-from-sharepoint",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/get-dlppolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/pricing-billing-skus",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/canvas-apps/share-app",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -870,23 +931,28 @@
         "side": "ui",
         "governs": "Which connectors, including SharePoint, apps in an environment may combine",
         "docs": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Security",
           "Settings",
           "Data and privacy",
           "Data policy"
         ],
-        "missing": []
+        "missing": [
+          "Security",
+          "Settings",
+          "Data and privacy",
+          "Data policy"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Which connectors, including SharePoint, apps in an environment may combine",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy",
-        "reachable": true,
+        "reachable": false,
         "token": "New-DlpPolicy",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -912,6 +978,12 @@
     },
     {
       "date": "2026-11-25",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

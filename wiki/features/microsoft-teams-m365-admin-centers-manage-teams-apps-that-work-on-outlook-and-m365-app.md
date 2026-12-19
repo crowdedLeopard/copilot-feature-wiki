@@ -134,15 +134,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-19"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 70
+  claims: 68
+  confirmed: 67
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -243,10 +245,10 @@ cost: Low. The only cost the sources show is admin time to align settings; a sep
 impact: Medium. Admins of both centres see the change first; users notice only if aligning settings changes which apps or agents are available to them in Teams, Outlook or the Microsoft 365 app.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed Teams availability path reaches Edit availability through Users and groups and the Availability selection. | Found: Select the Users and groups tab. ... select Availability. ... Select Edit availability. ... Select the required option from Available to menu. | Fix: Complete controls[2].ui.path and the rendered row as 'Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to > Specific users or groups', per https://learn.microsoft.com/microsoftteams/app-centric-management. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
 - [supported, minor] Cost and licensing: publisher-set fees / cost: Publishers set individual third-party app prices. | Found: Microsoft Marketplace operates on an agency model, whereby publishers set prices, Microsoft bills customers, and Microsoft pays revenue to publishers while withholding an agency fee. | Fix: Add https://learn.microsoft.com/partner-center/marketplace-offers/plans-pricing#pricing-and-availability to sources for the existing statement that publishers set third-party app fees. | Source: https://learn.microsoft.com/partner-center/marketplace-offers/plans-pricing#pricing-and-availability
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed Teams availability path reaches Edit availability through Users and groups and the Availability selection. | Found: Select the Users and groups tab. ... select Availability. ... Select Edit availability. ... Select the required option from Available to menu. | Fix: Complete controls[2].ui.path and its rendered row as 'Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to > Specific users or groups', as documented at https://learn.microsoft.com/microsoftteams/app-centric-management. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
 - [contradicted, minor] Governance guidance: Before rollout, setup-policy installation inventory / consistency: The setup-policy installation inventory requested by the checklist has no corresponding control row. | Found: Checklist: 'List apps that users received through Teams app setup policies'. The table covers unification, status, availability, Custom apps and MAC availability, not setup-policy installation assignments. | Fix: Remove the Before rollout bullet 'List apps that users received through Teams app setup policies, since Microsoft's notice says those installations are not unified.' Retain the supported installation limitation in Risk assessment.
 -->

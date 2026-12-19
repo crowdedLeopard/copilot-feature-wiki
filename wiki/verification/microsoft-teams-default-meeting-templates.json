@@ -3,7 +3,7 @@
   "roadmapId": 576609,
   "title": "Microsoft Teams: default meeting templates apply admin-chosen meeting settings to new meetings",
   "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "date": "2026-12-19",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,19 +14,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 61,
-    "confirmed": 59,
+    "claims": 59,
+    "confirmed": 57,
     "unconfirmed": 1,
     "contradicted": 1,
     "blocker": 0,
     "major": 1,
-    "minor": 3
+    "minor": 4
   },
-  "summary": "Pass with one descriptive gap and minor corrections. The controls and Teams Premium requirement are supported, but the statement that the feature takes no actions on its own is unconfirmed; two supporting sources are missing and some checklist controls have no table row.",
+  "summary": "The roadmap details, licensing, default state and both governance controls are supported by the current Microsoft documentation. The unrestricted statement that the feature takes no actions on its own is unsupported; missing citations and checklist controls without table rows also need small corrections.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: title, roadmapId",
+      "where": "front matter: roadmapId and title",
       "type": "record",
       "claim": "Roadmap item 576609 concerns Microsoft Teams default meeting templates.",
       "status": "supported",
@@ -37,9 +37,20 @@
     },
     {
       "n": 2,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap lists Microsoft Teams and Outlook as the products.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\", \"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status is Rolling out.",
+      "claim": "The roadmap item is Rolling out.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
@@ -47,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap target is November CY2026, presented as a target rather than a commitment.",
@@ -58,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record provides no preview date.",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -69,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -80,8 +91,8 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: clouds; What's changing; Scope",
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
       "status": "supported",
@@ -91,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platforms are Desktop, Mac and Web.",
+      "claim": "The roadmap lists Desktop, Mac and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
@@ -102,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-11-03T00:14:11.",
@@ -113,29 +124,7 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap products are Microsoft Teams and Outlook.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\", \"Outlook\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 10,
-      "where": "Why it matters",
-      "type": "record",
-      "claim": "The roadmap describes applying meeting protection settings at scale and reducing manual organiser configuration.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This helps organizations apply meeting settings (including protection settings) at scale, and reduce the need for organizers to manually configure meeting options.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
       "where": "summary; What's changing; Governance controls",
       "type": "behaviour",
       "claim": "An administrator can set a custom meeting template as the default in a Teams meeting template policy.",
@@ -146,43 +135,32 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "Default meeting templates are admin-opt-in: automatic application requires an administrator to configure a default.",
+      "n": 11,
+      "where": "summary; What's changing; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "The default meeting template is automatically applied to new meetings scheduled in the Teams calendar.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-set-default",
-      "quote": "After you create a custom meeting template, you can set it as the default in a Teams meeting template policy. When users who are assigned the policy schedule new meetings, the default template is automatically applied",
+      "quote": "When an organizer schedules a new meeting in the Teams calendar or Outlook, the default meeting template is automatically applied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The default meeting template is automatically applied to new meetings scheduled in Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-set-default",
+      "quote": "When an organizer schedules a new meeting in the Teams calendar or Outlook, the default meeting template is automatically applied.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Teams Premium is an add-on licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Microsoft Teams Premium is a Teams add-on license that allows organizations with Microsoft 365 subscriptions to enhance their Teams experience",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "summary; licensing.notes; Risk assessment; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "Organisers must have Teams Premium to use default meeting templates, as both Learn and the roadmap state.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-set-default",
-      "quote": "Organizers must have a Teams Premium license to use default meeting templates.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Scope; rationale: impact",
-      "type": "behaviour",
-      "claim": "New meetings scheduled in the Teams calendar or Outlook by users assigned the policy automatically receive the template's default values.",
+      "where": "What's changing; Scope; Governance controls; rationale: impact",
+      "type": "applicability",
+      "claim": "The default configured in a policy applies to users assigned that policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-set-default",
       "quote": "When users who are assigned the policy schedule new meetings, the default template is automatically applied, retaining the custom template's default values and any locked or hidden meeting options.",
@@ -190,8 +168,19 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 14,
       "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Automatic application retains the custom template's default values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-set-default",
+      "quote": "the default template is automatically applied, retaining the custom template's default values and any locked or hidden meeting options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; rationale: impact",
       "type": "behaviour",
       "claim": "Automatic application retains locked meeting options.",
       "status": "supported",
@@ -201,8 +190,8 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing",
+      "n": 16,
+      "where": "What's changing; rationale: impact",
       "type": "behaviour",
       "claim": "Automatic application retains hidden meeting options.",
       "status": "supported",
@@ -212,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing",
+      "n": 17,
+      "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Organisers can change default-valued options that are not locked.",
+      "claim": "Organisers can change options with default values when those options are not locked.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-set-default",
       "quote": "Can change meeting options that have a default value but aren't locked.",
@@ -223,8 +212,8 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Risk assessment: Change & support; rationale: impact",
+      "n": 18,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
       "claim": "Organisers cannot change locked meeting options.",
       "status": "supported",
@@ -234,8 +223,8 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Risk assessment: Change & support; rationale: impact",
+      "n": 19,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
       "claim": "Organisers cannot see hidden meeting options.",
       "status": "supported",
@@ -245,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 20,
       "where": "What's changing; Risk assessment: Security & identity; Scope; rationale: impact",
       "type": "applicability",
       "claim": "Meeting settings enforced through the default template apply to attendees.",
@@ -256,76 +245,54 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Scope; controls[0].note",
-      "type": "applicability",
-      "claim": "Only custom meeting templates can be set as the default.",
+      "n": 21,
+      "where": "What's changing; Scope: Prerequisites; controls[0].note",
+      "type": "behaviour",
+      "claim": "Only custom templates, not predefined templates included in Teams, can be set as the default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-set-default",
-      "quote": "Only custom meeting templates can be set as the default.",
+      "quote": "Only custom meeting templates can be set as the default. Predefined meeting templates included in Teams can't be set as the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Scope: Learn platform support",
+      "type": "availability",
+      "claim": "Learn documents default-template support on Teams desktop for Windows and Mac.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-set-default",
+      "quote": "Default meeting templates are supported in the Teams calendar and Outlook on Teams desktop (Windows and Mac) and web.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "What's changing; Scope",
-      "type": "applicability",
-      "claim": "Predefined meeting templates included in Teams cannot be set as the default.",
+      "where": "What's changing; Scope; Risk assessment: Change & support; Open questions",
+      "type": "availability",
+      "claim": "The default-template page documents web support.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-set-default",
-      "quote": "Predefined meeting templates included in Teams can't be set as the default.",
+      "quote": "Default meeting templates are supported in the Teams calendar and Outlook on Teams desktop (Windows and Mac) and web.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "What's changing; Scope: Learn platform support",
+      "where": "What's changing; Scope; Governance guidance: At rollout",
       "type": "availability",
-      "claim": "Learn documents default meeting template support in the Teams calendar.",
+      "claim": "Both new Outlook and classic Outlook are supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-set-default",
-      "quote": "Default meeting templates are supported in the Teams calendar and Outlook on Teams desktop (Windows and Mac) and web.",
+      "quote": "Both new Outlook and classic Outlook are supported.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "What's changing; Risk assessment: Change & support; Scope",
-      "type": "availability",
-      "claim": "Learn lists Outlook support on Teams desktop (Windows and Mac) and web for default meeting templates.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-set-default",
-      "quote": "Default meeting templates are supported in the Teams calendar and Outlook on Teams desktop (Windows and Mac) and web.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "New Outlook is supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-set-default",
-      "quote": "Both new Outlook and classic Outlook are supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "Classic Outlook is supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-set-default",
-      "quote": "Both new Outlook and classic Outlook are supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance; Open questions",
       "type": "behaviour",
-      "claim": "Learn lists a known issue in which default meeting template users might encounter errors in certain meeting scenarios.",
+      "claim": "Learn documents possible meeting errors when the Copilot meeting policy is On with saved transcript required.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-set-default",
       "quote": "Users might encounter errors in certain meeting scenarios when using a default meeting template if the Copilot setting in the Teams meeting policy is set to On with saved transcript required.",
@@ -333,32 +300,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "The documented error condition is the Teams meeting policy Copilot setting On with saved transcript required.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-set-default",
-      "quote": "if the Copilot setting in the Teams meeting policy is set to On with saved transcript required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Governance controls: closing paragraph",
-      "type": "behaviour",
-      "claim": "The known issue concerns the Copilot meeting policy rather than the default meeting template.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-set-default",
-      "quote": "This issue is related to the Copilot meeting policy and not the default meeting template.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
+      "n": 26,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Microsoft recommends using a different Copilot setting until the issue is resolved.",
+      "claim": "Microsoft recommends a different Copilot setting until the known issue is resolved.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-set-default",
       "quote": "Until the issue is resolved, we recommend using a different Copilot setting.",
@@ -366,21 +311,21 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 27,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "applicability",
       "claim": "A custom meeting template can specify a sensitivity label.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-overview",
-      "quote": "Templates have the option of specifying a sensitivity label.",
+      "quote": "Apply sensitivity label | Specifies the sensitivity label to be used for the meeting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 28,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Meeting templates can control who bypasses the lobby.",
+      "claim": "A custom meeting template can configure lobby options.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-overview",
       "quote": "Lobby | Specifies who can bypass the lobby and join the meeting directly.",
@@ -388,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 29,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Meeting templates can configure end-to-end encryption.",
+      "claim": "A custom meeting template can configure end-to-end encryption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-overview",
       "quote": "End-to-end encryption | Specifies if the meeting is encrypted.",
@@ -399,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 30,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Meeting templates can configure watermarks.",
+      "claim": "A custom meeting template can configure watermarks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-overview",
       "quote": "Enable watermark for screenshare | Specifies if watermarks are used for content that is shared on screen in the meeting.",
@@ -410,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 31,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Meeting templates can configure recording options.",
+      "claim": "A custom meeting template can configure recording options.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-overview",
       "quote": "Recording | Specifies who can record and if the meeting is recorded automatically.",
@@ -421,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Why it matters; Governance controls: closing paragraph",
+      "n": 32,
+      "where": "Why it matters; Governance controls",
       "type": "applicability",
-      "claim": "Meeting templates have an Allow Copilot option concerning transcript use.",
+      "claim": "A custom meeting template has an Allow Copilot option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-overview",
       "quote": "Allow Copilot | Specifies how transcripts are used for Microsoft Copilot in Teams meetings and events.",
@@ -432,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Data exposure; Governance controls: closing paragraph",
+      "n": 33,
+      "where": "Risk assessment: Data exposure; Governance controls",
       "type": "behaviour",
-      "claim": "A sensitivity label overrides overlapping options configured in the meeting template.",
+      "claim": "Where a sensitivity label configures an overlapping meeting option, the label overrides the template.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-overview",
       "quote": "If any of these options are configured in a sensitivity label, the label overrides the options in the template.",
@@ -443,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 34,
       "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
       "type": "role",
-      "claim": "The compliance admin must first publish a sensitivity label for the Teams admin to select it in a custom template.",
+      "claim": "The compliance admin must publish a label to the Teams admin's account through the Purview label policy before selection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-overview",
       "quote": "To select a sensitivity label in custom meeting templates, the compliance admin must first publish the label to the Teams admin's account using the Purview label policy.",
@@ -454,21 +399,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "The label must be published to the Teams admin's account through a Purview label policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-overview",
-      "quote": "publish the label to the Teams admin's account using the Purview label policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
+      "n": 35,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Teams admins cannot see sensitivity labels in meeting templates unless those labels are published to their account.",
+      "claim": "Teams admins cannot see sensitivity labels in templates unless those labels are published to their account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-overview",
       "quote": "Teams admins can't see sensitivity labels in meeting templates unless those labels are published to their account.",
@@ -476,43 +410,43 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The feature takes no actions on its own.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'Teams default meeting templates automatically apply actions unlicensed organizer Teams Premium Outlook Mac web'; opened custom-meeting-templates-set-default and custom-meeting-templates-overview. Neither states this unrestricted negative.",
-      "severity": "major",
-      "fix": "Replace the bullet with: 'The feature automatically applies the configured meeting options when an organiser schedules a meeting.'"
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "availability",
-      "claim": "The overview says the custom template picker is unavailable when creating a meeting in Outlook for Mac.",
+      "n": 36,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The default-template control is admin-opt-in: no default template applies until an administrator configures one.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-overview",
-      "quote": "The option to select a custom meeting template when creating a new meeting isn't available on Outlook for Mac or Outlook on the web.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingtemplatepermissionpolicy?view=teams-ps",
+      "quote": "When set to null, no default template is applied. ... Default value: | None",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "availability",
-      "claim": "The overview says the custom template picker is unavailable when creating a meeting in Outlook on the web.",
+      "n": 37,
+      "where": "summary; licensing.notes; What's changing; Risk assessment; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Organisers must have a Teams Premium licence to use default meeting templates, as both Learn and the roadmap say.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-overview",
-      "quote": "The option to select a custom meeting template when creating a new meeting isn't available on Outlook for Mac or Outlook on the web.",
+      "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-set-default",
+      "quote": "Organizers must have a Teams Premium license to use default meeting templates.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 38,
+      "where": "front matter: licensing.model; rationale: cost",
+      "type": "licensing",
+      "claim": "Teams Premium is an add-on licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
+      "quote": "Microsoft Teams Premium is a Teams add-on license that allows organizations with Microsoft 365 subscriptions to enhance their Teams experience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Teams Premium licensing table lists IT-admin-configured meeting templates as an organiser-level feature.",
+      "claim": "The licensing page lists Meeting templates (configured by IT admin) as an organiser-level feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "Features Applied at Organizer Level ... Meeting templates (configured by IT admin)",
@@ -520,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 40,
       "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Organisation-customised meeting templates require admin configuration in the Teams admin center before users can use them.",
+      "type": "licensing",
+      "claim": "Organisation-customised meeting templates require admin configuration in the Teams admin center before users can access them.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "The following list indicates Teams Premium features that require admin configuration in the Teams admin center before users can access the feature: ... Using organization customized meeting templates.",
@@ -531,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 41,
       "where": "Cost and licensing",
       "type": "date",
-      "claim": "The licensing page states that some previously Premium-only features became included with Teams Enterprise as of April 1, 2026.",
+      "claim": "The licensing page says some formerly Premium-only features became included with Teams Enterprise as of April 1, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "As of April 1, 2026, some features that were previously only available with Teams Premium are now included with Teams Enterprise.",
@@ -542,29 +476,7 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Why it matters; Scope: Prerequisites; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "Setting a default requires a custom meeting template to have been created.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-set-default",
-      "quote": "After you create a custom meeting template, you can set it as the default in a Teams meeting template policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Scope: Prerequisites; controls[0].note; Governance guidance: At rollout",
-      "type": "applicability",
-      "claim": "Meeting template policies must be assigned to users or groups to govern their users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-templates",
-      "quote": "Once you've created the policy, you need to assign it to users or groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
+      "n": 42,
       "where": "Scope: Prerequisites",
       "type": "default",
       "claim": "The Global (Org-wide default) meeting template policy lets users see all available templates by default.",
@@ -575,31 +487,42 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 43,
+      "where": "controls[0].note; controls scopes; Scope; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Meeting template policies can be assigned to users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-templates",
+      "quote": "Once you've created the policy, you need to assign it to users or groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
       "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "The default is set in Teams admin center at Meetings > Meeting template policies > policy > template > Set as default.",
+      "claim": "Teams admin center > Meetings > Meeting template policies > policy > template > Set as default sets the default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-set-default",
-      "quote": "go to Meetings > Meeting template policies. ... Select an existing policy or create a new one. ... In the list of templates, choose the custom template you want to set as the default, and then select Set as default.",
+      "quote": "go to Meetings > Meeting template policies. ... Select an existing policy or create a new one. ... choose the custom template you want to set as the default, and then select Set as default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 45,
       "where": "controls[0].api",
       "type": "command",
-      "claim": "MicrosoftTeams Set-CsTeamsMeetingTemplatePermissionPolicy -Identity <policy name> -DefaultMeetingTemplateId customtemplate_<GUID> sets the policy's default meeting template.",
+      "claim": "MicrosoftTeams Set-CsTeamsMeetingTemplatePermissionPolicy -Identity <policy name> -DefaultMeetingTemplateId customtemplate_<GUID> sets the default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingtemplatepermissionpolicy?view=teams-ps",
-      "quote": "Set-CsTeamsMeetingTemplatePermissionPolicy -Identity Foobar -DefaultMeetingTemplateId \"customtemplate_9ab0014a-bba4-4ad6-b816-0b42104b5056\" ... Sets the default meeting template that is automatically applied to ad-hoc or standard meetings created by users assigned this policy.",
+      "quote": "Set-CsTeamsMeetingTemplatePermissionPolicy -Identity Foobar -DefaultMeetingTemplateId \"customtemplate_9ab0014a-bba4-4ad6-b816-0b42104b5056\" ... Sets the default meeting template",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
+      "n": 46,
       "where": "controls[0].note",
-      "type": "behaviour",
+      "type": "command",
       "claim": "Setting DefaultMeetingTemplateId to null applies no default template.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingtemplatepermissionpolicy?view=teams-ps",
@@ -608,32 +531,32 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 47,
       "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "Templates are hidden in Teams admin center at Meetings > Meeting template policies > policy > Edit > Viewable templates > template > Hide.",
+      "claim": "Teams admin center > Meetings > Meeting template policies > policy > Edit > Viewable templates > template > Hide hides a template.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-templates",
-      "quote": "expand Meetings and select Meeting template policies. ... Select the policy you want to change, and then select Edit. ... To make a viewable template hidden, select the template in the Viewable templates list and then select Hide.",
+      "quote": "expand Meetings and select Meeting template policies. ... Select the policy you want to change, and then select Edit. ... select the template in the Viewable templates list and then select Hide.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 48,
       "where": "controls[1].api",
       "type": "command",
-      "claim": "MicrosoftTeams Set-CsTeamsMeetingTemplatePermissionPolicy -Identity <policy name> -HiddenMeetingTemplates <HiddenMeetingTemplate objects> updates which templates the policy hides.",
+      "claim": "MicrosoftTeams Set-CsTeamsMeetingTemplatePermissionPolicy -Identity <policy name> -HiddenMeetingTemplates <HiddenMeetingTemplate objects> sets hidden templates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingtemplatepermissionpolicy?view=teams-ps",
-      "quote": "Set-CsTeamsMeetingTemplatePermissionPolicy -Identity Foobar -HiddenMeetingTemplates @($hiddentemplate_1, $hiddentemplate_2) ... The updated list of meeting template IDs to hide. The HiddenMeetingTemplate objects are created with New-CsTeamsHiddenMeetingTemplate.",
+      "quote": "Set-CsTeamsMeetingTemplatePermissionPolicy -Identity Foobar -HiddenMeetingTemplates @($hiddentemplate_1, $hiddentemplate_2) ... Updates the hidden meeting templates array.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[1].note; Governance controls: closing paragraph",
+      "n": 49,
+      "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "The default template and hidden templates are separate settings in the same meeting template policy.",
+      "claim": "Hiding templates and choosing a default are separate settings in the same meeting template policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingtemplatepermissionpolicy?view=teams-ps",
       "quote": "[-HiddenMeetingTemplates <PSListModifier[HiddenMeetingTemplate]>] ... [-DefaultMeetingTemplateId <string>]",
@@ -641,7 +564,7 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 50,
       "where": "Governance controls: closing paragraph",
       "type": "applicability",
       "claim": "The Global (Org-wide default) policy is the fallback for users without another applicable policy.",
@@ -652,18 +575,40 @@
       "fix": "Add https://learn.microsoft.com/microsoftteams/policy-assignment-overview to sources for the Global policy fallback statement."
     },
     {
-      "n": 58,
-      "where": "Governance guidance: Before rollout and After rollout",
+      "n": 51,
+      "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Admins can create and adjust custom meeting templates with editable, locked or hidden options in the Teams admin center.",
+      "claim": "Admins can create custom meeting templates with editable, locked or hidden options in the Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/create-custom-meeting-template",
-      "quote": "Use this procedure to create a custom meeting template in the Teams admin center. ... To prevent the meeting organizer from changing an option, select the option and then select lock. ... To prevent the meeting organizer from seeing an option, select the option and then select Hide.",
+      "quote": "Use this procedure to create a custom meeting template in the Teams admin center. ... To prevent the meeting organizer from changing an option, select the option and then select lock.",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/microsoftteams/create-custom-meeting-template to sources for configuring custom template options."
+      "fix": "Add https://learn.microsoft.com/microsoftteams/create-custom-meeting-template to sources for creating custom meeting templates."
     },
     {
-      "n": 59,
+      "n": 52,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Admins can adjust the options of an existing custom meeting template.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/create-custom-meeting-template",
+      "quote": "If you change the options of an existing template, the changes affect new meetings scheduled using that template, as well as any meetings that are already scheduled with that template.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoftteams/create-custom-meeting-template to sources for adjusting custom meeting template options."
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature takes no actions on its own.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams default meeting templates automatically apply actions unlicensed organizer Teams Premium Outlook Mac web'; opened custom-meeting-templates-set-default and custom-meeting-templates-overview. These describe automatic option application, not this unrestricted negative.",
+      "severity": "major",
+      "fix": "Replace the bullet with: 'The feature automatically applies the configured meeting options when an organiser schedules a meeting.'"
+    },
+    {
+      "n": 54,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Removing a template as the default stops its automatic application to new meetings.",
@@ -674,18 +619,18 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "front matter: cost; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "A medium cost rating reflects add-on licensing for the organisers selected for this capability, plus configuration work.",
+      "n": 55,
+      "where": "Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "The documented Copilot issue concerns the Teams meeting policy rather than the default meeting template's own option.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Microsoft Teams Premium is a Teams add-on license ... Many Teams Premium features require an IT admin to configure the feature before users can access the feature.",
+      "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-set-default",
+      "quote": "This issue is related to the Copilot meeting policy and not the default meeting template.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
+      "n": 56,
       "where": "Governance guidance; Governance controls",
       "type": "consistency",
       "claim": "The governance checklist names controls that are not represented in the controls table.",
@@ -693,11 +638,44 @@
       "source": "page",
       "quote": "Checklist: 'Create the custom template', 'publish any sensitivity label', 'Check the Copilot setting', 'Assign the policy', 'adjust the template'. Table: setting a default and hiding templates.",
       "severity": "minor",
-      "fix": "Remove checklist steps for creating or adjusting template options, publishing sensitivity labels, checking the Copilot meeting policy and assigning policies, because these controls have no corresponding table row. Do not add rows."
+      "fix": "Remove the checklist steps for creating or adjusting template options, publishing sensitivity labels, checking the Copilot meeting policy and assigning policies, because these controls have no corresponding table row. Do not add rows."
+    },
+    {
+      "n": 57,
+      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Planning for add-on licences for the organisers selected for coverage is consistent with the medium cost rating.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
+      "quote": "Teams Premium is licensed on a per-user subscription basis ... You should plan to assign a Teams Premium user subscription license to every user you want to provide Teams Premium features for.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Why it matters",
+      "type": "record",
+      "claim": "The roadmap describes default meeting templates as applying meeting settings at scale.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This helps organizations apply meeting settings (including protection settings) at scale, and reduce the need for organizers to manually configure meeting options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "availability",
+      "claim": "The overview says selecting a custom template when creating a meeting is unavailable in Outlook for Mac and Outlook on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-templates-overview",
+      "quote": "The option to select a custom meeting template when creating a new meeting isn't available on Outlook for Mac or Outlook on the web.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T13:45:50.878Z",
+    "at": "2026-12-19T09:12:31.849Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -800,6 +778,12 @@
     },
     {
       "date": "2026-11-26",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

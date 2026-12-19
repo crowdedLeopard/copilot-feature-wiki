@@ -14,7 +14,7 @@ previewDate: null
 risk: "medium"
 cost: "low"
 impact: "medium"
-defaultState: "on"
+defaultState: "unknown"
 action: "act-now"
 licensing:
   model: "included"
@@ -86,7 +86,7 @@ controls:
     note: "Activity friendly name Violated Content Security Policy; records show DocumentUrl and BlockedUrl."
 confidence: "high"
 created: "2026-12-02"
-updated: "2026-12-03"
+updated: "2026-12-19"
 roadmapModified: "2026-03-23T23:15:39"
 changes:
   - date: "2026-12-02"
@@ -105,28 +105,32 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 82 statements contradicted, 5 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-19"
+    note: "Set the default state to Not stated, removed the unsupported Add-ins exemption and csp=enforce/csp=report URL switches, replaced the testing guidance, narrowed the Get-SPOTenant read-back to the resync and attributed the 2026 enforcement dates to the Set-SPOTenant reference."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-19"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 82
-  confirmed: 76
-  unconfirmed: 5
-  contradicted: 1
-  attempts: 1
-  hash: "e8a1c00d115714a23ca490aaeab49c29"
+  confirmed: 82
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "1d56626916604647117210396dc13d5d"
 ---
 
 ## What's changing
 
 SharePoint Online now sends a Content Security Policy (CSP, a browser instruction listing where a page may load scripts from) with modern pages, and administrators keep a tenant list of **Trusted script sources** that are added to it. Scripts packaged inside SharePoint Framework (SPFx, the model for custom web parts and extensions) solutions and hosted in SharePoint are allowed by default. Scripts loaded from elsewhere, such as a vendor's content delivery network (CDN), must be on the trusted list, and inline script is blocked once the policy is enforced.
 
-Microsoft's [CSP page](https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources) says SharePoint adds an SPFx solution's `cdnBasePath` and `externals` locations to the trusted list automatically when the solution is installed, and that script sources for solutions already in the tenant app catalog were added when CSP rolled out. Violations are shown in the browser console and logged to the Microsoft Purview audit log. CSP applies to modern (non-classic) pages only, and not to SharePoint Add-ins.
+Microsoft's [CSP page](https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources) says SharePoint adds an SPFx solution's `cdnBasePath` and `externals` locations to the trusted list automatically when the solution is installed, and that script sources for solutions already in the tenant app catalog were added when CSP rolled out. Violations are shown in the browser console and logged to the Microsoft Purview audit log. CSP applies to modern (non-classic) pages only.
 
-The roadmap item is **Launched** (General Availability and Targeted Release, target March CY2025) and describes enforcement as something tenant administrators can enable with SharePoint Online Management Shell. Microsoft's CSP page describes it differently: CSP was rolled out in reporting mode, enforcement would start from March 1, 2026, and administrators could delay it by 90 days, to June 1, 2026, with `Set-SPOTenant -DelayContentSecurityPolicyEnforcement $true`. Both dates have passed, but at the time of writing (December 2026) the same page still carries notes saying CSP is in reporting mode and no scripts are being blocked. Treat enforcement as due or in effect and check your own tenant.
+The roadmap item is **Launched** (General Availability and Targeted Release, target March CY2025) and describes enforcement as something tenant administrators can enable with SharePoint Online Management Shell. Microsoft's documentation describes it differently: the [Set-SPOTenant reference](https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant) gives a March 1, 2026 enforcement start, with a delay to June 1, 2026 using `Set-SPOTenant -DelayContentSecurityPolicyEnforcement $true`; the CSP article now says the temporary deferral ended on June 1, 2026, but at the time of writing (December 2026) still carries a reporting-only notice saying no scripts are currently being blocked. Treat enforcement as due or in effect and check your own tenant.
 
 ## Why it matters
 
@@ -160,11 +164,11 @@ The support load falls on whoever owns custom SharePoint code. Pages may look in
 
 ## Scope
 
-- **Pages:** modern SharePoint Online pages. The CSP page says CSP is not enforced for SPFx web parts on classic pages and does not apply to SharePoint Add-ins.
+- **Pages:** modern SharePoint Online pages. The CSP page says CSP is not enforced for SPFx web parts on classic pages.
 - **Clouds:** the roadmap record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD. Platform: Desktop.
 - **Multi-Geo:** the cmdlet reference states that in multi-geo environments the Content Security Policy configuration is unique to each geo, so each geo keeps its own list.
 - **Roles:** the `Set-SPOTenant` reference states you must be a SharePoint Online administrator to run the cmdlet.
-- **Testing:** adding `csp=enforce` to a page URL tests a solution with CSP enforced; `csp=report` uses reporting mode.
+- **Testing:** Test the deployed solution on a modern SharePoint page with the tenant policy in effect. Exercise every feature that loads a script, and review reported violations.
 
 ## Governance guidance
 
@@ -197,11 +201,11 @@ The support load falls on whoever owns custom SharePoint code. Pages may look in
 </tbody>
 </table>
 
-Enforcement and the resync are set only through SharePoint Online Management Shell on the CSP page; the trusted list is managed in the admin centre or with the `Get-SPOContentSecurityPolicy`, `Add-SPOContentSecurityPolicy` and `Remove-SPOContentSecurityPolicy` cmdlets. The CSP page says each `Set-SPOTenant` change should be followed by reading the value back with `Get-SPOTenant` to persist it. The `Set-SPOTenant` reference also lists `-EnforceContentSecurityPolicyConfiguration` (default False), described as enforcing violations; the CSP page uses `-ContentSecurityPolicyEnforcement`. The resync removes and re-adds only sources automatically added from the tenant app catalog; manually added sources are never deleted by it. Solutions in site collection app catalogs were not pre-populated at rollout; their sources are added when they are deployed or updated. On list view pages, a new trusted source may apply only after the cache refreshes.
+Enforcement and the resync are set only through SharePoint Online Management Shell on the CSP page; the trusted list is managed in the admin centre or with the `Get-SPOContentSecurityPolicy`, `Add-SPOContentSecurityPolicy` and `Remove-SPOContentSecurityPolicy` cmdlets. For the resync, the CSP page requires reading back `(Get-SPOTenant).ResyncContentSecurityPolicyConfigurationEntries` after setting it, to persist the setting. The `Set-SPOTenant` reference also lists `-EnforceContentSecurityPolicyConfiguration` (default False), described as enforcing violations; the same `Set-SPOTenant` reference also lists `-ContentSecurityPolicyEnforcement`. The resync removes and re-adds only sources automatically added from the tenant app catalog; manually added sources are never deleted by it. Solutions in site collection app catalogs were not pre-populated at rollout; their sources are added when they are deployed or updated. On list view pages, a new trusted source may apply only after the cache refreshes.
 
 ## Open questions
 
-- Has enforcement started for every tenant, given that the CSP page still says CSP is in reporting mode after its March 1 and June 1, 2026 dates? Watch Message center and the CSP page.
+- Has enforcement started for every tenant, given that the CSP page still says CSP is in reporting mode after the March 1, 2026 start and June 1, 2026 delay dates the `Set-SPOTenant` reference gives? Watch Message center and the CSP page.
 - Which of `-ContentSecurityPolicyEnforcement` and `-EnforceContentSecurityPolicyConfiguration` should administrators use, and do they interact?
 - When will SharePoint add the trailing slash to automatically added `cdnBasePath` entries itself, as the page says it will in future?
 - What exactly happens to app catalog uploads when the 300-entry limit is reached?
@@ -212,15 +216,8 @@ cost: Low. The setting sits in the SharePoint admin center and SharePoint Online
 impact: Medium. Owners and developers of custom SharePoint Framework solutions and Script Editor web parts notice, as do users of the modern pages those solutions run on.
 -->
 
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] What's changing; Scope / applicability: CSP does not apply to SharePoint Add-ins. | Found: Searched: "SharePoint" "CSP" "Add-ins"; "Content Security Policy" "SharePoint Add-ins". Read the CSP article and SPFx enterprise guidance; neither states an Add-ins exemption. | Fix: Remove 'and not to SharePoint Add-ins' from What's changing and 'and does not apply to SharePoint Add-ins' from Scope. Retain the documented exclusion for SPFx web parts hosted on classic pages.
-- [unsupported, blocker] Scope: Testing / admin-path: Adding csp=enforce to a page URL tests a solution with CSP enforced. | Found: Searched: "SharePoint" "csp=enforce" "csp=report"; "csp=enforce" SharePoint. Read the current CSP article, including Testing with CSP Enforced; it no longer documents this URL switch. | Fix: Replace the Testing bullet with: 'Test the deployed solution on a modern SharePoint page with the tenant policy in effect. Exercise every feature that loads a script, and review reported violations.' This is the current guidance at https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources#testing-with-csp-enforced.
-- [unsupported, blocker] Scope: Testing / admin-path: Adding csp=report to a page URL uses reporting mode. | Found: Searched: "SharePoint" "csp=enforce" "csp=report"; "csp=report" SharePoint. Read the CSP article and search results; no current Microsoft passage documents this URL switch. | Fix: Remove the csp=report clause when replacing the Testing bullet with the current documented tenant-policy testing guidance.
-- [unsupported, blocker] Governance controls / command: The CSP page requires reading back the value with Get-SPOTenant after each Set-SPOTenant change to persist it. | Found: Searched: "Set-SPOTenant" "persist" "ContentSecurityPolicyEnforcement". Read the CSP article and Set-SPOTenant reference. The mandatory read-back comment appears only with the resync example, not every tenant-setting change. | Fix: Replace the blanket sentence with: 'For the resync, the CSP page requires reading back (Get-SPOTenant).ResyncContentSecurityPolicyConfigurationEntries after setting it, to persist the setting.' Source: https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources#frequently-asked-questions.
-- [unsupported, major] Governance controls / behaviour: The current CSP article uses ContentSecurityPolicyEnforcement in its enforcement instructions. | Found: Searched: SharePoint Content Security Policy enforcement resync admin center UI ContentSecurityPolicyEnforcement ResyncContentSecurityPolicyConfigurationEntries. Read the full current CSP article; it no longer contains ContentSecurityPolicyEnforcement instructions. | Fix: Replace 'the CSP page uses -ContentSecurityPolicyEnforcement' with 'the same Set-SPOTenant reference also lists -ContentSecurityPolicyEnforcement'. Both names are documented at https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant.
-- [contradicted, blocker] front matter: defaultState / default: The CSP enforcement control is on by default. | Found: The temporary deferral period ended on June 1, 2026. Content Security Policy (CSP) is currently rolling out in SharePoint Online; no scripts are currently being blocked. CSP violations are only being logged at this time. | Fix: Set defaultState to unknown. For a feature that is itself a control, the standard's 'on' means enforcement by default, not merely reporting. Retain the existing warning that Microsoft still carries a reporting-only notice despite the expired deferral; do not infer a resolved enforcement default. | Source: https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; summary; Open questions / date: Microsoft scheduled CSP enforcement to start March 1, 2026. | Found: False - The Content Security Enforcement checking will start from March 1, 2026. | Fix: In What's changing, attribute the historical March 1, 2026 start and June 1, 2026 delay dates to the already-cited Set-SPOTenant reference, not the current CSP article. Say: 'The Set-SPOTenant reference gives a March 1, 2026 enforcement start, with a delay to June 1, 2026; the CSP article now says the temporary deferral ended on June 1, 2026, but still carries a reporting-only notice.' | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant
+- [supported, minor] Governance controls: first sentence / command: Enforcement and resync have documented SharePoint Online Management Shell operations, attributed together here to the CSP page. | Found: ### -ContentSecurityPolicyEnforcement Controls whether content security policy is enabled. ### -ResyncContentSecurityPolicyConfigurationEntries When set to `True`, forces a sync of **Content Security Policy** sources | Fix: Replace the opening clause with: 'Enforcement is documented in the Set-SPOTenant reference, and the CSP page documents the resync through SharePoint Online Management Shell'. Keep the existing trusted-list clause. The CSP article read in this run documents resync but not the enforcement command; https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant documents enforcement. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant
 -->

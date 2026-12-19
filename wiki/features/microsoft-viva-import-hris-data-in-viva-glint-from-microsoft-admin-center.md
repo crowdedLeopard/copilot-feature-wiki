@@ -108,17 +108,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-19"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 90
+  claims: 96
+  confirmed: 95
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "da322f7d73e682dc89f00695ba45a7df"
 ---
@@ -220,10 +222,11 @@ cost: Low. The only cost the sources show is admin time and the Viva Glint licen
 impact: Low. The people who act are the Organizational Data Source Administrator, Viva Glint administrators and the HRIS data owner; the roadmap item describes an admin import path.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions; Governance guidance: At rollout / behaviour: Employees absent from a full import may become inactive depending on configuration. | Found: Employees that previously existed in Viva Glint but aren't included in a full import may become inactive, depending on your configuration and import behavior. | Fix: Keep the conditional overview, and add: 'The CSV service guide says selecting Update the entire Viva Glint dataset marks users absent from that file Inactive, including active users supplied by other connectors.' Cite https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-orgdata. | Source: https://learn.microsoft.com/viva/glint/setup/modis-data-import
-- [supported, minor] controls[2].ui; Governance controls / admin-path: The printed CSV attribute-access route reaches Choose attribute access after selecting Viva Glint. | Found: 6. Prepare your data. 7. File upload, import method, and data staging 8. Map reserved attributes to your imported data 9. Choose attribute access | Fix: Use the full route: Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Data connections > + New import > CSV import > Choose apps & services > Viva Glint > Prepare your data > File upload, import method, and data staging > Map reserved attributes to your imported data > Choose attribute access. Keep the docs URL; the already-cited get-started page supports its starting route. | Source: https://learn.microsoft.com/viva/glint/setup/modis-data-import
-- [supported, minor] controls[3].ui; Governance controls / admin-path: The printed CSV staging route reaches Data staging under File upload, import method, and data staging. | Found: 6. Prepare your data. 7. File upload, import method, and data staging When the data staging option is turned on | Fix: Use the full route: Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Data connections > + New import > CSV import > Choose apps & services > Viva Glint > Prepare your data > File upload, import method, and data staging > Data staging. Keep the docs URL; the already-cited get-started page supports its starting route. | Source: https://learn.microsoft.com/viva/glint/setup/modis-data-import
+- [supported, minor] Risk assessment: Autonomy & actions; Governance guidance: At rollout / behaviour: Employees absent from a full import may become inactive, depending on configuration. | Found: Employees that previously existed in Viva Glint but aren't included in a full import may become inactive, depending on your configuration and import behavior. | Fix: Keep the conditional overview and add: 'For CSV, selecting Update the entire Viva Glint dataset marks users absent from that file Inactive, including active users supplied by other connectors; turn this off if other connectors provide additional active users.' Cite https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-orgdata, which states this explicitly. | Source: https://learn.microsoft.com/viva/glint/setup/modis-data-import
+- [supported, minor] controls[2].ui; Governance controls / admin-path: The printed CSV route leads from the service's Data connections through selecting Viva Glint to Choose attribute access. | Found: 6. Prepare your data. 7. File upload, import method, and data staging 8. Map reserved attributes to your imported data 9. Choose attribute access | Fix: Expand the documented Glint-example route to 'Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Data connections > + New import > CSV import > Choose apps & services > Viva Glint > Prepare your data > File upload, import method, and data staging > Map reserved attributes to your imported data > Choose attribute access'. Retain the docs URL and the cited get-started page for the starting route. Add to the note: 'The CSV service guide uses Start CSV import > Update current data before app selection.' Cite https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-orgdata for that alternate documented sequence. | Source: https://learn.microsoft.com/viva/glint/setup/modis-data-import
+- [supported, minor] controls[3].ui; Governance controls / admin-path: The printed CSV route reaches the staging option under File upload, import method, and data staging. | Found: 6. Prepare your data. 7. File upload, import method, and data staging When the data staging option is turned on | Fix: Expand the documented Glint-example route to 'Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Data connections > + New import > CSV import > Choose apps & services > Viva Glint > Prepare your data > File upload, import method, and data staging > Data staging'. Retain the docs URL and the cited get-started page for the starting route. Add to the note: 'The CSV service guide uses Start CSV import > Update current data before app selection and places Turn on data staging on Set up CSV import settings.' Cite https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-orgdata for that alternate documented sequence. | Source: https://learn.microsoft.com/viva/glint/setup/modis-data-import
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist tells readers to check validation and import status, but this monitoring control has no controls-table row. | Found: Review validation and import status on Data connections after each file, including the ingestion summary and advisories. | The table contains only the Glint switch, role assignment, attribute access and data staging. | Fix: The After rollout bullet 'Review validation and import status on Data connections after each file, including the ingestion summary and advisories' names a monitoring control that has no row in the controls table. Remove that checklist bullet to resolve the mismatch without adding a control row.
 -->

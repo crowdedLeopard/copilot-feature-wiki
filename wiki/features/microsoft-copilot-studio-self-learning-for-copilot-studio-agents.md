@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
-  notes: "Existing Copilot Studio access entitlements apply: a Copilot Studio user license with a tenant prepaid pack, the Copilot Studio authors configuration for applicable pay-as-you-go scenarios, a Microsoft 365 Copilot license, or a trial license. Feature-specific restrictions and analysis charges are not yet published."
+  notes: "Existing Copilot Studio access entitlements apply: a Copilot Studio user license with a tenant prepaid pack, the Copilot Studio pay-as-you-go users tenant setting for applicable pay-as-you-go scenarios, a Microsoft 365 Copilot license, or a trial license. Feature-specific restrictions and analysis charges are not yet published."
 audiences: ["maker","power-platform-admin","finops","change-adoption"]
 tags: ["copilot-studio","agents","copilot-credits","cost-management","agent-flows","automation"]
 sources:
@@ -61,7 +61,7 @@ controls:
     note: "General spend control, not specific to this feature. Hard stop is optional (Stop usage). Not applied instantly and does not stop agent flows the agent calls."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-11-19"
+updated: "2026-12-19"
 roadmapModified: "2026-09-30T23:31:03"
 changes:
   - date: "2026-11-16"
@@ -86,19 +86,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 84 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-19"
+    note: "Corrected the pay-as-you-go access entitlement to the Copilot Studio pay-as-you-go users tenant setting, and removed two checklist steps on workflow connections and agent sharing that had no matching control row."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 86 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-19"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 81
+  claims: 86
+  confirmed: 86
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "fb312ee39b76f339abc458bb40050c24"
+  contradicted: 0
+  attempts: 0
+  hash: "8f4b4d1f97a023881eeb3d5057e5f7b4"
 ---
 
 ## What's changing
@@ -138,7 +142,7 @@ The cost promise is also a governance question. If the feature works as describe
 
 ## Cost and licensing
 
-Existing Copilot Studio access entitlements apply. Microsoft lists a Copilot Studio user license with a tenant prepaid pack, the Copilot Studio authors configuration for applicable pay-as-you-go scenarios, a Microsoft 365 Copilot license, or a trial license; trial licenses cannot publish agents ([Licensing for agents powered by the standard harness](https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing)). Feature-specific entitlement restrictions and analysis charges are not yet published.
+Existing Copilot Studio access entitlements apply. Microsoft lists a Copilot Studio user license with a tenant prepaid pack, the Copilot Studio pay-as-you-go users tenant setting for applicable pay-as-you-go scenarios, a Microsoft 365 Copilot license, or a trial license; trial licenses cannot publish agents ([Licensing for agents powered by the standard harness](https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing)). Feature-specific entitlement restrictions and analysis charges are not yet published.
 
 Agents in Copilot Studio are measured in Copilot Credits, and the Billing rates and management page describes agent flows as predefined sequences of flow actions that run repetitive tasks "without requiring agent reasoning and orchestration at each step". This is general agent-flow billing background; the roadmap does not identify the type of workflow the feature will propose. For billable standard-harness reasoning-model usage, the page lists an additional 10 Copilot Credits per 1,000 billed tokens, excluding tokens read from the prompt cache; eligible authenticated Microsoft 365 Copilot employee-facing usage is included in that licence, subject to fair usage limits and exclusions. This remains background pricing, not a verified rate for self-learning. The page also states that agent flow actions are billed separately from the agent that calls them.
 
@@ -162,12 +166,10 @@ The record does not say which makers or agents get the feature, whether it needs
 
 - Watch the Microsoft 365 Roadmap item and Copilot Studio What's new page for the release, and re-check the settings in Power Platform admin center for any new switch for this feature.
 - Ask makers to test every refined copy in a non-production environment before they publish it.
-- Compare the connections and credentials used by any workflow the feature proposes with those the original agent used.
 
 ### After rollout
 
 - Review Copilot Credit consumption for each agent before and after a refined copy is published, including agent flow actions, which are tracked separately from the agent.
-- Confirm that the original agent and its refined copy are not both shared with users unintentionally.
 
 ## Governance controls
 
@@ -197,13 +199,4 @@ The monthly limit is a general Copilot Credit control, not a control over this f
 risk: Medium. The feature reads completed agent runs and proposes changes to instructions and tools, and Microsoft documents no admin switch for it, although the roadmap says makers accept, test and publish each change.
 cost: Low. The only cost the sources show is maker and admin time; the roadmap says the aim is to control costs, but no feature-specific meter, licence restriction or charge is yet published.
 impact: Medium. Makers see the recommendations and publish the refined copies; end users notice only if a refined agent behaves differently from the original.
--->
-
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: The applicable pay-as-you-go access configuration is named Copilot Studio authors. | Found: Copilot Studio pay-as-you-go users tenant setting in Power Platform admin center. ... The Copilot Studio pay-as-you-go users setting grants access for applicable pay-as-you-go scenarios. | Fix: In licensing.notes and the first Cost and licensing paragraph, replace 'the Copilot Studio authors configuration for applicable pay-as-you-go scenarios' with 'the Copilot Studio pay-as-you-go users tenant setting for applicable pay-as-you-go scenarios', as named at https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing. | Source: https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist asks readers to review workflow connections and credentials, but the controls table has no corresponding row. | Found: Compare the connections and credentials used by any workflow the feature proposes with those the original agent used. / Whether self-learning recommendations are available to makers / Monthly Copilot Credit limit for an agent | Fix: Remove the At rollout bullet 'Compare the connections and credentials used by any workflow the feature proposes with those the original agent used.' It names connection and credential controls with no controls-table row.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to check agent sharing, but the controls table has no sharing row. | Found: Confirm that the original agent and its refined copy are not both shared with users unintentionally. / Whether self-learning recommendations are available to makers / Monthly Copilot Credit limit for an agent | Fix: Remove the After rollout bullet 'Confirm that the original agent and its refined copy are not both shared with users unintentionally.' It names sharing controls with no controls-table row.
 -->

@@ -89,18 +89,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 76 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-14"
+  status: "held"
+  date: "2026-12-19"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
-  unconfirmed: 0
+  claims: 76
+  confirmed: 75
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "2132ab1cf81dea90e7a6a666877d1d15"
 ---
 
@@ -200,9 +202,11 @@ cost: Variable. The general Power Apps per-app pay-as-you-go meter can apply whe
 impact: Low. Makers who start an app from a SharePoint or Lists list will notice the new screens; other users see a change only when a maker publishes an app built from the template.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] controls[0].api; Governance controls / command: New-DlpPolicy -NewPolicy $NewPolicy is the documented automation for deciding which connectors apps may combine. | Found: Searched: New-DlpPolicy connectorGroups; New-DlpPolicy NewPolicy classification; DLPPolicyDefinition connector. Read New-DlpPolicy and Add-ConnectorsToPolicy references. The former documents policy creation, not connector-group settings in the supplied object. | Fix: Replace controls[0].api.call and the rendered call with 'Add-ConnectorsToPolicy -PolicyName <policy-guid> -Connectors <connector-objects> -Classification Confidential'. Set api.docs to https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy and cite it. Add to the row note: 'Confidential assigns the supplied connectors to Business; each connector object requires id, type and name.' Replace 'The PowerShell cmdlet in the table creates a policy from a policy object' with 'The PowerShell cmdlet in the table adds or moves connectors to the Business group of the specified policy'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Why it matters; Governance controls / applicability: Data policies govern connector combinations for apps in their environment scope, but the row calls their application to this template unconfirmed. | Found: After this policy is saved, any Power Apps or Power Automate maker, who is part of the data policy's environment, can create an app or a flow that shares data between SharePoint or Salesforce. | Fix: Replace controls[0].note and the matching rendered note with: 'Applies to Power Apps apps in the environments covered by the policy. Governs connector combinations, not template availability.' The cited policy scope includes generated canvas apps. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
-- [supported, minor] controls[0].ui; Governance controls / admin-path: Power Platform admin center > Security > Settings > Data and privacy > Data policy reaches the data-policy list. | Found: Select Security in the navigation pane. ... under Settings, select Data and privacy. ... select the Data policy section. Select + New Policy. | Fix: Extend controls[0].ui.path and the matching rendered path to 'Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > SharePoint > Move to Business', following the cited walkthrough to the connector classification control. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
+- [supported, minor] controls[0].note; Why it matters; Security & identity; Governance controls / applicability: Data policies govern connector use in their environments, but the control row calls their application to this template unconfirmed. | Found: After this policy is saved, any Power Apps or Power Automate maker, who is part of the data policy's environment, can create an app or a flow that shares data between SharePoint or Salesforce. | Fix: Replace controls[0].note and the rendered note with 'Applies to Power Apps apps in the environments covered by the policy. Governs connector combinations, not template availability.' The cited policy scope includes these generated canvas apps. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
+- [supported, minor] controls[0].ui; Governance controls / admin-path: Power Platform admin center > Security > Settings > Data and privacy > Data policy reaches the data-policy list. | Found: Select Security in the navigation pane. ... under Settings, select Data and privacy. ... select the Data policy section. Select + New Policy. | Fix: Extend controls[0].ui.path and the rendered path to 'Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > SharePoint > Move to Business' to reach the documented connector-classification control. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
 -->

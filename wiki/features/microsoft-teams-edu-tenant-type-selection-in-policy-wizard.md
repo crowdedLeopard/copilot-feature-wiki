@@ -77,15 +77,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-19"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 53
+  claims: 52
+  confirmed: 51
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -181,10 +183,10 @@ cost: Low. The only cost the sources show is admin time to run the wizard and cl
 impact: Low. Admins see the new step; students and educators notice only if the chosen type changes their policy settings.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance guidance: At rollout; Governance controls / admin-path: The first-run choice is reached in Microsoft Teams admin center through Home > Easy policy setup for a safe learning environment > Quick setup. | Found: go to Home, and then in the Easy policy setup for a safe learning environment tile, select Quick setup. ... Select your educational institution type | Fix: Complete controls[0].ui.path and the matching rendered and checklist paths as 'Home > Easy policy setup for a safe learning environment > Quick setup > educational institution type'. The cited article documents the selection immediately after entering the wizard. | Source: https://learn.microsoft.com/microsoftteams/easy-policy-setup-edu
-- [supported, minor] controls[1].ui; Governance guidance: After rollout; Governance controls / admin-path: Later changes are reached in Microsoft Teams admin center through Home > Easy policy setup for a safe learning environment > Change. | Found: go to Home, and then in the Easy policy setup for a safe learning environment tile, select Change. ... continue through each page of the wizard ... You can change your institution type | Fix: Complete controls[1].ui.path and its rendered path as 'Home > Easy policy setup for a safe learning environment > Change > educational institution type', using the institution-type selection documented in the same article. | Source: https://learn.microsoft.com/microsoftteams/easy-policy-setup-edu
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every control the governance checklist asks administrators to check is represented in the controls table. | Found: Check the educators and staff policies a few hours after applying ... Controls: Institution type chosen on the first run of the wizard; Institution type changed after the wizard has run. | Fix: Remove the After rollout bullet 'Check the educators and staff policies a few hours after applying, as Learn says assignment can take that long.' It asks for a policy check not represented by either institution-type control row.
+- [supported, minor] controls[0].ui; Governance guidance: At rollout; Governance controls / admin-path: The first-run choice is reached through Microsoft Teams admin center > Home > Easy policy setup for a safe learning environment > Quick setup. | Found: go to **Home**, and then in the **Easy policy setup for a safe learning environment** tile, select **Quick setup**. | Fix: Complete controls[0].ui.path and the corresponding rendered and At rollout paths as 'Home > Easy policy setup for a safe learning environment > Quick setup > educational institution type'. The article's next step is 'Select your educational institution type'. | Source: https://learn.microsoft.com/microsoftteams/easy-policy-setup-edu
+- [supported, minor] controls[1].ui; Governance guidance: After rollout; Governance controls / admin-path: Later changes are reached by rerunning the wizard through Microsoft Teams admin center > Home > Easy policy setup for a safe learning environment > Change. | Found: go to **Home**, and then in the **Easy policy setup for a safe learning environment** tile, select **Change**. | Fix: Complete controls[1].ui.path and its rendered path as 'Home > Easy policy setup for a safe learning environment > Change > educational institution type'. The article directs administrators to continue through the wizard pages to change the institution type. | Source: https://learn.microsoft.com/microsoftteams/easy-policy-setup-edu
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist's instruction to check educator and staff policies is covered by the controls table. | Found: Check the educators and staff policies a few hours after applying ... Controls: Institution type chosen on the first run of the wizard; Institution type changed after the wizard has run. | Fix: Remove the After rollout bullet 'Check the educators and staff policies a few hours after applying, as Learn says assignment can take that long.' Neither institution-type control row documents this policy check.
 -->

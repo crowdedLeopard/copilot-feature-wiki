@@ -3,7 +3,7 @@
   "roadmapId": 580457,
   "title": "Power Apps: responsive, multi-column starting layout for SharePoint list forms (preview)",
   "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "date": "2026-12-19",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -20,15 +20,15 @@
     "contradicted": 2,
     "blocker": 0,
     "major": 0,
-    "minor": 7
+    "minor": 8
   },
-  "summary": "The briefing passes: the roadmap facts, responsive layout behaviour and environment-setting command are supported. Minor corrections should distinguish unpublished layout-specific licensing from existing product requirements, clarify the alternative maker role and remove unnecessary uncertainty about the environment control's reach.",
+  "summary": "The briefing passes: the roadmap facts, responsive layout behaviour and environment-setting command are supported. Minor corrections should clarify existing product licensing, qualify the environment-maker requirement and acknowledge the narrower preview option for automated form moves.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationale: risk, impact",
+      "where": "summary; What's changing; Scope",
       "type": "record",
-      "claim": "Power Apps introduces a responsive, multi-column starting layout for new SharePoint custom forms.",
+      "claim": "The public preview introduces a responsive, multi-column starting layout for new forms in eligible commercial SharePoint tenants.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The public preview of SharePoint Customize Forms introduces a responsive, multi-column starting layout for new forms in eligible commercial SharePoint tenants.",
@@ -37,20 +37,9 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap describes a public preview in eligible commercial SharePoint tenants.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The public preview of SharePoint Customize Forms introduces a responsive, multi-column starting layout for new forms in eligible commercial SharePoint tenants.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "What's changing; rationale: risk",
       "type": "record",
-      "claim": "Makers can customise the forms while preserving their connection to SharePoint list actions.",
+      "claim": "Makers can customise these forms while preserving their connection to SharePoint list actions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Makers can customize these forms while preserving their connection to SharePoint list actions.",
@@ -58,18 +47,18 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "summary; What's changing; Scope; rationale: risk",
-      "type": "behaviour",
-      "claim": "Existing customised forms retain their layouts and are not automatically converted.",
+      "type": "record",
+      "claim": "Existing customised forms retain their current layouts.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/sharepoint-form-integration",
-      "quote": "Existing customized forms keep their current layout and aren't automatically converted.",
+      "source": "roadmap record",
+      "quote": "Existing customized forms retain their current layouts.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -80,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap target is February CY2027, not a committed release date.",
@@ -91,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "The roadmap preview target is November CY2026.",
+      "claim": "The roadmap preview date is November CY2026 and is described in the body as a target.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"November CY2026\"",
@@ -102,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The listed release phases are General Availability and Preview.",
+      "claim": "The release phases are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -113,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -124,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -135,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "Scope",
       "type": "record",
-      "claim": "GCC, GCC High and DoD are not listed in the roadmap record.",
+      "claim": "The roadmap does not list GCC, GCC High or DoD, without establishing their exclusion.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -146,29 +135,29 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 11,
       "where": "front matter: defaultState; summary; What's changing; Why it matters",
       "type": "default",
       "claim": "Microsoft has not stated what happens on arrival, so the default state is unknown.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint responsive multi-column forms template preview enable disable tenant eligibility default Power Apps. Read the roadmap and sharepoint-form-integration; the latter says only 'where it's enabled for new form creation', not how or by whom it is enabled.",
+      "quote": "Searched: SharePoint responsive form template enable disable eligibility tenants default rollout settings. Read roadmap and sharepoint-form-integration; the latter says 'where it's enabled for new form creation', without defining rollout or its default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "What's changing; Scope; Open questions",
       "type": "absence",
       "claim": "Microsoft has not defined how tenants become eligible for the responsive template.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint responsive multi-column forms template preview enable disable tenant eligibility default Power Apps. Read the roadmap and sharepoint-form-integration; neither defines tenant eligibility.",
+      "quote": "Searched: SharePoint responsive form template enable disable eligibility tenants default rollout settings. Read roadmap and sharepoint-form-integration; neither defines tenant eligibility.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "What's changing; Why it matters; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "The previous template used a mobile-sized canvas with a single-column form.",
@@ -179,24 +168,35 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "What's changing; rationale: impact",
       "type": "behaviour",
-      "claim": "The new template uses the Flexible canvas type and adapts its layout to available space.",
+      "claim": "The new template uses the Flexible canvas type and a responsive layout that adapts to available space.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/sharepoint-form-integration",
-      "quote": "The new template uses the Flexible canvas type and a responsive layout that adapts to the available space.",
+      "quote": "The new template uses the **Flexible** canvas type and a responsive layout that adapts to the available space.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Why it matters",
+      "type": "availability",
+      "claim": "Learn describes the responsive template only where it is enabled for new form creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/sharepoint-form-integration",
+      "quote": "This article describes the responsive template where it's enabled for new form creation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing; Why it matters",
-      "type": "availability",
-      "claim": "Learn describes the responsive template where it is enabled for new form creation.",
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Existing customised forms are not automatically converted to the responsive template.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/sharepoint-form-integration",
-      "quote": "This article describes the responsive template where it's enabled for new form creation.",
+      "quote": "Existing customized forms keep their current layout and aren't automatically converted.",
       "severity": null,
       "fix": null
     },
@@ -207,7 +207,7 @@
       "claim": "Makers open a list and select Integrate > Power Apps > Customize forms.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/sharepoint-form-integration",
-      "quote": "1. Open your list in SharePoint or Microsoft Lists.\n2. Select Integrate > Power Apps > Customize forms.",
+      "quote": "1. Open your list in SharePoint or Microsoft Lists.\n2. Select **Integrate** > **Power Apps** > **Customize forms**.",
       "severity": null,
       "fix": null
     },
@@ -218,7 +218,7 @@
       "claim": "The generated form uses one column below an app width of 640.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/sharepoint-form-integration",
-      "quote": "Less than 640. | One.",
+      "quote": "| Less than 640. | One. |",
       "severity": null,
       "fix": null
     },
@@ -226,10 +226,10 @@
       "n": 19,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The generated form uses two columns from an app width of 640 to below 900.",
+      "claim": "The generated form uses two columns from app width 640 to below 900.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/sharepoint-form-integration",
-      "quote": "640 to less than 900. | Two.",
+      "quote": "| 640 to less than 900. | Two. |",
       "severity": null,
       "fix": null
     },
@@ -237,10 +237,10 @@
       "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The generated form uses three columns at an app width of 900 or more.",
+      "claim": "The generated form uses three columns at app width 900 or above.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/sharepoint-form-integration",
-      "quote": "900 or more. | Three.",
+      "quote": "| 900 or more. | Three. |",
       "severity": null,
       "fix": null
     },
@@ -248,51 +248,40 @@
       "n": 21,
       "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "App-width breakpoints do not guarantee how many columns fit inside a SharePoint panel.",
+      "claim": "Column breakpoints use app width, do not guarantee panel fit and should be checked in the actual host rather than only Studio.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/sharepoint-form-integration",
-      "quote": "These app-width breakpoints don't guarantee how many columns fit inside every SharePoint panel. Check the form in its actual host, not only in Studio.",
+      "quote": "The form's **NumberOfColumns** formula uses the app's width: ... These app-width breakpoints don't guarantee how many columns fit inside every SharePoint panel. Check the form in its actual host, not only in Studio.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "SharePointIntegration uses OnNew, OnView, OnEdit, OnSave and OnCancel for the corresponding list operations.",
+      "claim": "Generated SharePointIntegration OnNew, OnView, OnEdit, OnSave and OnCancel actions handle the corresponding list operations and should be preserved.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/sharepoint-form-integration",
-      "quote": "Preserve the generated actions so the nested form responds to the list's New, View, Edit, Save, and Cancel operations:",
+      "quote": "Preserve the generated actions so the nested form responds to the list's **New**, **View**, **Edit**, **Save**, and **Cancel** operations:",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "What's changing; Why it matters; Governance guidance: At rollout",
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Learn advises makers to preserve the generated SharePointIntegration actions.",
+      "claim": "Replacing generated data-card formulas based on Parent.NumberOfColumns with fixed values can stop fields from reflowing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/sharepoint-form-integration",
-      "quote": "Preserve the containers' responsive sizing and the generated SharePointIntegration actions.",
+      "quote": "Generated data cards use formulas based on **Parent.NumberOfColumns** for their position and width. Replacing those formulas with fixed values can stop fields from reflowing.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "Why it matters; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Replacing generated card formulas based on Parent.NumberOfColumns with fixed values can stop fields reflowing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/sharepoint-form-integration",
-      "quote": "Generated data cards use formulas based on Parent.NumberOfColumns for their position and width. Replacing those formulas with fixed values can stop fields from reflowing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
       "where": "Why it matters; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Learn tells makers to retain the layout containers and responsive sizing formulas.",
+      "claim": "Microsoft advises keeping the layout containers and generated responsive formulas when customising the form.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/sharepoint-form-integration",
       "quote": "Keep the form inside its layout containers. Change the title, description, and fields without replacing responsive sizing formulas with fixed values.",
@@ -300,13 +289,24 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Why it matters",
+      "n": 25,
+      "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Generated formulas and the SharePointIntegration control connect the generated form to list actions.",
+      "claim": "No new data source is described: the form DataSource remains the SharePoint list being customised.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/sharepoint-form-integration",
-      "quote": "Generated formulas and the SharePointIntegration control connect the form to list actions.",
+      "quote": "The form's **DataSource** is the list you customize.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure; Security & identity; Scope",
+      "type": "behaviour",
+      "claim": "Users with at least Read or Restricted View access to the linked list inherit access to the customised form.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/sharepoint-form-integration",
+      "quote": "Instead, any user who has at least **Read** or **Restricted View** access to the linked SharePoint list inherits access to the form.",
       "severity": null,
       "fix": null
     },
@@ -314,29 +314,7 @@
       "n": 27,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The generated form's DataSource is bound to the SharePoint list being customised.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/sharepoint-form-integration",
-      "quote": "The form's DataSource is the list you customize.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Data exposure, Security & identity; Scope",
-      "type": "role",
-      "claim": "Users with at least Read or Restricted View on the linked list inherit access to its customised form.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/sharepoint-form-integration",
-      "quote": "Instead, any user who has at least Read or Restricted View access to the linked SharePoint list inherits access to the form.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Risk assessment: Data exposure",
-      "type": "role",
-      "claim": "Users granted permissions only to specific list items do not have access to the customised form.",
+      "claim": "Users given permissions only to specific list items do not have access to the customised form.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/sharepoint-form-integration",
       "quote": "Users who have only been given permissions to specific items in the list don't have access to the customized form.",
@@ -344,109 +322,98 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risk assessment: Data exposure; rationale: risk",
+      "n": 28,
+      "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "The sources describe no new data source or new data access for the responsive layout.",
+      "claim": "Neither the roadmap nor the feature's Learn page describes an identity change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint responsive custom forms new template identity data source autonomous actions. Read the roadmap and sharepoint-form-integration; the change is a layout and the generated DataSource remains the customised list.",
+      "quote": "Searched: SharePoint responsive custom forms template identity authentication autonomous agent actions changes. Read the full roadmap and sharepoint-form-integration, including user access; neither describes an identity change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The roadmap and Learn description do not describe autonomous behaviour for the responsive template.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint responsive custom forms template identity authentication autonomous agent actions changes. Read roadmap and sharepoint-form-integration, including default form actions and background events; no autonomous feature is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Learn advises against imperative functions such as Launch() in SharePointIntegration properties because events can run in the background while the form is not visible.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/sharepoint-form-integration",
+      "quote": "Don't use imperative functions such as `Launch()` in **SharePointIntegration** properties such as **OnNew** and **OnView**. These events can run in the background even when the form isn't visible.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The roadmap and Learn describe no identity change introduced by the responsive template.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint responsive custom forms new template identity data source autonomous actions. Read the roadmap and sharepoint-form-integration, including user access; neither describes an identity change for the new template.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "No autonomous behaviour is described for this template.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint responsive custom forms new template identity data source autonomous actions. Read the roadmap and sharepoint-form-integration; the actions documented are list/form events, not autonomous agents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Learn warns against imperative functions such as Launch() in SharePointIntegration properties because events can run while the form is not visible.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/sharepoint-form-integration",
-      "quote": "Don't use imperative functions such as Launch() in SharePointIntegration properties such as OnNew and OnView. These events can run in the background even when the form isn't visible.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The forms integration page says there is no automated method in Power Apps to copy forms between environments.",
+      "claim": "The forms integration page says Power Apps currently has no automated method to copy a form between environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/sharepoint-form-integration",
       "quote": "While you can manually copy a form from one environment to another, there's currently no automated method in Power Apps to copy a form from one environment to another.",
       "severity": "minor",
-      "fix": "Remove this bullet to avoid implying that all automated cross-environment movement is unavailable. The separate preview guidance at https://learn.microsoft.com/power-platform/admin/move-apps-from-default-environment documents automated cleanup and moving SharePoint forms without shared connectors or resources; it is narrower than general copying."
+      "fix": "Remove this bullet. The separate preview guidance at https://learn.microsoft.com/power-platform/admin/move-apps-from-default-environment documents automated cleanup for moving SharePoint forms without shared connectors or resources out of the default environment; that narrower migration option makes the unqualified support warning misleading."
     },
     {
-      "n": 35,
+      "n": 32,
       "where": "front matter: licensing.model, licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Licensing is unknown because no licence specific to the new template has been published.",
+      "claim": "Licensing is unknown because no licence requirement specific to the responsive template's preview or GA has been published.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/customize-list-form",
-      "quote": "Prerequisites\nA subscription to Microsoft 365 and Microsoft Power Platform.",
+      "quote": "A subscription to Microsoft 365 and Microsoft Power Platform.",
       "severity": "minor",
-      "fix": "Set licensing.model to 'included'. Set notes to 'The general SharePoint integration page requires a subscription to Microsoft 365 and Microsoft Power Platform. No requirement specific to the responsive template is published.' Replace the broad preview/GA licensing-unknown sentence and the corresponding cost-rationale clause with 'No licensing requirement specific to the responsive template is published.' Keep the existing cited prerequisite and licensing overview sources."
+      "fix": "Set licensing.model to 'included'. Set licensing.notes to 'The general SharePoint integration page requires a subscription to Microsoft 365 and Microsoft Power Platform. No requirement specific to the responsive template is published.' Replace 'Licensing for the preview and for the later General Availability release is not yet published.' and the cost rationale's 'licensing for the new template is not yet published' with 'No licensing requirement specific to the responsive template is published.' Retain the existing prerequisite and licensing overview citations."
     },
     {
-      "n": 36,
+      "n": 33,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
       "claim": "The SharePoint forms integration page names no prerequisite licence for the new layout.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Apps SharePoint responsive custom forms licensing preview license meter pay as you go. Opened sharepoint-form-integration and read it in full; it has no licensing prerequisite or layout-specific licence statement.",
+      "quote": "Searched: Power Apps SharePoint responsive forms template licensing preview license meter pricing. Read sharepoint-form-integration in full and customize-list-form and pricing-billing-skus; no template-specific prerequisite licence is listed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 34,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No meter is documented for this feature at the time of writing in November 2026.",
+      "claim": "No meter is documented for this feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Apps SharePoint responsive custom forms licensing preview license meter pay as you go. Opened sharepoint-form-integration, pricing-billing-skus and pay-as-you-go-meters; no separate responsive-layout meter is named, but general app metering is documented.",
+      "quote": "Searched: Power Apps SharePoint responsive forms template licensing preview license meter pricing. Read sharepoint-form-integration, pricing-billing-skus and pay-as-you-go-meters search excerpts; no separate responsive-layout meter is named, but general app metering is documented.",
       "severity": "minor",
-      "fix": "Replace the sentence with 'No separate meter is documented for the responsive layout at the time of writing (November 2026); existing Power Apps billing rules still apply.' In the cost rationale, replace 'names no licence or meter' with 'names no layout-specific licence or meter'. Cite https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters."
+      "fix": "Replace the meter clause with 'No separate meter is documented for the responsive layout; existing Power Apps billing rules still apply.' In the cost rationale, replace 'names no licence or meter' with 'names no layout-specific licence or meter'. Cite https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters."
     },
     {
-      "n": 38,
+      "n": 35,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The general integration page lists a subscription to Microsoft 365 and Microsoft Power Platform as a prerequisite.",
+      "claim": "The general SharePoint integration page requires a subscription to Microsoft 365 and Microsoft Power Platform.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/customize-list-form",
-      "quote": "A subscription to Microsoft 365 and Microsoft Power Platform.",
+      "quote": "## Prerequisites\n\n- A subscription to Microsoft 365 and Microsoft Power Platform.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 36,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Some Microsoft 365 licences include limited Power Apps rights for Microsoft 365 data and standard connectors.",
+      "claim": "Some Microsoft 365 licences include limited Power Apps use rights for Microsoft 365 data and standard connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/pricing-billing-skus",
       "quote": "Some Microsoft 365 licenses include limited Power Apps and Power Automate use rights. These use rights are intended for scenarios that use Microsoft 365 data and standard connectors.",
@@ -454,19 +421,19 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 37,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Standalone premium licensing provides rights beyond the limited Microsoft 365 rights.",
+      "claim": "Standalone licences provide premium capabilities beyond the limited Microsoft 365 use rights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/pricing-billing-skus",
-      "quote": "Power Apps Premium and Power Automate Premium provide premium capabilities for licensed users.",
+      "quote": "Power Apps Premium and Power Automate Premium provide premium capabilities for licensed users. ... They don't provide the same rights as standalone premium licenses.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Cost and licensing; Governance guidance: Before rollout; rationale: cost",
+      "n": 38,
+      "where": "Cost and licensing; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "Learn advises checking the form at each layout size.",
       "status": "supported",
@@ -476,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Scope; Governance guidance: Before rollout",
+      "n": 39,
+      "where": "Scope",
       "type": "behaviour",
-      "claim": "Creating a custom SharePoint form creates a canvas app in the default environment unless a different form environment is designated.",
+      "claim": "Creating a custom SharePoint form creates a canvas app in the default environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/guidance/adoption/manage-default-environment",
       "quote": "When a maker creates a custom SharePoint form in SharePoint, it creates a canvas app in the default environment.",
@@ -487,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Scope; controls[0].governs, controls[0].scope; Governance guidance: Before rollout",
+      "n": 40,
+      "where": "Scope; Governance guidance: Before rollout; Governance controls",
       "type": "behaviour",
-      "claim": "A separate environment can be designated for new SharePoint custom forms.",
+      "claim": "A separate environment can be designated to store newly created SharePoint custom forms.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-powershell",
       "quote": "This command designates the environment newly created SharePoint custom forms save to, instead of the default environment.",
@@ -498,32 +465,54 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 41,
       "where": "controls[0].ui; Governance controls",
       "type": "absence",
-      "claim": "Microsoft documents no Power Platform admin center UI path for designating the SharePoint custom form environment.",
+      "claim": "Microsoft documents no Power Platform admin centre UI path for designating the SharePoint form environment.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint custom form environment Power Platform admin center UI designate environment Set-AdminPowerAppSharepointFormEnvironment. Opened powerapps-powershell, manage-default-environment and admin-manage-apps; designation uses PowerShell, not a UI setting.",
+      "quote": "Searched: SharePoint custom form environment Power Platform admin center UI designate environment Set-AdminPowerAppSharepointFormEnvironment. Read powerapps-powershell, manage-default-environment and admin-manage-apps; designation uses PowerShell, not a documented UI control.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-AdminPowerAppSharepointFormEnvironment -EnvironmentName '<EnvironmentName>' sets where new SharePoint custom forms are saved.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-powershell",
+      "quote": "Set-AdminPowerAppSharepointFormEnvironment -EnvironmentName 'EnvironmentName'\n\nThis command designates the environment newly created SharePoint custom forms save to, instead of the default environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].scope; Governance controls table",
+      "type": "applicability",
+      "claim": "The environment designation is a tenant-level control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-adminpowerappsharepointformenvironment",
+      "quote": "Remaps the environment that Power Platform uses to save Sharepoint form apps. ... Only tenant admins can call this command.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].note; Governance controls table; Governance controls: final paragraph",
+      "type": "applicability",
+      "claim": "The environment control is documented for SharePoint custom forms generally rather than specifically confirming the responsive template.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/guidance/adoption/manage-default-environment",
+      "quote": "The `Set-AdminPowerAppSharepointFormEnvironment` cmdlet applies only to SharePoint forms customized by Power Apps.",
+      "severity": "minor",
+      "fix": "Replace the first sentence of controls[0].note and the rendered table note with 'Applies to SharePoint forms customized by Power Apps.' Replace the prose sentence beginning 'Neither page says' with 'These environment controls cover SharePoint forms customized by Power Apps.' Retain the other qualifications."
     },
     {
       "n": 45,
-      "where": "controls[0].api; Governance controls: table",
-      "type": "command",
-      "claim": "Set-AdminPowerAppSharepointFormEnvironment -EnvironmentName '<EnvironmentName>' designates where new SharePoint custom forms are saved.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-powershell",
-      "quote": "Set-AdminPowerAppSharepointFormEnvironment -EnvironmentName 'EnvironmentName'\nThis command designates the environment newly created SharePoint custom forms save to, instead of the default environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
       "where": "controls[0].note; Governance controls",
       "type": "role",
-      "claim": "Only tenant admins can call the form-environment designation command.",
+      "claim": "Only tenant admins can call the environment-setting command.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-adminpowerappsharepointformenvironment",
       "quote": "Modifies which environment Power Platform users save Sharepoint form apps. Only tenant admins can call this command.",
@@ -531,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 46,
       "where": "controls[0].note; Governance controls; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Only a production environment can be designated for SharePoint custom forms.",
+      "claim": "Only production environments can be designated for SharePoint custom forms.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-powershell",
       "quote": "Only production environment can be designated for SharePoint custom forms.",
@@ -542,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 47,
       "where": "controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "Changing the designated form environment does not automatically migrate existing forms.",
+      "claim": "Changing the designated environment does not automatically migrate existing custom forms.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-powershell",
       "quote": "Existing custom forms don't automatically migrate to the newly designated environment.",
@@ -553,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 48,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Deleting the designated environment deletes the custom forms stored in it.",
+      "claim": "Deleting the designated SharePoint form environment deletes the custom forms stored in it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-powershell",
       "quote": "If the designated SharePoint custom form environment is deleted, the custom forms are deleted with it.",
@@ -564,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 49,
       "where": "Governance controls: final paragraph",
       "type": "role",
-      "claim": "Learn says a user creating a custom form in a designated environment needs Environment Maker.",
+      "claim": "Learn says a user creating a custom form in a designated environment needs the Environment Maker role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-powershell",
       "quote": "The ability for a user to create a custom form in a designated environment requires that user to have the Environment Maker role.",
@@ -575,10 +564,10 @@
       "fix": "Replace the sentence with 'The PowerShell overview says creators need Environment Maker, while Manage Power Apps documents the SharePoint custom form maker role as an alternative in a nondefault environment with Dataverse.' The alternative is documented at https://learn.microsoft.com/power-platform/admin/admin-manage-apps, which is already cited."
     },
     {
-      "n": 51,
+      "n": 50,
       "where": "Governance controls: final paragraph",
       "type": "role",
-      "claim": "The SharePoint custom form maker role can restrict makers to creating and editing SharePoint custom forms in a nondefault environment.",
+      "claim": "Learn documents a SharePoint custom form maker security role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/admin-manage-apps",
       "quote": "Outside of the default environment, an admin can unassign the Environment Maker security role from users and assign the SharePoint custom form maker security role.",
@@ -586,7 +575,7 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 51,
       "where": "Governance controls: final paragraph",
       "type": "role",
       "claim": "Distinguishing SharePoint custom form makers from general Environment Makers requires Dataverse in the environment.",
@@ -597,59 +586,70 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[0].note; Governance controls: final paragraph",
-      "type": "applicability",
-      "claim": "The environment control is documented for SharePoint custom forms generally rather than naming the responsive template specifically.",
+      "n": 52,
+      "where": "Governance controls: final paragraph",
+      "type": "role",
+      "claim": "The SharePoint custom form maker role can limit makers to creating and editing SharePoint custom forms.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/guidance/adoption/manage-default-environment",
-      "quote": "The Set-AdminPowerAppSharepointFormEnvironment cmdlet applies only to SharePoint forms customized by Power Apps.",
-      "severity": "minor",
-      "fix": "Replace the first sentence of controls[0].note, including the rendered table note, with 'Applies to SharePoint forms customized by Power Apps.' Replace the prose sentence beginning 'Neither page says' with 'These environment controls cover SharePoint forms customized by Power Apps.' Retain the other qualifications."
-    },
-    {
-      "n": 54,
-      "where": "Governance controls: final sentence; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented a setting to turn the new starting layout on or off or retain the old starting template.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint responsive multi-column forms template preview enable disable tenant eligibility default Power Apps; responsive SharePoint template enable forms preview tenant. Read sharepoint-form-integration and powerapps-powershell; no layout-specific switch is documented.",
+      "source": "https://learn.microsoft.com/power-platform/admin/admin-manage-apps",
+      "quote": "it's also possible to limit maker privileges to only be able to create and edit SharePoint custom forms in a nondefault environment.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 53,
+      "where": "Governance controls: final sentence; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented a setting to turn the new starting layout on or off or retain the old template for new forms.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint responsive form template enable disable eligibility tenants default rollout settings. Read sharepoint-form-integration and powerapps-powershell; no responsive-template switch is described. Search results about site templates and InfoPath do not govern this template.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
       "where": "Governance controls: final sentence",
       "type": "consistency",
-      "claim": "The prose reports an absent layout switch that has no corresponding control-gap row.",
+      "claim": "The prose reports an absent layout switch without the control-gap row required by the governance standard.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Prose: 'Microsoft has not documented a setting that turns the new starting layout on or off.' The sole control row is 'Environment where new SharePoint custom forms are saved'.",
+      "quote": "Microsoft has not documented a setting that turns the new starting layout on or off. | The sole table row is Environment where new SharePoint custom forms are saved.",
       "severity": "minor",
       "fix": "Remove the final sentence of Governance controls about the undocumented layout switch. Keep the existing Open questions item about retaining the previous template; do not add a control row."
     },
     {
-      "n": 56,
+      "n": 55,
       "where": "Governance guidance: At rollout, second bullet",
       "type": "consistency",
-      "claim": "The checklist asks readers to check generated actions and responsive container formulas, but neither has a controls-table row.",
+      "claim": "The checklist asks readers to check generated actions and responsive container formulas, but the controls table has no corresponding row.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Checklist: 'Confirm that makers keep the generated SharePointIntegration actions and responsive container formulas when they edit forms.' The table contains only the form-environment control.",
+      "quote": "Confirm that makers keep the generated **SharePointIntegration** actions and responsive container formulas when they edit forms. | The sole table row is Environment where new SharePoint custom forms are saved.",
       "severity": "minor",
       "fix": "Remove the second At rollout bullet beginning 'Confirm that makers keep'. Preserve the supported explanation in What's changing and Why it matters; do not add control rows."
+    },
+    {
+      "n": 56,
+      "where": "front matter: changes[0].note",
+      "type": "record",
+      "claim": "The first change note describes the layout as in preview from November CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"November CY2026\", \"status\": \"In development\"",
+      "severity": "minor",
+      "fix": "In changes[0].note replace 'in preview from November CY2026' with 'with preview targeted for November CY2026'."
     }
   ],
   "precheck": {
-    "at": "2026-12-14T09:01:10.613Z",
+    "at": "2026-12-19T09:12:34.778Z",
     "summary": {
       "links": 8,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -660,38 +660,38 @@
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/canvas-apps/sharepoint-form-integration",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/canvas-apps/customize-list-form",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/powerapps-powershell",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-adminpowerappsharepointformenvironment",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/guidance/adoption/manage-default-environment",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/admin-manage-apps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/pricing-billing-skus",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -700,9 +700,9 @@
         "side": "api",
         "governs": "Environment where new SharePoint custom forms are saved",
         "docs": "https://learn.microsoft.com/power-platform/admin/powerapps-powershell",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-AdminPowerAppSharepointFormEnvironment",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -722,6 +722,12 @@
     },
     {
       "date": "2026-11-25",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

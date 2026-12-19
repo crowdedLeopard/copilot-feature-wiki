@@ -90,13 +90,13 @@ controls:
     scope: "environment"
     ui:
       surface: "Sales Hub app"
-      path: "App settings > General settings > Dynamics 365 AI hub > AI optimization hub > See insights > Sales Qualification Agent"
+      path: "Change Area > App Settings > General settings > Dynamics 365 AI hub > AI optimization hub > See insights > Sales Qualification Agent > View leads category > lead category"
       docs: "https://learn.microsoft.com/dynamics365/sales/monitor-leads-by-sales-qualification-agent"
     api: null
     note: "Page describes the dashboard for the Sales Qualification Agent; it does not describe a cross-agent view."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-11-19"
+updated: "2026-12-19"
 roadmapModified: "2026-10-23T22:46:11"
 changes:
   - date: "2026-11-19"
@@ -117,19 +117,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 118 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 101 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-19"
+    note: "Correction: the Stop agent risk now gives Learn wording that stopping prevents new lead assignment and affects leads in progress, the claimed documentation conflict is removed, and the dashboard path is completed."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 108 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 4
 verification:
   status: "held"
   date: "2026-12-19"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 101
-  confirmed: 99
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "c4ff4d1d9de023a87bd98f1ffee3dfdc"
+  claims: 108
+  confirmed: 105
+  unconfirmed: 0
+  contradicted: 3
+  attempts: 2
+  hash: "527124c6b86718af3171a20e76de0c38"
 ---
 
 ## What's changing
@@ -163,7 +167,7 @@ If nobody acts, no source says existing single-agent set-ups change. Learn docum
 **Autonomy & actions**
 
 - In Research and engage mode the agent sends outreach and follow-up emails, evaluates fit and can disqualify leads. The roadmap gives each agent its own templates and consent settings, so each agent's email instructions need their own review.
-- Stop agent (row 2 of the controls table) halts an agent: Learn says new leads and leads in process are not processed afterwards, while leads already processed stay available. Microsoft documentation conflicts here: the setup page says existing leads already in orchestration continue until seller handover or supervisor review, so do not assume Stop agent immediately halts in-flight outreach.
+- Stop agent (row 2 of the controls table) prevents new leads from being assigned for processing and also affects leads in progress; review those leads in the supervisor dashboard before stopping. Previously processed leads remain available. The setup page gives the same warning: stopping also affects ongoing processing.
 
 **Change & support**
 
@@ -218,7 +222,7 @@ Sellers receive leads handed over by an agent, and supervisors monitor them. The
 <tbody>
 <tr><td data-label="Control"><strong>Whether AI agents can be configured and used in Dynamics 365 Sales environments</strong><br><small>Environment</small><br><small class="controls__note">Tenant admin setting by environment or environment group. Covers the out-of-the-box Sales agents; the page does not mention multi-agent.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Copilot › Settings › Dynamics 365 Sales › AI Agents › environment or environment group › Edit setting › On <a href="https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Stopping an agent so it no longer processes new leads</strong><br><small>Agent</small><br><small class="controls__note">Stopping keeps the configuration. The request body sets statecode to 0 (Inactive) and statuscode to 3 (Off). Learn says a started agent cannot be deleted without Microsoft Support.</small></td><td data-label="Admin UI"><strong>Sales Hub app</strong><br>Change area › App Settings › General settings › Dynamics 365 AI hub › Agent manager › Create and manage agent › agent › Stop agent <a href="https://learn.microsoft.com/dynamics365/sales/manage-sales-qualification-agent" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH /msdyn_salesagentprofiles(&lt;msdyn_salesagentprofileid&gt;)</code> <a href="https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_salesagentprofile" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Supervisor view of leads handled, disqualified and handed over by the agent</strong><br><small>Environment</small><br><small class="controls__note">Page describes the dashboard for the Sales Qualification Agent; it does not describe a cross-agent view.</small></td><td data-label="Admin UI"><strong>Sales Hub app</strong><br>App settings › General settings › Dynamics 365 AI hub › AI optimization hub › See insights › Sales Qualification Agent <a href="https://learn.microsoft.com/dynamics365/sales/monitor-leads-by-sales-qualification-agent" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Supervisor view of leads handled, disqualified and handed over by the agent</strong><br><small>Environment</small><br><small class="controls__note">Page describes the dashboard for the Sales Qualification Agent; it does not describe a cross-agent view.</small></td><td data-label="Admin UI"><strong>Sales Hub app</strong><br>Change Area › App Settings › General settings › Dynamics 365 AI hub › AI optimization hub › See insights › Sales Qualification Agent › View leads category › lead category <a href="https://learn.microsoft.com/dynamics365/sales/monitor-leads-by-sales-qualification-agent" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -245,10 +249,9 @@ impact: Medium. Sales teams, sellers and supervisors using the agents see leads 
 <!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Risk assessment: Autonomy & actions / behaviour: The manage page says leads already in process are not processed after Stop agent. | Found: Searched: Sales Qualification Agent stopping progress. Opened manage-sales-qualification-agent and configure-sales-qualification-agent; both say stopping affects ongoing processing, without specifying that all in-progress processing ceases. | Fix: Replace the first Stop agent sentence with: "Stop agent prevents new leads from being assigned for processing and also affects leads in progress; review those leads in the supervisor dashboard before stopping. Previously processed leads remain available." Cite https://learn.microsoft.com/dynamics365/sales/manage-sales-qualification-agent.
-- [contradicted, blocker] Risk assessment: Autonomy & actions / behaviour: The setup page conflicts with the manage page by saying existing orchestrated leads continue until seller handover or supervisor review. | Found: Stopping the agent prevents new leads from being assigned for processing. Review leads in progress before stopping, because stopping also affects ongoing processing. | Fix: Remove the sentence beginning "Microsoft documentation conflicts here". Replace it with: "The setup page now gives the same warning: stopping also affects ongoing processing." Do not assert a guaranteed outcome for every lead already in progress. | Source: https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent
+- [contradicted, blocker] Risk assessment: Data exposure, first bullet / admin-path: The briefing gives Generative AI features > Move data across regions in the Power Platform admin center as the route to the data-movement consent control. | Found: In the Generative AI features card, select Edit. The Generative AI features pane is displayed. | Fix: Replace the abbreviated route with 'Power Platform admin center > Manage > Environments > environment > Generative AI features > Edit > Move data across regions'. The current route starts inside an environment without explaining how to reach it and omits Edit. Cite https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot for the completed route. | Source: https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot
+- [contradicted, blocker] Governance guidance: At rollout, first bullet / behaviour: Administrators can create each agent choosing Research or adding Engage according to whether that individual agent should email leads. | Found: Only one of the following modes can be deployed in an organization: | Fix: Replace the bullet with: 'Choose the organisation-wide automation mode before deployment; Learn says only one of Research-only and Research and engage can be deployed in an organisation.' The roadmap does not document removal of that restriction, so do not advise independent mode selection for different agents. This also removes a creation instruction that has no corresponding control row. | Source: https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; Cost and licensing: Meter; rationale: cost / cost: The Sales billing page describes Microsoft Copilot Studio messages as the billing unit. | Found: These capabilities use Microsoft Copilot Studio messages for AI interactions and tasks, like retrieving information and responding to prompts. Messages are the billing units that measure usage. | Fix: Retain the Sales-page attribution, but add: "Copilot Studio licensing says the common currency changed from messages to Copilot Credits on September 1, 2025, without changing the quantity per prepaid pack or the pay-as-you-go rate." Cite https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
-- [supported, minor] Risk assessment: Data exposure / admin-path: The common prerequisites instruct administrators to allow data movement under Generative AI features > Move data across regions. | Found: Move data across regions: Select Accept terms to open the Power Platform admin center and allow data movement under Generative AI features > Move data across regions. | Fix: Add: "The linked regional guidance says the Move data across regions checkbox is not displayed for environments in U.S. or government cloud regions." Cite https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot. Do not infer this feature's government-cloud availability. | Source: https://learn.microsoft.com/dynamics365/sales/prerequisites-for-all-agents
-- [supported, minor] controls[2].ui; Governance controls: row 3 / admin-path: The supervisor dashboard is reached through Sales Hub > App settings > General settings > Dynamics 365 AI hub > AI optimization hub > See insights > Sales Qualification Agent. | Found: select Change Area > App Settings. ... select Dynamics 365 AI hub. ... select See insights. ... Select Sales Qualification Agent ... select the View leads category drop-down | Fix: Use the full route in front matter and the table: "Change Area > App Settings > General settings > Dynamics 365 AI hub > AI optimization hub > See insights > Sales Qualification Agent > View leads category > lead category". The existing route reaches the dashboard but omits its lead-view selector. | Source: https://learn.microsoft.com/dynamics365/sales/monitor-leads-by-sales-qualification-agent
+- [supported, minor] summary; Cost and licensing: Meter; rationale: cost / cost: The Sales billing page describes Microsoft Copilot Studio messages as the billing unit. | Found: These capabilities use Microsoft Copilot Studio messages for AI interactions and tasks, like retrieving information and responding to prompts. Messages are the billing units that measure usage. | Fix: The cited Sales billing page supports this terminology, but https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing says the common currency changed from messages to Copilot Credits on September 1, 2025. Replace unqualified 'message capacity' with 'Copilot Studio capacity' throughout and add: 'The Sales billing page calls the units messages; Copilot Studio licensing calls the common currency Copilot Credits.' Cite both pages. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
+- [contradicted, minor] Governance guidance: After rollout; controls[2] / consistency: The checklist's instruction to reassign disqualified leads has a corresponding governance-control row. | Found: and reassign any worth pursuing. Supervisor view of leads handled, disqualified and handed over by the agent | Fix: Remove 'and reassign any worth pursuing' from the After rollout checklist bullet. Row 3 documents opening the monitoring views, not the Reassign control; no new row is required for this correction.
 -->

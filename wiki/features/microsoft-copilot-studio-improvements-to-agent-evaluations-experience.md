@@ -102,7 +102,7 @@ controls:
     note: "General environment-resource threshold API; the reference gives no agent-specific ID-mapping example. Limits are not applied instantly. The request body sets limit and stopIfOverCapacity=true."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-19"
+updated: "2026-12-19"
 roadmapModified: "2026-08-19T22:58:06"
 changes:
   - date: "2026-11-17"
@@ -127,19 +127,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 98 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 109 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-19"
+    note: "Corrected after the independent check: the 100-test-case limit is now stated for standard harness single-response test sets, an unsupported claim about richer results exposing more source material is reworded, and a checklist step without a controls row is removed."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-19"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 109
-  confirmed: 106
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "984c013b479e94989ef73a6aa06066f0"
+  claims: 101
+  confirmed: 101
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "b75b9aca914eab5816f5ae22ce01f86c"
 ---
 
 ## What's changing
@@ -148,7 +152,7 @@ Microsoft plans to improve the Evaluations experience in Copilot Studio so maker
 
 Microsoft Learn has no page for these improvements yet, so what follows about the new behaviour is the roadmap's description. Learn does document the current evaluation experience, and some of the listed capabilities already appear there in some form: a **Compare with** tool for two runs of the same test set, a test-case view with the reasoning behind a result and the knowledge, topics and tools the agent used, and test-set generation from knowledge sources. Learn does not say which of the roadmap's items change those features, so treat the list as a description of direction, not a list of differences.
 
-Learn currently describes two evaluation experiences. The standard harness pages allow up to 100 test cases per test set. The Microsoft Copilot harness pages are marked preview, start each evaluation with **General quality** and allow up to five test methods, with availability varying by environment, and cap a test set at 20 conversations. The roadmap does not say which applies, or what "larger datasets" means in numbers.
+Learn currently describes two evaluation experiences. The standard harness single-response page allows up to 100 test cases per test set. The Microsoft Copilot harness pages are marked preview, start each evaluation with **General quality** and allow up to five test methods, with availability varying by environment, and cap a test set at 20 conversations. The roadmap does not say which applies, or what "larger datasets" means in numbers.
 
 The roadmap record shows status In development, a target date of September CY2026, release phase General Availability, Worldwide (Standard Multi-Tenant) and Web. The target month has passed and the record, last modified 19 August 2026, still shows In development. The item has no more-info link and no preview date.
 
@@ -163,7 +167,7 @@ The administrator's interest is spend and data. Larger and generated test sets m
 **Data exposure**
 
 - When Copilot Studio generates test cases it uses the credentials of a connected account to reach the agent's knowledge sources and tools. Learn warns that generated test cases can include sensitive data that account can access, and that any maker with access to the agent can view the test sets linked to it. Check who has access to agents whose knowledge holds sensitive content.
-- Richer explanations and cited knowledge sources will put more of the agent's source material in results. Learn says only the maker who initiated a run can view the agent responses and result explanations, while other makers can see run status and result metrics. Whether that rule holds for the new views is not stated.
+- Treat the planned richer explanations and cited knowledge sources as a potential additional exposure to review. Learn says only the maker who initiated a run can view the agent responses and result explanations, while other makers can see run status and result metrics. Whether that rule holds for the new views is not stated.
 
 **Security & identity**
 
@@ -205,7 +209,6 @@ The administrator's interest is spend and data. Larger and generated test sets m
 
 ### Before rollout
 
-- Decide which makers may evaluate agents that use sensitive knowledge, because any maker with access can see the linked test sets.
 - Identify which environments run Microsoft Copilot harness agents and which run standard harness agents, since Learn documents different limits and credit displays for each.
 - Set the environment credit allocation and the agent monthly limit for environments where makers evaluate often (both rows in the controls table).
 
@@ -241,7 +244,7 @@ On the maker side, the **Agent viewer** sharing role controls who can manage an 
 ## Open questions
 
 - Which of the listed improvements are new, and do they apply to the standard harness, the Microsoft Copilot harness or both? Watch the Learn evaluation pages and the roadmap item.
-- What dataset size replaces the current limits (100 test cases for the standard harness, 20 conversations for the Microsoft Copilot harness)? Watch the "Create a test set" pages.
+- What dataset size replaces the current limits (100 test cases for standard harness single-response test sets, 20 conversations for the Microsoft Copilot harness)? Watch the "Create a test set" pages.
 - Will agent reasoning traces and cited knowledge sources be visible only to the maker who ran the evaluation, as result explanations are today? Watch the run-results page.
 - What Copilot Credit rate applies to evaluation runs for standard harness agents, and to generating test cases from knowledge sources? Watch Billing rates and management.
 - Is there an admin switch for evaluation beyond the connector data policy? Watch Message center and the Power Platform admin center settings page.
@@ -252,14 +255,8 @@ cost: Variable. Microsoft documents that evaluating Copilot harness agents can c
 impact: Low. Makers who build and test agents notice the change; end users and most administrators do not.
 -->
 
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: third paragraph; Open questions: dataset size / behaviour: The standard harness has a general limit of 100 test cases per test set. | Found: This article describes features used in agents or agent flows powered by the standard harness. ... A test set for conversational evaluations consists of a group of up to 20 test cases. | Fix: Narrow both occurrences of the 100-case limit to single-response test sets: replace 'The standard harness pages allow up to 100 test cases per test set' with 'The standard harness single-response page allows up to 100 test cases per test set', and replace '100 test cases for the standard harness' in Open questions with '100 test cases for standard harness single-response test sets'. The cited single-response creation page supports that narrower statement; https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-multi-turn gives a different, 20-case conversational limit. | Source: https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-multi-turn
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Richer explanations and cited knowledge sources will put more of the agent's source material in results. | Found: Searched: Copilot Studio evaluation reasoning traces cited. Read the roadmap, standard evaluation results and Microsoft Copilot evaluation results-view pages; none establishes that the planned views disclose additional source content. | Fix: Replace the sentence with: 'Treat the planned richer explanations and cited knowledge sources as a potential additional exposure to review.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Caps / cost: Environment allocation and agent monthly limits are general Copilot Studio spending controls. | Found: An agent's monthly limit doesn't stop the agent flows that the agent calls. Agent flows are billed and checked for capacity separately | Fix: Add the qualification to Caps: 'An agent monthly limit does not stop agent flows it calls; those flows are billed and checked for capacity separately.' The page already notes continued pay-as-you-go usage; retain that qualification. | Source: https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity
-- [supported, minor] Scope: Who; Governance controls: maker side / role: Agent viewer permits managing evaluations without access to the agent itself. | Found: Users with this role can manage evaluations for a specific agent without access to the agent itself. | Fix: After the Agent viewer description, add: 'The About agent evaluation page also says that evaluations require at least Editor or co-owner access and that view-only users might see a permission message; this differs from the Agent viewer guidance on the run-results page.' The differing page is already cited: https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-intro. | Source: https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results
-- [supported, minor] Governance controls: maker side / admin-path: Share in the agent's Copilot Studio menu is the entry point for assigning Agent viewer. | Found: Open the agent and select the three dots (...) > Share. ... Under Has permissions for this agent as, select Agent viewer from the role list. | Fix: Replace '(Share in the agent's menu, in Copilot Studio)' with '(Copilot Studio > agent > Share > user or group > Has permissions for this agent as > Agent viewer)'. | Source: https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls: maker side / consistency: The governance checklist asks readers to decide which makers may access evaluations, but the controls table has no sharing/access row. | Found: Decide which makers may evaluate agents that use sensitive knowledge ... On the maker side, the Agent viewer sharing role controls who can manage an agent's evaluations ... It is not in the table | Fix: Remove the first Before rollout checklist bullet: 'Decide which makers may evaluate agents that use sensitive knowledge, because any maker with access can see the linked test sets.'
+- [supported, minor] Scope: Who; Governance controls / role: An owner can grant Agent viewer to give access to evaluations without access to the agent itself. | Found: share the agent and enable the agent viewer sharing role. Users with this role can manage evaluations for a specific agent without access to the agent itself. | Fix: After the Agent viewer paragraph in Scope, add: "The About agent evaluation page gives different access guidance: it says at least Editor or co-owner access is needed and view-only access might show a permission message (https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-intro)." | Source: https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results
 -->

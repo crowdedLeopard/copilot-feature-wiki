@@ -3,7 +3,7 @@
   "roadmapId": 577181,
   "title": "Microsoft Viva: Interactive insights in Agent 365 Business Analytics",
   "status": "verified-with-gaps",
-  "date": "2026-12-15",
+  "date": "2026-12-19",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 90,
-    "confirmed": 90,
+    "claims": 93,
+    "confirmed": 93,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 7
   },
-  "summary": "Pass with corrections: the cited export documentation still supports the briefing, but Microsoft's updated access guide now describes permission-set controls and allows changing user-level access for analysts. The briefing should report that documentation disagreement, clarify product-level licensing, and complete its shortened control paths.",
+  "summary": "The briefing passes with minor corrections. Microsoft still documents the cited Viva policy controls, but its updated Business Analytics access guide also puts export controls in permission sets and permits changing the analyst setting; the briefing should report that disagreement. Licensing should distinguish the published app prerequisite from unpublished feature-specific terms, and March 2027 should remain a target throughout.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: title, products, roadmapId",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "Roadmap item 577181 concerns Microsoft Viva Interactive Insights in A365 Business Analytics.",
+      "claim": "The roadmap lists Microsoft Viva as the product.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"id\": 577181, \"title\": \"Microsoft Viva: Interactive Insights in the A365 Business Analytics app\"",
+      "quote": "\"products\": [\"Microsoft Viva\"]",
       "severity": null,
       "fix": null
     },
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "The listed release phases are General Availability and Preview.",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "Web is the listed roadmap platform.",
+      "claim": "The roadmap lists the Web platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -94,32 +94,32 @@
       "n": 7,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "General availability is targeted for March CY2027, although an open question presents that month as definite.",
+      "claim": "General availability is targeted for March CY2027, although an open question describes reaching it that month as definite.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"March CY2027\"; \"status\": \"In development\"",
       "severity": "minor",
-      "fix": "Replace the third Open questions bullet with: \"What will the default be if Interactive insights reaches general availability at the roadmap's March CY2027 target, and will Microsoft publish a dedicated enablement policy for it?\""
+      "fix": "In the third Open questions bullet, replace 'when it reaches general availability in March CY2027' with 'if it reaches general availability at the roadmap's March CY2027 target'."
     },
     {
       "n": 8,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Interactive insights is an AI-powered feature in Business Analytics.",
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "Interactive insights is an AI-powered feature in Agent 365 Business Analytics.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Interactive Insights is an AI-powered feature in A365 Business Analytics",
+      "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
+      "quote": "It analyzes your available Agent 365 Business Analytics data to explain AI cost, usage, and adoption",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
       "where": "summary; What's changing",
-      "type": "record",
-      "claim": "Users can ask natural-language questions about AI adoption and consumption.",
+      "type": "behaviour",
+      "claim": "Users can ask natural-language questions about AI adoption, usage and consumption.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "lets users ask natural-language questions to explore AI adoption, engagement and consumption data",
+      "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
+      "quote": "Explore AI consumption and AI service usage and adoption in detail with natural language questions.",
       "severity": null,
       "fix": null
     },
@@ -127,21 +127,21 @@
       "n": 10,
       "where": "What's changing",
       "type": "record",
-      "claim": "AI engagement data is also within the feature's described scope.",
+      "claim": "The feature produces summaries.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "explore AI adoption, engagement and consumption data",
+      "quote": "It produces summaries, visualizations and reports that breakout patterns, highlight trends, explain usage and cost drivers, and support business decisions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
       "where": "What's changing",
-      "type": "record",
-      "claim": "Interactive insights produces summaries.",
+      "type": "behaviour",
+      "claim": "Interactive insights can produce charts.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "It produces summaries, visualizations and reports",
+      "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
+      "quote": "Ask Interactive insights a business question and get an answer with charts, a web report, or a PowerPoint presentation.",
       "severity": null,
       "fix": null
     },
@@ -149,7 +149,7 @@
       "n": 12,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Interactive insights can return charts.",
+      "claim": "Interactive insights can produce a web report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
       "quote": "Ask Interactive insights a business question and get an answer with charts, a web report, or a PowerPoint presentation.",
@@ -158,28 +158,17 @@
     },
     {
       "n": 13,
-      "where": "What's changing",
+      "where": "What's changing; rationale: risk",
       "type": "behaviour",
-      "claim": "Interactive insights can generate a web report.",
+      "claim": "Interactive insights can produce a PowerPoint presentation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
-      "quote": "Workspace collects generated charts, web reports, and data files as Interactive insights produces them.",
+      "quote": "Ask Interactive insights a business question and get an answer with charts, a web report, or a PowerPoint presentation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing; rationale: risk",
-      "type": "behaviour",
-      "claim": "Interactive insights generates downloadable PowerPoint presentations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
-      "quote": "PowerPoint presentations are available through the download link in the response.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap says responses are grounded in data within the user's authorized scope.",
@@ -190,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Interactive insights prepares analysis and recommendations.",
@@ -201,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Interactive insights does not change budgets.",
@@ -212,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Interactive insights does not change billing.",
@@ -223,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Interactive insights does not change policies.",
@@ -234,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 19,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Interactive insights does not change licenses.",
+      "claim": "Interactive insights does not change licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
       "quote": "It doesn't change budgets, billing, policies, licenses, or permissions",
@@ -245,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Interactive insights does not change permissions.",
@@ -256,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "summary; What's changing; Scope",
+      "n": 21,
+      "where": "What's changing; Scope; controls notes",
       "type": "availability",
-      "claim": "Learn documents Interactive insights as a Frontier preview feature.",
+      "claim": "Microsoft Learn documents Interactive insights and the surrounding admin pages as Frontier preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
       "quote": "This feature is part of the Frontier preview program.",
@@ -267,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 22,
       "where": "What's changing",
       "type": "availability",
-      "claim": "The feature's Learn text also uses the designation Public Preview.",
+      "claim": "The feature documentation also describes the current stage as Public Preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
       "quote": "For other tenants, a tenant administrator must enable it during Public Preview.",
@@ -278,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 23,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Interactive insights uses the metrics underlying Business Analytics scenarios, subject to access.",
+      "claim": "Interactive insights can use the metrics behind Business Analytics scenarios, subject to the user's access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
       "quote": "Scenario metrics: the metrics data underlying the Business Analytics scenarios, subject to your access.",
@@ -289,18 +278,18 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 24,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The allowed organizational attributes include Organization, Function, Group and Location.",
+      "claim": "An allowlist of organizational attributes includes Organization, Function, Group and Location.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
-      "quote": "an allowlist of well-known attributes such as Organization, Function, Group, and Location",
+      "quote": "Approved organizational and employee attributes: an allowlist of well-known attributes such as Organization, Function, Group, and Location.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 25,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Sensitive organizational attributes are unavailable during Public Preview.",
@@ -311,7 +300,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 26,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Custom organizational attributes are unavailable during Public Preview.",
@@ -322,32 +311,32 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; Risk assessment; controls[2].note",
-      "type": "behaviour",
-      "claim": "Users can supply contextual files when their administrator enables uploads.",
+      "n": 27,
+      "where": "What's changing; Risk assessment; controls[2].note; Governance controls",
+      "type": "default",
+      "claim": "Using uploaded files depends on an administrator enabling uploads.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
-      "quote": "Contextual files you upload: additional data or business context, when your administrator has enabled file uploads.",
+      "quote": "If your administrator has enabled file uploads, you can attach files to supply additional data or business context.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Business Analytics plug-in for Copilot Cowork is another experience of the same capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/reference/interactive-insights-data-privacy-security",
+      "quote": "In this article, \"Interactive insights\" refers to three experiences that use the same Viva Insights data, metric definitions, permissions, and privacy controls:",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "What's changing",
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The capability is also available as the Business Analytics plugin for Copilot Cowork.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/reference/interactive-insights-data-privacy-security",
-      "quote": "The Microsoft Agent 365 Business Analytics plugin for Copilot Cowork (A365 Analytics plugin).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft also describes a Business Analytics MCP experience.",
+      "claim": "Microsoft also provides the Business Analytics MCP experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/reference/interactive-insights-data-privacy-security",
       "quote": "The Microsoft Agent 365 Business Analytics MCP (A365 Analytics MCP).",
@@ -355,10 +344,21 @@
       "fix": null
     },
     {
+      "n": 30,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "GitHub Copilot CLI is a supported client for the Business Analytics MCP.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/reference/interactive-insights-data-privacy-security",
+      "quote": "The A365 Analytics MCP can be used in supported Microsoft clients, such as GitHub Copilot CLI and Visual Studio Code.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 31,
       "where": "What's changing",
       "type": "availability",
-      "claim": "Supported MCP clients include GitHub Copilot CLI and Visual Studio Code.",
+      "claim": "Visual Studio Code is a supported client for the Business Analytics MCP.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/reference/interactive-insights-data-privacy-security",
       "quote": "The A365 Analytics MCP can be used in supported Microsoft clients, such as GitHub Copilot CLI and Visual Studio Code.",
@@ -367,12 +367,12 @@
     },
     {
       "n": 32,
-      "where": "Why it matters; Governance guidance",
+      "where": "Why it matters; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "Interactive insights is not designed to evaluate or rank individual employees.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/reference/interactive-insights-data-privacy-security",
-      "quote": "Interactive insights is not designed or evaluated to: Evaluate or rank an individual's performance, productivity, suitability, or value.",
+      "quote": "Interactive insights is not designed or evaluated to: ... Evaluate or rank an individual's performance, productivity, suitability, or value.",
       "severity": null,
       "fix": null
     },
@@ -380,7 +380,7 @@
       "n": 33,
       "where": "summary; Why it matters; Governance guidance: Before rollout",
       "type": "default",
-      "claim": "Interactive insights is automatically enabled for Frontier tenants.",
+      "claim": "Interactive insights is automatically enabled for tenants in Frontier.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
       "quote": "Interactive insights is automatically enabled for tenants in Frontier.",
@@ -389,9 +389,9 @@
     },
     {
       "n": 34,
-      "where": "summary; Why it matters; controls[2].note; Governance controls",
+      "where": "summary; Why it matters; controls[2]; Governance guidance; Governance controls",
       "type": "default",
-      "claim": "For other tenants, a tenant administrator must enable Interactive insights during Public Preview.",
+      "claim": "Other tenants need a tenant administrator to enable Interactive insights during Public Preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
       "quote": "For other tenants, a tenant administrator must enable it during Public Preview.",
@@ -402,43 +402,43 @@
       "n": 35,
       "where": "front matter: defaultState; Why it matters; Open questions",
       "type": "absence",
-      "claim": "The default state at general availability is not stated; the published automatic enablement concerns preview.",
+      "claim": "The general availability default is not stated, distinct from the explicitly documented preview defaults.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Interactive insights\" \"general availability\" default; \"Interactive insights\" retention uploads general availability default. Read the feature, privacy, access and introduction pages; only preview enablement is specified.",
+      "quote": "Searched: '\"Interactive insights\" \"general availability\" default'; opened the Interactive insights how-to, privacy/security, Business Analytics introduction and access guide. They document preview enablement, not the GA default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "A session's data scope is fixed when its first request is submitted.",
+      "where": "controls[0].note; Scope",
+      "type": "role",
+      "claim": "Interactive insights requires eligible access in the Global Partition.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
-      "quote": "The session's data access scope is fixed when you submit its first request, including by selecting a suggested prompt.",
+      "quote": "You must have eligible access in the Global Partition.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Risk assessment: Data exposure; Governance guidance",
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "View as can select the user's own, delegated or other authorized role-based perspectives before a new session.",
+      "claim": "A session's data scope is fixed at its first request using the chosen View as perspective.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
-      "quote": "For a new session, select View as before submitting your first request. Depending on your access, you can choose your own view, delegated views, or other available data access roles.",
+      "quote": "The session's data access scope is fixed when you submit its first request, including by selecting a suggested prompt. If you change the View as setting later, that doesn't update that session's scope.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Risk assessment: Data exposure",
+      "where": "Governance guidance: Before rollout; At rollout",
       "type": "behaviour",
-      "claim": "Supported contextual files include CSV, Excel, text, Markdown and Word documents.",
+      "claim": "View as can offer own, delegated and other authorized role-based perspectives.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
-      "quote": "You can add text and data files, such as .csv or Excel spreadsheets, text or Markdown files, and Word documents.",
+      "quote": "Depending on your access, you can choose your own view, delegated views, or other available data access roles.",
       "severity": null,
       "fix": null
     },
@@ -446,10 +446,10 @@
       "n": 39,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Uploading an attachment does not grant extra access to organizational data.",
+      "claim": "Supported contextual uploads include CSV, Excel, text, Markdown and Word files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
-      "quote": "An attachment supplies input for the session; it doesn't grant additional access to organizational data",
+      "quote": "You can add text and data files, such as .csv or Excel spreadsheets, text or Markdown files, and Word documents.",
       "severity": null,
       "fix": null
     },
@@ -457,32 +457,32 @@
       "n": 40,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Uploading contextual files does not permanently add a Business Analytics data source.",
+      "claim": "Uploading an attachment does not grant additional access to organizational data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
-      "quote": "it doesn't grant additional access to organizational data or permanently add a source to Business Analytics",
+      "quote": "An attachment supplies input for the session; it doesn't grant additional access to organizational data or permanently add a source to Business Analytics.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "The feature documentation does not specify how long contextual uploads are retained.",
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Uploading an attachment does not add a persistent source to Business Analytics.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Interactive insights\" retention uploads general availability default. Read the feature and privacy pages, including Optional: Add your own data and retention references; neither gives an upload-retention period.",
+      "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
+      "quote": "An attachment supplies input for the session; it doesn't grant additional access to organizational data or permanently add a source to Business Analytics.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Responses returned through plugin or MCP experiences are handled under the client's terms, retention and compliance settings.",
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "The Interactive insights documentation does not state how long in-app uploads are retained.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/reference/interactive-insights-data-privacy-security",
-      "quote": "Responses returned to a client are stored and handled according to that client's terms, retention, and compliance settings.",
+      "source": null,
+      "quote": "Searched: '\"Interactive insights\" \"retention\"'; opened the how-to and privacy/security articles. They discuss client retention and bounded workspace context, but give no retention period for in-app uploads.",
       "severity": null,
       "fix": null
     },
@@ -490,7 +490,18 @@
       "n": 43,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Users can combine returned responses with other content in the client.",
+      "claim": "Responses returned through plug-in or MCP clients are handled under the client's terms, retention and compliance settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/reference/interactive-insights-data-privacy-security",
+      "quote": "Responses returned to a client are stored and handled according to that client's terms, retention, and compliance settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Users can combine returned responses with other sources in the client.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/reference/interactive-insights-data-privacy-security",
       "quote": "Users can also combine these responses with content from other sources in the client.",
@@ -498,18 +509,18 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risk assessment: Security & identity",
+      "n": 45,
+      "where": "Risk assessment: Security & identity; Governance controls",
       "type": "applicability",
-      "claim": "Business Analytics access policies combine a partition's data scope with a permission set's capabilities.",
+      "claim": "Business Analytics access policies combine a partition for data scope with a permission set for capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "Access policy: Connects users or groups to one partition and one permission set. People get access only through an access policy.",
+      "quote": "Every decision is made by an access policy, and every access policy is built from two building blocks: a partition and a permission set.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 46,
       "where": "Risk assessment: Security & identity; Scope; rationale: impact",
       "type": "role",
       "claim": "Leaders in the top three organizational layers receive Business Analytics access by default.",
@@ -520,18 +531,18 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 47,
       "where": "Risk assessment: Security & identity; Scope; rationale: impact",
       "type": "role",
-      "claim": "Managers whose teams meet the default minimum size of 10 receive access by default.",
+      "claim": "Managers whose teams meet the default minimum size of 10 people receive team access by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
-      "quote": "Access by default | - Leaders in the top three layers of your organization, with tenant-level access - Managers whose teams meet the minimum team size of 10 people - Global admins",
+      "quote": "Access by default | ... Managers whose teams meet the minimum team size of 10 people",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 48,
       "where": "Risk assessment: Security & identity; Scope; rationale: impact",
       "type": "role",
       "claim": "Global admins have Business Analytics access by default.",
@@ -542,40 +553,40 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 49,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Widening Chief Officer or Group Manager policies widens access.",
+      "claim": "Widening Chief Officer or Group Manager policy assignments widens who can query.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
       "quote": "Chief Officer access gives senior leaders insights for the whole organization. ... Manager access gives managers insights about their own team.",
       "severity": "minor",
-      "fix": "Replace \"Widening the Chief Officer or Group Manager policies therefore widens who can query\" with \"Widening assignments to the Chief Officer access or Manager access policies therefore widens who can query within the permitted scope.\" The current access guide calls the second policy Manager access, not Group Manager."
-    },
-    {
-      "n": 49,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Interactive insights does not browse the open web.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/reference/interactive-insights-data-privacy-security",
-      "quote": "Interactive insights does not: Browse the open web.",
-      "severity": null,
-      "fix": null
+      "fix": "Replace 'Widening the Chief Officer or Group Manager policies therefore widens who can query' with 'Widening assignments to the Chief Officer access or Manager access policies therefore widens who can query within the permitted scope.' The current guide calls the manager policy Manager access."
     },
     {
       "n": 50,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Interactive insights does not call arbitrary external services.",
+      "claim": "Interactive insights does not browse the open web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/reference/interactive-insights-data-privacy-security",
-      "quote": "Call arbitrary external services.",
+      "quote": "Interactive insights does not: ... Browse the open web.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Interactive insights does not call arbitrary external services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/reference/interactive-insights-data-privacy-security",
+      "quote": "Interactive insights does not: ... Call arbitrary external services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Interactive insights does not write back to user assets, identity or licensing.",
@@ -586,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 53,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Its autonomy is restricted to analysis and content generation in an authorized sandboxed environment.",
+      "claim": "Its autonomy is limited to analysis and content generation in an authorized sandboxed environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/reference/interactive-insights-data-privacy-security",
       "quote": "Interactive insights' autonomy is limited to analysis and content generation within the user's authorized, sandboxed product environment.",
@@ -597,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance",
+      "n": 54,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Outputs are returned for human review and require review before consequential use or broad sharing.",
+      "claim": "Outputs are returned for human review and require review before consequential use or broad distribution.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/reference/interactive-insights-data-privacy-security",
       "quote": "Generated outputs require human review before consequential use or broad distribution.",
@@ -608,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 55,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The feature is designed to refuse prohibited requests, including individual employee evaluation and monitoring.",
+      "claim": "Interactive insights is designed to refuse prohibited requests to evaluate, rank or monitor individual employees.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/reference/interactive-insights-data-privacy-security",
       "quote": "Monitor or score individual employees. ... Interactive insights is designed to refuse prohibited requests.",
@@ -619,7 +630,7 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 56,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Customers remain responsible for interpreting, sharing and using generated outputs.",
@@ -630,7 +641,7 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 57,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Interactive insights can select an inappropriate measure.",
@@ -641,7 +652,7 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 58,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Interactive insights can overstate a relationship.",
@@ -652,10 +663,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 59,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The model can sound confident despite weak evidence.",
+      "claim": "The model can sound confident when evidence is weak.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/reference/interactive-insights-data-privacy-security",
       "quote": "The model can produce confident language even when evidence is weak.",
@@ -663,43 +674,43 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Risk assessment: Change & support; Scope",
+      "n": 60,
+      "where": "Risk assessment: Change & support",
       "type": "availability",
-      "claim": "The preview capability and surrounding Business Analytics admin experiences may change during development.",
+      "claim": "Preview availability and capabilities may change.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
       "quote": "As these features are still in development, their availability and capabilities might change over time.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 61,
       "where": "Risk assessment: Change & support; Cost and licensing",
       "type": "behaviour",
-      "claim": "Users can encounter a fair use limitation.",
+      "claim": "Users can encounter a fair use limitation and are directed to guidance or continuing analysis in Copilot Chat or Cowork.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
-      "quote": "You reach a fair use limitation | Follow the guidance shown in the experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Risk assessment: Change & support; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published a numeric Interactive insights fair-use threshold.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Interactive insights\" \"fair use\" limit; \"Interactive insights\" enable administrator file uploads policy licensing price fair use retention default. Read the feature Troubleshooting table and privacy limitations; no numeric fair-use threshold was found.",
+      "quote": "You reach a fair use limitation | Follow the guidance shown in the experience. You can also continue analysis in Copilot Chat or Cowork, subject to the data and capabilities available there.",
       "severity": null,
       "fix": null
     },
     {
       "n": 62,
+      "where": "Risk assessment: Change & support; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not publish an Interactive insights fair use threshold in the documentation checked.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Interactive insights\" \"fair use\" \"Copilot\"' and '\"Interactive insights\" licensing pricing credits fair use general availability default retention'; opened the how-to, privacy/security and app introduction. No numeric fair use limit was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Existing Interactive insights sessions are not recalculated after metric-calculator changes and must be rerun or refreshed.",
+      "claim": "Existing Interactive insights sessions are not recalculated after metric-calculator changes and must be rerun.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/configurations",
       "quote": "Previously completed queries and existing Interactive insights sessions aren't recalculated; rerun or refresh them to use the updated configuration.",
@@ -707,32 +718,32 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 64,
       "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Licensing is marked unknown despite the published prerequisite for the containing Business Analytics app.",
+      "claim": "Licensing is marked unknown while the briefing acknowledges the containing app's published Copilot-licence prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
-      "quote": "The tenant must have at least 50 Copilot licenses assigned. An Agent 365 license is not required to access the app but is required to view data on third party agents.",
+      "quote": "The tenant must have at least 50 Copilot licenses assigned.",
       "severity": "minor",
-      "fix": "Set licensing.model to \"included\" and licensing.notes to \"Business Analytics requires at least 50 assigned Copilot licences in the tenant. An Agent 365 licence is not required to access the app but is required to view data on third-party agents. A licence or meter specific to Interactive insights is not yet published.\" Replace blanket unpublished-licensing wording in Cost and licensing and the cost rationale with \"A licence or meter specific to Interactive insights is not yet published.\" This is the standard's product-level licensing understatement, not an unsupported entitlement claim."
+      "fix": "Set licensing.model to 'included'. Replace the notes' initial 'Not yet published.' with 'Business Analytics requires at least 50 assigned Copilot licences in the tenant; a licence or meter specific to Interactive insights is not yet published.' In Cost and licensing and the cost rationale, replace blanket unpublished-licensing wording with 'A licence or meter specific to Interactive insights is not yet published.' This is the standard's product-level licensing understatement."
     },
     {
-      "n": 64,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 65,
+      "where": "licensing.notes; Cost and licensing; rationale: cost; Open questions",
       "type": "absence",
-      "claim": "The Interactive insights feature and privacy pages publish no feature-specific license, meter or price.",
+      "claim": "The Interactive insights how-to and privacy pages name no feature-specific licence, meter or price.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Interactive insights\" \"license\" \"credits\" pricing; \"a365-business-analytics\" \"Interactive insights\" licensing. Read the feature, privacy and Business Analytics prerequisite pages; no feature-specific licence, meter or price was found.",
+      "quote": "Searched: '\"Interactive insights\" \"license\"' and '\"Interactive insights\" licensing pricing credits fair use general availability default retention'; opened the feature how-to, privacy/security and app prerequisites. Only the app's general licence requirement was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "n": 66,
+      "where": "licensing.notes; Cost and licensing; Scope",
       "type": "licensing",
-      "claim": "Business Analytics requires at least 50 assigned Copilot licenses in the tenant.",
+      "claim": "The Business Analytics introduction requires at least 50 assigned Copilot licences in the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
       "quote": "The tenant must have at least 50 Copilot licenses assigned.",
@@ -740,10 +751,10 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 67,
+      "where": "licensing.notes; Cost and licensing",
       "type": "cost",
-      "claim": "The app lists spending policies as prerequisites for using usage-based services and receiving cost insights.",
+      "claim": "Spending policies are prerequisites for using usage-based services and receiving their cost insights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
       "quote": "Spending policies for usage-based services must be set up for users to use these services and get cost insights.",
@@ -751,10 +762,10 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 68,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Usage-based service and agent metrics depend on billing being turned on in the Microsoft 365 admin center.",
+      "claim": "Billing must be turned on in the Microsoft 365 admin center to see usage-based service and agent metrics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
       "quote": "The admin must turn on billing in the Microsoft 365 admin center for users to see usage-based services and agents metrics.",
@@ -762,35 +773,24 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "The troubleshooting guidance suggests continuing in Copilot Chat or Cowork when a fair use limitation is reached.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
-      "quote": "You can also continue analysis in Copilot Chat or Cowork, subject to the data and capabilities available there.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 69,
       "where": "Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "No Interactive insights charge against Copilot Credits or another feature-specific meter was found.",
+      "claim": "No charge against Copilot Credits or another Interactive insights meter is published in the sources found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Interactive insights\" \"license\" \"credits\" pricing; \"a365-business-analytics\" \"Interactive insights\" licensing. Read the feature, privacy and app introduction pages; none specifies a credit charge or meter for Interactive insights.",
+      "quote": "Searched: '\"Interactive insights\" licensing pricing credits fair use general availability default retention' and '\"Interactive insights\" \"license\"'; opened the feature how-to, privacy/security and app introduction. No Interactive insights credit charge or meter was stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 70,
-      "where": "Scope; controls[0].note",
-      "type": "availability",
-      "claim": "Interactive insights requires eligible access in the Global Partition.",
+      "where": "Scope",
+      "type": "role",
+      "claim": "Insights analysts receive assigned access from a Global admin.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
-      "quote": "You must have eligible access in the Global Partition.",
+      "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
+      "quote": "Access assigned by a Global admin | - Insights analysts",
       "severity": null,
       "fix": null
     },
@@ -798,10 +798,10 @@
       "n": 71,
       "where": "Scope",
       "type": "role",
-      "claim": "A Global admin assigns access to Insights analysts, Insights admins and other leaders not detected automatically.",
+      "claim": "Insights admins receive assigned access from a Global admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
-      "quote": "Access assigned by a Global admin | - Insights analysts - Insights admins - Other leaders or GMs who aren't detected automatically",
+      "quote": "Access assigned by a Global admin | - Insights analysts ... Insights admins",
       "severity": null,
       "fix": null
     },
@@ -809,7 +809,18 @@
       "n": 72,
       "where": "Scope",
       "type": "role",
-      "claim": "Leaders assign access to delegates.",
+      "claim": "Other leaders not detected automatically receive assigned access from a Global admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
+      "quote": "Access assigned by a Global admin | ... Other leaders or GMs who aren't detected automatically",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Scope",
+      "type": "role",
+      "claim": "Delegates receive access assigned by a leader.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
       "quote": "Access assigned by a leader | Delegates",
@@ -817,7 +828,7 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 74,
       "where": "Scope",
       "type": "behaviour",
       "claim": "Existing Viva Insights role assignments transfer to Business Analytics without reassignment.",
@@ -828,21 +839,21 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 75,
       "where": "Scope",
       "type": "absence",
-      "claim": "Learn does not describe additional cloud availability specifically for Interactive insights.",
+      "claim": "Learn does not describe additional clouds for Interactive insights in the feature documentation checked.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Interactive insights\" enable administrator file uploads policy licensing price fair use retention default. Read feature Availability, the privacy page and app introduction; no additional feature-specific cloud availability is described.",
+      "quote": "Searched: '\"Interactive insights\" \"cloud\" availability'; opened the Interactive insights how-to, privacy/security and app introduction. No additional feature cloud availability was stated; VFAM has separate government-cloud restrictions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
+      "n": 76,
       "where": "Scope",
       "type": "availability",
-      "claim": "The documented Viva feature access controls are unavailable in GCC-High and DoD.",
+      "claim": "Viva feature access controls are not available in GCC-High or DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/feature-access-management",
       "quote": "The access controls described in this document aren't available in GCC-High or DoD.",
@@ -850,29 +861,29 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 77,
       "where": "controls[0].ui; Governance controls, first row",
       "type": "admin-path",
-      "claim": "Business Analytics > Manage > Access management > New access policy reaches the access-policy creation page.",
+      "claim": "Agent 365 Business Analytics > Manage > Access management > New access policy reaches the access-policy creation page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
       "quote": "In Business Analytics, on the left under Manage, select Access management. ... At the top of the Access management page, select New access policy.",
       "severity": "minor",
-      "fix": "Extend controls[0].ui.path and the rendered path to \"Manage > Access management > New access policy > Select a partition > Set up user access > Select users or groups\". The updated guide describes one creation page, with the partition selected before the permission set; do not reuse the previous review's wizard order."
+      "fix": "Extend controls[0].ui.path and the rendered route to 'Manage > Access management > New access policy > Select a partition > Set up user access > Select users or groups'. The guide documents these parts on one creation page; the printed route is correct but stops early."
     },
     {
-      "n": 77,
+      "n": 78,
       "where": "controls[0].api; Governance controls",
       "type": "absence",
-      "claim": "Microsoft has not documented automation for Business Analytics access policies themselves.",
+      "claim": "Microsoft Learn documents no API operation for Business Analytics access-policy management.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Business Analytics\" \"access policy\" \"Graph\" \"PowerShell\" API; \"Business Analytics\" \"access policies\" API Graph PowerShell \"User-level export\". Read access management and VFAM references; no access-policy API was found.",
+      "quote": "Searched: '\"Business Analytics\" \"access policies\" API PowerShell permission sets' and '\"Business Analytics\" \"access policy\" \"API\"'; opened the access guide and Viva PowerShell policy guide. Found UI policy management and VFAM commands, not an access-policy API.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 78,
+      "n": 79,
       "where": "controls[0].note; Governance controls",
       "type": "role",
       "claim": "Global administrators, AI administrators and Viva Insights administrators can manage Business Analytics access.",
@@ -883,18 +894,18 @@
       "fix": null
     },
     {
-      "n": 79,
+      "n": 80,
       "where": "controls[1].ui; Governance controls, second row",
       "type": "admin-path",
-      "claim": "The briefing directs administrators to the Microsoft 365 feature-access policy wizard for User-level export and insights.",
+      "claim": "Settings > Viva > Settings > Manage feature access > Create a policy reaches the documented Viva feature-access policy wizard.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/control-access-admin-center",
-      "quote": "select Viva from the settings menu. ... Select the Settings tab and select Manage feature access. ... Select Create a policy.",
+      "quote": "From the Microsoft 365 admin center, select Viva from the settings menu. ... Select the Settings tab and select Manage feature access. ... Select Create a policy.",
       "severity": "minor",
-      "fix": "The cited export page still describes VFAM, but https://learn.microsoft.com/a365-business-analytics/manage/access now says export controls moved to permission sets. Replace this row's UI surface with \"Agent 365 Business Analytics\", path with \"Manage > Access management > Permission sets > Manage > System-defined permission sets > permission set > Edit permission set > User-level export and insights\", and docs with that access-guide URL. State in the row note: \"The export documentation still describes VFAM, while the updated access guide places this setting in permission sets.\" This also completes the shortened route; the existing VFAM wizard path stops before app, feature and Access setting."
+      "fix": "The cited export guide still documents VFAM, but https://learn.microsoft.com/a365-business-analytics/manage/access says the export controls moved to permission sets. Replace this row's surface with 'Agent 365 Business Analytics', path with 'Manage > Access management > Permission sets > Manage > System-defined permission sets > permission set > Edit permission set > User-level export and insights', and docs with that access-guide URL. Add to its note: 'The export guide still describes VFAM, while the Business Analytics access guide places this setting in permission sets.' The current VFAM route is also shortened before the app, feature and Access setting."
     },
     {
-      "n": 80,
+      "n": 81,
       "where": "controls[1].api; Governance controls, second row",
       "type": "command",
       "claim": "Add-VivaModuleFeaturePolicy with VivaInsights, a feature ID, a name, -IsFeatureEnabled $false and -Everyone creates a tenant-default disabling policy.",
@@ -902,24 +913,24 @@
       "source": "https://learn.microsoft.com/viva/manage-access-policies",
       "quote": "The policy disables the feature for the specified users and group members. If you want to disable the feature for all users, use the -Everyone parameter instead.",
       "severity": "minor",
-      "fix": "Keep the valid command identified as the legacy VFAM policy operation, but add to the row note: \"The updated access guide says permission-set User-level export and insights replaces the earlier VFAM export controls; this cmdlet is not documented automation for editing that permission-set setting.\" Cite https://learn.microsoft.com/a365-business-analytics/manage/access alongside the existing export and PowerShell sources. The cmdlet syntax was also checked at https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy; its parameters and values are valid."
+      "fix": "Keep the valid call, but identify it as the VFAM policy operation and add to the row note: 'The Business Analytics access guide says permission-set User-level export and insights replaces the earlier VFAM export controls; this cmdlet is not documented automation for editing that permission-set setting.' Cite https://learn.microsoft.com/a365-business-analytics/manage/access for the disagreement. The call's syntax and parameters were also confirmed at https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy."
     },
     {
-      "n": 81,
+      "n": 82,
       "where": "controls[1].governs; Governance guidance: At rollout; Governance controls",
       "type": "applicability",
-      "claim": "User-level export and insights governs user-level insights from Interactive insights as well as export and specific cards.",
+      "claim": "User-level export and insights governs user-level insights from Interactive insights for leaders and managers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
-      "quote": "This setting now controls access to the following: ... User-level insights from Interactive insights",
+      "quote": "When on, leaders and managers can export user-level data, view user-level insights on specific cards, and get user-level insights from Interactive insights.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 82,
+      "n": 83,
       "where": "controls[1].note; Governance guidance: At rollout; Governance controls",
       "type": "behaviour",
-      "claim": "When User-level export and insights is off, leaders and managers receive only aggregated Interactive insights.",
+      "claim": "Turning User-level export and insights off leaves leaders and managers with aggregated Interactive insights only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
       "quote": "When off, leaders and managers can't export user-level data or view user-level insights on specific cards, and Interactive insights provides aggregated insights only.",
@@ -927,65 +938,87 @@
       "fix": null
     },
     {
-      "n": 83,
+      "n": 84,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "The setting is always on for analysts and cannot be changed for that role.",
+      "claim": "User-level export and insights is always on for analysts and cannot be changed for that role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
       "quote": "Since analysts already have access to user-level data through advanced analysis experiences, the above-mentioned setting is always on for the analyst role and can't be changed.",
       "severity": "minor",
-      "fix": "Replace the unconditional analyst assertion in the row note, rendered table and prose with: \"Microsoft's export page says the setting is always on for analysts, but the updated Business Analytics access guide instructs administrators to edit the Analyst permission set and turn User-level export and insights on or off.\" Cite https://learn.microsoft.com/a365-business-analytics/manage/access, section Change what analysts can do, which states \"Turn User-level export and insights, Identifiability or the Report settings on or off.\" This is a disagreement between two cited Microsoft pages, not an unsupported claim."
-    },
-    {
-      "n": 84,
-      "where": "controls[1].note; Governance controls; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "No dedicated Interactive insights enablement policy is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Interactive insights\" enable PowerShell Graph policy file uploads. Read feature Availability, Business Analytics access/VFAM controls, feature-access-management and manage-access-policies; none specifies a dedicated enablement policy.",
-      "severity": null,
-      "fix": null
+      "fix": "Replace the unconditional analyst assertion in the row note, rendered table and prose with: 'Microsoft's export guide says the setting is always on for analysts, but the Business Analytics access guide instructs administrators to edit the Analyst permission set and turn User-level export and insights on or off.' Cite https://learn.microsoft.com/a365-business-analytics/manage/access, section 'Change what analysts can do', which says 'Turn User-level export and insights, Identifiability or the Report settings on or off.' Both Microsoft pages were read; this is a source disagreement."
     },
     {
       "n": 85,
-      "where": "controls[2].ui and api; Governance guidance: Before rollout; Governance controls; Open questions",
+      "where": "controls[1].note; Governance controls; Open questions; rationale: risk",
       "type": "absence",
-      "claim": "No admin path or automation call is published for non-Frontier Interactive insights enablement or its file-upload setting.",
+      "claim": "A dedicated Interactive insights enablement policy is not yet documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Interactive insights\" \"file uploads\" \"enable\" administrator configuration; \"Interactive insights\" enable PowerShell Graph policy file uploads. Read feature, privacy, access, configurations and VFAM pages; no path or call found for either setting.",
+      "quote": "Searched: '\"Interactive insights\" \"enable\" policy PowerShell'; opened the feature how-to, Business Analytics access guide, VFAM feature table and PowerShell policy guide. No dedicated Interactive insights enablement policy or feature ID was documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 86,
-      "where": "Governance guidance: At rollout",
-      "type": "command",
-      "claim": "Get-VivaModuleFeature -ModuleId VivaInsights lists features and IDs available for feature-access policies.",
+      "where": "controls[2].ui and api; Governance guidance; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The administrator paths and automation calls for non-Frontier enablement and file-upload enablement are not documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/manage-access-policies",
-      "quote": "For example, to see which features are supported in Viva Insights, run the following cmdlet: Get-VivaModuleFeature -ModuleId VivaInsights",
+      "source": null,
+      "quote": "Searched: '\"Interactive insights\" \"enable\" \"file uploads\" administrator settings' and '\"Interactive insights\" \"enable\" policy PowerShell'; opened the how-to, privacy/security, admin introduction, access and configurations guides, and VFAM pages. No such path or call was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 87,
-      "where": "Governance guidance: At rollout",
+      "where": "Governance guidance: After rollout; Governance controls",
       "type": "behaviour",
-      "claim": "The Reasoning component provides work summaries and tool activity that users can inspect.",
+      "claim": "A user's effective access combines capabilities granted by all their permission-set assignments.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
-      "quote": "The Reasoning component is an optional view of work summaries and tool activity associated with a response.",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "They get the combination of all their permission sets. If a capability is turned on in any one of their permission sets, they have it.",
       "severity": null,
       "fix": null
     },
     {
       "n": 88,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "One access assignment does not remove access granted by another.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "One assignment never takes away access that another assignment gives.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Get-VivaModuleFeature -ModuleId VivaInsights lists Viva Insights features that support access policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "For example, to see which features are supported in Viva Insights, run the following cmdlet: ... Get-VivaModuleFeature -ModuleId VivaInsights",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Microsoft suggests asking for data sources, methods and assumptions to audit an approach.",
+      "claim": "The Reasoning component lets users inspect work summaries and tool activity when auditing answers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
+      "quote": "The Reasoning component is an optional view of work summaries and tool activity associated with a response. ... Use it to check progress or audit how a request was carried out.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft documents asking for a summary of data sources, methods and assumptions to audit an approach.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
       "quote": "To audit an approach, ask: \"Summarize the data sources, methods, and assumptions you used for this comparison.\"",
@@ -993,18 +1026,7 @@
       "fix": null
     },
     {
-      "n": 89,
-      "where": "Governance guidance: After rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "Effective access combines valid permission-set assignments, and one assignment does not remove another assignment's grant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "They get the combination of all their permission sets. If a capability is turned on in any one of their permission sets, they have it. One assignment never takes away access that another assignment gives.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 90,
+      "n": 92,
       "where": "Governance controls",
       "type": "applicability",
       "claim": "Organizations can govern Interactive insights access and capabilities through applicable Microsoft 365 and Viva Insights controls.",
@@ -1013,17 +1035,28 @@
       "quote": "Administrative controls - Organizations can govern access and available capabilities through applicable Microsoft 365 and Viva Insights controls.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 93,
+      "where": "Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Generated files can be downloaded and shared outside the app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
+      "quote": "Select Download to save a copy. ... PowerPoint presentations are available through the download link in the response.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-15T02:09:41.631Z",
+    "at": "2026-12-19T09:12:34.588Z",
     "summary": {
       "links": 11,
-      "unreachable": 0,
+      "unreachable": 10,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1034,53 +1067,53 @@
       },
       {
         "url": "https://learn.microsoft.com/a365-business-analytics/interactive-insights",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/a365-business-analytics/reference/interactive-insights-data-privacy-security",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/a365-business-analytics/introduction",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/a365-business-analytics/manage/introduction",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/a365-business-analytics/manage/configurations",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/feature-access-management",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/control-access-admin-center",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/manage-access-policies",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/org-team-insights/export-copilot-metrics",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1089,20 +1122,24 @@
         "side": "ui",
         "governs": "Who can open Business Analytics and whose data they can see",
         "docs": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage",
           "Access management",
           "New access policy"
         ],
-        "missing": []
+        "missing": [
+          "Manage",
+          "Access management",
+          "New access policy"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "User-level export and insights, including user-level insights from Interactive insights",
         "docs": "https://learn.microsoft.com/viva/control-access-admin-center",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Viva",
@@ -1110,16 +1147,22 @@
           "Manage feature access",
           "Create a policy"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Viva",
+          "Settings",
+          "Manage feature access",
+          "Create a policy"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "User-level export and insights, including user-level insights from Interactive insights",
         "docs": "https://learn.microsoft.com/viva/manage-access-policies",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-VivaModuleFeaturePolicy",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1163,6 +1206,12 @@
     },
     {
       "date": "2026-12-07",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-15",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

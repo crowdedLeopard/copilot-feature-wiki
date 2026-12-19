@@ -3,7 +3,7 @@
   "roadmapId": 410396,
   "title": "Viva Glint: import HRIS data through Microsoft 365 Organizational Data Service",
   "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "date": "2026-12-19",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 90,
-    "confirmed": 90,
+    "claims": 96,
+    "confirmed": 95,
     "unconfirmed": 0,
-    "contradicted": 0,
+    "contradicted": 1,
     "blocker": 0,
     "major": 0,
-    "minor": 3
+    "minor": 4
   },
-  "summary": "The briefing's roadmap facts, licensing, import controls and administrator-led setup are supported. Two wizard paths omit intervening headings, and the full-import warning should also report the CSV guide's explicit warning that missing users, including users supplied by other connectors, are marked inactive.",
+  "summary": "The briefing's roadmap facts, licensing, roles and controls are supported by Microsoft's documentation. Minor corrections should complete the CSV wizard routes and make the full-import warning more explicit about employees supplied by other connectors; the monitoring checklist also names a control absent from the table.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; title; summary",
+      "where": "What's changing; title",
       "type": "record",
-      "claim": "The roadmap plans HRIS connector imports into Viva Glint from Microsoft Admin Center.",
+      "claim": "The roadmap describes importing HRIS data into Viva Glint using connectors from the Microsoft admin center.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Customers will be able to use various connectors to HRIS tools to import HRIS data into Viva Glint from Microsoft Admin Center.",
@@ -42,18 +42,18 @@
       "claim": "The roadmap status is Rolling out.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "quote": "\"status\": \"Rolling out\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "front matter: releasePhase; What's changing; Open questions",
+      "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
       "severity": null,
       "fix": null
     },
@@ -61,10 +61,10 @@
       "n": 4,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), without listing GCC Moderate.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), not GCC Moderate.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
       "severity": null,
       "fix": null
     },
@@ -75,7 +75,7 @@
       "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
       "severity": null,
       "fix": null
     },
@@ -83,7 +83,7 @@
       "n": 6,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap target is November CY2026, presented as a target rather than a commitment.",
+      "claim": "The roadmap target is November CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"November CY2026\"",
@@ -94,7 +94,7 @@
       "n": 7,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -103,31 +103,9 @@
     },
     {
       "n": 8,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Viva.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Viva\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on 2026-11-06T23:04:41.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-06T23:04:41\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing; summary; Why it matters",
+      "where": "What's changing; title; summary",
       "type": "behaviour",
-      "claim": "Microsoft 365 Organizational Data Service centrally imports and manages employee data for Microsoft 365 and Viva apps, including Glint.",
+      "claim": "Organizational Data Service centrally imports and manages employee data for Microsoft 365 and Viva applications, including Viva Glint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
       "quote": "provides a centralized way to import and manage employee data for Microsoft 365 and Microsoft Viva experiences, including Viva Glint.",
@@ -135,32 +113,76 @@
       "fix": null
     },
     {
+      "n": 9,
+      "where": "What's changing; summary",
+      "type": "behaviour",
+      "claim": "Workday connectors are an import method.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
+      "quote": "including Workday and SuccessFactors connectors, APIs, Azure Data Lake Storage (ADLS), and file-based imports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; summary",
+      "type": "behaviour",
+      "claim": "SuccessFactors connectors are an import method.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
+      "quote": "including Workday and SuccessFactors connectors, APIs, Azure Data Lake Storage (ADLS), and file-based imports.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 11,
       "where": "What's changing; summary",
       "type": "behaviour",
-      "claim": "The Glint import guide lists Workday, SuccessFactors, APIs, ADLS and file-based imports.",
+      "claim": "Employee data can be imported through APIs.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
-      "quote": "Flexible employee data ingestion through multiple import methods, including Workday and SuccessFactors connectors, APIs, Azure Data Lake Storage (ADLS), and file-based imports.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-org-data-api-call",
+      "quote": "You can use the Microsoft 365 API to build a custom app that automatically exports data from your source system, and then imports it to the Microsoft 365 admin center.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing",
+      "where": "What's changing; summary",
       "type": "behaviour",
-      "claim": "Administrators start a connection through Data connections, New import and a connector choice, with CSV as the guide's worked example.",
+      "claim": "The Glint import page lists Azure Data Lake Storage as an import method.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
-      "quote": "Select Data connections, you may need to choose + New import. Select a connector type. The following example uses CSV import.",
+      "quote": "including Workday and SuccessFactors connectors, APIs, Azure Data Lake Storage (ADLS), and file-based imports.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing",
+      "where": "What's changing; summary; controls[2].note; controls[3].note",
       "type": "behaviour",
-      "claim": "The connection wizard lets administrators select Viva Glint under Choose apps & services.",
+      "claim": "CSV file upload is the Glint page's worked connector example.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
+      "quote": "Select a connector type. The following example uses CSV import.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "Administrators start a new connection under Data connections and choose its connector type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
+      "quote": "Select Data connections, you may need to choose + New import.\n4. Select a connector type.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "Viva Glint is selected under Choose apps & services.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
       "quote": "Choose apps & services\n\nSelect the applications and services that should receive employee data from this connection. Select the Viva Glint.",
@@ -168,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The import wizard maps imported attributes to reserved Organizational data attributes.",
+      "claim": "Connection setup maps imported attributes to reserved Organizational data attributes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
       "quote": "After preparing and importing your employee data, map imported attributes to the appropriate reserved Organizational data attributes.",
@@ -179,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; Governance guidance",
+      "n": 17,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Administrators choose which attributes are sent to each destination.",
+      "claim": "Connection setup chooses which attributes each application receives.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
       "quote": "Choose which attributes should be sent to each application or service.",
@@ -190,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Begin validation starts validation of the configuration and imported data.",
+      "claim": "The administrator starts validation after reviewing the connection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
       "quote": "Select Begin validation to validate the connection configuration and imported data.",
@@ -201,32 +223,21 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 19,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The service supports incremental and full import types.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
-      "quote": "Microsoft 365 Organizational Data Service supports two import types:\n\nIncremental imports\n\nFull imports",
+      "quote": "Microsoft 365 Organizational Data Service supports two import types:\n\nIncremental imports",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "For CSV, administrators manually choose full or incremental imports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
-      "quote": "CSV: The administrator manually selects a full or incremental import.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
+      "n": 20,
       "where": "What's changing",
       "type": "default",
-      "claim": "Incremental imports are selected by default in the CSV example.",
+      "claim": "For CSV, administrators choose full or incremental import, with incremental selected by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
       "quote": "Incremental imports are selected by default, but administrators can choose a full import instead.",
@@ -234,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Supported import files can be up to 2 GB.",
+      "claim": "Supported import files are up to 2 GB.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
       "quote": "Connectors support imports up to 2 GB.",
@@ -245,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Glint guide gives an overall ingestion time of a few minutes to three hours.",
+      "claim": "The Glint import page gives overall ingestion time as a few minutes to three hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
       "quote": "Overall ingestion can take from a few minutes to up to three hours.",
@@ -256,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The CSV service guide allows up to 24 hours for processing.",
@@ -267,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 24,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The CSV service guide allows up to 72 hours for the first upload.",
@@ -278,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 25,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The CSV service guide allows up to three days for complete profile-store availability.",
+      "claim": "The CSV guide allows up to three days for complete upload availability in the profile store.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-orgdata",
       "quote": "it can take up to three days for your complete data upload to be available in the profile store.",
@@ -289,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 26,
       "where": "What's changing",
       "type": "default",
-      "claim": "The Viva Glint integration is enabled by default for new customers.",
+      "claim": "On the Viva Glint side, Organizational Data Service is enabled by default for new customers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-consumption",
       "quote": "For new customers, Microsoft 365 Organizational Data Service is enabled by default.",
@@ -300,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 27,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Existing customers with Glint employee data must complete one-time attribute-mapping onboarding before importing from the service.",
+      "claim": "Existing customers with employee data in Glint must complete one-time attribute-mapping onboarding before importing from the service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-consumption",
       "quote": "Existing customers with employee data already configured in Viva Glint must complete a one-time onboarding process to map Organizational data attributes to Viva Glint attributes before Viva Glint can import employee data",
@@ -311,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 28,
       "where": "What's changing; Open questions",
       "type": "availability",
-      "claim": "The integration is released in phases, so the onboarding banner may not yet be available in a tenant.",
+      "claim": "Learn says release is phased and the onboarding banner may not yet be available in a tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-consumption",
       "quote": "Organizational data in Microsoft 365 is being released in phases. If you don't see the onboarding banner, the feature isn't available yet in your tenant.",
@@ -322,21 +333,32 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 29,
       "where": "What's changing; Open questions",
       "type": "availability",
-      "claim": "The get-started connector table labels the API-based connector Public Preview, unlike its other connector entries.",
+      "claim": "The get-started page labels the API-based connector Public Preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
-      "quote": "CSV Import | Workday Connector | SAP SuccessFactors Connector | Azure Blob Storage Connector | API-based Connector (Public Preview)",
+      "quote": "API-based Connector (Public Preview)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
+      "n": 30,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The other connectors in the get-started connector-options table have no preview label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "CSV Import; Workday Connector; SAP SuccessFactors Connector; Azure Blob Storage Connector; API-based Connector (Public Preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "The get-started page names Azure Blob Storage where the Glint guide names ADLS.",
+      "claim": "The get-started page names Azure Blob Storage where the Glint import page names ADLS.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
       "quote": "Azure Blob Storage Connector | Microsoft pulls your .csv file from Azure Blob using a Blob container URL you provide.",
@@ -344,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 32,
       "where": "Why it matters",
       "type": "role",
-      "claim": "The get-started page says only Global Administrators and Organizational Data Source Administrators can upload data.",
+      "claim": "Only Global Administrators and Organizational Data Source Administrators can upload organizational data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
       "quote": "Only Global Administrators and Organizational Data Source Administrators can upload data.",
@@ -355,21 +377,32 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 33,
       "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Public reserved attributes are shared with Profile and experiences consuming Profile, including Microsoft 365, Copilot, People card, Viva Amplify and Viva Engage.",
+      "claim": "Public reserved attributes are shared with Profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-consumption",
-      "quote": "Public reserved attributes are shared with Profile and used by other Microsoft 365 experiences that consume Profile data, including Microsoft 365, Copilot, People card, Viva Amplify, and Viva Engage.",
+      "quote": "Public reserved attributes are shared with Profile and used by other Microsoft 365 experiences that consume Profile data",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Why it matters",
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Non-public reserved attribute sharing follows access chosen by the Organizational data source admin.",
+      "claim": "Experiences consuming Profile data include Microsoft 365, Copilot, People card, Viva Amplify and Viva Engage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-consumption",
+      "quote": "including Microsoft 365, Copilot, People card, Viva Amplify, and Viva Engage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Non-public reserved attributes are shared according to access chosen by the Organizational data source admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-consumption",
       "quote": "Non-public reserved attributes can be shared with supported apps and Microsoft experiences based on the access chosen by the Organizational data source admin during connector setup.",
@@ -377,21 +410,43 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Employee attributes imported into Glint can include manager, hire date and office location.",
+      "n": 36,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "Importing data through this capability requires administrator configuration, so the import capability is admin-opt-in.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-consumption",
-      "quote": "Microsoft_ManagerEmail | Unique identifier for an employee's manager.\nMicrosoft_CompanyOfficeLocation | An employee's company office location.\nMicrosoft_HireDate | The date an employee began employment.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Choose destination apps: Select the Microsoft 365 and Viva apps that will receive your organizational data.\n2. Connect your data source: Upload a .csv file or configure a connector to your HRIS or data source.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Risk assessment: Data exposure; Governance controls",
+      "n": 37,
+      "where": "Why it matters; summary",
+      "type": "default",
+      "claim": "Data imports do not begin without the required onboarding and administrator-created connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
+      "quote": "The following steps describe how to create a data connection in Microsoft 365 Organizational Data Service, configure access for Viva Glint, and import employee data. Before proceeding, ensure that Viva Glint onboarding has been completed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Glint imports only attributes shared with it through that connection's attribute access configuration.",
+      "claim": "Employee attributes imported into Viva Glint can include names, managers, hire dates and office locations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-consumption",
+      "quote": "Microsoft_ManagerEmail; Microsoft_FirstName; Microsoft_LastName; Microsoft_CompanyOfficeLocation; Microsoft_HireDate",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Viva Glint imports only attributes shared with it through the connection's attribute access configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
       "quote": "Viva Glint imports only the Organizational data attributes that are shared with Viva Glint through the attribute access configuration for this connection.",
@@ -399,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 40,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Organizational Data Source Administrators can upload, update and delete organizational data for specified applications.",
+      "claim": "Organizational Data Source Administrators can upload organizational data for specified applications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
       "quote": "Data upload and management: Permissions to upload, update, and delete organizational data for the specified applications",
@@ -410,10 +465,32 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 41,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Organizational Data Source Administrators can connect HCM systems such as Workday and SAP SuccessFactors.",
+      "claim": "Organizational Data Source Administrators can update organizational data for specified applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Permissions to upload, update, and delete organizational data for the specified applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Organizational Data Source Administrators can delete organizational data for specified applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Permissions to upload, update, and delete organizational data for the specified applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Organizational Data Source Administrators can connect to HRIS systems.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
       "quote": "This admin can also connect to human capital management (HCM) systems such as Workday and SAP SuccessFactors",
@@ -421,7 +498,7 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 44,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "The Workday connector pulls data using supplied Workday credentials.",
@@ -432,7 +509,7 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 45,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "The SAP SuccessFactors connector pulls data using supplied SAP SuccessFactors credentials.",
@@ -443,32 +520,32 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 46,
       "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Microsoft advises confirming organizational approval for a direct Microsoft 365-to-Workday connection before choosing that connector.",
+      "claim": "Microsoft advises confirming organizational approval for a direct Microsoft 365-to-Workday connection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
-      "quote": "Before you select the Workday Connector\n\nConfirm that:\nYour organization has approved a direct connection between Microsoft 365 and Workday.",
+      "quote": "Your organization has approved a direct connection between Microsoft 365 and Workday.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 47,
       "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "Microsoft advises confirming organizational approval for a direct Microsoft 365-to-SAP SuccessFactors connection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
-      "quote": "Before you select the SAP SuccessFactors Connector\n\nConfirm that:\nYour organization has approved a direct connection between Microsoft 365 and SAP SuccessFactors.",
+      "quote": "Your organization has approved a direct connection between Microsoft 365 and SAP SuccessFactors.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 48,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "A full import replaces the imported employee population with the current import's contents.",
+      "claim": "Full imports replace the imported employee population with the current import's contents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
       "quote": "Use full imports to replace the imported employee population with the contents of the current import.",
@@ -476,18 +553,51 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 49,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Employees absent from a full import may become inactive depending on configuration.",
+      "claim": "Employees absent from a full import may become inactive, depending on configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
       "quote": "Employees that previously existed in Viva Glint but aren't included in a full import may become inactive, depending on your configuration and import behavior.",
       "severity": "minor",
-      "fix": "Keep the conditional overview, and add: 'The CSV service guide says selecting Update the entire Viva Glint dataset marks users absent from that file Inactive, including active users supplied by other connectors.' Cite https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-orgdata."
+      "fix": "Keep the conditional overview and add: 'For CSV, selecting Update the entire Viva Glint dataset marks users absent from that file Inactive, including active users supplied by other connectors; turn this off if other connectors provide additional active users.' Cite https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-orgdata, which states this explicitly."
     },
     {
-      "n": 43,
+      "n": 50,
+      "where": "controls[3].note; Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Turning on data staging holds the uploaded file from Viva Glint pending explicit approval.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
+      "quote": "When the data staging option is turned on, the uploaded file doesn't flow to Viva Glint until an Organizational Data Source Administrator explicitly approves it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[3].note; Governance guidance: At rollout",
+      "type": "role",
+      "claim": "An Organizational Data Source Administrator approves staged uploads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
+      "quote": "until an Organizational Data Source Administrator explicitly approves it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[3].note",
+      "type": "availability",
+      "claim": "Data staging is available for all connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
+      "quote": "Data staging is available for all connectors",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Every Workday refresh is a full import.",
@@ -498,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 54,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "A Workday connector schema change automatically triggers a full import.",
+      "claim": "A schema change on the Workday connector triggers a full import.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
       "quote": "Any schema change for the Workday or SAP SuccessFactors connector automatically triggers a full import.",
@@ -509,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 55,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "A SAP SuccessFactors connector schema change automatically triggers a full import.",
+      "claim": "A schema change on the SAP SuccessFactors connector triggers a full import.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
       "quote": "Any schema change for the Workday or SAP SuccessFactors connector automatically triggers a full import.",
@@ -520,7 +630,7 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 56,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Other connector types require administrators to resend all employees after a schema update.",
@@ -531,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 57,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "With multiple connector instances or types, automatic Workday and SAP SuccessFactors full imports to Glint are turned off.",
+      "claim": "With multiple connectors, automatic full imports to Glint through Workday and SAP SuccessFactors are turned off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
       "quote": "If your organization has multiple instances of the same connector, or multiple different connectors, automatic full imports to Viva Glint through the Workday and SAP SuccessFactors connectors are turned off.",
@@ -542,8 +652,8 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Risk assessment: Change & support; Scope: Limits",
+      "n": 58,
+      "where": "Risk assessment: Change & support; Scope",
       "type": "behaviour",
       "claim": "Each connector can send data to only one Viva Glint instance.",
       "status": "supported",
@@ -553,8 +663,8 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Scope: Limits",
+      "n": 59,
+      "where": "Scope",
       "type": "behaviour",
       "claim": "Multiple connectors can import data into Viva Glint.",
       "status": "supported",
@@ -564,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 60,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "A Glint manager hierarchy derived from an attribute mapped to Microsoft_ManagerEmail mirrors Profile's hierarchy.",
+      "claim": "A Glint manager hierarchy derived from an attribute mapped to Microsoft_ManagerEmail mirrors the Profile hierarchy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
       "quote": "If the Viva Glint manager hierarchy is derived from a Viva Glint attribute that's mapped to Microsoft_ManagerEmail, the Viva Glint manager hierarchy mirrors the Profile hierarchy.",
@@ -575,65 +685,43 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 61,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The consumption guide instead names Microsoft_ManagerID in its advice for keeping the hierarchies distinct.",
+      "claim": "The consumption page instead names Microsoft_ManagerID in its advice for keeping the hierarchies distinct.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-consumption",
-      "quote": "If you want to keep the Viva Glint Manager Hierarchy distinct from the Profile or Entra Manager Hierarchy then don't map Microsoft_ManagerID to Viva Glint's attribute used for Manager hierarchy derivation.",
+      "quote": "If you want to keep the Viva Glint Manager Hierarchy distinct from the Profile or Entra Manager Hierarchy then don’t map Microsoft_ManagerID to Viva Glint’s attribute used for Manager hierarchy derivation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "n": 62,
+      "where": "front matter: licensing; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The get-started page requires a Microsoft Viva Glint license or a Microsoft 365 license including Viva Glint for Glint consumption.",
+      "claim": "The included entitlement for Viva Glint consumption requires a Microsoft Viva Glint license or a Microsoft 365 license that includes Viva Glint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
-      "quote": "Viva Glint | A Microsoft Viva Glint license, or a Microsoft 365 license that includes Viva Glint",
+      "quote": "Licensing requirements vary based on the Microsoft 365 or Viva app that will consume organizational data from Microsoft 365 Organizational Data Service.\nViva Glint | A Microsoft Viva Glint license, or a Microsoft 365 license that includes Viva Glint",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The import is covered by the consuming product's stated license requirement, matching the included model.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
-      "quote": "Licensing requirements vary based on the Microsoft 365 or Viva app that will consume organizational data from Microsoft 365 Organizational Data Service.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
+      "n": 63,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The get-started page publishes no import-specific price or meter.",
+      "claim": "The get-started page states no separate import price or meter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Organizational Data Service Viva Glint import pricing meter license. Read get-started licensing and connector sections in full; they name consuming-app licenses but no import price or meter.",
+      "quote": "Searched: Microsoft 365 Organizational Data Service import pricing meter charges. Read get-started, import-orgdata, applications and import-org-data-api-call; no separate import price or meter stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "front matter: cost; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Low describes the documented setup and coordination cost for this import option within licensed Glint, rather than a new published import charge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
-      "quote": "Gather stakeholders and begin internal approval processes. Decide which HRIS connector to use, identify the attributes to import, and complete any required security, compliance, and data governance reviews.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
+      "n": 64,
       "where": "Scope: Who sets it up",
       "type": "role",
-      "claim": "The feature guide assigns the Organizational Data Source Administrator role-assignment task to a Global Administrator.",
+      "claim": "A Global Administrator assigns the Organizational Data Source Administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
       "quote": "The Organizational Data Source Administrator role is assigned by a Global Administrator.",
@@ -641,10 +729,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "summary; Scope: Who sets it up; controls[1].governs; Governance guidance",
+      "n": 65,
+      "where": "Scope: Who sets it up; summary; controls[1]",
       "type": "role",
-      "claim": "The Glint import guide requires Organizational Data Source Administrator to create and manage employee data imports.",
+      "claim": "The Glint import guide requires the Organizational Data Source Administrator role to create and manage imports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
       "quote": "To create and manage employee data imports in Microsoft 365 Organizational Data Service, you must be assigned the Organizational Data Source Administrator role.",
@@ -652,7 +740,7 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 66,
       "where": "Scope: Who sets it up",
       "type": "role",
       "claim": "Viva Glint service administrators can also receive the Organizational Data Source Administrator role.",
@@ -663,21 +751,21 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Scope: Who sets it up; Why it matters",
+      "n": 67,
+      "where": "Scope: Who sets it up",
       "type": "role",
-      "claim": "The get-started guide gives the Viva Glint Administrator schema-mapping and import-enablement tasks, coordinated with the HRIS owner.",
+      "claim": "A Viva Glint Administrator completes schema mapping and enables Organizational Data Imports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
-      "quote": "Complete Viva Glint schema mapping. Ensure imported attributes are mapped to the correct Viva Glint attributes. After configuration, enable Organizational Data Imports in General Settings > Technical Configuration.",
+      "quote": "Viva Glint Administrator | HRIS data owner | Complete Viva Glint schema mapping. Ensure imported attributes are mapped to the correct Viva Glint attributes. After configuration, enable Organizational Data Imports",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 68,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "The Glint import procedure requires completed Viva Glint onboarding.",
+      "claim": "Import setup requires completed Viva Glint onboarding and enabled Organizational data imports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
       "quote": "Before proceeding, ensure that Viva Glint onboarding has been completed and that Organizational data imports are enabled in Viva Glint.",
@@ -685,29 +773,18 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Scope: Prerequisites; controls[0].governs",
-      "type": "applicability",
-      "claim": "Organizational data imports must be enabled for Glint to import from this service.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
-      "quote": "Employee data imports from Microsoft 365 Organizational Data Service into Viva Glint are available only when Organizational data imports is enabled in Viva Glint",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
+      "n": 69,
       "where": "Scope: Prerequisites; controls[0].note",
       "type": "behaviour",
-      "claim": "Viva Glint does not appear as a connection destination when Organizational data imports is disabled.",
+      "claim": "When Organizational data imports is disabled, Viva Glint is absent from Choose apps & services.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
-      "quote": "If Viva Glint doesn't appear as a option in the Choose apps and services page, it means that the Organizational Data imports feature is disabled in Viva Glint.",
+      "quote": "If Viva Glint doesn’t appear as a option in the Choose apps and services page, it means that the Organizational Data imports feature is disabled in Viva Glint.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
+      "n": 70,
       "where": "Scope: Prerequisites; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "The five required Glint attributes are Email Address, First Name, Last Name, Status and Employee ID.",
@@ -718,32 +795,32 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Scope: Where to find it; controls[2].ui and controls[3].ui starting route",
+      "n": 71,
+      "where": "Scope: Where to find it; controls[2].ui; controls[3].ui",
       "type": "admin-path",
-      "claim": "The get-started route is Microsoft 365 admin center > Settings > Viva > Data management > Microsoft 365 Organizational Data Service.",
+      "claim": "The get-started page gives Settings > Viva > Data management > Microsoft 365 Organizational Data Service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
-      "quote": "On the left, under Settings, select Viva.\nUnder Data management, select Microsoft 365 Organizational Data Service.",
+      "quote": "On the left, under Settings, select Viva.\n2. Under Data management, select Microsoft 365 Organizational Data Service.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
+      "n": 72,
       "where": "Scope: Where to find it",
       "type": "admin-path",
-      "claim": "The Glint consumption page also gives Setup > Migration and imports > Organizational data in Microsoft 365.",
+      "claim": "The Glint consumption page gives Setup > Migration and imports > Organizational data in Microsoft 365.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-consumption",
-      "quote": "This toggle must be Yes for Viva Glint to appear as an optional end point for your connection in the Microsoft Admin Center at Setup > Migration and imports > Organizational data in Microsoft 365.",
+      "quote": "in the Microsoft Admin Center at Setup > Migration and imports > Organizational data in Microsoft 365.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
+      "n": 73,
       "where": "Scope: Clouds and platforms; Open questions",
       "type": "availability",
-      "claim": "The Glint consumption page says the integration is available to all customers, including GCC Moderate customers.",
+      "claim": "The Glint consumption page says the integration is available to all customers, including GCC Moderate environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-consumption",
       "quote": "The Viva Glint integration with Microsoft 365 Organizational Data Service is available to all customers, including customers with multiple Viva Glint instances, customers in GCC Moderate (GCC-M) environments",
@@ -751,21 +828,21 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 74,
       "where": "Scope: Limits; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Custom attributes import into Glint only when a corresponding Glint attribute already exists.",
+      "claim": "A custom Organizational data attribute imports only when the corresponding Glint attribute already exists.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
-      "quote": "When shared with Viva Glint, custom Organizational data attributes are imported only if a corresponding Viva Glint attribute already exists.",
+      "quote": "custom Organizational data attributes are imported only if a corresponding Viva Glint attribute already exists.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
+      "n": 75,
       "where": "Scope: Limits; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Custom attribute names must exactly match Glint attribute names, including casing.",
+      "claim": "Custom attribute names must match exactly, including casing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
       "quote": "The custom Organizational data attribute name must exactly match the Viva Glint attribute name, including letter casing.",
@@ -773,7 +850,7 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 76,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Unmatched custom attributes are ignored.",
@@ -784,10 +861,10 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 77,
       "where": "controls[0].ui; Governance controls",
       "type": "admin-path",
-      "claim": "The import switch is at Viva Glint > Configuration > Service Configuration > General Settings > Technical configuration > Organizational data imports.",
+      "claim": "The Glint switch is at Configuration > Service Configuration > General Settings > Technical configuration > Organizational data imports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
       "quote": "Select the Configuration symbol on your Viva Glint admin dashboard and then General Settings in the Service Configuration section.\nTechnical Configuration\nOrganizational data imports",
@@ -795,7 +872,18 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 78,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "No API for the Viva Glint Organizational data imports switch is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint \"Organizational data imports\" API PowerShell enable disable. Read modis-data-consumption and manage-general-settings; results document the UI toggle, not an API to change it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
       "where": "controls[0].note; Governance guidance: Before rollout",
       "type": "default",
       "claim": "Completing onboarding automatically sets Organizational data imports to Yes.",
@@ -806,10 +894,10 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 80,
       "where": "controls[0].note",
       "type": "behaviour",
-      "claim": "When Organizational data imports is disabled, uploads return ORG_UPLOAD_SWITCHED_OFF.",
+      "claim": "Disabled imports stop Glint ingestion and uploads return ORG_UPLOAD_SWITCHED_OFF.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-consumption",
       "quote": "When imports are disabled, Viva Glint stops importing employee data from Microsoft 365 Organizational Data Service, and uploads return the ORG_UPLOAD_SWITCHED_OFF advisory.",
@@ -817,32 +905,21 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "controls[1].ui; Governance controls",
+      "n": 81,
+      "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "Roles can be assigned at Microsoft Entra admin center > Identity > Roles & admins > role > Add assignments.",
+      "claim": "Tenant-role assignment is at Microsoft Entra admin center > Identity > Roles & admins > role > Add assignments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "Browse to Identity > Roles & admins.\nSelect a role name to open the role.\nSelect Add assignments and then select the users, groups, or agent identities you want to assign to this role.",
+      "quote": "Browse to Identity > Roles & admins.\n3. Select a role name to open the role.\n4. Select Add assignments",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
-      "where": "controls[1].note",
-      "type": "role",
-      "claim": "The documented portal role-assignment procedure requires at least Privileged Role Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "Sign in to the Microsoft Entra admin center as at least a Privileged Role Administrator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
+      "n": 82,
       "where": "controls[1].api; Governance controls",
       "type": "command",
-      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns a directory role through Microsoft Graph.",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns a directory role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
       "quote": "Use the Create unifiedRoleAssignment API to assign the role.\nPOST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments",
@@ -850,10 +927,21 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 83,
+      "where": "controls[1].note",
+      "type": "role",
+      "claim": "The tenant-role portal procedure requires at least Privileged Role Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Sign in to the Microsoft Entra admin center as at least a Privileged Role Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
       "where": "controls[1].note",
       "type": "command",
-      "claim": "The role-assignment request body uses roleDefinitionId and principalId to select the role and recipient.",
+      "claim": "The Graph assignment request uses roleDefinitionId and principalId to select the role and recipient.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
       "quote": "\"principalId\": \"<Object ID of user or group>\",\n\"roleDefinitionId\": \"<ID of role definition>\",\n\"directoryScopeId\": \"/\"",
@@ -861,131 +949,120 @@
       "fix": null
     },
     {
-      "n": 77,
+      "n": 85,
       "where": "controls[2].ui; Governance controls",
       "type": "admin-path",
-      "claim": "The printed CSV attribute-access route reaches Choose attribute access after selecting Viva Glint.",
+      "claim": "The printed CSV route leads from the service's Data connections through selecting Viva Glint to Choose attribute access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
       "quote": "6. Prepare your data.\n7. File upload, import method, and data staging\n8. Map reserved attributes to your imported data\n9. Choose attribute access",
       "severity": "minor",
-      "fix": "Use the full route: Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Data connections > + New import > CSV import > Choose apps & services > Viva Glint > Prepare your data > File upload, import method, and data staging > Map reserved attributes to your imported data > Choose attribute access. Keep the docs URL; the already-cited get-started page supports its starting route."
-    },
-    {
-      "n": 78,
-      "where": "controls[2].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Attribute access is configured separately for reserved and custom attributes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
-      "quote": "Attribute access is configured separately for reserved attributes and custom attributes. For each attribute, select the applications and services that should receive the attribute data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "controls[2].note; Governance guidance: Before rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "App-specific and custom attributes have distribution controls, while public global attributes are automatically available to Profile and downstream apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/applications",
-      "quote": "For supported destinations such as Insights and Viva Glint, you can choose which custom and application-specific attributes are distributed to each app.\nThese public organizational attributes are automatically available to Microsoft 365 Profile and the apps built on top of it",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "controls[3].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The printed CSV staging route reaches Data staging under File upload, import method, and data staging.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
-      "quote": "6. Prepare your data.\n7. File upload, import method, and data staging\nWhen the data staging option is turned on",
-      "severity": "minor",
-      "fix": "Use the full route: Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Data connections > + New import > CSV import > Choose apps & services > Viva Glint > Prepare your data > File upload, import method, and data staging > Data staging. Keep the docs URL; the already-cited get-started page supports its starting route."
-    },
-    {
-      "n": 81,
-      "where": "controls[3].note; Risk assessment: Autonomy & actions; Governance guidance; rationale: risk",
-      "type": "behaviour",
-      "claim": "When staging is enabled, uploaded data waits for explicit Organizational Data Source Administrator approval before reaching Glint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
-      "quote": "When the data staging option is turned on, the uploaded file doesn't flow to Viva Glint until an Organizational Data Source Administrator explicitly approves it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "controls[3].note",
-      "type": "availability",
-      "claim": "The Glint guide says staging is available for all connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
-      "quote": "Data staging is available for all connectors, so administrators can review the actual data before it flows to downstream applications and services.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "No API for changing Glint's Organizational data imports switch was found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint Organizational data imports enable disable setting API PowerShell ORG_UPLOAD_SWITCHED_OFF; site:learn.microsoft.com/graph \"Viva Glint\" \"imports\". Read modis-data-consumption and manage-general-settings; results document the UI, not a switch API.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
-      "where": "controls[2].api; Governance controls",
-      "type": "absence",
-      "claim": "No API for configuring connection-specific Glint attribute access was found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Organizational Data Service\" \"attribute access\" API configuration; Microsoft 365 Organizational Data Service attribute access configuration API Microsoft Graph beta. Read modis-data-import, applications, API-call and API-changes pages/excerpts; only UI configuration found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "controls[3].api; Governance controls",
-      "type": "absence",
-      "claim": "No API for configuring import staging was found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Organizational Data Service\" \"data staging\" API enable approve; Microsoft 365 Organizational Data Service data staging enable approve API PowerShell default. Read modis-data-import, import-org-data-api-call and review-quality-imported-data; no staging-setting API found.",
-      "severity": null,
-      "fix": null
+      "fix": "Expand the documented Glint-example route to 'Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Data connections > + New import > CSV import > Choose apps & services > Viva Glint > Prepare your data > File upload, import method, and data staging > Map reserved attributes to your imported data > Choose attribute access'. Retain the docs URL and the cited get-started page for the starting route. Add to the note: 'The CSV service guide uses Start CSV import > Update current data before app selection.' Cite https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-orgdata for that alternate documented sequence."
     },
     {
       "n": 86,
-      "where": "Governance controls",
+      "where": "controls[2].api; Governance controls",
       "type": "absence",
-      "claim": "Learn does not state that the connector data-staging option is on by default.",
+      "claim": "No API to configure the connection's attribute access is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Organizational Data Service data staging enable approve API PowerShell default. Read modis-data-import, import-orgdata and review-quality-imported-data. They describe selecting Turn on data staging, not an on-by-default connector option.",
+      "quote": "Searched: Microsoft 365 Organizational Data Service attribute access configuration API Microsoft Graph; \"Organizational Data Service\" \"attribute access\" \"API\" \"configure\". Read applications, import-org-data-api-call and API-changes excerpt; no configuration API found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 87,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Data connections shows file validation and import status for a selected connection.",
+      "where": "controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "Attribute access is configured for each connection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
-      "quote": "The Data connections page displays the files processed through the selected connection and the status of each validation and import operation.",
+      "quote": "Viva Glint imports only the Organizational data attributes that are shared with Viva Glint through the attribute access configuration for this connection.",
       "severity": null,
       "fix": null
     },
     {
       "n": 88,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Attribute access is configured separately for reserved and custom attributes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
+      "quote": "Attribute access is configured separately for reserved attributes and custom attributes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Attribute access is per application and attribute, so choosing access for Glint does not change other applications' choices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
+      "quote": "Attribute access is configured separately for each application and service.\nFor each attribute, select the applications and services that should receive the attribute data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "controls[2].note; Governance guidance: Before rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Per-app choices govern application-specific and custom attributes, while public global attributes are automatically available to Profile and downstream applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/applications",
+      "quote": "Microsoft 365 global attributes are handled differently. These public organizational attributes are automatically available to Microsoft 365 Profile and the apps built on top of it",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "controls[3].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The printed CSV route reaches the staging option under File upload, import method, and data staging.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
+      "quote": "6. Prepare your data.\n7. File upload, import method, and data staging\nWhen the data staging option is turned on",
+      "severity": "minor",
+      "fix": "Expand the documented Glint-example route to 'Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Data connections > + New import > CSV import > Choose apps & services > Viva Glint > Prepare your data > File upload, import method, and data staging > Data staging'. Retain the docs URL and the cited get-started page for the starting route. Add to the note: 'The CSV service guide uses Start CSV import > Update current data before app selection and places Turn on data staging on Set up CSV import settings.' Cite https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-orgdata for that alternate documented sequence."
+    },
+    {
+      "n": 92,
+      "where": "controls[3].api; Governance controls",
+      "type": "absence",
+      "claim": "No API for configuring or approving this data staging is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Organizational Data Service data staging API approve default; \"Organizational Data Service\" \"staging\" \"API\" \"approve\". Read modis-data-import, import-org-data-api-call and review-quality-imported-data; no staging-control API found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Learn does not state that data staging is on by default.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Organizational Data Service data staging API approve default. Read modis-data-import, import-orgdata and review-quality-imported-data; these describe choosing Turn on data staging, not an on-by-default setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Data connections shows validation and import status for files in a selected connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
+      "quote": "From Data connections, select the connection to view validation and import activity.\nThe Data connections page displays the files processed through the selected connection and the status of each validation and import operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 95,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The validation page provides an ingestion summary and advisory details.",
+      "claim": "Import validation provides an ingestion summary and advisory details.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
       "quote": "Each data import is assigned a unique ingestion ID, and the validation page provides an ingestion summary and advisory details.",
@@ -993,30 +1070,19 @@
       "fix": null
     },
     {
-      "n": 89,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Attribute access is per application and service, so Glint-specific choices do not set other applications' choices.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/modis-data-import",
-      "quote": "Attribute access is configured separately for each application and service. Review the attributes being shared with each destination before completing the connection configuration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 90,
-      "where": "front matter: defaultState; summary; Why it matters",
-      "type": "default",
-      "claim": "The import capability requires administrator configuration and selection of destination apps, matching admin-opt-in rather than automatic employee-data import.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
-      "quote": "Before you can configure and manage Microsoft 365 Organizational Data Service, ensure the appropriate administrative roles have been assigned.\nChoose destination apps: Select the Microsoft 365 and Viva apps that will receive your organizational data.",
-      "severity": null,
-      "fix": null
+      "n": 96,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist tells readers to check validation and import status, but this monitoring control has no controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Review validation and import status on Data connections after each file, including the ingestion summary and advisories. | The table contains only the Glint switch, role assignment, attribute access and data staging.",
+      "severity": "minor",
+      "fix": "The After rollout bullet 'Review validation and import status on Data connections after each file, including the ingestion summary and advisories' names a monitoring control that has no row in the controls table. Remove that checklist bullet to resolve the mismatch without adding a control row."
     }
   ],
   "precheck": {
-    "at": "2026-12-14T15:56:12.951Z",
+    "at": "2026-12-19T09:12:32.659Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -1181,6 +1247,12 @@
     },
     {
       "date": "2026-11-26",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"
