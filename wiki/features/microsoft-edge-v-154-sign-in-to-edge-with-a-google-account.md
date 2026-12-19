@@ -80,15 +80,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 52 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 46
+  claims: 52
+  confirmed: 51
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -184,10 +186,10 @@ cost: Low. The known cost is admin time to decide on and deploy one browser poli
 impact: Medium. The Google sign-in option appears in the profile menu and sign-in screen for Edge users on Windows and macOS, but only users who choose it change how they use the browser.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure; Why it matters / behaviour: A user signed in with a Google account has a browser identity outside the tenant. | Found: Searched: Microsoft Edge Google account tenant; Microsoft Edge Google account sign in sync data stored privacy tenant licensing price. Read policy, privacy Sign in and Identity, and Edge for Business; none establishes the Google browser identity's relationship to the tenant. | Fix: Replace 'A user signed in with a Google account has a browser identity outside the tenant' with 'Google account sign-in is a non-Microsoft account sign-in option', as documented at https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled. Keep treating it as unmanaged explicitly as advice rather than a documented tenant-boundary mechanism.
+- [unsupported, major] Risk assessment: Data exposure; Why it matters / behaviour: A user signed in with a Google account has a browser identity outside the tenant. | Found: Searched: Microsoft Edge Google account tenant identity outside organization; Microsoft Edge Google account sign in sync data stored tenant licensing price. Read policy, privacy identity and Sync, and Edge for Business; none establishes this Google browser identity's tenant boundary. | Fix: Replace 'A user signed in with a Google account has a browser identity outside the tenant' with 'Google account sign-in is a non-Microsoft account sign-in option', as documented at https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled. Keep treating it as unmanaged explicitly as advice, not a documented tenant-boundary mechanism.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope: Accounts; Open questions: Apple announcement / applicability: The policy names Apple as well as Google accounts, while this roadmap item names Google. | Found: This policy controls whether users can sign in to Microsoft Edge using non-Microsoft accounts, such as Google or Apple accounts. | Fix: Remove the Open questions bullet beginning 'The policy page already names Apple accounts'. The cited Stable archive already announces Apple sign-in under version 157.0.4341.42, November 05, 2026, and names NonMicrosoftAccountSignInEnabled as its control: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled
+- [supported, minor] What's changing; Scope: Accounts; Open questions: Apple announcement / applicability: The policy names Apple as well as Google accounts, while this roadmap item names Google. | Found: This policy controls whether users can sign in to Microsoft Edge using non-Microsoft accounts, such as Google or Apple accounts. | Fix: Remove the Open questions bullet beginning 'The policy page already names Apple accounts'. The cited archive already announces Apple sign-in in Stable 157.0.4341.42, November 05, 2026, and explicitly names NonMicrosoftAccountSignInEnabled as its control: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/nonmicrosoftaccountsigninenabled
 -->

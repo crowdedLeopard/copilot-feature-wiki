@@ -137,14 +137,16 @@ changes:
     note: "Corrected after the independent check: licensing now says that meeting the Managed Environments requirement does not change the licences needed to run premium apps and flows, and the embedded-credentials and maker-guidelines paths now end at their documented options."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 121 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 115 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-19"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 121
-  confirmed: 121
+  claims: 115
+  confirmed: 115
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -229,9 +231,10 @@ Two more surfaces have no row above. To see an environment's data policies, edit
 - Will per-environment exceptions to published group rules be supported? Microsoft says they are not currently supported.
 - Does the February 2027 block extend beyond opening apps to flows and agents? The licensing page describes apps.
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: licence report / admin-path: The Users requiring licenses in Managed Environments report is reached through Licensing > Power Apps > Summary > Download report. | Found: In the Summary tab, select Download report. The Download license information pane appears. From the Usage type list, select Users requiring licenses in Managed Environments. From the Lookback window list, select the desired month. | Fix: Extend the report route to 'Power Platform admin center > Licensing > Power Apps > Summary > Download report > Usage type > Users requiring licenses in Managed Environments > Lookback window > month > Download report', as documented at https://learn.microsoft.com/power-platform/admin/managed-environment-licensing. | Source: https://learn.microsoft.com/power-platform/admin/managed-environment-licensing
-- [supported, minor] Governance controls: environment routing / admin-path: Environment routing is reached through Manage > Environment groups > Environment Routing. | Found: Select the Environment Routing button in the command bar. Under the Environment group section, choose the group you want your new developer environments to be created in. | Fix: Extend the routing path to 'Power Platform admin center > Manage > Environment groups > Environment Routing > Environment group > group', followed by Save, as documented at https://learn.microsoft.com/power-platform/admin/environment-groups. | Source: https://learn.microsoft.com/power-platform/admin/environment-groups
+- [supported, minor] controls[3].ui / admin-path: Embedded-credential sharing is configured through Security > Threat detection > Sharing agent with embedded maker credentials > Environments or Environment groups > target > Set up > allow or block option > Save. | Found: On the navigation pane, select Security, and then select Threat detection. 3. Select Sharing agent with embedded maker credentials. A panel opens. | Fix: Keep the cited Security route. Add: 'Microsoft also documents an environment route through Power Platform admin center > Manage > Environments > environment > Settings > Features > Sharing agents with embedded maker credentials, using the labels All sharing allowed and Safe sharing enforced.' Cite https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials; that page uses different labels from the cited preview page. | Source: https://learn.microsoft.com/power-platform/admin/security/control-sharing-agents-with-embedded-maker-credentials
+- [supported, minor] Governance controls: licence report / admin-path: The Users requiring licenses in Managed Environments report is accessed through Licensing > Power Apps > Summary > Download report. | Found: From the Usage type list, select Users requiring licenses in Managed Environments. 6. From the Lookback window list, select the desired month. 7. Select Download report. | Fix: Extend the report route to 'Power Platform admin center > Licensing > Power Apps > Summary > Download report > Usage type > Users requiring licenses in Managed Environments > Lookback window > month > Download report', as documented at https://learn.microsoft.com/power-platform/admin/managed-environment-licensing. | Source: https://learn.microsoft.com/power-platform/admin/managed-environment-licensing
+- [supported, minor] Governance controls: environment routing / admin-path: Environment routing is reached through Manage > Environment groups > Environment Routing. | Found: Select the Environment Routing button in the command bar. 4. Under the Environment group section, choose the group you want your new developer environments to be created in. 5. Select Save. | Fix: Extend the routing path to 'Power Platform admin center > Manage > Environment groups > Environment Routing > Environment group > group', followed by Save, as documented at https://learn.microsoft.com/power-platform/admin/environment-groups. | Source: https://learn.microsoft.com/power-platform/admin/environment-groups
 -->

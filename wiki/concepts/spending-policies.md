@@ -148,14 +148,16 @@ changes:
     note: "Corrected after the independent check: the default-policy and Graph create rows now name the request-body properties that set scope, limits and services."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 123 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 127 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-19"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 123
-  confirmed: 123
+  claims: 127
+  confirmed: 127
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -248,9 +250,9 @@ Microsoft's setup page is inconsistent about License Administrator: it also list
 - When is excess per-user usage billed, given Microsoft's "sole discretion" wording?
 - How soon does a limit change take effect for identity-based policies?
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: Identity-policy creation starts at Copilot > Cost Management > Configuration > + Add spending policy > Identity. | Found: Create and name the policy and then choose Identity as the scope. | Fix: The printed route is correct but stops early. Extend it to 'Copilot > Cost Management > Configuration > + Add spending policy > Identity > Select agents and services > Set limits and alerts > Select a billing method > Review and add the policy > Create spending policy', following the cited workflow. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
-- [supported, minor] controls[4].ui / admin-path: Resource-policy creation starts at Copilot > Cost Management > Configuration > Add spending policy > Resources. | Found: Select Configuration, and then select Add spending policy. Enter a name for the policy, then select Resources as its scope. | Fix: Keep the correct route and clarify its early ending in controls[4].note: 'After Resources, choose Specific resources, Specific environments or All environments, then set the monthly policy limit and optional per-agent limit, alerts and billing method before creating the policy.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs
+- [supported, minor] controls[1].ui; Governance controls: identity-policy row / admin-path: Identity-policy creation starts at Copilot > Cost Management > Configuration > + Add spending policy > Identity. | Found: Select the Configuration tab and then select + Add spending policy. ... Create and name the policy and then choose Identity as the scope. | Fix: Keep the printed route, but append this sentence to controls[1].note: 'After Identity, select the users or groups, agents and services, limits and alerts, and billing method; review the policy and select Create spending policy.' The cited workflow documents these remaining stages. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [supported, minor] controls[4].ui; Governance controls: resource-policy row / admin-path: Resource-policy creation starts at Copilot > Cost Management > Configuration > Add spending policy > Resources. | Found: Select Configuration, and then select Add spending policy. ... Enter a name for the policy, then select Resources as its scope. | Fix: Keep the printed route, but append this sentence to controls[4].note: 'After Resources, choose Specific resources, Specific environments or All environments, review the resources, set the policy limit and optional per-agent limit, alerts and billing method, then create the policy.' These are the remaining stages in the cited Add Resource-based spending policy procedure. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs
 -->

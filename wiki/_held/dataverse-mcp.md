@@ -119,17 +119,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 92 statements confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 91 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified"
-  date: "2026-12-11"
+  status: "held"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 92
+  claims: 91
+  confirmed: 90
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "3e29c990591921fa8a8f382b8ebdd1b5"
 ---
 
@@ -204,3 +206,11 @@ The server's tool list says `search_data` uses usage-based Copilot Credit billin
 - Which licensing exemptions, if any, apply to Dataverse MCP usage?
 - Does Dataverse auditing or Microsoft Purview record which MCP client made a change through the server?
 - Is there an API or CLI equivalent for the environment switch and the preview switch?
+
+<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[2].ui / admin-path: A custom client is added through the environment Features page's Dataverse Model Context Protocol > Advanced Settings > new client entry > Is Enabled. | Found: Select Advanced Settings to open the allowed clients list in this environment. In the Allowed MCP Clients list, select New. Set Is Enabled to Yes. | Fix: Replace the nonexistent 'new client entry' navigation label with the documented creation command: set controls[2].ui.path to 'Manage > Environments > environment > Settings > Product > Features > Dataverse Model Context Protocol > Advanced Settings > Allowed MCP Clients > New > Is Enabled'. Apply the same correction to its rendered table row. Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-other-clients#add-the-custom-app-to-the-allowed-clients-list. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-other-clients
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; What it is > How it works; What to check / admin-path: The environment switch is at Power Platform admin center > Manage > Environments > environment > Settings > Product > Features > Dataverse Model Context Protocol > Allow MCP clients to interact with Dataverse MCP server. | Found: Under Settings, select Product > Features. Scroll down to locate Dataverse Model Context Protocol and make sure Allow MCP clients to interact with Dataverse MCP server is turned on. | Fix: Keep the cited configuration-page path, but add to controls[0].note: "The non-Microsoft client setup guide labels this setting 'Allow MCP clients to interact with Dataverse MCP server (GA version)' (https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-other-clients#add-the-custom-app-to-the-allowed-clients-list)." Both Microsoft pages were read and use these different labels. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable
+-->

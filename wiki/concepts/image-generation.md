@@ -4,8 +4,8 @@ title: "AI image generation in Microsoft 365: who can create pictures with Copil
 slug: "image-generation"
 summary: "Copilot and Designer create or edit images from a text prompt in Copilot Chat, Word, PowerPoint and agents. Administrators decide whether users may generate images, whether AI content carries watermarks, and whether Edge can generate themes."
 created: "2026-12-04"
-updated: "2026-12-04"
-version: 2
+updated: "2026-12-19"
+version: 3
 tags: ["image-generation","m365-copilot","copilot-chat","cloud-policy","watermarking","admin-controls","model-selector","powerpoint","edge-for-business"]
 covers: []
 sources:
@@ -95,7 +95,7 @@ controls:
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/aigenthemesenabled"
     note: "Enabled or not configured allows AI themes. Windows and macOS from version 122."
 confidence: "medium"
-dependents: 8
+dependents: 10
 changes:
   - date: "2026-12-04"
     note: "New concept page on AI image generation: the Copilot and Designer image controls, watermarks and the Edge AI theme policy."
@@ -109,18 +109,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-19"
+    note: "Corrected: removed the open question on image-generation audit events, since Microsoft documents CopilotInteraction audit records with Designer among supported apps, and removed the checklist item on user image watermarks, which has no control row."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-19"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 76
-  confirmed: 74
+  confirmed: 76
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "baaab1cac2f71e0b872148e7891764d7"
+  contradicted: 0
+  attempts: 0
+  hash: "44d9eeefe74494dfe38aba2a998d2046"
 ---
 
 ## What it is
@@ -189,19 +193,14 @@ For users without a Microsoft 365 Copilot licence, Microsoft applies fair use li
 - Review Cloud Policy configurations for "Control access to Designer Image Generation", remembering that Enabled blocks image generation.
 - Decide whether to enable "Include a watermark when content from Microsoft 365 is generated or altered by AI" for video and audio.
 - Check whether AIGenThemesEnabled is set for Edge work profiles.
-- Tell users that image watermarks are their own setting in My Account, if your policy expects them.
 
 ## Open questions
 
 - Does the Copilot image generation setting in the Microsoft 365 admin center write the same value as the Cloud Policy "Control access to Designer Image Generation" setting, or are they separate switches?
 - Can an administrator restrict which image models (such as FLUX) users choose in Copilot in PowerPoint?
-- Which audit events, if any, record a user generating an image?
 
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: Image-generation audit events / absence: Which audit events, if any, record a user generating an image remains undocumented. | Found: The system automatically generates audit logs when a user interacts with Copilot, Cowork, or an AI application. For user interactions with Copilot or Cowork, this property contains *CopilotInteraction*. Designer | Copilot in Microsoft Designer. | Fix: Remove the final Open questions bullet, "Which audit events, if any, record a user generating an image?" Microsoft documents the applicable CopilotInteraction event class and explicitly includes Designer among AppHost scenarios at https://learn.microsoft.com/purview/audit-copilot. This does not establish an image-generation-specific event or success field. | Source: https://learn.microsoft.com/purview/audit-copilot
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risks and limits: Image watermarks; Governance controls: User-side control / admin-path: Users turn on visible image watermarks at My Account > Data and Privacy > Data options > Watermarks for AI-generated content. | Found: your users will be able to turn on watermarks for images by going to **My Account** > **Data and Privacy** > **Data options** > **Watermarks for AI-generated content** | Fix: Retain the cited path and add: "Microsoft's July 1, 2026 Copilot release notes instead describe Settings & Privacy > Privacy > Data options at My Account." Cite https://learn.microsoft.com/copilot/improve/release-notes#july-01,-2026; its alternative path was independently read in this run. | Source: https://learn.microsoft.com/copilot/manage/watermarks
-- [contradicted, minor] What to check: Final bullet / consistency: Every control the What to check checklist asks readers to review has a controls-table row. | Found: Checklist: "Tell users that image watermarks are their own setting in My Account, if your policy expects them." The table has generation, video/audio watermark and Edge theme controls, but no user-side image-watermark row. | Fix: Remove the final What to check bullet beginning "Tell users that image watermarks"; retain the existing explanation and path in Governance controls: User-side control. Do not add a control row.
+- [supported, minor] Governance controls: User-side control / admin-path: Users enable image watermarks at My Account > Data and Privacy > Data options > Watermarks for AI-generated content. | Found: your users will be able to turn on watermarks for images by going to My Account > Data and Privacy > Data options > Watermarks for AI-generated content at https://myaccount.microsoft.com. | Fix: After the user-side path sentence, add: "Microsoft's July 1, 2026 release notes instead give Settings & Privacy > Privacy > Data options at https://myaccount.microsoft.com." The differing passage is at https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026. | Source: https://learn.microsoft.com/copilot/manage/watermarks
 -->

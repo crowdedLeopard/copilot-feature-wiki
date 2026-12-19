@@ -4,8 +4,8 @@ title: "Targeted release: who gets Microsoft 365 service updates early, and what
 slug: "targeted-release"
 summary: "Targeted release is the Microsoft 365 release option that gives selected users or a whole organisation service updates before broad rollout. Microsoft is retiring it in January 2027 in favour of Frontier, Standard release and Deferred release."
 created: "2026-12-11"
-updated: "2026-12-11"
-version: 1
+updated: "2026-12-19"
+version: 2
 tags: ["targeted-release","m365-admin-center","admin-controls","adoption","teams","sharepoint","onedrive","outlook"]
 covers: []
 sources:
@@ -15,11 +15,14 @@ sources:
   - title: "Plan for the retirement of Targeted release in Microsoft 365"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement"
     kind: "learn"
-  - title: "Configure new Standard and Deferred release options for Microsoft 365"
+  - title: "Configure Standard and Deferred release options for Microsoft 365"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options"
     kind: "learn"
   - title: "Frequently asked questions about modern release options for Microsoft 365"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-faq"
+    kind: "learn"
+  - title: "Get started with the Microsoft Frontier Program"
+    url: "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier"
     kind: "learn"
 related: ["frontier-program","thumbnail-view-for-pdfs-is-available-in-onedrive-and-sharepoint-on-the-web","m365-updates-to-the-m365-app","microsoft-teams-context-preservation-in-teams"]
 controls:
@@ -51,20 +54,20 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Settings > View all > Copilot Release Preferences: General Availability"
-      docs: "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options"
+      path: "Copilot > Settings > View all > Copilot Release preferences: General availability"
+      docs: "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement"
     api: null
     note: "Retired for commercial clouds when the unified release preferences experience becomes available."
   - governs: "Which users receive pre-release features through Frontier"
     scope: "user"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Settings > View all > Copilot Frontier"
+      path: "Copilot > Settings > View all > Copilot Frontier > Turn on Frontier"
       docs: "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement"
     api: null
-    note: "Explained on the Frontier program concept page. Not currently available in government clouds."
+    note: "Assign to All users or Specific users and groups. Explained on the Frontier program concept page. Not currently available in government clouds."
 confidence: "high"
-dependents: 4
+dependents: 6
 changes:
   - date: "2026-12-11"
     note: "New concept page: how Targeted release works, its retirement in January 2027 and the Standard release, Deferred release and Frontier settings that replace it."
@@ -72,18 +75,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 68 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 76 statements contradicted, 2 unconfirmed; taken offline until corrected"
+  - date: "2026-12-19"
+    note: "Corrected: the Copilot fallback path for general availability preferences now links the retirement page that gives it; reworded the pilot and Message center statements to match Microsoft's text; completed the Frontier path and added the Frontier source."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-19"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 73
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "7c28dbd1ed9173f87f30c04a196d414d"
+  claims: 75
+  confirmed: 75
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "33d7e8f89f22444300fe7e03f302f1c7"
 ---
 
 ## What it is
@@ -110,7 +117,7 @@ On Microsoft's schedule, in November 2026 administrators in commercial clouds ca
 
 ## Why it matters
 
-Targeted release is how most organisations have piloted Microsoft 365 service changes. Microsoft's guidance is to keep most users in Standard release and assign IT pros and power users to Targeted release, and to opt the help desk in, so that they can test, write user guidance and prepare support before worldwide release. Briefings such as [PDF thumbnails in OneDrive and SharePoint](/features/thumbnail-view-for-pdfs-is-available-in-onedrive-and-sharepoint-on-the-web/) point to it where a change has no switch of its own.
+Targeted release lets organisations pilot Microsoft 365 service changes. Microsoft's guidance is to keep most users in Standard release and assign IT pros and power users to Targeted release, and to opt the help desk in, so that they can test, write user guidance and prepare support before worldwide release. Briefings such as [PDF thumbnails in OneDrive and SharePoint](/features/thumbnail-view-for-pdfs-is-available-in-onedrive-and-sharepoint-on-the-web/) point to it where a change has no switch of its own.
 
 In commercial tenants that pilot group is now fixed and stops working in January 2027. Microsoft won't automatically change release preference settings, and users enrolled in Targeted release default to Standard release if no other preference is configured. Expect the pilot group to lose its head start unless the tenant is rebuilt in the new model: Microsoft recommends Deferred release for the organisation, with validation, support or pilot users assigned to Standard release.
 
@@ -138,15 +145,15 @@ Microsoft's release options pages publish no licence requirement, price or meter
 <tr><td data-label="Control"><strong>Organisation's release option: Standard release, Targeted release for everyone or Targeted release for selected users</strong><br><small>Tenant</small><br><small class="controls__note">Changes closed for commercial clouds in November 2026; government clouds can change until retirement in January 2027. Office Apps Admin, Security Admin or AI Admin.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org settings › Organization profile › Release preferences › Targeted release for everyone <a href="https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users receive Targeted release updates early</strong><br><small>User</small><br><small class="controls__note">Upload users adds users in bulk. Same November 2026 freeze for commercial clouds.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org settings › Organization profile › Release preferences › Targeted release for selected users › Select users <a href="https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>General availability timing: Standard release or Deferred release, with user and security group exceptions</strong><br><small>Tenant</small><br><small class="controls__note">Unified release preferences experience, rolling out from mid-November 2026. Up to 10,000 exceptions. Deferred release not currently available in government clouds.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org settings › Organization profile › Release preferences › Deferred release <a href="https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>General availability timing where the unified release preferences experience has not yet arrived</strong><br><small>Tenant</small><br><small class="controls__note">Retired for commercial clouds when the unified release preferences experience becomes available.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › Copilot Release Preferences: General Availability <a href="https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users receive pre-release features through Frontier</strong><br><small>User</small><br><small class="controls__note">Explained on the Frontier program concept page. Not currently available in government clouds.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › Copilot Frontier <a href="https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>General availability timing where the unified release preferences experience has not yet arrived</strong><br><small>Tenant</small><br><small class="controls__note">Retired for commercial clouds when the unified release preferences experience becomes available.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › Copilot Release preferences: General availability <a href="https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users receive pre-release features through Frontier</strong><br><small>User</small><br><small class="controls__note">Assign to All users or Specific users and groups. Explained on the Frontier program concept page. Not currently available in government clouds.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › Copilot Frontier › Turn on Frontier <a href="https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 - **Roles.** Office Apps Admin, Security Admin or AI Admin can configure Targeted, Standard and Deferred release. Microsoft recommends roles with the fewest permissions and limiting Global Administrator to emergencies.
 - **No automation.** Microsoft Learn documents no PowerShell, Microsoft Graph or other API for Microsoft 365 release preferences at the time of writing (December 2026).
 - **Timing, not switches.** Release preferences decide when a feature arrives, not whether it is on. Microsoft says Deferred release works alongside existing admin controls and feature-level settings, and individual features cannot be deferred.
-- **Watching it.** Message center tags each post with its release (Targeted release, Standard, Deferred or Frontier), and deferred-eligible features carry the Major update and Deferred feature tags.
+- **Watching it.** Message center tags features that are part of Targeted release, Standard, Deferred and Frontier releases accordingly, and deferred-eligible features carry the Major update and Deferred feature tags.
 
 ## What to check
 
@@ -162,14 +169,3 @@ Microsoft's release options pages publish no licence requirement, price or meter
 - Will Microsoft publish a Graph or PowerShell interface for release preferences?
 - When will Deferred release and Frontier reach GCC, GCC High and DoD, which keep only Standard release after retirement?
 - Will the existing Targeted release user list stay visible in the admin centre after January 2027?
-
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: opening sentence / behaviour: Targeted release is how most organisations have piloted Microsoft 365 service changes. | Found: Searched: "Targeted release" "most organizations". Read release-options-in-office-365, targeted-release-retirement, configure-release-options and release-options-faq; they recommend pilots but give no adoption evidence for most organisations. | Fix: Replace the opening sentence with 'Targeted release lets organisations pilot Microsoft 365 service changes.'
-- [contradicted, blocker] controls[3].ui; Governance controls: fourth table row; What to check: Copilot fallback / admin-path: The configure-release-options docs link documents the fallback Microsoft 365 admin center path Copilot > Settings > View all > Copilot Release Preferences: General Availability. | Found: go to Settings > Org settings. ... Under the Organization profile tab, select Release preferences. ... From the Release preferences panel, choose either Standard release or Deferred release. | Fix: Change controls[3].ui.docs and the fourth rendered Learn link to https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement, whose Recommended actions section still gives 'Copilot > Settings > View all > Copilot Release preferences: General availability'. Keep the existing qualification that this fallback applies only before the unified experience arrives; the current configure-release-options page documents only the unified route. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options
-- [unsupported, major] Governance controls: Watching it / behaviour: Message center tags each post with its release audience. | Found: Searched: "Message center" "each post" "release". Read targeted-release-retirement, configure-release-options and release-options-faq; they describe tags for features in release audiences, not a release-audience tag on every post. | Fix: Replace 'Message center tags each post with its release (Targeted release, Standard, Deferred or Frontier)' with 'Message center tags features that are part of Targeted release, Standard, Deferred and Frontier releases accordingly', as stated at https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Frontier terms; controls[2].note: rollout date / licensing: Frontier has its own participation terms. | Found: As preview features, Frontier experiences may be modified, suspended, or discontinued, may not be covered by standard support commitments or service level agreements, and may be subject to additional Frontier-specific preview terms where applicable. | Fix: Add https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier to sources. This one missing source supports the Frontier terms statement and the mid-November 2026 unified-experience rollout date, and supplies the completed Frontier control path. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier
-- [supported, minor] controls[4].ui; Governance controls: fifth table row / admin-path: Frontier preferences are at Microsoft 365 admin center > Copilot > Settings > View all > Copilot Frontier. | Found: Review and configure Frontier preview preferences under Copilot > Settings > View all > Copilot Frontier. | Fix: Complete controls[4].ui.path and the matching rendered path as 'Copilot > Settings > View all > Copilot Frontier > Turn on Frontier'. The steps at https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier then offer 'All users' or 'Specific users and groups'; name these assignment choices in the existing row note. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement
--->

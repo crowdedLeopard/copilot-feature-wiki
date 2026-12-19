@@ -3,7 +3,7 @@
   "roadmapId": 560536,
   "title": "PowerPoint for Mac: start a Copilot presentation from PowerPoint Home",
   "status": "verified-with-gaps",
-  "date": "2026-12-13",
+  "date": "2026-12-19",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 63,
-    "confirmed": 63,
+    "claims": 60,
+    "confirmed": 60,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing accurately reports the Mac rollout notice and distinguishes its licensed-user wording from the overview's broader Basic-tier capabilities. The controls are supported; the Intune Graph row needs a minor clarification naming its request-body properties in the row note.",
+  "summary": "The briefing accurately reports the Mac rollout, default availability and existing controls, and preserves the uncertainty about Basic-tier eligibility. The Graph control row needs a minor clarification naming the request-body properties already explained in the prose.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing; Governance guidance",
       "type": "record",
-      "claim": "This change adds an option to create a Copilot presentation from PowerPoint Home in the File menu.",
+      "claim": "This change adds presentation creation with Copilot on PowerPoint Home in the File menu.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "You can now create a presentation with Copilot in PowerPoint straight from the PowerPoint Home in file menu.",
@@ -39,59 +39,136 @@
       "n": 2,
       "where": "What's changing",
       "type": "record",
-      "claim": "Users can start presentation creation without first opening a blank or existing presentation.",
+      "claim": "Users can begin drafting without first opening a blank or existing presentation.",
       "status": "supported",
       "source": "Message Center post MC1311973",
-      "quote": "This update reduces friction at the start of the workflow, helping users move from idea to first draft faster without needing to open a new file.",
+      "quote": "helping users move from idea to first draft faster without needing to open a new file.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "front matter: platforms; title; Scope",
+      "where": "What's changing",
       "type": "record",
-      "claim": "This roadmap item lists Mac as its platform.",
+      "claim": "The experience is available as soon as PowerPoint is opened.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Mac\"]",
+      "source": "Message Center post MC1311973",
+      "quote": "The experience is available immediately when PowerPoint is opened.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The products are PowerPoint and Microsoft Copilot (Microsoft 365).",
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The option is on by default for eligible users and appears without administrator intervention.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"PowerPoint\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "source": "Message Center post MC1311973",
+      "quote": "The feature is enabled by default for eligible users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "front matter: status; What's changing",
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The roadmap status is Rolling out.",
+      "claim": "Existing Microsoft 365 and Copilot policies are respected.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "source": "Message Center post MC1311973",
+      "quote": "Existing Microsoft 365 and Copilot policies are respected; no admin configuration changes are required.",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "Microsoft says no administrator configuration changes are required.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "source": "Message Center post MC1311973",
+      "quote": "no admin configuration changes are required.",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft says no action is required.",
+      "status": "supported",
+      "source": "Message Center post MC1311973",
+      "quote": "No action is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Scope: Users; rationale: impact",
+      "type": "record",
+      "claim": "The notice identifies PowerPoint for Mac users as affected.",
+      "status": "supported",
+      "source": "Message Center post MC1311973",
+      "quote": "Who is affected:\n\n  - Users on PowerPoint for Mac",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "licensing.notes; What's changing; Risk assessment; Cost and licensing; Scope",
+      "type": "record",
+      "claim": "The notice names users assigned a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "Message Center post MC1311973",
+      "quote": "Users who are assigned a Microsoft Copilot license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The notice's introduction says Windows although its title and affected-user list say Mac.",
+      "status": "supported",
+      "source": "Message Center post MC1311973",
+      "quote": "PowerPoint for Mac: Create a presentation with Copilot directly from PowerPoint Home\nWe’re improving how users get started with Copilot in PowerPoint for Windows\nUsers on PowerPoint for Mac",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn has no dedicated description of this Mac Home entry point.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PowerPoint Mac Home Copilot 560536; site:learn.microsoft.com/copilot PowerPoint Home Mac 560536. Read Copilot overview and searched current release notes for 560536, 560694 and PowerPoint Home; found the web entry, not a dedicated Mac entry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is May CY2026.",
@@ -102,112 +179,35 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on 2026-06-01T23:15:29.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-06-01T23:15:29\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice says the experience is available as soon as PowerPoint is opened.",
-      "status": "supported",
-      "source": "Message Center post MC1311973",
-      "quote": "The experience is available immediately when PowerPoint is opened.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "The option is enabled by default for eligible users without administrator action.",
-      "status": "supported",
-      "source": "Message Center post MC1311973",
-      "quote": "The feature is enabled by default for eligible users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "Existing Microsoft 365 and Copilot policies are respected.",
-      "status": "supported",
-      "source": "Message Center post MC1311973",
-      "quote": "Existing Microsoft 365 and Copilot policies are respected; no admin configuration changes are required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice says no administrator configuration changes are required.",
-      "status": "supported",
-      "source": "Message Center post MC1311973",
-      "quote": "Existing Microsoft 365 and Copilot policies are respected; no admin configuration changes are required.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 15,
-      "where": "summary; What's changing; Governance guidance",
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
-      "claim": "Microsoft requires no action and suggests informing users about the capability.",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
-      "source": "Message Center post MC1311973",
-      "quote": "No action is required.\nConsider informing users about this new Copilot capability.",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "front matter: licensing.notes; What's changing; Risk assessment; Cost and licensing; Scope",
+      "where": "front matter: platforms; What's changing; Scope: Platform",
       "type": "record",
-      "claim": "The notice identifies affected users as PowerPoint for Mac users assigned a Microsoft Copilot licence.",
+      "claim": "Mac is the only platform listed for this roadmap item.",
       "status": "supported",
-      "source": "Message Center post MC1311973",
-      "quote": "Who is affected:\n  - Users on PowerPoint for Mac\n  - Users who are assigned a Microsoft Copilot license",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Mac\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing; Open questions",
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The notice's introduction says Windows although its title and affected-user list say Mac.",
+      "claim": "The record gives no preview date.",
       "status": "supported",
-      "source": "Message Center post MC1311973",
-      "quote": "PowerPoint for Mac: Create a presentation with Copilot directly from PowerPoint Home\nWe’re improving how users get started with Copilot in PowerPoint for Windows\nUsers on PowerPoint for Mac",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
@@ -224,9 +224,9 @@
     },
     {
       "n": 19,
-      "where": "What's changing; Scope",
+      "where": "What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "MC1311973 says Worldwide General Availability rollout begins in late May 2026.",
+      "claim": "The notice says Worldwide General Availability rollout begins in late May 2026.",
       "status": "supported",
       "source": "Message Center post MC1311973",
       "quote": "General Availability (Worldwide): Rollout begins in late May 2026.",
@@ -237,7 +237,7 @@
       "n": 20,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1311973 sets no act-by date.",
+      "claim": "The supplied notice sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1311973",
       "quote": "Act by: none",
@@ -246,9 +246,9 @@
     },
     {
       "n": 21,
-      "where": "What's changing; Scope",
+      "where": "What's changing; Scope: Platform",
       "type": "record",
-      "claim": "Roadmap item 560694 describes the same PowerPoint Home feature for Desktop.",
+      "claim": "Roadmap item 560694 covers the Home presentation-creation entry point on Desktop.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"id\": 560694; \"description\": \"You can now create a presentation with Copilot in PowerPoint straight from the PowerPoint Home in file menu.\"; \"platforms\": [\"Desktop\"]",
@@ -268,9 +268,9 @@
     },
     {
       "n": 23,
-      "where": "What's changing; Cost and licensing; Scope",
+      "where": "What's changing; Scope: Platform",
       "type": "record",
-      "claim": "Roadmap item 560537 covers creating a Copilot presentation when opening the PowerPoint web app.",
+      "claim": "Roadmap item 560537 covers creating a presentation as the PowerPoint web app opens.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"id\": 560537; \"description\": \"You can now create a presentation with Copilot in PowerPoint just as you open the PowerPoint web app.\"; \"platforms\": [\"Web\"]",
@@ -290,34 +290,34 @@
     },
     {
       "n": 25,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn has no dedicated description of the Mac Home entry point.",
+      "where": "Why it matters; licensing.notes; Cost and licensing; rationale: risk",
+      "type": "behaviour",
+      "claim": "The Copilot overview already lists creating PowerPoint presentations from prompts or existing content.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"560536\"', '\"PowerPoint Home\" \"Mac\" \"Copilot\"', and '\"PowerPoint\" \"Home\" \"Mac\" \"presentation\" Copilot documentation'; read Copilot overview and searched release notes for 560536, 560694 and PowerPoint Home; found the Web entry, not a Mac-specific page.",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "PowerPoint: Create presentations from prompts or existing content, summarize presentations or edit presentations (add images, apply deck-wide formatting changes)",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The supplied notice names no new permission requirement.",
+      "where": "controls[1].governs; Why it matters; Risk assessment; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Turning off content-analyzing connected experiences makes Copilot unavailable in Excel, OneNote, Outlook, PowerPoint and Word on current Mac apps, rather than only this entry point.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: the complete supplied MC1311973 for a new permission requirement; its affected-user, impact and preparation sections specify Mac users, a Copilot licence, existing policies and no required action, with no new permission.",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps:\n- Excel\n- OneNote\n- Outlook\n- PowerPoint\n- Word",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
       "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The supplied notice names no new sign-in requirement.",
+      "type": "record",
+      "claim": "The supplied notice describes no new permission or sign-in requirement.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: the complete supplied MC1311973 for a new sign-in requirement; read its introduction, timing, organizational impact, preparation and compliance sections; none specifies a new sign-in requirement.",
+      "source": "Message Center post MC1311973",
+      "quote": "Existing Microsoft 365 and Copilot policies are respected; no admin configuration changes are required.",
       "severity": null,
       "fix": null
     },
@@ -325,7 +325,7 @@
       "n": 28,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The described change is a user-selected option for creating a presentation, rather than a described autonomous action.",
+      "claim": "The notice describes a user-selected presentation-creation option, not autonomous action.",
       "status": "supported",
       "source": "Message Center post MC1311973",
       "quote": "Users will find a new option on PowerPoint Home (File menu) to create a presentation using Copilot.",
@@ -334,9 +334,9 @@
     },
     {
       "n": 29,
-      "where": "Cost and licensing",
+      "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Copilot Chat (Basic) does not give access to Copilot in Word, Excel, PowerPoint and OneNote.",
+      "claim": "Copilot Chat (Basic) users do not have Copilot access in Word, Excel, PowerPoint and OneNote.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "You **don't** have the Microsoft 365 Copilot add-on license and **don't** have access to Copilot in Word, Excel, PowerPoint, and OneNote.",
@@ -345,9 +345,9 @@
     },
     {
       "n": 30,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "where": "licensing.notes; Cost and licensing: Licence; Risk assessment",
       "type": "licensing",
-      "claim": "Microsoft 365 Copilot (Basic) users do not hold the add-on but have Copilot capabilities inside the Office apps.",
+      "claim": "Microsoft 365 Copilot (Basic) users lack the add-on but have in-app Copilot access, including PowerPoint presentation creation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "**Microsoft 365 Copilot (Basic)** refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
@@ -356,20 +356,9 @@
     },
     {
       "n": 31,
-      "where": "front matter: licensing.notes; Why it matters; Risk assessment; Cost and licensing",
+      "where": "Cost and licensing: Licence; controls[3].note; Governance controls",
       "type": "licensing",
-      "claim": "The Basic-tier feature list includes creating PowerPoint presentations from prompts or existing content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "PowerPoint: Create presentations from prompts or existing content, summarize presentations or edit presentations (add images, apply deck-wide formatting changes)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Cost and licensing; controls[3].note; Governance controls",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot (Premium) is the add-on-licensed tier.",
+      "claim": "The Microsoft 365 Copilot add-on provides the Premium tier.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "**Microsoft 365 Copilot (Premium)** is the full add-on licensed experience",
@@ -377,21 +366,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "front matter: licensing.model",
+      "n": 32,
+      "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The mixed licensing model reflects the documented Basic and add-on-licensed Premium presentation-creation experiences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "**Microsoft 365 Copilot (Basic)** refers to users without the Copilot add-on license\n**Microsoft 365 Copilot (Premium)** is the full add-on licensed experience",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The release notes explicitly describe the Web Home entry point as available to Basic and Premium users.",
+      "claim": "The release notes describe the PowerPoint web Home entry point as available to Basic and Premium users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Copilot integration now allows users to start creating presentations directly from the PowerPoint web app home screen for those with Microsoft 365 Copilot Basic and Premium.",
@@ -399,96 +377,107 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Cost and licensing; Scope; Open questions",
+      "n": 33,
+      "where": "Cost and licensing: Licence; Scope: Users; Open questions",
       "type": "absence",
-      "claim": "The sources do not settle whether Basic users receive this Mac-specific Home entry point.",
+      "claim": "Microsoft has not explicitly resolved whether the Mac Home entry point is available to Basic users without the add-on.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"PowerPoint Home\" \"Mac\" \"Basic\"' and '\"560536\"'; read MC1311973, Copilot overview, and the Home entries in Copilot release notes. The notice names licensed users; the overview is general and the explicit Basic/Premium Home entry is Web-only.",
+      "quote": "Searched: PowerPoint Mac Home Copilot create presentation Basic Premium license price credits meter 560536. Read Copilot overview, MC1311973 and release notes; overview covers Basic presentation creation, notice names licensed users, specific release note covers Web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No separate meter or credit charge is documented for this entry point.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PowerPoint Mac Home Copilot create presentation Basic Premium license price credits meter 560536; PowerPoint presentation credits pricing. Read Copilot overview and release notes; neither documents an entry-point meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing: Meter",
+      "type": "licensing",
+      "claim": "The overview says some Copilot features are subject to fair use limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Some features are subject to [fair use limits]",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "controls[3].note; Governance controls",
+      "where": "licensing.notes; rationale: cost",
       "type": "absence",
-      "claim": "Licence assignment is not documented as removing this Home option from Microsoft 365 Copilot (Basic) users.",
+      "claim": "No entry-point-specific price or new licence is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"PowerPoint Home\" \"Mac\" \"Basic\"', 'PowerPoint Home Mac Copilot 560536 hide disable setting API Cloud Policy PowerShell'; read Copilot overview, licence-assignment guidance, Mac privacy preferences and release notes; no such removal rule found.",
+      "quote": "Searched: PowerPoint Mac Home Copilot create presentation Basic Premium license price credits meter 560536. Read Copilot overview, MC1311973 and release notes; they describe existing licence tiers and no new entry-point SKU or price.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "front matter: licensing.notes; rationale: cost",
-      "type": "absence",
-      "claim": "No price or new licence specific to this entry point is published.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed model reflects presentation creation in Basic alongside the add-on Premium tier, with Mac entry-point eligibility qualified in the notes.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"PowerPoint Home\" \"Copilot\" \"credits\" \"price\"'; read Copilot overview, usage-based billing overview, release notes and MC1311973. No separate price or new licence for the Mac Home entry point was specified.",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You **don't** have the Microsoft 365 Copilot add-on license but **can** use Copilot in Word, Excel, PowerPoint, and OneNote.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Cost and licensing: Meter; rationale: cost",
+      "where": "controls[0].ui; controls[0].api; controls[0].note; Governance controls; Open questions",
       "type": "absence",
-      "claim": "No meter or credit charge specific to this entry point is documented.",
+      "claim": "Microsoft documents no separate UI setting or API for hiding only the PowerPoint Home Copilot option.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"PowerPoint Home\" \"Copilot\" \"credits\" \"price\"'; read Copilot overview and Understand usage-based billing and cost management for Copilot Credits, plus MC1311973 and the release notes; no entry-point-specific meter or credit charge found.",
+      "quote": "Searched: PowerPoint Mac PowerPoint Home Copilot entry point hide disable policy setting Graph; PowerPoint Home policy. Opened Mac privacy preferences, Copilot admin settings and Cloud Policy overview; none documents a Home-only switch or call.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Cost and licensing: Meter",
-      "type": "licensing",
-      "claim": "The Copilot overview says some features are subject to fair use limits.",
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 Apps admin center path through Customization, Policy Management, policy creation and Configure Settings reaches Allow the use of connected experiences in Office that analyze content.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Some features are subject to [fair use limits](https://support.microsoft.com/microsoft-365-copilot/limits-for-features-copilot-chat).",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
+      "quote": "You can also use Cloud Policy and these five policy settings:\n- Configure the level of client software diagnostic data sent by Office to Microsoft\n- Allow the use of connected experiences in Office that analyze content",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "controls[0].ui; controls[0].api; Governance controls; Open questions",
+      "where": "controls[1].api; Governance controls table",
       "type": "absence",
-      "claim": "No documented UI or API independently hides the Copilot option on PowerPoint Home.",
+      "claim": "No Cloud Policy API equivalent is documented for this policy row.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"PowerPoint Home\" \"hide\" \"Copilot\"' and 'PowerPoint Home Mac Copilot 560536 hide disable setting API Cloud Policy PowerShell'; read Mac privacy preferences, Copilot settings, Cloud Policy overview and release notes; found no Home-only control.",
+      "quote": "Searched: Cloud Policy service Microsoft 365 API Graph create policy configurations Allow use connected experiences analyze content; site:learn.microsoft.com/graph cloud policy office policyConfigurations. Opened Cloud Policy overview and Mac privacy preferences; no Cloud Policy write API found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The printed Microsoft 365 Apps admin center path reaches the connected-experiences analysis policy.",
+      "where": "controls[1].scope",
+      "type": "applicability",
+      "claim": "Cloud Policy can target groups of users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Under **Customization**, select **Policy Management**.\nOn the **Policy configurations** page, select **Create**.\nOn the **Start with the basics** page\nOn the **Choose the scope** page\nOn the **Configure Settings** page, select the policies",
+      "quote": "On the **Choose the scope** page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "controls[1].api; Governance controls table",
-      "type": "absence",
-      "claim": "No Cloud Policy API or PowerShell operation for configuring this policy is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Cloud Policy service\" \"Microsoft Graph\" API policy configurations', '\"Cloud Policy\" \"PowerShell\" \"API\" \"Office\" policy configuration'; read Cloud Policy overview and Mac privacy preferences; no Cloud Policy write operation found. Intune automation is listed separately.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[1].note; Scope: Roles",
+      "where": "controls[1].note; Scope: Roles; Governance controls table",
       "type": "role",
       "claim": "Office Apps Administrator is the recommended role for Cloud Policy.",
       "status": "supported",
@@ -498,8 +487,8 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[1].note; Scope: Roles",
+      "n": 43,
+      "where": "controls[1].note; Scope: Roles; Governance controls table",
       "type": "role",
       "claim": "Security Administrator is also supported for managing Cloud Policy.",
       "status": "supported",
@@ -509,43 +498,21 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[1].note; Scope: Roles",
+      "n": 44,
+      "where": "controls[1].note; Scope: Roles; Governance controls table",
       "type": "role",
-      "claim": "Global Administrator is also supported for managing Cloud Policy.",
+      "claim": "Global Administrator is also a supported Cloud Policy role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "You can use the following built-in Microsoft Entra roles for accessing and managing the feature:\nGlobal Administrator",
+      "quote": "Global Administrator | This role can manage all aspects of Microsoft Entra ID and Microsoft services that use Microsoft Entra identities.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[1].scope",
-      "type": "applicability",
-      "claim": "Cloud Policy configurations can target groups of users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "On the **Choose the scope** page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[1].governs; Why it matters; Risk assessment; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "Turning off content-analyzing connected experiences makes Copilot unavailable in Excel, OneNote, Outlook, PowerPoint and Word on current Mac apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps:\n- Excel\n- OneNote\n- Outlook\n- PowerPoint\n- Word",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
+      "n": 45,
       "where": "controls[1].note; Governance controls",
       "type": "applicability",
-      "claim": "The connected-experiences analysis control also covers experiences such as PowerPoint Designer.",
+      "claim": "The connected-experiences control also covers content-analyzing features such as PowerPoint Designer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
       "quote": "Connected experiences that analyze your content are experiences that use your Office content to provide you with design recommendations, editing suggestions, data insights, and similar features. For example, PowerPoint Designer or Researcher in Word.",
@@ -553,32 +520,32 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Users cannot change Mac preference values enforced through a configuration profile or MDM.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
-      "quote": "When the preferences are enforced, the user can't change the values, and any in-app controls will appear disabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
+      "n": 46,
       "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The printed Intune path reaches the macOS Preference file profile's Property list file setting.",
+      "claim": "The Intune path through Devices, Manage devices, Configuration, Create, New policy, macOS, Templates and Preference file reaches the property-list upload in Configuration settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
-      "quote": "Select **Devices** > **Manage devices** > **Configuration** > **Create** > **New policy**.\n**Platform**: Select **macOS**\n**Profile type**: Select **Templates** > **Preference file**.\nSelect **Create**.\nIn **Basics**\nIn **Configuration settings**\n**Property list file**",
+      "quote": "Select **Devices** > **Manage devices** > **Configuration** > **Create** > **New policy**.\n**Platform**: Select **macOS**.\n**Profile type**: Select **Templates** > **Preference file**.\n**Property list file**: Select the property list file associated with your app.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[2].note",
+      "n": 47,
+      "where": "controls[2].api; controls[2].note; Governance controls table and prose",
+      "type": "command",
+      "claim": "PATCH /beta/deviceManagement/deviceConfigurations/{deviceConfigurationId} updates an existing macOSCustomAppConfiguration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
+      "quote": "Update the properties of a macOSCustomAppConfiguration object.\nPATCH https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations/{deviceConfigurationId}\nbundleId | String | Bundle id for targeting.\nconfigurationXml | Binary | Configuration xml. (UTF8 encoded byte array)",
+      "severity": "minor",
+      "fix": "Append to controls[2].note and the rendered row note: 'The Graph request body sets bundleId to com.microsoft.office and configurationXml to the UTF-8 encoded preference XML containing OfficeExperiencesAnalyzingContentPreference with Boolean FALSE.' Keep the existing prose and call unchanged."
+    },
+    {
+      "n": 48,
+      "where": "controls[2].note; Governance controls table",
       "type": "applicability",
-      "claim": "The Intune preference-file method requires Intune-enrolled, MDM-managed devices.",
+      "claim": "The Intune preference-file control requires an Intune-enrolled, MDM-managed device.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
       "quote": "The device must be enrolled and MDM managed by Intune.",
@@ -586,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[2].note",
+      "n": 49,
+      "where": "controls[2].note; Governance controls table",
       "type": "role",
-      "claim": "The documented Intune role is Policy and Profile Manager.",
+      "claim": "Policy and Profile Manager is the documented role for creating this Intune profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
       "quote": "Sign in to the Microsoft Intune admin center with an account that has the **Policy and Profile Manager** built-in role.",
@@ -597,65 +564,43 @@
       "fix": null
     },
     {
+      "n": 50,
+      "where": "controls[2].note; Governance controls table and prose",
+      "type": "command",
+      "claim": "The content-analyzing experiences preference uses the domain com.microsoft.office.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
+      "quote": "Preference setting for connected experiences that analyze your content\n**Preference Domain** | `com.microsoft.office`",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[2].note; Risk assessment; Governance guidance; Governance controls",
+      "type": "command",
+      "claim": "Setting OfficeExperiencesAnalyzingContentPreference to Boolean FALSE disables content-analyzing connected experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
+      "quote": "**Key** | `OfficeExperiencesAnalyzingContentPreference`\n**Data Type** | Boolean\n**Possible values** | `TRUE`*(enabled)*`FALSE`*(disabled)*",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].note; Governance controls table",
+      "type": "availability",
+      "claim": "The printed Graph call uses the beta API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
+      "quote": "Microsoft supports Intune /beta APIs, but they are subject to more frequent change.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 53,
-      "where": "controls[2].note; Governance controls",
-      "type": "command",
-      "claim": "The preference domain for the content-analysis setting is com.microsoft.office.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
-      "quote": "**Preference Domain** | `com.microsoft.office`",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[2].note; Governance controls",
-      "type": "command",
-      "claim": "The preference key is OfficeExperiencesAnalyzingContentPreference.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
-      "quote": "**Key** | `OfficeExperiencesAnalyzingContentPreference`",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[2].note; Risk assessment; Governance controls",
-      "type": "command",
-      "claim": "Boolean FALSE disables the content-analysis preference.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
-      "quote": "**Data Type** | Boolean\n**Possible values** | `TRUE`*(enabled)*`FALSE`*(disabled)*",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "PATCH /beta/deviceManagement/deviceConfigurations/{deviceConfigurationId} updates an existing macOSCustomAppConfiguration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
-      "quote": "Update the properties of a macOSCustomAppConfiguration object.\nPATCH https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations/{deviceConfigurationId}\nbundleId | String | Bundle id for targeting.\nconfigurationXml | Binary | Configuration xml. (UTF8 encoded byte array)",
-      "severity": "minor",
-      "fix": "Append to controls[2].note: 'The Graph request body sets bundleId to com.microsoft.office and configurationXml to the UTF-8 encoded preference XML containing OfficeExperiencesAnalyzingContentPreference with Boolean FALSE.' This is already stated in the prose but is missing from the row note."
-    },
-    {
-      "n": 57,
-      "where": "controls[2].note",
-      "type": "command",
-      "claim": "The printed Graph operation uses the beta API.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
-      "quote": "Microsoft supports Intune /beta APIs, but they are subject to more frequent change. Microsoft recommends using version v1.0 when possible.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[2].note",
+      "where": "controls[2].note; Governance controls table",
       "type": "licensing",
-      "claim": "The Graph API for Intune requires an active Intune licence.",
+      "claim": "The Microsoft Graph API for Intune requires an active Intune licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
       "quote": "The Microsoft Graph API for Intune requires an active Intune license for the tenant.",
@@ -663,43 +608,21 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "The Graph request uses bundleId to target the com.microsoft.office preference domain.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
-      "quote": "bundleId | String | Bundle id for targeting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "configurationXml carries the UTF-8-encoded preference XML containing the documented Boolean setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
-      "quote": "configurationXml | Binary | Configuration xml. (UTF8 encoded byte array)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[3].ui; Governance guidance; Governance controls table",
+      "n": 54,
+      "where": "controls[3].ui; Governance guidance: Before rollout; Governance controls table",
       "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses reaches user licence assignments.",
+      "claim": "Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses reaches user licence assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "go to the **Users** > Active users page.\nSelect the row of the user\nIn the right pane, select **Licenses and Apps**.\nExpand the **Licenses** section, select the boxes for the licenses that you want to assign",
+      "quote": "go to the **Users** > Active users page.\nSelect the row of the user that you want to assign a license to.\nIn the right pane, select **Licenses and Apps**.\nExpand the **Licenses** section",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 55,
       "where": "controls[3].api; Governance controls table",
       "type": "command",
-      "claim": "The printed Set-MgUserLicense command assigns the selected SKU to the identified user.",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a selected licence to a user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
       "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
@@ -707,10 +630,54 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 56,
+      "where": "controls[3].note; Governance controls table and prose",
+      "type": "absence",
+      "claim": "Removing the add-on is not documented as removing this Home option for Microsoft 365 Copilot (Basic) users.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PowerPoint Mac Home Copilot create presentation Basic Premium license price credits meter 560536. Read Copilot overview and release notes alongside MC1311973; none states that removing the add-on hides the Mac Home option for Basic users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "Users cannot change Mac preferences enforced through a configuration profile or MDM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
+      "quote": "When the preferences are enforced, the user can't change the values, and any in-app controls will appear disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls prose",
+      "type": "command",
+      "claim": "The Graph request body uses bundleId to target com.microsoft.office.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
+      "quote": "bundleId | String | Bundle id for targeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls prose",
+      "type": "command",
+      "claim": "The Graph request body uses configurationXml for the UTF-8 encoded preference XML containing the content-analysis preference.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
+      "quote": "configurationXml | Binary | Configuration xml. (UTF8 encoded byte array)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
       "where": "Scope: Roles",
       "type": "role",
-      "claim": "An appropriate role for managing Copilot settings in the Microsoft 365 admin center is AI Administrator.",
+      "claim": "AI Administrator is an example of an appropriate role for managing Copilot settings in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
       "quote": "To manage Copilot settings in the Microsoft 365 admin center, use an appropriate admin role, such as **AI Administrator**.",
@@ -719,14 +686,14 @@
     }
   ],
   "precheck": {
-    "at": "2026-12-13T07:46:55.764Z",
+    "at": "2026-12-19T05:46:43.198Z",
     "summary": {
       "links": 14,
-      "unreachable": 0,
+      "unreachable": 6,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -757,18 +724,18 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
@@ -782,8 +749,8 @@
       },
       {
         "url": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
@@ -792,13 +759,13 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -807,7 +774,7 @@
         "side": "ui",
         "governs": "Whether Copilot features, including this option, are available in PowerPoint and other Office apps on Mac",
         "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Customization",
           "Policy Management",
@@ -825,7 +792,8 @@
           "Create",
           "Start with the basics",
           "Choose the scope",
-          "Configure Settings"
+          "Configure Settings",
+          "Allow the use of connected experiences in Office that analyze content"
         ]
       },
       {
@@ -833,7 +801,7 @@
         "side": "ui",
         "governs": "Connected experiences that analyse content on managed Macs",
         "docs": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Devices",
           "Manage devices",
@@ -848,7 +816,20 @@
           "Configuration settings",
           "Property list file"
         ],
-        "missing": []
+        "missing": [
+          "Devices",
+          "Manage devices",
+          "Configuration",
+          "Create",
+          "New policy",
+          "macOS",
+          "Templates",
+          "Preference file",
+          "Create",
+          "Basics",
+          "Configuration settings",
+          "Property list file"
+        ]
       },
       {
         "index": 2,
@@ -864,23 +845,28 @@
         "side": "ui",
         "governs": "Which users hold a Microsoft 365 Copilot licence",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Users",
           "Active users",
           "Licenses and Apps",
           "Licenses"
         ],
-        "missing": []
+        "missing": [
+          "Users",
+          "Active users",
+          "Licenses and Apps",
+          "Licenses"
+        ]
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Which users hold a Microsoft 365 Copilot licence",
         "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-MgUserLicense",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -906,6 +892,12 @@
     },
     {
       "date": "2026-12-02",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-13",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

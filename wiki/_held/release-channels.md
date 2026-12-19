@@ -120,17 +120,19 @@ changes:
     note: "Corrected: the new-app default path now includes Add and reopening the setting; removed the unsupported claim that omitting AppUniqueName sets an environment override; checklist trimmed to rows in the controls table."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 107 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified"
-  date: "2026-11-29"
+  status: "held"
+  date: "2026-12-19"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 95
+  claims: 107
+  confirmed: 106
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "ad40159ddf74f202e4b8ba0797937340"
 ---
 
@@ -218,3 +220,11 @@ The cost to plan for is staff time. On the Monthly channel, Microsoft says each 
 - Will Microsoft publish a Power Platform API or PowerShell cmdlet for the environment release channel, alongside the Dataverse Web API update?
 - Which setting definition unique name identifies App channel in this environment?
 - Why do the Organization and UserSettings tables number the channels differently, and which values does each update accept?
+
+<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What it is: Other uses of the term; controls[4].note / availability: Deferred release is presented as the alternative for organisations needing more time, without a government-cloud restriction. | Found: For customers in GCC, GCC High, and DoD environments, Standard release (general availability) remains the supported release option following the retirement of Targeted release. Currently, Deferred release and Frontier aren't available in government cloud environments. | Fix: After the Microsoft 365 release-preferences comparison in What it is, add: 'Deferred release and Frontier are not available in government cloud environments.' Add the same sentence to controls[4].note and its rendered table note. This qualification is stated at https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[4].note; Governance controls: fifth table row / date: The unified release preferences experience started gradually rolling out in mid-November 2026. | Found: The unified release preferences experience is rolling out gradually in mid-November 2026, so it might not be available in your organization yet. | Fix: Add https://learn.microsoft.com/microsoft-365/change-management/get-started-frontier?view=o365-worldwide to sources as the supporting Microsoft page for the mid-November 2026 unified-experience rollout date. | Source: https://learn.microsoft.com/microsoft-365/change-management/get-started-frontier?view=o365-worldwide
+-->

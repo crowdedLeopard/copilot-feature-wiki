@@ -3,7 +3,7 @@
   "roadmapId": 579891,
   "title": "PowerPoint desktop: customise the Presenter view layout",
   "status": "verified-with-gaps",
-  "date": "2026-12-17",
+  "date": "2026-12-19",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,43 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 49,
-    "confirmed": 49,
+    "claims": 52,
+    "confirmed": 52,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing accurately reports the planned layout controls, unchanged default and January target. The update-channel instructions remain documented, and the newer Current Channel release notes do not announce this feature. Add a citation for the existing presenter-side behaviour.",
+  "summary": "The roadmap facts, unchanged default layout, licensing explanation and update-channel controls are supported. The cited pages that previously returned HTTP 429 were readable, and the December 19 Current Channel notes do not announce these layout controls. Add the Microsoft service-description source for the Presenter view background.",
   "claims": [
     {
       "n": 1,
       "where": "title; front matter: products; What's changing",
       "type": "record",
-      "claim": "This roadmap item concerns PowerPoint Presenter view layout customisation.",
+      "claim": "This roadmap item concerns PowerPoint.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"title\": \"PowerPoint: Customize your Presenter view layout\"",
+      "quote": "\"products\": [\"PowerPoint\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Risk assessment: Change & support",
+      "where": "summary; front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The planned controls let presenters reposition speaker notes.",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The planned Presenter view controls let presenters reposition speaker notes.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "New controls in Presenter view will let you reposition and resize the speaker notes",
@@ -47,8 +58,8 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "summary; What's changing; Risk assessment: Change & support",
+      "n": 4,
+      "where": "summary; What's changing; Risk assessment",
       "type": "record",
       "claim": "The planned controls let presenters resize speaker notes.",
       "status": "supported",
@@ -58,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "summary; What's changing",
       "type": "record",
       "claim": "Presenters will be able to set speaker notes to a specific text size.",
@@ -69,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "summary; What's changing; Why it matters",
       "type": "record",
       "claim": "Presenters will be able to customise the positions of slides and notes.",
@@ -80,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; Governance guidance; rationales",
+      "n": 7,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Governance guidance; rationale",
       "type": "default",
-      "claim": "The existing layout remains the default unless the user changes it, supporting user-opt-in.",
+      "claim": "Customisation is user-opt-in: the existing layout remains the default unless the user changes it.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The existing layout will remain the default unless you change it.",
@@ -91,21 +102,21 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\"",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: targetDate; What's changing; Governance guidance; Open questions",
       "type": "record",
-      "claim": "The roadmap target is January CY2027, not a confirmed release date.",
+      "claim": "January CY2027 is the roadmap target, not a confirmed release date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"targetDate\": \"January CY2027\"",
@@ -113,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record provides no preview date.",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -124,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in this roadmap item.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -135,21 +146,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: platforms; title; What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "The platform for this item is Desktop.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 12,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The item's release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -160,10 +160,10 @@
       "n": 13,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The same layout customisation is listed for Mac under separate roadmap item 579892.",
+      "claim": "The same feature for Mac is separately recorded as roadmap item 579892.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Record 579892: \"title\": \"PowerPoint: Customize your Presenter view layout\"; \"platforms\": [\"Mac\"]. Its description matches the supplied desktop record.",
+      "quote": "579892: \"title\": \"PowerPoint: Customize your Presenter view layout\"; \"platforms\": [\"Mac\"]",
       "severity": null,
       "fix": null
     },
@@ -182,10 +182,10 @@
       "n": 15,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes layout changes and names no new data access.",
+      "claim": "The roadmap description names no new data access.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "New controls in Presenter view will let you reposition and resize the speaker notes, set speaker notes to a specific text size, and customize the position of slides and notes into a view that works for you.",
+      "quote": "New controls in Presenter view will let you reposition and resize the speaker notes, set speaker notes to a specific text size, and customize the position of slides and notes into a view that works for you. The existing layout will remain the default unless you change it.",
       "severity": null,
       "fix": null
     },
@@ -193,7 +193,7 @@
       "n": 16,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap mentions no new permission, sign-in or sharing behaviour.",
+      "claim": "The roadmap description mentions no new permission.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "New controls in Presenter view will let you reposition and resize the speaker notes, set speaker notes to a specific text size, and customize the position of slides and notes into a view that works for you. The existing layout will remain the default unless you change it.",
@@ -202,9 +202,31 @@
     },
     {
       "n": 17,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description mentions no new sign-in behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "New controls in Presenter view will let you reposition and resize the speaker notes, set speaker notes to a specific text size, and customize the position of slides and notes into a view that works for you. The existing layout will remain the default unless you change it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description mentions no new sharing behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "New controls in Presenter view will let you reposition and resize the speaker notes, set speaker notes to a specific text size, and customize the position of slides and notes into a view that works for you. The existing layout will remain the default unless you change it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes presenter-operated controls rather than autonomous app actions.",
+      "claim": "The roadmap describes presenter-operated controls and no autonomous action.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "New controls in Presenter view will let you reposition and resize the speaker notes",
@@ -212,29 +234,29 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 20,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn has no page describing this new layout customisation feature.",
+      "claim": "No Microsoft Learn page describing the new Presenter view layout controls was found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: PowerPoint customize Presenter view layout speaker notes reposition resize admin policy API layout stored licence 579891; \"Presenter view\" \"reposition\". Opened Current Channel release notes and Cloud Policy overview; results describe existing views or unrelated slide layouts.",
+      "quote": "Searched: PowerPoint Presenter view layout customize policy admin disable; PowerPoint Presenter view speaker notes reposition resize layout API Group Policy registry Cloud Policy. Opened Current Channel release notes and Cloud Policy overview; results describe existing Presenter view, not these controls.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Governance controls",
+      "n": 21,
+      "where": "What's changing",
       "type": "absence",
-      "claim": "Current Channel release notes through Version 2611 (November 23) do not list this layout change.",
+      "claim": "The Current Channel release notes through Version 2611 on November 23 do not list this layout change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"presenter\", \"2611\", \"November 23\" in opened https://learn.microsoft.com/officeupdates/current-channel. November 23 and newer December 1, 8 and 15 entries list various fixes, not layout customisation; the Presenter view match is an older bug fix.",
+      "quote": "Searched: fetched Current Channel notes for Presenter, presenter, layout and speaker notes. Opened Version 2611 November 23 and newer entries through December 19; these entries contain fixes, not the new Presenter view layout controls.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 22,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Presenter view provides presenter-side control of notes and the presentation.",
@@ -245,10 +267,10 @@
       "fix": "Add https://learn.microsoft.com/office365/servicedescriptions/office-online-service-description/powerpoint-online to sources for the Presenter view background in Why it matters."
     },
     {
-      "n": 21,
-      "where": "Why it matters; controls[1].governs; rationale: cost",
-      "type": "applicability",
-      "claim": "Microsoft 365 Apps update channels control when users receive new app features.",
+      "n": 23,
+      "where": "Why it matters; Scope; Governance guidance; rationale: cost",
+      "type": "behaviour",
+      "claim": "A device's Microsoft 365 Apps update channel controls when new features arrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/updates/overview-update-channels",
       "quote": "You can control how often the users in your organization get these new features by specifying the update channel.",
@@ -256,35 +278,13 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "Why it matters; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "A Current Channel feature can take several months to reach Monthly Enterprise Channel while it is still rolling out.",
+      "claim": "A feature in Current Channel may not reach Monthly Enterprise Channel for several months during rollout.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/updates/overview-update-channels",
-      "quote": "Therefore, a new feature that's available in Current Channel might not be available in Monthly Enterprise Channel for several months, because the feature is still being rolled out in Current Channel.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "Microsoft stages feature rollouts within Current Channel, so users need not see a feature together.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/current-channel",
-      "quote": "We often roll out features to Current Channel over a period of time. This allows us to ensure that things are working smoothly before releasing the feature to a wider audience. If you don't see something described, you'll get it eventually.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The Current Channel release notes cover Microsoft 365 Apps for enterprise.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/current-channel",
-      "quote": "These release notes provide information about new features and nonsecurity updates that are included in Current Channel updates for Microsoft 365 Apps for enterprise, Microsoft 365 Apps for business",
+      "quote": "a new feature that's available in Current Channel might not be available in Monthly Enterprise Channel for several months, because the feature is still being rolled out in Current Channel.",
       "severity": null,
       "fix": null
     },
@@ -292,29 +292,29 @@
       "n": 25,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The Current Channel release notes cover Microsoft 365 Apps for business.",
+      "claim": "The Current Channel release notes cover new features for Microsoft 365 Apps for enterprise.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/current-channel",
-      "quote": "These release notes provide information about new features and nonsecurity updates that are included in Current Channel updates for Microsoft 365 Apps for enterprise, Microsoft 365 Apps for business",
+      "quote": "These release notes provide information about new features and nonsecurity updates that are included in Current Channel updates for Microsoft 365 Apps for enterprise",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "The release notes also cover the subscription desktop version of Project.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Current Channel release notes also cover Microsoft 365 Apps for business.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/current-channel",
-      "quote": "and the subscription versions of the desktop apps for Project and Visio.",
+      "quote": "included in Current Channel updates for Microsoft 365 Apps for enterprise, Microsoft 365 Apps for business",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
       "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "The release notes also cover the subscription desktop version of Visio.",
+      "type": "licensing",
+      "claim": "The Current Channel release notes cover the subscription desktop app for Project.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/current-channel",
       "quote": "and the subscription versions of the desktop apps for Project and Visio.",
@@ -323,17 +323,28 @@
     },
     {
       "n": 28,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
-      "type": "behaviour",
-      "claim": "Unlike Microsoft 365 Apps, Office LTSC 2024 does not receive feature updates after launch.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Current Channel release notes cover the subscription desktop app for Visio.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office/ltsc/2024/overview",
-      "quote": "Office LTSC 2024 is different from the Office version offered through Microsoft 365 plans, called Microsoft 365 Apps. Unlike Microsoft 365 Apps, it doesn't receive feature updates after launch.",
+      "source": "https://learn.microsoft.com/officeupdates/current-channel",
+      "quote": "and the subscription versions of the desktop apps for Project and Visio.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "behaviour",
+      "claim": "Unlike Microsoft 365 Apps, Office LTSC 2024 does not receive feature updates after launch.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office/ltsc/2024/overview",
+      "quote": "Unlike Microsoft 365 Apps, it doesn't receive feature updates after launch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "Scope",
       "type": "licensing",
       "claim": "Office LTSC 2024 is volume licensed.",
@@ -344,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "front matter: licensing.model and licensing.notes",
+      "n": 31,
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The included licensing model rests on the existing Microsoft 365 Apps licence requirement for this new app option.",
+      "claim": "The licensing model is included under the existing Microsoft 365 Apps entitlement rather than a published feature-specific add-on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps",
       "quote": "To use Microsoft 365 Apps, your users need the appropriate license.",
@@ -355,24 +366,13 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has published no licence requirement specific to this layout feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"PowerPoint\" \"Presenter view\" \"layout\" \"license\". Opened Microsoft 365 Apps licensing overview, Office LTSC overview and Current Channel notes; only general product licensing is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 32,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has published no separate price for this layout feature.",
+      "where": "front matter: licensing.notes",
+      "type": "licensing",
+      "claim": "Users need the appropriate licence to use Microsoft 365 Apps.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Presenter view\" \"customization\" \"price\" -site:learn.microsoft.com/answers; \"PowerPoint\" \"Presenter view\" \"layout\" \"license\". Opened Microsoft 365 Apps licensing overview and Current Channel notes; no feature-specific price found.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps",
+      "quote": "To use Microsoft 365 Apps, your users need the appropriate license.",
       "severity": null,
       "fix": null
     },
@@ -380,87 +380,87 @@
       "n": 33,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has published no meter specific to this layout feature.",
+      "claim": "No licence specific to these layout controls is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: PowerPoint customize Presenter view layout speaker notes reposition resize admin policy API layout stored licence 579891; \"Presenter view\" \"customization\" \"price\". Opened Microsoft 365 Apps licensing overview and Current Channel notes; no feature meter found.",
+      "quote": "Searched: PowerPoint customize Presenter view layout license price release version layout saved devices account; \"PowerPoint\" \"Presenter view\" \"layout\" \"license\". Opened Microsoft 365 Apps licensing overview and Current Channel notes; found product licensing, no feature-specific entitlement.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Scope; Open questions",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has not published the minimum PowerPoint version containing these new layout controls.",
+      "claim": "No price specific to these layout controls is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Presenter view\" \"customize\" \"minimum version\" -site:learn.microsoft.com/answers; \"579891\". Opened https://learn.microsoft.com/officeupdates/current-channel and searched Presenter references; no release announcing these controls was found.",
+      "quote": "Searched: \"PowerPoint\" \"Presenter view\" \"layout\" \"price\" meter; PowerPoint customize Presenter view layout license price release version layout saved devices account. Opened Microsoft 365 Apps licensing overview and Current Channel notes; no feature-specific price found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Open questions",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has not said whether the new custom layout is stored per device, presentation or account.",
+      "claim": "No meter specific to these layout controls is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"PowerPoint\" \"Presenter view\" \"layout\" \"saved\". Opened PowerPoint JavaScript object model and Current Channel notes; results concern slide layouts or presentation saving, not this new layout's persistence.",
+      "quote": "Searched: \"PowerPoint\" \"Presenter view\" \"layout\" \"price\" meter. Opened Microsoft 365 Apps licensing overview and Current Channel notes; no meter for Presenter view layout customisation found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "controls[0]; summary; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No admin UI setting, policy or API is documented to enable, disable or restrict this layout customisation.",
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "Microsoft often rolls out Current Channel features over a period of time.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Presenter view layout customization Cloud Policy Group Policy disable PowerShell Graph API; \"Presenter view\" \"layout\" \"VBA\" \"policy\". Opened Cloud Policy overview, SlideShowSettings reference, PowerPoint JavaScript object model and Current Channel notes.",
+      "source": "https://learn.microsoft.com/officeupdates/current-channel",
+      "quote": "We often roll out features to Current Channel over a period of time.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "controls[1].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "Group Policy Management Editor exposes Computer Configuration > Policies > Administrative Templates > Microsoft Office 2016 (Machine) > Updates > Update Channel.",
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "Users on the same version may not receive a new Current Channel feature on the same day.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
-      "quote": "In a computer-scoped Group Policy Object, go to Computer Configuration > Policies > Administrative Templates > Microsoft Office 2016 (Machine) > Updates, and then configure the following suggested settings:\nUpdate Channel = target update channel",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/updates/overview-update-channels",
+      "quote": "In some cases, a new feature is made available only to a subset of users as the feature is gradually rolled out in Current Channel.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "The Office Deployment Tool command setup.exe /configure yourconfigfile.xml applies the update-channel configuration file.",
+      "where": "Scope; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published the minimum PowerPoint version containing these layout controls.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
-      "quote": "Deploy the ODT with the newly created configuration file using your standard software-distribution process.\n- setup.exe /configure yourconfigfile.xml",
+      "source": null,
+      "quote": "Searched: \"PowerPoint\" \"Presenter view\" \"layout\" \"version\" customize. Opened Current Channel notes through December 19 and searched their full text for Presenter, layout and speaker notes; no release or minimum build for these controls found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "controls[1].note; Governance controls table",
-      "type": "applicability",
-      "claim": "The update-channel Group Policy setting is computer scoped.",
+      "where": "controls[0]; summary; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No admin UI setting, policy or API for enabling, disabling or restricting these layout controls is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
-      "quote": "In a computer-scoped Group Policy Object",
+      "source": null,
+      "quote": "Searched: PowerPoint Presenter view layout customize policy admin disable; PowerPoint Presenter view speaker notes reposition resize layout API Group Policy registry Cloud Policy. Opened Cloud Policy overview and Current Channel notes; no switch, administrative template or API for these controls found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "The ODT configuration file specifies the channel with the Updates element's Channel attribute, such as Current.",
+      "where": "controls[1].ui; Governance controls; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Group Policy Management Editor exposes Computer Configuration > Policies > Administrative Templates > Microsoft Office 2016 (Machine) > Updates > Update Channel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
-      "quote": "<Configuration>\n    <Updates Channel=\"Current\" />\n</Configuration>",
+      "quote": "In a computer-scoped Group Policy Object, go to Computer Configuration > Policies > Administrative Templates > Microsoft Office 2016 (Machine) > Updates ... Update Channel = target update channel",
       "severity": null,
       "fix": null
     },
@@ -468,43 +468,43 @@
       "n": 41,
       "where": "controls[1].note; Governance controls",
       "type": "applicability",
-      "claim": "The update-channel control selects build delivery rather than a permission to use Presenter view customisation.",
+      "claim": "The Group Policy update-channel setting is computer scoped.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
-      "quote": "After the policies apply, Microsoft 365 Apps detects the assigned update channel and installs the latest matching build during the next update attempt.",
+      "quote": "In a computer-scoped Group Policy Object",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Cloud Policy automatically adds newly available user-based Office policy settings.",
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "The Office Deployment Tool can assign the update channel using setup.exe /configure yourconfigfile.xml.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "As new user-based policy settings are made available for Office, Cloud Policy automatically adds them.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
+      "quote": "Deploy the ODT with the newly created configuration file using your standard software-distribution process.\nsetup.exe /configure yourconfigfile.xml",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The Cloud Policy overview does not describe a Presenter view layout setting.",
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "The ODT configuration file specifies the channel with the Updates element's Channel attribute, for example Current.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Presenter view layout customization Cloud Policy Group Policy disable PowerShell Graph API. Opened and read https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy; it names no Presenter view layout policy.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
+      "quote": "<Configuration>\n    <Updates Channel=\"Current\" />\n</Configuration>",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The channel-change page documents Cloud Update as another way to set the update channel.",
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The update-channel control determines feature delivery timing rather than acting as an enable-or-disable policy for Presenter view customisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
-      "quote": "Use Cloud Update profile assignments in the Microsoft 365 Apps admin center to move eligible devices to Current Channel or Monthly Enterprise Channel.",
+      "quote": "This article explains how to change the update channel for existing Microsoft 365 Apps installations in your organization. You might change channels to adjust feature availability, release timing, or deployment testing.",
       "severity": null,
       "fix": null
     },
@@ -512,7 +512,29 @@
       "n": 45,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The channel-change page documents Microsoft Intune as another way to set the update channel.",
+      "claim": "Cloud Policy automatically adds new user-based Office policy settings as they become available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "As new user-based policy settings are made available for Office, Cloud Policy automatically adds them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The change-update-channel documentation includes Cloud Update as a way to set the channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
+      "quote": "When you assign an eligible device to a profile, Cloud Update moves the device to the profile's corresponding update channel and manages future Office updates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The change-update-channel documentation includes Microsoft Intune as a way to set the channel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
       "quote": "Use the Microsoft Intune settings catalog to configure the update channel and related update settings for Microsoft 365 Apps.",
@@ -520,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 48,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The channel-change page documents Windows Autopatch and its Cloud Update handoff for moving to Current Channel.",
+      "type": "applicability",
+      "claim": "The change-update-channel documentation includes Windows Autopatch among the channel-management methods.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
       "quote": "Windows Autopatch supports Microsoft 365 Apps on Monthly Enterprise Channel. If you need to move devices to Current Channel, follow these steps:",
@@ -531,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 49,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The channel-change page documents Configuration Manager as another way to deploy a channel change.",
+      "type": "applicability",
+      "claim": "The change-update-channel documentation includes Microsoft Configuration Manager as a way to manage a channel change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
       "quote": "If you want Configuration Manager to continue managing updates for Microsoft 365 Apps, use dynamic collections to organize devices by update channel and deploy the Office Deployment Tool to assign the new channel.",
@@ -542,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 50,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The channel-change page documents Microsoft 365 admin center installation options for setting an update channel.",
+      "type": "applicability",
+      "claim": "The change-update-channel documentation includes the Microsoft 365 admin center as a way to set the channel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
       "quote": "Use the Microsoft 365 installation options in the Microsoft 365 admin center to set the default update channel for unmanaged installations.",
@@ -553,26 +575,37 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 51,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The channel-change page explains precedence among channel-management mechanisms.",
+      "claim": "The change-update-channel documentation gives policy precedence between channel-management methods.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
-      "quote": "Use the ODT when the update channel isn't enforced by a higher-precedence policy management method, such as Cloud Update, Microsoft Intune, or Group Policy.",
+      "quote": "Policy precedence\nPriority | Management type | Registry value | Registry path\n1st | Cloud Update | UpdatePath\n2nd | Cloud Update | UpdateBranch\n3rd | Policy Setting | UpdatePath\n4th | Policy Setting | UpdateBranch\n5th | ODT | UpdateUrl",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Open questions; Governance guidance: After rollout",
+      "type": "absence",
+      "claim": "Microsoft has not said whether the custom Presenter view layout is stored per device, presentation or account.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"PowerPoint\" \"Presenter view\" \"layout\" \"saved\"; PowerPoint customize Presenter view layout license price release version layout saved devices account. Opened Cloud Policy overview and Current Channel notes; no storage or roaming statement for these new controls found.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-17T08:54:41.090Z",
+    "at": "2026-12-19T05:46:40.207Z",
     "summary": {
       "links": 8,
-      "unreachable": 0,
+      "unreachable": 6,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -583,23 +616,23 @@
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/current-channel",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/updates/overview-update-channels",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office/ltsc/2024/overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
@@ -608,13 +641,13 @@
       },
       {
         "url": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-management-console",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -623,7 +656,7 @@
         "side": "ui",
         "governs": "Which Microsoft 365 Apps update channel a device uses, and so when new PowerPoint features arrive",
         "docs": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Computer Configuration",
           "Policies",
@@ -632,16 +665,23 @@
           "Updates",
           "Update Channel"
         ],
-        "missing": []
+        "missing": [
+          "Computer Configuration",
+          "Policies",
+          "Administrative Templates",
+          "Microsoft Office 2016",
+          "Updates",
+          "Update Channel"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which Microsoft 365 Apps update channel a device uses, and so when new PowerPoint features arrive",
         "docs": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
-        "reachable": true,
+        "reachable": false,
         "token": "setup.exe /configure",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -667,6 +707,12 @@
     },
     {
       "date": "2026-12-09",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-17",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

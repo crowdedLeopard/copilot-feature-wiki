@@ -4,7 +4,7 @@ slug: "microsoft-teams-account-switching-for-native-mac-controls-via-dock-and-me
 roadmapId: 558340
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Teams for Mac adds controls in the macOS Dock and menu bar for switching between the accounts and tenants a user is signed into. No admin action is needed; optionally review which tenants managed Macs may sign in to."
+summary: "Teams for Mac adds controls in the macOS Dock and menu bar for switching between the accounts and tenants a user is signed into. Optionally review which tenants managed Macs may sign in to."
 status: "launched"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "none"
 impact: "low"
-defaultState: "on"
+defaultState: "unknown"
 action: "none"
 licensing:
   model: "included"
@@ -70,7 +70,7 @@ controls:
     note: "No Teams admin center setting or Teams PowerShell parameter for these controls is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-30"
-updated: "2026-11-30"
+updated: "2026-12-19"
 roadmapModified: "2026-05-27T23:15:50"
 changes:
   - date: "2026-11-30"
@@ -85,26 +85,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 37 statements confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 38 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-19"
+    note: "Corrected: the default state is now Not stated, because Microsoft has not said whether the Dock and menu bar controls appear without admin action; summary and text adjusted to match."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-19"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 37
-  unconfirmed: 1
+  claims: 43
+  confirmed: 43
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "ad187bce48f20ae17e806626baf48bc6"
+  attempts: 0
+  hash: "f7d260d7aa871b905fe190856cba53a1"
 ---
 
 ## What's changing
 
 Teams for Mac gains controls in the macOS Dock and menu bar for switching between the accounts and tenants (organisations) a user is signed into. The roadmap item states that users "will now find controls for switching between the accounts and tenants that they are signed into making it easier to navigate on Mac."
 
-Microsoft Learn does not describe this feature yet (November 2026), so what follows about its behaviour is the roadmap's description. For background, Learn describes the existing in-app route: users click their profile picture at the top right of Teams to view all the accounts and organisations they are signed in with. The roadmap item describes the Dock and menu bar controls as a further place to switch, and the wording ("users will now find") indicates they appear without admin action.
+Microsoft Learn does not describe this feature yet (November 2026), so what follows about its behaviour is the roadmap's description. For background, Learn describes the existing in-app route: users click their profile picture at the top right of Teams to view all the accounts and organisations they are signed in with. The roadmap describes another place to switch accounts, but does not state whether the controls appear automatically.
 
 The roadmap item's status is Launched, with a target of April CY2026, in General Availability and Targeted Release, for the Worldwide (Standard Multi-Tenant) cloud on Mac.
 
@@ -112,7 +116,7 @@ The roadmap item's status is Launched, with a target of April CY2026, in General
 
 This is a navigation change for people who use Teams with several work, school or guest identities on a Mac, such as consultants or staff in multitenant organisations. It makes moving between those organisations quicker, but on the roadmap's description it switches only among accounts and tenants the user is already signed into, so it does not by itself widen what a user can reach.
 
-If nobody acts, Mac users simply find the new controls. The documented [desktop sign-in restriction](https://learn.microsoft.com/microsoftteams/sign-in-teams) limits sign-ins to accounts homed in allowed Microsoft Entra tenants; it does not restrict switching to tenants where users have been invited as guests.
+Microsoft has not stated what happens on arrival if administrators take no action. The documented [desktop sign-in restriction](https://learn.microsoft.com/microsoftteams/sign-in-teams) limits sign-ins to accounts homed in allowed Microsoft Entra tenants; it does not restrict switching to tenants where users have been invited as guests.
 
 ## Risk assessment
 
@@ -186,10 +190,4 @@ If nobody acts, Mac users simply find the new controls. The documented [desktop 
 risk: Low. The roadmap describes switching between accounts and tenants users are already signed into, so this is a new route to existing access rather than new access.
 cost: None. The Teams service description says all supported subscription plans are eligible for the Teams desktop clients, and no separate licence or meter is published for this feature.
 impact: Low. The switching capability is aimed at Mac users working across accounts or organisations.
--->
-
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; summary; What's changing; Why it matters / default: The controls are on by default and appear without any administrator action. | Found: Searched: Microsoft Teams Account Switching Native Mac Controls enabled default admin action; Teams Dock account default. Read roadmap, Teams for Mac prerequisites, sign-in-teams and Set-CsTeamsClientConfiguration; no passage states this feature's default or automatic enablement. | Fix: Set defaultState to "unknown". Replace the summary's second sentence with "Optionally review which tenants managed Macs may sign in to." Replace the last sentence of the second paragraph of What's changing with "The roadmap describes another place to switch accounts, but does not state whether the controls appear automatically." Replace "If nobody acts, Mac users simply find the new controls." with "Microsoft has not stated what happens on arrival if administrators take no action."
 -->
