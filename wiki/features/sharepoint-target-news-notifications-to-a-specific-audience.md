@@ -40,6 +40,9 @@ sources:
   - title: "SharePoint service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description"
     kind: "learn"
+  - title: "Target navigation, news, files, links, and web parts to specific audiences"
+    url: "https://support.microsoft.com/office/target-navigation-news-files-links-and-web-parts-to-specific-audiences-33d84cb6-14ed-4e53-a426-74c38ea32293"
+    kind: "docs"
   - title: "Microsoft 365 Roadmap: SharePoint: Target news notifications to a specific audience"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=583626"
     kind: "roadmap"
@@ -82,19 +85,23 @@ changes:
     note: "New briefing: planned option for news authors to notify a chosen audience, with the existing news-site and notification controls."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 48 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-19"
+    note: "Corrected: targeting a post is now said not to change its access permissions; removed the claims that audience membership is managed outside SharePoint and that a targeted group is reached in full; dropped checklist steps that had no control row."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-19"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 44
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "a394d1500d0f31deaf6d88c666052798"
+  claims: 47
+  confirmed: 47
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "f41ec6c5d28874c71da5f47c3c3b49c6"
 ---
 
 ## What's changing
@@ -107,17 +114,17 @@ The roadmap item is **In development**, with a target of **January CY2027**, for
 
 ## Why it matters
 
-This turns audience targeting from a filter on who sees news into a way of pushing news to people. A communicator who targets a large Microsoft Entra group will reach everyone in it, whether or not they follow the site, so the groups used as audiences, and how accurate their membership is, start to decide who gets interrupted. Badly maintained or overly broad groups will mean notifications to the wrong people.
+This turns audience targeting from a filter on who sees news into a way of pushing news to people. The roadmap says readers will no longer need to follow the site to be notified, so the groups used as audiences, and how accurate their membership is, start to decide who gets interrupted. Badly maintained or overly broad groups will mean notifications to the wrong people.
 
 The roadmap describes this as a choice each author makes, so nothing changes until an author uses it; existing automatic notifications continue as they are. The decisions for administrators are which sites are organisation news sites, since the option is scoped to them, and which groups communicators should target.
 
 ## Risk assessment
 
 **Data exposure**
-- Audience targeting is not a permission. Microsoft documents that it "filters content and isn't a security measure", so a post targeted at a group is still readable by anyone with access to the site. For existing Teams notifications, Microsoft lists access to the post as a condition of being notified; it has not said whether the new option applies the same condition.
+- Audience targeting is not a permission. Microsoft documents that it "filters content and isn't a security measure", so targeting a post does not change its access permissions. For existing Teams notifications, Microsoft lists access to the post as a condition of being notified; it has not said whether the new option applies the same condition.
 
 **Security & identity**
-- Audiences are Microsoft Entra groups (security groups, Microsoft 365 Groups and dynamic groups are supported for audience targeting). Who receives a notification therefore depends on group membership, which is managed outside SharePoint.
+- Audiences are Microsoft Entra groups (security groups, Microsoft 365 Groups and dynamic groups are supported for audience targeting). Who receives a notification therefore depends on group membership.
 
 **Autonomy & actions**
 - No change: the option sends notifications when an author chooses it; it does not act on its own.
@@ -145,14 +152,12 @@ Microsoft documents no separate licence, meter or charge for targeted news notif
 
 ### Before rollout
 - Run Get-SPOOrgNewsSite to list the organisation news sites, since the roadmap scopes the option to those sites and home sites, and remove any that should not publish organisation-wide news with Remove-SPOOrgNewsSite.
-- Review who can create pages on each organisation news site, because those people are the authors who will be able to choose the audience.
-- Agree with corporate communications which Microsoft Entra groups may be used as audiences, and check those groups' membership is current.
+- Agree with corporate communications which Microsoft Entra groups may be used as audiences.
 - Brief authors that audience targeting filters content and does not restrict access to the post.
 
 ### At rollout
-- Confirm with site owners that audience targeting is enabled on the pages library of each organisation news site, which Microsoft requires for targeting news posts today.
 - Publish a test post targeted at a small group and confirm which channel the notification arrives on and that people outside the group are not notified.
-- Tell the help desk that users may now receive news notifications from sites they do not follow, and where users can switch SharePoint notifications in Teams.
+- Tell the help desk that users may now receive news notifications from sites they do not follow.
 
 ### After rollout
 - Collect feedback from communicators and recipients on notification volume and adjust which groups are approved as audiences.
@@ -185,20 +190,14 @@ Microsoft documents no separate licence, meter or charge for targeted news notif
 - Will the SharePoint mobile app's **Allow notifications** setting apply to these notifications, and will they reach GCC High and DoD users, given that the mobile app's notifications are not available in US government environments?
 
 <!-- rationale
-risk: Low. Each author chooses whether to use the option, and Microsoft documents audience targeting as a content filter, not a permission: who can open the post is still decided by site permissions.
+risk: Low. Each author chooses whether to use the option, and Microsoft documents audience targeting as a content filter, not a permission: who can open the post is still decided by its access permissions.
 cost: Low. News, organisation news and audience targeting are listed as SharePoint features across all plans that include SharePoint; the cost is briefing communicators and agreeing audience groups. Nothing feature-specific is published.
 impact: Medium. Corporate communicators on organisation news sites decide who is notified, and the people in the groups they pick may receive notifications for sites they have never followed.
 -->
 
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; rationale: risk / behaviour: A targeted post is readable by anyone with access to the site, with site permissions deciding who can open it. | Found: When you assign unique permissions to sites, libraries, and items, those items no longer inherit permissions from their parent site. | Fix: Replace 'so a post targeted at a group is still readable by anyone with access to the site' with 'so targeting a post does not change its access permissions'. In the risk rationale, replace 'who can open the post is still decided by site permissions' with 'who can open the post is still decided by its access permissions'. | Source: https://learn.microsoft.com/sharepoint/understanding-permission-levels
-- [contradicted, blocker] Risk assessment: Security & identity / behaviour: Audience group membership is managed outside SharePoint. | Found: If you're on a team site, follow these steps: 1. Select members. ... 2. In the Group membership dialog, select Add members. | Fix: Remove ', which is managed outside SharePoint' from the sentence. Microsoft documents membership management from SharePoint team sites; the remaining statement that notification recipients depend on group membership can stay. | Source: https://learn.microsoft.com/sharepoint/customize-sharepoint-site-permissions
-- [unsupported, major] Why it matters / behaviour: A communicator targeting a large Microsoft Entra group will reach everyone in it. | Found: Searched: SharePoint audience targeted news notifications recipient permissions everyone group channel limit. Read the roadmap, Teams news notifications and audience-targeting guidance; none guarantees delivery to every member for the new option. | Fix: Replace 'A communicator who targets a large Microsoft Entra group will reach everyone in it, whether or not they follow the site' with 'The roadmap says readers will no longer need to follow the site to be notified'. Keep the subsequent analysis about audience membership.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: Existing SharePoint app in Teams news notifications include posts from followed sites or people the recipient works closely with. | Found: News is published to a SharePoint team or communication site a user follows or by someone a user works closely with. | Fix: Add: 'Microsoft's troubleshooting page describes this differently: news published to a site you follow or that someone who works closely with you follows.' Cite https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications. | Source: https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-news-notifications
-- [supported, minor] Governance controls / role: Enabling audience targeting for a pages library is a site-owner setting. | Found: You must be the site owner to enable audience targeting for a library for the first time. | Fix: Add https://support.microsoft.com/office/target-navigation-news-files-links-and-web-parts-to-specific-audiences-33d84cb6-14ed-4e53-a426-74c38ea32293 to sources for the site-owner requirement. | Source: https://support.microsoft.com/office/target-navigation-news-files-links-and-web-parts-to-specific-audiences-33d84cb6-14ed-4e53-a426-74c38ea32293
-- [supported, minor] Risk assessment: Change & support; Governance guidance: At rollout / admin-path: Teams users can switch specific SharePoint notification types under Settings > Notifications and activity > SharePoint. | Found: On Teams desktop and web, specific notification types can be selectively enabled or disabled under Settings > Notifications and activity > SharePoint. | Fix: Keep the cited path, but add: 'Microsoft's troubleshooting page instead gives Settings > Notifications and activity > Apps > Viva Connections.' Cite https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications. | Source: https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-news-notifications
-- [contradicted, minor] Governance guidance; Governance controls / consistency: The checklist asks readers to review controls that have no corresponding controls-table rows. | Found: Review who can create pages ... check those groups' membership ... Confirm ... audience targeting is enabled ... where users can switch SharePoint notifications in Teams. The table covers only the tenant switch, organisation news sites and mobile notifications. | Fix: The checklist's page-creation permissions review, audience-group membership check, pages-library targeting check and Teams user-notification setting have no corresponding rows. Remove these checklist instructions to align the checklist with the existing table; do not add control rows in this correction.
+- [supported, minor] Risk assessment: Change & support / admin-path: Users can toggle SharePoint notification types under Teams Settings > Notifications and activity > SharePoint. | Found: On Teams desktop and web, specific notification types can be selectively enabled or disabled under Settings > Notifications and activity > SharePoint. These settings are respected on Teams mobile as well. | Fix: Replace the sentence with: 'On Teams desktop and web, the SharePoint app documentation gives Settings > Notifications and activity > SharePoint; Microsoft's troubleshooting page instead gives Settings > Notifications and activity > Apps > Viva Connections. Both say these settings are respected on mobile.' Cite https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications alongside the existing source. | Source: https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-news-notifications
+- [supported, minor] Scope: Who uses it / role: People with permission to create pages on a site can author news posts there. | Found: If you're a site member with edit permissions, you can add pages. ... News: Converts this page to a News post on your site. | Fix: Cite https://support.microsoft.com/office/create-and-use-modern-pages-on-a-sharepoint-site-b3d46deb-27a6-4b1e-87b8-df851e503dec for this sentence. The cited Distribute corporate news URL now returns Microsoft Viva overview rather than the author-permissions guidance. | Source: https://support.microsoft.com/office/create-and-use-modern-pages-on-a-sharepoint-site-b3d46deb-27a6-4b1e-87b8-df851e503dec
 -->

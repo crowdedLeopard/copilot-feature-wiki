@@ -37,6 +37,12 @@ sources:
   - title: "Microsoft Edge for Business"
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-for-business"
     kind: "learn"
+  - title: "Overview of Progressive Web Apps (PWAs)"
+    url: "https://learn.microsoft.com/microsoft-edge/progressive-web-apps/"
+    kind: "learn"
+  - title: "Use Progressive Web Apps (PWAs) in Microsoft Edge"
+    url: "https://learn.microsoft.com/microsoft-edge/progressive-web-apps/ux"
+    kind: "learn"
   - title: "Whether users can install web apps from Microsoft Edge (Group Policy (Administrative Templates))"
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/webappinstallbyuserenabled"
     kind: "learn"
@@ -83,7 +89,7 @@ controls:
     note: "User-side opt-out documented for automatic link handling; not stated to govern the version 145 change."
 confidence: "medium"
 created: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-19"
 roadmapModified: "2026-02-19T00:15:25"
 changes:
   - date: "2026-12-12"
@@ -92,19 +98,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 3 of 43 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 47 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-19"
+    note: "Corrected: removed unsupported statements that the change reaches no new data and opens content under the same profile, and narrowed the impact rationale on users without installed PWAs; added the PWA overview and usage pages as sources."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-19"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 47
-  confirmed: 44
-  unconfirmed: 3
+  confirmed: 47
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "cce1910a3c352b7f93d2f37dd5f2017a"
+  attempts: 0
+  hash: "9774a5f9a2200f8467a92100ca2e3c9b"
 ---
 
 ## What's changing
@@ -126,7 +136,7 @@ Microsoft has not stated what happens on arrival or whether the behaviour can be
 ## Risk assessment
 
 **Data exposure**
-- No change described: the feature routes a link to an app window or a tab and reads no new data. Content opens under the same browser profile either way.
+- No change to data exposure is described in the roadmap or Edge 145 release entry.
 
 **Security & identity**
 - No change described to sign-in or identity. Which apps can capture links depends on which PWAs are installed, which `WebAppInstallByUserEnabled` and `WebAppInstallForceList` govern.
@@ -192,18 +202,13 @@ Microsoft has not stated what happens on arrival or whether the behaviour can be
 - Was the change on for all users from Version 145.0.3800.58, or released gradually?
 
 <!-- rationale
-risk: Low. The change decides where a link opens for apps users already have installed; it reaches no new data and acts on nothing by itself.
+risk: Low. The change decides where a link opens for apps users already have installed; it acts on nothing by itself.
 cost: Low. The only cost the sources show is helpdesk and communication time; Microsoft has published no licence or meter for this feature.
-impact: Medium. Users who have installed web apps from Edge may see links open in an app window instead of a tab; users with no installed PWAs see no difference.
+impact: Medium. Users who have installed web apps from Edge may see links open in an app window instead of a tab; the sources do not describe an effect on users without installed PWAs.
 -->
 
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The change reads or reaches no new data. | Found: Searched: '"Microsoft Edge" "navigation management" "data"' and 'Microsoft Edge PWA navigation same profile data access sign in navigation management'; read Edge 145 notes, Handle links to a PWA and PWA overview; none guarantees no new data access. | Fix: Replace the Data exposure bullet with 'No change to data exposure is described in the roadmap or Edge 145 release entry.' Remove 'it reaches no new data' from the risk rationale.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Content opens under the same browser profile whether Edge selects the PWA or a browser tab. | Found: Searched: 'Microsoft Edge PWA navigation same profile data access sign in navigation management'; read Edge 145 notes, Handle links to a PWA, Use PWAs and Edge for Business; none specifies the profile selected by both version 145 navigation routes. | Fix: Remove 'Content opens under the same browser profile either way.'
-- [unsupported, major] rationale: impact (factual premise) / behaviour: Users with no installed PWAs see no difference. | Found: Searched: '"Edge" "navigation management" "without" "PWA"'; read the roadmap and Edge 145 Stable entry; neither guarantees an unchanged experience for users without installed PWAs. | Fix: Replace 'users with no installed PWAs see no difference' with 'the sources do not describe an effect on users without installed PWAs'. This corrects the factual premise, not the Medium impact judgement.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: PWA definition / behaviour: A PWA is a web application that can be installed from a supporting browser and run as an app. | Found: They can either be used directly in a web browser, like a website, or installed on a device from an app store, or by using the app installation feature of a supporting browser. | Fix: Add https://learn.microsoft.com/microsoft-edge/progressive-web-apps/ to sources for the introductory PWA definition. | Source: https://learn.microsoft.com/microsoft-edge/progressive-web-apps/
-- [supported, minor] controls[3].ui; What's changing; Risk assessment; Governance guidance: At rollout; Governance controls / admin-path: Users can opt out of automatic link handling at edge://apps > PWA > Details > Link handling. | Found: In Microsoft Edge, navigate to edge://apps. Find the PWA you want to disable automatic link handling for and click Details. On the PWA details page, under the Link handling section, click the toggle button. | Fix: Keep the cited route but add: 'Use Progressive Web Apps gives edge://apps > app > Open > Details for reaching app details.' Cite https://learn.microsoft.com/microsoft-edge/progressive-web-apps/ux alongside the link-handling article. | Source: https://learn.microsoft.com/microsoft-edge/progressive-web-apps/how-to/handle-urls
+- [supported, minor] controls[3].ui; What's changing; Governance guidance: At rollout / admin-path: The user setting is at edge://apps > PWA > Details > Link handling. | Found: Find the PWA you want to disable automatic link handling for and click **Details**. 3. On the PWA details page, under the **Link handling** section, click the toggle button. | Fix: Keep the cited path, which Handle links to a PWA supports. Add this note: 'The separately cited Use Progressive Web Apps page gives an additional step: at edge://apps, click Open on an app, then Details.' Source: https://learn.microsoft.com/microsoft-edge/progressive-web-apps/ux. | Source: https://learn.microsoft.com/microsoft-edge/progressive-web-apps/how-to/handle-urls
 -->

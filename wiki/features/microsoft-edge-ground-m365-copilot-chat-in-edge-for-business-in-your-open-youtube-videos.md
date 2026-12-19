@@ -105,15 +105,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-16"
+  status: "verified-with-gaps"
+  date: "2026-12-19"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -208,4 +210,10 @@ Policies set through the Microsoft Edge management service are overridden by a c
 risk: Low. The feature reads YouTube videos the user has open, and Microsoft documents it as governed by the existing EdgeEntraCopilotPageContext policy, which can switch off Copilot's access to video transcripts.
 cost: None. Microsoft's Copilot overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licences and lists Copilot Chat in Edge as a way to reach it; no separate charge for video grounding is published.
 impact: Medium. Users who open Copilot Chat in the Edge for Business side pane while watching YouTube notice it; administrators see no new setting.
+-->
+
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance guidance: At rollout / behaviour: Applying a mandatory policy removes dependence on each user's preference. | Found: Mandatory policies override user preferences and prevent the user from changing the policy settings. | Fix: Cite https://learn.microsoft.com/deployedge/configure-microsoft-edge in sources and on the guidance explaining that mandatory policies override user preferences. | Source: https://learn.microsoft.com/deployedge/configure-microsoft-edge
 -->

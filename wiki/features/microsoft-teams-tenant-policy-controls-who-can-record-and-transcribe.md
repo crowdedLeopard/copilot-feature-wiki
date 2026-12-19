@@ -4,7 +4,7 @@ slug: "microsoft-teams-tenant-policy-controls-who-can-record-and-transcribe"
 roadmapId: 579860
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Microsoft plans a Teams meeting policy that sets whether organisers, co-organisers or presenters can start recording and transcription, and whether organisers may change it. Targeted December CY2026; Learn does not describe it yet."
+summary: "Microsoft plans a Teams meeting policy that sets whether organisers, co-organisers or presenters can start recording and transcription, and whether organisers may change it. Targeted December CY2026; Learn documents its PowerShell parameters."
 status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
@@ -28,6 +28,9 @@ sources:
   - title: "MC1560924: Microsoft Teams: Tenant policy controls who can record and transcribe"
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1560924"
     kind: "message-center"
+  - title: "Set-CsTeamsMeetingPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
+    kind: "learn"
   - title: "Manage Teams recording policies for meetings and events"
     url: "https://learn.microsoft.com/microsoftteams/meeting-recording"
     kind: "learn"
@@ -70,8 +73,11 @@ controls:
       surface: "Teams admin center"
       path: "Meetings > Meeting policies > policy > Recording & transcription > Who can record and transcribe"
       docs: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1560924"
-    api: null
-    note: "Announced rollout path per MC1560924, not a control already launched; Learn does not document it at the time of writing (November 2026). No automation is documented."
+    api:
+      kind: "powershell"
+      call: "Set-CsTeamsMeetingPolicy -Identity <policy name> -WhoCanRecordAndTranscribeDefaultOption OrganizersAndCoOrganizersOnly -WhoCanRecordAndTranscribeAllowOverride Disabled"
+      docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
+    note: "Admin centre path as announced in MC1560924, not a control already launched. -WhoCanRecordAndTranscribeAllowOverride Disabled enforces the role setting; Enabled (default) lets organisers change it."
   - governs: "Whether meeting recording is allowed for users with a policy"
     scope: "user"
     ui:
@@ -138,26 +144,30 @@ changes:
     note: "Correction: added the Settings for Teams meetings and chats step to the sensitivity label path; status text now matches the roadmap record (Rolling out)."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 6
+  - date: "2026-12-19"
+    note: "Correction: Learn now documents the policy's PowerShell parameters, so the first control row gains its Set-CsTeamsMeetingPolicy call; the 'not documented' statements were replaced with that documentation."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+version: 7
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-19"
-  version: 6
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 65
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "0e3bc11b241b005cbed3d5a02c8c550e"
+  contradicted: 0
+  attempts: 0
+  hash: "23af7034678c65a0065f36429c23c0e5"
 ---
 
 ## What's changing
 
 Microsoft plans to let Teams administrators use meeting policies to decide who can start recording and transcription in a meeting. According to the roadmap item, an administrator can restrict these permissions to organisers and co-organisers, or extend them to presenters, and can decide whether organisers may change the setting or whether the policy enforces it.
 
-Microsoft Learn does not describe this tenant policy yet, so the behaviour above is the roadmap's and Message Center's description. Today Learn documents who can record as a choice made by the meeting organiser (organisers and co-organisers, or organisers, co-organisers and presenters), which a meeting template or sensitivity label can enforce. Learn also states that no admin policy exists for **Who can record**: a meeting policy can only disable recording completely.
+Microsoft Learn now documents the policy through Set-CsTeamsMeetingPolicy parameters -WhoCanRecordAndTranscribeDefaultOption and -WhoCanRecordAndTranscribeAllowOverride. Microsoft's recording options overview ("Manage Microsoft Teams meeting recording and transcription options for sensitive meetings") still documents who can record as a choice made by the meeting organiser (organisers and co-organisers, or organisers, co-organisers and presenters), which a meeting template or sensitivity label can enforce, and still states that no admin policy exists for **Who can record**: a meeting policy can only disable recording completely. The two Learn pages disagree at the time of writing (December 2026).
 
 The roadmap item is Rolling out, targeted for December CY2026 as General Availability, for Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, on Android, Desktop, iOS and Mac. It has no preview date and no more-info link. The target is Microsoft's plan, not a commitment.
 
@@ -217,7 +227,7 @@ The only cost the sources support is administrator time and communication to org
 
 ### At rollout
 
-- Watch Message center and the Teams admin center meeting policies page for the new setting before assigning it; Learn does not document it yet.
+- Watch Message center and the Teams admin center meeting policies page for the new setting before assigning it.
 - Pilot the policy with one group through a custom meeting policy before changing the Global policy.
 - Tell organisers whether they can still change the setting or whether the policy enforces it.
 
@@ -233,7 +243,7 @@ The only cost the sources support is administrator time and communication to org
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Who can start recording and transcription (the planned tenant policy)</strong><br><small>User</small><br><small class="controls__note">Announced rollout path per MC1560924, not a control already launched; Learn does not document it at the time of writing (November 2026). No automation is documented.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Recording &amp; transcription › Who can record and transcribe <a href="https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1560924" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Who can start recording and transcription (the planned tenant policy)</strong><br><small>User</small><br><small class="controls__note">Admin centre path as announced in MC1560924, not a control already launched. -WhoCanRecordAndTranscribeAllowOverride Disabled enforces the role setting; Enabled (default) lets organisers change it.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Recording &amp; transcription › Who can record and transcribe <a href="https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1560924" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -WhoCanRecordAndTranscribeDefaultOption OrganizersAndCoOrganizersOnly -WhoCanRecordAndTranscribeAllowOverride Disabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether meeting recording is allowed for users with a policy</strong><br><small>User</small><br><small class="controls__note">Existing control. It switches recording on or off. MC1560924 says the new policy remains subject to existing recording and transcription availability controls.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Meeting recording <a href="https://learn.microsoft.com/microsoftteams/meeting-recording" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowCloudRecording $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-recording" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether meeting transcription is allowed for users with a policy</strong><br><small>User</small><br><small class="controls__note">Existing control. Learn says it is both a per-organiser and a per-user policy setting.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Transcription <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowTranscription $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Who can record in meetings that use a template (enforced or left to the organiser)</strong><br><small class="controls__note">Existing alternative, per meeting; needs Teams Premium. No setter was found.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting templates › Add › Recording &amp; transcription › Who can record <a href="https://learn.microsoft.com/microsoftteams/create-custom-meeting-template" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -241,13 +251,12 @@ The only cost the sources support is administrator time and communication to org
 </tbody>
 </table>
 
-At the time of writing (November 2026), Microsoft Learn documents no PowerShell parameter for the new policy. The admin centre path in the first row is the path MC1560924 announces for the rollout, not a control already launched. Learn states that there is no admin policy for **Who can record**.
+PowerShell uses -WhoCanRecordAndTranscribeDefaultOption: OrganizersAndPresentersOnly (default) or OrganizersAndCoOrganizersOnly; -WhoCanRecordAndTranscribeAllowOverride is Enabled by default, or Disabled to enforce the role restriction. The admin centre path in the first row is the path MC1560924 announces for the rollout, not a control already launched. The recording options overview page still states that there is no admin policy for **Who can record**, which disagrees with the Set-CsTeamsMeetingPolicy reference.
 
 The existing recording and transcription toggles decide whether recording or transcription is allowed at all, not who within a meeting can start it. Learn says that to prevent meetings and events being recorded entirely you must use the recording policies in the Teams admin center, which a template or sensitivity label cannot do. Templates and labels set who can record per meeting and need Teams Premium. A label's **Who can record and transcribe** option does not take effect in Meet Now meetings.
 
 ## Open questions
 
-- What is the PowerShell parameter for the new policy? Watch the Set-CsTeamsMeetingPolicy reference and the Teams recording policies page on Microsoft Learn.
 - Does the policy need a Teams Premium or Copilot licence, as the organiser-level setting does? Watch Message center and the Teams Premium licensing pages.
 - How does an enforced policy interact with the Copilot setting On with saved transcript required?
 - Does the policy apply to channel meetings and events?
@@ -258,11 +267,8 @@ cost: Low. Admin time and organiser communication are the only costs the sources
 impact: Medium. Organisers and presenters notice if an admin enforces it: presenters who can record today could lose that ability, and organisers could lose the per-meeting choice.
 -->
 
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary; What's changing; Governance guidance; controls[0].note / absence: Microsoft Learn does not yet describe the tenant policy. | Found: Sets which meeting roles can start recording or transcription by default in meetings organized by users assigned this policy. | Fix: Replace the present-tense claims that Learn does not describe the policy with: 'Microsoft Learn now documents the policy through Set-CsTeamsMeetingPolicy parameters -WhoCanRecordAndTranscribeDefaultOption and -WhoCanRecordAndTranscribeAllowOverride.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy in sources. In What's changing, replace the claim that behavior is known only from the roadmap and Message Center with this sentence. The recording-options overview still reports no admin policy, so retain that only as an explicitly attributed documentation discrepancy. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
-- [contradicted, blocker] controls[0].api; controls[0].note; Governance controls; Open questions / absence: No automation or PowerShell parameter is documented for the new tenant recording and transcription policy. | Found: Use `-WhoCanRecordAndTranscribeAllowOverride` to control whether organizers can change this default. The role setting doesn't enable recording or transcription if `-AllowCloudRecording` or `-AllowTranscription`, respectively, is turned off. | Fix: Set controls[0].api to kind 'powershell', call 'Set-CsTeamsMeetingPolicy -Identity <policy name> -WhoCanRecordAndTranscribeDefaultOption OrganizersAndCoOrganizersOnly -WhoCanRecordAndTranscribeAllowOverride Disabled', docs 'https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy', and update the rendered API cell. Replace the note's automation absence and the Governance controls PowerShell-absence sentence with: 'PowerShell uses -WhoCanRecordAndTranscribeDefaultOption: OrganizersAndPresentersOnly (default) or OrganizersAndCoOrganizersOnly; -WhoCanRecordAndTranscribeAllowOverride is Enabled by default, or Disabled to enforce the role restriction.' Remove the answered PowerShell question from Open questions. Keep the existing Message Center UI citation and rollout qualifier. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[4].ui; controls[4].note / admin-path: The label route reaches Settings for Teams meetings and chats through the printed Purview wizard steps, with the control named in the note. | Found: On the **Settings for Teams meetings and chats** page, choose the following values: | Fix: Complete controls[4].ui.path and its rendered counterpart as 'Solutions > Information protection > Labels > Create a label > Define the scope for this label > Choose protection settings for types of items you selected > Protect Teams meetings and chats > Settings for Teams meetings and chats > Control who can record and transcribe'. The existing note correctly names the Files & other data assets, Emails and Meetings scope selections; keep it. | Source: https://learn.microsoft.com/microsoftteams/configure-meetings-sensitive-protection
+- [supported, minor] controls[4].ui / admin-path: The label path reaches the Settings for Teams meetings and chats wizard page through the listed Purview navigation and protection choices. | Found: On the Settings for Teams meetings and chats page, choose the following values: ... Select Control who can record and transcribe and choose Organizers and co-organizers from the dropdown list. | Fix: Complete controls[4].ui.path and its rendered counterpart as 'Solutions > Information protection > Labels > Create a label > Define the scope for this label > Choose protection settings for types of items you selected > Protect Teams meetings and chats > Settings for Teams meetings and chats > Control who can record and transcribe'. The existing note already names the last control; the cited page documents it at https://learn.microsoft.com/microsoftteams/configure-meetings-sensitive-protection. | Source: https://learn.microsoft.com/microsoftteams/configure-meetings-sensitive-protection
 -->

@@ -151,14 +151,16 @@ changes:
     note: "Corrected: the 350 unlicensed-admin limit is now attributed to the Graph action reference; two checklist items narrowed to the controls in the table; supporting sources added for attestation, endpoint security, EPM, Purview and Dataverse."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 112 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-19"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 110
-  confirmed: 110
+  claims: 112
+  confirmed: 112
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -247,9 +249,9 @@ Permissions from several groups add up and there is no deny permission. By defau
 - The custom role page asks for the Entra Intune Service Administrator role to create or assign roles, while the assignment page names Intune Role Administrator. Which applies to custom role creation?
 - When will Scoped permissions become the default?
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risks and limits: No scope tag means every tag; What to check / behaviour: An assignment with no scope tag exposes all objects allowed by the administrator's permissions. | Found: If a role assignment has no scope tag, that IT admin can see all objects based on the IT admins permissions. Admins that have no scope tags essentially have all scope tags. | Fix: Keep the supported statement, but append: 'The RBAC overview separately says that users without scope tags, or with tags from different assignments, can see only devices that are part of some scope tags and cannot see all devices.' Cite https://learn.microsoft.com/intune/fundamentals/role-based-access-control/overview#multiple-role-assignments for this differing device-visibility guidance. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/scope-tags
-- [supported, minor] controls[2].api / command: POST /beta/deviceManagement/roleScopeTags creates a scope-tag definition. | Found: POST https://graph.microsoft.com/beta/deviceManagement/roleScopeTags; displayName | String | The display or friendly name of the Role Scope Tag.; description | String | Description of the Role Scope Tag. | Fix: Keep the call unchanged and append to controls[2].note: 'The request body sets displayName and description.' | Source: https://learn.microsoft.com/graph/api/intune-rbac-rolescopetag-create?view=graph-rest-beta
+- [supported, minor] controls[2].api / command: POST /beta/deviceManagement/roleScopeTags creates a scope-tag definition. | Found: POST https://graph.microsoft.com/beta/deviceManagement/roleScopeTags ... displayName | String | The display or friendly name of the Role Scope Tag. ... description | String | Description of the Role Scope Tag. | Fix: Keep the call unchanged and append to controls[2].note and its rendered counterpart: 'The request body sets displayName and description.' | Source: https://learn.microsoft.com/graph/api/intune-rbac-rolescopetag-create?view=graph-rest-beta
+- [supported, minor] Risks and limits: No scope tag means every tag; What to check / behaviour: An assignment without a scope tag allows visibility of all objects permitted by the administrator's permissions. | Found: If a role assignment has no scope tag, that IT admin can see all objects based on the IT admins permissions. Admins that have no scope tags essentially have all scope tags. | Fix: Append to the no-scope-tag risk bullet: 'The RBAC overview separately says that users without scope tags, or with tags from different assignments, can see only devices that are part of some scope tags and cannot see all devices.' Cite https://learn.microsoft.com/intune/fundamentals/role-based-access-control/overview#multiple-role-assignments for this conflicting device-visibility guidance. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/scope-tags
 -->

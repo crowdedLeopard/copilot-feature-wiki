@@ -89,15 +89,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 57
+  claims: 57
+  confirmed: 56
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -189,8 +191,8 @@ cost: Low. The only cost the sources show is admin time to answer questions abou
 impact: Low. The visible change is one removed toggle in Edge privacy settings and on the InPrivate new tab page; users who never turned it on see no difference.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action; Governance guidance / Before rollout / consistency: The action rating is none although the guidance calls for a policy decision and communication about an automatic change. | Found: action: "none" Decide, with your privacy or security lead, whether users who relied on Strict in InPrivate should have Strict enforced for the whole profile through that policy. | Fix: Change action from "none" to "prepare". The standard defines prepare for an automatic low-risk change needing a decision or communication; none means awareness only, with nothing to configure or decide.
+- [contradicted, minor] front matter: action; Governance guidance / Before rollout and At rollout / consistency: The action rating is none although the guidance calls for a policy decision and communication about an automatic change. | Found: action: "none" Decide, with your privacy or security lead, whether users who relied on Strict in InPrivate should have Strict enforced for the whole profile through that policy. Brief the help desk that the toggle is gone in Edge 153 | Fix: Change action from "none" to "prepare". The assessment scale defines prepare for an automatic low-risk change needing a decision or communication; none means awareness only, with nothing to configure or decide.
 -->

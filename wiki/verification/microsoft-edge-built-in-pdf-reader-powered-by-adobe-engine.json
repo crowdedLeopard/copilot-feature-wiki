@@ -3,7 +3,7 @@
   "roadmapId": 489231,
   "title": "Microsoft Edge: built-in PDF reader now runs on Adobe's PDF engine, and the opt-out policy is deprecated",
   "status": "verified",
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,29 +14,40 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 80,
-    "confirmed": 80,
+    "claims": 81,
+    "confirmed": 81,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing is supported by the roadmap record and Microsoft's documentation. It accurately reports the Windows enterprise default, free built-in reader, paid Adobe features and deprecated opt-out controls, while explicitly identifying Microsoft's conflicting default and legacy-engine removal statements.",
+  "summary": "The briefing passes: the default Windows enterprise experience, free built-in reader, paid Adobe features and all four policy controls are supported. It accurately reports Microsoft's conflicting legacy-engine removal guidance and distinguishes policy deprecation from planned obsolescence.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "This roadmap item concerns Microsoft Edge.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "\"products\": [\"Microsoft Edge\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -47,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is October CY2025.",
@@ -58,7 +69,18 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -69,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "front matter: platforms; Scope",
       "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
+      "claim": "The roadmap lists the platform as Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -80,10 +102,21 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "title; What's changing",
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-05-18T22:30:51.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-05-18T22:30:51\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing",
       "type": "behaviour",
-      "claim": "The new built-in Edge PDF reader uses Adobe Acrobat's PDF rendering engine instead of the legacy engine.",
+      "claim": "Edge's built-in PDF reader uses Adobe Acrobat's PDF rendering engine instead of its legacy engine.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
       "quote": "The policy lets Microsoft Edge launch the new version of the built-in PDF reader that's powered by Adobe Acrobat's PDF rendering engine.",
@@ -91,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "What's changing",
+      "n": 10,
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The FAQ describes an engine integration, not integration of the Adobe Acrobat or Adobe Reader applications.",
+      "claim": "The integration is a PDF engine, not the Adobe Acrobat or Adobe Reader applications.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
       "quote": "No, this is not an integration of the Adobe Acrobat or Adobe Reader applications. This is an integration of a new PDF engine.",
@@ -102,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 11,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The FAQ promises full feature parity with the legacy reader and no loss of functionality.",
+      "claim": "Microsoft's FAQ promises full feature parity with the legacy reader and no lost functionality.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
       "quote": "The built-in Microsoft Edge PDF solution with the Adobe Acrobat PDF engine will have full feature parity with the legacy Microsoft Edge PDF solution. No functionality will be lost.",
@@ -113,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationales: risk, impact",
+      "n": 12,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk, impact",
       "type": "default",
-      "claim": "The Adobe-powered PDF viewer is the default for enterprise users on Windows, subject to the documented legacy-reader opt-out.",
+      "claim": "The Adobe-powered PDF viewer is the default experience for enterprise users on Windows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
       "quote": "In Microsoft Edge Stable version 141, the Adobe-powered PDF viewer is now the default experience for enterprise users on Windows.",
@@ -124,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 13,
       "where": "What's changing",
       "type": "date",
       "claim": "The cited Edge Stable version 141 release notes are dated October 2, 2025.",
@@ -135,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Version 141's release notes describe a phased migration to the new PDF viewer.",
+      "claim": "The version 141 release notes describe a phased migration to the Adobe viewer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
       "quote": "Migration occurs on a phased rollout and will continue over the next few months.",
@@ -146,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The version 141 release notes direct tenant administrators to Message center post MC1154300.",
+      "claim": "Those release notes direct tenant administrators to Message center post MC1154300.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
       "quote": "Also, tenant admins can find additional details in the Message Center section of the Microsoft 365 Admin Center under MC1154300.",
@@ -157,18 +190,7 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The FAQ identifies September 29, 2026 as its last update.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
-      "quote": "Last updated: September 29, 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
+      "n": 16,
       "where": "What's changing; Why it matters",
       "type": "availability",
       "claim": "The FAQ says the commercial rollout has completed and shipped to all enterprise customers.",
@@ -179,10 +201,21 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; Governance guidance; rationale: impact",
+      "n": 17,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The FAQ identifies September 29, 2026 as its last update.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
+      "quote": "Last updated: September 29, 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Governance guidance: At rollout; rationale: impact",
       "type": "behaviour",
-      "claim": "Users of the new viewer see an Adobe brand mark in the bottom corner of the PDF view.",
+      "claim": "Users see an Adobe brand mark in the bottom corner of the PDF view.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
       "quote": "Visually, users will see an unobtrusive Adobe brand mark in the bottom corner of their PDF view.",
@@ -190,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 19,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The Adobe brand mark is not a watermark.",
@@ -201,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Adobe brand mark is not added to saved PDFs.",
+      "claim": "The brand mark is not added to saved PDFs.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
       "quote": "it will not be added to PDFs opened, saved, or printed in Microsoft Edge.",
@@ -212,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Adobe brand mark is not added to printed PDFs.",
+      "claim": "The brand mark is not added to printed PDFs.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
       "quote": "it will not be added to PDFs opened, saved, or printed in Microsoft Edge.",
@@ -223,8 +256,8 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Governance guidance",
+      "n": 22,
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "The viewer offers an option to try Adobe's advanced features.",
       "status": "supported",
@@ -234,9 +267,9 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "summary; What's changing; controls[0].note; Governance controls",
-      "type": "availability",
+      "n": 23,
+      "where": "summary; What's changing; Why it matters; controls[0].note; Governance controls",
+      "type": "behaviour",
       "claim": "NewPDFReaderEnabled is deprecated starting in Edge version 156.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
@@ -245,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 24,
       "where": "What's changing",
       "type": "date",
-      "claim": "Edge version 156's Stable main release is dated October 22, 2026.",
+      "claim": "Edge version 156 reached Stable on October 22, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
       "quote": "Version 156.0.4314.42: October 22, 2026 (Stable) - Main Release",
@@ -256,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 25,
       "where": "What's changing; Why it matters; controls[0].note; Governance guidance; Governance controls",
-      "type": "availability",
-      "claim": "NewPDFReaderEnabled is planned to become obsolete starting with Edge version 162.",
+      "type": "behaviour",
+      "claim": "NewPDFReaderEnabled is planned to become obsolete starting in Edge version 162.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
       "quote": "The policy will remain supported for a minimum of 6 major releases and is planned to become obsolete starting in Microsoft Edge version 162.",
@@ -267,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 26,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Once NewPDFReaderEnabled becomes obsolete, organisations cannot use it to opt out of the new reader.",
+      "claim": "Once obsolete, NewPDFReaderEnabled will no longer allow organisations to opt out of the new PDF reader.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
       "quote": "Once obsolete, organizations will no longer be able to use this policy to opt out of the new PDF reader.",
@@ -278,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "summary; Governance guidance",
+      "n": 27,
+      "where": "summary; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Microsoft recommends removing the opt-out policy before it becomes obsolete.",
+      "claim": "Microsoft recommends removing NewPDFReaderEnabled before it becomes obsolete.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
       "quote": "Your organization should remove this policy before it becomes obsolete.",
@@ -289,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 28,
       "where": "What's changing; controls[1].note; Governance controls",
-      "type": "availability",
-      "claim": "NewPDFReaderWebView2List is deprecated starting with WebView2 version 156.",
+      "type": "behaviour",
+      "claim": "NewPDFReaderWebView2List is deprecated starting in WebView2 version 156.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies",
       "quote": "Starting in Microsoft Edge WebView2 version 156, this policy is deprecated as the built-in PDF reader experience has transitioned to the newer version.",
@@ -300,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; controls[1].note; Governance guidance; Governance controls",
-      "type": "availability",
-      "claim": "NewPDFReaderWebView2List is planned to become obsolete starting with WebView2 version 162.",
+      "n": 29,
+      "where": "What's changing; controls[1].note; Governance guidance: At rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "NewPDFReaderWebView2List is planned to become obsolete starting in WebView2 version 162.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies",
       "quote": "The policy will remain supported for a minimum of 6 major releases and is planned to become obsolete starting in Microsoft Edge WebView2 version 162.",
@@ -311,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 30,
       "where": "What's changing; Open questions",
-      "type": "availability",
-      "claim": "One FAQ statement schedules legacy-engine removal for Edge version 156.",
+      "type": "behaviour",
+      "claim": "The FAQ says the legacy PDF engine is scheduled for removal in Edge version 156.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
       "quote": "the legacy engine in the Microsoft Edge PDF solution is scheduled to be removed in Edge version 156",
@@ -322,9 +355,9 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 31,
       "where": "What's changing; Open questions",
-      "type": "availability",
+      "type": "date",
       "claim": "The FAQ timeline separately plans legacy-engine removal approximately three months after opt-out policy deprecation.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
@@ -333,9 +366,9 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 32,
       "where": "What's changing",
-      "type": "availability",
+      "type": "date",
       "claim": "The FAQ qualifies the exact legacy-engine removal timing as subject to change.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
@@ -344,21 +377,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Why it matters; Governance guidance; rationale: risk",
-      "type": "behaviour",
-      "claim": "Disabling NewPDFReaderEnabled selects the existing reader according to its policy reference.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
-      "quote": "If you disable or don't configure this policy, Microsoft Edge will use the existing PDF reader to open all PDF files.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
+      "n": 33,
       "where": "Why it matters",
       "type": "default",
-      "claim": "The policy page also says an unconfigured policy uses the existing reader, conflicting with the release notes' new default.",
+      "claim": "The policy reference still says disabled or unconfigured NewPDFReaderEnabled uses the existing reader, unlike the release notes' default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
       "quote": "If you disable or don't configure this policy, Microsoft Edge will use the existing PDF reader to open all PDF files.",
@@ -366,10 +388,21 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 34,
+      "where": "Why it matters; Governance guidance: Before rollout; rationale: risk",
+      "type": "behaviour",
+      "claim": "Disabling NewPDFReaderEnabled selects the existing reader, subject to the explicitly reported uncertainty over engine removal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
+      "quote": "If you disable or don't configure this policy, Microsoft Edge will use the existing PDF reader to open all PDF files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "controls[2].note; Why it matters; Cost and licensing; rationale: risk",
       "type": "default",
-      "claim": "The Acrobat subscription button is shown when its policy is enabled or not configured.",
+      "claim": "The Acrobat subscription button appears when ShowAcrobatSubscriptionButton is enabled or unconfigured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showacrobatsubscriptionbutton",
       "quote": "If you enable or don't configure this policy, the button shows up on the native PDF viewer in Microsoft Edge.",
@@ -377,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[2].note; Risk assessment; Cost and licensing; Governance guidance",
-      "type": "applicability",
-      "claim": "Disabling ShowAcrobatSubscriptionButton hides the viewer's Adobe subscription and advanced-features button.",
+      "n": 36,
+      "where": "controls[2].note; Risk assessment; Cost and licensing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Disabling ShowAcrobatSubscriptionButton hides the advanced-features subscription button.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showacrobatsubscriptionbutton",
       "quote": "If you disable this policy, the button isn't visible on the native PDF viewer in Microsoft Edge.",
@@ -388,54 +421,21 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Why it matters; Risk assessment; Cost and licensing",
-      "type": "behaviour",
-      "claim": "The advanced-features option leads to Adobe subscription purchase or Adobe account sign-in and use of the Acrobat extension.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
-      "quote": "Users can sign in with their existing Adobe Acrobat subscription or can select the option to purchase an Adobe Acrobat subscription and download the Adobe Acrobat extension to use these advanced features in Microsoft Edge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The FAQ says using the free built-in reader with Adobe's engine does not result in organisational documents being stored on Adobe servers.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
-      "quote": "Using the free built-in Microsoft Edge PDF reader with the Adobe Acrobat engine will not result in your organizational documents to be stored on Adobe servers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "The Microsoft FAQ does not describe what the Acrobat extension sends to Adobe when a user signs in.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge Adobe Acrobat extension sends documents data Adobe servers FAQ. Opened Microsoft's Edge/Adobe FAQ at techcommunity.microsoft.com/blog/microsoftedgeinsider/3733481; it discusses free-reader storage, but not extension transfers.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 37,
-      "where": "Risk assessment: Security & identity",
+      "where": "Why it matters; Risk assessment: Data exposure; Cost and licensing: Spend control",
       "type": "behaviour",
-      "claim": "Microsoft describes the new engine as bringing strong security for PDF handling.",
+      "claim": "The subscription button lets users discover and buy Adobe premium offerings through the Acrobat extension.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
-      "quote": "This experience includes richer rendering, improved performance, strong security for PDF handling, and greater accessibility.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showacrobatsubscriptionbutton",
+      "quote": "This policy lets the native PDF viewer in Microsoft Edge show a button that lets a user looking for advanced digital document features to discover and subscribe to premium offerings. This is done via the Acrobat extension.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Risk assessment: Security & identity",
+      "where": "Why it matters; Risk assessment: Data exposure, Security & identity",
       "type": "behaviour",
-      "claim": "Existing Acrobat subscribers can sign into their Adobe account to use the advanced features.",
+      "claim": "Users can sign in to their existing Adobe Acrobat account to use advanced features.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
       "quote": "If you already have a paid Adobe Acrobat subscription, you can sign into your existing account to use the advanced features at no additional cost.",
@@ -444,6 +444,39 @@
     },
     {
       "n": 39,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Using the free built-in Adobe-engine reader does not result in organisational documents being stored on Adobe servers.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
+      "quote": "Using the free built-in Microsoft Edge PDF reader with the Adobe Acrobat engine will not result in your organizational documents to be stored on Adobe servers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft's FAQ does not describe what the Acrobat extension sends to Adobe.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge Adobe Acrobat extension documents sent Adobe servers FAQ data. Read the cited FAQ in full through its final question and Learn privacy search excerpts; the FAQ discusses free-reader storage, not extension transfers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Microsoft describes the new engine as providing strong security for PDF handling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
+      "quote": "This experience includes richer rendering, improved performance, strong security for PDF handling, and greater accessibility.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The built-in reader lets users annotate PDFs with ink.",
@@ -454,7 +487,7 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 43,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The built-in reader lets users highlight PDFs.",
@@ -465,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 44,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The FAQ says general users cannot revert to the legacy PDF engine themselves.",
+      "claim": "General users cannot revert to the legacy PDF engine themselves.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
       "quote": "General users will be unable to revert to using the legacy PDF engine in Microsoft Edge after the Adobe Acrobat PDF engine launches.",
@@ -476,21 +509,21 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 45,
       "where": "Risk assessment: Change & support",
       "type": "applicability",
-      "claim": "The separate WebView2 reader policy applies to all WebView2s sharing the same user data folder, potentially across applications.",
+      "claim": "The WebView2 policy applies to all WebView2 instances sharing the same user data folder, potentially across applications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies",
-      "quote": "The policy is applied to all WebView2s sharing the same WebView2 user data folder.",
+      "quote": "The policy is applied to all WebView2s sharing the same WebView2 user data folder. These WebView2s could potentially belong to multiple applications",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "front matter: licensing.model, licensing.notes; Cost and licensing; rationale: cost",
+      "n": 46,
+      "where": "front matter: licensing; Cost and licensing: Licence; rationale: cost",
       "type": "licensing",
-      "claim": "The built-in Edge PDF solution continues to be free, supporting included entitlement for the built-in reader rather than a paid Adobe requirement.",
+      "claim": "The built-in Edge PDF solution remains free, supporting the included licensing model for this engine change.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
       "quote": "The built-in Microsoft Edge PDF solution will continue to be free.",
@@ -498,21 +531,21 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing: Paid add-on from Adobe",
       "type": "licensing",
-      "claim": "Adobe's advanced digital document features within Edge require the Acrobat extension.",
+      "claim": "Adobe's advanced document features in Edge require the Acrobat extension.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
-      "quote": "To access Adobe Acrobat’s advanced digital document features within Microsoft Edge, an Adobe Acrobat extension and a paid Adobe Acrobat subscription is required.",
+      "quote": "To access Adobe Acrobat's advanced digital document features within Microsoft Edge, an Adobe Acrobat extension and a paid Adobe Acrobat subscription is required.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 48,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Adobe's advanced digital document features within Edge require a paid Adobe Acrobat subscription.",
+      "claim": "Adobe's advanced document features in Edge require a paid Adobe Acrobat subscription.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
       "quote": "Activating the advanced features with the Adobe Acrobat PDF extension in Microsoft Edge requires a paid Adobe Acrobat subscription.",
@@ -520,43 +553,43 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Editing text and images is one of the paid advanced features described by the FAQ.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
-      "quote": "Users who want more advanced digital document features—such as the ability to edit text and images, convert PDFs to other file formats, and combine files—can purchase an Acrobat subscription",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Converting PDFs to other formats is one of the paid advanced features described by the FAQ.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
-      "quote": "Users who want more advanced digital document features—such as the ability to edit text and images, convert PDFs to other file formats, and combine files—can purchase an Acrobat subscription",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Combining files is one of the paid advanced features described by the FAQ.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
-      "quote": "Users who want more advanced digital document features—such as the ability to edit text and images, convert PDFs to other file formats, and combine files—can purchase an Acrobat subscription",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 49,
-      "where": "Cost and licensing",
+      "where": "Cost and licensing: Paid add-on from Adobe",
+      "type": "licensing",
+      "claim": "Editing text and images is one of the paid advanced features.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
+      "quote": "Users who want more advanced digital document features—such as the ability to edit text and images, convert PDFs to other file formats, and combine files—can purchase an Acrobat subscription",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: Paid add-on from Adobe",
+      "type": "licensing",
+      "claim": "Converting PDFs to other formats is one of the paid advanced features.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
+      "quote": "Users who want more advanced digital document features—such as the ability to edit text and images, convert PDFs to other file formats, and combine files—can purchase an Acrobat subscription",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing: Paid add-on from Adobe",
+      "type": "licensing",
+      "claim": "Combining files is one of the paid advanced features.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
+      "quote": "Users who want more advanced digital document features—such as the ability to edit text and images, convert PDFs to other file formats, and combine files—can purchase an Acrobat subscription",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Paid add-on from Adobe",
       "type": "cost",
-      "claim": "Existing Acrobat subscribers can use the extension inside Edge at no extra cost.",
+      "claim": "Existing Acrobat subscribers can use the extension in Edge at no extra cost.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
       "quote": "Those with an existing Adobe Acrobat subscription can use the Acrobat extension inside Microsoft Edge at no extra cost.",
@@ -564,65 +597,54 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Adobe Acrobat Pro customers can use the extension's premium features in Edge.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
-      "quote": "Adobe Acrobat Pro and Adobe Acrobat Standard customers can sign in and use all the premium features available directly in the Adobe Acrobat extension for Microsoft Edge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Adobe Acrobat Standard customers can use the extension's premium features in Edge.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
-      "quote": "Adobe Acrobat Pro and Adobe Acrobat Standard customers can sign in and use all the premium features available directly in the Adobe Acrobat extension for Microsoft Edge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Adobe Acrobat 2020 does not offer online services.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
-      "quote": "Adobe Acrobat 2020 does not offer online services and therefore its premium features are not accessible in Microsoft Edge.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 53,
-      "where": "Cost and licensing",
+      "where": "Cost and licensing: Paid add-on from Adobe",
       "type": "licensing",
-      "claim": "Adobe Acrobat 2020 does not provide access to its premium features in Edge.",
+      "claim": "Adobe Acrobat Pro customers can use the extension's premium features.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
-      "quote": "Adobe Acrobat 2020 does not offer online services and therefore its premium features are not accessible in Microsoft Edge.",
+      "quote": "Adobe Acrobat Pro and Adobe Acrobat Standard customers can sign in and use all the premium features available directly in the Adobe Acrobat extension for Microsoft Edge.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "Scope: Users",
-      "type": "availability",
-      "claim": "The FAQ lists Windows 10 for the Adobe-engine reader.",
+      "where": "Cost and licensing: Paid add-on from Adobe",
+      "type": "licensing",
+      "claim": "Adobe Acrobat Standard customers can use the extension's premium features.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
-      "quote": "The built-in Microsoft Edge PDF reader with the Adobe Acrobat PDF engine will be released for Windows 10 and 11.",
+      "quote": "Adobe Acrobat Pro and Adobe Acrobat Standard customers can sign in and use all the premium features available directly in the Adobe Acrobat extension for Microsoft Edge.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
+      "where": "Cost and licensing: Paid add-on from Adobe",
+      "type": "behaviour",
+      "claim": "Adobe Acrobat 2020 offers no online services.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
+      "quote": "Adobe Acrobat 2020 does not offer online services and therefore its premium features are not accessible in Microsoft Edge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing: Paid add-on from Adobe",
+      "type": "licensing",
+      "claim": "Acrobat 2020's premium features are not accessible in Edge.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
+      "quote": "Adobe Acrobat 2020 does not offer online services and therefore its premium features are not accessible in Microsoft Edge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
       "where": "Scope: Users",
       "type": "availability",
-      "claim": "The FAQ lists Windows 11 for the Adobe-engine reader.",
+      "claim": "The FAQ identifies Windows 10 and 11 as the platforms for the Adobe-engine reader.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
       "quote": "The built-in Microsoft Edge PDF reader with the Adobe Acrobat PDF engine will be released for Windows 10 and 11.",
@@ -630,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 58,
       "where": "Scope: Users; Open questions",
       "type": "availability",
-      "claim": "The FAQ says macOS availability is coming in the future.",
+      "claim": "The FAQ still describes macOS availability as coming in the future.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
       "quote": "Availability for MacOS is coming in the future. We will have more to share at a later date.",
@@ -641,32 +663,32 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Scope: Managed devices",
-      "type": "applicability",
-      "claim": "The FAQ's managed-device definition includes any domain-joined device.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
-      "quote": "Managed devices include any device that is domain-joined or MDM-enrolled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Scope: Managed devices",
-      "type": "applicability",
-      "claim": "The FAQ's managed-device definition includes any MDM-enrolled device.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
-      "quote": "Managed devices include any device that is domain-joined or MDM-enrolled.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 59,
+      "where": "Scope: Managed devices",
+      "type": "applicability",
+      "claim": "The FAQ's managed-device definition includes domain-joined devices.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
+      "quote": "Managed devices include any device that is domain-joined or MDM-enrolled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope: Managed devices",
+      "type": "applicability",
+      "claim": "The FAQ's managed-device definition includes MDM-enrolled devices.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
+      "quote": "Managed devices include any device that is domain-joined or MDM-enrolled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
       "where": "Scope: WebView2 apps",
       "type": "behaviour",
-      "claim": "The paid Adobe Acrobat option is not visible in WebView2's PDF experience.",
+      "claim": "The paid Acrobat option is not visible in WebView2.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
       "quote": "The option to access paid Adobe Acrobat premium features will not be visible in the new PDF experience on WebView2.",
@@ -674,7 +696,7 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 62,
       "where": "Scope: WebView2 apps",
       "type": "behaviour",
       "claim": "The Adobe brand mark is not visible in WebView2.",
@@ -685,10 +707,10 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 63,
       "where": "Scope: IE mode",
-      "type": "applicability",
-      "claim": "The FAQ says this change has no effect on IE mode.",
+      "type": "behaviour",
+      "claim": "The change has no effect on IE mode.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481",
       "quote": "This change will not have any effect on IE mode.",
@@ -696,8 +718,8 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Scope: Policy delivery; Governance guidance; Governance controls",
+      "n": 64,
+      "where": "Scope: Policy delivery; Governance guidance: Before rollout; Governance controls",
       "type": "applicability",
       "claim": "NewPDFReaderEnabled is available in Intune.",
       "status": "supported",
@@ -707,8 +729,8 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Scope: Policy delivery; Governance guidance; Governance controls",
+      "n": 65,
+      "where": "Scope: Policy delivery; Governance controls",
       "type": "applicability",
       "claim": "NewPDFReaderEnabled is available in Group Policy.",
       "status": "supported",
@@ -718,7 +740,7 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 66,
       "where": "Scope: Policy delivery; Governance controls",
       "type": "applicability",
       "claim": "NewPDFReaderEnabled is available in SCCM.",
@@ -729,43 +751,10 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[1].note; Scope: WebView2 apps",
-      "type": "applicability",
-      "claim": "NewPDFReaderWebView2List configures applications through name-value pairs using an executable name or Application User Model ID.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies",
-      "quote": "Use a name-value pair to enable the new PDF reader for the application. Set the name to the Application User Model ID or the executable file name.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[1].governs; What's changing",
-      "type": "applicability",
-      "claim": "The WebView2 reader policy can select the new Adobe-powered reader.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies",
-      "quote": "Set the Value to true to enable the new reader or set it to false to use the existing one.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 67,
-      "where": "Governance guidance: Before rollout; controls[1].governs",
-      "type": "applicability",
-      "claim": "Setting a WebView2 application's reader-policy value to false selects the existing reader.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies",
-      "quote": "Set the Value to true to enable the new reader or set it to false to use the existing one.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[0].ui; Governance controls table",
+      "where": "controls[0].ui; Governance controls: first row",
       "type": "admin-path",
-      "claim": "Group Policy exposes the deprecated NewPDFReaderEnabled control at Administrative Templates > Microsoft Edge > Microsoft Edge built-in PDF reader powered by Adobe Acrobat enabled (deprecated).",
+      "claim": "The Group Policy route is Administrative Templates > Microsoft Edge > Microsoft Edge built-in PDF reader powered by Adobe Acrobat enabled (deprecated).",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
       "quote": "GP name: Microsoft Edge built-in PDF reader powered by Adobe Acrobat enabled (deprecated)\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
@@ -773,10 +762,10 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "controls[0].api; Governance controls table",
+      "n": 68,
+      "where": "controls[0].api; Governance controls: first row",
       "type": "command",
-      "claim": "NewPDFReaderEnabled is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge for the reader-selection control.",
+      "claim": "NewPDFReaderEnabled is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge controlling the PDF engine.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
       "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: NewPDFReaderEnabled\nValue type: REG_DWORD",
@@ -784,10 +773,10 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "controls[1].ui; Governance controls table",
+      "n": 69,
+      "where": "controls[1].ui; Governance controls: second row",
       "type": "admin-path",
-      "claim": "Group Policy exposes the WebView2 reader control at Administrative Templates > Microsoft Edge WebView2 > Enable built-in PDF reader powered by Adobe Acrobat for WebView2 (deprecated).",
+      "claim": "The WebView2 Group Policy route is Administrative Templates > Microsoft Edge WebView2 > Enable built-in PDF reader powered by Adobe Acrobat for WebView2 (deprecated).",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies",
       "quote": "GP name: Enable built-in PDF reader powered by Adobe Acrobat for WebView2 (deprecated)\nGP path (Mandatory): Administrative Templates/Microsoft Edge WebView2/",
@@ -795,10 +784,10 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "controls[1].api; Governance controls table",
+      "n": 70,
+      "where": "controls[1].api; Governance controls: second row",
       "type": "command",
-      "claim": "The WebView2 reader policy uses a list of REG_SZ values at SOFTWARE\\Policies\\Microsoft\\Edge\\WebView2\\NewPDFReaderWebView2List.",
+      "claim": "WebView2 PDF-engine policy uses a list of REG_SZ entries at SOFTWARE\\Policies\\Microsoft\\Edge\\WebView2\\NewPDFReaderWebView2List.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies",
       "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\\WebView2\\NewPDFReaderWebView2List\nValue Name: list of REG_SZ\nValue Type: list of REG_SZ",
@@ -806,10 +795,32 @@
       "fix": null
     },
     {
+      "n": 71,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "WebView2 policy name-value pairs identify applications by executable filename or Application User Model ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies",
+      "quote": "Use a name-value pair to enable the new PDF reader for the application. Set the name to the Application User Model ID or the executable file name.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 72,
-      "where": "controls[2].ui; Governance controls table",
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "A false WebView2 policy value selects the existing reader.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies",
+      "quote": "Set the Value to true to enable the new reader or set it to false to use the existing one.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[2].ui; Governance controls: third row",
       "type": "admin-path",
-      "claim": "The subscription-button control is at Administrative Templates > Microsoft Edge > Shows button on native PDF viewer in Microsoft Edge that allows users to sign up for Adobe Acrobat subscription.",
+      "claim": "The subscription-button Group Policy route is Administrative Templates > Microsoft Edge > Shows button on native PDF viewer in Microsoft Edge that allows users to sign up for Adobe Acrobat subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showacrobatsubscriptionbutton",
       "quote": "GP name: Shows button on native PDF viewer in Microsoft Edge that allows users to sign up for Adobe Acrobat subscription\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
@@ -817,10 +828,10 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "controls[2].api; Governance controls table",
+      "n": 74,
+      "where": "controls[2].api; Governance controls: third row",
       "type": "command",
-      "claim": "The subscription-button control uses ShowAcrobatSubscriptionButton as a REG_DWORD under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "claim": "ShowAcrobatSubscriptionButton is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/showacrobatsubscriptionbutton",
       "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: ShowAcrobatSubscriptionButton\nValue type: REG_DWORD",
@@ -828,10 +839,10 @@
       "fix": null
     },
     {
-      "n": 74,
-      "where": "controls[3].ui; Governance controls table",
+      "n": 75,
+      "where": "controls[3].ui; Governance controls: fourth row",
       "type": "admin-path",
-      "claim": "The external-PDF control is at Administrative Templates > Microsoft Edge > Always open PDF files externally.",
+      "claim": "The external-PDF Group Policy route is Administrative Templates > Microsoft Edge > Always open PDF files externally.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
       "quote": "GP name: Always open PDF files externally\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
@@ -839,10 +850,10 @@
       "fix": null
     },
     {
-      "n": 75,
-      "where": "controls[3].api; Governance controls table",
+      "n": 76,
+      "where": "controls[3].api; Governance controls: fourth row",
       "type": "command",
-      "claim": "The external-PDF control uses AlwaysOpenPdfExternally as a REG_DWORD under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "claim": "AlwaysOpenPdfExternally is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
       "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: AlwaysOpenPdfExternally\nValue type: REG_DWORD",
@@ -850,10 +861,10 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "controls[3].note; Governance guidance; Governance controls",
+      "n": 77,
+      "where": "controls[3].note; Governance guidance: At rollout; Governance controls",
       "type": "behaviour",
-      "claim": "Enabling AlwaysOpenPdfExternally treats PDFs as downloads for opening in the default application.",
+      "claim": "Enabling AlwaysOpenPdfExternally treats PDFs as downloads to open with the default application.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
       "quote": "If you enable this policy Microsoft Edge treats PDF files as downloads and lets users open them with the default application.",
@@ -861,10 +872,10 @@
       "fix": null
     },
     {
-      "n": 77,
+      "n": 78,
       "where": "controls[3].note; Governance controls",
       "type": "behaviour",
-      "claim": "If Edge is the default PDF reader, AlwaysOpenPdfExternally does not download the files and they continue to open in Edge.",
+      "claim": "When Edge is the default PDF reader, PDFs are not downloaded and continue to open in Edge despite AlwaysOpenPdfExternally.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
       "quote": "If Microsoft Edge is the default PDF reader, PDF files aren't downloaded and continue to open in Microsoft Edge.",
@@ -872,18 +883,18 @@
       "fix": null
     },
     {
-      "n": 78,
+      "n": 79,
       "where": "controls[3].note",
       "type": "applicability",
-      "claim": "AlwaysOpenPdfExternally controls internal versus external PDF opening, not which rendering engine Edge selects.",
+      "claim": "AlwaysOpenPdfExternally governs using the internal viewer, not selecting its rendering engine.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
-      "quote": "Disables the internal PDF viewer in Microsoft Edge.\n\nIf you enable this policy Microsoft Edge treats PDF files as downloads and lets users open them with the default application.",
+      "quote": "Disables the internal PDF viewer in Microsoft Edge.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
+      "n": 80,
       "where": "Governance controls",
       "type": "applicability",
       "claim": "NewPDFReaderEnabled does not apply to a profile signed in with a Microsoft account.",
@@ -894,19 +905,19 @@
       "fix": null
     },
     {
-      "n": 80,
+      "n": 81,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "At the time of writing, the Edge policy list documents no other policy for keeping the legacy PDF engine.",
+      "claim": "At the time of writing, the Edge policy list documents no other policy for retaining the legacy PDF engine.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: site:learn.microsoft.com/deployedge PDF legacy engine keep alternative NewPDFReaderEnabled policies. Opened learn.microsoft.com/deployedge/microsoft-edge-policies and its NewPDFReaderEnabled reference; searched the list for PDF, Acrobat and legacy reader/engine.",
+      "quote": "Searched: site:learn.microsoft.com/deployedge PDF legacy engine policy opt out NewPDFReaderEnabled 162. Read NewPDFReaderEnabled and WebView2 references; search excerpt of microsoft-edge-policies lists PDF Reader policies and no alternative legacy-engine selector.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-18T06:51:57.684Z",
+    "at": "2026-12-19T03:25:30.276Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -1076,6 +1087,12 @@
     },
     {
       "date": "2026-12-11",
+      "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-18",
       "status": "verified",
       "version": 3,
       "model": "gpt-6.1-sol"

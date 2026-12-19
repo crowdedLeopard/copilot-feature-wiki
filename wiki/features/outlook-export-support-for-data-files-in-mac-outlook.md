@@ -72,10 +72,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -173,8 +175,8 @@ cost: Low. Outlook for Mac comes with the Microsoft 365 subscriptions that inclu
 impact: Low. The roadmap describes a Mac export capability; no source says existing behaviour changes.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Microsoft Intune admin center path reaches the macOS Preference file profile's Property list file control. | Found: Select Devices > Manage devices > Configuration > Create > New policy. Platform: Select macOS Profile type: Select Templates > Preference file. Select Create. In Basics, enter the following properties: In Configuration settings, configure your settings: Property list file | Fix: Expand controls[0].ui.path to 'Devices > Manage devices > Configuration > Create > New policy > macOS > Templates > Preference file > Create > Basics > Configuration settings > Property list file', following https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos. Keep the rendered table consistent. | Source: https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Microsoft Intune admin center path reaches the macOS Preference file profile's Property list file control. | Found: Select Devices > Manage devices > Configuration > Create > New policy. Platform: Select macOS. Profile type: Select Templates > Preference file. Select Create. In Basics, enter the following properties: In Configuration settings, configure your settings: Property list file | Fix: Set controls[0].ui.path to 'Devices > Manage devices > Configuration > Create > New policy > macOS > Templates > Preference file > Create > Basics > Configuration settings > Property list file' and use the same path in the rendered table, following https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos. | Source: https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos
 -->

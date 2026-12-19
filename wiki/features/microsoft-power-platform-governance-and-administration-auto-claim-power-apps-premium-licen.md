@@ -59,11 +59,11 @@ controls:
       docs: "https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-auto-claim-policies"
     api: null
     note: "Turns the auto-claim policy feature off for the organisation."
-  - governs: "Which users a Copilot Managed Runtime spending policy covers, and so are not assigned a licence by auto-claim"
+  - governs: "Whether a spending policy includes Copilot Managed Runtime for its covered users"
     scope: "user"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Cost management > Configuration > + Add spending policy > Select agents and services > Copilot Managed Runtime"
+      path: "Copilot > Cost management > Configuration > + Add spending policy > All users > Select agents and services > Copilot Managed Runtime"
       docs: "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/licensing-credits"
     api:
       kind: "graph"
@@ -92,19 +92,23 @@ changes:
     note: "New briefing: auto-claim of Power Apps Premium licences extends to Copilot Managed Runtime app launches, targeted for February CY2027."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-19"
+    note: "Corrected the spending-policy control: its Graph call adds Copilot Managed Runtime to a policy rather than setting who it covers. Completed two admin paths and removed two unsupported after-rollout steps."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-19"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
+  claims: 61
   confirmed: 61
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "39b95d203cb661023e6388faf1125a2e"
+  contradicted: 0
+  attempts: 0
+  hash: "6f09c32a727c3451906866b3a45cc22c"
 ---
 
 ## What's changing
@@ -175,8 +179,7 @@ If nobody acts, the roadmap states the change applies automatically wherever a P
 - Tell makers that sharing an app may now assign a licence to colleagues outside the runtime spending policy.
 
 ### After rollout
-- Compare licences assigned through auto-claim with Copilot Managed Runtime consumption in Copilot > Cost management, and move frequent app users to whichever route costs less.
-- Reclaim licences from users who launched an app once; turning a policy off does not remove licences already claimed.
+- Bear in mind that turning a policy off does not remove licences already claimed.
 
 ## Governance controls
 
@@ -187,7 +190,7 @@ If nobody acts, the roadmap states the change applies automatically wherever a P
 <tbody>
 <tr><td data-label="Control"><strong>Whether a Power Apps auto-claim policy assigns licences, including on Copilot Managed Runtime app launches</strong><br><small>Tenant</small><br><small class="controls__note">Turning a policy off stops new claims; users who already claimed a licence keep it. Applies to launches per the roadmap item.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › Auto-claim policy › policy › Turn this policy on or off <a href="https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-auto-claim-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether users can auto-claim licences at all in the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Turns the auto-claim policy feature off for the organisation.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org settings › User owned apps and services › Let users auto-claim licenses the first time they sign in <a href="https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-auto-claim-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users a Copilot Managed Runtime spending policy covers, and so are not assigned a licence by auto-claim</strong><br><small>User</small><br><small class="controls__note">Adds a service to an existing spending policy; the request body sets serviceId and state. Beta API, subject to change.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management › Configuration › + Add spending policy › Select agents and services › Copilot Managed Runtime <a href="https://learn.microsoft.com/copilot/managed-runtime/admin/apps/licensing-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a spending policy includes Copilot Managed Runtime for its covered users</strong><br><small>User</small><br><small class="controls__note">Adds a service to an existing spending policy; the request body sets serviceId and state. Beta API, subject to change.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management › Configuration › + Add spending policy › All users › Select agents and services › Copilot Managed Runtime <a href="https://learn.microsoft.com/copilot/managed-runtime/admin/apps/licensing-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether auto-claim also assigns licences to users covered by a Copilot Managed Runtime spending policy</strong><br><small>Tenant</small><br><small class="controls__note">The roadmap item states this setting will be available at release.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users were assigned a licence by an auto-claim policy</strong><br><small>Tenant</small><br><small class="controls__note">The report lists licences assigned from each policy in the last 90 days.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › Auto-claim policy › View report <a href="https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-auto-claim-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -197,7 +200,7 @@ If nobody acts, the roadmap states the change applies automatically wherever a P
 - **The spending policy decides who auto-claim skips.** Per the roadmap, users covered by a Copilot Managed Runtime spending policy are not assigned a licence, so the scope of that policy is in practice the scope of this change. Learn states that a user with both a Premium licence and spending-policy coverage uses Premium first.
 - **Turning off is not a reclaim.** When a policy is turned off, no more users can claim a licence, but users who already claimed one keep it.
 - **Cost Management API.** The Microsoft Graph Cost Management API is under /beta and subject to change; with delegated access, only Billing Administrators and Global Administrators can create spending policies.
-- **Environment scope.** Learn documents a Power Platform admin center setting (Settings > Auto-claim policies) that applies the Power Apps auto-claim policy to all environments or only managed environments; see Open questions.
+- **Environment scope.** Learn documents a Power Platform admin center setting (Settings > Auto-claim policies > All Environments or Only Managed Environments) that applies the Power Apps auto-claim policy to all environments or only managed environments; see Open questions.
 
 ## Open questions
 
@@ -210,15 +213,4 @@ If nobody acts, the roadmap states the change applies automatically wherever a P
 risk: Medium. Licences are assigned on app launch, with no per-user approval, to users outside a Copilot Managed Runtime spending policy; the change grants no new data access.
 cost: Medium. Each qualifying launch draws a Power Apps Premium licence from the tenant's available pool instead of leaving the user without runtime coverage; the roadmap item names no new charge.
 impact: Medium. Users of shared Copilot Managed Runtime apps with neither a licence nor spending-policy coverage notice, as do licence and budget owners; users already covered by a spending policy see no change, per the roadmap.
--->
-
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].api and governs; Governance controls table / command: POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings configures which users a spending policy covers. | Found: Create a new spendingPolicyServiceSetting object to add a service to an existing spending policy. The collection merges by serviceId: only the setting in the request body is touched, and settings absent from it are preserved. | Fix: Keep the verified call and its serviceId/state note, but narrow controls[2].governs and the rendered row label to 'Whether a spending policy includes Copilot Managed Runtime for its covered users'. The operation sets service inclusion, not the audience. Audience assignment is separately documented at https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/selectedgroupsspendingpolicy-post-assignedgroups. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table; Governance guidance: Before rollout / admin-path: Copilot > Cost management > Configuration > + Add spending policy > Select agents and services > Copilot Managed Runtime reaches runtime service selection. | Found: Go to Copilot > Cost management > Configuration and select + Add spending policy. 2. Name the policy, for example "CMR apps runtime for all users". Keep All users selected as the scope. 3. In Select agents and services, select Copilot Managed Runtime. | Fix: Include the omitted audience choice in the documented broad-policy route: 'Copilot > Cost management > Configuration > + Add spending policy > All users > Select agents and services > Copilot Managed Runtime'. This is the all-users example, not instructions for choosing a specific group. | Source: https://learn.microsoft.com/copilot/managed-runtime/admin/apps/licensing-credits
-- [supported, minor] Governance controls: Environment scope / admin-path: Power Platform admin center > Settings > Auto-claim policies reaches the environment-scope control's pane. | Found: In the Power Platform admin center, go to Settings and click the Auto-claim policies option. 2. In the Auto-claim policies pane, select whether the policy should be applicable to All Environments or Only Managed Environments. | Fix: Finish the prose path at the documented options: 'Power Platform admin center > Settings > Auto-claim policies > All Environments or Only Managed Environments'. Retain the existing question about applicability to Copilot Managed Runtime. | Source: https://learn.microsoft.com/power-platform/admin/auto-claim-licensing
-- [contradicted, minor] Governance guidance: After rollout, first bullet / consistency: The checklist directs readers to review runtime consumption, but no controls row covers runtime-consumption monitoring. | Found: Compare licences assigned through auto-claim with Copilot Managed Runtime consumption in Copilot > Cost management, and move frequent app users to whichever route costs less. | Fix: The After rollout instruction to review Copilot Managed Runtime consumption has no matching controls row. Remove that checklist instruction; do not add an unverified row.
-- [contradicted, minor] Governance guidance: After rollout, second bullet / consistency: The checklist directs readers to reclaim licences, but no controls row covers removing an assigned user licence. | Found: Reclaim licences from users who launched an app once; turning a policy off does not remove licences already claimed. | Fix: The After rollout instruction to reclaim licences has no matching controls row. Remove 'Reclaim licences from users who launched an app once'; retain the supported warning that turning a policy off does not remove licences already claimed.
 -->

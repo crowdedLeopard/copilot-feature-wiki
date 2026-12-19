@@ -91,7 +91,7 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Cost Management > Configuration > + Add spending policy > Select agents and services > Auto-apply new services"
+      path: "Copilot > Cost Management > Configuration > + Add spending policy > Identity > Select agents and services > Auto-apply new services"
       docs: "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits"
     api: null
     note: "On by default. Policies created with it on already include these models."
@@ -192,19 +192,23 @@ changes:
     note: "Status moved to Launched; added the 2,000-credit per-user minimum, Graph calls for policy service settings and credit requests, the Auto-apply and credit-request rows, and the current Claude Fable 5.1 terms."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 104 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 10
+  - date: "2026-12-19"
+    note: "Corrected after verification: the Auto-apply path now includes the Identity scope step, Why it matters limits the selector to eligible users with UBB enabled, an over-broad per-model absence was removed, and checklist steps now match the control rows."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
+version: 11
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-19"
-  version: 10
+  version: 11
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 104
-  confirmed: 100
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "017ba59c31336a1489cd23ea35286348"
+  claims: 103
+  confirmed: 103
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "a2e7a0f549789db0f239db57ff5c8705"
 ---
 
 ## What's changing
@@ -219,7 +223,7 @@ The roadmap record now lists the item as Launched, with preview targeted for Nov
 
 ## Why it matters
 
-This puts a metered choice in a dropdown that every licensed user sees. Microsoft says admins must set up a billing policy before a user can use AI experiences that require UBB, so a tenant with no policy sees no spend. A tenant that activated usage-based billing for Cowork or other services is in a different position: the default policy targets all users, Auto-apply new services is on by default, and these models join that policy's budget unless someone turned the setting off.
+This puts a metered choice in the model selector for eligible users with UBB enabled. Microsoft says admins must set up a billing policy before a user can use AI experiences that require UBB, so a tenant with no policy sees no spend. A tenant that activated usage-based billing for Cowork or other services is in a different position: the default policy targets all users, Auto-apply new services is on by default, and these models join that policy's budget unless someone turned the setting off.
 
 Treat it as a budget decision first. Check which policies now cover the models, whether their per-user limits suit chat-style use as well as long-running agent work, and how users ask for more once they hit a limit.
 
@@ -258,7 +262,7 @@ Treat it as a budget decision first. Check which policies now cover the models, 
 
 ### Before rollout
 - List every spending policy under Copilot > Cost Management > Configuration and check whether Auto-apply new services is on; those policies now cover UBB models in Chat and Office.
-- Disable the UBB models service on policies whose budget was sized for other services, or exclude groups that should not use these models.
+- Disable the UBB models service on policies whose budget was sized for other services.
 - Set per-user monthly limits on each policy that covers the models, at or above the 2,000-credit minimum.
 - Check the Anthropic subprocessor setting to decide who can use Claude Fable 5.1, and ask your account team whether your organisation is eligible for it under Microsoft's terms.
 
@@ -267,7 +271,7 @@ Treat it as a budget decision first. Check which policies now cover the models, 
 - Tell users which models spend credits and how to ask for more.
 
 ### After rollout
-- Review the Credit requests page and the Consumption tab weekly for users near their limits.
+- Review the Credit requests page weekly.
 - Watch Message center for per-model credit rates and the date in-product credit requests arrive.
 
 ## Governance controls
@@ -278,7 +282,7 @@ Treat it as a budget decision first. Check which policies now cover the models, 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether a spending policy covers usage-based billing models in Copilot Chat and Office</strong><br><small>Group</small><br><small class="controls__note">The request body sets state; disabled excludes the service. The reference gives cowork and workIQ as serviceId examples and no serviceId for these models.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Agents and services <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings/{serviceId}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether newly supported services join a spending policy automatically</strong><br><small>Group</small><br><small class="controls__note">On by default. Policies created with it on already include these models.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Select agents and services › Auto-apply new services <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether newly supported services join a spending policy automatically</strong><br><small>Group</small><br><small class="controls__note">On by default. Policies created with it on already include these models.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Identity › Select agents and services › Auto-apply new services <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Monthly policy limit and per-user limit for Copilot Credits</strong><br><small>Group</small><br><small class="controls__note">The request body sets periodLimit and perUserLimit. Per-user limit minimum is 2,000 credits per month.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Spending limits <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Who can request a spending policy when they meet a usage-based billing experience</strong><br><small>Tenant</small><br><small class="controls__note">Needs the Global administrator or AI Administrator role. All users is the default. Changes might take up to 24 hours to apply.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › All Settings › Access to usage-based billing experiences › Choose who can request a spending policy <a href="https://learn.microsoft.com/copilot/implement/request-access-usage-based-billing-experiences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Approval of users' credit requests</strong><br><small>User</small><br><small class="controls__note">The request body sets state to approved or rejected. Delegated only; Global Administrator, Billing Administrator or AI Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Overview › Top Actions › View requests <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-monitor-spending" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/creditRequests/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/creditrequest-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -286,7 +290,7 @@ Treat it as a budget decision first. Check which policies now cover the models, 
 </tbody>
 </table>
 
-A spending policy is the gate: Microsoft says admins must set up a billing policy before a user can use UBB experiences, and the policy's limits decide how much they spend. Model templates, which pick models per policy, currently apply only to Copilot Cowork, and Microsoft Learn documents no setting that allows one UBB model in Chat while excluding another, at the time of writing (December 2026). The Anthropic setting works at provider level, so it covers Claude Fable 5.1 along with other Claude models.
+A spending policy is the gate: Microsoft says admins must set up a billing policy before a user can use UBB experiences, and the policy's limits decide how much they spend. Model templates, which pick models per policy, currently apply only to Copilot Cowork. The Anthropic setting works at provider level, so it covers Claude Fable 5.1 along with other Claude models.
 
 Creating a policy needs the Global administrator or Billing administrator role; with delegated Graph access, only those two roles can create spending policies. The Graph calls are beta, which Microsoft says is subject to change and unsupported in production. Credit request decisions through Graph need delegated access.
 
@@ -304,12 +308,8 @@ cost: Variable. The meter is Copilot Credits, on top of the Microsoft 365 Copilo
 impact: Medium. Licensed users covered by a spending policy see extra model choices in Chat, Word, Excel and PowerPoint; users without a policy have no access until an admin provides one.
 -->
 
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Every licensed user sees the dropdown containing the metered choice. | Found: Searched: Copilot Chat model selector spending policy users see. Read Copilot overview, access-request guidance and MC1519122; they describe conditional access, not universal visibility of the billed choices. | Fix: Replace the first sentence with: 'This puts a metered choice in the model selector for eligible users with UBB enabled.' MC1519122 supports conditional access, not what every licensed user sees.
-- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: The add-policy route goes directly from + Add spending policy to Select agents and services > Auto-apply new services. | Found: Create and name the policy and then choose Identity as the scope. ... Select Next. ... Select agents and services | Fix: In controls[1].ui.path and the rendered row, use 'Copilot > Cost Management > Configuration > + Add spending policy > Identity > Select agents and services > Auto-apply new services'. The cited page requires choosing Identity before reaching the agents-and-services step. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
-- [contradicted, blocker] Governance controls / absence: Microsoft Learn documents no setting that allows one UBB model in Chat while excluding another. | Found: If you select Models hosted within the EU, only Claude models that are included in the EU Data Boundary will be available to your users. Currently, that's only Claude Opus 5.5 and Sonnet 5.5 models. | Fix: Delete ', and Microsoft Learn documents no setting that allows one UBB model in Chat while excluding another, at the time of writing (December 2026)' and end the preceding Cowork sentence with a period. The claim is broader than per-model spending-policy selection: the documented Anthropic controls can exclude Fable 5.1 without excluding OpenAI Astra. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; After rollout; Governance controls table / consistency: The checklist names group exclusion and Consumption review without corresponding control rows. | Found: 'or exclude groups that should not use these models'; 'Review the Credit requests page and the Consumption tab weekly'; the six control rows give neither policy-scope editing nor the Consumption route. | Fix: Remove 'or exclude groups that should not use these models' from Before rollout, ending the sentence after 'other services'. Replace the After rollout review bullet with 'Review the Credit requests page weekly.' This aligns the checklist with its existing rows without adding controls.
+- [supported, minor] Risk assessment: Data exposure / behaviour: The processor differs by model. | Found: Generative Pre-Trained Transformers (GPT) models provided by Microsoft (Azure OpenAI Service) ... Claude Opus and Claude Sonnet models provided by Anthropic ... GPT models provided by OpenAI | Fix: Cite https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card#models-and-training-data after 'the processor differs by model' and add that page to sources. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card#models-and-training-data
 -->

@@ -12,7 +12,7 @@ platforms: ["Web"]
 targetDate: "October CY2026"
 previewDate: null
 risk: "medium"
-cost: "low"
+cost: "variable"
 impact: "medium"
 defaultState: "on"
 action: "act-now"
@@ -84,19 +84,23 @@ changes:
     note: "Status moved to Launched; re-checked the Copilot in SharePoint, Restricted Content Discovery and licence pages, added the at-scale Copilot Credits rule and site-admin delegation, and dropped the readiness-guide label."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 88 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-19"
+    note: "Correction: cost rating changed from low to variable, because creating and editing pages at scale consumes Copilot Credits; rationale reworded to match."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-19"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 87
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "64362137d324aa7e32452b58583cca1b"
+  contradicted: 0
+  attempts: 0
+  hash: "8f6039a68c8531459d7050968f19dc28"
 ---
 
 ## What's changing
@@ -192,14 +196,13 @@ Learn says you must be at least a License or User Administrator to assign licenc
 
 <!-- rationale
 risk: Medium. Authors can generate HTML pages from prompts and attached files and publish them with no admin step; existing permissions and site-level Copilot controls cover most, but not all, of the exposure.
-cost: Low. Copilot-assisted creation depends on the Microsoft 365 Copilot licence users already hold, so the cost shown is admin and communication time; no credit rate specific to HTML pages is published.
+cost: Variable. Everyday Copilot-assisted creation is included with the Microsoft 365 Copilot licence, but creating and editing pages at scale consumes Copilot Credits. No credit rate specific to HTML page creation is published.
 impact: Medium. SharePoint authors and Copilot-licensed users see a new HTML page option in the + New menu and Copilot button; readers of published pages see only the page.
 -->
 
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The low cost rating and its rationale represent the known cost as indirect admin and communication time only. | Found: rationale: 'the cost shown is admin and communication time'; Meter: 'Create and edit files, pages, libraries, and lists at scale' ... 'requires usage-based billing and consumes Copilot Credits'. | Fix: Set cost to variable. Replace the cost rationale with: 'Variable. Everyday Copilot-assisted creation is included with the Microsoft 365 Copilot licence, but creating and editing pages at scale consumes Copilot Credits. No credit rate specific to HTML page creation is published.' This follows the documented distinction at https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started and the schema's variable rating for metered costs.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Meter / behaviour: Existing policies may include new services automatically when Allow new agents and services as they become available is enabled. | Found: Existing cost management policies might automatically include newly available services if the Allow new agents and services as they become available option is turned on for the policy. | Fix: Keep the cited SharePoint wording, and add: 'The usage-based billing overview calls this setting Auto-apply new services.' Cite https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits, which says that setting is enabled by default for spending policies. | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
+- [supported, minor] Cost and licensing: Meter / behaviour: Existing policies may include new services when Allow new agents and services as they become available is on. | Found: Existing cost management policies might automatically include newly available services if the Allow new agents and services as they become available option is turned on for the policy. | Fix: Keep the cited SharePoint wording and add: 'The usage-based billing overview calls this setting Auto-apply new services and says it is enabled by default for spending policies.' Cite https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits. | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Restricted Content Discovery is at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: expand Sites and select Active sites. ... Select the site you want to configure. ... Open the Settings tab, and then turn Restrict content from Microsoft Copilot on. | Fix: Keep the path supported by the dedicated reference and add: 'The SharePoint Advanced Management readiness guide instead labels this setting Restrict content discovery.' Cite https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->

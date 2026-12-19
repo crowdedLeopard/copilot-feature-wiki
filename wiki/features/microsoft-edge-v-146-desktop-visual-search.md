@@ -85,15 +85,17 @@ changes:
     note: "New briefing: Desktop Visual Search in the Edge search bar, with the VisualSearchEnabled and search bar policies."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 69 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-19"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 69
+  confirmed: 68
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -188,8 +190,8 @@ cost: Low. The only cost the sources show is admin time to set the policy and te
 impact: Low. Only Windows users who open the Edge search bar meet it; by default the search bar does not start at Windows startup.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Governance controls: SearchbarAllowed paragraph / behaviour: Disabling SearchbarAllowed removes the search bar from the More tools menu and jump list. | Found: Searched: 'Microsoft Edge SearchbarAllowed disabled menu item removed hidden'; opened SearchbarAllowed. It says both launch options 'will be disabled', not that their menu entries are removed. Search results provide no statement of removal. | Fix: Replace 'removes it from the **More tools** menu and the jump list' with 'disables the options to launch it from the **More tools** menu and the jump list', as documented at https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarallowed.
+- [unsupported, major] Governance controls: SearchbarAllowed paragraph / behaviour: Disabling SearchbarAllowed removes the search bar from the More tools menu and jump list. | Found: Searched: 'Microsoft Edge SearchbarAllowed disabled removes menu entries'; opened SearchbarAllowed and read search results. Microsoft says the options to launch it 'will be disabled'; no passage states that the menu entries are removed. | Fix: Replace 'removes it from the **More tools** menu and the jump list' with 'disables the options to launch it from the **More tools** menu and the jump list', as documented at https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarallowed.
 -->
