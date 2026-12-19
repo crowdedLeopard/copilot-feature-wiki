@@ -5,7 +5,7 @@ roadmapId: 519571
 topic: "governance"
 products: ["Microsoft Copilot (Microsoft 365)","Microsoft 365 admin center"]
 summary: "A new Connectors report under Reports > Usage > Microsoft Copilot shows how Copilot connectors are used in Chat, Search and agents. Microsoft says it is on by default and needs no action; tell your report readers."
-status: "rolling-out"
+status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","Desktop","iOS","Mac","Web"]
@@ -41,13 +41,13 @@ sources:
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1404326"
     kind: "message-center"
 videos: []
-related: ["m365-copilot-new-m365-copilot-usage-reports-for-copilot-search-connectors-and-agents-for-u","m365-admin-center-copilot-credits-usage-report","work-iq-federated-connectors"]
+related: ["m365-copilot-new-m365-copilot-usage-reports-for-copilot-search-connectors-and-agents-for-u","m365-admin-center-copilot-credits-usage-report"]
 controls:
   - governs: "Where administrators view the Copilot connectors usage report"
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Reports > Usage > Microsoft Copilot > Connectors"
+      path: "Reports > Usage > Reports > Microsoft Copilot > Connectors"
       docs: "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-connectors-usage"
     api: null
     note: "Viewing needs a role listed in the usage reports overview. Learn page is marked public preview. The Graph methods under copilotReportRoot do not include this report at the time of writing."
@@ -59,13 +59,13 @@ controls:
       docs: "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports"
     api:
       kind: "graph"
-      call: "PATCH https://graph.microsoft.com/v1.0/admin/reportSettings with body {\"displayConcealedNames\": false}"
+      call: "PATCH https://graph.microsoft.com/v1.0/admin/reportSettings"
       docs: "https://learn.microsoft.com/graph/api/adminreportsettings-update"
-    note: "General control for all usage reports, not specific to this report. Global administrators can change it; showing identifiable information is logged in the Purview audit log."
+    note: "General control for all usage reports, not specific to this report. Global administrators can change it. The request body sets displayConcealedNames to false to show identifiable information, or true to conceal it."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-17"
-roadmapModified: "2026-11-05T00:00:11"
+updated: "2026-12-19"
+roadmapModified: "2026-12-18T23:09:58"
 changes:
   - date: "2026-11-17"
     note: "New briefing: the Copilot connectors usage report, with Microsoft's November 2026 general availability timeline from MC1404326."
@@ -75,19 +75,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 72 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 72 statements not yet confirmed"
-version: 1
+  - date: "2026-12-19"
+    note: "Corrected: replaced an unsupported claim about indexing with Microsoft's statement that the report respects existing permissions; added the Reports heading to the admin path; reduced the Graph call to its request line; status now Launched."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
-  version: 1
+  date: "2026-12-19"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 70
-  unconfirmed: 1
-  contradicted: 1
+  claims: 75
+  confirmed: 75
+  unconfirmed: 0
+  contradicted: 0
   attempts: 0
-  hash: "f294d139f25be396f844e0b9300f2936"
+  hash: "b57d4a05afd3a8f49578f6604b11c044"
 ---
 
 ## What's changing
@@ -96,13 +100,13 @@ Microsoft is adding a **Connectors** usage report to the Microsoft 365 admin cen
 
 The Learn page for the report defines the measures. **Active Connector users** counts licensed Microsoft Copilot users who received a Copilot response grounded on connector content, and **Connector responses** counts those responses. Two tiles count connections used by Copilot (Chat and Search) and by agents (declarative and custom engine). You can filter the last 7 or 30 days, and the page says data refreshes within one hour of user activity. A user is counted only when a response includes grounding (citations) from a connector; opening Chat, Search or an agent without such a response does not count. Connector usage within Cowork is not yet supported.
 
-Microsoft's notice MC1404326 (published 25 June 2026, updated 16 October 2026) says the public preview began rolling out in late June 2026 and was due to complete by early July 2026. It moves general availability to a November 2026 start and finish (previously late September). It says the report is enabled by default and that no action is required before rollout. The roadmap record shows the item as Rolling out, with a June CY2026 preview date and a November CY2026 target. The Learn page still carries a public preview banner, so treat its behaviour as preview documentation until that banner goes.
+Microsoft's notice MC1404326 (published 25 June 2026, updated 16 October 2026) says the public preview began rolling out in late June 2026 and was due to complete by early July 2026. It moves general availability to a November 2026 start and finish (previously late September). It says the report is enabled by default and that no action is required before rollout. The roadmap record shows the item as Launched, with a June CY2026 preview date and a November CY2026 target. The Learn page still carries a public preview banner, so treat its behaviour as preview documentation until that banner goes.
 
 ## Why it matters
 
 The report shows which connectors, and which users, receive Copilot answers grounded on your external data. That helps a service owner judge whether connector investment is being used, and spot connectors that nobody's answers draw on. Counts are limited to grounded, cited responses, so a low number can mean content is not surfacing in answers, not that nobody searches.
 
-If nobody acts, the report appears anyway: Microsoft's notice says it is enabled by default. The practical decisions are who reads it and whether user names are shown. The report does not change what connectors index or who can see it.
+If nobody acts, the report appears anyway: Microsoft's notice says it is enabled by default. The practical decisions are who reads it and whether user names are shown. Microsoft says the report respects existing permissions.
 
 ## Risk assessment
 
@@ -126,9 +130,9 @@ If nobody acts, the report appears anyway: Microsoft's notice says it is enabled
 
 **Licence.** Microsoft's notice MC1404326 says a Microsoft 365 Copilot (Premium) licence is required to use this feature. The Learn page counts as active only a user with a Microsoft Copilot licence, and its user table covers users licensed for Microsoft Copilot at any point in the past 180 days. The notice does not say which licence the administrator viewing the report needs; viewing is by the admin roles listed in the usage reports overview.
 
-**Meter.** No meter, price or credit rate for the report is documented at the time of writing (November 2026). 
+**Meter.** No meter, price or credit rate for the report is documented at the time of writing (November 2026).
 
-**Indirect cost.** Administrator time to read the report and brief analytics stakeholders, which Microsoft's notice suggests.
+**Indirect cost.** Administrator time to read the report and inform relevant administrators and analytics stakeholders, which Microsoft's notice suggests.
 
 ## Scope
 
@@ -136,18 +140,17 @@ If nobody acts, the report appears anyway: Microsoft's notice says it is enabled
 - **Viewers:** the roles listed under "Before you begin" in the usage reports overview: Global Administrator, Exchange Administrator, SharePoint Administrator, Usage Summary Reports Reader, Reports Reader, Teams Administrator, Teams Communications Administrator, User Experience Success Manager and AI Administrator.
 - **Clouds:** the roadmap record lists Worldwide (Standard Multi-Tenant). The Learn usage reports overview marks the report "N/A" for GCC, GCC High and DoD with the footnote that it will be released in the future.
 - **Platforms:** the roadmap record lists Android, Desktop, iOS, Mac and Web.
-- **Rollout:** Public Preview began late June 2026; General Availability is planned for November 2026 per MC1404326 and the roadmap target. Cowork connector usage is not yet supported.
+- **Rollout:** Public Preview began late June 2026; General Availability was set for November 2026 per MC1404326 and the roadmap target. Cowork connector usage is not yet supported.
 
 ## Governance guidance
 
 ### Before rollout
-- Name an owner for the Connectors report and tell analytics and adoption stakeholders it is arriving, as Microsoft's notice suggests.
+- Name an owner for the Connectors report. Inform relevant administrators and analytics stakeholders about the new report, as Microsoft's notice suggests.
 - Decide whether the report should show user names. Check how the Reports organisation setting is currently set before anyone looks at the user table.
-- List which administrators hold a role that can view usage reports, and confirm that anyone who should not see user details holds a role listed "with no user details".
 - Update internal Copilot reporting documentation that lists the usage reports, as the notice advises.
 
 ### At rollout
-- Open the report under Reports > Usage > Microsoft Copilot > Connectors and confirm it appears for your administrators.
+- Open the report under Reports > Usage > Reports > Microsoft Copilot > Connectors and confirm it appears for your administrators.
 - Compare the Connection IDs in the connector table with your connector inventory, because the table gives IDs, not names.
 - Record the starting 7-day and 30-day counts as a baseline before wider Copilot adoption activity.
 
@@ -163,12 +166,12 @@ If nobody acts, the report appears anyway: Microsoft's notice says it is enabled
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Where administrators view the Copilot connectors usage report</strong><br><small>Tenant</small><br><small class="controls__note">Viewing needs a role listed in the usage reports overview. Learn page is marked public preview. The Graph methods under copilotReportRoot do not include this report at the time of writing.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Reports › Usage › Microsoft Copilot › Connectors <a href="https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-connectors-usage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether usage reports show user, group and site names</strong><br><small>Tenant</small><br><small class="controls__note">General control for all usage reports, not specific to this report. Global administrators can change it; showing identifiable information is logged in the Purview audit log.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org Settings › Services › Reports › Conceal user, group, and site names in all reports <a href="https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/v1.0/admin/reportSettings with body {&quot;displayConcealedNames&quot;: false}</code> <a href="https://learn.microsoft.com/graph/api/adminreportsettings-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Where administrators view the Copilot connectors usage report</strong><br><small>Tenant</small><br><small class="controls__note">Viewing needs a role listed in the usage reports overview. Learn page is marked public preview. The Graph methods under copilotReportRoot do not include this report at the time of writing.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Reports › Usage › Reports › Microsoft Copilot › Connectors <a href="https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-connectors-usage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether usage reports show user, group and site names</strong><br><small>Tenant</small><br><small class="controls__note">General control for all usage reports, not specific to this report. Global administrators can change it. The request body sets displayConcealedNames to false to show identifiable information, or true to conceal it.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org Settings › Services › Reports › Conceal user, group, and site names in all reports <a href="https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/v1.0/admin/reportSettings</code> <a href="https://learn.microsoft.com/graph/api/adminreportsettings-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no setting specific to this report at the time of writing (November 2026): viewing follows the usage report roles, and the documented control over what it shows is the tenant-wide report privacy setting, which applies to the other usage reports too. Changing that setting needs a Global administrator according to the usage reports overview.
+Microsoft Learn documents no setting specific to this report at the time of writing (November 2026): viewing follows the usage report roles, and the documented control over what it shows is the tenant-wide report privacy setting, which applies to the other usage reports too. Changing that setting needs a Global administrator according to the usage reports overview. MC1404326 instead labels the path Reporting > Usage > Microsoft 365 Copilot > Connectors.
 
 At the time of writing (November 2026), the Microsoft Graph Copilot usage report methods listed under copilotReportRoot cover Copilot user counts and user detail, not connectors, so the Connectors report has no Graph call to document yet.
 
@@ -186,13 +189,8 @@ cost: Low. Microsoft's notice says a Microsoft 365 Copilot (Premium) licence is 
 impact: Low. Administrators and analytics owners see the new report; Microsoft's notice says there is no impact to user workflows.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: The report does not change what connectors index. | Found: Searched: 'Copilot connectors usage report indexing read-only permissions'. Opened the report page; read search excerpts on indexed content and connector permissions. None states that this report leaves indexing unchanged. | Fix: Replace 'The report does not change what connectors index or who can see it.' with 'Microsoft says the report respects existing permissions.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; summary; Governance guidance: At rollout; Governance controls table / admin-path: The report is at Microsoft 365 admin center > Reports > Usage > Microsoft Copilot > Connectors. | Found: In the navigation menu, select Reports. ... Select Usage. ... On the Usage page, under Reports, select Microsoft Copilot, and then select Connectors. | Fix: Use 'Reports > Usage > Reports > Microsoft Copilot > Connectors' in controls[0].ui.path and the rendered route, retaining the Reports heading. Add: 'MC1404326 instead labels the path Reporting > Usage > Microsoft 365 Copilot > Connectors.' | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-connectors-usage
-- [supported, minor] controls[1].api; Governance controls table / command: PATCH https://graph.microsoft.com/v1.0/admin/reportSettings with displayConcealedNames false shows identifiable information. | Found: PATCH https://graph.microsoft.com/v1.0/admin/reportSettings ... displayConcealedNames ... If false, all reports show identifiable information. | Fix: Set controls[1].api.call and the rendered call to 'PATCH https://graph.microsoft.com/v1.0/admin/reportSettings'. Add to the row note: 'The request body sets displayConcealedNames to false to show identifiable information, or true to conceal it.' | Source: https://learn.microsoft.com/graph/api/adminreportsettings-update
-- [supported, minor] Governance guidance: Before rollout; Cost and licensing: Indirect cost / record: Microsoft's notice suggests naming a report owner and informing analytics and adoption stakeholders. | Found: Inform relevant administrators and analytics stakeholders about the new report. | Fix: Replace the first Before rollout bullet with 'Name an owner for the Connectors report. Inform relevant administrators and analytics stakeholders about the new report, as Microsoft's notice suggests.' In Indirect cost, replace 'brief analytics stakeholders' with 'inform relevant administrators and analytics stakeholders'.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's role-assignment review is represented in the controls table. | Found: List which administrators hold a role that can view usage reports ... Table: Where administrators view the Copilot connectors usage report; Whether usage reports show user, group and site names. | Fix: Remove the Before rollout bullet beginning 'List which administrators hold a role that can view usage reports'. That role-assignment review has no control row; retain the documented viewer roles in Scope.
+- [supported, minor] summary / admin-path: The summary places the report under Reports > Usage > Microsoft Copilot, omitting the intermediate Reports heading. | Found: On the Usage page, under Reports, select Microsoft Copilot, and then select Connectors. | Fix: In the summary, replace 'under Reports > Usage > Microsoft Copilot' with 'under Reports > Usage > Reports > Microsoft Copilot > Connectors' to include the Reports heading and match the full path in the controls table. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-connectors-usage
 -->

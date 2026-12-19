@@ -5,7 +5,7 @@ roadmapId: 561035
 topic: "modern-work"
 products: ["Microsoft Edge"]
 summary: "Edge lets Microsoft 365 sign-in pop-ups bypass the pop-up blocker in work profiles by default. Admins can switch this off with the M365AuthPopupsInWorkEnabled policy. Plan for a short communication; no action is required to keep it on."
-status: "in-development"
+status: "cancelled"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -64,7 +64,7 @@ controls:
     note: "Allows or blocks pop-ups on all sites. It does not single out Microsoft 365 sign-in pop-ups."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-19"
 roadmapModified: "2026-09-08T22:57:21"
 changes:
   - date: "2026-11-23"
@@ -89,6 +89,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Archived: Microsoft marked the roadmap item as cancelled. The briefing is kept for reference."
+archived:
+  reason: "cancelled"
+  date: "2026-12-19"
+  lastSeen: "2026-12-19"
 version: 3
 verification:
   status: "verified-with-gaps"

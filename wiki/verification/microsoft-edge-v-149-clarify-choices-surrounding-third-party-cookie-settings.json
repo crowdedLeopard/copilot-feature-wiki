@@ -3,7 +3,7 @@
   "roadmapId": 541832,
   "title": "Microsoft Edge: clearer wording for third-party cookie choices in Settings",
   "status": "verified-with-gaps",
-  "date": "2026-12-17",
+  "date": "2026-12-19",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 48,
-    "confirmed": 48,
+    "claims": 50,
+    "confirmed": 50,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing accurately describes the wording update, roadmap scope and existing cookie policies. One minor qualification remains: Microsoft's Teams troubleshooting article describes a recommended cookie allow-list policy, whereas the policy reference explicitly supports mandatory configuration only.",
+  "summary": "The briefing passes: the roadmap facts, release history and cookie-policy controls are supported. One minor correction should acknowledge that the Teams troubleshooting article describes recommended configuration for CookiesAllowedForUrls, while its policy reference explicitly supports mandatory configuration only.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationale: risk",
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "Microsoft plans clearer wording describing users' third-party cookie choices.",
+      "claim": "The change concerns Microsoft Edge.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Edge\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes a wording clarification explaining users' third-party cookie choices.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Language under Settings > Privacy, search, and services > Cookies will be clarified to better describe the choices users have in managing third-party cookies.",
@@ -36,18 +47,18 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "summary; What's changing; Scope: Users",
-      "type": "admin-path",
-      "claim": "The affected Edge page is Settings > Privacy, search, and services > Cookies.",
+      "n": 3,
+      "where": "What's changing; summary; Scope: Users",
+      "type": "record",
+      "claim": "The roadmap places the wording under Settings > Privacy, search, and services > Cookies.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Language under 'Settings > Privacy, search, and services > Cookies' is updated to better describe the choices users have when managing third-party cookies.",
+      "source": "roadmap record",
+      "quote": "Language under Settings > Privacy, search, and services > Cookies will be clarified",
       "severity": null,
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -58,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is June CY2026.",
@@ -69,24 +80,13 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; Scope: Rollout; Open questions",
-      "type": "record",
-      "claim": "The roadmap associates this change with Edge version 149.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"title\": \"Microsoft Edge: v. 149 - Clarify choices surrounding third-party cookie settings\"",
       "severity": null,
       "fix": null
     },
@@ -116,7 +116,7 @@
       "n": 9,
       "where": "front matter: platforms; Scope: Platforms",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -125,9 +125,20 @@
     },
     {
       "n": 10,
+      "where": "What's changing; Scope: Rollout; Open questions",
+      "type": "record",
+      "claim": "The roadmap associates this change with Edge version 149.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Edge: v. 149 - Clarify choices surrounding third-party cookie settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified on 2026-06-09T20:46:16.",
+      "claim": "The roadmap record was modified at 2026-06-09T20:46:16.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-06-09T20:46:16\"",
@@ -135,43 +146,65 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published the replacement wording itself.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge \"Clarify choices surrounding third-party cookie settings\" \"wording\"; site:learn.microsoft.com \"Clarify choices\" \"cookies\" \"new wording\". Opened Stable archive and Beta release notes; the entries describe the update without quoting its new UI text.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 12,
-      "where": "What's changing; Open questions; rationales",
-      "type": "absence",
-      "claim": "The sources do not describe a change to cookie handling or cookie defaults alongside this wording update.",
+      "where": "What's changing; Cost and licensing; Open questions",
+      "type": "date",
+      "claim": "Stable 150.0.4078.48, dated July 2, 2026, lists this wording change as a feature update.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/deployedge \"Clarify choices surrounding third-party cookie settings\" \"data\" \"default\" \"autonomous\". Read the matching Stable and Beta feature entries and BlockThirdPartyCookies; no cookie-handling or default change is attributed to this update.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Version 150.0.4078.48: July 2, 2026 (Stable) ... Clarify choices surrounding third-party cookie settings. Language under 'Settings > Privacy, search, and services > Cookies' is updated to better describe the choices users have when managing third-party cookies.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing; Risk assessment: Change & support; Scope: Rollout",
-      "type": "behaviour",
-      "claim": "The release notes describe this wording update as a controlled feature rollout.",
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Beta 147.0.3912.16, dated March 20, 2026, lists the same change.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Cookies will be clarified to better describe the choices users have in managing third-party cookies. Note: This is a controlled feature rollout. If you don't see this feature, check back as we continue our rollout.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
+      "quote": "Version 147.0.3912.16: March 20, 2026 ... Clarify choices surrounding third-party cookie settings. Language under Settings > Privacy, search, and services > Cookies are clarified to better describe the choices users have in managing third-party cookies.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Stable 147.0.3912.60, dated April 10, 2026, lists the same change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Version 147.0.3912.60: April 10, 2026 (Stable) ... Clarify choices surrounding third-party cookie settings. Language under Settings > Privacy, search, and services > Cookies will be clarified to better describe the choices users have in managing third-party cookies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Beta 149.0.4022.8, dated May 14, 2026, lists the same change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
+      "quote": "Version 149.0.4022.8: May 14, 2026 ... Clarify choices surrounding third-party cookie settings. Language under `Settings > Privacy, search, and services > Cookies` will be clarified to better describe the choices users have in managing third-party cookies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Change & support; Scope: Rollout",
+      "type": "behaviour",
+      "claim": "Microsoft describes this change as a controlled feature rollout.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Clarify choices surrounding third-party cookie settings. Language under Settings > Privacy, search, and services > Cookies will be clarified ... Note: This is a controlled feature rollout. If you don't see this feature, check back as we continue our rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "front matter: defaultState; summary; What's changing; Why it matters",
       "type": "default",
-      "claim": "The wording update arrives through the browser rollout without administrators having to enable it.",
+      "claim": "The wording update reaches users through rollout without an administrator enabling the change, corresponding to defaultState on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/edge-configuration-and-experiments",
       "quote": "In all the preceding scenarios, the service delivers the feature flag values to the browser client so they can be applied. Depending on the update, configurations are applied immediately or when the user restarts the browser.",
@@ -179,131 +212,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; Open questions",
-      "type": "date",
-      "claim": "Stable version 150.0.4078.48, dated July 2, 2026, lists this wording update.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Version 150.0.4078.48: July 2, 2026 (Stable) ... Clarify choices surrounding third-party cookie settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "Beta version 147.0.3912.16, dated March 20, 2026, lists this wording update.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
-      "quote": "Version 147.0.3912.16: March 20, 2026 ... Clarify choices surrounding third-party cookie settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "Stable version 147.0.3912.60, dated April 10, 2026, lists this wording update.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Version 147.0.3912.60: April 10, 2026 (Stable) ... Clarify choices surrounding third-party cookie settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 18,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "Beta version 149.0.4022.8, dated May 14, 2026, lists this wording update.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
-      "quote": "Version 149.0.4022.8: May 14, 2026 ... Clarify choices surrounding third-party cookie settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "Why it matters; controls[0].note; Governance controls table",
-      "type": "default",
-      "claim": "When BlockThirdPartyCookies is not configured, third-party cookies are allowed by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/blockthirdpartycookies",
-      "quote": "If you don't configure this policy, third-party cookies are allowed by default, but users can change this setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Why it matters; controls[0].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "Users can change the third-party cookie setting when BlockThirdPartyCookies is unconfigured.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/blockthirdpartycookies",
-      "quote": "If you don't configure this policy, third-party cookies are allowed by default, but users can change this setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "summary; Why it matters; Governance controls; rationale: risk",
-      "type": "behaviour",
-      "claim": "A mandatory policy enforces the setting and prevents users from changing it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
-      "quote": "Mandatory policies override user preferences and prevent the user from changing the policy settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "A recommended policy supplies a default that users can override.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
-      "quote": "Recommended policies provide a default setting that the user can override.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "The release-note entries for this update do not describe new data collection or sharing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/deployedge \"Clarify choices surrounding third-party cookie settings\" \"data\" \"default\" \"autonomous\". Opened Stable archive and Beta notes; the matching entries describe clarified cookie-choice language, not new collection or sharing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The release-note entries for this update do not describe new autonomous actions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/deployedge \"Clarify choices surrounding third-party cookie settings\" \"data\" \"default\" \"autonomous\". Read matching entries in the Stable archive and Beta notes; they describe wording, not autonomous actions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Why it matters; Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Blocking cookies needed by an embedded app or sign-in experience can prevent that app from loading.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-sign-in/sign-in-loop",
-      "quote": "Microsoft Teams might not load in Microsoft Edge, Google Chrome, Mozilla Firefox, or Safari, including when you open it from Outlook on the web. This issue can occur when browser settings don't allow the sites or cookies that Teams needs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "A controlled feature rollout can expose different users on the same browser build to different UI text.",
+      "claim": "A controlled rollout can leave users on the same version seeing different text temporarily.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/edge-configuration-and-experiments",
       "quote": "Controlled Feature Rollout (CFR) is a procedure for slowly increasing the size of the user group that receives a feature. By distributing a new feature to a randomly selected subset of the user population",
@@ -311,54 +223,87 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "front matter: licensing.model and notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft has not published a licence requirement for this wording update, so its licensing model is unknown.",
+      "n": 19,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published the replacement wording itself for this change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge third-party cookie wording change license pricing meter requirement; site:learn.microsoft.com/deployedge \"Microsoft Edge for Business\" \"license\" \"free\". Read release entries, Edge enterprise FAQ and Edge for Business; no licence requirement for this update.",
+      "quote": "Searched: '\"Clarify choices surrounding third-party cookie settings\" \"wording\"'; read the matching Stable 147/150 and Beta 147/149 entries. They describe the clarification without reproducing the replacement text.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 20,
+      "where": "What's changing; rationale: impact; Open questions",
+      "type": "absence",
+      "claim": "The sources do not describe a cookie-handling or default-cookie-behaviour change accompanying this wording update.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge clarify choices surrounding third-party cookie settings new wording default rollout 149 150; read matching Stable/Beta release entries and BlockThirdPartyCookies. No accompanying cookie-handling change was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "The release notes do not describe new data collection or sharing for this change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Clarify choices surrounding third-party cookie settings\" default behavior data collection sharing autonomous actions'; read the cited Stable/Beta entries. They describe wording, not new collection or sharing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The release notes do not describe new autonomous actions for this change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Clarify choices surrounding third-party cookie settings\" default behavior data collection sharing autonomous actions'; read the cited Stable/Beta entries. No new autonomous action is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "No licence requirement specific to this wording change is published, and its licensing model is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge third-party cookie settings clarification license licensing price charge meter; Microsoft Edge for Business FAQ licensing cost free browser subscription requirements. Read release notes, Edge enterprise FAQ and Edge for Business; no covering licence requirement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft has not published a consumption meter for this wording update.",
+      "claim": "Microsoft publishes no meter for this wording change as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge third-party cookie wording change license pricing meter requirement; Microsoft Edge browser licensing requirements free download third party cookie settings feature charge. Read release entries, enterprise FAQ and Edge for Business; no meter for the update.",
+      "quote": "Searched: Microsoft Edge third-party cookie settings clarification license licensing price charge meter; read the release entries, Edge enterprise FAQ and Edge for Business overview. No meter for the wording update was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
+      "n": 25,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has not published a charge for this wording update.",
+      "claim": "Microsoft publishes no charge for this wording change as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge third-party cookie wording change license pricing meter requirement; Microsoft Edge browser licensing requirements free download third party cookie settings feature charge. Read Stable and Beta entries, enterprise FAQ and Edge for Business; no update-specific charge.",
+      "quote": "Searched: Microsoft Edge third-party cookie settings clarification license licensing price charge meter; Microsoft Edge for Business FAQ licensing cost free browser subscription requirements. Read release entries, Edge enterprise FAQ and Edge for Business; no charge for this update found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "behaviour",
-      "claim": "The wording change is listed as a browser feature update in the Edge release notes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Feature Updates ... Clarify choices surrounding third-party cookie settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
+      "n": 26,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The mandatory Group Policy setting is Administrative Templates > Microsoft Edge > Block third party cookies.",
+      "claim": "Group Policy exposes Block third party cookies under Administrative Templates > Microsoft Edge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/blockthirdpartycookies",
       "quote": "GP name: Block third party cookies; GP path (Mandatory): Administrative Templates/Microsoft Edge",
@@ -366,7 +311,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 27,
       "where": "controls[0].api; Governance controls table",
       "type": "command",
       "claim": "The mandatory registry setting is BlockThirdPartyCookies, type REG_DWORD, under SOFTWARE\\Policies\\Microsoft\\Edge.",
@@ -377,10 +322,32 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[0].governs; Governance controls",
+      "n": 28,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Group Policy exposes Allow cookies on specific sites under Administrative Templates > Microsoft Edge > Content settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/cookiesallowedforurls",
+      "quote": "GP name: Allow cookies on specific sites; GP path (Mandatory): Administrative Templates/Microsoft Edge/Content settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "CookiesAllowedForUrls is a registry list of REG_SZ values under SOFTWARE\\Policies\\Microsoft\\Edge\\CookiesAllowedForUrls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/cookiesallowedforurls",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\\CookiesAllowedForUrls; Value name: 1, 2, 3, ...; Value type: List of REG_SZ",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].governs; summary; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "BlockThirdPartyCookies governs third-party cookie blocking in regular browsing sessions.",
+      "claim": "Block third party cookies governs third-party cookie blocking in regular browsing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/blockthirdpartycookies",
       "quote": "This policy controls whether third-party cookies are blocked in regular browsing sessions.",
@@ -388,8 +355,8 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[0].note; Governance guidance; Governance controls",
+      "n": 31,
+      "where": "controls[0].note; Governance controls table; Governance guidance",
       "type": "behaviour",
       "claim": "BlockThirdPartyCookies supports mandatory configuration.",
       "status": "supported",
@@ -399,8 +366,8 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[0].note; Governance guidance; Governance controls",
+      "n": 32,
+      "where": "controls[0].note; Governance controls table; Governance guidance",
       "type": "behaviour",
       "claim": "BlockThirdPartyCookies supports recommended configuration.",
       "status": "supported",
@@ -410,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 33,
       "where": "controls[0].scope and note; Governance controls table",
       "type": "applicability",
-      "claim": "BlockThirdPartyCookies is a per-profile policy.",
+      "claim": "BlockThirdPartyCookies operates per user profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/blockthirdpartycookies",
       "quote": "Per Profile: Yes",
@@ -421,19 +388,107 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 34,
+      "where": "controls[0].note; Why it matters; Governance controls table",
+      "type": "default",
+      "claim": "If BlockThirdPartyCookies is unconfigured, third-party cookies are allowed by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/blockthirdpartycookies",
+      "quote": "If you don't configure this policy, third-party cookies are allowed by default, but users can change this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note; Why it matters; Governance controls table",
+      "type": "behaviour",
+      "claim": "If BlockThirdPartyCookies is unconfigured, users can change their third-party cookie setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/blockthirdpartycookies",
+      "quote": "If you don't configure this policy, third-party cookies are allowed by default, but users can change this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "controls[0].note; Governance controls table and prose",
       "type": "applicability",
       "claim": "BlockThirdPartyCookies does not apply in InPrivate mode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/blockthirdpartycookies",
-      "quote": "Note: This policy doesn't apply in InPrivate mode.",
+      "quote": "This policy doesn't apply in InPrivate mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters; controls[0].governs; Governance controls prose; rationale: risk",
+      "type": "behaviour",
+      "claim": "A mandatory cookie policy fixes the setting and prevents users from changing it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
+      "quote": "Mandatory policies override user preferences and prevent the user from changing the policy settings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Governance controls",
+      "where": "Governance controls prose; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "A recommended cookie policy supplies a default that users can override.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
+      "quote": "Recommended policies provide a default setting that the user can override. ... A recommended policy only takes effect when the user hasn't modified the setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls prose",
+      "type": "admin-path",
+      "claim": "Recommended BlockThirdPartyCookies configuration is under Microsoft Edge - Default Settings (users can override).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/blockthirdpartycookies",
+      "quote": "GP path (Recommended): Administrative Templates/Microsoft Edge - Default Settings (users can override)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].governs and scope; Risk assessment: Security & identity; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Allow cookies on specific sites lists sites permitted to set cookies for a user profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/cookiesallowedforurls",
+      "quote": "Define a list of sites, based on URL patterns, that are allowed to set cookies. ... Per Profile: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "CookiesAllowedForUrls supports mandatory configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/cookiesallowedforurls",
+      "quote": "Can be mandatory: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "CookiesAllowedForUrls has no supported recommended configuration path.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/cookiesallowedforurls",
+      "quote": "Can be recommended: No; GP path (Recommended): N/A; Path (Recommended): N/A",
+      "severity": "minor",
+      "fix": "Retain the mandatory-only guidance and append to controls[1].note and its rendered note: \"The Teams troubleshooting article describes either a mandatory or recommended policy, but the CookiesAllowedForUrls reference explicitly lists 'Can be recommended: No'.\" The conflicting source is https://learn.microsoft.com/troubleshoot/microsoftteams/teams-sign-in/sign-in-loop."
+    },
+    {
+      "n": 43,
+      "where": "Governance controls prose",
       "type": "default",
       "claim": "Third-party cookies are blocked by default in InPrivate.",
       "status": "supported",
@@ -443,7 +498,7 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 44,
       "where": "controls[1].note; Governance controls table and prose",
       "type": "applicability",
       "claim": "The BlockThirdPartyCookies reference says InPrivate third-party cookies can only be allowed at site level using CookiesAllowedForUrls.",
@@ -454,54 +509,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Group Policy setting is Administrative Templates > Microsoft Edge > Content settings > Allow cookies on specific sites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/cookiesallowedforurls",
-      "quote": "GP name: Allow cookies on specific sites; GP path (Mandatory): Administrative Templates/Microsoft Edge/Content settings",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "CookiesAllowedForUrls uses a list of REG_SZ registry values under SOFTWARE\\Policies\\Microsoft\\Edge\\CookiesAllowedForUrls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/cookiesallowedforurls",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\\CookiesAllowedForUrls; Value name: 1, 2, 3, ...; Value type: List of REG_SZ",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[1].governs; Risk assessment; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "CookiesAllowedForUrls defines sites allowed to set cookies, including third-party-cookie exceptions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/cookiesallowedforurls",
-      "quote": "Define a list of sites, based on URL patterns, that are allowed to set cookies. ... To allow third-party cookies to be set, specify a pair of URL patterns delimited by a comma.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[1].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "CookiesAllowedForUrls supports mandatory configuration only, with no recommended path.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/cookiesallowedforurls",
-      "quote": "Can be mandatory: Yes; Can be recommended: No; GP path (Recommended): N/A",
-      "severity": "minor",
-      "fix": "Append to controls[1].note and its rendered table note: \"The Teams troubleshooting article describes a mandatory or recommended policy, but the CookiesAllowedForUrls reference explicitly lists 'Can be recommended: No'.\" The conflicting article is https://learn.microsoft.com/troubleshoot/microsoftteams/teams-sign-in/sign-in-loop; retain the policy reference's mandatory-only guidance."
-    },
-    {
-      "n": 44,
+      "n": 45,
       "where": "Scope: Platforms",
       "type": "availability",
-      "claim": "BlockThirdPartyCookies is supported on Windows from Edge version 77.",
+      "claim": "BlockThirdPartyCookies is supported on Windows from version 77.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/blockthirdpartycookies",
       "quote": "Windows: ≥ 77",
@@ -509,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 46,
       "where": "Scope: Platforms",
       "type": "availability",
-      "claim": "BlockThirdPartyCookies is supported on macOS from Edge version 77.",
+      "claim": "BlockThirdPartyCookies is supported on macOS from version 77.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/blockthirdpartycookies",
       "quote": "macOS: ≥ 77",
@@ -520,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 47,
       "where": "Scope: Platforms",
       "type": "availability",
-      "claim": "BlockThirdPartyCookies is supported on Android from Edge version 138.",
+      "claim": "BlockThirdPartyCookies is supported on Android from version 138.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/blockthirdpartycookies",
       "quote": "Android: ≥ 138",
@@ -531,7 +542,7 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 48,
       "where": "Scope: Platforms",
       "type": "availability",
       "claim": "BlockThirdPartyCookies is not supported on iOS.",
@@ -542,19 +553,30 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "The recommended BlockThirdPartyCookies setting is under Microsoft Edge - Default Settings (users can override).",
+      "n": 49,
+      "where": "Why it matters; Risk assessment: Security & identity; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Blocking required third-party cookies can disrupt embedded applications or sign-in flows on some sites.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/blockthirdpartycookies",
-      "quote": "GP path (Recommended): Administrative Templates/Microsoft Edge - Default Settings (users can override)",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-sign-in/sign-in-loop",
+      "quote": "Microsoft Teams might not load in Microsoft Edge, Google Chrome, Mozilla Firefox, or Safari, including when you open it from Outlook on the web. This issue can occur when browser settings don't allow the sites or cookies that Teams needs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Users; rationale: impact",
+      "type": "record",
+      "claim": "The change concerns wording seen by users who open the Cookies settings page, rather than a new browsing action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Language under Settings > Privacy, search, and services > Cookies will be clarified to better describe the choices users have in managing third-party cookies.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-17T02:12:37.694Z",
+    "at": "2026-12-19T01:59:54.904Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -676,6 +698,12 @@
     },
     {
       "date": "2026-12-16",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-17",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "unknown"
-  notes: "Not yet published for this API. For standard-harness agent authoring, the cited page lists a Copilot Studio User License per author and a tenant licence. The licensing overview also lists Copilot Studio authors access, a Microsoft 365 Copilot licence or a trial licence as access routes."
+  notes: "Not yet published for this API. For standard-harness agent authoring, the cited page lists a Copilot Studio User License per author and a tenant licence. The licensing overview also lists access through the Copilot Studio pay-as-you-go users tenant setting for applicable pay-as-you-go scenarios, a Microsoft 365 Copilot licence or a trial licence as access routes."
 audiences: ["finops","power-platform-admin","service-owner"]
 tags: ["copilot-studio","copilot-credits","finops","cost-management","power-platform-admin-center","usage-reports","analytics","monitoring"]
 sources:
@@ -64,7 +64,7 @@ controls:
     note: "Limits are not applied instantly, and an agent's limit does not stop the agent flows it calls."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-20"
+updated: "2026-12-19"
 roadmapModified: "2026-11-20T01:24:53"
 changes:
   - date: "2026-11-18"
@@ -83,19 +83,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-19"
+    note: "Corrected after the independent check: the licensing notes now describe the Copilot Studio pay-as-you-go users tenant setting as an access route for applicable pay-as-you-go scenarios, in place of an unqualified authors access route."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-18"
-  version: 2
+  status: "verified"
+  date: "2026-12-19"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 58
-  confirmed: 57
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "067235324e512e9388f7d8e06cd28089"
+  contradicted: 0
+  attempts: 0
+  hash: "e32c32f4983f833128fc69c7abd82239"
 ---
 
 ## What's changing
@@ -130,7 +134,7 @@ Microsoft has not stated what happens on arrival, so base planning on no source 
 
 ## Cost and licensing
 
-No licence or charge for the PPAC Reporting API is published at the time of writing (November 2026): the roadmap item states none, and Learn has no page that identifies the API by that name. For standard-harness agent authoring, [Assign licenses and manage access to Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing) lists a Copilot Studio User License per author and a tenant licence. The licensing overview, [Licensing for agents powered by the standard harness](https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing), also lists Copilot Studio authors access, a Microsoft 365 Copilot licence or a trial licence as access routes. Neither page mentions reporting APIs, so treat the API's own entitlement as Not yet published.
+No licence or charge for the PPAC Reporting API is published at the time of writing (November 2026): the roadmap item states none, and Learn has no page that identifies the API by that name. For standard-harness agent authoring, [Assign licenses and manage access to Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing) lists a Copilot Studio User License per author and a tenant licence. The licensing overview, [Licensing for agents powered by the standard harness](https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing), also lists access through the Copilot Studio pay-as-you-go users tenant setting for applicable pay-as-you-go scenarios, a Microsoft 365 Copilot licence or a trial licence as access routes. Neither page mentions reporting APIs, so treat the API's own entitlement as Not yet published.
 
 The data the API would expose is consumption data. Copilot Credits are the unit the admin centre reports, and the Power Platform admin center page says one interaction can use several credits because each feature has its own rate. See [Copilot Credits](/concepts/copilot-credits/) for the meter.
 
@@ -186,13 +190,4 @@ A per-agent limit has a hard stop that turns the agent off, but the Learn page s
 risk: Low. The roadmap describes a reporting API for usage data, not a change to agent behaviour or spend settings; the main exposure is that user-level usage could be copied into dashboards.
 cost: Low. Microsoft has not published a licence or charge for this API, so the only cost the sources show is admin and engineering time to build reports and dashboards.
 impact: Low. Administrators, FinOps analysts and report builders would notice it; the roadmap describes no change for makers or end users.
--->
-
-<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: The licensing overview lists Copilot Studio authors access as an unqualified access route. | Found: The Copilot Studio pay-as-you-go users setting grants access for applicable pay-as-you-go scenarios. It doesn't revoke access provided by another license. | Fix: In licensing.notes and Cost and licensing, replace 'Copilot Studio authors access' with 'access through the Copilot Studio pay-as-you-go users tenant setting for applicable pay-as-you-go scenarios'. The current licensing overview names this setting and qualification at https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing#get-started-in-copilot-studio; retain the distinction between product access and the API's unpublished specific entitlement. | Source: https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown because no API-specific entitlement is published. | Found: To use Copilot Studio, you need one of the following configurations: | Fix: Set licensing.model to 'included' under the schema's rule for a new option inside a product with published access requirements. Retain the qualification that Microsoft has not published an entitlement specific to the PPAC Reporting API, and do not present maker access routes as documented reporting-API prerequisites. | Source: https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing
-- [supported, minor] controls[1].ui; Governance controls / second row / admin-path: Licensing > Products > Copilot Studio > Summary > Manage Agents reaches the page listing agents and their monthly limits. | Found: On the Summary tab, select Manage Agents. The Agents page appears where you can: ... See configured copilot credit limits, if any. ... You can set a monthly limit for any agent directly from this page. | Fix: Extend controls[1].ui.path and the matching table path to 'Licensing > Products > Copilot Studio > Summary > Manage Agents > agent > Set limit > Stop usage'. Add https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness to sources: its 'Set a monthly limit for an agent' section gives these final steps and its introduction says the controls apply across Copilot Studio. | Source: https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity
 -->

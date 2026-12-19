@@ -53,15 +53,17 @@ changes:
     note: "New briefing: planned Edge sharing of browsing data with Microsoft 365 Copilot for personalised responses, off until an admin enables a new Edge policy."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-19"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 39
+  claims: 40
+  confirmed: 40
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -160,8 +162,8 @@ cost: Low. The roadmap item ties the feature to an eligible Microsoft 365 Copilo
 impact: Low. Only users in tenants where an admin enables the policy, who hold an eligible Microsoft 365 Copilot licence and choose to turn the feature on, notice a change.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / availability: The separate browsing-history feature for Microsoft 365 Copilot Search has already launched. | Found: Version 148.0.3967.54: May 07, 2026 (Stable) M365 Copilot Search relevance using work browsing history. With admin approval, Microsoft Edge can now send selected work-related browsing history from third-party apps to Microsoft 365 Copilot to improve search result ranking. | Fix: Add the Microsoft source supporting 'launched': https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1480396754-may-07,-2026-stable, titled 'Archived release notes for Microsoft Edge Stable Channel'. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1480396754-may-07,-2026-stable
+- [supported, minor] Governance controls / availability: The separate work-browsing-history feature for Microsoft 365 Copilot Search has launched. | Found: With admin approval, Microsoft Edge can now send selected work-related browsing history from third-party apps to Microsoft 365 Copilot to improve search result ranking. | Fix: Add https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1480396754-may-07,-2026-stable to sources, titled 'Archived release notes for Microsoft Edge Stable Channel', to support the word 'launched'. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1480396754-may-07,-2026-stable
 -->

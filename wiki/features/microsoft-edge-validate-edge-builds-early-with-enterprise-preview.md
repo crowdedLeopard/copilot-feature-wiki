@@ -113,10 +113,12 @@ changes:
     note: "Corrected the version monitoring statement: it creates a read-only Monitoring Policy for All Users setting ForceDiagnosticData to 2, not the DiagnosticData policy. Noted monitoring as an exception to GPO and MDM precedence."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-11"
+  date: "2026-12-19"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"

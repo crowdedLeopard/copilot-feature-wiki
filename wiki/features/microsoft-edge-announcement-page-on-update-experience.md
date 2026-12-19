@@ -57,15 +57,17 @@ changes:
     note: "New briefing: the What's New page is on by default for Entra ID profiles from Edge 145 and is controlled by WhatsNewPageForEntraProfilesEnabled."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 32 statements confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 31 statements confirmed"
 version: 1
 verification:
   status: "verified"
-  date: "2026-12-12"
+  date: "2026-12-19"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 32
-  confirmed: 32
+  claims: 31
+  confirmed: 31
   unconfirmed: 0
   contradicted: 0
   attempts: 0

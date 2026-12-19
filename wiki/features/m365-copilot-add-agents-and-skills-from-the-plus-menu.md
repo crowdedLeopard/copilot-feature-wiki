@@ -87,7 +87,7 @@ controls:
     note: "No setting for this entry point is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-20"
+updated: "2026-12-19"
 roadmapModified: "2026-08-11T22:53:53"
 changes:
   - date: "2026-11-20"
@@ -106,26 +106,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 81 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-19"
+    note: "Correction: replaced the skill upload route with Learn's current steps (Plugins > Add > Upload) and removed the claim that the skills and agent-store pages describe different navigation."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-18"
-  version: 2
+  status: "verified-with-gaps"
+  date: "2026-12-19"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 79
+  claims: 88
+  confirmed: 88
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "7e720cad0fefb084f21f66f1392a9298"
+  contradicted: 0
+  attempts: 0
+  hash: "74b8ce281553d902c2f6d9fec0f660e6"
 ---
 
 ## What's changing
 
 Microsoft plans to let users insert agents and skills into a Copilot prompt for specialised tasks. According to the roadmap item, users add them from the Agents and Skills tab after selecting 'Add work content' from the plus (+) menu, and can also reach them by typing / and @ in the prompt.
 
-Microsoft Learn does not describe the plus-menu route yet, so what follows about its behaviour is the roadmap's description. Learn does document skills in Microsoft 365 Copilot Chat as generally available: a skill packages task-specific instructions and optional files or scripts, and users can select an installed skill explicitly or let Copilot select it automatically when it is relevant. Learn gives a different route to add one today: in Copilot Chat, Agents > More agents, then the drop-down beside Add and Upload skill. The agent-store documentation instead says the store now appears as Plugins in the left pane; Microsoft documentation currently describes different navigation.
+Microsoft Learn does not describe the plus-menu route yet, so what follows about its behaviour is the roadmap's description. Learn does document skills in Microsoft 365 Copilot Chat as generally available: a skill packages task-specific instructions and optional files or scripts, and users can select an installed skill explicitly or let Copilot select it automatically when it is relevant. Learn gives this upload route: in Microsoft 365 Copilot, select Plugins > Add > Upload, then choose the SKILL.md or ZIP file. The agent-store documentation says the store now appears as Plugins in the left pane.
 
 The roadmap lists status In development, target September CY2026, release phase General Availability, platforms Desktop and Web, and the Worldwide (Standard Multi-Tenant) cloud. The target month has passed and the status has not moved, so treat the date as unconfirmed. Microsoft has not stated what happens on arrival, and the roadmap record carries no Message Center post or act-by date.
 
@@ -219,14 +223,8 @@ cost: Variable. The roadmap names no licence or meter, but Microsoft Learn says 
 impact: Medium. It changes the prompt box in Copilot on desktop and web for users who already have agents or skills, so they will notice it.
 -->
 
-<!-- verifier-findings (2026-12-18, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: second paragraph / admin-path: Learn currently instructs users to upload a skill through Agents > More agents, the drop-down beside Add, and Upload skill. | Found: 1. In Microsoft 365 Copilot, select Plugins. 2. Select Add, and then select Upload. 3. Choose your SKILL.md or ZIP file. | Fix: Replace the upload-route sentence with: 'Learn gives this upload route: in Microsoft 365 Copilot, select Plugins > Add > Upload, then choose the SKILL.md or ZIP file.' Keep the existing skills-page citation. | Source: https://learn.microsoft.com/plugins/build-copilot-chat-skills
-- [contradicted, blocker] What's changing: second paragraph, final sentence / behaviour: The skills and agent-store documentation currently describe different navigation. | Found: In Microsoft 365 Copilot, select Plugins. Select Add, and then select Upload. | Fix: Remove 'instead' from the agent-store sentence and delete 'Microsoft documentation currently describes different navigation.' Both opened pages now direct users to Plugins; https://learn.microsoft.com/copilot/manage/copilot-agent-store says 'select Plugins in the left pane.' | Source: https://learn.microsoft.com/plugins/build-copilot-chat-skills
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; rendered controls table; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors can set User access through an applyOnce baseline. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. | Fix: Keep the call. In controls[0].note and the rendered note, replace 'sets everyone or noOne' with 'Set mode to applyOnce; baseline.resources uses resourceType microsoft.agent.useraccess, resourceVersion 1, and properties.valueObject.userAssignmentCategory set to everyone or noOne.' The body and https://learn.microsoft.com/graph/utcm-agent-resources already document these properties. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The agent purchasing page says agent use comes with the Microsoft 365 Copilot (Premium) licence. | Found: The use of agents comes with Microsoft 365 Copilot (Premium) license. | Fix: Keep the attribution, but add to licensing.notes and Cost and licensing: 'For standard-harness agents, the billing page specifically exempts classic answers, generative answers and Microsoft Graph tenant grounding when the agent runs with the licensed user's authenticated identity; this does not establish that every agent operation is unmetered.' Cite https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing#billing-for-microsoft-365-copilot-license-holders. | Source: https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat
-- [supported, minor] controls[0].note; controls[1].note; rendered controls table; Governance controls / availability: The TCM support page says TCM is available only in the global service. | Found: TCM is available only in the global service, not in national clouds. | Fix: Retain the global-service qualification but add in Governance controls: 'Microsoft documentation disagrees on cloud availability: the TCM support page says global service only, while Create configurationMonitor lists Global service, US Government L4 and US Government L5 (DOD), but not China operated by 21Vianet.' Cite https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta. | Source: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources
-- [supported, minor] front matter: cost; Cost and licensing; rationale: cost / cost: Variable cost reflects the metered agent consumption available to Basic licence holders. | Found: For Copilot Chat (Basic) and Microsoft 365 (Basic) licenses, agents that access shared tenant data, such as SharePoint or Graph Connector content, are billed based on metered consumption. | Fix: Keep cost variable. Add to Cost and licensing and the cost rationale: 'Agent pay-as-you-go consumption is measured in Copilot Credits.' Cite https://learn.microsoft.com/plugins/prerequisites, which states that Copilot Studio pay-as-you-go billing is consumed as Copilot Credits. | Source: https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat
+- [supported, minor] controls[0].api; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the User access setting with an applyOnce baseline. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... "mode": "applyOnce" ... The request applies the baseline in a background job using the signed-in administrator's permissions. | Fix: Append to controls[0].note and its rendered table note: 'For applyOnce, set baseline.resources[].properties.valueObject.userAssignmentCategory to everyone or noOne on resourceType microsoft.agent.useraccess.' The correct property is already documented in the prose and at https://learn.microsoft.com/graph/utcm-agent-resources#useraccess-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

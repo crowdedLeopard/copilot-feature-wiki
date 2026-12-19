@@ -92,15 +92,17 @@ changes:
     note: "Added Microsoft's notice MC1596377: macOS support starts with Edge 160, rollout from early to mid-January 2027, and the no-downgrade behaviour for Macs ahead of the current Extended Stable version."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 58 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 60 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-19"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 55
+  claims: 60
+  confirmed: 57
   unconfirmed: 2
   contradicted: 1
   attempts: 0
@@ -200,11 +202,11 @@ cost: Low. The cost Microsoft's pages show is admin time to deploy the policy an
 impact: Low. Only Macs whose administrators set the policy change channel; users on those Macs get new Edge features less often.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: TargetChannel reaches no data. | Found: Searched: 'Microsoft Edge TargetChannel macOS data access actions policy update channel'; opened the macOS EdgeUpdater policy reference and channel overview. They describe channel selection, not a guarantee of no data access. | Fix: Replace the bullet with 'TargetChannel chooses which Edge update channel a Mac follows.'
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: TargetChannel takes no action of its own. | Found: Searched: 'Microsoft Edge TargetChannel macOS data access actions policy update channel'; opened the macOS EdgeUpdater policy reference and channel overview. Neither states this blanket claim about autonomous action. | Fix: Replace the bullet with 'TargetChannel selects the update channel; UpdateDefault configures how EdgeUpdater handles available updates.'
+- [unsupported, major] Risk assessment: Data exposure / behaviour: TargetChannel reaches no data. | Found: Searched: Microsoft Edge TargetChannel macOS data access actions policy update channel; opened the macOS EdgeUpdater policy reference and channel overview. They describe channel selection, not a guarantee of no data access. | Fix: Replace the bullet with 'TargetChannel chooses which Edge update channel a Mac follows.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: TargetChannel takes no action of its own. | Found: Searched: Microsoft Edge TargetChannel macOS data access actions policy update channel; opened the macOS EdgeUpdater policy reference and channel overview. Neither states this blanket assurance about autonomous action. | Fix: Replace the bullet with 'TargetChannel selects the update channel; UpdateDefault configures how EdgeUpdater handles available updates.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: Every control the checklist tells administrators to check is represented in the controls table. | Found: Confirm that UpdateDefault, and any per-channel Update policy override, is not set to 3 (Updates disabled) ... Which Edge update channel Macs follow, including Extended Stable ... Default update behaviour for EdgeUpdater on Macs | Fix: In the Before rollout checklist, replace 'Confirm that UpdateDefault, and any per-channel Update policy override, is not set to 3 (Updates disabled) on those Macs' with 'Confirm that UpdateDefault is not set to 3 (Updates disabled) on those Macs'. Keep the existing explanatory prose about per-channel overrides.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every control the checklist tells administrators to check is represented in the controls table. | Found: Confirm that UpdateDefault, and any per-channel Update policy override, is not set to 3 (Updates disabled) ... Which Edge update channel Macs follow, including Extended Stable ... Default update behaviour for EdgeUpdater on Macs | Fix: In the Before rollout checklist, replace 'Confirm that UpdateDefault, and any per-channel Update policy override, is not set to 3 (Updates disabled) on those Macs' with 'Confirm that UpdateDefault is not set to 3 (Updates disabled) on those Macs'. Keep the explanatory prose about per-channel overrides.
 -->

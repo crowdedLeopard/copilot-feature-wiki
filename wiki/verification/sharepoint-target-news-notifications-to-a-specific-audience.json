@@ -1,0 +1,651 @@
+{
+  "slug": "sharepoint-target-news-notifications-to-a-specific-audience",
+  "roadmapId": 583626,
+  "title": "SharePoint News: authors notify a chosen audience instead of relying on automatic notifications",
+  "status": "held",
+  "date": "2026-12-19",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-19",
+    "reasons": [
+      "2 blocking findings (claims 35, 39)"
+    ]
+  },
+  "counts": {
+    "claims": 48,
+    "confirmed": 44,
+    "unconfirmed": 1,
+    "contradicted": 3,
+    "blocker": 2,
+    "major": 1,
+    "minor": 4
+  },
+  "summary": "Hold for corrections to access and group-management claims. Site access does not override unique permissions on a news page, and Microsoft documents group membership changes from SharePoint; guaranteed notification delivery to every audience member is also unverified.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "Microsoft plans an author-selected option to notify only a news post's intended audience instead of using automatic notifications.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Authors of news posts in organizational news sites, including home sites, can choose to notify only the intended audience of a news post instead of using SharePoint's automatic notifications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Scope; controls[1].governs; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The planned option is for authors on organisation news sites, including home sites.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Authors of news posts in organizational news sites, including home sites",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "Readers will not need to follow the site to be notified through the planned option.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "readers no longer need to follow the site to be notified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is January CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability as the release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The record associates the item with SharePoint and Microsoft Viva.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [ \"SharePoint\", \"Microsoft Viva\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; summary; Why it matters; Risk assessment; rationale: risk",
+      "type": "default",
+      "claim": "The option is user-opt-in: an author chooses to use it rather than an administrator enabling it first.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Authors of news posts in organizational news sites, including home sites, can choose to notify only the intended audience of a news post instead of using SharePoint's automatic notifications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "Why it matters; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The planned author choice is an alternative to existing automatic notifications, not a notification action taken independently of the author.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "can choose to notify only the intended audience of a news post instead of using SharePoint's automatic notifications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the new targeted-notification option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"target news notifications\" audience admin switch license channel; SharePoint \"583626\" notifications. Read SharePoint app in Teams News notifications, audience-targeting guidance and the mobile notifications page; no description of this new option found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified the delivery channel for the new targeted notifications.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"target news notifications\" audience admin switch license channel; SharePoint audience targeted news notifications recipient permissions everyone group channel limit. Read Teams news and mobile notifications guidance; neither identifies this option's channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Existing SharePoint app in Teams news notifications include posts from followed sites or people the recipient works closely with.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-news-notifications",
+      "quote": "News is published to a SharePoint team or communication site a user follows or by someone a user works closely with.",
+      "severity": "minor",
+      "fix": "Add: 'Microsoft's troubleshooting page describes this differently: news published to a site you follow or that someone who works closely with you follows.' Cite https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications."
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Existing Teams news notifications honour the audience set on the post.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-news-notifications",
+      "quote": "Authors can set an audience on their news posts and notifications will honor the audience that is set. Only users part of the selected Microsoft 365 audience(s) specified receive notifications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Organisation news sites are sites marked official or authoritative for news.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/organization-news-site",
+      "quote": "To specify SharePoint sites as \"official\" or \"authoritative\" for news in your organization, mark them as organization news sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].note; What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "A communication site set as the organisation's home site automatically becomes an organisation news site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/organization-news-site",
+      "quote": "If you set a communication site as the home site for your organization, it's automatically configured as an organization news site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "A Global Administrator or SharePoint Administrator can designate organisation news sites through SharePoint Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/organization-news-site",
+      "quote": "Connect to SharePoint as a Global Administrator or SharePoint Administrator in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "Set-SPOOrgNewsSite -OrgNewsSiteUrl <site URL> designates an organisation news site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/organization-news-site",
+      "quote": "Run the following command to designate the site as an organization news site: Set-SPOOrgNewsSite -OrgNewsSiteUrl <site URL>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].ui",
+      "type": "absence",
+      "claim": "No administrator UI for explicitly designating organisation news sites is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint organization news site admin center specify UI PowerShell. Read Create an organization news site and search excerpts for Distribute corporate news and Guided walkthrough: Setting up news; all give PowerShell, not a designation UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].note; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-SPOOrgNewsSite lists organisation news sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/organization-news-site",
+      "quote": "View a list of all your organization news sites: Get-SPOOrgNewsSite",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Remove-SPOOrgNewsSite removes a site from the organisation news sites list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/organization-news-site",
+      "quote": "Remove a site from the list of organization news sites: Remove-SPOOrgNewsSite",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[2].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "SharePoint admin center > Settings > Notifications > Allow notifications controls SharePoint mobile app notifications, including news published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/notifications",
+      "quote": "Go to Settings in the SharePoint admin center ... Select the Notifications setting for SharePoint. Select or clear Allow notifications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-SPOTenant -NotificationsInSharePointEnabled $false controls the mobile notification setting using a Boolean parameter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Module: Microsoft.Online.SharePoint.PowerShell Module. -NotificationsInSharePointEnabled ... Type: System.Boolean",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].note; Governance controls; Open questions",
+      "type": "availability",
+      "claim": "SharePoint mobile app notifications are unavailable in US government environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/notifications",
+      "quote": "Notifications aren't available for the US government environments or Office 365 operated by 21Vianet (China).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The applicability of the mobile app's Allow notifications setting to the new targeted option is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint targeted news notifications Set-SPOTenant Microsoft Graph audience notification setting. Read Control notifications in the SharePoint mobile app and Set-SPOTenant search excerpts; neither identifies the new option as mobile notifications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].ui; controls[0].api; controls[0].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant-wide UI or automation switch specifically for the new audience-targeted news notifications.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"target news notifications\" audience admin switch license channel; SharePoint targeted news notifications Set-SPOTenant Microsoft Graph audience notification setting. Read Teams/mobile guidance and Set-SPOTenant parameter excerpts; no feature-specific switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Users need an assigned licence that includes SharePoint to access SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included under the existing SharePoint entitlement, with feature-specific licensing unpublished.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "News, Organization news and Audience targeting appear in the features table for plans that include SharePoint and standalone SharePoint plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "the following table lists the major features available across all plans ... that include SharePoint, and all SharePoint standalone plans. ... Audience targeting ... News ... Organization news",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licensing requirement for targeted news notifications is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"targeted news notifications\" \"license\". Read SharePoint service description's Available plans and Content features table and Teams/mobile notification guidance; no separate targeted-notification licence requirement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter for targeted news notifications is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"target news notifications\" audience admin switch license channel; SharePoint \"targeted news notifications\" \"license\". Read SharePoint service description and Teams/mobile notification guidance; no meter for this option found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No separate charge for targeted news notifications is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"targeted news notifications\" \"license\". Read SharePoint service description, including its feature table and Advanced Management section, and Teams/mobile notification guidance; no price or separate charge for this option found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Audience targeting filters content and does not manage permissions or secure confidential content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/use-audience-targeting-sharepoint-app-in-teams",
+      "quote": "Audience targeting filters content and isn't a security measure. It isn't meant to manage permissions, access, or secure confidential content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "A targeted post is readable by anyone with access to the site, with site permissions deciding who can open it.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/understanding-permission-levels",
+      "quote": "When you assign unique permissions to sites, libraries, and items, those items no longer inherit permissions from their parent site.",
+      "severity": "blocker",
+      "fix": "Replace 'so a post targeted at a group is still readable by anyone with access to the site' with 'so targeting a post does not change its access permissions'. In the risk rationale, replace 'who can open the post is still decided by site permissions' with 'who can open the post is still decided by its access permissions'."
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "behaviour",
+      "claim": "Existing Teams news notifications require the recipient to have access to the news post.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-news-notifications",
+      "quote": "End-users only receive notifications through Microsoft Teams when the following conditions are met: ... The user has permissions access to the news post.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "The access-permission condition for the new targeted notification option is not yet stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint audience targeted news notifications recipient permissions everyone group channel limit; SharePoint \"583626\" notifications. Read Teams news notifications and audience-targeting guidance; existing Teams conditions are documented, but not this new option's conditions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity; Scope; Why it matters",
+      "type": "behaviour",
+      "claim": "SharePoint audience targeting supports Microsoft Entra security groups, Microsoft 365 Groups and dynamic groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/use-audience-targeting-sharepoint-app-in-teams",
+      "quote": "Microsoft Entra Groups (including security groups, Microsoft 365 Groups, and Microsoft Entra Dynamic Groups) are supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Audience group membership is managed outside SharePoint.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/customize-sharepoint-site-permissions",
+      "quote": "If you're on a team site, follow these steps: 1. Select members. ... 2. In the Group membership dialog, select Add members.",
+      "severity": "blocker",
+      "fix": "Remove ', which is managed outside SharePoint' from the sentence. Microsoft documents membership management from SharePoint team sites; the remaining statement that notification recipients depend on group membership can stay."
+    },
+    {
+      "n": 40,
+      "where": "Scope: Who uses it; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Anyone with permission to create pages on a site can author news posts there.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/distribute-corporate-news-to-your-organization",
+      "quote": "Create news posts on your organization news site. Anyone with permission to create pages on the site can author news posts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope; Governance guidance: At rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Existing news audience targeting first requires enabling targeting for each pages library containing the news.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/use-audience-targeting-sharepoint-app-in-teams",
+      "quote": "To use audience targeting, you must first enable audience targeting for each pages library that contains the news stories you wish to target.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Enabling audience targeting for a pages library is a site-owner setting.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/target-navigation-news-files-links-and-web-parts-to-specific-audiences-33d84cb6-14ed-4e53-a426-74c38ea32293",
+      "quote": "You must be the site owner to enable audience targeting for a library for the first time.",
+      "severity": "minor",
+      "fix": "Add https://support.microsoft.com/office/target-navigation-news-files-links-and-web-parts-to-specific-audiences-33d84cb6-14ed-4e53-a426-74c38ea32293 to sources for the site-owner requirement."
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Teams users can switch specific SharePoint notification types under Settings > Notifications and activity > SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-news-notifications",
+      "quote": "On Teams desktop and web, specific notification types can be selectively enabled or disabled under Settings > Notifications and activity > SharePoint.",
+      "severity": "minor",
+      "fix": "Keep the cited path, but add: 'Microsoft's troubleshooting page instead gives Settings > Notifications and activity > Apps > Viva Connections.' Cite https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications."
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft states that administrators have no organisation-wide method to control SharePoint app in Teams notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-news-notifications",
+      "quote": "There is no organization-wide method for an administrator to control the SharePoint app in Teams notifications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "A communicator targeting a large Microsoft Entra group will reach everyone in it.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: SharePoint audience targeted news notifications recipient permissions everyone group channel limit. Read the roadmap, Teams news notifications and audience-targeting guidance; none guarantees delivery to every member for the new option.",
+      "severity": "major",
+      "fix": "Replace 'A communicator who targets a large Microsoft Entra group will reach everyone in it, whether or not they follow the site' with 'The roadmap says readers will no longer need to follow the site to be notified'. Keep the subsequent analysis about audience membership."
+    },
+    {
+      "n": 46,
+      "where": "Governance guidance; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist asks readers to review controls that have no corresponding controls-table rows.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Review who can create pages ... check those groups' membership ... Confirm ... audience targeting is enabled ... where users can switch SharePoint notifications in Teams. The table covers only the tenant switch, organisation news sites and mobile notifications.",
+      "severity": "minor",
+      "fix": "The checklist's page-creation permissions review, audience-group membership check, pages-library targeting check and Teams user-notification setting have no corresponding rows. Remove these checklist instructions to align the checklist with the existing table; do not add control rows in this correction."
+    },
+    {
+      "n": 47,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record's modification timestamp is 2026-12-18T23:15:16.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-18T23:15:16\"",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-19T01:59:37.068Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-news-notifications",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/homesites/use-audience-targeting-sharepoint-app-in-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/organization-news-site",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/distribute-corporate-news-to-your-organization",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/notifications",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=583626",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which sites are organisation news sites, where the option is offered",
+        "docs": "https://learn.microsoft.com/sharepoint/organization-news-site",
+        "reachable": true,
+        "token": "Set-SPOOrgNewsSite",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether the SharePoint mobile app sends notifications, including for news published",
+        "docs": "https://learn.microsoft.com/sharepoint/notifications",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Notifications",
+          "Allow notifications"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether the SharePoint mobile app sends notifications, including for news published",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -90,18 +90,20 @@ changes:
     note: "New briefing: Edge 145 PWA navigation management, with the web app install policies and the per-app link handling toggle."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 3 of 43 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 47 statements contradicted, 3 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-12"
+  status: "held"
+  date: "2026-12-19"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 40
+  claims: 47
+  confirmed: 44
   unconfirmed: 3
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "cce1910a3c352b7f93d2f37dd5f2017a"
 ---
 
@@ -195,13 +197,13 @@ cost: Low. The only cost the sources show is helpdesk and communication time; Mi
 impact: Medium. Users who have installed web apps from Edge may see links open in an app window instead of a tab; users with no installed PWAs see no difference.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The navigation-management change reads or reaches no new data. | Found: Searched: 'Microsoft Edge navigation management data' and 'Microsoft Edge PWA link navigation same browser profile data access identity'; read Edge 145 Stable notes, Handle links to a PWA and the PWA overview. None guarantees that the change reads or reaches no new data. | Fix: Replace the Data exposure bullet with 'No change to data exposure is described in the roadmap or Edge 145 release entry.' Remove 'it reaches no new data' from the closing risk rationale.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Content opens under the same browser profile whether Edge chooses the PWA or the browser tab. | Found: Searched: 'Microsoft Edge PWA link navigation same browser profile data access identity' and 'PWA profile cookies Microsoft Edge'; read Edge 145 notes, Handle links to a PWA, the PWA overview and Use PWAs. None specifies profile selection for the two navigation routes. | Fix: Remove 'Content opens under the same browser profile either way.'
+- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The change reads or reaches no new data. | Found: Searched: '"Microsoft Edge" "navigation management" "data"' and 'Microsoft Edge PWA navigation same profile data access sign in navigation management'; read Edge 145 notes, Handle links to a PWA and PWA overview; none guarantees no new data access. | Fix: Replace the Data exposure bullet with 'No change to data exposure is described in the roadmap or Edge 145 release entry.' Remove 'it reaches no new data' from the risk rationale.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: Content opens under the same browser profile whether Edge selects the PWA or a browser tab. | Found: Searched: 'Microsoft Edge PWA navigation same profile data access sign in navigation management'; read Edge 145 notes, Handle links to a PWA, Use PWAs and Edge for Business; none specifies the profile selected by both version 145 navigation routes. | Fix: Remove 'Content opens under the same browser profile either way.'
+- [unsupported, major] rationale: impact (factual premise) / behaviour: Users with no installed PWAs see no difference. | Found: Searched: '"Edge" "navigation management" "without" "PWA"'; read the roadmap and Edge 145 Stable entry; neither guarantees an unchanged experience for users without installed PWAs. | Fix: Replace 'users with no installed PWAs see no difference' with 'the sources do not describe an effect on users without installed PWAs'. This corrects the factual premise, not the Medium impact judgement.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: PWA definition / behaviour: A PWA is a website that can be installed from the browser and run as an app. | Found: They can either be used directly in a web browser, like a website, or installed on a device from an app store, or by using the app installation feature of a supporting browser. | Fix: Add https://learn.microsoft.com/microsoft-edge/progressive-web-apps/ to sources for the introductory PWA definition. | Source: https://learn.microsoft.com/microsoft-edge/progressive-web-apps/
-- [supported, minor] controls[3].ui; What's changing; Risk assessment; Governance guidance: At rollout; Governance controls / admin-path: Users can opt out of automatic link handling at edge://apps > PWA > Details > Link handling. | Found: In Microsoft Edge, navigate to edge://apps. Find the PWA you want to disable automatic link handling for and click Details. On the PWA details page, under the Link handling section, click the toggle button. | Fix: Keep the cited route, but note the documentation difference: 'Use Progressive Web Apps lists edge://apps > app > Open > Details for reaching app details.' Cite https://learn.microsoft.com/microsoft-edge/progressive-web-apps/ux alongside the link-handling article. | Source: https://learn.microsoft.com/microsoft-edge/progressive-web-apps/how-to/handle-urls
-- [unsupported, minor] rationale: impact / behaviour: Users with no installed PWAs see no difference. | Found: Searched: 'Edge PWA navigation management decision rules rollout 145 users without installed apps'; read the roadmap and Edge 145 Stable entry. They discuss launching an installed PWA but do not guarantee an unchanged experience for users with none installed. | Fix: Replace 'users with no installed PWAs see no difference' in the closing impact rationale with 'the sources do not describe an effect on users without installed PWAs'.
+- [supported, minor] What's changing: PWA definition / behaviour: A PWA is a web application that can be installed from a supporting browser and run as an app. | Found: They can either be used directly in a web browser, like a website, or installed on a device from an app store, or by using the app installation feature of a supporting browser. | Fix: Add https://learn.microsoft.com/microsoft-edge/progressive-web-apps/ to sources for the introductory PWA definition. | Source: https://learn.microsoft.com/microsoft-edge/progressive-web-apps/
+- [supported, minor] controls[3].ui; What's changing; Risk assessment; Governance guidance: At rollout; Governance controls / admin-path: Users can opt out of automatic link handling at edge://apps > PWA > Details > Link handling. | Found: In Microsoft Edge, navigate to edge://apps. Find the PWA you want to disable automatic link handling for and click Details. On the PWA details page, under the Link handling section, click the toggle button. | Fix: Keep the cited route but add: 'Use Progressive Web Apps gives edge://apps > app > Open > Details for reaching app details.' Cite https://learn.microsoft.com/microsoft-edge/progressive-web-apps/ux alongside the link-handling article. | Source: https://learn.microsoft.com/microsoft-edge/progressive-web-apps/how-to/handle-urls
 -->

@@ -98,10 +98,12 @@ changes:
     note: "Status updated to Launched; the NewPDFReaderEnabled note now says the policy selects the new built-in PDF reader, and the Edge and Adobe FAQ's version 156 legacy-engine removal date is added beside the policy's version 162 date."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-15"
+  date: "2026-12-19"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"

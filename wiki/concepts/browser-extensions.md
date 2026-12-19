@@ -164,14 +164,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 123 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 118 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 124 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-19"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 118
-  confirmed: 118
+  claims: 124
+  confirmed: 124
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -262,10 +264,9 @@ Extension requests work only in a Cloud-type configuration policy, with Extensio
 - When will extensions monitoring report from macOS and mobile devices?
 - Does Edge's detection and revocation of malicious sideloaded extensions have an administrator setting or exemption list?
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: Block all extensions is reached through Settings > Microsoft Edge > Configuration policies > policy > Extensions > Manage extensions. | Found: Select a profile and go to the Extensions pivot. Select Manage extensions to configure any of the settings in the following table. Block all extensions | Fix: Keep the paths supported by the cited getting-started and extensions articles. Add: 'Microsoft also documents a preview Organization setup route: Settings > Microsoft Edge > Organization setup > Configuration policies > policy > Extensions.' Cite https://learn.microsoft.com/deployedge/configure-edge-with-edge-management-service, which places Configuration policies on Organization setup, alongside the existing getting-started source. This qualification also covers the shared navigation in controls[1], controls[4], controls[5] and controls[7]. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions
-- [supported, minor] controls[0].api / command: The default installation mode is set through the ExtensionSettings REG_SZ JSON value under SOFTWARE\Policies\Microsoft\Edge. | Found: Path (Mandatory): SOFTWARE\Policies\Microsoft\Edge Value name: ExtensionSettings Value type: REG_SZ | Fix: Keep the registry call. Add after the JSON configuration description: 'The ExtensionSettings policy reference documents a REG_SZ JSON value, whereas the detailed configuration guide also shows an ExtensionSettings subkey layout.' Cite the already-listed https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings and https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-ref-guide. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings
-- [supported, minor] controls[6].governs; summary; Risks and limits: Sideloading / behaviour: Developer mode provides the route for loading unpacked extensions. | Found: Turn on the Developer mode toggle. When installing your extension for the first time, click the Load unpacked | Fix: Add https://learn.microsoft.com/microsoft-edge/extensions/getting-started/extension-sideloading to sources for the developer-mode and Load unpacked relationship. Also add https://learn.microsoft.com/deployedge/configure-edge-with-edge-management-service for the alternative navigation qualification. The existing ExtensionInstallBlocklist reference already supports '*': 'All unpacked extensions are blocked.' These are the additional uncited Microsoft pages relied on in this check. | Source: https://learn.microsoft.com/microsoft-edge/extensions/getting-started/extension-sideloading
+- [supported, minor] controls[0].ui / admin-path: Block all extensions is reached through Settings > Microsoft Edge > Configuration policies > policy > Extensions > Manage extensions. | Found: Select a profile and go to the Extensions pivot. Select Manage extensions to configure any of the settings in the following table. | Fix: Keep the existing paths, which the cited getting-started and extensions pages support. Add: 'Microsoft also documents a preview route through Settings > Microsoft Edge > Organization setup > Configuration policies > policy > Extensions.' Add https://learn.microsoft.com/deployedge/configure-edge-with-edge-management-service to sources; it also supports the edge://policy source check. This qualification covers the shared navigation in controls[1], controls[4], controls[5] and controls[7]. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions
+- [supported, minor] controls[0].api / command: Default installation policy is configured through the ExtensionSettings REG_SZ JSON value under SOFTWARE\Policies\Microsoft\Edge. | Found: Path (Mandatory): SOFTWARE\Policies\Microsoft\Edge Value name: ExtensionSettings Value type: REG_SZ | Fix: Keep the registry call. Add: 'The ExtensionSettings policy reference documents a REG_SZ JSON value, whereas the detailed configuration guide also shows an ExtensionSettings subkey layout.' Cite the already-listed https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings and https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-ref-guide. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings
 -->

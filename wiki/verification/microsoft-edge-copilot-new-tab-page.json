@@ -3,7 +3,7 @@
   "roadmapId": 558256,
   "title": "Microsoft Edge: Copilot new tab page with one search and chat box, work cards and feeds",
   "status": "verified-with-gaps",
-  "date": "2026-12-11",
+  "date": "2026-12-19",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 80,
-    "confirmed": 79,
+    "claims": 77,
+    "confirmed": 76,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing's controls, policy defaults and roadmap details are supported. It accurately reports the disagreement between Microsoft's policy reference and configuration FAQ about user opt-in. One minor correction would keep the rollout checklist within the controls its table covers.",
+  "summary": "The roadmap details, controls and documented policy behaviour are supported, including after checking the changed release-note archive. The briefing reports Microsoft's conflicting statements about user opt-in rather than concealing the disagreement. One minor correction would keep the rollout checklist within the controls its table covers.",
   "claims": [
     {
       "n": 1,
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "The roadmap lists General Availability as a release phase.",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -59,39 +59,6 @@
     },
     {
       "n": 4,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The roadmap also lists Preview as a release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap target date is May CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"May CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap preview date is November CY2025.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"November CY2025\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -102,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 5,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -113,35 +80,68 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: roadmapModified",
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap record was modified on 2026-05-29T22:30:02.",
+      "claim": "The roadmap target is May CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-05-29T22:30:02\"",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap describes Copilot-suggested actions and curated work content on the new tab page.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Search, chat, and explore the web from one search box with Copilot-suggested actions and curated work content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap description includes personalized news and activities.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can also view personalized news and activities.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "summary; What's changing; Scope",
-      "type": "availability",
-      "claim": "The Copilot new tab page is an experience in Microsoft Edge for Business.",
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The Copilot new tab page in Edge for Business combines search and chat into one input box.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
-      "quote": "This policy configures the availability of the Copilot new tab page in Microsoft Edge for Business.",
+      "quote": "This policy configures the availability of the Copilot new tab page in Microsoft Edge for Business. The Copilot new tab page combines search and chat into a single input box",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "title; summary; What's changing",
+      "where": "What's changing; rationale: risk",
       "type": "behaviour",
-      "claim": "The new tab page combines web search and Microsoft 365 Copilot chat in one input box.",
+      "claim": "The page surfaces work cards providing access to relevant files.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
-      "quote": "Users will also see an updated search box that allows them to quickly navigate to sites, search the web, or send a query directly to Microsoft 365 Copilot.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
+      "quote": "includes personalized cards that provide quick access to relevant files, calendar events, and suggested Copilot prompts.",
       "severity": null,
       "fix": null
     },
@@ -149,18 +149,18 @@
       "n": 12,
       "where": "What's changing; rationale: risk",
       "type": "behaviour",
-      "claim": "Work cards surface organisational files.",
+      "claim": "The page surfaces calendar events in personalized cards.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
-      "quote": "Through proactive work cards and suggested prompts, the new tab page surfaces important organizational content, such as files and calendar events",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
+      "quote": "includes personalized cards that provide quick access to relevant files, calendar events, and suggested Copilot prompts.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing; rationale: risk",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Work cards surface calendar events.",
+      "claim": "The page includes suggested Copilot prompts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
       "quote": "includes personalized cards that provide quick access to relevant files, calendar events, and suggested Copilot prompts.",
@@ -171,10 +171,10 @@
       "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The new tab page includes suggested Copilot prompts.",
+      "claim": "The page includes an app launcher.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
-      "quote": "includes personalized cards that provide quick access to relevant files, calendar events, and suggested Copilot prompts.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
+      "quote": "alongside the app launcher for navigating to Microsoft 365 apps, pinned quick links, and a refreshed theme setting experience.",
       "severity": null,
       "fix": null
     },
@@ -182,7 +182,7 @@
       "n": 15,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The new tab page includes an app launcher.",
+      "claim": "The page includes pinned quick links.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
       "quote": "alongside the app launcher for navigating to Microsoft 365 apps, pinned quick links, and a refreshed theme setting experience.",
@@ -193,18 +193,7 @@
       "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The new tab page includes pinned quick links.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
-      "quote": "alongside the app launcher for navigating to Microsoft 365 apps, pinned quick links, and a refreshed theme setting experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The new tab page has a refreshed theme setting experience.",
+      "claim": "The page has a refreshed theme setting experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
       "quote": "pinned quick links, and a refreshed theme setting experience.",
@@ -212,8 +201,8 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing",
+      "n": 17,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The Copilot side rail provides access to chat.",
       "status": "supported",
@@ -223,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 18,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The Copilot side rail provides access to agents and skills.",
@@ -234,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 19,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The Copilot side rail provides access to tasks.",
@@ -245,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 20,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The Copilot side rail provides access to Cowork.",
@@ -256,21 +245,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "The roadmap describes personalised news and activities.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can also view personalized news and activities.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; controls[0].note; rationale: impact",
+      "n": 21,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: impact",
       "type": "default",
-      "claim": "The page is off when the policy is unconfigured, before a user chooses to enable it.",
+      "claim": "The policy reference says the page is off when the policy is unconfigured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
       "quote": "If you disable or don't configure this policy, the Copilot new tab page is turned off. When the policy is not configured, users can turn it on via user settings.",
@@ -278,10 +256,32 @@
       "fix": null
     },
     {
+      "n": 22,
+      "where": "summary; What's changing; controls[0].note; Governance guidance; rationale: risk and impact",
+      "type": "behaviour",
+      "claim": "Users can turn the page on themselves when CopilotNewTabPageEnabled is unconfigured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
+      "quote": "When the policy is not configured, users can turn it on via user settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "behaviour",
+      "claim": "The configuration FAQ instead says users see the page only when their organization enables it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
+      "quote": "Users see the Copilot new tab page only when the setting is enabled for them by your organization. If it isn’t enabled, they’ll continue to see the existing Microsoft Edge new tab page experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 24,
-      "where": "What's changing; Governance guidance; controls[0].note",
-      "type": "applicability",
-      "claim": "Enabling CopilotNewTabPageEnabled turns the Copilot new tab page on.",
+      "where": "summary; What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Enabling CopilotNewTabPageEnabled turns the page on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
       "quote": "If you enable this policy, the Copilot new tab page is turned on.",
@@ -291,8 +291,8 @@
     {
       "n": 25,
       "where": "What's changing; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "Disabling CopilotNewTabPageEnabled turns the Copilot new tab page off.",
+      "type": "behaviour",
+      "claim": "Disabling CopilotNewTabPageEnabled turns the page off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
       "quote": "If you disable or don't configure this policy, the Copilot new tab page is turned off.",
@@ -301,29 +301,51 @@
     },
     {
       "n": 26,
-      "where": "summary; What's changing; Why it matters; Governance guidance; controls[0].note; rationales",
-      "type": "behaviour",
-      "claim": "When CopilotNewTabPageEnabled is unconfigured, users can turn the page on through user settings.",
+      "where": "controls[0].ui; Governance guidance: At rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "The admin route is Microsoft 365 admin center > Settings > Microsoft Edge > Copilot > Copilot new tab page.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
-      "quote": "When the policy is not configured, users can turn it on via user settings.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
+      "quote": "From the top navigation bar, switch to the Copilot tab. Click the dropdown beside Copilot new tab page and select Enabled.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "What's changing; Risk assessment: Change & support; Open questions",
-      "type": "behaviour",
-      "claim": "The configuration FAQ instead says users see the page only when their organisation enables it.",
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "The Windows registry control is CopilotNewTabPageEnabled, REG_DWORD, under SOFTWARE\\Policies\\Microsoft\\Edge.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
-      "quote": "Users see the Copilot new tab page only when the setting is enabled for them by your organization. If it isn't enabled, they'll continue to see the existing Microsoft Edge new tab page experience.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: CopilotNewTabPageEnabled\nValue type: REG_DWORD",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "controls[0].note; What's changing; Why it matters; Governance guidance",
+      "where": "controls[0].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "The configuration steps require Global admin or Edge admin privileges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
+      "quote": "sign in with an account that has Global admin or Edge admin privileges.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].governs and scope; Governance guidance: At rollout; Governance controls",
+      "type": "applicability",
+      "claim": "The management-service configuration can target all users or selected Microsoft Entra groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
+      "quote": "Choose whether to assign the new policy to All users or to One or more groups. If you selected One or more groups, select the appropriate security groups using the picker.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].note; Why it matters; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Enabling the page in the management service also enables other recommended Copilot settings.",
       "status": "supported",
@@ -333,32 +355,32 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[0].ui; Governance guidance: At rollout; Governance controls",
-      "type": "admin-path",
-      "claim": "The control is at Microsoft 365 admin center > Settings > Microsoft Edge > Copilot > Copilot new tab page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
-      "quote": "From the top navigation bar, switch to the Copilot tab. Click the dropdown beside Copilot new tab page and select Enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "The equivalent Windows registry setting is CopilotNewTabPageEnabled, REG_DWORD, under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "n": 31,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope: Profiles; Governance controls",
+      "type": "applicability",
+      "claim": "CopilotNewTabPageEnabled applies only to Microsoft Entra ID profiles in Edge for Business.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: CopilotNewTabPageEnabled\nValue type: REG_DWORD",
+      "quote": "This policy applies only to Microsoft Entra ID profiles and controls the Copilot new tab page experience in Microsoft Edge for Business.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 32,
+      "where": "Risk assessment: Security & identity; Scope: Profiles; Governance controls",
+      "type": "applicability",
+      "claim": "CopilotNewTabPageEnabled does not govern the Copilot new tab page on personal Microsoft account profiles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
+      "quote": "This policy does not apply to the Copilot new tab page on MSA profiles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "controls[1].ui; Governance controls",
       "type": "admin-path",
-      "claim": "The mandatory Windows Group Policy path is Administrative Templates > Microsoft Edge > Enable the Copilot new tab page.",
+      "claim": "The mandatory Group Policy route is Administrative Templates > Microsoft Edge > Enable the Copilot new tab page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
       "quote": "GP name: Enable the Copilot new tab page\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
@@ -366,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 34,
       "where": "controls[1].api; Governance controls",
       "type": "command",
-      "claim": "The mandatory Group Policy setting uses registry value CopilotNewTabPageEnabled, REG_DWORD, under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "claim": "The Group Policy setting's Windows registry equivalent is CopilotNewTabPageEnabled, REG_DWORD, under SOFTWARE\\Policies\\Microsoft\\Edge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
       "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: CopilotNewTabPageEnabled\nValue type: REG_DWORD",
@@ -377,7 +399,73 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 35,
+      "where": "controls[1].note; Governance controls",
+      "type": "admin-path",
+      "claim": "The recommended Group Policy path uses Microsoft Edge - Default Settings (users can override).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
+      "quote": "GP path (Recommended): Administrative Templates/Microsoft Edge - Default Settings (users can override)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "CopilotNewTabPageEnabled can be recommended rather than mandatory, allowing user overrides.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
+      "quote": "Can be mandatory: Yes\nCan be recommended: Yes\nGP path (Recommended): Administrative Templates/Microsoft Edge - Default Settings (users can override)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].note; Scope: Versions and platforms",
+      "type": "availability",
+      "claim": "CopilotNewTabPageEnabled is supported on Windows from Edge 148.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
+      "quote": "Windows: ≥ 148",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope: Versions and platforms",
+      "type": "availability",
+      "claim": "CopilotNewTabPageEnabled is supported on macOS from Edge 148.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
+      "quote": "macOS: ≥ 148",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope: Versions and platforms",
+      "type": "availability",
+      "claim": "CopilotNewTabPageEnabled is supported on Android from Edge 148.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
+      "quote": "Android: ≥ 148",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope: Versions and platforms",
+      "type": "availability",
+      "claim": "CopilotNewTabPageEnabled is supported on iOS from Edge 148.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
+      "quote": "iOS: ≥ 148",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "controls[2].ui; Governance controls",
       "type": "admin-path",
       "claim": "The feed setting is under Administrative Templates > Microsoft Edge > Startup, home page and new tab page > Configure whether the Discover or Work feed tabs are shown on the Copilot new tab page.",
@@ -388,7 +476,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 42,
       "where": "controls[2].api; Governance controls",
       "type": "command",
       "claim": "ConfigureNTPFeedTabVisibility is a REG_DWORD under SOFTWARE\\Policies\\Microsoft\\Edge, with 1 selecting EnableOnlyWork.",
@@ -399,123 +487,35 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[0].note; Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "The configuration page permits an account with Global admin privileges.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
-      "quote": "sign in with an account that has Global admin or Edge admin privileges.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[0].note; Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "The configuration page also permits an account with Edge admin privileges.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
-      "quote": "sign in with an account that has Global admin or Edge admin privileges.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "The management service page names the Microsoft Edge Administrator role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
-      "quote": "You must be a Microsoft Edge Administrator to access the experience in Microsoft 365 Admin Center",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[0].governs; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "The management service can assign the configuration to all users or selected Microsoft Entra groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
-      "quote": "Choose whether to assign the new policy to All users or to One or more groups. If you selected One or more groups, select the appropriate security groups using the picker.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "CopilotNewTabPageEnabled supports recommended policy under Microsoft Edge - Default Settings (users can override).",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
-      "quote": "Can be recommended: Yes\nGP path (Recommended): Administrative Templates/Microsoft Edge - Default Settings (users can override)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls",
-      "type": "applicability",
-      "claim": "CopilotNewTabPageEnabled applies only to Microsoft Entra ID profiles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
-      "quote": "This policy applies only to Microsoft Entra ID profiles and controls the Copilot new tab page experience in Microsoft Edge for Business.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Security & identity; Scope; Governance controls",
-      "type": "applicability",
-      "claim": "CopilotNewTabPageEnabled does not apply to MSA profiles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
-      "quote": "This policy does not apply to the Copilot new tab page on MSA profiles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[1].note; Scope: Versions and platforms",
-      "type": "availability",
-      "claim": "CopilotNewTabPageEnabled is supported on Windows from version 148.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
-      "quote": "Windows: ≥ 148",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 43,
-      "where": "Scope: Versions and platforms",
-      "type": "availability",
-      "claim": "CopilotNewTabPageEnabled is supported on macOS from version 148.",
+      "where": "controls[2].note; Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "default",
+      "claim": "ConfigureNTPFeedTabVisibility defaults to both Work and Discover tabs, as does value 0.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
-      "quote": "macOS: ≥ 148",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/configurentpfeedtabvisibility",
+      "quote": "If you set this policy to 'EnableBothWorkDiscover' (0) or don't configure this policy, Microsoft Edge shows both the Work and Discover feed tabs on the Copilot new tab page.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "Scope: Versions and platforms",
-      "type": "availability",
-      "claim": "CopilotNewTabPageEnabled is supported on Android from version 148.",
+      "where": "controls[2].note; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "ConfigureNTPFeedTabVisibility value 2 shows only Discover.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
-      "quote": "Android: ≥ 148",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/configurentpfeedtabvisibility",
+      "quote": "If you set this policy to 'EnableOnlyDiscover' (2), Microsoft Edge shows only the Discover feed tab on the Copilot new tab page.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "Scope: Versions and platforms",
+      "where": "controls[2].note; Scope: Versions and platforms",
       "type": "availability",
-      "claim": "CopilotNewTabPageEnabled is supported on iOS from version 148.",
+      "claim": "ConfigureNTPFeedTabVisibility is supported on Windows from Edge 148.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
-      "quote": "iOS: ≥ 148",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/configurentpfeedtabvisibility",
+      "quote": "Windows: ≥ 148",
       "severity": null,
       "fix": null
     },
@@ -523,18 +523,7 @@
       "n": 46,
       "where": "controls[2].note; Scope: Versions and platforms",
       "type": "availability",
-      "claim": "ConfigureNTPFeedTabVisibility is supported on Windows from version 148.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/configurentpfeedtabvisibility",
-      "quote": "Windows: ≥ 148",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[2].note; Scope: Versions and platforms",
-      "type": "availability",
-      "claim": "ConfigureNTPFeedTabVisibility is supported on macOS from version 148.",
+      "claim": "ConfigureNTPFeedTabVisibility is supported on macOS from Edge 148.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/configurentpfeedtabvisibility",
       "quote": "macOS: ≥ 148",
@@ -542,7 +531,7 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 47,
       "where": "Scope: Versions and platforms",
       "type": "availability",
       "claim": "ConfigureNTPFeedTabVisibility is not supported on Android.",
@@ -553,7 +542,7 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 48,
       "where": "Scope: Versions and platforms",
       "type": "availability",
       "claim": "ConfigureNTPFeedTabVisibility is not supported on iOS.",
@@ -564,32 +553,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "controls[2].note; Risk assessment: Data exposure",
-      "type": "default",
-      "claim": "ConfigureNTPFeedTabVisibility shows both Work and Discover tabs by default, when unset or set to 0.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/configurentpfeedtabvisibility",
-      "quote": "If you set this policy to 'EnableBothWorkDiscover' (0) or don't configure this policy, Microsoft Edge shows both the Work and Discover feed tabs on the Copilot new tab page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[2].note; Governance guidance: Before rollout",
+      "n": 49,
+      "where": "controls[2].note; Governance controls",
       "type": "behaviour",
-      "claim": "ConfigureNTPFeedTabVisibility set to 2 shows only Discover.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/configurentpfeedtabvisibility",
-      "quote": "If you set this policy to 'EnableOnlyDiscover' (2), Microsoft Edge shows only the Discover feed tab on the Copilot new tab page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[2].note",
-      "type": "behaviour",
-      "claim": "ConfigureNTPFeedTabVisibility requires a browser restart.",
+      "claim": "The feed tab policy requires a browser restart.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/configurentpfeedtabvisibility",
       "quote": "Dynamic Policy Refresh: No - Requires browser restart",
@@ -597,32 +564,54 @@
       "fix": null
     },
     {
+      "n": 50,
+      "where": "controls[1].scope; controls[2].scope",
+      "type": "applicability",
+      "claim": "The new tab page and feed tab policies support per-profile configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/configurentpfeedtabvisibility",
+      "quote": "Per Profile: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Stable release notes list the Copilot New Tab Page under version 147.0.3912.60 dated April 10, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Version 147.0.3912.60: April 10, 2026 (Stable)\nCopilot New Tab Page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The version 147 notes describe a public preview enabled through the Edge management service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "This experience is in public preview and can be enabled via the Edge management service inside the Microsoft 365 Admin Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 53,
       "where": "What's changing",
       "type": "date",
-      "claim": "Stable release 147.0.3912.60 on April 10, 2026 lists the page as a public preview enabled through the Edge management service.",
+      "claim": "Stable release notes also list the page in version 148.0.3967.54 dated May 07, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Version 147.0.3912.60: April 10, 2026 (Stable)\nThis experience is in public preview and can be enabled via the Edge management service inside the Microsoft 365 Admin Center.",
+      "quote": "Version 148.0.3967.54: May 07, 2026 (Stable)\nCopilot New Tab Page. Search, chat, and explore the web from one search box",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The page is listed again in Stable release 148.0.3967.54 on May 07, 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Version 148.0.3967.54: May 07, 2026 (Stable)\n3. Copilot New Tab Page. Search, chat, and explore the web from one search box",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "The configuration page warns of limited Discover feed and feed toggle functionality from version 153.",
+      "claim": "Learn warns that Discover feed and feed toggle functionality will be limited starting with Edge 153.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
       "quote": "Starting Microsoft Edge version 153, Discover feed and feed toggle functionality will be limited.",
@@ -630,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 55,
       "where": "Scope: Markets",
       "type": "availability",
-      "claim": "In version 148, unsupported tenant or user language markets can leave users without the Work feed, Discover feed or toggle.",
+      "claim": "In version 148, unsupported tenant or user language markets can prevent the Work feed, Discover feed or feed toggle from appearing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
       "quote": "In Microsoft Edge version 148, some users may not see the Work feed, Discover feed, or feed toggle on the Copilot new tab page if their tenant or user locale is outside supported language markets.",
@@ -641,7 +630,7 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 56,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Outlook calendar work cards use Microsoft Graph.",
@@ -652,7 +641,7 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 57,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Microsoft 365 file work cards use Microsoft Graph.",
@@ -663,7 +652,7 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 58,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "SharePoint site work cards use substrate.office.com.",
@@ -674,7 +663,7 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 59,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Copilot prompt work cards use substrate.office.com.",
@@ -685,7 +674,7 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 60,
       "where": "Risk assessment: Data exposure; Governance controls",
       "type": "admin-path",
       "claim": "Users can turn off Cards in the new tab page's settings.",
@@ -696,13 +685,24 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 61,
       "where": "Risk assessment: Data exposure; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Microsoft Learn documents no administrator policy for work cards alone at the time of writing.",
+      "claim": "Microsoft Learn documents no administrator policy specifically for the Copilot new tab page's work cards alone.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot new tab page work cards disable administrator policy cards; \"Copilot new tab page\" \"cards\" \"policy\" disable. Read Configure the Copilot new tab page, its supported-policy list and FAQ, CopilotNewTabPageEnabled and returned policy excerpts; no cards-only admin policy.",
+      "quote": "Searched: \"Copilot new tab page\" \"cards\" policy disable administrator. Read configuration FAQ and policy lists, Edge policy index and NewTabPageContentEnabled; none identifies a standalone admin switch for Copilot work cards.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "behaviour",
+      "claim": "By default, conflicting device GPO or MDM policy overrides Edge management service policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "Any policies you apply with Microsoft Edge management service will be overridden if they conflict with an existing Group Policy Object (GPO) or Mobile Device Management (MDM) policy that's set on the device.",
       "severity": null,
       "fix": null
     },
@@ -710,29 +710,7 @@
       "n": 63,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "behaviour",
-      "claim": "By default, conflicting device Group Policy takes precedence over an Edge management service policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
-      "quote": "Any policies you apply with Microsoft Edge management service will be overridden if they conflict with an existing Group Policy Object (GPO) or Mobile Device Management (MDM) policy that's set on the device.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "behaviour",
-      "claim": "By default, conflicting device MDM policy takes precedence over an Edge management service policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
-      "quote": "Any policies you apply with Microsoft Edge management service will be overridden if they conflict with an existing Group Policy Object (GPO) or Mobile Device Management (MDM) policy that's set on the device.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "The private registry policy EdgeManagementPolicyOverridesPlatformPolicy can reverse precedence in favour of the management service.",
+      "claim": "The private registry policy EdgeManagementPolicyOverridesPlatformPolicy reverses that policy-source precedence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
       "quote": "If you want the Microsoft Edge management service policy to override MDM/GPM policy you can set the override in the EdgeManagementPolicyOverridesPlatformPolicy policy. This is a private policy and must be set via the registry.",
@@ -740,10 +718,10 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 64,
       "where": "Risk assessment: Autonomy & actions",
       "type": "applicability",
-      "claim": "CopilotCoworkToolActionsEnabled separately controls whether Copilot may take browsing actions on the user's behalf.",
+      "claim": "CopilotCoworkToolActionsEnabled separately controls Copilot browsing actions on the user's behalf.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotcoworktoolactionsenabled",
       "quote": "This policy controls whether Copilot is allowed to take browsing actions on behalf of the user. When in Microsoft Edge, it allows Copilot to work in Edge.",
@@ -751,43 +729,32 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Risk assessment: Change & support",
-      "type": "applicability",
-      "claim": "NewTabPageBingChatEnabled is listed as unsupported on the Copilot new tab page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
-      "quote": "Unsupported new tab page policies\nCopilot Chat Button on other new tab pages | NewTabPageBingChatEnabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
+      "n": 65,
       "where": "Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The FAQ's work-card error troubleshooting asks users to confirm Edge sign-in and that Sync is on.",
+      "claim": "Microsoft's troubleshooting for work card errors asks users to check Edge sign-in and sync.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
-      "quote": "I see errors on Work cards. What should I do?\nConfirm you're signed in to Microsoft Edge and that \"Sync is on\" in your profile settings.",
+      "quote": "I see errors on Work cards. What should I do?\nConfirm you’re signed in to Microsoft Edge and that “Sync is on” in your profile settings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost; Open questions",
+      "n": 66,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "An entitlement specific to the Copilot new tab page itself is not published, so its licensing model is unknown.",
+      "claim": "No license entitlement specific to the Copilot new tab page itself is published, so the licensing model is unknown.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot new tab page\" \"license\"; \"Edge for Business\" licensing requirements cost. Read feature configuration, CopilotNewTabPageEnabled, Microsoft Copilot requirements, Copilot license options and Edge for Business excerpts; no entitlement for the new tab page itself.",
+      "quote": "Searched: \"Copilot new tab page\" license pricing meter; site:learn.microsoft.com/deployedge \"Copilot new tab page\" \"license\". Read configuration, CopilotNewTabPageEnabled, Copilot requirements and license options; no page-specific entitlement found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
+      "n": 67,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The policy page describes users without a Microsoft 365 Copilot licence as potentially seeing less relevant prompt cards.",
+      "claim": "Users without a Microsoft 365 Copilot license might receive less relevant Copilot prompt card content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled",
       "quote": "Users who do not have a Microsoft 365 Copilot license might experience limited relevance in Copilot prompt card content.",
@@ -795,10 +762,10 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 68,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft Copilot requirements says a Microsoft Copilot licence is not required for Copilot Chat.",
+      "claim": "Microsoft's requirements page says a Microsoft Copilot license is not required for Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "Microsoft Copilot Chat | A Microsoft Copilot license isn't required for Copilot Chat.",
@@ -806,7 +773,7 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 69,
       "where": "Cost and licensing",
       "type": "behaviour",
       "claim": "The requirements page notes that Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat.",
@@ -817,32 +784,21 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Cost and licensing; rationale: cost",
+      "n": 70,
+      "where": "Cost and licensing; rationale: cost; front matter: cost",
       "type": "absence",
       "claim": "No meter or charge specific to the new tab page itself is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot new tab page licensing price charge meter Edge for Business requirements; \"Copilot new tab page\" pricing meter charge. Read configuration, policy, Copilot requirements, license options and pay-as-you-go meter excerpts; no page-specific charge.",
+      "quote": "Searched: \"Copilot new tab page\" license pricing meter. Read configuration, Copilot requirements, license options and Copilot pay-as-you-go meters; published agent meters do not name a charge for the new tab page itself.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
-      "where": "Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Administrators can verify CopilotNewTabPageEnabled as TRUE at edge://policy on a targeted device.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
-      "quote": "For testing, you can navigate to edge://policy on a targeted device and click Reload Policies to fetch changes. Verify that the CopilotNewTabPageEnabled policy values show as TRUE, then restart the browser.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
+      "n": 71,
       "where": "Governance guidance: At rollout; Governance controls",
       "type": "behaviour",
-      "claim": "Configuration updates may take up to 90 minutes to download to targeted devices.",
+      "claim": "The configuration page allows up to 90 minutes for updates to download to targeted devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
       "quote": "Updates may take up to 90 minutes to be downloaded to devices targeted by the configuration profile.",
@@ -850,21 +806,43 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "Scope: Clouds",
-      "type": "record",
-      "claim": "Government-cloud support for Copilot on the Edge sidebar and new tab page has its own roadmap item.",
+      "n": 72,
+      "where": "Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Administrators can verify CopilotNewTabPageEnabled is TRUE at edge://policy on a targeted device.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 582706, \"title\": \"Microsoft Copilot (Microsoft 365): Government Cloud Support for Copilot on Edge Sidebar and Edge NTP\"",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
+      "quote": "navigate to edge://policy on a targeted device and click Reload Policies to fetch changes. Verify that the CopilotNewTabPageEnabled policy values show as TRUE, then restart the browser.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 77,
+      "n": 73,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "The management service page names the Microsoft Edge Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "You must be a Microsoft Edge Administrator to access the experience in Microsoft 365 Admin Center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Scope: Clouds",
+      "type": "record",
+      "claim": "Government cloud support for Copilot on the Edge sidebar and new tab page has a separate roadmap item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "582706: Microsoft Copilot (Microsoft 365): Government Cloud Support for Copilot on Edge Sidebar and Edge NTP. Copilot on the right hand sidepane in Edge as well as the Edge New Tab Page will support government clouds (GCC-M, GCC-H, and DoD).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
       "where": "Scope: Related change",
       "type": "record",
-      "claim": "The upgraded Copilot new tab page has a separate roadmap item.",
+      "claim": "The upgraded Copilot new tab page is a separate roadmap item.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"id\": 566703, \"title\": \"Microsoft Edge: Upgraded Copilot new tab page\"",
@@ -872,41 +850,30 @@
       "fix": null
     },
     {
-      "n": 78,
-      "where": "Why it matters; Governance guidance: Before rollout; rationale: impact",
-      "type": "behaviour",
-      "claim": "Users without the Copilot new tab page enabled retain the existing new tab page experience.",
+      "n": 76,
+      "where": "Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "NewTabPageBingChatEnabled is listed as unsupported on the Copilot new tab page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
-      "quote": "For users without Copilot new tab page enabled, the existing new tab page behavior and related policies remain unchanged.",
+      "quote": "Unsupported new tab page policies\nCopilot Chat Button on other new tab pages | NewTabPageBingChatEnabled",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
-      "type": "default",
-      "claim": "Enabling the Copilot new tab page initially displays work cards.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
-      "quote": "Upon enabling, users will see the default Copilot new tab page experience with work cards enabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
+      "n": 77,
       "where": "Governance guidance: After rollout; Governance controls",
       "type": "consistency",
-      "claim": "The checklist asks readers to check a policy-source precedence override that has no controls-table row.",
+      "claim": "Every control the governance checklist asks readers to check has a controls-table row.",
       "status": "contradicted",
       "source": "page",
       "quote": "Checklist: \"Check device Group Policy or MDM settings and any configured policy-source precedence override\". The table covers CopilotNewTabPageEnabled and ConfigureNTPFeedTabVisibility, not EdgeManagementPolicyOverridesPlatformPolicy.",
       "severity": "minor",
-      "fix": "Replace the first After rollout bullet with: \"Check whether a conflicting device Group Policy or MDM value for CopilotNewTabPageEnabled is preventing the page from appearing.\" This keeps the checklist within the existing table without adding another control."
+      "fix": "Replace the first After rollout bullet with: \"Check whether a conflicting device Group Policy or MDM value for CopilotNewTabPageEnabled is preventing the page from appearing.\""
     }
   ],
   "precheck": {
-    "at": "2026-12-11T02:54:49.649Z",
+    "at": "2026-12-19T01:59:58.033Z",
     "summary": {
       "links": 11,
       "unreachable": 0,
@@ -1050,6 +1017,12 @@
       "date": "2026-12-11",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-11",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

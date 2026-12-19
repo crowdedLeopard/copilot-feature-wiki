@@ -108,15 +108,17 @@ changes:
     note: "Corrected after verification: removed the unsupported 'no new data access' statement, and the RelaunchNotification control row no longer describes the alternative to Smart as prompting only, since Required restarts automatically."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-17"
+  date: "2026-12-19"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0

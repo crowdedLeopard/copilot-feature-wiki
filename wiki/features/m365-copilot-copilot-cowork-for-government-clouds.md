@@ -127,15 +127,17 @@ changes:
     note: "Corrected the GCC model to GPT 6.2 Sol and device access to Web and mobile, as Microsoft's GCC page now lists them, and noted that the GCC and local-browser articles differ on local browser configuration."
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-18"
+  status: "verified-with-gaps"
+  date: "2026-12-19"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 83
+  claims: 81
+  confirmed: 81
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -241,4 +243,10 @@ Microsoft's [GCC article](https://learn.microsoft.com/copilot/cowork/cowork-gove
 risk: Medium. Cowork acts on mail, calendar, Teams and files, and Microsoft's GCC page says every action needs explicit approval, with Always allow as a user option. Purview features are not yet supported in GCC.
 cost: Variable. Cowork needs a Microsoft 365 GCC Copilot licence and is billed on usage, so Copilot Credits consumption is the meter. The GCC page gives no Cowork credit rate.
 impact: Low. Microsoft's GCC page has admins turn Cowork on by adding users to a spending policy, so the people who notice are the groups an admin chooses.
+-->
+
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Risk assessment: Autonomy & actions; Governance guidance; rationale: risk / behaviour: The GCC article offers Always allow so users can skip future action-approval prompts. | Found: Always allow is an option for users. ... You can also choose to skip future approval prompts. | Fix: After the approval guidance, add: 'The administration article separately says that GCC automated tasks require explicit approval for every action and that preauthorization is worldwide-only; confirm approval behaviour before relying on unattended actions.' Cite https://learn.microsoft.com/copilot/cowork/cowork-admin-governance#automated-tasks, which states: 'In GCC, every action requires explicit approval, including actions in automated tasks and file creation. The preauthorization option described applies to worldwide use.' | Source: https://learn.microsoft.com/copilot/cowork/cowork-government
 -->

@@ -111,14 +111,16 @@ changes:
     note: "Corrected: key revocation fails user requests only when both keys return access-denied errors; data is under Microsoft-managed keys before a DEP is assigned; the Windows 365 3 to 4 hours is for the Intune update. Clarified Key Vault role guidance and trimmed the checklist."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 129 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 151 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 129
-  confirmed: 129
+  claims: 151
+  confirmed: 151
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -204,8 +206,9 @@ The keys live in Azure, so the organisation also pays for Azure Key Vault or Man
 - How long does a multi-workload DEP take to finish encrypting existing Exchange data after assignment? Not yet documented.
 - Which eDiscovery data, such as review sets and exports, falls under a Customer Key DEP today, and which DEP type governs it?
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Azure costs / cost: The organisation pays Azure charges for the Key Vault or Managed HSM resources holding its keys. | Found: Azure Key Vault standard and premium tiers bill on a transactional basis, with an extra monthly per-key charge for premium hardware-backed keys. ... Azure Key Vault Managed HSM, Azure Cloud HSM, and Azure Payment HSM ... bill at a fixed hourly rate. | Fix: Add https://learn.microsoft.com/azure/security/fundamentals/key-management to sources to support the Azure charges for Managed HSM; the existing Customer Key setup source already supports Key Vault operation and HSM-protected-key charges. | Source: https://learn.microsoft.com/azure/security/fundamentals/key-management
+- [supported, minor] What it is: DEP table, Multiple workloads / applicability: A multi-workload DEP covers Windows 365 Enterprise Cloud PCs. | Found: **Windows 365 Cloud PCs** (Enterprise), including Frontline Dedicated and Shared modes | Fix: Add: 'Microsoft's service-encryption page describes Windows 365 Customer Key support as generally available, while its Encryption in the Microsoft cloud overview still labels it public preview.' Link the two descriptions at https://learn.microsoft.com/purview/microsoft-365-service-encryption and https://learn.microsoft.com/purview/office-365-encryption-in-the-microsoft-cloud-overview. | Source: https://learn.microsoft.com/purview/customer-key-overview
+- [supported, minor] Cost and licensing: Azure costs / cost: The organisation pays Azure charges for the Key Vault or Managed HSM resources holding its keys. | Found: Azure Key Vault Managed HSM, Azure Cloud HSM, and Azure Payment HSM don't charge on a transactional basis. Instead, they're always-on devices that bill at a fixed hourly rate. | Fix: Add https://learn.microsoft.com/azure/security/fundamentals/key-management to sources for Managed HSM charges. The changed page still supports the claim; it distinguishes fixed hourly Managed HSM billing from transactional Key Vault billing. | Source: https://learn.microsoft.com/azure/security/fundamentals/key-management
 -->

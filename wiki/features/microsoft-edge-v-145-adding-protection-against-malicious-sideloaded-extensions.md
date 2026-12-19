@@ -89,15 +89,17 @@ changes:
     note: "Corrected: default state is now Not stated; removed claims that revocation needs no admin action or makes an extension disappear; narrowed the blocklist step to blocking and disabling in profiles the policy covers."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 52
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -193,9 +195,9 @@ cost: Low. The only cost the sources show is admin and helpdesk time; Microsoft 
 impact: Low. Only users who sideload extensions, typically developers testing their own, would notice a revoked extension.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: Both policies are per profile / applicability: DeveloperToolsAvailability is per profile. | Found: Per Profile: Yes | Fix: Add https://learn.microsoft.com/deployedge/microsoft-edge-policies/developertoolsavailability to sources as the reference for DeveloperToolsAvailability profile coverage. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/developertoolsavailability
-- [supported, minor] Governance controls: Both policies ... do not apply / applicability: DeveloperToolsAvailability does not apply to a profile signed in with a Microsoft account. | Found: Applies to a profile that is signed in with a Microsoft account: No | Fix: Add https://learn.microsoft.com/deployedge/microsoft-edge-policies/developertoolsavailability to sources; the same citation addition supports both DeveloperToolsAvailability profile statements. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/developertoolsavailability
+- [supported, minor] Governance controls: Both policies are per profile / applicability: DeveloperToolsAvailability is per profile. | Found: Per Profile: Yes | Fix: Add https://learn.microsoft.com/deployedge/microsoft-edge-policies/developertoolsavailability to sources as the reference for DeveloperToolsAvailability profile applicability. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/developertoolsavailability
+- [supported, minor] Governance controls: Both policies ... do not apply / applicability: DeveloperToolsAvailability does not apply to a profile signed in with a Microsoft account. | Found: Applies to a profile that is signed in with a Microsoft account: No | Fix: Add https://learn.microsoft.com/deployedge/microsoft-edge-policies/developertoolsavailability to sources; this same citation supports both DeveloperToolsAvailability profile-applicability statements. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/developertoolsavailability
 -->
