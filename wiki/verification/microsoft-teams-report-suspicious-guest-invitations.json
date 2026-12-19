@@ -3,7 +3,7 @@
   "roadmapId": 571297,
   "title": "Microsoft Teams: report suspicious guest invitations to your admin",
   "status": "verified-with-gaps",
-  "date": "2026-11-27",
+  "date": "2026-12-19",
   "version": 5,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 67,
-    "confirmed": 66,
+    "claims": 71,
+    "confirmed": 70,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 1,
     "minor": 3
   },
-  "summary": "The reporting controls, default and rollout window are supported, with no blocking findings. The claim that the rollout timeline moved more than once is unconfirmed; the licensing model, differing Defender licensing guidance and shortened report path also need small corrections.",
+  "summary": "The reporting control, PowerShell parameter, default and rollout information are supported. The claim that the rollout timeline changed more than once is unconfirmed; minor corrections should complete the report path and clarify product licensing and differing Microsoft licensing guidance.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope",
+      "where": "title; summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "Teams enables users to report unexpected invitations to join another organisation as a guest for IT review.",
+      "claim": "Microsoft Teams plans to let users report suspicious invitations to join another organisation as a guest.",
       "status": "supported",
       "source": "Message Center post MC1530615",
       "quote": "When users receive an unexpected or potentially malicious invitation to join another organization as a guest, they can report it to their IT admin for review",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "summary; What's changing; Governance guidance: At rollout; rationale: impact",
       "type": "record",
-      "claim": "Users report suspicious guest invitations when declining them in Teams.",
+      "claim": "Users can report suspicious guest invitations when declining them in Teams.",
       "status": "supported",
       "source": "Message Center post MC1530615",
       "quote": "Users can report suspicious guest invitations when declining them in Teams.",
@@ -48,9 +48,20 @@
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Why it matters; rationale: risk and impact",
+      "where": "summary; What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "Guest-invitation reports reach IT admins through the User reported security submissions report in Teams admin center.",
+      "claim": "Guest-invitation reports are shared with the reporting user's IT admin for review.",
+      "status": "supported",
+      "source": "Message Center post MC1530615",
+      "quote": "Reports are shared with their IT admin through the User reported security submissions report in the Teams admin center and with Microsoft for review.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; rationale: impact",
+      "type": "record",
+      "claim": "Admins receive guest-invitation reports through the User reported security submissions report in the Teams admin center.",
       "status": "supported",
       "source": "Message Center post MC1530615",
       "quote": "Reports are shared with their IT admin through the User reported security submissions report in the Teams admin center",
@@ -58,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "record",
       "claim": "Guest-invitation reports are also shared with Microsoft for review.",
@@ -69,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "Why it matters",
       "type": "record",
-      "claim": "Microsoft identifies phishing and other abuse through guest invitations as the problem addressed.",
+      "claim": "Microsoft identifies phishing and other abuse through guest invitations as the problem this feature addresses.",
       "status": "supported",
       "source": "Message Center post MC1530615",
       "quote": "helping identify and mitigate phishing and other abuse through guest invitations.",
@@ -80,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -91,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target is November CY2026.",
+      "claim": "The roadmap target date is November CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"November CY2026\"",
@@ -102,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "General Availability is a listed release phase.",
@@ -113,8 +124,8 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: releasePhase; What's changing; Open questions",
+      "n": 10,
+      "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "Targeted Release is a listed release phase.",
       "status": "supported",
@@ -124,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed, without an explicit exclusion of other clouds.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record, without an express exclusion of other clouds.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
@@ -135,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "Desktop is a listed platform.",
@@ -146,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "Mac is a listed platform.",
@@ -157,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "Web is a listed platform.",
@@ -168,29 +179,7 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 15,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on 19 November 2026 at 21:32:07.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-19T21:32:07\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1530615 was updated on 17 November 2026.",
@@ -201,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 16,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice says Worldwide General Availability rollout begins in late November 2026.",
+      "claim": "MC1530615 says Worldwide General Availability rollout begins in late November 2026.",
       "status": "supported",
       "source": "Message Center post MC1530615",
       "quote": "General Availability (Worldwide): We will begin rolling out in late November 2026 (previously mid-November)",
@@ -212,13 +201,24 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 17,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice expects rollout to complete in late November 2026.",
+      "claim": "MC1530615 expects rollout to complete in late November 2026.",
       "status": "supported",
       "source": "Message Center post MC1530615",
       "quote": "expect to complete by late November 2026 (previously mid-November).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice previously gave mid-November for both rollout start and completion.",
+      "status": "supported",
+      "source": "Message Center post MC1530615",
+      "quote": "begin rolling out in late November 2026 (previously mid-November) and expect to complete by late November 2026 (previously mid-November).",
       "severity": null,
       "fix": null
     },
@@ -226,40 +226,7 @@
       "n": 19,
       "where": "What's changing",
       "type": "record",
-      "claim": "The previously stated rollout start was mid-November.",
-      "status": "supported",
-      "source": "Message Center post MC1530615",
-      "quote": "begin rolling out in late November 2026 (previously mid-November)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The previously stated rollout completion was mid-November.",
-      "status": "supported",
-      "source": "Message Center post MC1530615",
-      "quote": "expect to complete by late November 2026 (previously mid-November).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice's end date is 15 January 2027.",
-      "status": "supported",
-      "source": "Message Center post MC1530615",
-      "quote": "Microsoft's end date 2027-01-15",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice specifies no act-by date.",
+      "claim": "The supplied Message Center post has no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1530615",
       "quote": "Act by: none",
@@ -267,10 +234,43 @@
       "fix": null
     },
     {
+      "n": 20,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The Message Center post's end date is 15 January 2027.",
+      "status": "supported",
+      "source": "Message Center post MC1530615",
+      "quote": "Microsoft's end date 2027-01-15",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "summary; controls[0].note; What's changing; Scope; Governance controls; rationale: risk",
+      "type": "record",
+      "claim": "The Teams messaging policy setting Report a security concern governs guest-invitation reporting.",
+      "status": "supported",
+      "source": "Message Center post MC1530615",
+      "quote": "The capability is controlled through the Teams messaging policy setting for Report a security concern.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The governing Report a security concern setting is on by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
+      "quote": "In the Teams admin center: 'On' by default and controls whether users are able to report messages and user from Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 23,
       "where": "Scope; Why it matters",
       "type": "record",
-      "claim": "Organisations with Report a security concern already enabled need no action for the capability to arrive.",
+      "claim": "Microsoft requires no action from organisations that already have Report a security concern enabled.",
       "status": "supported",
       "source": "Message Center post MC1530615",
       "quote": "No action is required for organizations that already have Report a security concern enabled in their Teams messaging policy.",
@@ -279,9 +279,31 @@
     },
     {
       "n": 24,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "record",
+      "claim": "Users with the governing setting enabled can use the new reporting option as the feature rolls out.",
+      "status": "supported",
+      "source": "Message Center post MC1530615",
+      "quote": "Users can report suspicious guest invitations when declining them in Teams. ... The capability is controlled through the Teams messaging policy setting for Report a security concern.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "Turning off the governing policy setting prevents users on that policy from reporting guest invitations.",
+      "status": "supported",
+      "source": "Message Center post MC1530615",
+      "quote": "The capability is controlled through the Teams messaging policy setting for Report a security concern.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
       "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Teams admin center > Messaging policies > policy > Report a security concern reaches the reporting setting.",
+      "claim": "Teams admin center > Messaging policies > policy > Report a security concern reaches the reporting control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
       "quote": "In the left navigation, select Messaging policies. ... Select a policy. ... Turn on the setting: Report a security concern.",
@@ -289,54 +311,131 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[0].api; Governance controls table and notes",
+      "n": 27,
+      "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "Set-CsTeamsMessagingPolicy -Identity <policy> -AllowSecurityEndUserReporting $true sets the Boolean reporting control.",
+      "claim": "MicrosoftTeams PowerShell documents Set-CsTeamsMessagingPolicy -Identity <policy> -AllowSecurityEndUserReporting $true for enabling security concern reporting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
-      "quote": "This setting determines if users can report any security concern posted in message to their admin. Possible values: True, False ... Type: Boolean ... Identity for the teams messaging policy you're modifying.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].note; summary; What's changing; Scope; Governance controls; rationale: risk",
-      "type": "record",
-      "claim": "Report a security concern in the Teams messaging policy governs guest-invitation reporting.",
-      "status": "supported",
-      "source": "Message Center post MC1530615",
-      "quote": "The capability is controlled through the Teams messaging policy setting for Report a security concern.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The capability is on by default through its governing Report a security concern setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
-      "quote": "In the Teams admin center: 'On' by default and controls whether users are able to report messages and user from Teams.",
+      "quote": "[-AllowSecurityEndUserReporting <Boolean>] ... This setting determines if users can report any security concern posted in message to their admin. Possible values: True, False",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Why it matters; Risk assessment: Change & support",
-      "type": "record",
-      "claim": "Turning off the governing policy setting removes guest-invitation reporting for users on that policy.",
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "AllowSecurityEndUserReporting is a Boolean parameter.",
       "status": "supported",
-      "source": "Message Center post MC1530615",
-      "quote": "The capability is controlled through the Teams messaging policy setting for Report a security concern.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+      "quote": "### -AllowSecurityEndUserReporting ... | Type: | Boolean |",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
+      "where": "controls[0].note; Governance controls table",
+      "type": "admin-path",
+      "claim": "The reporting documentation points to Settings & policies for the new Teams admin center experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
+      "quote": "To access this policy in the new experience, go to Settings & policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].note; Governance controls table",
+      "type": "absence",
+      "claim": "Learn does not explicitly confirm that the PowerShell parameter covers guest invitations.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams guest invitation report policy; read https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy and https://learn.microsoft.com/microsoftteams/end-user-reporting-security; the parameter describes messages, not guest invitations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams admin center > Analytics & reports > Protection reports > View reports > User reported security submissions reaches the report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "go to Analytics & reports > Protection reports. ... On the View reports tab, under Report, select User reported security submissions. ... Under Report category ... Under Date range ... Select Run report.",
+      "severity": "minor",
+      "fix": "Replace controls[1].ui.path and the rendered path with 'Analytics & reports > Protection reports > View reports > Report > User reported security submissions > Report category > category > Date range > Run report', as documented at https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal."
+    },
+    {
+      "n": 32,
+      "where": "controls[1].api; controls[1].note; Governance controls table",
+      "type": "absence",
+      "claim": "No API for the Teams admin center User reported security submissions report is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"User reported security submissions\" \"API\"; Teams user reported security submissions report API Microsoft Graph PowerShell. Read https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal and the Teams reporting reference; no report-specific API found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].ui; controls[2].api; controls[2].note; Governance controls",
+      "type": "absence",
+      "claim": "No UI or API switch specifically separating guest-invitation reporting from Report a security concern is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"guest invitation\" \"report\" \"policy\" and Teams user reported security submissions report API Microsoft Graph PowerShell guest invitation reporting separate setting. Read end-user-reporting-security, Set-CsTeamsMessagingPolicy and MC1530615; no separate switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Calling is a documented category of the User reported security submissions report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "Calling: Calls that users reported for a security concern.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Chats and channels is a documented category of the User reported security submissions report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "Chats and channels: Chat and channel messages that users reported for a security concern.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "User is a documented category for reports about external users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "User: External users that users reported for a security concern.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].note; Governance controls table; Open questions",
+      "type": "absence",
+      "claim": "The report documentation does not identify a guest-invitation reporting category.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams guest invitations reporting security concerns report contents; read https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal in full. It lists Calling, Chats and channels, and User, but does not identify guest-invitation reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The existing reporting model allows users to report chat and channel messages.",
+      "claim": "The existing reporting experience lets users report chat messages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
       "quote": "Users can report messages in Teams from chats and channels for security concern and for incorrect detection.",
@@ -344,7 +443,18 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 39,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The existing reporting experience lets users report channel messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
+      "quote": "Users can report messages in Teams from chats and channels for security concern and for incorrect detection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Users can report suspicious external users while blocking them.",
@@ -355,326 +465,18 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 41,
       "where": "Risk assessment: Change & support; Governance controls",
       "type": "applicability",
-      "claim": "The same Teams setting governs reporting of messages and external users.",
+      "claim": "Report a security concern is also the Teams admin center setting for message and external-user reporting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
-      "quote": "'Report a security concern' reporting of messages and users in Teams is made of two separate settings ... When this setting is turned off, users can't report messages or users within Teams",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[0].note; Governance controls table",
-      "type": "admin-path",
-      "claim": "The cited page points administrators to Settings & policies in the new experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
-      "quote": "To access this policy in the new experience, go to Settings & policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe guest-invitation reporting itself.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams report suspicious guest invitations reporting security licensing AllowSecurityEndUserReporting; \"Teams\" \"guest invitations\" \"report\". Opened end-user-reporting-security, end-user-reported-security-signal and submissions-teams; no feature-specific description.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[0].note; Governance controls table",
-      "type": "absence",
-      "claim": "Learn has not explicitly confirmed the PowerShell parameter's coverage of guest invitations.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams report suspicious guest invitations reporting security licensing AllowSecurityEndUserReporting. Read Set-CsTeamsMessagingPolicy's AllowSecurityEndUserReporting and Identity sections and end-user-reporting-security; neither names guest invitations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Analytics & reports > Protection reports > View reports > User reported security submissions reaches the report.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "go to Analytics & reports > Protection reports. ... On the View reports tab, under Report, select User reported security submissions. ... Under Report category ... Under Date range ... Select Run report.",
-      "severity": "minor",
-      "fix": "Replace controls[1].ui.path and its rendered path with 'Analytics & reports > Protection reports > View reports > Report > User reported security submissions > Report category > category > Date range > Run report', as documented at https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal."
-    },
-    {
-      "n": 36,
-      "where": "controls[1].api; controls[1].note; Governance controls table",
-      "type": "absence",
-      "claim": "No API for the Teams User reported security submissions report is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"User reported security submissions\" \"API\"; Teams security submissions report Microsoft Graph beta PowerShell API. Read end-user-reported-security-signal, submissions-teams and Get-MgBetaSecurityThreatSubmission; no operation for this Teams report.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[2].ui and api; Governance controls table and notes",
-      "type": "absence",
-      "claim": "No guest-invitation-reporting switch separate from Report a security concern is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"guest invitation\" \"report\" \"security\" \"setting\"; Teams guest invitation reporting separate switch automatic remediation reporter outcome alert guest account. Read messaging-policies-in-teams, end-user-reporting-security and submissions-teams; no separate switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[1].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "Learn lists Calling, Chats and channels, and User report categories.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "Under Report category, choose one of the following categories: Calling; Chats and channels; User",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[1].note; Governance controls table; Open questions",
-      "type": "absence",
-      "claim": "Learn does not identify which report category contains guest-invitation reports.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"guest invitations\" \"report\"; \"guest invitation\" \"report\" \"reporter\" \"comments\". Read end-user-reported-security-signal in full; its categories and interpretation tables do not identify guest-invitation reports.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The existing User report category includes the reporter's name.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "Reporter name | Name of the user who submitted the report, with a link to their user detail page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The existing User report's exported CSV includes the reporter's email address.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "Reporter email address ... Email address of the user who submitted the report. ... Available only in the exported CSV file.",
+      "quote": "'Report a security concern' reporting of messages and users in Teams is made of two separate settings: ... In the Teams admin center: 'On' by default and controls whether users are able to report messages and user from Teams.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The existing User report's exported CSV includes the reporter's tenant ID.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "Reporter tenant ID ... Unique identifier of the tenant where the reporter user belongs to. ... Available only in the exported CSV file.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The existing User report's exported CSV includes any optional comments submitted by the reporter.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "Reporter comments ... Optional comments that the reporter user sent along with the report, if any. ... Available only in the exported CSV file.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Learn does not describe the contents of a guest-invitation report.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"guest invitation\" \"report\" \"reporter\" \"comments\"; Teams suspicious guest invitation reporting reporter feedback contents Defender licensing meter. Read end-user-reported-security-signal and submissions-teams; no guest-invitation payload is identified.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Risk assessment: Security & identity; Governance guidance: After rollout",
-      "type": "absence",
-      "claim": "Microsoft has not documented automatic action or remediation on a reported guest invitation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"guest invitation\" \"report\" \"remediation\"; Teams guest invitation reporting separate switch automatic remediation reporter outcome alert guest account. Read end-user-reporting-security and submissions-teams; supplied MC1530615 describes review, not remediation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "The effect of reporting on an associated guest account in the inviting organisation is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams guest invitation reporting separate switch automatic remediation reporter outcome alert guest account; \"guest invitation\" \"report\" \"remediation\". Read end-user-reporting-security and submissions-teams; MC1530615 gives no guest-account action.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Learn names alert policies for reported messages, calls and meetings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-      "quote": "The alert policies named Teams message reported by user as a security risk ... Teams call reported by user as a security risk ... generate alerts by default. Reports for meetings and meeting participants generate the same alert policies as reported calls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Invitation-specific alert behaviour is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"guest invitation\" \"report\" \"alert\"; Teams guest invitation reporting separate switch automatic remediation reporter outcome alert guest account. Read submissions-teams including its post-reporting alert-policy passage; guest invitations are not named.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented the outcome for someone reporting a guest invitation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams suspicious guest invitation reporting reporter feedback contents Defender licensing meter; Teams guest invitation reporting separate switch automatic remediation reporter outcome alert guest account. Read end-user-reporting-security and submissions-teams; no invitation outcome.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "Reporting is user-initiated, and the notice describes no autonomous action.",
-      "status": "supported",
-      "source": "Message Center post MC1530615",
-      "quote": "Users can report suspicious guest invitations when declining them in Teams. Reports are shared with their IT admin through the User reported security submissions report in the Teams admin center and with Microsoft for review.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "front matter: licensing.model and notes",
-      "type": "licensing",
-      "claim": "Licensing is unknown because Microsoft has not published a guest-invitation-reporting-specific requirement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": "minor",
-      "fix": "Set licensing.model to 'included'. Begin licensing.notes with 'Except for joining meetings anonymously, each user in your organisation needs a Microsoft Teams licence to use Teams; no requirement specific to guest-invitation reporting is published.' Cite https://learn.microsoft.com/microsoftteams/user-access. Retain the uncertainty about Defender requirements."
-    },
-    {
-      "n": 52,
-      "where": "Cost and licensing; front matter: licensing.notes; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published a licence requirement specific to reporting guest invitations.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"guest invitations\" \"report\" \"license\"; \"guest invitation\" \"report\" \"Defender\" \"licensing\". Read user-access, end-user-reporting-security, messaging-policies-in-teams, submissions-teams and end-user-reported-security-signal; no invitation-specific requirement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft has not published a price specific to guest-invitation reporting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Teams user access each user Teams license guest invitation reporting price meter; Teams suspicious guest invitation reporting reporter feedback contents Defender licensing meter. Read user-access and the Teams and Defender reporting pages; no feature price.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Cost and licensing; front matter: licensing.notes; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a meter specific to guest-invitation reporting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Teams user access each user Teams license guest invitation reporting price meter; Teams suspicious guest invitation reporting reporter feedback contents Defender licensing meter. Read user-access and the Teams and Defender reporting pages; no feature meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Cost and licensing; front matter: licensing.notes",
-      "type": "record",
-      "claim": "MC1530615 names no licence.",
-      "status": "supported",
-      "source": "Message Center post MC1530615",
-      "quote": "No action is required for organizations that already have Report a security concern enabled in their Teams messaging policy. Admins can manage this capability through Teams admin center > Messaging policies > Report a security concern.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Cost and licensing",
-      "type": "record",
-      "claim": "MC1530615 names no charge.",
-      "status": "supported",
-      "source": "Message Center post MC1530615",
-      "quote": "No action is required for organizations that already have Report a security concern enabled in their Teams messaging policy. Admins can manage this capability through Teams admin center > Messaging policies > Report a security concern.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The User reported security submissions report's prerequisites name reporting settings and no licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "Reported interactions appear ... only after users submit reports. Users can submit reports only when the required reporting settings are enabled ... Report a call ... Report a security concern",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Cost and licensing; Open questions",
-      "type": "licensing",
-      "claim": "The Teams reporting and messaging-policy pages describe message-reporting administration for Defender for Office 365 Plan 2 or Defender XDR organisations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
-      "quote": "In organizations with Microsoft Defender for Office 365 Plan 2 or Microsoft Defender XDR, admins can decide whether users can report malicious messages in Microsoft Teams.",
-      "severity": "minor",
-      "fix": "After this licensing paragraph add: 'The Defender page User reported settings in Microsoft Teams instead lists Microsoft Defender for Office 365 Plan 1 or Plan 2, or Microsoft Defender XDR, for reporting messages, calls, meetings or meeting participants; neither page addresses guest invitations.' Cite https://learn.microsoft.com/defender-office-365/submissions-teams."
-    },
-    {
-      "n": 59,
-      "where": "Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "Learn does not say whether the documented Defender message-reporting licence condition applies to guest-invitation reports.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"guest invitation\" \"report\" \"Defender\" \"licensing\"; Teams report suspicious guest invitations reporting security licensing AllowSecurityEndUserReporting. Read end-user-reporting-security, messaging-policies-in-teams and submissions-teams; none identifies guest-invitation entitlement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
       "where": "Scope",
       "type": "behaviour",
       "claim": "A user can be assigned only one messaging policy at a time.",
@@ -685,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Scope; Governance guidance: Before rollout",
+      "n": 43,
+      "where": "Scope; controls[0].scope; Governance guidance: Before rollout",
       "type": "applicability",
-      "claim": "Messaging-policy settings can differ between users through custom policies.",
+      "claim": "Messaging policy settings can be configured differently for users through global and custom policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
       "quote": "Users in your organization will automatically get the global policy, unless you create and assign a custom policy. Edit the settings in the global policy or create and assign one or more custom policies to turn on or turn off the features that you want.",
@@ -696,21 +498,241 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "A separate Defender portal reporting setting must also be on for user-reported messages to appear on the Submissions page.",
+      "n": 44,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The existing User report category shows the reporter's name.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
-      "quote": "If \"Report a security concern\" is turned on in the Teams admin center, it also needs to be turned on in the Defender portal for user reported messages to show up correctly on the User reported tab on the Submissions page.",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "Reporter name | Name of the user who submitted the report, with a link to their user detail page.",
       "severity": null,
       "fix": null
     },
     {
+      "n": 45,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The exported User-category CSV includes the reporter's email address.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "Reporter email address^1^ | Email address of the user who submitted the report. ... ^1^Available only in the exported CSV file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The exported User-category CSV includes the reporter's tenant ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "Reporter tenant ID^1^ | Unique identifier of the tenant where the reporter user belongs to. ... ^1^Available only in the exported CSV file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The exported User-category CSV includes any optional reporter comments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "Reporter comments^1^ | Optional comments that the reporter user sent along with the report, if any. ... ^1^Available only in the exported CSV file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "What's changing; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Learn does not yet describe guest-invitation reporting itself or the exact contents of its reports.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"guest invitations\" \"report\"; Teams guest invitations reporting security concerns licence automatic action report contents API. Read end-user-reporting-security, end-user-reported-security-signal and submissions-teams; no guest-invitation-specific description or fields found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Security & identity; Governance guidance: After rollout",
+      "type": "absence",
+      "claim": "Microsoft does not document automatic action on a reported guest invitation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"guest invitation\" \"reporting\" \"automatic\"; \"Teams\" \"guest invitation\" reporting reporter outcome alert remediation. Read end-user-reporting-security, submissions-teams and MC1530615; no invitation-specific automatic action found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not document what reporting does to an associated guest account in the inviting organisation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"guest invitation\" \"reporting\" \"automatic\"; \"Teams\" \"guest invitation\" reporting reporter outcome alert remediation. Read guest-access search excerpts, end-user-reporting-security, submissions-teams and MC1530615; no account-remediation effect found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Learn documents alert policies for reported Teams messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "The alert policies named Teams message reported by user as a security risk, Teams message reported by user as a not security risk",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Learn documents alert policies for reported Teams calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "Teams call reported by user as a security risk, and Teams call reported by user as a not security risk generate alerts by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Learn documents alert-policy behaviour for reported Teams meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "Reports for meetings and meeting participants generate the same alert policies as reported calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Invitation-specific alert behaviour is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"guest invitation\" reporting reporter outcome alert remediation. Read https://learn.microsoft.com/defender-office-365/submissions-teams, end-user-reported-security-signal and MC1530615; no guest-invitation alert behaviour found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The notice describes a user-initiated report and does not describe autonomous action.",
+      "status": "supported",
+      "source": "Message Center post MC1530615",
+      "quote": "Users can report suspicious guest invitations when declining them in Teams. Reports are shared with their IT admin through the User reported security submissions report in the Teams admin center and with Microsoft for review.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not document the outcome shown to the person who reports a guest invitation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"guest invitation\" reporting reporter outcome alert remediation. Read end-user-reporting-security, end-user-reported-security-signal, submissions-teams and MC1530615; no guest-invitation reporter outcome found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "front matter: licensing.model and notes",
+      "type": "licensing",
+      "claim": "The licensing model is unknown because no guest-invitation-reporting-specific requirement has been published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/en-us/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": "minor",
+      "fix": "Set licensing.model to 'included'. Begin licensing.notes with 'Except for joining meetings anonymously, each user in your organisation needs a Microsoft Teams licence to use Teams; no requirement specific to guest-invitation reporting is published.' Cite https://learn.microsoft.com/en-us/microsoftteams/user-access and retain the uncertainty about Defender requirements."
+    },
+    {
+      "n": 58,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a licence requirement specific to reporting guest invitations.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"guest invitations\" \"licensing\". Read user-access, end-user-reporting-security, messaging-policies-in-teams, end-user-reported-security-signal, submissions-teams and MC1530615; general Teams and message-reporting requirements, but none specific to guest-invitation reporting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not published a price for reporting guest invitations.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"guest invitations\" \"licensing\". Read user-access, end-user-reporting-security, end-user-reported-security-signal, submissions-teams and MC1530615; no guest-invitation-reporting price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a meter for reporting guest invitations.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"guest invitations\" \"licensing\". Read user-access, end-user-reporting-security, end-user-reported-security-signal, submissions-teams and MC1530615; no guest-invitation-reporting meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The report page lists reporting settings as prerequisites and names no licence among them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "Users can submit reports only when the required reporting settings are enabled in the Teams admin center. ... For chat and channel messages and external users, the Report a security concern setting must be turned on in the user's messaging policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Cost and licensing; Open questions",
+      "type": "licensing",
+      "claim": "The Teams reporting and messaging-policy pages describe malicious-message reporting in organisations with Defender for Office 365 Plan 2 or Defender XDR.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
+      "quote": "In organizations with Microsoft Defender for Office 365 Plan 2 or Microsoft Defender XDR, admins can decide whether users can report malicious messages in Microsoft Teams.",
+      "severity": "minor",
+      "fix": "Keep the attribution to the Teams pages and append: 'The Defender page User reported settings in Microsoft Teams instead lists Microsoft Defender for Office 365 Plan 1 or Plan 2, or Microsoft Defender XDR, for reporting messages, calls, meetings or meeting participants; it does not address guest invitations.' The differing guidance is at https://learn.microsoft.com/defender-office-365/submissions-teams."
+    },
+    {
       "n": 63,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Learn does not say whether the message-reporting Defender licensing condition applies to guest-invitation reports.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"guest invitations\" \"licensing\". Read https://learn.microsoft.com/microsoftteams/end-user-reporting-security, messaging-policies-in-teams and https://learn.microsoft.com/defender-office-365/submissions-teams; none addresses the guest-invitation case.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "A second reporting setting in the Defender portal must be on for user-reported messages to appear on the Submissions page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "If user reporting of messages, calls, or meetings is turned on in the Teams admin center, it also needs to be turned on in the Defender portal for user reported items to show up correctly on the User reported tab on the Submissions page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
       "where": "Governance guidance: Before rollout; Governance controls",
       "type": "behaviour",
-      "claim": "Learn says reporting of external users is not yet supported in Microsoft Defender.",
+      "claim": "Learn says user reporting of external users is not yet supported in Microsoft Defender.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
       "quote": "Only user reporting of messages is supported in Microsoft Defender as of now. User reporting of external users is not yet supported in Microsoft Defender.",
@@ -718,35 +740,13 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 66,
       "where": "Governance guidance: Before rollout; Governance controls",
       "type": "absence",
       "claim": "The Defender reporting documentation does not address guest invitations.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams suspicious guest invitation reporting reporter feedback contents Defender licensing meter; \"guest invitation\" \"report\" \"Defender\" \"licensing\". Read submissions-teams and end-user-reporting-security; neither documents guest-invitation reporting in Defender.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "MC1530615's rollout timeline has already moved more than once.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"MC1530615\" \"571297\" rollout timeline. Read the supplied notice and roadmap record; the notice establishes one update from mid-November to late November, not multiple timeline revisions.",
-      "severity": "major",
-      "fix": "Replace 'since its timeline has already moved more than once' with 'since Microsoft updated its timeline on 17 November 2026'."
-    },
-    {
-      "n": 66,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "Global Administrators can view or configure user reporting in Teams admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-      "quote": "To view or configure user reporting in the Teams admin center, you need to be a member of the Global Administrator or Teams Administrator roles.",
+      "quote": "Searched: \"Teams\" \"guest invitations\" \"report\" and \"Teams\" \"guest invitation\" \"report\" \"policy\". Read https://learn.microsoft.com/defender-office-365/submissions-teams in full; it covers messages, calls, meetings and participants, not guest invitations.",
       "severity": null,
       "fix": null
     },
@@ -754,23 +754,67 @@
       "n": 67,
       "where": "Governance controls",
       "type": "role",
-      "claim": "Teams Administrators can view or configure user reporting in Teams admin center.",
+      "claim": "Microsoft names Global Administrator as a role that can view or configure user reporting in the Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "To view or configure user reporting in the Teams admin center, you need to be a member of the Global Administrator or Teams Administrator roles.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Microsoft names Teams Administrator as a role that can view or configure user reporting in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "To view or configure user reporting in the Teams admin center, you need to be a member of the Global Administrator or Teams Administrator roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "MC1530615's rollout timeline has already moved more than once.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"MC1530615\" \"571297\" rollout timeline. Read the supplied MC1530615 and roadmap record. The notice establishes a change from mid-November to late November, but not multiple timeline revisions.",
+      "severity": "major",
+      "fix": "Replace 'since its timeline has already moved more than once' with 'since Microsoft updated its timeline on 17 November 2026'."
+    },
+    {
+      "n": 70,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record does not specify a preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The supplied roadmap record was modified on 19 November 2026 at 21:32:07.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-11-19T21:32:07\"",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-27T20:13:14.965Z",
+    "at": "2026-12-19T06:53:34.275Z",
     "summary": {
       "links": 7,
-      "unreachable": 0,
+      "unreachable": 5,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -786,28 +830,28 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -816,35 +860,43 @@
         "side": "ui",
         "governs": "Whether users can report security concerns in Teams, including guest invitations",
         "docs": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Messaging policies",
           "Report a security concern"
         ],
-        "missing": []
+        "missing": [
+          "Messaging policies",
+          "Report a security concern"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether users can report security concerns in Teams, including guest invitations",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsMessagingPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Where admins review user-submitted security reports",
         "docs": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Analytics & reports",
           "Protection reports",
           "View reports",
           "User reported security submissions"
         ],
-        "missing": []
+        "missing": [
+          "Analytics & reports",
+          "Protection reports",
+          "View reports",
+          "User reported security submissions"
+        ]
       }
     ],
     "roadmapDrift": []
@@ -882,6 +934,12 @@
     },
     {
       "date": "2026-11-20",
+      "status": "verified-with-gaps",
+      "version": 5,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-27",
       "status": "verified-with-gaps",
       "version": 5,
       "model": "gpt-6.1-sol"

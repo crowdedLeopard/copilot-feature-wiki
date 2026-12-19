@@ -3,7 +3,7 @@
   "roadmapId": 578225,
   "title": "Microsoft 365: Frontier program expands to preview features in Teams, Outlook, OneDrive and SharePoint",
   "status": "verified-with-gaps",
-  "date": "2026-11-29",
+  "date": "2026-12-19",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -20,23 +20,12 @@
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 3
   },
-  "summary": "The briefing passes: the roadmap facts, enrolment paths, licensing qualifications and release controls are supported. The description of Autopilot should also explain its automated action review and the actions that always require approval.",
+  "summary": "Pass: the enrollment paths, licensing requirements and release timing remain supported by Microsoft documentation. Minor corrections should qualify Autopilot's action approvals and cite the retirement guidance supporting the legacy release-settings navigation and its replacement.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "Frontier expands to eligible public previews across Microsoft 365.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Frontier is expanding to bring eligible public preview features across Microsoft 365 into one program.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -47,7 +36,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is November CY2026.",
@@ -58,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -69,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -80,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: platforms; Scope",
       "type": "record",
-      "claim": "The roadmap platforms are Android, Desktop, iOS, Mac, Teams and Surface Devices, and Web.",
+      "claim": "The roadmap lists Android, Desktop, iOS, Mac, Teams and Surface Devices, and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Teams and Surface Devices\", \"Web\"]",
@@ -91,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -102,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-11-06T23:04:41.",
+      "claim": "The roadmap modification date is November 6, 2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-11-06T23:04:41\"",
@@ -113,32 +102,32 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "summary; What's changing; rationale: impact",
+      "n": 8,
+      "where": "title; summary; What's changing; Why it matters; rationale: impact",
       "type": "record",
-      "claim": "Enrolled users can get eligible previews for new Outlook for Windows, OneDrive, SharePoint, Microsoft Teams and Copilot.",
+      "claim": "Frontier expands eligible previews for new Outlook for Windows, OneDrive, SharePoint, Teams and Copilot into one admin-controlled enrollment experience.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Users enrolled in Frontier can get eligible previews for new Outlook for Windows, OneDrive, SharePoint, Microsoft Teams, and Copilot",
+      "quote": "Users enrolled in Frontier can get eligible previews for new Outlook for Windows, OneDrive, SharePoint, Microsoft Teams, and Copilot, managed through a single admin-controlled enrollment experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; summary",
+      "type": "record",
+      "claim": "Frontier enrollment is optional.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Frontier enrollment is optional",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "The previews are managed through a single admin-controlled enrolment experience.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "managed through a single admin-controlled enrollment experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "record",
-      "claim": "Frontier enrolment is optional and separate from Standard and Deferred release preferences for GA features.",
+      "claim": "Frontier enrollment is separate from Standard and Deferred release preferences for generally available features.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Frontier enrollment is optional and separate from Standard and Deferred release preferences for generally available features.",
@@ -146,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 11,
       "where": "summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "Existing Frontier users do not need to re-enrol.",
+      "claim": "Existing Frontier users do not need to re-enroll.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Existing Frontier users do not need to re-enroll.",
@@ -157,21 +146,21 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
       "type": "default",
-      "claim": "Frontier enrolment is admin opt-in rather than automatic enrolment caused by the expansion.",
+      "claim": "Frontier enrollment requires an administrator to opt users in; this expansion does not enroll previously unenrolled users automatically.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "To opt in to Frontier preview, toggle Turn on Frontier to On.",
+      "quote": "By opting in to Frontier, IT administrators can evaluate new Microsoft Copilot agents ... To opt in to Frontier preview, toggle Turn on Frontier to On.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The licensing model is mixed: product entitlements govern access, and certain experiences may require payment.",
+      "claim": "The licensing model is mixed: product licensing determines access and certain Frontier experiences may be paid.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Assign users licenses that provide access to the products you want them to preview. ... Certain Frontier experiences may only be available on a paid basis.",
@@ -179,21 +168,21 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Users do not need a Microsoft Copilot licence merely to be enrolled in Frontier.",
+      "claim": "A Microsoft Copilot license is not required for users to enroll in Frontier.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "a Microsoft Copilot license isn't required to enroll users in Frontier.",
+      "quote": "With the expansion of Frontier across Microsoft 365 previews to include both AI and non-AI features, a Microsoft Copilot license isn't required to enroll users in Frontier.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
+      "n": 15,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Once the unified experience is available, admins need no Copilot-inclusive licence to enrol users through either experience.",
+      "claim": "Admins no longer need a Copilot-inclusive license to enroll users through either experience once the unified experience is available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Once the unified release preferences experience is available, admins will no longer be required to have a license that includes Copilot to opt in to Frontier via the existing experience or the new unified release preferences experience.",
@@ -201,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
+      "n": 16,
+      "where": "front matter: licensing.notes; Governance guidance: Before rollout; rationale: cost",
       "type": "licensing",
-      "claim": "Users need licences giving access to the products they will preview.",
+      "claim": "Users need licenses providing access to the products they preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Assign users licenses that provide access to the products you want them to preview.",
@@ -212,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 17,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Copilot Frontier features require a Microsoft Copilot licence or a licence that includes access to Copilot.",
+      "claim": "Copilot Frontier features require a Microsoft Copilot license or a license that includes Copilot access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "to use Frontier features for Copilot, users need a Microsoft Copilot license or a license that includes access to Copilot.",
@@ -223,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 18,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Teams Frontier features require a licence that includes Teams.",
+      "claim": "Teams Frontier features require a license that includes Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "to use Frontier features for Microsoft Teams, users need a license that includes access to Teams.",
@@ -234,13 +223,24 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "Cost and licensing; Governance guidance: Before rollout",
-      "type": "licensing",
-      "claim": "Enrolled users without the matching product licence are not shown that product's Frontier features.",
+      "n": 19,
+      "where": "Cost and licensing",
+      "type": "availability",
+      "claim": "Enrolled users without a Microsoft Copilot license are not shown Copilot-related Frontier features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "Users enrolled in Frontier without a Microsoft Copilot license aren't presented with Copilot-related Frontier features. ... Users enrolled in Frontier without a license that includes access to Teams aren't presented with Teams-related Frontier features.",
+      "quote": "Users enrolled in Frontier without a Microsoft Copilot license aren't presented with Copilot-related Frontier features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing; Governance guidance: Before rollout",
+      "type": "availability",
+      "claim": "Enrolled users without a Teams-inclusive license are not shown Teams-related Frontier features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "Users enrolled in Frontier without a license that includes access to Teams aren't presented with Teams-related Frontier features.",
       "severity": null,
       "fix": null
     },
@@ -248,7 +248,7 @@
       "n": 21,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "An admin's corresponding product licence is recommended to ensure full visibility of Frontier AI settings and agents.",
+      "claim": "Microsoft recommends a corresponding product license for the admin account to ensure full visibility of Frontier AI settings and agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Verify that your own admin account has also has a corresponding license for products to ensure full access to Frontier AI settings and agents. Some Frontier settings and agents in the Microsoft 365 admin center might not appear.",
@@ -257,7 +257,7 @@
     },
     {
       "n": 22,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "cost",
       "claim": "Certain Frontier experiences may only be available on a paid basis.",
       "status": "supported",
@@ -281,161 +281,40 @@
       "n": 24,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The Frontier enrolment page gives no price or credit rate for a specific preview.",
+      "claim": "The Frontier page publishes no price for a specific Frontier preview.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"get-started-frontier\" \"price\" \"budget\" \"credits\"; opened learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier in full. It links the Credits Guide but states no preview-specific price or rate.",
+      "quote": "Searched: \"get-started-frontier\" \"price\" \"credit rate\" \"budget\" \"cap\". Opened and read learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier in full; it mentions potentially paid experiences but gives no specific preview price.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "Cost and licensing",
+      "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The Frontier enrolment page describes no cap or budget control.",
+      "claim": "The Frontier page publishes no credit rate for a specific Frontier preview.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"get-started-frontier\" \"price\" \"budget\" \"credits\"; opened learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier in full. No cap or budget setting appears there; this does not assert that individual previews lack spending policies.",
+      "quote": "Searched: \"get-started-frontier\" \"price\" \"credit rate\" \"budget\" \"cap\". Read learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier in full; the page links to the Credits Guide but states no preview-specific rate.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "Unified Frontier enrolment is at Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences > Turn on Frontier.",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Frontier page describes no cap or budget control.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "go to Settings > Org settings. ... Under the Organization profile tab, select Release preferences. ... To opt in to Frontier preview, toggle Turn on Frontier to On.",
+      "source": null,
+      "quote": "Searched: \"get-started-frontier\" \"price\" \"credit rate\" \"budget\" \"cap\". Read learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier in full; no budget or cap is described there. The claim is not an absence of controls on individual previews elsewhere.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "controls[0].api",
-      "type": "absence",
-      "claim": "No automation equivalent is documented for assigning Frontier enrolment through unified release preferences.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Frontier enrollment release preferences Microsoft Graph PowerShell API; \"Frontier\" \"Microsoft Graph\" enrollment API. Opened get-started-frontier and graph/utcm-copilot-resources: TCM's Frontier resource is an Apps admin center OCPS policy, not this enrolment control.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "Existing Frontier enrolment is at Microsoft 365 admin center > Copilot > Settings > View all > Copilot Frontier > Turn on Frontier.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "go to Copilot > Settings. ... Select the View all tab. ... Select Copilot Frontier. ... To opt in to Frontier preview, toggle Turn on Frontier to On.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[1].api",
-      "type": "absence",
-      "claim": "No automation equivalent is documented for enrolment through the existing Copilot Frontier experience.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Frontier\" \"PowerShell\" \"enrollment\"; \"Frontier\" \"Microsoft Graph\" enrollment API. Opened get-started-frontier and graph/utcm-copilot-resources: the latter documents an OCPS web-app policy in the Apps admin center, not existing enrolment assignments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "Unified GA release preferences are at Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences > Standard release or Deferred release.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
-      "quote": "go to Settings > Org settings. ... Under the Organization profile tab, select Release preferences. ... From the Release preferences panel, choose either Standard release or Deferred release.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[2].api",
-      "type": "absence",
-      "claim": "No PowerShell or Graph equivalent is documented for Standard or Deferred release assignments.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Standard\" \"Deferred\" \"release preferences\" PowerShell API; \"Deferred release\" \"Graph\" settings API. Opened configure-release-options and read release-options-faq excerpts. Results document UI assignments, not an automation operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance",
-      "type": "role",
-      "claim": "Frontier enrolment requires AI Administrator, Security Administrator or Office Apps Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "You need an account that includes one of the following roles: AI Administrator; Security Administrator; Office Apps Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[2].note",
-      "type": "role",
-      "claim": "Standard and Deferred release configuration requires the same role set as Frontier enrolment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
-      "quote": "To configure Standard release and Deferred release options, you need one of the following roles in the Microsoft 365 admin center: Office Apps Admin; Security Admin; AI Admin",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[2].note",
-      "type": "behaviour",
-      "claim": "Standard or Deferred release allows up to 10,000 user exceptions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
-      "quote": "You can add up to 10,000 exceptions to Standard release or Deferred release.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[2].note",
-      "type": "behaviour",
-      "claim": "Each member of an assigned security group counts individually toward the 10,000-user exception limit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
-      "quote": "Each user in a security group and each user added individually count toward the 10,000-user limit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[0].note; What's changing; Scope; changes",
-      "type": "date",
-      "claim": "The unified release preferences experience rolls out gradually from mid-November 2026 and may not yet be in every tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "The unified release preferences experience is rolling out gradually in mid-November 2026, so it might not be available in your organization yet.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[1].note; What's changing; Governance controls",
-      "type": "behaviour",
-      "claim": "The existing Copilot Frontier enrolment experience remains available after the unified experience arrives.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "When the unified release preferences experience becomes available, the existing experience for opting in to Frontier preview within the Microsoft 365 admin center will still exist.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Frontier features are preview and subject to change.",
+      "claim": "Frontier features are preview features and subject to change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Frontier features are preview and subject to change.",
@@ -443,32 +322,10 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "What's changing; Governance guidance: At rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "Frontier features and agents can take up to three hours to become available to enrolled users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "It might take three hours for Frontier features and agents to be available to users. ... It might take up to three hours for Frontier agents to appear in the store.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "A user can be enrolled in Frontier and assigned to Standard or Deferred release at the same time.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "You can opt in users to both Frontier preview and assign them to Standard release or Deferred release.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
+      "n": 28,
       "where": "What's changing",
       "type": "default",
-      "claim": "Standard release is the default release experience for generally available features.",
+      "claim": "Standard release is the default for generally available features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
       "quote": "For general availability updates, the default release preference for your organization is Standard release.",
@@ -476,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 29,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Deferred release delays deferred-eligible major updates approximately 30 days after Standard rollout begins.",
+      "claim": "Deferred release delays eligible major updates approximately 30 days after rollout to Standard release begins.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
       "quote": "Deferred release lets you delay deferred-eligible major updates for specific users for approximately 30 days after rollout to the Standard release audience begins.",
@@ -487,7 +344,18 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 30,
+      "where": "What's changing",
+      "type": "applicability",
+      "claim": "The delay applies to deferred-eligible major updates rather than every update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
+      "quote": "In the Message center, features included in Deferred release are tagged as both Major update and Deferred feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Updates ineligible for Deferred release follow the Standard release schedule.",
@@ -498,10 +366,21 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "What's changing; Why it matters; Governance guidance: At rollout",
+      "n": 32,
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "For features outside Frontier, users retain their existing Standard or Deferred GA release preference.",
+      "claim": "A user can be enrolled in Frontier and assigned to Standard or Deferred release at the same time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "You can opt in users to both Frontier preview and assign them to Standard release or Deferred release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "For features outside Frontier, the user's Standard or Deferred preference determines GA delivery timing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "For features that aren't part of Frontier, the user's existing Standard release or Deferred release preference determines when they receive features at GA.",
@@ -509,7 +388,183 @@
       "fix": null
     },
     {
+      "n": 34,
+      "where": "What's changing; controls[0].note; Scope; Governance controls",
+      "type": "date",
+      "claim": "The unified experience for Frontier, Standard and Deferred preferences is rolling out gradually from mid-November 2026 and may not yet be available in a tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "The unified release preferences experience is rolling out gradually in mid-November 2026, so it might not be available in your organization yet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The existing Copilot Frontier enrollment experience remains available after the unified experience arrives.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "When the unified release preferences experience becomes available, the existing experience for opting in to Frontier preview within the Microsoft 365 admin center will still exist.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing; Governance guidance: At rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Frontier features and agents may take up to three hours to become available to enrolled users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "It might take three hours for Frontier features and agents to be available to users. ... It might take up to three hours for Frontier agents to appear in the store.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters; rationale: impact",
+      "type": "availability",
+      "claim": "Eligible enrolled users receive access to supported previews as those previews are released.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "After you turn on Frontier experiences for your organization, eligible users can access supported preview features as they're released.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope; controls[0].scope; controls[1].scope",
+      "type": "behaviour",
+      "claim": "Frontier is managed at the tenant level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "Frontier is managed at the tenant level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope; Risk assessment: Security & identity; Governance controls; Governance guidance",
+      "type": "behaviour",
+      "claim": "Both Frontier enrollment experiences offer All users or Specific users and groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "Choose how Frontier access is assigned in your organization: All users - All users automatically receive Frontier features and agents. Specific users and groups - Only specified users and groups automatically receive Frontier features and agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "AI Administrator, Security Administrator or Office Apps Administrator can enroll users in Frontier.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "You need an account that includes one of the following roles: AI Administrator; Security Administrator; Office Apps Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "The same three admin roles can configure Standard and Deferred release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
+      "quote": "To configure Standard release and Deferred release options, you need one of the following roles in the Microsoft 365 admin center: Office Apps Admin; Security Admin; AI Admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Standard or Deferred release supports up to 10,000 user exceptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
+      "quote": "You can add up to 10,000 exceptions to Standard release or Deferred release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Each security-group member and each individually assigned user counts toward the 10,000-user exception limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
+      "quote": "Each user in a security group and each user added individually count toward the 10,000-user limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The unified Frontier control is at Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences > Turn on Frontier.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "In the Microsoft 365 admin center, go to Settings > Org settings. Under the Organization profile tab, select Release preferences. To opt in to Frontier preview, toggle Turn on Frontier to On.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 45,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or Microsoft Graph operation is documented for unified Frontier enrollment.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Frontier enrollment release preferences Microsoft Graph PowerShell; site:learn.microsoft.com/graph \"Frontier\" \"release\"; \"Frontier\" \"PowerShell\" enrollment. Read get-started-frontier and configure-release-options; no enrollment operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The existing control is at Microsoft 365 admin center > Copilot > Settings > View all > Copilot Frontier > Turn on Frontier.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "In the Microsoft 365 admin center, go to Copilot > Settings. Select the View all tab. ... Select Copilot Frontier. To opt in to Frontier preview, toggle Turn on Frontier to On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or Microsoft Graph operation is documented for existing Copilot Frontier enrollment.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Frontier\" \"Microsoft Graph\" enrollment release preferences API; \"Frontier\" \"PowerShell\" enrollment. Read get-started-frontier and configure-release-options; existing enrollment is documented as admin-center steps, with no matching automation operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "GA release preferences are at Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences > Standard release or Deferred release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
+      "quote": "In the Microsoft 365 admin center, go to Settings > Org settings. Under the Organization profile tab, select Release preferences. From the Release preferences panel, choose either Standard release or Deferred release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or Microsoft Graph operation is documented for these Standard and Deferred release settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Standard\" \"Deferred\" \"PowerShell\" release preferences; \"Deferred release\" \"API\"; site:learn.microsoft.com/graph \"releasePreferences\". Read configure-release-options and targeted-release-retirement; no matching GA release-preference operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "Frontier experiences are governed by existing customer agreements including the Data Protection Addendum.",
@@ -520,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 51,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Frontier preview features allow personal data processing as described in the DPA.",
+      "claim": "Frontier preview experiences allow personal data processing as described in the DPA.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Frontier experiences are preview features that allow for personal data processing, as described in the DPA.",
@@ -531,9 +586,9 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 52,
       "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
-      "type": "applicability",
+      "type": "behaviour",
       "claim": "HIPAA Business Associate Agreement coverage is not included for Frontier experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
@@ -542,9 +597,9 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 53,
       "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
-      "type": "applicability",
+      "type": "behaviour",
       "claim": "Frontier features do not comply with ISO 27001, ISO 27002 or ISO 27018 requirements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
@@ -553,7 +608,7 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 54,
       "where": "Why it matters; rationale: risk",
       "type": "behaviour",
       "claim": "Frontier experiences may be modified, suspended or discontinued.",
@@ -564,9 +619,9 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 55,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout; rationale: risk",
-      "type": "applicability",
+      "type": "behaviour",
       "claim": "Frontier experiences may not be covered by standard support commitments or service level agreements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
@@ -575,10 +630,10 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 56,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Some Frontier features require large language models from providers such as Anthropic.",
+      "claim": "Some Frontier features require large language models from an AI provider such as Anthropic.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Some Frontier features and agents require access to large language models from AI providers, such as Anthropic.",
@@ -586,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 57,
       "where": "Risk assessment: Data exposure",
-      "type": "default",
-      "claim": "Frontier never enables an AI provider on the administrator's behalf.",
+      "type": "behaviour",
+      "claim": "Frontier never enables an AI provider on the tenant's behalf.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Frontier will never enable AI providers on your behalf.",
@@ -597,65 +652,43 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "A Frontier feature dependent on a provider is unusable until that provider is enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "If the corresponding AI provider isn't enabled by you, the Frontier feature will not be usable for you or your users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
+      "n": 58,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Administrators explicitly approve AI models in the Microsoft 365 admin center.",
+      "claim": "A Frontier feature requiring a disabled AI provider is unusable until that provider is explicitly approved in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "To allow access to other models, use the Microsoft 365 admin center to explicitly approve each model.",
+      "quote": "If the corresponding AI provider isn't enabled by you, the Frontier feature will not be usable for you or your users. To allow access to other models, use the Microsoft 365 admin center to explicitly approve each model.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 59,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "applicability",
-      "claim": "The Frontier admin control does not override Agent-section settings.",
+      "claim": "Frontier does not override Agent settings, and a Frontier agent disabled in Agent view remains unavailable regardless of enrollment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "The Frontier admin control doesn't override the settings configured in the Agent section of the admin center.",
+      "quote": "The Frontier admin control doesn't override the settings configured in the Agent section of the admin center. If an admin turned off a Frontier agent in the Agent view, that agent isn't available to users, regardless of a user's Frontier enrollment.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "A Frontier agent turned off in the Agent view is unavailable regardless of Frontier enrolment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "If an admin turned off a Frontier agent in the Agent view, that agent isn't available to users, regardless of a user's Frontier enrollment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
+      "n": 60,
       "where": "Risk assessment: Autonomy & actions",
       "type": "date",
       "claim": "Starting March 29, 2026, newly published Frontier agents are available only to Frontier-enrolled users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "Starting March 29, 2026, newly published Frontier agents are available only to Frontier-enrolled users.",
+      "quote": "Starting March 29, 2026, newly published Frontier agents are available only to Frontier-enrolled users. Frontier agents published before this date continue to be accessible to all users with a Microsoft Copilot license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
+      "n": 61,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Frontier agents appear in the Agent store with (Frontier) in the name.",
+      "claim": "Frontier agents appear in the Agent store with (Frontier) in their names.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Frontier agents are available to them from the Agent store in Microsoft Copilot. Search for \"Built by Microsoft\", and Frontier program agents are displayed with (Frontier) in the name.",
@@ -663,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 62,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Autopilot uses authorised Teams, Outlook, OneDrive and SharePoint information through its available tools.",
+      "claim": "Autopilot (Frontier) uses authorized Teams, Outlook, OneDrive and SharePoint information through its available tools.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/autopilot/microsoft-autopilot-application-card",
       "quote": "Autopilot uses authorized Teams, Outlook, OneDrive, and SharePoint information through its available tools.",
@@ -674,7 +707,7 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 63,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Autopilot can complete tasks without asking at each step.",
@@ -685,7 +718,7 @@
       "fix": "Append: 'An automated review system reviews actions that send, share, delete or change content, or create or change an automation; actions matching the owner's request run, others show an approval card, and payments and sensitive browser steps always need approval.' Keep the application-card citation."
     },
     {
-      "n": 61,
+      "n": 64,
       "where": "Scope: Clouds",
       "type": "availability",
       "claim": "Deferred release and Frontier are currently unavailable in GCC, GCC High and DoD environments.",
@@ -696,43 +729,32 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 65,
       "where": "Scope: Surfaces",
       "type": "applicability",
       "claim": "The audience-based release model applies to new Outlook for Windows, Outlook on the web, OneDrive, SharePoint Online, Office for the web, Teams and the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
-      "quote": "The Microsoft 365 updates described in this article apply to New Outlook for Windows, Outlook on the web, OneDrive, SharePoint Online, Office for the web, Microsoft Teams, and the Microsoft 365 admin center.",
+      "quote": "The Microsoft 365 updates described in this article apply to Microsoft Copilot, New Outlook for Windows, Outlook on the web, OneDrive, SharePoint Online, Office for the web, Microsoft Teams, and the Microsoft 365 admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
+      "n": 66,
       "where": "Scope: Surfaces",
       "type": "applicability",
-      "claim": "The model does not apply to Microsoft 365 Apps, which are managed through update channels.",
+      "claim": "These release options do not apply to Microsoft 365 Apps, which use update channels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
-      "quote": "These updates don't apply to Microsoft 365 Apps, which are managed separately via update channels",
+      "quote": "These updates don't apply to Microsoft 365 Apps, which are managed separately via update channels, such as the Current Channel and Monthly Enterprise Channel.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Scope: Rollout",
-      "type": "date",
-      "claim": "Targeted release retires in January 2027.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
-      "quote": "In January 2027, Targeted release will be retired and no longer available to use.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
+      "n": 67,
       "where": "Scope: Rollout",
       "type": "behaviour",
-      "claim": "Existing Frontier users remain enrolled after Targeted release retires.",
+      "claim": "Users already enrolled in Frontier remain enrolled after Targeted release retires.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "If you already have users enrolled in Frontier, these users will stay enrolled in Frontier after the retirement of Targeted release.",
@@ -740,106 +762,73 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 68,
       "where": "Scope: Rollout",
       "type": "date",
-      "claim": "From November 2026, commercial clouds can no longer add, remove or modify Targeted release enrolment.",
+      "claim": "Targeted release retires in January 2027 for commercial clouds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
-      "quote": "In November 2026, commercial clouds can no longer add users to, remove users from, or modify Targeted release enrollment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "The previous Standard and Deferred release experience retires for commercial clouds when the unified experience becomes available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
-      "quote": "The previous experience for managing Standard release and Deferred release preferences will be retired for commercial clouds when the unified release preferences experience becomes available.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "Governance controls: Standard and Deferred paragraph",
-      "type": "admin-path",
-      "claim": "Before unified rollout, GA preferences are at Microsoft 365 admin center > Copilot > Settings > View all > Copilot Release Preferences: General Availability > Standard release or Deferred release.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
-      "quote": "go to Copilot > Settings. ... Under the View all tab, select Copilot Release Preferences: General Availability. ... Choose either Standard release or Deferred release.",
+      "quote": "In January 2027, Targeted release will be retired for commercial clouds and no longer available to use.",
       "severity": null,
       "fix": null
     },
     {
       "n": 69,
-      "where": "Scope: Who is enrolled; Governance controls; Why it matters; rationale: impact",
-      "type": "behaviour",
-      "claim": "Both enrolment experiences offer All users or Specific users and groups, whose eligible previews arrive automatically as released.",
+      "where": "Scope: Rollout",
+      "type": "date",
+      "claim": "Since November 2026, commercial clouds cannot add, remove or modify Targeted release enrollment.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "All users - All users automatically receive Frontier features and agents. ... Specific users and groups - Only specified users and groups automatically receive Frontier features and agents. ... eligible users can access supported preview features as they're released.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
+      "quote": "Since November 2026, commercial clouds can no longer add users to, remove users from, or modify Targeted release enrollment.",
       "severity": null,
       "fix": null
     },
     {
       "n": 70,
-      "where": "controls[0].scope; controls[1].scope; Scope: Who is enrolled; Why it matters",
-      "type": "applicability",
-      "claim": "Frontier enrolment is managed at tenant level.",
+      "where": "Governance controls: legacy GA release preference path",
+      "type": "admin-path",
+      "claim": "Before the unified experience arrives, GA release preferences use Copilot > Settings > View all > Copilot Release Preferences: General Availability > Standard release or Deferred release.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "Frontier is managed at the tenant level.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement",
+      "quote": "Review and configure Standard release or Deferred release preferences under Copilot > Settings > View all > Copilot Release preferences: General availability.",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement beside the legacy-path sentence and add that page to sources; it supplies the legacy navigation, while configure-release-options now documents the unified route."
     },
     {
       "n": 71,
-      "where": "Governance controls: Agent settings paragraph",
-      "type": "admin-path",
-      "claim": "The Frontier agent prerequisite is at Microsoft 365 admin center > Agent > Settings > Agent and plugin access > Allow agents and plugins built by Microsoft.",
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The existing Standard and Deferred release settings experience is retired when the unified experience becomes available.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "go to Agent > Settings > Agent and plugin access. ... Verify that Allow agents and plugins built by Microsoft is checked.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement",
+      "quote": "The current experience for managing Standard release and Deferred release preferences will be retired when the unified release preferences experience becomes available.",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement for this sentence and add that page to sources; the currently cited release-options page no longer states this replacement detail."
     },
     {
       "n": 72,
-      "where": "Governance controls: Agent settings paragraph",
-      "type": "applicability",
-      "claim": "Allow agents and plugins built by Microsoft must be checked to allow Frontier agents.",
+      "where": "Governance controls: agent access paragraph",
+      "type": "admin-path",
+      "claim": "Frontier agent access requires Allow agents and plugins built by Microsoft under Microsoft 365 admin center > Agent > Settings > Agent and plugin access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "Before your users can access Frontier agents, make sure that agent types are approved for use. ... This setting allows the use of Microsoft Frontier agents.",
+      "quote": "In the Microsoft 365 admin center, go to Agent > Settings > Agent and plugin access. Verify that Allow agents and plugins built by Microsoft is checked. This setting allows the use of Microsoft Frontier agents.",
       "severity": null,
       "fix": null
     },
     {
       "n": 73,
-      "where": "Governance controls: final paragraph",
-      "type": "absence",
-      "claim": "The cited Frontier and release options pages document admin-centre steps but no PowerShell or Graph call for their settings.",
+      "where": "Open questions: per-feature control",
+      "type": "behaviour",
+      "claim": "The Frontier Learn page says IT admins control which users have access to which Frontier features.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Frontier enrollment release preferences Microsoft Graph PowerShell API; \"Standard\" \"Deferred\" \"release preferences\" PowerShell API. Opened get-started-frontier and configure-release-options in full; neither gives a PowerShell or Graph operation.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "IT admins have explicit control which users have access to which Frontier features.",
       "severity": null,
       "fix": null
     },
     {
       "n": 74,
-      "where": "rationale: impact",
-      "type": "availability",
-      "claim": "Frontier agents published before March 29, 2026 remain accessible to all users with a Microsoft Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "Frontier agents published before this date continue to be accessible to all users with a Microsoft Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Moving users from Standard to Deferred release may remove access to features not yet available in Deferred release.",
@@ -850,30 +839,41 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "Open questions: per-feature control",
-      "type": "applicability",
-      "claim": "The Frontier page says IT admins control which users have access to which Frontier features.",
+      "n": 75,
+      "where": "rationale: impact",
+      "type": "availability",
+      "claim": "Frontier agents published before March 29, 2026 remain accessible to all users with a Microsoft Copilot license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "IT admins have explicit control which users have access to which Frontier features.",
+      "quote": "Frontier agents published before this date continue to be accessible to all users with a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "Frontier provides access to eligible features before general availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "Users who are opted in to Frontier receive eligible Microsoft 365 features before general availability.",
       "severity": null,
       "fix": null
     },
     {
       "n": 77,
-      "where": "What's changing: admin screen; Governance controls",
+      "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The unified release preferences experience manages Frontier, Standard release and Deferred release in one place.",
+      "claim": "A Microsoft Entra ID security group can target a pilot audience for Frontier agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "Release preferences for Frontier, Standard release, and Deferred release can now be managed through the unified release preferences experience in the Microsoft 365 admin center.",
+      "quote": "Use a Microsoft Entra ID security group to target specific users who can access Frontier agents. This approach helps you validate experiences with a small group before broad rollout.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-29T03:48:37.033Z",
+    "at": "2026-12-19T06:53:31.318Z",
     "summary": {
       "links": 4,
       "unreachable": 0,
@@ -969,6 +969,12 @@
     },
     {
       "date": "2026-11-22",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-29",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

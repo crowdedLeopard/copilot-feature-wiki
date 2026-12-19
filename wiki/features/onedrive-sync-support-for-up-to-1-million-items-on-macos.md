@@ -84,15 +84,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-19"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -192,8 +194,8 @@ cost: Low. Only indirect cost is documented: admin time and helpdesk preparation
 impact: Low. The preview reaches only Mac users on the Insiders ring whose devices qualify; users with libraries near 300,000 items will notice most.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Why it matters / record: Microsoft plans to raise the macOS OneDrive sync limit to 1 million items. | Found: OneDrive Sync supports syncing up to 1 million items on macOS devices | Fix: After the roadmap status and dates in What's changing, add: 'Microsoft Support describes support for syncing up to 1,000,000 items per sync instance per device as available in public preview for Windows and macOS.' Cite https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa, already in sources. Keep the roadmap status and target dates.
+- [supported, minor] summary; What's changing; Why it matters / record: Microsoft plans support for up to 1 million synced items per sync instance, per device on macOS. | Found: Support for syncing up to 1,000,000 items per sync instance per device is available in public preview for Windows and macOS. | Fix: After the roadmap status and dates in What's changing, add: 'Microsoft Support describes support for syncing up to 1,000,000 items per sync instance per device as available in public preview for Windows and macOS.' Cite https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa. Retain the roadmap status and target dates. | Source: https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa
 -->

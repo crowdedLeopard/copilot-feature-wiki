@@ -80,10 +80,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-19"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -193,8 +195,10 @@ cost: Low. Users do not need a Microsoft Copilot licence to be enrolled, but nee
 impact: Medium. Enrolled users receive eligible expanded previews; Frontier agents published before March 29, 2026 remain accessible to all users with a Microsoft Copilot licence. Enrolling all users exposes the whole tenant to preview behaviour in Teams, Outlook, OneDrive, SharePoint and Copilot, which helpdesks will not recognise from documentation.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Risk assessment: Autonomy & actions / behaviour: Autopilot can complete tasks without asking at each step. | Found: Autopilot can complete tasks without asking at each step. ... Actions that match the owner's request run; others show an approval card. Payments and sensitive browser steps always need approval. | Fix: Append: 'An automated review system reviews actions that send, share, delete or change content, or create or change an automation; actions matching the owner's request run, others show an approval card, and payments and sensitive browser steps always need approval.' Keep the application-card citation. | Source: https://learn.microsoft.com/copilot/autopilot/microsoft-autopilot-application-card
+- [supported, minor] Governance controls: legacy GA release preference path / admin-path: Before the unified experience arrives, GA release preferences use Copilot > Settings > View all > Copilot Release Preferences: General Availability > Standard release or Deferred release. | Found: Review and configure Standard release or Deferred release preferences under Copilot > Settings > View all > Copilot Release preferences: General availability. | Fix: Cite https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement beside the legacy-path sentence and add that page to sources; it supplies the legacy navigation, while configure-release-options now documents the unified route. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement
+- [supported, minor] Governance guidance: After rollout / behaviour: The existing Standard and Deferred release settings experience is retired when the unified experience becomes available. | Found: The current experience for managing Standard release and Deferred release preferences will be retired when the unified release preferences experience becomes available. | Fix: Cite https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement for this sentence and add that page to sources; the currently cited release-options page no longer states this replacement detail. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement
 -->

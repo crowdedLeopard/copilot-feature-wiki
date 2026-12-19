@@ -102,18 +102,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-14"
+  status: "held"
+  date: "2026-12-19"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 68
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "dd8c30be1e9a6547b6dc05d01f5b31e0"
 ---
 
@@ -213,4 +215,10 @@ Row 2 is documented on a page for the standard harness; Microsoft has not said i
 risk: Low. The feature adds a control; its default is not stated, so this rates today's behaviour continuing, where an agent's tools run unless a maker gates them.
 cost: Low. The only cost known is maker and admin time to decide which tools to gate; approval-specific licensing and any Copilot Credits treatment for this feature are not yet published.
 impact: Medium. Makers must adopt it tool by tool, and users of gated agents in Microsoft Teams and Microsoft 365 Copilot will see approval requests.
+-->
+
+<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence / licensing: A Copilot Studio authors role is the general entitlement for applicable pay-as-you-go scenarios. | Found: Copilot Studio pay-as-you-go users tenant setting in Power Platform admin center. ... In Power Platform admin center, assign the security group to the Copilot Studio pay-as-you-go users setting. | Fix: In licensing.notes and the Licence paragraph, replace 'the Copilot Studio authors role for applicable pay-as-you-go scenarios' with 'the Copilot Studio pay-as-you-go users tenant setting in Power Platform admin center, configured with a security group for applicable pay-as-you-go scenarios', as documented at https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing. | Source: https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing
 -->

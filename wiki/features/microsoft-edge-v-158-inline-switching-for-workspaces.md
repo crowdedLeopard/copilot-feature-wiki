@@ -95,15 +95,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 52
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -197,9 +199,9 @@ cost: Low. The only cost the sources show is admin time and user communication; 
 impact: Medium. Users who work in Edge Workspaces will see the window behave differently; people who do not use Workspaces are not the audience the release note describes.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] title; summary; What's changing; Governance guidance: Before rollout; rationale: impact / behaviour: Edge 158 lets users switch between Workspaces within their current window instead of opening a separate window for each Workspace. | Found: Users can now switch between workspaces directly within their current browser window instead of opening a separate window for each workspace. | Fix: After the Stable release-note paragraph, add: "The linked Microsoft Support page still calls these updates 'coming soon' and says some users may encounter them; it also documents an 'Open in a new window' option." Source: https://support.microsoft.com/en-us/edge/getting-started-with-microsoft-edge-workspaces. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel
-- [supported, minor] What's changing; Scope; Governance guidance: At rollout; changes: first briefing / date: In-window workspace switching shipped in the Stable main release 158.0.4370.33 dated 19 November 2026. | Found: Version 158.0.4370.33: November 19, 2026 (Stable) - Main Release In-window workspace switching | Fix: Add https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel to sources with the title "Archived release notes for Microsoft Edge Stable Channel". Change "Microsoft's Stable channel release notes" to "Microsoft's archived Stable channel release notes" in What's changing; version 158 is now on the archive page. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel
+- [supported, minor] What's changing; Scope; Governance guidance: At rollout; changes: first briefing / date: In-window workspace switching shipped in the Stable main release 158.0.4370.33 dated 19 November 2026. | Found: Version 158.0.4370.33: November 19, 2026 (Stable) - Main Release In-window workspace switching | Fix: Add https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel to sources with the title "Archived release notes for Microsoft Edge Stable Channel". In What's changing, replace "Microsoft's Stable channel release notes" with "Microsoft's archived Stable channel release notes". | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel
 -->

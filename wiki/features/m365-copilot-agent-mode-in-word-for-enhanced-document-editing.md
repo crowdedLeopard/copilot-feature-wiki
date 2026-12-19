@@ -91,10 +91,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 37 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-19"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -199,8 +201,8 @@ cost: Low. The Microsoft Copilot service description lists Edit with Copilot in 
 impact: Medium. Users who have Copilot in Word on Desktop, Mac or Web would notice it; Microsoft has not stated whether it is on by default, and Learn's service description requires a Microsoft 365 Copilot licence for Edit with Copilot in Word.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; summary; What's changing; Why it matters; rationale: risk / behaviour: Agent Mode in Word edits document content through conversational chat. | Found: Agent mode in Word adds a conversational chat experience that helps you create, edit, and refine document content as you work. | Fix: Use the title 'Word: Edit with Copilot edits documents through chat'. Add to What's changing: 'Microsoft now calls this editing with Copilot; previous releases marketed it as Agent Mode.' Cite https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office, which says: 'In previous releases, this was marketed as "Agent Mode" but is now integrated into the regular Copilot experience.' | Source: https://learn.microsoft.com/officeupdates/current-channel
+- [supported, minor] title; summary; What's changing / behaviour: Microsoft calls the conversational Word editing capability Agent Mode. | Found: Agent mode in Word adds a conversational chat experience that helps you create, edit, and refine document content as you work. | Fix: Use the title 'Word: Edit with Copilot edits documents through chat'. Add to What's changing: 'Microsoft also calls this editing with Copilot; its support page says this was marketed as Agent Mode in previous releases.' Cite https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office, which states: 'In previous releases, this was marketed as "Agent Mode" but is now integrated into the regular Copilot experience.' | Source: https://learn.microsoft.com/officeupdates/current-channel
 -->

@@ -4,8 +4,8 @@ title: "Dataverse MCP server: which agents and coding tools can reach your Datav
 slug: "dataverse-mcp"
 summary: "Dataverse's built-in MCP server lets agents and coding tools search, read and change an environment's tables and records. Administrators decide per environment whether it is on, which clients may connect and whether preview tools are exposed."
 created: "2026-12-03"
-updated: "2026-12-09"
-version: 2
+updated: "2026-12-19"
+version: 3
 tags: ["dataverse-mcp","dataverse","mcp","mcp-server","coding-agents","copilot-credits","managed-environments","power-platform-admin-center","write-actions","agent-governance"]
 covers: []
 sources:
@@ -51,7 +51,7 @@ controls:
       path: "Manage > Environments > environment > Settings > Product > Features > Dataverse Model Context Protocol > Allow MCP clients to interact with Dataverse MCP server"
       docs: "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable"
     api: null
-    note: "Default On. Clearing it stops all tools and agents that rely on the server. Power Platform administrator role."
+    note: "Default On. Clearing it stops all tools and agents that rely on the server. Power Platform administrator role. The non-Microsoft client setup guide labels it 'Allow MCP clients to interact with Dataverse MCP server (GA version)'."
   - governs: "Which listed MCP clients, beyond Copilot Studio, may connect to the server"
     scope: "environment"
     ui:
@@ -67,7 +67,7 @@ controls:
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
-      path: "Manage > Environments > environment > Settings > Product > Features > Dataverse Model Context Protocol > Advanced Settings > new client entry > Is Enabled"
+      path: "Manage > Environments > environment > Settings > Product > Features > Dataverse Model Context Protocol > Advanced Settings > Allowed MCP Clients > New > Is Enabled"
       docs: "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-other-clients"
     api:
       kind: "rest"
@@ -121,18 +121,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 92 statements confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 91 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-19"
+    note: "Corrected the custom-client admin path to Advanced Settings > Allowed MCP Clients > New > Is Enabled, and noted that the client setup guide labels the environment switch '(GA version)'."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-19"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 91
-  confirmed: 90
+  confirmed: 91
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "3e29c990591921fa8a8f382b8ebdd1b5"
+  contradicted: 0
+  attempts: 0
+  hash: "d93dd1e41ad98ae92680000d70622197"
 ---
 
 ## What it is
@@ -179,9 +183,9 @@ The server's tool list says `search_data` uses usage-based Copilot Credit billin
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether MCP clients can use the Dataverse MCP server (generally available endpoint) in an environment</strong><br><small>Environment</small><br><small class="controls__note">Default On. Clearing it stops all tools and agents that rely on the server. Power Platform administrator role.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Product › Features › Dataverse Model Context Protocol › Allow MCP clients to interact with Dataverse MCP server <a href="https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether MCP clients can use the Dataverse MCP server (generally available endpoint) in an environment</strong><br><small>Environment</small><br><small class="controls__note">Default On. Clearing it stops all tools and agents that rely on the server. Power Platform administrator role. The non-Microsoft client setup guide labels it 'Allow MCP clients to interact with Dataverse MCP server (GA version)'.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Product › Features › Dataverse Model Context Protocol › Allow MCP clients to interact with Dataverse MCP server <a href="https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which listed MCP clients, beyond Copilot Studio, may connect to the server</strong><br><small>Environment</small><br><small class="controls__note">The request body sets isenabled. Applies only to the /api/mcp entrypoint. The Copilot Studio client is enabled by default for all environments.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Product › Features › Dataverse Model Context Protocol › Advanced Settings › client › Is Enabled <a href="https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH [organization URI]/api/data/v9.2/allowedmcpclients(&lt;allowedmcpclientid&gt;)</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/allowedmcpclient" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which custom Microsoft Entra app may connect to the remote endpoint</strong><br><small>Environment</small><br><small class="controls__note">The request body sets applicationid and isenabled.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Product › Features › Dataverse Model Context Protocol › Advanced Settings › new client entry › Is Enabled <a href="https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-other-clients" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST [organization URI]/api/data/v9.2/allowedmcpclients</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/allowedmcpclient" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which custom Microsoft Entra app may connect to the remote endpoint</strong><br><small>Environment</small><br><small class="controls__note">The request body sets applicationid and isenabled.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Product › Features › Dataverse Model Context Protocol › Advanced Settings › Allowed MCP Clients › New › Is Enabled <a href="https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-other-clients" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST [organization URI]/api/data/v9.2/allowedmcpclients</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/allowedmcpclient" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether preview tools on the /api/mcp_preview endpoint are available in an environment</strong><br><small>Environment</small><br><small class="controls__note">Once on, all users and copilots in the environment gain the preview tools. Preview tools aren't covered by Microsoft support agreements.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Product › Features › Dataverse Model Context Protocol › Allow MCP clients to interact with Dataverse MCP server (Preview version) <a href="https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-preview-tools" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether the Microsoft Dataverse MCP Server connector is allowed across an environment group</strong><br><small>Environment group</small><br><small class="controls__note">Host api.powerplatform.com. The request body sets ruleSets (ConnectorManagement). Blocks the whole MCP server; individual tools cannot be selected. Publish rules to apply.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environment groups › group › Rules › Advanced connector policies › connector › Remove connector <a href="https://learn.microsoft.com/power-platform/admin/advanced-connector-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform API</strong><br><code>PATCH /governance/ruleBasedPolicies/&lt;policyId&gt;?api-version=2024-10-01</code> <a href="https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-advanced-connector-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the Microsoft Dataverse MCP Server connector is allowed in a single environment</strong><br><small>Environment</small><br><small class="controls__note">The policy uses the same connector allow and block controls as the group experience. Each environment has at most one effective advanced connector policy.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Data and privacy › Advanced connector policies › connector › Remove connector <a href="https://learn.microsoft.com/power-platform/admin/advanced-connector-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform API</strong><br><code>POST /governance/ruleBasedPolicies/&lt;policyId&gt;/environments/&lt;environmentId&gt;/assignments?api-version=2024-10-01</code> <a href="https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-advanced-connector-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -206,11 +210,3 @@ The server's tool list says `search_data` uses usage-based Copilot Credit billin
 - Which licensing exemptions, if any, apply to Dataverse MCP usage?
 - Does Dataverse auditing or Microsoft Purview record which MCP client made a change through the server?
 - Is there an API or CLI equivalent for the environment switch and the preview switch?
-
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].ui / admin-path: A custom client is added through the environment Features page's Dataverse Model Context Protocol > Advanced Settings > new client entry > Is Enabled. | Found: Select Advanced Settings to open the allowed clients list in this environment. In the Allowed MCP Clients list, select New. Set Is Enabled to Yes. | Fix: Replace the nonexistent 'new client entry' navigation label with the documented creation command: set controls[2].ui.path to 'Manage > Environments > environment > Settings > Product > Features > Dataverse Model Context Protocol > Advanced Settings > Allowed MCP Clients > New > Is Enabled'. Apply the same correction to its rendered table row. Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-other-clients#add-the-custom-app-to-the-allowed-clients-list. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-other-clients
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; What it is > How it works; What to check / admin-path: The environment switch is at Power Platform admin center > Manage > Environments > environment > Settings > Product > Features > Dataverse Model Context Protocol > Allow MCP clients to interact with Dataverse MCP server. | Found: Under Settings, select Product > Features. Scroll down to locate Dataverse Model Context Protocol and make sure Allow MCP clients to interact with Dataverse MCP server is turned on. | Fix: Keep the cited configuration-page path, but add to controls[0].note: "The non-Microsoft client setup guide labels this setting 'Allow MCP clients to interact with Dataverse MCP server (GA version)' (https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-other-clients#add-the-custom-app-to-the-allowed-clients-list)." Both Microsoft pages were read and use these different labels. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable
--->
