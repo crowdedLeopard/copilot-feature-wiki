@@ -4,7 +4,7 @@ slug: "outlook-keep-folders-expanded-when-you-restart-outlook"
 roadmapId: 579187
 topic: "modern-work"
 products: ["Outlook"]
-summary: "New Outlook for Windows and Outlook on the web will remember which folders and shared mailboxes a user expanded or collapsed. A display change only; no admin setting is documented, so tell users and helpdesk."
+summary: "New Outlook for Windows and Outlook on the web will remember which folders and shared mailboxes a user expanded or collapsed. The roadmap describes a display change; no admin setting is documented, so tell users and helpdesk."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -38,7 +38,7 @@ sources:
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy"
     kind: "learn"
 videos: []
-related: ["outlook-all-accounts-view-unified-inbox-brings-your-email-into-a-single-inbox-view","outlook-new-cloud-policy-controls","outlook-instantly-find-rules-quick-steps-and-more-by-name"]
+related: ["outlook-all-accounts-view-unified-inbox-brings-your-email-into-a-single-inbox-view","outlook-instantly-find-rules-quick-steps-and-more-by-name"]
 controls:
   - governs: "Whether Outlook remembers expanded and collapsed folders and shared mailboxes"
     scope: "tenant"
@@ -47,7 +47,7 @@ controls:
     note: "Microsoft Learn documents no admin setting or policy for this behaviour at the time of writing (November 2026)."
 confidence: "low"
 created: "2026-11-27"
-updated: "2026-11-27"
+updated: "2026-12-19"
 roadmapModified: "2026-11-11T00:56:01"
 changes:
   - date: "2026-11-27"
@@ -56,19 +56,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 28 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 33 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-19"
+    note: "Corrected three statements the check could not confirm: the summary now says the roadmap describes a display change, the Autonomy line says no action on mail is described, and the Users bullet no longer says everyone on those clients is in scope."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 31 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-19"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 33
+  claims: 31
   confirmed: 30
-  unconfirmed: 3
+  unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "218573b60cd4b34326222144eb0d5997"
+  attempts: 0
+  hash: "1eea19880405393185892051b3ab84c7"
 ---
 
 ## What's changing
@@ -94,7 +98,7 @@ Microsoft has not stated what happens on arrival. No source says that existing a
 - No change described: the roadmap item says nothing about sign-in, permissions or delegation.
 
 **Autonomy & actions**
-- No change: the feature takes no action on mail.
+- No action on mail is described in the roadmap item.
 
 **Change & support**
 - A folder or shared mailbox left collapsed stays collapsed after a restart, which users may read as a folder having disappeared. Brief the helpdesk to check whether the parent folder or mailbox is collapsed before troubleshooting further.
@@ -109,7 +113,7 @@ Microsoft publishes no meter or separate charge for this feature. The indirect c
 ## Scope
 
 - **Clients:** the roadmap item is tagged for new Outlook for Windows and lists the Desktop and Web platforms. It does not mention classic Outlook for Windows, Outlook for Mac or Outlook mobile.
-- **Users:** anyone using those clients; the change matters most to people with many folders or several shared mailboxes in the folder pane. The licensing page says accounts with a Microsoft 365 Frontline licence cannot be added to new Outlook and must use the web and mobile versions.
+- **Users:** the change matters most to people with many folders or several shared mailboxes in the folder pane. The licensing page says accounts with a Microsoft 365 Frontline licence cannot be added to new Outlook and must use the web and mobile versions.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists.
 - **Rollout:** General Availability, targeted for February CY2027.
 
@@ -153,10 +157,8 @@ cost: Low. Microsoft publishes no separate licence or meter for this feature; th
 impact: Medium. Users of new Outlook for Windows and Outlook on the web with deep folder trees or several shared mailboxes will notice the folder pane opening as they left it.
 -->
 
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] summary / behaviour: The feature is a display change only. | Found: Searched: Outlook remember expanded collapsed folders shared mailboxes restart default setting storage policy; "Keep folders expanded" Outlook default storage pricing admin. Read roadmap and Policy Management; neither states that display is the feature's exclusive effect. | Fix: Replace 'A display change only' with 'The roadmap describes a display change'.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action on mail. | Found: Searched: Outlook remember expanded collapsed folders shared mailboxes restart default setting storage policy; "Keep folders expanded" Outlook default storage pricing admin. Read roadmap and Policy Management; no passage states that the feature takes no action on mail. | Fix: Replace 'No change: the feature takes no action on mail.' with 'No action on mail is described in the roadmap item.'
-- [unsupported, blocker] Scope: Users / availability: Anyone using the listed clients is in scope for the change. | Found: Searched: "579187" Outlook user eligibility availability license; "Keep folders expanded" Outlook default storage pricing admin. Read roadmap and licensing-options; these identify platforms and product licences, not universal eligibility for this feature. | Fix: Remove 'anyone using those clients;' from the Users bullet. Retain the assessment that the change matters most to people with many folders or several shared mailboxes.
+- [unsupported, major] Why it matters / behaviour: People working from several shared mailboxes tend to collapse and expand the same branches many times a day. | Found: Searched: Outlook shared mailboxes frequently expand collapse folder branches service desk assistants. Read returned excerpts on shared mailboxes and folder navigation; individual workflow reports do not establish this general frequency claim. | Fix: Replace 'People who work from several shared mailboxes, such as service desks and assistants, tend to collapse and expand the same branches many times a day' with 'For people who repeatedly collapse and expand shared-mailbox branches, this could reduce repeated navigation'.
 -->

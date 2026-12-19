@@ -106,15 +106,17 @@ changes:
     note: "Corrected the risk assessment: the feature can audit snapshot events as well as exclude content, and removed the unsupported claim that each configuration half fails silently."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-28"
+  status: "verified-with-gaps"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -220,4 +222,10 @@ The **Set-DlpComplianceRule** cmdlet's **EndpointDlpRestrictions** parameter set
 risk: Medium. Where an organisation allows Recall and users opt in, snapshots can hold windows with labelled or SIT-matching content until a DLP rule set to Block and the Windows DLP provider policy are both in place.
 cost: Low. Endpoint DLP is included in Microsoft 365 E5 and the other plans the Purview service description lists; no meter is documented for the Recall restriction. The known cost is Purview and Intune admin time.
 impact: Low. Administrators configure it, and only opted-in Recall users on onboarded Copilot+ PCs would find sensitive windows left out of their snapshots.
+-->
+
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].note; Risk assessment: Security & identity; Scope: Devices; Governance guidance / availability: The Set Data Loss Prevention Provider CSP applies to Enterprise and Education client SKUs only. | Found: This setting applies to Enterprise and Education client SKUs only. | ✅ Device ❌ User | ❌ Pro ✅ Enterprise ✅ Education ✅ IoT Enterprise / IoT Enterprise LTSC | | Fix: Replace the edition-only statement with: 'The WindowsAI CSP prose says Enterprise and Education client SKUs only, while its applicability table also lists IoT Enterprise / IoT Enterprise LTSC.' Cite https://learn.microsoft.com/windows/client-management/mdm/policy-csp-windowsai#setdatalosspreventionprovider. | Source: https://learn.microsoft.com/windows/client-management/mdm/policy-csp-windowsai
 -->

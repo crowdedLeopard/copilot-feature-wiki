@@ -3,7 +3,7 @@
   "roadmapId": 511791,
   "title": "Microsoft Purview Endpoint DLP: protect unsaved content from printing, USB and network shares (Worldwide)",
   "status": "verified-with-gaps",
-  "date": "2026-11-28",
+  "date": "2026-12-19",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,13 +22,13 @@
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing accurately distinguishes the launched roadmap item from Learn's continuing statement that unsaved files cannot be inspected. The licensing, platform qualifications and documented rule command are supported; the admin path needs a minor expansion to reach an individual activity restriction.",
+  "summary": "The briefing accurately separates the launched roadmap change from Learn's continuing warning that unsaved data cannot be inspected. The documented licensing and rule command are supported; the admin path needs a minor expansion to show the scope selection and individual activity restriction.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing; Risk assessment; Governance guidance",
       "type": "record",
-      "claim": "The roadmap describes protecting or monitoring files with unsaved sensitive content against printing or movement to USB or a network share.",
+      "claim": "The roadmap describes monitoring or protecting files with unsaved sensitive content from printing.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Monitor or protect file with unsaved sensitive content from being printed or being moved to USB or network share.",
@@ -37,9 +37,31 @@
     },
     {
       "n": 2,
+      "where": "title; summary; What's changing; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap describes monitoring or protecting files with unsaved sensitive content from being moved to USB.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Monitor or protect file with unsaved sensitive content from being printed or being moved to USB or network share.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; summary; What's changing; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap describes monitoring or protecting files with unsaved sensitive content from being moved to a network share.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Monitor or protect file with unsaved sensitive content from being printed or being moved to USB or network share.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "front matter: status; summary; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap lists the item as Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -47,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 5,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -58,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 6,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap target date is April CY2026.",
+      "claim": "The roadmap target is April CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"April CY2026\"",
@@ -69,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "title; front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -80,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "Web is the only platform listed in the roadmap record.",
@@ -91,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 9,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -102,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 10,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap record was modified at 2026-05-04T23:00:45.",
@@ -113,21 +135,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "No Message Center post was supplied for this check.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The supplied record contains the roadmap description and fields; the supplied pre-check contains no Message Center post.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing",
+      "n": 11,
+      "where": "title; What's changing",
       "type": "behaviour",
-      "claim": "Endpoint DLP extends Purview DLP activity monitoring and protection to onboarded Windows and macOS devices.",
+      "claim": "Endpoint DLP is the endpoint activity monitoring and protection capability of Microsoft Purview Data Loss Prevention.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
       "quote": "Endpoint data loss prevention (Endpoint DLP) extends the activity monitoring and protection capabilities of DLP to Windows 10/11, macOS (the three latest released major versions) devices, and Windows certain server versions.",
@@ -135,21 +146,43 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; summary",
-      "type": "absence",
-      "claim": "Learn does not yet describe the roadmap's unsaved-content protection feature.",
+      "n": 12,
+      "where": "What's changing; Governance guidance",
+      "type": "availability",
+      "claim": "Endpoint DLP acts on onboarded Windows devices.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Endpoint DLP\" \"unsaved\"; Endpoint DLP protection unsaved content automatic new rules user notifications apps. Opened endpoint-dlp-learn-about and whats-new; the former still states the unsaved-file gap and neither describes this change.",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+      "quote": "Once devices are onboarded into the Microsoft Purview solutions, the information about what users are doing with sensitive items is made visible in activity explorer. You can then enforce protective actions on those items via DLP policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "n": 13,
+      "where": "What's changing; Governance guidance",
+      "type": "availability",
+      "claim": "Endpoint DLP acts on onboarded macOS devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+      "quote": "Endpoint data loss prevention (Endpoint DLP) extends the activity monitoring and protection capabilities of DLP to Windows 10/11, macOS (the three latest released major versions) devices, and Windows certain server versions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the roadmap's unsaved-content protection capability or its delivery to a device.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Endpoint DLP\" \"unsaved\"; \"unsaved\" \"DLP\" \"settings\". Opened endpoint-dlp-learn-about, dlp-configure-endpoint-settings and whats-new; results describe the unsaved-file gap, not the new capability or its delivery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Learn states that Endpoint DLP cannot scan or classify data never saved to a local file.",
+      "claim": "Learn still states that Endpoint DLP cannot scan or classify data never saved to a file on the local device.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
       "quote": "If data is never saved to a file on the local device, Endpoint DLP cannot scan or classify it.",
@@ -157,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Why it matters; Risk assessment",
+      "n": 16,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "Learn states that a Word document saved directly to USB without first being stored locally cannot be inspected or blocked.",
+      "claim": "Learn says a Word document saved directly to USB without first being stored locally cannot be inspected or blocked by Endpoint DLP.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
       "quote": "For example, if a user opens a document in Word and saves it directly to a USB device without first storing it locally, Endpoint DLP cannot inspect or block that action.",
@@ -168,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn says files are scanned each time they are created or modified.",
+      "claim": "Learn says files are scanned each time they are created.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
       "quote": "Creation or Modification: Every time a file is created or modified, it is fully scanned for sensitive information types (SITs) and labels.",
@@ -179,54 +212,87 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: defaultState; What's changing; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "Microsoft has not stated the default on arrival, including whether existing rules acquire unsaved-content protection automatically.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Endpoint DLP unsaved content protection 511791 default existing rules applications platforms setting Set-PolicyConfig; \"Endpoint DLP\" \"unsaved\". Read roadmap, endpoint-dlp-learn-about, endpoint settings and whats-new; none states this feature's default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented which applications the unsaved-content change covers.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Endpoint DLP protection unsaved content automatic new rules user notifications apps; \"Endpoint DLP\" \"unsaved\". Read endpoint-dlp-learn-about and whats-new; the Word example describes the gap, not applications supported by the change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not described what users see when unsaved-content protection acts.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Endpoint DLP protection unsaved content automatic new rules user notifications apps. Read returned excerpts and endpoint-dlp-learn-about, endpoint settings and whats-new; no passage describes notifications for this unsaved-content change.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 18,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "Learn does not yet document how or when this change reaches a device.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn says files are scanned each time they are modified.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Endpoint DLP unsaved content protection 511791 default existing rules applications platforms setting Set-PolicyConfig. Read endpoint-dlp-learn-about, endpoint settings and whats-new; no unsaved-content deployment mechanics or device rollout dates appear.",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+      "quote": "Creation or Modification: Every time a file is created or modified, it is fully scanned for sensitive information types (SITs) and labels.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; Governance controls",
-      "type": "behaviour",
-      "claim": "Existing Endpoint DLP rules can block, warn or audit printing of protected files.",
+      "where": "front matter: defaultState; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Microsoft has not stated what unsaved-content protection does on arrival, so its default state is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"unsaved\" \"DLP\" \"default\"; \"Endpoint DLP\" \"unsaved\". Read the roadmap description, endpoint-dlp-learn-about, dlp-configure-endpoint-settings and default-device-policy search excerpts; none states a default for unsaved-content protection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Why it matters; Risk assessment; controls[0].note; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether unsaved-content protection automatically extends existing device rule actions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Endpoint DLP\" \"unsaved\" blocked content user notifications existing policies platforms. Read endpoint-dlp-learn-about and related policy search excerpts; they discuss saved files and the unsaved-file gap, not automatic extension of existing rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published which applications the new unsaved-content protection covers.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"unsaved\" \"DLP\" \"apps\"; \"Endpoint DLP\" \"unsaved\". Read endpoint-dlp-learn-about, dlp-configure-endpoint-settings and search excerpts for application restrictions; none specifies applications for this new capability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described what users see when unsaved-content protection acts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Endpoint DLP\" \"unsaved\" blocked content user notifications existing policies platforms. Read endpoint-dlp-learn-about and notification search excerpts; notifications for saved files and other DLP locations do not describe unsaved-content protection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described what happens to unsaved content when its print or copy action is blocked.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Endpoint DLP\" \"unsaved\" blocked content user notifications existing policies platforms. Read endpoint-dlp-learn-about and policy/notification search excerpts; no passage states the disposition of unsaved content after a block.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Scope: Platforms; Open questions",
+      "type": "absence",
+      "claim": "The operating systems that receive unsaved-content protection are not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Endpoint DLP\" \"unsaved\" blocked content user notifications existing policies platforms; \"unsaved\" \"DLP\" \"apps\". Read endpoint-dlp-learn-about and platform search excerpts; general Endpoint DLP support does not specify this capability's platforms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Risk assessment; controls[0].governs; Governance guidance",
+      "type": "applicability",
+      "claim": "Endpoint DLP rules can block, warn or audit printing of protected files on endpoint devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
       "quote": "Print | When this activity is detected, you can block, warn, or audit the printing of protected files from an endpoint device.",
@@ -234,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; Governance guidance",
-      "type": "behaviour",
-      "claim": "Existing Endpoint DLP rules can block, warn or audit copying or moving protected files to USB removable media.",
+      "n": 26,
+      "where": "Why it matters; Risk assessment; controls[0].governs; Governance guidance",
+      "type": "applicability",
+      "claim": "Endpoint DLP rules can block, warn or audit copying or moving protected files to USB removable media.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
       "quote": "Copy to USB removable device | When this activity is detected, you can block, warn, or audit the copying or moving of protected files from an endpoint device to USB removable media.",
@@ -245,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; Governance guidance",
-      "type": "behaviour",
-      "claim": "Existing Endpoint DLP rules can block, warn or audit copying or moving protected files to a network share.",
+      "n": 27,
+      "where": "Why it matters; Risk assessment; controls[0].governs; Governance guidance",
+      "type": "applicability",
+      "claim": "Endpoint DLP rules can block, warn or audit copying or moving protected files to network shares.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
       "quote": "Copy to a network share | When this activity is detected, you can block, warn, or audit the copying or moving of protected files from an endpoint device to any network share",
@@ -256,87 +322,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Endpoint DLP is included in the licences listed in the Microsoft Purview service description.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Endpoint Data Loss Prevention (DLP) | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The Endpoint DLP inclusion table lists Microsoft 365 E5/A5/G5.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The Endpoint DLP inclusion table lists Microsoft Purview Suite/EDU/GOV/FLW.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The Endpoint DLP inclusion table lists Microsoft Defender + Purview Suite FLW.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The Endpoint DLP inclusion table lists Microsoft 365 E5/A5/F5/G5 Information Protection & Governance.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no licensing requirement specific to unsaved-content protection.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Endpoint DLP unsaved content licensing pricing meter. Read Purview service description's Endpoint DLP table, endpoint-dlp-learn-about and returned licensing excerpts; these give general Endpoint DLP entitlement, not a separate unsaved-content licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 28,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "The service description publishes no meter for Endpoint DLP activity restrictions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Endpoint DLP unsaved content licensing pricing meter; searched the fetched Purview service description for meter and Endpoint Data Loss Prevention. Read its Endpoint DLP section: Included; the metered forensic-evidence passage is a different service.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Scope: Users and devices; controls[0].note; Governance guidance",
+      "where": "controls[0].note; Scope: Users and devices; Governance guidance",
       "type": "applicability",
-      "claim": "An endpoint policy is enforced only when both user and device are in its scope.",
+      "claim": "Both the user and device must be in a DLP policy's scope for the policy to be enforced on an endpoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
       "quote": "For a DLP policy to be enforced on an endpoint, both the user and the device must be included in the policy scope.",
@@ -344,54 +333,54 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Scope: Platforms",
-      "type": "availability",
-      "claim": "Learn lists Print, USB copy and network-share copy as supported on Windows 10 and Windows 11 21H2/22H2 x64.",
+      "n": 29,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed Microsoft Purview portal path reaches Apply restrictions to specific activity in a device rule.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
-      "quote": "Windows 10 (21H2, 22H2), Windows 11 (21H2, 22H2), Windows Server 2019 and later versions for Endpoints (X64) ... | Supported | Supported | Supported | Auditable and restrictable |",
+      "source": "https://learn.microsoft.com/purview/dlp-create-policy-edlp-scan-fails",
+      "quote": "Select Full directory under Admin units. ... Scope the location to Devices only. ... Select Audit or restrict activities on devices. ... Select Apply restrictions to specific activity ... Select Copy to a removable USB device, and Block with override",
+      "severity": "minor",
+      "fix": "Replace controls[0].ui.path and its rendered copy with 'Data Loss Prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom policy > Admin units > Full directory > Devices > rule > Actions > Audit or restrict activities on devices > Apply restrictions to specific activity > Copy to a removable USB device > Block with override'. This is the USB activity restriction route at https://learn.microsoft.com/purview/dlp-create-policy-edlp-scan-fails; the existing path stops before selecting an activity and omits the scope selection and headings."
+    },
+    {
+      "n": 30,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-DlpComplianceRule -Identity \"<rule name>\" -EndpointDlpRestrictions @{\"Setting\"=\"RemovableMedia\"; \"Value\"=\"Block\"} identifies a rule and sets its USB restriction to Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+      "quote": "The EndpointDlpRestrictions parameter specifies the restricted endpoints for Endpoint DLP. ... @{\"Setting\"=\"RemovableMedia\"; \"Value\"=\"Block\";} ... The Identity parameter specifies the DLP rule that you want to modify.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Scope: Platforms",
-      "type": "availability",
-      "claim": "Learn lists Print, USB copy and network-share copy as supported on Windows 11 21H2/22H2 ARM64.",
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "Print is a documented EndpointDlpRestrictions setting.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
-      "quote": "Windows 11 (21H2, 22H2) for Endpoints (ARM64) ... | Supported | Supported | Supported | Auditable and restrictable |",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+      "quote": "Example values: ... @{\"Setting\"=\"Print\"; \"Value\"=\"Block\"}",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Scope: Platforms",
-      "type": "availability",
-      "claim": "Learn lists Print, USB copy and network-share copy as supported on the three latest released macOS versions.",
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "NetworkShare is a documented EndpointDlpRestrictions setting.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
-      "quote": "macOS three latest released versions ... | Supported | Supported | Supported | Auditable and restrictable |",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+      "quote": "@{\"Setting\"=\"NetworkShare\"; \"Value\"=\"Block\";}",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Scope: Platforms; Open questions; Governance guidance: After rollout",
-      "type": "absence",
-      "claim": "Platforms receiving unsaved-content protection, including whether macOS receives it, are not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Endpoint DLP unsaved content protection 511791 default existing rules applications platforms setting Set-PolicyConfig; \"Endpoint DLP\" \"unsaved\". Read roadmap (Web), endpoint-dlp-learn-about and whats-new; general activity support does not identify this change's platforms.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
       "where": "Scope: Roles; Governance controls",
       "type": "role",
-      "claim": "EndpointDlpRestrictions requires the Compliance Administrator or Compliance Data Administrator role in Microsoft Entra ID.",
+      "claim": "EndpointDlpRestrictions requires membership in the Compliance Administrator or Compliance Data Administrator roles in Microsoft Entra ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
       "quote": "Note: This parameter requires membership in the Compliance Administrator or Compliance Data Administrator roles in Microsoft Entra ID.",
@@ -399,65 +388,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The printed Microsoft Purview portal path reaches Apply restrictions to specific activity in a device policy rule.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-create-policy-edlp-scan-fails",
-      "quote": "Select the Custom from the Categories then Custom policy template from Regulations. ... Scope the location to Devices only. ... In Actions: ... Select Audit or restrict activities on devices. ... Select Apply restrictions to specific activity",
-      "severity": "minor",
-      "fix": "Expand controls[0].ui.path and its rendered copy to 'Data Loss Prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom policy > Admin units > Full directory > Devices > rule > Actions > Audit or restrict activities on devices > Apply restrictions to specific activity > Copy to a removable USB device > Block with override'. This is the USB restriction route given at https://learn.microsoft.com/purview/dlp-create-policy-edlp-scan-fails; the same page separately documents Copy to a network share > Block with override."
-    },
-    {
-      "n": 36,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-DlpComplianceRule -Identity \"<rule name>\" -EndpointDlpRestrictions @{\"Setting\"=\"RemovableMedia\"; \"Value\"=\"Block\"} modifies a rule to restrict removable-media activity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
-      "quote": "The EndpointDlpRestrictions parameter specifies the restricted endpoints for Endpoint DLP. ... Example values: ... @{\"Setting\"=\"RemovableMedia\"; \"Value\"=\"Block\";}",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[0].note; Governance controls",
-      "type": "command",
-      "claim": "EndpointDlpRestrictions settings include Print, RemovableMedia and NetworkShare, with Audit, Block, Ignore or Warn values.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
-      "quote": "The available values for <Value> are: Audit, Block, Ignore, or Warn. ... @{\"Setting\"=\"Print\"; \"Value\"=\"Block\"} ... @{\"Setting\"=\"RemovableMedia\"; \"Value\"=\"Block\";} ... @{\"Setting\"=\"NetworkShare\"; \"Value\"=\"Block\";}",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[1]; controls[1].note; Governance controls",
-      "type": "absence",
-      "claim": "No separate tenant or policy switch for unsaved-content protection is documented in the UI or automation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"unsaved\" \"DLP\" protection settings PowerShell; Endpoint DLP unsaved content protection 511791 default existing rules applications platforms setting Set-PolicyConfig. Searched fetched endpoint settings, Set-PolicyConfig and whats-new for unsaved; no matches.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[0].note; Risk assessment: Autonomy & actions; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Learn has not confirmed whether the existing activity rule actions govern unsaved content.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Endpoint DLP\" \"unsaved\"; Endpoint DLP protection unsaved content automatic new rules user notifications apps. Read endpoint-dlp-learn-about, dlp-create-policy-edlp-scan-fails and Set-DlpComplianceRule; the activity reach is protected files, with an explicit unsaved-file gap.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
+      "n": 34,
       "where": "Governance controls",
       "type": "command",
-      "claim": "Using Block or Warn in EndpointDlpRestrictions also requires NotifyUser.",
+      "claim": "Using Block or Warn with EndpointDlpRestrictions also requires NotifyUser.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
       "quote": "When you use the values Block or Warn in this parameter, also need to use the NotifyUser parameter.",
@@ -465,10 +399,21 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 35,
+      "where": "controls[1].ui; controls[1].api; controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft does not document a separate tenant or policy switch for unsaved-content protection in the UI or automation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"unsaved\" \"DLP\" \"settings\"; \"unsaved\" \"DLP\" \"Set-DlpComplianceRule\"; Endpoint DLP unsaved content protection default existing rules applications platforms setting Set-PolicyConfig. Opened Endpoint settings, Set-PolicyConfig and Set-DlpComplianceRule; no unsaved switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The cited policy walkthrough concerns files that fail scanning and marks that scenario as preview.",
+      "claim": "The cited policy walkthrough is for files that fail scanning, and that scenario is marked preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-create-policy-edlp-scan-fails",
       "quote": "Applying controls to supported files that fail scanning is currently in preview.",
@@ -476,13 +421,68 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment: Change & support; Open questions",
+      "n": 37,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Endpoint DLP is included in Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Information Protection & Governance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance ... Endpoint Data Loss Prevention (DLP) | Included",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft has not described what happens to unsaved content when its print or copy action is blocked.",
+      "claim": "Microsoft has not published licensing specific to unsaved-content protection.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Endpoint DLP protection unsaved content automatic new rules user notifications apps; \"Endpoint DLP\" \"unsaved\". Read endpoint-dlp-learn-about, endpoint settings, rule reference and whats-new; no passage states the disposition of blocked unsaved content.",
+      "quote": "Searched: Endpoint DLP unsaved content licensing pricing meter. Read the Endpoint DLP section of Microsoft Purview service description and endpoint-dlp-learn-about; results document Endpoint DLP inclusion, not licensing specific to unsaved content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The Microsoft Purview service description publishes no meter for Endpoint DLP activity restrictions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Endpoint DLP unsaved content licensing pricing meter. Opened Microsoft Purview service description and searched its Endpoint Data Loss Prevention and meter text; its Endpoint DLP section lists Included and publishes no activity-restriction meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "Learn lists Print, Copy to USB removable device and Copy to a network share as supported on Windows 10 and Windows 11, versions 21H2 and 22H2, on x64.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+      "quote": "Windows 10 (21H2, 22H2), Windows 11 (21H2, 22H2), Windows Server 2019 and later versions for Endpoints (X64) ... Copy to USB removable device ... Supported ... Copy to a network share ... Supported ... Print ... Supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "Learn lists Print, Copy to USB removable device and Copy to a network share as supported on Windows 11 versions 21H2 and 22H2 on ARM64.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+      "quote": "Windows 11 (21H2, 22H2) for Endpoints (ARM64) ... Copy to USB removable device ... Supported ... Copy to a network share ... Supported ... Print ... Supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "Learn lists Print, Copy to USB removable device and Copy to a network share as supported on the three latest released macOS versions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+      "quote": "macOS three latest released versions ... Copy to USB removable device ... Supported ... Copy to a network share ... Supported ... Print ... Supported",
       "severity": null,
       "fix": null
     },
@@ -490,7 +490,7 @@
       "n": 43,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap item describes no new identity, permission or sign-in behaviour.",
+      "claim": "The roadmap description names no new identity, permission or sign-in behaviour.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Monitor or protect file with unsaved sensitive content from being printed or being moved to USB or network share.",
@@ -499,7 +499,7 @@
     }
   ],
   "precheck": {
-    "at": "2026-11-28T14:11:48.621Z",
+    "at": "2026-12-19T19:42:39.233Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -589,6 +589,12 @@
       "date": "2026-11-28",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-28",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

@@ -78,15 +78,17 @@ changes:
     note: "Corrected: role groups act on recommendations only while the policy is active and not updating; removed claims that nothing changes automatically and that scope changes only through recommendations; completed the checkbox path; dropped Policy health checklist items."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -181,8 +183,8 @@ cost: Low. Communication Compliance is listed as included in Microsoft 365 E5/A5
 impact: Low. The Policy health view presents insights and recommendations to compliance administrators.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; rendered Governance controls table / admin-path: The printed Microsoft Purview portal route through Custom policy and Select users reaches the page holding the insights checkbox. | Found: Go to the Communication Compliance solution. Select Policies in the left navigation. Select Create policy, then select Custom policy. On the Name and describe your policy page | Fix: Append the checkbox to controls[0].ui.path and the rendered route: 'Communication Compliance > Policies > Create policy > Custom policy > Name and describe your policy > Choose users and reviewers > Choose users and groups > Select users > Show insights and recommendations for users who match this policy's conditions but weren't included in the policy'. Retain the existing note about the conditional Admin units (preview) page. The full route is documented at https://learn.microsoft.com/purview/communication-compliance-configure. | Source: https://learn.microsoft.com/purview/communication-compliance-configure
+- [supported, minor] controls[0].ui; Governance controls: row 1 / admin-path: The printed Microsoft Purview portal path through Custom policy, Choose users and reviewers and Select users reaches the page containing the insights checkbox. | Found: Select users: Start typing to find specific users or groups. The Show insights and recommendations for users who match this policy's conditions but weren't included in the policy checkbox appears when you select this option. | Fix: Replace controls[0].ui.path and the rendered row 1 route with 'Communication Compliance > Policies > Create policy > Custom policy > Name and describe your policy > Choose users and reviewers > Choose users and groups > Select users > Show insights and recommendations for users who match this policy's conditions but weren't included in the policy'. Retain the conditional Admin units (preview) note. Source: https://learn.microsoft.com/purview/communication-compliance-configure. | Source: https://learn.microsoft.com/purview/communication-compliance-configure
 -->

@@ -128,15 +128,17 @@ changes:
     note: "Corrected: adding audit search results to scope, not each search, uses metered storage and compute; added the PowerShell call for audit role group membership; removed an unsupported claim that incomplete searches show no error."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 94
+  claims: 104
+  confirmed: 104
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -244,8 +246,8 @@ cost: Variable. Items added to scope are billed on the Data Security Investigati
 impact: Low. Audit search is used by investigators and administrators with the required Data Security Investigations and audit permissions.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; rendered controls table / admin-path: DSI administrator membership is assigned at Settings > Roles and groups > Role groups > Data Security Investigations Admins > Edit > Choose users. | Found: Select **Settings** ... select **Roles and groups**, then select **Role groups** ... Select the *Data Security Investigations Admins* role group, then select **Edit**. ... Select **Choose users** | Fix: Keep the cited path and add to the row note: 'The DSI permissions article uses Roles and groups; the general portal permissions article uses Settings > Roles and scopes > Role groups.' The differing article is https://learn.microsoft.com/purview/purview-permissions, already cited. | Source: https://learn.microsoft.com/purview/data-security-investigations-permissions
+- [supported, minor] controls[0].ui; rendered controls table; controls[0].note / admin-path: DSI administrator membership is assigned at Settings > Roles and groups > Role groups > Data Security Investigations Admins > Edit > Choose users. | Found: Select **Settings** ... select **Roles and groups**, then select **Role groups** ... Select the *Data Security Investigations Admins* role group, then select **Edit**. ... Select **Choose users** | Fix: Keep the path. Add to controls[0].note: 'The DSI permissions article uses Roles and groups; the general portal permissions article uses Settings > Roles and scopes > Role groups.' The differing article is https://learn.microsoft.com/purview/purview-permissions, already cited. | Source: https://learn.microsoft.com/purview/data-security-investigations-permissions
 -->

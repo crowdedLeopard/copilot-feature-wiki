@@ -3,7 +3,7 @@
   "roadmapId": 558546,
   "title": "Microsoft Purview Data Security Investigations: Admin and Contributor roles added to existing Purview role groups",
   "status": "verified-with-gaps",
-  "date": "2026-11-28",
+  "date": "2026-12-19",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -20,13 +20,24 @@
     "contradicted": 0,
     "blocker": 0,
     "major": 1,
-    "minor": 2
+    "minor": 1
   },
-  "summary": "The briefing's role assignments, automatic access, membership controls and consumption billing are supported by Microsoft documentation and the roadmap. Microsoft gives differing navigation and permission guidance for the dedicated administrator group, which should be noted. The statement that the change adds no automated action goes beyond the published description.",
+  "summary": "The role additions, automatic access, billing model and membership controls are supported by the roadmap and Microsoft Learn. Microsoft does not explicitly establish that this role change adds no automated action. The dedicated administrator control should also note its documented role-group prerequisite and the differing navigation labels used by the two permissions pages.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; title; summary; Scope; rationale: risk",
+      "where": "title; front matter: products; What's changing",
+      "type": "record",
+      "claim": "This is a Microsoft Purview Data Security Investigations role-based access simplification.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Purview: Data Security Investigations – role-based access simplification",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Scope; rationale: risk",
       "type": "record",
       "claim": "The roadmap says the Data Security Investigation Admin role was added to Compliance Administrator.",
       "status": "supported",
@@ -36,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "What's changing; summary; Scope",
+      "n": 3,
+      "where": "summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap says the Contributor role was added to Organization Management and mentions no Admin addition there.",
+      "claim": "The roadmap says the Contributor role was added to Organization Management.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We added the Data Security Investigation Contributor role to the: Organization Management role group; Data Security Management role group; Insider Risk management role group.",
@@ -47,8 +58,8 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "What's changing; summary; Scope",
+      "n": 4,
+      "where": "summary; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap says the Contributor role was added to Data Security Management.",
       "status": "supported",
@@ -58,8 +69,8 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "What's changing; summary; Scope",
+      "n": 5,
+      "where": "summary; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap says the Contributor role was added to Insider Risk Management.",
       "status": "supported",
@@ -69,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "What's changing",
       "type": "record",
-      "claim": "Microsoft attributes the role simplification to customer feedback.",
+      "claim": "Microsoft gives customer feedback as a reason for simplifying these roles.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We are simplifying Data Security Investigations (DSI) roles following customer feedback",
@@ -80,21 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Microsoft also attributes the simplification to continued integration with Data Security Posture Management.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "the continued integration with Data Security Posture Management (DSPM), Insider Risk Management (IRM), and Defender XDR.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 7,
       "where": "What's changing",
       "type": "record",
-      "claim": "Microsoft also attributes the simplification to continued integration with Insider Risk Management.",
+      "claim": "Microsoft also attributes the change to continued integration with Data Security Posture Management.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "the continued integration with Data Security Posture Management (DSPM), Insider Risk Management (IRM), and Defender XDR.",
@@ -105,7 +105,7 @@
       "n": 8,
       "where": "What's changing",
       "type": "record",
-      "claim": "Microsoft also attributes the simplification to continued integration with Defender XDR.",
+      "claim": "Microsoft also attributes the change to continued integration with Insider Risk Management.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "the continued integration with Data Security Posture Management (DSPM), Insider Risk Management (IRM), and Defender XDR.",
@@ -114,9 +114,20 @@
     },
     {
       "n": 9,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Microsoft also attributes the change to continued integration with Defender XDR.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "the continued integration with Data Security Posture Management (DSPM), Insider Risk Management (IRM), and Defender XDR.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "front matter: status; What's changing; Why it matters",
       "type": "record",
-      "claim": "The role change is Launched and has already arrived.",
+      "claim": "The roadmap item is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -124,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -135,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is April CY2026.",
@@ -146,29 +157,7 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 13,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap gives no preview date.",
@@ -179,65 +168,43 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; summary; Why it matters; Risk assessment; Scope; rationale: risk",
-      "type": "role",
-      "claim": "Compliance Administrator members have full DSI administrative access through the Admin role.",
+      "n": 14,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "| Compliance Administrator | Data Security Investigation Admin | Full administrative access |",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing; Risk assessment; Scope; Cost and licensing",
-      "type": "role",
-      "claim": "Learn lists the Admin role in Organization Management, unlike the roadmap's narrower description.",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-05-04T23:00:45.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "| Organization Management | Data Security Investigation Admin, Data Security Investigation Contributor | Administrative and contributor access |",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-05-04T23:00:45\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing; summary; Scope",
-      "type": "role",
-      "claim": "Learn lists the Contributor role in Organization Management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "| Organization Management | Data Security Investigation Admin, Data Security Investigation Contributor | Administrative and contributor access |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; summary; Scope",
-      "type": "role",
-      "claim": "Learn lists Contributor access for Data Security Management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "| Data Security Management | Data Security Investigation Contributor | Contributor access |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing; summary; Scope",
-      "type": "role",
-      "claim": "Learn lists Contributor access for Insider Risk Management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "| Insider Risk Management | Data Security Investigation Contributor | Contributor access |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
       "where": "front matter: defaultState; What's changing; Why it matters; rationale: risk",
       "type": "default",
-      "claim": "The change is on: existing group members automatically gain DSI access without a new DSI-specific assignment.",
+      "claim": "The role change is on: members of the four listed groups automatically gain DSI access without explicit DSI-specific assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
       "quote": "the following Microsoft Purview role groups automatically include Data Security Investigations roles. Members of these role groups have Data Security Investigations access without needing explicit assignment to a Data Security Investigations-specific role group.",
@@ -245,8 +212,30 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; summary; Why it matters; Risk assessment",
+      "n": 18,
+      "where": "What's changing; Why it matters; Risk assessment; Scope",
+      "type": "role",
+      "claim": "Learn lists Compliance Administrator with the Admin role and full administrative access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
+      "quote": "| Compliance Administrator | Data Security Investigation Admin | Full administrative access |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment; Scope; Open questions",
+      "type": "role",
+      "claim": "Learn lists both Admin and Contributor for Organization Management, whereas the roadmap names only the Contributor addition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
+      "quote": "| Organization Management | Data Security Investigation Admin, Data Security Investigation Contributor | Administrative and contributor access |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "summary; What's changing; Why it matters; Risk assessment",
       "type": "role",
       "claim": "Contributor-role holders can create investigations.",
       "status": "supported",
@@ -256,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 21,
       "where": "What's changing",
       "type": "role",
-      "claim": "The DSI permissions page says Contributors can manage investigations they own or belong to.",
+      "claim": "The DSI permissions page says Contributors can manage investigations they own or are members of.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
       "quote": "Members with the Data Security Investigation Contributor role can create and manage investigations they own or are members of.",
@@ -267,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Risk assessment",
+      "n": 22,
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "role",
-      "claim": "The roles reference describes Contributors as able to list or get investigations they own or belong to.",
+      "claim": "The roles reference describes Contributor as able to create investigations and list or get investigations they own or belong to.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
       "quote": "| Data Security Investigation Contributor | Create investigations and list or get the investigations that they own or are members of.",
@@ -278,8 +267,8 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Risk assessment",
+      "n": 23,
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "role",
       "claim": "The Contributor role does not include access to data storage.",
       "status": "supported",
@@ -289,8 +278,8 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Risk assessment",
+      "n": 24,
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "role",
       "claim": "The Contributor role does not include AI job execution.",
       "status": "supported",
@@ -300,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 25,
       "where": "What's changing",
       "type": "role",
       "claim": "The Contributor role does not include access to the Pay-as-you-go usage dashboard.",
@@ -311,13 +300,24 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 26,
       "where": "What's changing; Why it matters; Risk assessment; Scope",
       "type": "role",
-      "claim": "The roles reference also lists Contributor in Security Administrator, which is not named in the roadmap.",
+      "claim": "The Purview roles reference also assigns Contributor to Security Administrator, which the roadmap does not mention.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "| Data Security Investigation Contributor | Create investigations and list or get the investigations that they own or are members of. | Data Security Management  Insider Risk Management  Insider Risk Management Investigators  Organization Management  Security Administrator  Security Operator |",
+      "quote": "Data Security Investigation Contributor | Create investigations and list or get the investigations that they own or are members of. | Data Security Management  Insider Risk Management  Insider Risk Management Investigators  Organization Management  Security Administrator  Security Operator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Scope; Open questions",
+      "type": "role",
+      "claim": "The Purview roles reference also assigns Contributor to Security Operator, which the roadmap does not mention.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
+      "quote": "Data Security Investigation Contributor | Create investigations and list or get the investigations that they own or are members of. | Data Security Management  Insider Risk Management  Insider Risk Management Investigators  Organization Management  Security Administrator  Security Operator",
       "severity": null,
       "fix": null
     },
@@ -325,37 +325,15 @@
       "n": 28,
       "where": "What's changing; Scope",
       "type": "role",
-      "claim": "The roles reference also lists Contributor in Security Operator, which is not named in the roadmap.",
+      "claim": "The Purview roles reference also assigns Contributor to Insider Risk Management Investigators, which the roadmap does not mention.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "| Security Operator | Members can manage security alerts, and also view reports and settings of security features. | Compliance Search  Data Security Investigation Contributor",
+      "quote": "Data Security Investigation Contributor | Create investigations and list or get the investigations that they own or are members of. | Data Security Management  Insider Risk Management  Insider Risk Management Investigators  Organization Management  Security Administrator  Security Operator",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "What's changing; Scope",
-      "type": "role",
-      "claim": "The roles reference also lists Contributor in Insider Risk Management Investigators, not named in the roadmap.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "| Data Security Investigation Contributor | Create investigations and list or get the investigations that they own or are members of. | Data Security Management  Insider Risk Management  Insider Risk Management Investigators  Organization Management  Security Administrator  Security Operator |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment",
-      "type": "role",
-      "claim": "The Admin role can create and manage investigations, processes and settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "| Data Security Investigation Admin | Used to create and manage investigations, processes, and settings in Data Security Investigation. | Compliance Administrator  Data Security Investigation Admins  Organization Management |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "DSI collects organisational content into investigations.",
@@ -366,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 30,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "DSI runs AI analysis on data included in investigations.",
+      "claim": "DSI runs AI analysis over data included in investigations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations",
       "quote": "Data Security Investigations uses generative AI to conduct deep content analysis and uncover key security and sensitive data risks for data included in investigations.",
@@ -377,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Why it matters; Risk assessment",
+      "n": 31,
+      "where": "Why it matters; Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Security Administrator inherits Microsoft Entra Security Administrator membership, conferring its DSI Contributor access.",
+      "claim": "Security Administrator inherits the capabilities and membership of the Microsoft Entra Security Administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
       "quote": "the Security Administrator role from Microsoft Entra ID is assigned to this role group. Therefore, this role group inherits the capabilities and membership of the Security Administrator role from Microsoft Entra ID.",
@@ -388,8 +366,8 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Risk assessment; Governance controls",
+      "n": 32,
+      "where": "Risk assessment: Security & identity; Governance controls",
       "type": "role",
       "claim": "Microsoft directs administrators to manage Security Administrator membership centrally in the Microsoft Entra admin center.",
       "status": "supported",
@@ -399,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 33,
       "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Editing Security Administrator membership or roles in Purview affects security and compliance, not other services.",
+      "type": "behaviour",
+      "claim": "Editing Security Administrator membership or roles in the Purview portal affects only security and compliance areas, not other services.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
       "quote": "If you edit this role group in these portals (membership or roles), those changes apply only to the security and compliance areas and not to any other services.",
@@ -410,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment; Open questions",
+      "n": 34,
+      "where": "Risk assessment: Security & identity; Open questions",
       "type": "role",
-      "claim": "Learn says global admins are automatically added to Organization Management.",
+      "claim": "The roles reference says global admins are automatically added to Organization Management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
       "quote": "Global admins are automatically added as members of this role group, but you don't see them in the output of the Get-RoleGroupMember cmdlet in Security & Compliance PowerShell.",
@@ -421,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment; Open questions",
+      "n": 35,
+      "where": "Risk assessment: Security & identity; Open questions",
       "type": "role",
-      "claim": "The DSI page separately says global admins must be assigned a listed role group to create and access investigations.",
+      "claim": "The DSI permissions page says global admins must be assigned to a listed DSI role group to create and access investigations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
       "quote": "Global admins must be assigned to one of the listed role groups for Data Security Investigations to create and access investigations.",
@@ -432,10 +410,21 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment; Governance controls",
+      "n": 36,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "The Admin role is used to create and manage investigations, processes and settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
+      "quote": "| Data Security Investigation Admin | Used to create and manage investigations, processes, and settings in Data Security Investigation. | Compliance Administrator  Data Security Investigation Admins  Organization Management |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Change & support; Governance controls",
       "type": "behaviour",
-      "claim": "Role group permission changes can take up to 30 minutes to apply.",
+      "claim": "Role-group permission changes can take up to 30 minutes to apply.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
       "quote": "After you configure your role groups, it might take up to 30 minutes for the role group permissions to apply to assigned users across your organization.",
@@ -443,249 +432,95 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 38,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The role change adds no automated action.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Data Security Investigations role automatically simplification. Read DSI overview, permissions, billing and Get started search excerpts. They describe role additions and existing automated processing, but do not explicitly establish that this change adds no automated action.",
+      "quote": "Searched: Data Security Investigations roles change automated action role based access simplification; \"Data Security Investigations\" \"role-based access simplification\" automation. Read DSI overview, permissions and billing; none explicitly states this negative about the role change.",
       "severity": "major",
       "fix": "Replace 'No change: the roles grant access to existing DSI functions and add no automated action.' with 'The roadmap describes this change as adding DSI roles to existing Purview role groups.'"
     },
     {
-      "n": 40,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "DSI has consumption billing based on stored data and computing capacity for AI analysis.",
+      "n": 39,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Purview removal path is Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Remove members.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Billing in Data Security Investigations is based solely on the combination of the amount of stored data and the associated computing capacity needed for AI analysis.",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Go to Settings > Roles and scopes ... Select Role groups ... On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group ... Select Edit ... On Edit members of the role group ... Select Remove members",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].api; Governance guidance: At rollout; Governance controls",
+      "type": "command",
+      "claim": "Remove-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" removes the specified member from the specified role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/remove-rolegroupmember",
+      "quote": "Remove-RoleGroupMember [-Identity] <RoleGroupIdParameter> -Member <SecurityPrincipalIdParameter>; The Member parameter specifies who to remove from the role group. ... User ID or user principal name (UPN)",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "DSI billing is not based on a dedicated enterprise plan or licence.",
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The DSI page gives the Purview path Settings > Roles and groups > Role groups > Data Security Investigations Admins > Edit > Choose users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "It isn't based on a dedicated enterprise plan or license.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
+      "quote": "Select Settings ... select Roles and groups, then select Role groups ... Select the Data Security Investigations Admins role group, then select Edit. ... Select Choose users",
+      "severity": "minor",
+      "fix": "Keep the path. Add to controls[1].note: 'The DSI permissions page requires membership in Data Security Investigations Admins to follow these configuration steps. It calls this navigation Roles and groups; the general Purview permissions page calls it Roles and scopes.' Both pages are already cited."
     },
     {
       "n": 42,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has published no licence or charge specific to this role change.",
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds the specified user to the dedicated DSI administrator role group.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Data Security Investigations role-based access simplification licence price charge role change. Opened DSI billing, overview and permissions; read Get started search excerpts. These document storage and compute billing, not a licence or charge for adding these roles.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Add-RoleGroupMember [-Identity] <RoleGroupIdParameter> -Member <SecurityPrincipalIdParameter>; When you add a member to a role group, the member is given the effective permissions provided by the management roles assigned to the role group.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "Cost and licensing: Meters",
-      "type": "cost",
-      "claim": "The storage meter charges per gigabyte per month for stored investigation data.",
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Purview addition path is Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "You pay for storage on a gigabyte (GB) per month basis for stored data associated with all investigations in your organization.",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Go to Settings > Roles and scopes ... Select Role groups ... On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group ... Select Edit ... On Edit members of the role group, select Choose users or Choose groups.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "Cost and licensing: Meters; licensing.notes; rationale: cost",
-      "type": "cost",
-      "claim": "AI analysis uses Data Security Investigations Compute Units, billed for the units consumed.",
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds the specified user to a Purview role group.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Data Security Investigations Compute Units (compute unit) measure the computational capacity needed to run the AI analysis within Data Security Investigations. ... You pay only for the compute units you use.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "The Identity parameter specifies the role group to add a member to. ... The Member parameter specifies who you want to add to the role group. ... User ID or user principal name (UPN)",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "Cost and licensing: Meters; Scope",
-      "type": "licensing",
-      "claim": "Setting up DSI billing requires an Azure subscription in the same tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Before you can use Data Security Investigations in your organization, you must configure both billing models. ... An Azure subscription in the same tenant as Microsoft Purview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Cost and licensing: Meters",
-      "type": "cost",
-      "claim": "The storage meter bills through an Azure subscription linked during setup.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Storage meter billing requires a link to an Azure subscription for pay-as-you-go billing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Cost and licensing: Meters",
-      "type": "cost",
-      "claim": "Microsoft directs readers to the Azure Microsoft Purview pricing page for storage rates.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "For more data storage rates and pricing, see Data Security Investigations storage meter pricing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing: Spend controls",
-      "type": "applicability",
-      "claim": "Microsoft recommends Azure budgets and spending alerts for the DSI resource group and meter.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Create budgets for the Data Security Investigations resource group and meter level. ... Configure alerts when spending approaches defined thresholds",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Why it matters; Cost and licensing: Spend controls and Indirect cost",
-      "type": "role",
-      "claim": "Only Admin-role holders can open the Pay-as-you-go usage dashboard, including the newly entitled broad-group members.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Only users assigned the Data Security Investigations Admin role can access the Pay-as-you-go usage dashboard.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Cost and licensing: Spend controls",
-      "type": "cost",
-      "claim": "Azure budgets and alerts are not caps that stop consumption.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets",
-      "quote": "Notifications are triggered when the budget thresholds are exceeded. Resources aren't affected, and your consumption isn't stopped.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Cost and licensing: Spend controls",
-      "type": "behaviour",
-      "claim": "The usage dashboard tracks storage and compute use rather than setting a spending cap.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Use the Pay-as-you-go usage dashboard to quickly view and track data storage and compute unit usage for each investigation in your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Cost and licensing: Indirect cost",
-      "type": "cost",
-      "claim": "Deleting an investigation stops charges for its associated data storage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "When you delete an investigation, you stop paying for the associated data storage amount.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Cost and licensing: Indirect cost",
-      "type": "cost",
-      "claim": "Investigation storage charges are prorated by the number of days stored.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "The charges are prorated to the number of days the data was stored in the billing cycle.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[0].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "Purview removal path is Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Remove members.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Go to Settings > Roles and scopes ... Select Role groups. ... On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group ... Select Edit ... On Edit members of the role group ... Select Remove members",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[0].api; Governance controls table; Governance guidance",
-      "type": "command",
-      "claim": "Remove-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" removes a member from the selected role group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/remove-rolegroupmember",
-      "quote": "Use the Remove-RoleGroupMember cmdlet to remove a member of a management role group. ... The Identity parameter specifies the role group ... The Member parameter specifies who to remove ... User ID or user principal name (UPN)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The DSI page gives Settings > Roles and groups > Role groups > Data Security Investigations Admins > Edit > Choose users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "Select Settings ... select Roles and groups, then select Role groups ... Select the Data Security Investigations Admins role group, then select Edit. ... Select Choose users",
-      "severity": "minor",
-      "fix": "Keep the cited path, and add to controls[1].note: 'The DSI permissions page calls this navigation Roles and groups; the general Purview permissions page calls it Roles and scopes.' Both pages are already cited."
-    },
-    {
-      "n": 57,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to the dedicated administrator role group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... User ID or user principal name (UPN)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Purview addition path is Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Go to Settings > Roles and scopes ... Select Role groups. ... On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group ... Select Edit ... On Edit members of the role group, select Choose users or Choose groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds membership, without claiming to set expiry.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "Add-RoleGroupMember [-Identity] <RoleGroupIdParameter> -Member <SecurityPrincipalIdParameter> ... When you add a member to a role group, the member is given the effective permissions provided by the management roles assigned to the role group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
       "where": "controls[0].note; controls[2].note; Scope; Governance controls",
       "type": "role",
       "claim": "The general Purview portal membership procedures require an account assigned the Role management role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "Sign in to the Microsoft Purview portal by using credentials for an admin account assigned the Role management role.",
-      "severity": "minor",
-      "fix": "Add to controls[1].note: 'The DSI permissions page additionally says users following its role-group configuration steps must be assigned to Data Security Investigations Admins.' The source is https://learn.microsoft.com/purview/data-security-investigations-permissions, which says 'To continue with these configuration steps ... you must be assigned to the Data Security Investigations Admins role group.'"
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 61,
+      "n": 46,
       "where": "controls[1].note; Governance controls table",
       "type": "role",
       "claim": "Microsoft advises keeping at least one user in Data Security Investigations Admins.",
@@ -696,32 +531,208 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[2].note; Governance controls table; Governance guidance",
+      "n": 47,
+      "where": "controls[2].note; Governance guidance: At rollout; Governance controls table",
       "type": "admin-path",
-      "claim": "After adding users on Edit members of the role group, select those users and Edit expiration to set temporary access.",
+      "claim": "Optional membership expiry is set by selecting the added users on Edit members of the role group and selecting Edit expiration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "If the selected users or groups need temporary access, select the users or groups and select Edit expiration.",
+      "quote": "On Edit members of the role group, select Choose users or Choose groups. ... If the selected users or groups need temporary access, select the users or groups and select Edit expiration.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
+      "n": 48,
       "where": "controls[2].note; Governance controls table",
       "type": "absence",
       "claim": "The Add-RoleGroupMember syntax lists no expiration parameter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Add-RoleGroupMember Security Compliance PowerShell expiration parameter role membership expiry. Opened Add-RoleGroupMember and read its full syntax and parameters; search excerpts repeat the same syntax, which contains no expiration parameter.",
+      "quote": "Searched: Add-RoleGroupMember expiration parameter. Read the complete Add-RoleGroupMember reference: syntax lists Identity, Member, BypassSecurityGroupManagerCheck, Confirm, DomainController, WhatIf and CommonParameters, with no expiration parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "DSI uses a consumption billing model based on stored data and AI computing capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Billing in Data Security Investigations is based solely on the combination of the amount of stored data and the associated computing capacity needed for AI analysis.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "DSI billing is not based on a dedicated enterprise plan or license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "It isn't based on a dedicated enterprise plan or license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no license or charge specific to this role change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Data Security Investigations\" \"role\" \"price\" charge. Read DSI billing, overview, permissions and roles reference; they document storage and compute billing, not a separate role-change charge or license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Meters",
+      "type": "cost",
+      "claim": "DSI storage is billed pay-as-you-go per gigabyte per month for stored investigation data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "The storage meter for Data Security Investigations uses the pay-as-you-go billing model. You pay for storage on a gigabyte (GB) per month basis for stored data associated with all investigations in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing: Meters",
+      "type": "cost",
+      "claim": "AI analysis is billed for the Data Security Investigations Compute Units used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Data Security Investigations Compute Units (compute unit) measure the computational capacity needed to run the AI analysis within Data Security Investigations. ... You pay only for the compute units you use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing: Meters; Scope",
+      "type": "licensing",
+      "claim": "DSI billing setup requires an Azure subscription in the same tenant as Microsoft Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "To configure the storage meter and capacity for Data Security Investigations, you must have: An Azure subscription in the same tenant as Microsoft Purview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: Meters; Scope",
+      "type": "cost",
+      "claim": "Storage meter billing is linked to the Azure subscription during DSI setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Storage meter billing requires a link to an Azure subscription for pay-as-you-go billing. ... Azure subscription: The Azure subscription you want to assign to the storage meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing: Spend controls",
+      "type": "applicability",
+      "claim": "Microsoft recommends Azure budgets for the DSI resource group and meter, with spending-threshold alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Create budgets for the Data Security Investigations resource group and meter level. Configure alerts when spending approaches defined thresholds (for example, 50%, 75%, or 90%).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing: Spend controls",
+      "type": "behaviour",
+      "claim": "The DSI Pay-as-you-go usage dashboard tracks storage and compute unit usage per investigation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Use the Pay-as-you-go usage dashboard to quickly view and track data storage and compute unit usage for each investigation in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Why it matters; Cost and licensing: Spend controls; Indirect cost",
+      "type": "role",
+      "claim": "Only users assigned the DSI Admin role can access the usage dashboard, including the newly entitled Admin-role holders.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Only users assigned the Data Security Investigations Admin role can access the Pay-as-you-go usage dashboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing: Spend controls",
+      "type": "cost",
+      "claim": "Azure budgets and their threshold alerts do not cap or stop consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets",
+      "quote": "Notifications are triggered when the budget thresholds are exceeded. Resources aren't affected, and your consumption isn't stopped.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing: Spend controls",
+      "type": "behaviour",
+      "claim": "The billing page describes the usage dashboard as tracking, not a spending cap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Use the Pay-as-you-go usage dashboard to quickly view and track data storage and compute unit usage for each investigation in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Cost and licensing: Indirect cost",
+      "type": "cost",
+      "claim": "Deleting an investigation stops its associated storage charge, with charges prorated by the days stored.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "When you delete an investigation, you stop paying for the associated data storage amount. The charges are prorated to the number of days the data was stored in the billing cycle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Cost and licensing: Meters",
+      "type": "cost",
+      "claim": "The billing page directs readers to Azure Microsoft Purview pricing for DSI storage rates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "For more data storage rates and pricing, see Data Security Investigations storage meter pricing (https://azure.microsoft.com/pricing/details/purview/).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Get-RoleGroupMember -Identity <role group> retrieves the group's current members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-rolegroupmember",
+      "quote": "Use the Get-RoleGroupMember cmdlet to retrieve a list of members of a management role group. ... The Identity parameter specifies the role group for which member information should be retrieved.",
       "severity": null,
       "fix": null
     },
     {
       "n": 64,
       "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Removing membership also removes access to other features supplied solely by that role group.",
+      "type": "behaviour",
+      "claim": "These role groups also grant permissions for other Purview solutions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
+      "quote": "Organization Management ... Members can control permissions for accessing features in these portals, and also manage settings for device management, data loss prevention, reports, and preservation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Removing a member removes access to the role group's features when that group is their only means of access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/remove-rolegroupmember",
       "quote": "When you remove a member from a role group, that member can no longer manage the features made available by the role group if the role group is the only means by which the member is granted access to the feature.",
@@ -729,30 +740,19 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Why it matters; Governance controls",
-      "type": "applicability",
-      "claim": "The broad role groups carrying DSI roles also supply permissions for other Purview solutions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "A role group is a set of roles that enable users to do their jobs across compliance and governance solutions in the Microsoft Purview portal.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 66,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "Get-RoleGroupMember -Identity <role group> retrieves the selected group's current members.",
+      "where": "Scope: Prerequisite for any metered use",
+      "type": "licensing",
+      "claim": "Billing must be configured before using DSI.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-rolegroupmember",
-      "quote": "Use the Get-RoleGroupMember cmdlet to retrieve a list of members of a management role group. ... The Identity parameter specifies the role group for which member information should be retrieved.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Before you can use Data Security Investigations in your organization, you must configure both billing models. Storage meter billing requires a link to an Azure subscription for pay-as-you-go billing. Capacity billing requires dedicated compute unit configuration.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-28T09:36:08.769Z",
+    "at": "2026-12-19T19:42:52.164Z",
     "summary": {
       "links": 10,
       "unreachable": 0,
@@ -902,6 +902,12 @@
       "date": "2026-11-28",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-28",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

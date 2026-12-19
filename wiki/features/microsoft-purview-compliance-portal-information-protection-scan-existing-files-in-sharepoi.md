@@ -78,15 +78,17 @@ changes:
     note: "Corrected after verification: the after-rollout step now compares the Azure bill with the estimate and reviews units in Usage center; removed the Items for review step; extended both control paths to the setting."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-28"
+  date: "2026-12-19"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 83
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
   contradicted: 0
   attempts: 0

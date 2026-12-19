@@ -2,39 +2,33 @@
   "slug": "power-apps-access-updated-visuals-for-row-summaries-across-forms-and-views",
   "roadmapId": 576178,
   "title": "Power Apps: refreshed row summary layout and Microsoft-provided summaries on view pages",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-19",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-19",
-    "reasons": [
-      "2 blocking findings (claims 65, 66)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 85,
-    "confirmed": 83,
+    "claims": 79,
+    "confirmed": 79,
     "unconfirmed": 0,
-    "contradicted": 2,
-    "blocker": 2,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 3
   },
-  "summary": "Hold: the briefing incorrectly reports automation for the Row summaries and equivalent AI insight cards environment controls as undocumented. Microsoft documents an environment-settings update operation and the form-insights setting; the UI paths, licensing and roadmap facts are supported. The related-record link limitation also needs to acknowledge the differing wording in Microsoft's maker guide.",
+  "summary": "The briefing passes: its roadmap facts, control paths and environment-settings API calls are supported. The API should be labelled preview, and the statement about first-party summaries being limited to forms should acknowledge that Sales documentation already describes opportunity summaries in a grid.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationale: impact",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap describes a refreshed layout for row summaries.",
+      "claim": "The roadmap describes a refreshed row summary layout.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The row summaries experience has a refreshed layout that makes AI-generated insights more prominent and easier to consume.",
@@ -45,7 +39,7 @@
       "n": 2,
       "where": "What's changing",
       "type": "record",
-      "claim": "The refreshed layout includes clearer spacing.",
+      "claim": "The planned layout includes clearer spacing.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Improved visual hierarchy (including clearer spacing, background and border treatments, status indicators, and generation labels)",
@@ -56,7 +50,7 @@
       "n": 3,
       "where": "What's changing",
       "type": "record",
-      "claim": "The refreshed layout includes background treatments.",
+      "claim": "The planned layout includes background treatments.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "including clearer spacing, background and border treatments, status indicators, and generation labels",
@@ -67,7 +61,7 @@
       "n": 4,
       "where": "What's changing",
       "type": "record",
-      "claim": "The refreshed layout includes border treatments.",
+      "claim": "The planned layout includes border treatments.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "including clearer spacing, background and border treatments, status indicators, and generation labels",
@@ -78,7 +72,7 @@
       "n": 5,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "The refreshed layout includes status indicators.",
+      "claim": "The planned layout includes status indicators.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "including clearer spacing, background and border treatments, status indicators, and generation labels",
@@ -87,28 +81,17 @@
     },
     {
       "n": 6,
-      "where": "What's changing; Risk assessment; Governance guidance: Before rollout",
+      "where": "What's changing; Risk assessment; Governance guidance",
       "type": "record",
-      "claim": "The refreshed layout includes generation labels.",
+      "claim": "The planned layout includes generation labels that distinguish summaries from surrounding form sections.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "including clearer spacing, background and border treatments, status indicators, and generation labels",
+      "quote": "status indicators, and generation labels) helps summaries stand apart from surrounding form sections so users can quickly identify key information.",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The layout helps summaries stand apart from surrounding form sections.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "helps summaries stand apart from surrounding form sections so users can quickly identify key information.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "What's changing",
       "type": "record",
       "claim": "The visual treatment takes inspiration from AI-powered experiences in Microsoft 365 apps.",
@@ -119,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes a foundation for combining insights from multiple sources over time.",
+      "claim": "The roadmap describes a foundation for bringing insights from multiple sources into a unified summary over time.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "It also establishes a foundation for bringing insights from multiple sources into a unified summary experience over time.",
@@ -130,10 +113,21 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "title; summary; What's changing; Why it matters; rationale: risk",
+      "n": 9,
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap plans view-page access to Microsoft-provided Dynamics 365 summaries, including Customer Service and Sales.",
+      "claim": "Microsoft-provided Customer Service summaries are planned for model-driven app view pages.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft-provided summaries from Dynamics 365 applications, including Customer Service and Sales, are also available directly from model-driven app view pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft-provided Sales summaries are planned for model-driven app view pages.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft-provided summaries from Dynamics 365 applications, including Customer Service and Sales, are also available directly from model-driven app view pages.",
@@ -142,9 +136,9 @@
     },
     {
       "n": 11,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "where": "What's changing",
       "type": "record",
-      "claim": "Users can access those insights while browsing a grid without opening each record individually.",
+      "claim": "The planned view-page access lets users read insights in a grid without opening each record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can access relevant insights while browsing records in a grid without opening each record individually.",
@@ -153,9 +147,31 @@
     },
     {
       "n": 12,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The refresh is on for its intended users on arrival, with roadmap scope Users (always enabled).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Feature Scope\nUsers (always enabled)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; Why it matters",
+      "type": "record",
+      "claim": "No administrator action is required for the planned visual refresh to reach users who already have summaries.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The row summaries experience has a refreshed layout ... Feature Scope\nUsers (always enabled)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The roadmap status remains In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -163,32 +179,21 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 15,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap target is October CY2026.",
+      "claim": "The roadmap target is October CY2026, not a confirmed delivery date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"October CY2026\"",
+      "quote": "\"targetDate\": \"October CY2026\", \"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
+      "n": 16,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap lists General Availability as the release phase.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -196,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -207,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -218,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 19,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists GCC.",
@@ -229,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 20,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists GCC High.",
@@ -240,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 21,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap availability table lists release channel Weekly.",
+      "claim": "The availability table lists release channel Weekly.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Release Channel\nWeekly",
@@ -251,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 22,
       "where": "What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap availability table lists version 2610.2.",
+      "claim": "The availability table lists version 2610.2.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Version\n2610.2",
@@ -262,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 23,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap applies to Model-driven apps.",
+      "claim": "The availability table says the change applies to model-driven apps.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Applies to\nModel-driven apps",
@@ -273,24 +278,13 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; controls[3].note; rationale: impact",
-      "type": "default",
-      "claim": "The change is enabled on arrival for its intended users, with feature scope Users (always enabled) and no admin action to receive the refresh.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Feature Scope\nUsers (always enabled)",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 24,
       "where": "What's changing; Open questions",
       "type": "date",
-      "claim": "The October CY2026 target has passed while the record still says In development.",
+      "claim": "The October CY2026 target month has passed at the run date while the record remains In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\"; \"targetDate\": \"October CY2026\"",
+      "quote": "\"status\": \"In development\", \"targetDate\": \"October CY2026\"",
       "severity": null,
       "fix": null
     },
@@ -298,32 +292,32 @@
       "n": 25,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Row summaries are AI-generated overviews of record details in model-driven apps.",
+      "claim": "Learn's configuration page says first-party Case, Lead and Opportunity summaries are currently accessible only from main forms, not views.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/user/record-summaries",
-      "quote": "The Row summary feature in apps provides you with a concise, AI-generated overview of key details about a record.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary",
+      "quote": "These out-of-the-box summaries are currently only accessible from main forms (not views).",
+      "severity": "minor",
+      "fix": "Replace the sentence with: 'The Power Apps configuration page says these out-of-the-box summaries are currently only accessible from main forms, not views; Sales documentation separately describes opportunity summaries in grid views.' Cite https://learn.microsoft.com/dynamics365/sales/copilot-summarize-records, which says 'You can access the opportunity summary from the opportunity record page and the grid view.'"
     },
     {
       "n": 26,
-      "where": "What's changing; Governance guidance: At rollout",
+      "where": "What's changing; Governance guidance",
       "type": "behaviour",
-      "claim": "Custom row summaries appear in the Insights bar at the top of main forms.",
+      "claim": "Custom record summaries appear in the Insights bar at the top of main forms.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/record-summaries",
-      "quote": "Forms: When viewing a record in a main form, the summary appears in the insights bar at the top of the main form.",
+      "quote": "From the Insights bar at the top of main forms.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "What's changing; Governance guidance: At rollout",
+      "where": "What's changing; Governance guidance",
       "type": "behaviour",
-      "claim": "View pages offer an inline Summary action next to a record.",
+      "claim": "Users access a record summary on a view page through the inline Summary action in the grid.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/record-summaries",
-      "quote": "Views: When browsing records in a view, select the inline Summary action next to a record",
+      "quote": "From view pages by selecting the inline Summary action in the grid",
       "severity": null,
       "fix": null
     },
@@ -331,40 +325,29 @@
       "n": 28,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The inline Summary action opens a record summary in a modal popup.",
+      "claim": "The inline Summary action opens the record's summary in a modal popup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/record-summaries",
-      "quote": "select the inline Summary action next to a record to open the summary in a modal popup.",
+      "quote": "which opens the summary for a record in a modal popup.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Learn's maker guide says the Microsoft-provided Dynamics 365 summaries are currently accessible only from main forms, not views.",
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "The operational row summary pages do not yet describe the refreshed layout.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary",
-      "quote": "These out-of-the-box summaries are currently only accessible from main forms (not views).",
+      "source": null,
+      "quote": "Searched: \"row summaries\" \"refreshed\" \"layout\"; row summaries refreshed layout separate disable switch Power Apps 576178. Opened record-summaries, configure-form-row-summary, faq-record-summaries and the archived release plan; no operational description of the refresh.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "What's changing; Governance guidance: After rollout; Open questions",
-      "type": "absence",
-      "claim": "The row summary Learn pages do not describe the roadmap's refreshed visual layout.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Apps row summaries refreshed layout visuals disable setting status indicators generation labels; \"row summary\" \"refreshed\". Opened the row summary user, maker, FAQ and release-plan pages; none describes the refresh's visual treatments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
       "where": "What's changing",
       "type": "date",
-      "claim": "The cited release-plan page is archived as of October 2026.",
+      "claim": "The release plan linked from the roadmap is marked archived as of October 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/release-plan/2026wave1/power-apps/enhance-row-summaries-model-driven-apps",
       "quote": "As of October 2026, this content is archived and no longer maintained.",
@@ -372,30 +355,8 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "A Power Platform administrator enables the Row summaries environment setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/user/record-summaries",
-      "quote": "A Power Platform administrator must enable Row summaries for the environment in the Power Platform admin center",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[0].ui; Governance controls: first row",
-      "type": "admin-path",
-      "claim": "The environment control is at Power Platform admin center > Copilot > Settings > Power Apps > Summary > Row summaries > environment > Edit setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/user/record-summaries#admin-control",
-      "quote": "In the navigation pane, select Copilot, and then select Settings. Under Power Apps, locate Row summaries in the Summary section. Select the environment, and then select Edit setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[0].note; Why it matters; Scope: Users; Governance controls; rationale: risk",
+      "n": 31,
+      "where": "Why it matters; Scope; controls[0].note; Governance controls; rationale: risk",
       "type": "applicability",
       "claim": "The Row summaries environment setting controls summaries on both model-driven app main forms and view pages.",
       "status": "supported",
@@ -405,43 +366,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Governance controls; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "The Copilot settings location is the primary, preferred environment control for row summaries.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/user/record-summaries",
-      "quote": "Use the Copilot settings experience in the Power Platform admin center as the primary environment-level control for row summaries",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[1].note; Why it matters; Governance controls",
-      "type": "applicability",
-      "claim": "AI insight cards and Row summaries control the same capability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/settings-features",
-      "quote": "The AI insight cards setting on this page and Row summaries in Copilot > Settings > Power Apps > Summary control the same capability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[1].note; Governance guidance: After rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "The AI insight cards location remains available but will be removed in a future release.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/settings-features",
-      "quote": "The AI insight cards setting remains available on this page for now but will be removed in a future release.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
+      "n": 32,
       "where": "Why it matters; Governance guidance: Before rollout",
       "type": "default",
-      "claim": "The FAQ says AI insight cards is on by default.",
+      "claim": "The FAQ says the AI insight cards environment setting is on by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/common/faq-record-summaries",
       "quote": "The AI insight cards environment setting that enables row summaries is on by default.",
@@ -449,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Why it matters; Scope: Users; Governance guidance: Before rollout",
+      "n": 33,
+      "where": "Why it matters; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "Makers must configure and turn on a summary prompt for a table for its custom summaries to appear.",
+      "claim": "Makers configure and turn on summary prompts per table before custom summaries appear.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/common/faq-record-summaries",
       "quote": "Makers still need to configure and turn on summary prompts on individual tables so that row summaries appear on the corresponding forms and views.",
@@ -460,140 +388,52 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[1].ui; Governance controls: second row",
-      "type": "admin-path",
-      "claim": "The legacy control is at Power Platform admin center > Manage > Environments > environment > Settings > Product > Features > AI insight cards > Display AI-generated row summaries on records in model-driven apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/settings-features",
-      "quote": "select Manage. ... select Environments. ... select an environment. ... select Settings. ... Expand Product, and then select Features. ... AI insight cards ... Display AI-generated row summaries on records in model-driven apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[1].note; Scope: Roles; Governance controls: second row",
-      "type": "role",
-      "claim": "Updating the legacy environment feature setting requires the System Administrator security role or equivalent permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/settings-features",
-      "quote": "Ensure you have the System Administrator security role or equivalent permissions to update the settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[2].ui; Governance controls: third row; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The table-level maker toggle is at Power Apps > Tables > table > Customizations > Row summary > Show row summary.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary",
-      "quote": "In Power Apps, select Tables on the left navigation pane, and open the table with the configured row summary. Under Customizations, select Row summary. ... use the Show row summary toggle",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Data exposure; Scope: Roles; Governance guidance",
+      "n": 34,
+      "where": "Risk assessment: Data exposure; Governance guidance",
       "type": "behaviour",
-      "claim": "Makers choose the columns included in a custom summary through the Prompt box in Power Apps.",
+      "claim": "Makers choose the columns included in a custom summary in the Prompt box.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary",
-      "quote": "In the Prompt box, add the columns that you want included in the summary by selecting Add or by typing */*.",
+      "quote": "In the Prompt box, add the columns that you want included in the summary by selecting Add or by typing /.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[2].governs; controls[2].note; Governance guidance: At rollout; Governance controls",
-      "type": "applicability",
-      "claim": "Turning off Show row summary hides the table's configured custom summary on all main forms and view pages.",
+      "n": 35,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no change to identity or roles.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary",
-      "quote": "Turning off Show row summary hides the configured summary from all main forms and view pages for the table.",
+      "source": "roadmap record",
+      "quote": "The row summaries experience has a refreshed layout ... Microsoft-provided summaries from Dynamics 365 applications, including Customer Service and Sales, are also available directly from model-driven app view pages.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[2].note; Governance controls",
-      "type": "applicability",
-      "claim": "The maker toggle affects only custom summaries configured in this experience and does not hide Microsoft-provided summaries.",
+      "n": 36,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no new data source for this change.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary",
-      "quote": "The Show row summary toggle affects only custom row summaries configured from this row summary experience. It doesn't hide summaries provided by Microsoft or summaries configured through another application or experience",
+      "source": "roadmap record",
+      "quote": "It also establishes a foundation for bringing insights from multiple sources into a unified summary experience over time.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Scope: Out of scope for custom summaries",
-      "type": "availability",
-      "claim": "The custom row summary feature is not available for the Case table.",
+      "n": 37,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes no new action performed by the refreshed layout.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary",
-      "quote": "Some Dynamics 365 apps tables, such as Case, Lead, and Opportunity, provide their own summaries ... To avoid conflicts, the row summary feature isn't available for these tables.",
+      "source": "roadmap record",
+      "quote": "Users can access relevant insights while browsing records in a grid without opening each record individually.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Scope: Out of scope for custom summaries",
-      "type": "availability",
-      "claim": "The custom row summary feature is not available for the Lead table.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary",
-      "quote": "Some Dynamics 365 apps tables, such as Case, Lead, and Opportunity, provide their own summaries ... To avoid conflicts, the row summary feature isn't available for these tables.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Scope: Out of scope for custom summaries",
-      "type": "availability",
-      "claim": "The custom row summary feature is not available for the Opportunity table.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary",
-      "quote": "Some Dynamics 365 apps tables, such as Case, Lead, and Opportunity, provide their own summaries ... To avoid conflicts, the row summary feature isn't available for these tables.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Scope; Governance controls",
-      "type": "behaviour",
-      "claim": "Case summaries are provided through Dynamics 365 Customer Service.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary",
-      "quote": "Case: Customer Service summary",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Scope; Governance controls",
-      "type": "behaviour",
-      "claim": "Lead summaries are provided through Dynamics 365 Sales.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary",
-      "quote": "Lead and opportunity: Sales summary features.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Scope; Governance controls",
-      "type": "behaviour",
-      "claim": "Opportunity summaries are provided through Dynamics 365 Sales.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary",
-      "quote": "Lead and opportunity: Sales summary features.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance; rationale: cost",
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance",
       "type": "licensing",
       "claim": "Users of Power Apps model-driven apps need a Power Apps premium licence for row summaries.",
       "status": "supported",
@@ -603,8 +443,8 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance; rationale: cost",
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance",
       "type": "licensing",
       "claim": "Users of Dynamics 365 model-driven apps need a Dynamics 365 enterprise or premium licence for row summaries.",
       "status": "supported",
@@ -614,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "front matter: licensing.notes; Risk assessment: Security & identity; Cost and licensing; Governance guidance",
+      "n": 40,
+      "where": "front matter: licensing.notes; Risk assessment; Cost and licensing; Governance guidance",
       "type": "licensing",
-      "claim": "The row summary feature is hidden from users without the required licence.",
+      "claim": "The feature is hidden from users without the required licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/record-summaries",
       "quote": "If the user doesn't have the license, the feature is hidden.",
@@ -625,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 41,
       "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "Licence enforcement rolls out gradually following general availability.",
+      "claim": "Microsoft says licence enforcement rolls out gradually after general availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/record-summaries",
       "quote": "This license enforcement gradually rolls out following the feature's general availability.",
@@ -636,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 42,
       "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Usage might be subject to service limits or throttling.",
+      "type": "licensing",
+      "claim": "Row summary usage might be subject to service limits or throttling.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/record-summaries",
       "quote": "Usage might be subject to service limits or throttling. Microsoft reserves the right to update the limits.",
@@ -647,7 +487,7 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 43,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "behaviour",
       "claim": "Row summaries rely on AI Builder to execute summary prompts.",
@@ -658,18 +498,18 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 44,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
       "claim": "AI Builder features in Power Apps consume AI Builder credits or Copilot Credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/ai-builder/administer-licensing",
-      "quote": "In Power Apps and Power Automate, AI Builder features consume either AI Builder credits ... or Copilot Credits",
+      "quote": "In Power Apps and Power Automate, AI Builder features consume either AI Builder credits (Licensing and AI Builder credits), or Copilot Credits (Licensing and Copilot Credits).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
+      "n": 45,
       "where": "Cost and licensing",
       "type": "cost",
       "claim": "Running AI Builder prompts in apps consumes these credits.",
@@ -680,21 +520,10 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 46,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The licensing model is mixed: named user licences and AI Builder or Copilot credit consumption.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/user/record-summaries",
-      "quote": "Power Apps model-driven app: The user must have a Power Apps premium license. ... Dynamics 365 model-driven app: The user must have a Dynamics 365 enterprise or premium license",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The variable cost rating reflects consumption of AI Builder credits or Copilot Credits.",
+      "claim": "The licensing model is mixed, combining the stated user licence with AI Builder credit consumption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/ai-builder/administer-licensing",
       "quote": "AI Builder is licensed on a capacity basis. ... Running them in agents, agent flows, apps, or flows consume these credits.",
@@ -702,95 +531,29 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 47,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions",
       "type": "absence",
       "claim": "No credit rate specific to row summaries is published on the row summary pages.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Apps row summaries AI Builder credit rate licensing refreshed layout charge; \"row summary\" \"credits\" rate. Opened Use row summaries, Configure a row summary, FAQ, and AI Builder Overview of licensing; generic prompt rates exist, but none names row summaries.",
+      "quote": "Searched: row summaries credit rate refreshed layout licensing Power Apps; \"row summaries\" \"credit\" \"rate\". Opened record-summaries, configure-form-row-summary, faq-record-summaries and AI Builder licensing; the latter publishes general prompt rates, not a row-summary-specific rate.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate licence for the refreshed row summary layout.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Apps row summaries AI Builder credit rate licensing refreshed layout charge; \"row summary\" \"refreshed\". Opened Use row summaries, Configure a row summary, FAQ, Enhance row summaries, and AI Builder Overview of licensing; no refresh-specific licence is named.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
+      "n": 48,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft publishes no separate charge for the refreshed layout.",
+      "claim": "No separate licence or charge for the refreshed layout is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Apps row summaries AI Builder credit rate licensing refreshed layout charge; \"row summary\" \"credits\" rate. Opened the user, maker, FAQ, release-plan and AI Builder licensing pages; none names a separate charge for the visual refresh.",
+      "quote": "Searched: row summaries credit rate refreshed layout licensing Power Apps; \"row summaries\" \"refreshed\" \"layout\". Opened record-summaries, configure-form-row-summary, faq-record-summaries, AI Builder licensing and the archived release plan; no separate refresh entitlement or charge.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[0].api; Governance controls: first row",
-      "type": "absence",
-      "claim": "Automation for the Row summaries environment setting is not yet documented.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings",
-      "quote": "Update fields on the environment management setting. PATCH https://api.powerplatform.com/environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01",
-      "severity": "blocker",
-      "fix": "Replace controls[0].api null with kind power-platform-api, call 'PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01', and docs https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings. Add to the row note: 'The Power Platform API (preview) updates the powerApps_EnableFormInsights boolean.' Cite https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/list-environment-management-settings for that property at API version 2024-10-01, and https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-data-grid#ai-row-summaries for the explicit identification of the shared AI insight cards setting as EnableFormInsights. The settings-features page confirms AI insight cards and Row summaries are the same capability."
-    },
-    {
-      "n": 66,
-      "where": "controls[1].api; Governance controls: second row",
-      "type": "absence",
-      "claim": "Automation for the equivalent AI insight cards environment setting is not yet documented.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings",
-      "quote": "Update fields on the environment management setting. PATCH https://api.powerplatform.com/environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01",
-      "severity": "blocker",
-      "fix": "Replace controls[1].api null with kind power-platform-api, call 'PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01', and docs https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings. Add to the row note: 'The Power Platform API (preview) updates the powerApps_EnableFormInsights boolean.' Cite https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/list-environment-management-settings for the property and https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-data-grid#ai-row-summaries for its connection to AI insight cards."
-    },
-    {
-      "n": 67,
-      "where": "controls[2].api; Governance controls: third row",
-      "type": "absence",
-      "claim": "An API operation that sets the table's Show row summary toggle is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: row summary Show row summary AI Skill Config Dataverse Web API table hide summary; \"AI Skill Config\" \"table/entity reference\"; \"AI Skill Config\" \"Web API\" \"row\". Read maker and AI Skill Config excerpts; no operation or deciding column for this toggle is given.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[3]; Why it matters; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not document a separate UI or API switch for the refreshed visual layout.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Apps row summaries refreshed layout visuals disable setting status indicators generation labels; \"row summary\" \"refreshed\". Read user, maker, FAQ, Copilot settings, feature settings and environment-settings API pages; none gives a layout-only switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Why it matters; Governance guidance: After rollout; Open questions",
-      "type": "absence",
-      "claim": "Learn does not explicitly say whether Row summaries governs the newly planned Microsoft-provided Customer Service and Sales summaries on view pages.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft provided row summaries view pages Row summaries environment setting Customer Service Sales control. Read Power Apps maker/user, Sales and Customer Service row summary pages; generic form/view controls are documented, but the specific first-party extension is not addressed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
+      "n": 49,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Users can copy summary text.",
@@ -801,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 50,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Users can rate summary usefulness with thumbs up.",
+      "claim": "Users can rate summary usefulness with thumbs up or thumbs down.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/record-summaries",
       "quote": "Feedback: Use the thumbs up or thumbs down icons to rate the summary's usefulness.",
@@ -812,21 +575,10 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 51,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Users can rate summary usefulness with thumbs down.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/user/record-summaries",
-      "quote": "Feedback: Use the thumbs up or thumbs down icons to rate the summary's usefulness.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Users can refresh summaries on forms.",
+      "claim": "Users can refresh a summary on forms.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/record-summaries",
       "quote": "Refresh (forms only): Select the Refresh button to regenerate the summary so it reflects the latest updates to the record.",
@@ -834,7 +586,7 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 52,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "The FAQ lists calculations as unsupported.",
@@ -845,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 53,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The FAQ says summaries cannot reference dates in relative terms.",
+      "claim": "The FAQ lists references to dates in relative terms as unsupported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/common/faq-record-summaries",
       "quote": "Row summaries can't currently reference dates in relative terms, such as \"yesterday\" or \"next week.\"",
@@ -856,21 +608,21 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 54,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The FAQ lists no links to related records as a row summary limitation.",
+      "claim": "Learn lists limitations on related-record links.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/common/faq-record-summaries",
-      "quote": "Row summaries can't include links to related records.",
-      "severity": "minor",
-      "fix": "Replace 'no links to related records' with 'related-record link limitations'. Add: 'The FAQ says row summaries cannot include related-record links, while the maker guide says those hyperlinks might not render as expected.' The differing passage is at https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary#known-limitations, already cited."
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary",
+      "quote": "Related-record links. Hyperlinks to related records might not render as expected in the summary.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 77,
+      "n": 55,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The FAQ advises treating a row summary as a starting point.",
+      "claim": "Microsoft's FAQ advises treating a summary as a starting point.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/common/faq-record-summaries",
       "quote": "Treat the row summary as a helpful starting point for understanding a record. Review the record's fields and related data directly before making important decisions based on that data.",
@@ -878,54 +630,208 @@
       "fix": null
     },
     {
-      "n": 78,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes presentation and view-page access changes, not a new data source.",
+      "n": 56,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "A Power Platform administrator enables Row summaries for the environment.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "The row summaries experience has a refreshed layout ... Microsoft-provided summaries from Dynamics 365 applications, including Customer Service and Sales, are also available directly from model-driven app view pages.",
+      "source": "https://learn.microsoft.com/power-apps/user/record-summaries",
+      "quote": "A Power Platform administrator must enable Row summaries for the environment in the Power Platform admin center",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "This roadmap record describes no change to identity or roles.",
+      "n": 57,
+      "where": "Scope: Roles; controls[1].note",
+      "type": "role",
+      "claim": "Updating the legacy environment feature settings requires the System Administrator security role or equivalent permissions.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "The row summaries experience has a refreshed layout ... Microsoft-provided summaries from Dynamics 365 applications ... are also available directly from model-driven app view pages.",
+      "source": "https://learn.microsoft.com/power-platform/admin/settings-features",
+      "quote": "Ensure you have the System Administrator security role or equivalent permissions to update the settings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 80,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap describes no new action associated with the visual refresh.",
+      "n": 58,
+      "where": "Scope: Out of scope",
+      "type": "availability",
+      "claim": "The custom row summary feature is unavailable for the Case table because it has Customer Service summaries.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Improved visual hierarchy ... helps summaries stand apart from surrounding form sections so users can quickly identify key information.",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary",
+      "quote": "Some Dynamics 365 apps tables, such as Case, Lead, and Opportunity, provide their own summaries via the Dynamics 365 Customer Service and Dynamics 365 Sales applications. To avoid conflicts, the row summary feature isn't available for these tables.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 81,
-      "where": "Risk assessment: Security & identity; Governance controls",
+      "n": 59,
+      "where": "Scope: Out of scope",
+      "type": "availability",
+      "claim": "The custom row summary feature is unavailable for the Lead table because it has Sales summaries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary",
+      "quote": "To avoid conflicts, the row summary feature isn't available for these tables. ... Lead and opportunity: Sales summary features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope: Out of scope",
+      "type": "availability",
+      "claim": "The custom row summary feature is unavailable for the Opportunity table because it has Sales summaries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary",
+      "quote": "To avoid conflicts, the row summary feature isn't available for these tables. ... Lead and opportunity: Sales summary features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Row summaries is reached in Power Platform admin center through Copilot > Settings > Power Apps > Summary > Row summaries > environment > Edit setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/user/record-summaries#admin-control",
+      "quote": "In the navigation pane, select Copilot, and then select Settings. ... Under Power Apps, locate Row summaries in the Summary section. ... Select the environment, and then select Edit setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01 updates environment management settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings",
+      "quote": "Update fields on the environment management setting. PATCH https://api.powerplatform.com/environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01",
+      "severity": "minor",
+      "fix": "Keep the call unchanged. Add 'Power Platform API (preview).' to controls[0].note and cite https://learn.microsoft.com/power-platform/admin/programmability-tutorial-environmentmanagement-settings, which labels this settings API preview. The pre-check's missing-call result is not confirmed: the reference prints the matching method, path and version."
+    },
+    {
+      "n": 63,
+      "where": "controls[0].note; controls[1].note",
+      "type": "command",
+      "claim": "The environment management setting exposes the powerApps_EnableFormInsights boolean for the shared AI insight cards capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/list-environment-management-settings",
+      "quote": "API Version: 2024-10-01 ... EnvironmentManagementSetting ... powerApps_EnableFormInsights | boolean",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The legacy control is at Manage > Environments > environment > Settings > Product > Features > AI insight cards > Display AI-generated row summaries on records in model-driven apps in Power Platform admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/settings-features",
+      "quote": "select Manage ... select Environments ... select an environment ... select Settings ... Expand Product, and then select Features. ... AI insight cards ... Display AI-generated row summaries on records in model-driven apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "The legacy shared setting uses PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings",
+      "quote": "Update fields on the environment management setting. PATCH https://api.powerplatform.com/environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01",
+      "severity": "minor",
+      "fix": "Keep the call unchanged. Add 'Power Platform API (preview).' to controls[1].note and cite https://learn.microsoft.com/power-platform/admin/programmability-tutorial-environmentmanagement-settings. The endpoint exists; the automatic pre-check's missing-call finding is not confirmed."
+    },
+    {
+      "n": 66,
+      "where": "controls[1].note; Why it matters; Governance controls",
       "type": "applicability",
-      "claim": "The Copilot settings page documents an allow-list option for specific users of model-driven app AI features.",
+      "claim": "AI insight cards and Row summaries are the same capability in two locations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/settings-features",
+      "quote": "The AI insight cards setting on this page and Row summaries in Copilot > Settings > Power Apps > Summary control the same capability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[1].note; Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft says the AI insight cards location will be removed in a future release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/user/record-summaries",
+      "quote": "Use the Copilot settings experience as the preferred location. The AI insight cards location will be removed in a future release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The maker toggle is at Tables > table > Customizations > Row summary > Show row summary in Power Apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary",
+      "quote": "In Power Apps, select Tables ... open the table ... Under Customizations, select Row summary. ... use the Show row summary toggle in the upper-right corner",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[2].note; Governance guidance: At rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Turning off Show row summary hides the table's configured custom summary on forms and view pages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary",
+      "quote": "Turning off Show row summary hides the configured summary from all main forms and view pages for the table.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "The maker toggle does not hide Microsoft-provided summaries, including Customer Service case and Sales lead and opportunity summaries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary",
+      "quote": "It doesn't hide summaries provided by Microsoft or summaries configured through another application or experience ... Case: Customer Service summary ... Lead and opportunity: Sales summary",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API operation for the table-level Show row summary toggle is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dataverse AI Skill Config row summary Show row summary API IsEnabled table entity reference; \"AI Skill Config\" \"table\" \"reference\"; \"row summary\" \"API\" \"hide\". Read configuration and AI Skill Config search passages; no documented property or operation for this toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[3].ui and .api; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No separate UI or API switch for the refreshed row summary layout is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: row summaries refreshed layout separate disable switch Power Apps 576178; \"row summaries\" \"refreshed\" \"layout\". Opened row summary user, maker and FAQ pages, Copilot settings, feature settings and environment management references; only general summary controls were documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "behaviour",
+      "claim": "The Copilot settings page documents a preview control to allow specific users to use model-driven app AI features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub",
-      "quote": "Admins can define who within an environment can use Copilot capabilities in model-driven apps—either by explicitly allowing specific users or allowing all users except a defined exclusion list.",
+      "quote": "Admins can define who within an environment can use Copilot capabilities in model-driven apps ... by explicitly allowing specific users ... This capability is currently in preview",
       "severity": null,
       "fix": null
     },
     {
-      "n": 82,
+      "n": 74,
       "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "That control also supports allowing all users except a defined exclusion list.",
+      "type": "behaviour",
+      "claim": "The preview control can alternatively allow all users except an exclusion list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub",
       "quote": "either by explicitly allowing specific users or allowing all users except a defined exclusion list.",
@@ -933,48 +839,70 @@
       "fix": null
     },
     {
-      "n": 83,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "behaviour",
-      "claim": "The user allow/exclude-list control is in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub",
-      "quote": "This capability is currently in preview",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
+      "n": 75,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "The user allow/exclude-list control applies only to environments activated for Managed Environments.",
+      "claim": "The preview user-access control applies only to environments activated for Managed Environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub",
-      "quote": "is only for environments activated for managed environments, with a subset of Copilot features adhering to it.",
+      "quote": "This capability is currently in preview and is only for environments activated for managed environments",
       "severity": null,
       "fix": null
     },
     {
-      "n": 85,
+      "n": 76,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "applicability",
-      "claim": "Row summary is listed among the features that adhere to the preview user control.",
+      "claim": "Row summary is listed among the features that adhere to the preview user-access control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub",
       "quote": "Review the following table to learn which capabilities adhere to this configuration. ... Power Apps | Row summary",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Learn does not explicitly explain whether the Row summaries environment setting governs the planned Microsoft-provided Customer Service and Sales summaries on view pages.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft provided Customer Service Sales summaries view pages Row summaries setting controls. Read row summary, maker, Copilot settings, Customer Service configuration and Sales summary pages; general form/view controls are stated, but the planned first-party view integration is not specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The cost rating is variable because the underlying summary prompts consume AI Builder credits or Copilot Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/ai-builder/administer-licensing",
+      "quote": "In Power Apps and Power Automate, AI Builder features consume either AI Builder credits ... or Copilot Credits ... Running them in agents, agent flows, apps, or flows consume these credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Row summaries are concise AI-generated overviews of key details about a record in model-driven apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/user/record-summaries",
+      "quote": "The Row summary feature in apps provides you with a concise, AI-generated overview of key details about a record.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-19T13:26:45.194Z",
+    "at": "2026-12-19T19:42:36.797Z",
     "summary": {
-      "links": 9,
+      "links": 12,
       "unreachable": 0,
       "uiPaths": 3,
       "uiPathsWithMissingWords": 0,
-      "apiCalls": 0,
-      "apiCallsNotOnPage": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1019,6 +947,21 @@
         "status": 200
       },
       {
+        "url": "https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/list-environment-management-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-data-grid",
+        "ok": true,
+        "status": 200
+      },
+      {
         "url": "https://learn.microsoft.com/power-apps/user/record-summaries#admin-control",
         "ok": true,
         "status": 200
@@ -1042,6 +985,15 @@
         "missing": []
       },
       {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether row summaries show on forms and view pages in an environment",
+        "docs": "https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings",
+        "reachable": true,
+        "token": "PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01",
+        "found": false
+      },
+      {
         "index": 1,
         "side": "ui",
         "governs": "Legacy AI insight cards setting for row summaries in an environment",
@@ -1057,6 +1009,15 @@
           "Display AI-generated row summaries on records in model-driven apps"
         ],
         "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Legacy AI insight cards setting for row summaries in an environment",
+        "docs": "https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings",
+        "reachable": true,
+        "token": "PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01",
+        "found": false
       },
       {
         "index": 2,
@@ -1097,6 +1058,12 @@
     {
       "date": "2026-11-27",
       "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-19",
+      "status": "held",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

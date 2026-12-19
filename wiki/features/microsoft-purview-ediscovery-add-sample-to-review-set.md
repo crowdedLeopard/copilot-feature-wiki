@@ -112,15 +112,17 @@ changes:
     note: "Corrected: cost is now variable, as non-Microsoft 365 AI data added to review sets is billed pay-as-you-go; removed unsupported role and interface statements; the process report's sampling fields replace an open question; role and licence wording aligned with Learn."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 85
+  claims: 83
+  confirmed: 83
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -223,8 +225,8 @@ cost: Variable. Microsoft 365 data and Microsoft 365 AI data storage are include
 impact: Low. Only eDiscovery case members who add search results to review sets see the new Configure sampling section; other users notice nothing.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Microsoft Purview portal route is eDiscovery > Cases > case > Searches > search > Add to review set > Configure sampling. | Found: Select a search on the Searches tab, and then select Add to review set. On the Add items to review set flyout, select Add to a new review set or Add to an existing review set. In the Configure sampling section, choose one of the following options. | Fix: In controls[0].ui.path and the rendered table, restore the flyout heading: 'eDiscovery > Cases > case > Searches > search > Add to review set > Add items to review set > Configure sampling'. The cited page documents that heading; the omitted destination review-set selection is a target-selection step, not a different route. | Source: https://learn.microsoft.com/purview/edisc-search-add-to-review-set
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The portal route is eDiscovery > Cases > case > Searches > search > Add to review set > Configure sampling. | Found: Select a search on the Searches tab, and then select Add to review set. ... On the Add items to review set flyout ... In the Configure sampling section, choose one of the following options | Fix: Set controls[0].ui.path and the rendered path to 'eDiscovery > Cases > case > Searches > search > Add to review set > Add items to review set > Configure sampling'. Add https://learn.microsoft.com/purview/edisc-search-query to sources: its Run a search section documents eDiscovery > Cases > case > Searches > search. The omitted destination review-set selection is a target-selection step, not an incorrect route. | Source: https://learn.microsoft.com/purview/edisc-search-add-to-review-set
 -->

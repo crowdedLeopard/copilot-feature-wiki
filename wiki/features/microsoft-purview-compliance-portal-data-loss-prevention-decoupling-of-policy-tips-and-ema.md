@@ -75,15 +75,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 50
+  claims: 63
+  confirmed: 61
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -177,11 +179,10 @@ cost: Low. The Microsoft Purview service description lists the licences that cov
 impact: Low. DLP admins notice first. Microsoft has not stated what happens to existing rules on arrival; this rating assumes today's notification behaviour continues.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table and prose / admin-path: The printed Microsoft Purview portal creation route reaches User Notifications in a SharePoint and OneDrive DLP rule. | Found: Select Custom from both the Categories list and the Regulations list. On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. Set the User Notifications toggle to On. | Fix: Use this fuller route in controls[0].ui and the rendered table: 'Data loss prevention > Policies > + Create policy > Enterprise applications & devices > Categories: Custom > Regulations: Custom > Assign admin units > Choose where to apply the policy > SharePoint sites > OneDrive accounts > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > + Create rule > User Notifications'. The omitted scope selections and already-selected advanced-rules option do not invalidate the printed route. Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
-- [supported, minor] Governance controls / role: Membership in an appropriate administrative role group provides permissions to edit DLP policies. | Found: Information Protection Admin | Create, edit, and delete DLP policies, sensitivity labels and their policies, and all classifier types. | Compliance Administrator Compliance Data Administrator Data Security Management Information Protection Information Protection Admins | Fix: Add https://learn.microsoft.com/defender-office-365/scc-permissions to sources for the editing-permissions statement in Governance controls. | Source: https://learn.microsoft.com/defender-office-365/scc-permissions
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist instructs readers to check user overrides, but the controls table has no user-override row. | Found: Check that rules which block with override still offer the override to users after the notification type changes. Table: Notification type of a DLP rule for SharePoint and OneDrive (policy tip, email, both or neither). | Fix: Remove the After rollout bullet 'Check that rules which block with override still offer the override to users after the notification type changes.' The prose already explains the dependency; do not add a control row.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist instructs readers to review alert volume, but the controls table has no alert-monitoring row. | Found: Review alert volume and user feedback from the rules you changed before changing further rules. Table: Notification type of a DLP rule for SharePoint and OneDrive (policy tip, email, both or neither). | Fix: Replace that After rollout bullet with 'Review user feedback from the rules you changed before changing further rules.' Do not add a control row.
+- [supported, minor] controls[0].ui; Governance controls table and prose / admin-path: The printed Microsoft Purview portal creation route reaches User Notifications in a SharePoint and OneDrive DLP rule. | Found: Select Custom from both the Categories list and the Regulations list. On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. Set the User Notifications toggle to On. | Fix: Replace the route in controls[0].ui and the table with 'Data loss prevention > Policies > + Create policy > Enterprise applications & devices > Categories: Custom > Regulations: Custom > Assign admin units > Choose where to apply the policy > SharePoint sites > OneDrive accounts > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > + Create rule > User Notifications'. The cited walkthrough confirms both Custom selections; the pre-check's missing-word findings are cosmetic. The omitted scope steps and already-selected advanced-rules option warrant only a minor. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks readers to check user overrides, but the controls table has no user-override row. | Found: Check that rules which block with override still offer the override to users after the notification type changes. Table: Notification type of a DLP rule for SharePoint and OneDrive (policy tip, email, both or neither). | Fix: Remove the After rollout bullet 'Check that rules which block with override still offer the override to users after the notification type changes.' Retain the prose explaining the dependency; do not add a control row.
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks readers to review alert volume, but the controls table has no alert-monitoring row. | Found: Review alert volume and user feedback from the rules you changed before changing further rules. Table: Notification type of a DLP rule for SharePoint and OneDrive (policy tip, email, both or neither). | Fix: Replace that After rollout bullet with 'Review user feedback from the rules you changed before changing further rules.' Do not add a control row.
 -->

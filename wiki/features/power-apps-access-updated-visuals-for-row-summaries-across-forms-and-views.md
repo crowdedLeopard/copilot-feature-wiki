@@ -46,6 +46,15 @@ sources:
   - title: "Enhance row summaries in model-driven apps"
     url: "https://learn.microsoft.com/power-platform/release-plan/2026wave1/power-apps/enhance-row-summaries-model-driven-apps"
     kind: "learn"
+  - title: "Environment Management Settings - Update Environment Management Settings"
+    url: "https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings"
+    kind: "docs"
+  - title: "Environment Management Settings - List Environment Management Settings"
+    url: "https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/list-environment-management-settings"
+    kind: "docs"
+  - title: "Data Grid modern control in canvas apps"
+    url: "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-data-grid"
+    kind: "learn"
   - title: "Whether row summaries show on forms and view pages in an environment (Power Platform admin center)"
     url: "https://learn.microsoft.com/power-apps/user/record-summaries#admin-control"
     kind: "learn"
@@ -58,16 +67,22 @@ controls:
       surface: "Power Platform admin center"
       path: "Copilot > Settings > Power Apps > Summary > Row summaries > environment > Edit setting"
       docs: "https://learn.microsoft.com/power-apps/user/record-summaries#admin-control"
-    api: null
-    note: "Learn says this setting controls row summaries on both model-driven app main forms and view pages."
+    api:
+      kind: "power-platform-api"
+      call: "PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01"
+      docs: "https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings"
+    note: "Learn says this setting controls row summaries on both model-driven app main forms and view pages. The Power Platform API updates the powerApps_EnableFormInsights boolean."
   - governs: "Legacy AI insight cards setting for row summaries in an environment"
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
       path: "Manage > Environments > environment > Settings > Product > Features > AI insight cards > Display AI-generated row summaries on records in model-driven apps"
       docs: "https://learn.microsoft.com/power-platform/admin/settings-features"
-    api: null
-    note: "Same capability as Row summaries, to be removed in a future release. Needs the System Administrator security role or equivalent."
+    api:
+      kind: "power-platform-api"
+      call: "PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01"
+      docs: "https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings"
+    note: "Same capability as Row summaries, to be removed in a future release. Needs the System Administrator security role or equivalent. The Power Platform API updates the powerApps_EnableFormInsights boolean."
   - governs: "Whether a table shows its custom row summary"
     scope: "maker"
     ui:
@@ -83,7 +98,7 @@ controls:
     note: "The roadmap lists the feature scope as Users (always enabled)."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-27"
+updated: "2026-12-19"
 roadmapModified: "2026-10-16T22:00:35"
 changes:
   - date: "2026-11-18"
@@ -100,19 +115,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 85 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-19"
+    note: "Corrected: the Row summaries and AI insight cards settings now give their Power Platform API call (PATCH environment management settings, powerApps_EnableFormInsights); reworded the related-record link limitation."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-19"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 83
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "a9c94d4cd065796723faaf34b1535130"
+  contradicted: 0
+  attempts: 0
+  hash: "2a837b5ae322543cd7ae18b62be27e90"
 ---
 
 ## What's changing
@@ -144,7 +163,7 @@ The view-page change matters more for governance. Learn documents the **Row summ
 - Learn describes summaries as text that users can copy, rate with thumbs up or down and, on forms, refresh. The roadmap describes no new action for the refreshed layout.
 
 **Change & support**
-- Users will see a different layout, including generation labels and status indicators. Brief the service desk. Learn's FAQ still lists limits (no calculations, no relative dates, no links to related records) and advises treating a summary as a starting point, so clear labels do not make the content more reliable.
+- Users will see a different layout, including generation labels and status indicators. Brief the service desk. Learn's FAQ still lists limits (no calculations, no relative dates, related-record link limitations) and advises treating a summary as a starting point, so clear labels do not make the content more reliable.
 
 ## Cost and licensing
 
@@ -185,8 +204,8 @@ Indirect cost is admin and maker time: reviewing prompts, briefing users and upd
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether row summaries show on forms and view pages in an environment</strong><br><small>Environment</small><br><small class="controls__note">Learn says this setting controls row summaries on both model-driven app main forms and view pages.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Copilot › Settings › Power Apps › Summary › Row summaries › environment › Edit setting <a href="https://learn.microsoft.com/power-apps/user/record-summaries#admin-control" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Legacy AI insight cards setting for row summaries in an environment</strong><br><small>Environment</small><br><small class="controls__note">Same capability as Row summaries, to be removed in a future release. Needs the System Administrator security role or equivalent.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Product › Features › AI insight cards › Display AI-generated row summaries on records in model-driven apps <a href="https://learn.microsoft.com/power-platform/admin/settings-features" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether row summaries show on forms and view pages in an environment</strong><br><small>Environment</small><br><small class="controls__note">Learn says this setting controls row summaries on both model-driven app main forms and view pages. The Power Platform API updates the powerApps_EnableFormInsights boolean.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Copilot › Settings › Power Apps › Summary › Row summaries › environment › Edit setting <a href="https://learn.microsoft.com/power-apps/user/record-summaries#admin-control" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform API</strong><br><code>PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01</code> <a href="https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Legacy AI insight cards setting for row summaries in an environment</strong><br><small>Environment</small><br><small class="controls__note">Same capability as Row summaries, to be removed in a future release. Needs the System Administrator security role or equivalent. The Power Platform API updates the powerApps_EnableFormInsights boolean.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Product › Features › AI insight cards › Display AI-generated row summaries on records in model-driven apps <a href="https://learn.microsoft.com/power-platform/admin/settings-features" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform API</strong><br><code>PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01</code> <a href="https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a table shows its custom row summary</strong><br><small>Maker</small><br><small class="controls__note">Maker-side. Hides only custom summaries from this experience, not summaries provided by Microsoft.</small></td><td data-label="Admin UI"><strong>Power Apps (maker)</strong><br>Tables › table › Customizations › Row summary › Show row summary <a href="https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for the refreshed row summary layout</strong><br><small>Environment</small><br><small class="controls__note">The roadmap lists the feature scope as Users (always enabled).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -211,11 +230,10 @@ cost: Variable. Row summaries rely on AI Builder, which consumes AI Builder cred
 impact: Medium. Users of model-driven apps that already show row summaries will see a different layout, and the roadmap lists the feature scope as Users (always enabled).
 -->
 
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; Governance controls: first row / absence: Automation for the Row summaries environment setting is not yet documented. | Found: Update fields on the environment management setting. PATCH https://api.powerplatform.com/environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01 | Fix: Replace controls[0].api null with kind power-platform-api, call 'PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01', and docs https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings. Add to the row note: 'The Power Platform API (preview) updates the powerApps_EnableFormInsights boolean.' Cite https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/list-environment-management-settings for that property at API version 2024-10-01, and https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-data-grid#ai-row-summaries for the explicit identification of the shared AI insight cards setting as EnableFormInsights. The settings-features page confirms AI insight cards and Row summaries are the same capability. | Source: https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings
-- [contradicted, blocker] controls[1].api; Governance controls: second row / absence: Automation for the equivalent AI insight cards environment setting is not yet documented. | Found: Update fields on the environment management setting. PATCH https://api.powerplatform.com/environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01 | Fix: Replace controls[1].api null with kind power-platform-api, call 'PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01', and docs https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings. Add to the row note: 'The Power Platform API (preview) updates the powerApps_EnableFormInsights boolean.' Cite https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/list-environment-management-settings for the property and https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-data-grid#ai-row-summaries for its connection to AI insight cards. | Source: https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support / behaviour: The FAQ lists no links to related records as a row summary limitation. | Found: Row summaries can't include links to related records. | Fix: Replace 'no links to related records' with 'related-record link limitations'. Add: 'The FAQ says row summaries cannot include related-record links, while the maker guide says those hyperlinks might not render as expected.' The differing passage is at https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary#known-limitations, already cited. | Source: https://learn.microsoft.com/power-apps/maker/common/faq-record-summaries
+- [supported, minor] What's changing / behaviour: Learn's configuration page says first-party Case, Lead and Opportunity summaries are currently accessible only from main forms, not views. | Found: These out-of-the-box summaries are currently only accessible from main forms (not views). | Fix: Replace the sentence with: 'The Power Apps configuration page says these out-of-the-box summaries are currently only accessible from main forms, not views; Sales documentation separately describes opportunity summaries in grid views.' Cite https://learn.microsoft.com/dynamics365/sales/copilot-summarize-records, which says 'You can access the opportunity summary from the opportunity record page and the grid view.' | Source: https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary
+- [supported, minor] controls[0].api; Governance controls table / command: PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01 updates environment management settings. | Found: Update fields on the environment management setting. PATCH https://api.powerplatform.com/environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01 | Fix: Keep the call unchanged. Add 'Power Platform API (preview).' to controls[0].note and cite https://learn.microsoft.com/power-platform/admin/programmability-tutorial-environmentmanagement-settings, which labels this settings API preview. The pre-check's missing-call result is not confirmed: the reference prints the matching method, path and version. | Source: https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings
+- [supported, minor] controls[1].api; Governance controls table / command: The legacy shared setting uses PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01. | Found: Update fields on the environment management setting. PATCH https://api.powerplatform.com/environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01 | Fix: Keep the call unchanged. Add 'Power Platform API (preview).' to controls[1].note and cite https://learn.microsoft.com/power-platform/admin/programmability-tutorial-environmentmanagement-settings. The endpoint exists; the automatic pre-check's missing-call finding is not confirmed. | Source: https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings
 -->

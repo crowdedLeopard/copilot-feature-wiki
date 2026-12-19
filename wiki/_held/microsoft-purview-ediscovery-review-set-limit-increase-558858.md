@@ -121,18 +121,20 @@ changes:
     note: "Corrected: the review set limit is now described as having no separate setting documented as of November 2026; noted the service description's wording on eDiscovery Manager case access; audit path now ends at Activities - operations names."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-28"
+  status: "held"
+  date: "2026-12-19"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 72
-  confirmed: 72
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "fc91714b4b337a48ca8e481cb18035c3"
 ---
 
@@ -226,8 +228,10 @@ cost: None. Microsoft publishes no separate charge for the higher limit itself; 
 impact: Low. Only eDiscovery managers, administrators and reviewers who work in large cases will notice: they can split collections across more review sets in one case.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].api / absence: No automation is documented for setting whether a case has premium eDiscovery features. | Found: PATCH /security/cases/ediscoveryCases/{ediscoveryCaseId}/settings ... caseType ... The type of the eDiscovery case. The possible values are: standard, premium, unknownFutureValue. | Fix: Replace controls[1].api null with kind 'graph', call 'PATCH /v1.0/security/cases/ediscoveryCases/{ediscoveryCaseId}/settings', and docs 'https://learn.microsoft.com/graph/api/security-ediscoverycasesettings-update?view=graph-rest-1.0'. Add to its note: 'The request body sets caseType to standard or premium; Graph describes premium as a case with advanced features for E5 tenants. Microsoft does not explicitly equate this property with the portal toggle.' Preserve the existing note about the conflicting portal guidance and cite https://learn.microsoft.com/graph/api/resources/security-ediscoverycasesettings?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/security-ediscoverycasesettings-update?view=graph-rest-1.0
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Licence / licensing: Administrators, compliance officers and legal case workers do not need an E5 licence. | Found: Administrators, compliance officers, or legal personnel who are assigned to cases as members and use premium eDiscovery features to collect, view, and analyze data don't need an E5 license. | Fix: Keep the permissions-page statement, but add: 'The Microsoft Purview service description separately says both the user whose data is analysed and the administrator performing premium analysis must have the appropriate licence or add-on; Get started with eDiscovery says both admins and users require Microsoft 365 Enterprise E3 or E5.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-purview-ediscovery and https://learn.microsoft.com/purview/edisc-get-started. | Source: https://learn.microsoft.com/purview/edisc-permissions
+- [supported, minor] Cost and licensing: Licence / licensing: According to the permissions page, administrators, compliance officers and legal personnel working in cases don't need an E5 licence. | Found: Administrators, compliance officers, or legal personnel who are assigned to cases as members and use premium eDiscovery features to collect, view, and analyze data don't need an E5 license. | Fix: Add: 'The Microsoft Purview service description separately says both the user whose data is analysed and the administrator performing premium analysis must have the appropriate licence or add-on; Get started with eDiscovery says both admins and users working with cases require Microsoft 365 Enterprise E3 or E5.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-purview-ediscovery and https://learn.microsoft.com/purview/edisc-get-started. | Source: https://learn.microsoft.com/purview/edisc-permissions
 -->

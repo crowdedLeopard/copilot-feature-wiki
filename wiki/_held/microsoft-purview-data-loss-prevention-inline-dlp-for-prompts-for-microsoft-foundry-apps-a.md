@@ -104,18 +104,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 74 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 78 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-28"
+  status: "held"
+  date: "2026-12-19"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 73
-  unconfirmed: 1
+  claims: 78
+  confirmed: 76
+  unconfirmed: 2
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "d8c94c9f4cee278445f0b9ac75dfd965"
 ---
 
@@ -211,8 +213,9 @@ cost: Variable. Microsoft's Foundry page requires Purview pay-as-you-go billing,
 impact: Low. Purview admins and Foundry app builders set this up; end users notice only if a policy blocks a prompt.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: final sentence / behaviour: This API-based route is separate from the inline enforcement the roadmap plans. | Found: Searched: "Microsoft Foundry" "DLP" "General Availability" user context inline APIs separate mechanism. Read ai-azure-foundry, use-the-api and secure-ai-with-purview excerpts. No source establishes separation; use-the-api itself documents evaluateInline. | Fix: Remove the sentence 'This API-based route is separate from the inline enforcement the roadmap plans.' Retain the preceding description of app integration and enforcement.
+- [unsupported, major] What's changing: final sentence / behaviour: The API-based route is separate from the inline enforcement planned by the roadmap. | Found: Searched: Microsoft Foundry inline DLP prompts API based route separate roadmap 558565. Read ai-azure-foundry and use-the-api, including evaluateInline; no passage establishes that this route is separate from the planned feature. | Fix: Remove the sentence 'This API-based route is separate from the inline enforcement the roadmap plans.'
+- [unsupported, blocker] Governance guidance: At rollout, first bullet / admin-path: Administrators can enable Purview Data Security for a subscription using row 2's Foundry Compliance route. | Found: Searched: Microsoft Foundry Powered by Microsoft Purview enable toggle. Read ai-azure-foundry, ai-onboarding and how-to-manage-compliance-security. The row's cited route says to review enabled state; it gives no step that enables the integration there. | Fix: Replace the bullet with 'Review whether Microsoft Purview Data Security is enabled for the subscription in Foundry (row 2 of the controls table).' The cited page documents reviewing the state, not changing it.
 -->

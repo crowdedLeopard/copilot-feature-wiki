@@ -106,15 +106,17 @@ changes:
     note: "Corrected: removed the claim that nothing is inspected until a purchase, stated the Marketplace purchase checks for private offers, fixed the My solutions and pay-as-you-go paths, and dropped an untabled checklist step."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -215,8 +217,9 @@ cost: Variable. Partner solutions are billed to an Azure subscription at the par
 impact: Low. The store is aimed at Purview DLP administrators; network discovery and protection require a configured integration and collection or DLP policy.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Why it matters; Scope: Who can buy; Governance controls / role: A purchaser needs Azure Subscription Owner or Contributor on the subscription being billed. | Found: Either the Azure Subscription Contributor or Azure Subscription Owner role in the subscription where you want to bill the SaaS solution. | Fix: Qualify the purchase-role statement: 'The Security Store purchase guide lists Azure Subscription Owner or Contributor. Microsoft's Marketplace private-offer pre-check lists Account administrator for Microsoft Online Services Program accounts.' The differing guidance is at https://learn.microsoft.com/marketplace/private-offers-pre-check. | Source: https://learn.microsoft.com/security/store/customers/how-to-purchase-a-saas-solution-and-deploy-a-linked-solution
+- [supported, minor] controls[0].note; Why it matters; Scope: Who can buy; Governance controls / role: The Security Store purchase guide requires Azure Subscription Owner or Contributor on the billed subscription. | Found: Either the Azure Subscription Contributor or Azure Subscription Owner role in the subscription where you want to bill the SaaS solution. | Fix: Qualify the repeated role statement: 'The Security Store purchase guide lists Azure Subscription Owner or Contributor. Microsoft's Marketplace private-offer pre-check lists Account administrator for Microsoft Online Services Program accounts.' Cite https://learn.microsoft.com/marketplace/private-offers-pre-check for the differing guidance. | Source: https://learn.microsoft.com/security/store/customers/how-to-purchase-a-saas-solution-and-deploy-a-linked-solution
+- [supported, minor] controls[3].note; Risk assessment: Change & support / behaviour: Once communication is established, network request data can take up to 30 minutes to appear in the audit log and activity explorer. | Found: Once the two services fully communicate with each other, it can take up to 30 minutes for data about a request from a client to a website or cloud app to appear in the audit log and activity explorer. | Fix: Add: 'This is the network data security page's guidance, not a guaranteed maximum: Microsoft's audit search page says Microsoft does not commit to a specific audit-record availability time.' The differing guidance is at https://learn.microsoft.com/purview/audit-search. | Source: https://learn.microsoft.com/purview/dlp-network-data-security-learn
 -->
