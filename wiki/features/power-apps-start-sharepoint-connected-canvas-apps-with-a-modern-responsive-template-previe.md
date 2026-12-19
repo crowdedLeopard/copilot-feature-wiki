@@ -31,8 +31,8 @@ sources:
   - title: "Manage data policies"
     url: "https://learn.microsoft.com/power-platform/admin/prevent-data-loss"
     kind: "learn"
-  - title: "New-DlpPolicy"
-    url: "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy"
+  - title: "Add-ConnectorsToPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy"
     kind: "learn"
   - title: "Get-DlpPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/get-dlppolicy"
@@ -60,9 +60,9 @@ controls:
       docs: "https://learn.microsoft.com/power-platform/admin/prevent-data-loss"
     api:
       kind: "powershell"
-      call: "New-DlpPolicy -NewPolicy $NewPolicy"
-      docs: "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy"
-    note: "General control: Microsoft has not confirmed how it applies to this template specifically. Covers connector use, not template availability."
+      call: "Add-ConnectorsToPolicy -PolicyName <policy-guid> -Connectors <connector-objects> -Classification Confidential"
+      docs: "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy"
+    note: "Applies to Power Apps apps in the environments covered by the policy. Governs connector combinations, not template availability. Confidential assigns the supplied connectors to Business; each connector object requires id, type and name."
   - governs: "Availability of the updated SharePoint list app template"
     scope: "tenant"
     ui: null
@@ -70,7 +70,7 @@ controls:
     note: "Microsoft Learn documents no admin switch for the template at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-18"
+updated: "2026-12-19"
 roadmapModified: "2026-11-17T19:37:19"
 changes:
   - date: "2026-11-18"
@@ -91,19 +91,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 76 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-19"
+    note: "Corrected the data policy row: the PowerShell call is now Add-ConnectorsToPolicy, which classifies connectors in a policy, and the row note states the policy's scope over Power Apps apps."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-19"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 75
-  unconfirmed: 1
+  claims: 77
+  confirmed: 77
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "2132ab1cf81dea90e7a6a666877d1d15"
+  attempts: 0
+  hash: "69869c225c0b979be77bcf090c3e3c41"
 ---
 
 ## What's changing
@@ -181,14 +185,14 @@ The feature applies to makers who start an app from a SharePoint or Microsoft Li
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which connectors, including SharePoint, apps in an environment may combine</strong><br><small>Environment</small><br><small class="controls__note">General control: Microsoft has not confirmed how it applies to this template specifically. Covers connector use, not template availability.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Settings › Data and privacy › Data policy <a href="https://learn.microsoft.com/power-platform/admin/prevent-data-loss" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpPolicy -NewPolicy $NewPolicy</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which connectors, including SharePoint, apps in an environment may combine</strong><br><small>Environment</small><br><small class="controls__note">Applies to Power Apps apps in the environments covered by the policy. Governs connector combinations, not template availability. Confidential assigns the supplied connectors to Business; each connector object requires id, type and name.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Settings › Data and privacy › Data policy <a href="https://learn.microsoft.com/power-platform/admin/prevent-data-loss" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-ConnectorsToPolicy -PolicyName &lt;policy-guid&gt; -Connectors &lt;connector-objects&gt; -Classification Confidential</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Availability of the updated SharePoint list app template</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no admin switch for the template at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 Microsoft Learn documents no tenant or environment setting that turns the updated template on or off at the time of writing (November 2026), so the controls that apply are the general Power Platform ones. Data policies are a general control: the Learn walkthrough shows them classifying the SharePoint connector for apps in the environments they cover, and Microsoft has not said they treat this template differently.
 
-The PowerShell cmdlet in the table creates a policy from a policy object; Get-DlpPolicy retrieves existing ones. The Power Platform admin centre path is read from the Manage data policies page.
+The PowerShell cmdlet in the table adds or moves connectors to the Business group of the specified policy; Get-DlpPolicy retrieves existing policies. The Power Platform admin centre path is read from the Manage data policies page.
 
 ## Open questions
 
@@ -202,11 +206,8 @@ cost: Variable. The general Power Apps per-app pay-as-you-go meter can apply whe
 impact: Low. Makers who start an app from a SharePoint or Lists list will notice the new screens; other users see a change only when a maker publishes an app built from the template.
 -->
 
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].api; Governance controls / command: New-DlpPolicy -NewPolicy $NewPolicy is the documented automation for deciding which connectors apps may combine. | Found: Searched: New-DlpPolicy connectorGroups; New-DlpPolicy NewPolicy classification; DLPPolicyDefinition connector. Read New-DlpPolicy and Add-ConnectorsToPolicy references. The former documents policy creation, not connector-group settings in the supplied object. | Fix: Replace controls[0].api.call and the rendered call with 'Add-ConnectorsToPolicy -PolicyName <policy-guid> -Connectors <connector-objects> -Classification Confidential'. Set api.docs to https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy and cite it. Add to the row note: 'Confidential assigns the supplied connectors to Business; each connector object requires id, type and name.' Replace 'The PowerShell cmdlet in the table creates a policy from a policy object' with 'The PowerShell cmdlet in the table adds or moves connectors to the Business group of the specified policy'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Why it matters; Security & identity; Governance controls / applicability: Data policies govern connector use in their environments, but the control row calls their application to this template unconfirmed. | Found: After this policy is saved, any Power Apps or Power Automate maker, who is part of the data policy's environment, can create an app or a flow that shares data between SharePoint or Salesforce. | Fix: Replace controls[0].note and the rendered note with 'Applies to Power Apps apps in the environments covered by the policy. Governs connector combinations, not template availability.' The cited policy scope includes these generated canvas apps. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
-- [supported, minor] controls[0].ui; Governance controls / admin-path: Power Platform admin center > Security > Settings > Data and privacy > Data policy reaches the data-policy list. | Found: Select Security in the navigation pane. ... under Settings, select Data and privacy. ... select the Data policy section. Select + New Policy. | Fix: Extend controls[0].ui.path and the rendered path to 'Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > SharePoint > Move to Business' to reach the documented connector-classification control. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Power Platform admin center > Security > Settings > Data and privacy > Data policy reaches the data policy list for governing connector combinations. | Found: Select Security in the navigation pane. ... under Settings, select Data and privacy. ... select the Data policy section. ... From the list of data policies, select a policy, and then select Edit Policy. | Fix: The path stops on the correct policy-list page. Extend controls[0].ui.path and the matching table text to 'Security > Settings > Data and privacy > Data policy > policy > Edit Policy > Pre-built connectors > connector > Move to Business', following https://learn.microsoft.com/power-platform/admin/prevent-data-loss. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
 -->

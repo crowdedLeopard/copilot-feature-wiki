@@ -103,15 +103,17 @@ changes:
     note: "Corrected Scope: Data Security Management and Insider Risk Management are no longer listed as using AI analysis, since their Contributor role excludes AI job execution; removed two after-rollout checklist steps that had no control row."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 81 statements confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-27"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 81
+  claims: 91
+  confirmed: 91
   unconfirmed: 0
   contradicted: 0
   attempts: 0

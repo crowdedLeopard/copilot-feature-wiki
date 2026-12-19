@@ -121,15 +121,17 @@ changes:
     note: "Corrected the roles for the DSPM app: granting Microsoft Graph application permissions needs Privileged Role Administrator or an authorised custom role. Removed the unsupported claim that the scan shows item names, extended the Entra path and narrowed the after-rollout review step."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
+  date: "2026-12-19"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 73
+  claims: 75
+  confirmed: 74
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -235,9 +237,9 @@ cost: Low. DSPM needs Microsoft 365 E5 or Microsoft Purview Suite; no separate m
 impact: Low. Compliance administrators use it; site owners of up to 10 scanned sites may get a notification email, and people relying on a removed sharing link lose that route to the item.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls table / command: POST /v1.0/servicePrincipals/{id}/appRoleAssignedTo grants an application permission to a client service principal. | Found: POST /servicePrincipals/{id}/appRoleAssignedTo; App roles that are assigned to service principals are also known as application permissions. Application permissions can be granted directly with app role assignments. | Fix: Keep the call. Append to controls[0].note: 'The request body sets appRoleId to the permission's app-role ID, principalId to the DSPM client service principal's object ID and resourceId to Microsoft Graph's service principal object ID; {id} is that resource service principal's object ID.' | Source: https://learn.microsoft.com/graph/api/serviceprincipal-post-approleassignedto
-- [contradicted, minor] Governance guidance: At rollout, remediation checklist; Governance controls / consistency: The checklist directs administrators to use Resolve, Notify, Apply sensitivity label and Remove sharing link, but the controls table contains no row for selecting these remediation actions. | Found: Checklist: Work through Potentially overshared items using Resolve, Notify or Apply sensitivity label first, and keep Remove sharing link for links that must go now. Table: app permissions, running a scan, two role memberships, and absence of an action-disabling setting. | Fix: The At rollout remediation step has no corresponding controls row. Remove that checklist bullet; retain the verified descriptions and cautions about those actions in What's changing and Risk assessment. Do not add a row during this correction.
+- [supported, minor] controls[0].api; Governance controls table / command: POST /v1.0/servicePrincipals/{id}/appRoleAssignedTo grants an application permission to a client service principal. | Found: Application permissions can be granted directly with app role assignments. POST /servicePrincipals/{id}/appRoleAssignedTo. principalId: The id of the user, group or client servicePrincipal; resourceId: The id of the resource servicePrincipal; appRoleId: The id of the appRole | Fix: Keep the call. Append to controls[0].note and the rendered note: 'The request body sets appRoleId to the permission app-role ID, principalId to the DSPM client service principal object ID and resourceId to the Microsoft Graph service principal object ID; {id} is the resource service principal object ID.' These fields are documented at https://learn.microsoft.com/graph/api/serviceprincipal-post-approleassignedto. | Source: https://learn.microsoft.com/graph/api/serviceprincipal-post-approleassignedto
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The remediation actions directed by the governance checklist have no corresponding controls row. | Found: Checklist: Work through Potentially overshared items using Resolve, Notify or Apply sensitivity label first, and keep Remove sharing link for links that must go now. Table: app permissions, scan creation, role memberships and absence of an action-disabling setting. | Fix: Remove the At rollout bullet beginning 'Work through Potentially overshared items'. It names remediation controls without a corresponding table row. Retain the verified descriptions and cautions elsewhere; do not add a row during this correction.
 -->

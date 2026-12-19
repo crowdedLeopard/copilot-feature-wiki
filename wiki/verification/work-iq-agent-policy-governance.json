@@ -3,7 +3,7 @@
   "roadmapId": 570652,
   "title": "Work IQ: policy-based governance of agents and their capabilities",
   "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "date": "2026-12-19",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 54,
-    "confirmed": 52,
+    "claims": 56,
+    "confirmed": 54,
     "unconfirmed": 2,
     "contradicted": 0,
     "blocker": 0,
     "major": 2,
-    "minor": 4
+    "minor": 3
   },
-  "summary": "The documented admin paths and commands are supported, and the roadmap dates and availability match the record. Two descriptive statements remain unconfirmed: that the policy layer consists of a single switch and that the access-control guide is preview documentation. Minor corrections should acknowledge differing write-default guidance and published product-level billing.",
+  "summary": "Pass with two unsupported descriptive statements: the access-control guide is not labelled preview, and Microsoft does not describe the policy layer as consisting of a single switch. The documented controls and roadmap facts are supported; licensing metadata, command formatting and differing write-operation guidance need minor corrections.",
   "claims": [
     {
       "n": 1,
-      "where": "title",
+      "where": "title; What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "This roadmap item concerns Work IQ agent policy governance.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Work IQ: Agent Policy Governance",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "What's changing: first paragraph",
-      "type": "record",
-      "claim": "The full roadmap description plans policy-based controls for administrators to govern agents and their capabilities at scale.",
+      "claim": "The roadmap plans policy-based controls for administrators to govern agents and their capabilities at scale.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Provide administrators with policy-based controls for governing agents and their capabilities at scale.",
@@ -47,10 +36,10 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "front matter: products; What's changing",
       "type": "record",
-      "claim": "The listed products are Work IQ and Microsoft Copilot (Microsoft 365).",
+      "claim": "The item is listed under Work IQ and Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Work IQ\", \"Microsoft Copilot (Microsoft 365)\"]",
@@ -58,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: status; summary; What's changing",
       "type": "record",
       "claim": "The roadmap item remains In development.",
@@ -69,32 +58,10 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap shows a preview target of November CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"November CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "General availability is targeted for January CY2027.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2027\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
+      "n": 4,
       "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "claim": "The release phases are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -102,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only listed cloud; other clouds are not listed.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed, without an assertion that other clouds are unavailable.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -113,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The listed platform is Web.",
@@ -124,73 +91,40 @@
       "fix": null
     },
     {
+      "n": 7,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "General availability is targeted for January CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap shows a preview for November CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"November CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing: first paragraph",
+      "type": "record",
+      "claim": "The sentence about policy-based controls is the full roadmap description.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"description\": \"Provide administrators with policy-based controls for governing agents and their capabilities at scale.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 10,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record's modification timestamp is 2026-10-19T23:15:15.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-19T23:15:15\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: defaultState; rationale: risk",
-      "type": "absence",
-      "claim": "The governance control's overall default state is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Work IQ MCP tenant policy default enabled disabled governance licensing price. Read the roadmap, MCP policy guide and Work IQ overview; mutation defaults are stated, but the tenant policy on/off switch's initial state is not.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Licensing is unknown and not yet published for the governance control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/#access-and-pricing",
-      "quote": "Work IQ API access is independent of Microsoft 365 Copilot licensing and available through usage-based billing.",
-      "severity": "minor",
-      "fix": "Set licensing.model to 'consumption' and licensing.notes to 'Work IQ API access uses usage-based billing with Copilot Credits; no separate entitlement for this roadmap governance control is published.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/#access-and-pricing. Preserve the body's distinction between product billing and the governance control."
-    },
-    {
-      "n": 13,
-      "where": "Cost and licensing: first paragraph",
-      "type": "record",
-      "claim": "The roadmap item names no licence, add-on or meter.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Provide administrators with policy-based controls for governing agents and their capabilities at scale.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No separate price or meter for this governance control is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Work IQ MCP tenant policy default enabled disabled governance licensing price. Read the roadmap, policy-governance-mcp, Work IQ overview, enable-work-iq and cost-considerations; they publish API consumption billing, not a separate governance-control price.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "Cost and licensing; Governance controls: after table; rationale: cost",
-      "type": "cost",
-      "claim": "Work IQ API use is separately paid for through consumption-based billing using Copilot Credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations#work-iq-api",
-      "quote": "You pay for use of the Work IQ API through a consumption-based model that uses Copilot Credits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
       "where": "What's changing: third paragraph",
       "type": "behaviour",
       "claim": "Work IQ uses a Rego-based policy layer.",
@@ -201,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "summary; What's changing; Risk assessment: Change & support",
-      "type": "applicability",
-      "claim": "Learn documents tenant policy governance that applies to Work IQ MCP tool requests at request time.",
+      "n": 11,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The documented policy layer evaluates Work IQ MCP tool requests at request time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
       "quote": "It adds a request-time governance layer that can allow or deny specific MCP tool requests based on tenant policy.",
@@ -212,10 +146,21 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Risk assessment: Data exposure; Autonomy & actions",
+      "n": 12,
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "MCP policy can restrict requested resource paths and operations.",
+      "claim": "Work IQ MCP policy can restrict resource paths.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
+      "quote": "Administrators can use policy to support scenarios such as:\n\n- Keep MCP access read-only unless you explicitly allow write operations.\n- Block access to sensitive resource paths.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Work IQ MCP policy can restrict requested operations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
       "quote": "For example, a tenant policy can allow read access to common productivity data while blocking high-risk paths, write operations, or large collection traversal.",
@@ -223,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 14,
       "where": "What's changing: third paragraph",
       "type": "applicability",
-      "claim": "The policy layer can govern data retrieval for MCP tool requests.",
+      "claim": "Work IQ MCP policy can govern data retrieval.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
       "quote": "Data retrieval limits | Whether collection reads are bounded to reduce large-scale data extraction risk",
@@ -234,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "In the initial release, tenant administrators can turn Work IQ MCP policy on or off in the Microsoft 365 admin center.",
+      "n": 15,
+      "where": "summary; What's changing; Why it matters; controls[0].governs",
+      "type": "applicability",
+      "claim": "Microsoft Learn documents an initial tenant-wide Work IQ MCP policy on/off control in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
       "quote": "In the initial release, Work IQ MCP provides tenant-level policy control. In the Microsoft 365 admin center, tenant administrators can turn Work IQ MCP policy on or off for the tenant.",
@@ -245,42 +190,31 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "Risk assessment: Security & identity; Governance controls: after table",
-      "type": "applicability",
-      "claim": "The initial policy control scope is tenant-wide.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "When you turn on the policy, it applies across the tenant and helps control MCP tool access at request time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Risk assessment: Security & identity; Governance controls: after table",
-      "type": "behaviour",
-      "claim": "Per-user, per-app, per-agent and scenario-specific policy templates are not part of the initial policy control surface.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "Per-user, per-app, per-agent, or scenario-specific policy templates aren't part of the initial policy control surface.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; controls[0].note; Governance controls table",
+      "n": 16,
+      "where": "controls[0].note; What's changing; Governance controls: rendered note",
       "type": "default",
-      "claim": "The MCP policy guide says mutation operations, including create, update, delete and sending email, are disallowed by default.",
+      "claim": "Mutation operations are disallowed by default in the documented Work IQ MCP policy guidance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "By default, mutation operations aren't allowed for safety. This restriction includes create, update, delete, and action requests that modify data, such as sending email.",
+      "quote": "By default, mutation operations aren't allowed for safety.",
       "severity": "minor",
-      "fix": "Keep the MCP guide attribution and add: 'The Copilot Studio Work IQ guide separately says write operations are on by default, subject to organizational permissions and policies; check the applicable experience rather than assuming a uniform write default.' Cite https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq#work-iq-key-features, which says 'Write operations are on by default. Your organization's permissions and policies still apply.'"
+      "fix": "Attribute the default explicitly to this guide. Add: 'The Copilot Studio Microsoft Copilot harness guide separately says write operations are on by default, subject to the organization's permissions and policies.' Cite https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq#work-iq-key-features. Do not infer the tenant policy switch's default from either statement."
     },
     {
-      "n": 24,
-      "where": "Why it matters: second paragraph",
+      "n": 17,
+      "where": "What's changing: third paragraph",
       "type": "behaviour",
+      "claim": "Mutation operations include create, update, delete and actions such as sending email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
+      "quote": "This restriction includes create, update, delete, and action requests that modify data, such as sending email.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters: second paragraph",
+      "type": "applicability",
       "claim": "Administrators can enable supported mutation scenarios through tenant policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
@@ -289,31 +223,20 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing: third paragraph",
-      "type": "absence",
-      "claim": "Learn does not identify its MCP policy guide as documentation for this particular roadmap item.",
+      "n": 19,
+      "where": "Risk assessment: Security & identity; Governance controls: paragraph after table",
+      "type": "behaviour",
+      "claim": "Per-user, per-app, per-agent and scenario-specific policy templates are not part of the initial policy control surface.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Work IQ\" \"570652\" \"policy\" \"retroactive\". Read the roadmap and MCP policy guide; neither links the guide to roadmap item 570652, and the search returned no passage making that connection.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
+      "quote": "Tenant-level control applies across the tenant. Per-user, per-app, per-agent, or scenario-specific policy templates aren't part of the initial policy control surface.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing: fourth paragraph; Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "The roadmap item's scope beyond documented MCP controls, including additional data-access controls and its lifecycle or Agent 365 relationship, remains unspecified.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Work IQ enable service principal admin center UI policy existing agents retroactive Agent 365 roadmap 570652; \"Work IQ\" \"570652\" \"policy\" \"retroactive\". Read MCP policy, Copilot Studio and Foundry guides; no passage specifies this roadmap item's wider scope.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Data exposure; Governance controls: after table; rationale: risk",
-      "type": "applicability",
+      "n": 20,
+      "where": "Risk assessment: Data exposure; Governance controls; rationale: risk",
+      "type": "behaviour",
       "claim": "Policy cannot grant access beyond the signed-in user's existing Microsoft 365 permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
@@ -322,76 +245,21 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls table",
-      "type": "role",
-      "claim": "The access-control guide requires AI Administrator for settings in the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access",
-      "quote": "AI Administrator role to work with settings in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[1].note; Risk assessment: Security & identity; sources",
+      "n": 21,
+      "where": "controls[0].note; Risk assessment: Change & support; Governance controls: rendered note",
       "type": "behaviour",
-      "claim": "The access-control guide is preview documentation.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"Manage AI experience access\" \"Work IQ\" \"preview\". Read the cited guide in full and matching search excerpts; it has no preview label. The Copilot Studio guide marks individual workloads as preview, not this access-control guide.",
-      "severity": "major",
-      "fix": "Remove 'Source is preview documentation.' from controls[1].note and the rendered note; remove '(preview)' after 'access-control guide' in Security & identity; change its source title to 'Manage AI experience access to Business Applications in Work IQ'. Keep the AI Administrator requirement."
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "The enablement guide requires a Global Administrator for one-time Work IQ setup.",
+      "claim": "A policy change can take up to 24 hours to apply across the tenant.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
-      "quote": "A user with Global Administrator role for the one-time Work IQ setup",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp#open-policy-settings-in-the-microsoft-365-admin-center",
+      "quote": "After you save the setting, it can take up to 24 hours for the policy change to apply across your tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment: Security & identity; controls[0].note",
-      "type": "role",
-      "claim": "The policy guide asks for an account permitted to manage tenant-level Work IQ or Copilot settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "Sign in with an account that has permission to manage tenant-level Work IQ or Copilot settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The Policy tab guide itself names no built-in administrator role.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Work IQ MCP tenant policy default enabled disabled governance licensing price. Read the complete policy-governance-mcp guide, including its access instructions; it asks for tenant-setting permissions without naming a built-in role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Change & support",
+      "n": 22,
+      "where": "Risk assessment: Change & support; Governance controls: paragraph after table",
       "type": "behaviour",
-      "claim": "Existing MCP callers can encounter policy denials when tenant policy is applied.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "An MCP request can fail because of tenant policy even when the user is authenticated and the app has the required OAuth permission.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Change & support; Governance controls: after table",
-      "type": "behaviour",
-      "claim": "Learn says to treat policy-denied responses as governance decisions, not transient failures to retry.",
+      "claim": "Learn tells developers to treat policy denials as governance decisions, not transient failures to retry.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
       "quote": "Treat policy-denied responses as governance decisions, not transient failures to retry automatically.",
@@ -399,164 +267,263 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[0].note; Risk assessment: Change & support; Governance controls table",
+      "n": 23,
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "A saved tenant policy change can take up to 24 hours to apply.",
+      "claim": "Existing authenticated callers can encounter tenant policy denials.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "After you save the setting, it can take up to 24 hours for the policy change to apply across your tenant.",
+      "quote": "For developers, these controls mean an MCP request can fail because of tenant policy even when the user is authenticated and the app has the required OAuth permission.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "Retroactive evaluation or remediation of already-created agents is not described.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Work IQ enable service principal admin center UI policy existing agents retroactive Agent 365 roadmap 570652; \"Work IQ\" \"570652\" \"policy\" \"retroactive\". Read MCP policy and Copilot Studio guides; request-time enforcement is documented, retroactive agent remediation is not.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[0].ui; Governance controls table",
+      "n": 24,
+      "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "Tenant policy is reached in Microsoft 365 admin center through Agents > Tools > Work IQ MCP > Policy.",
+      "claim": "The tenant policy settings are at Microsoft 365 admin center > Agents > Tools > Work IQ MCP > Policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp#open-policy-settings-in-the-microsoft-365-admin-center",
-      "quote": "In the left navigation, select Agents > Tools. In the tools registry, select Work IQ MCP. On the Work IQ MCP details pane, select the Policy tab when it's available.",
-      "severity": "minor",
-      "fix": "Keep the documented path and add to controls[0].note and its rendered note: 'On the Policy tab, review the current policy state and turn policy on or off for the tenant.' The path reaches the correct control page but stops before its action."
-    },
-    {
-      "n": 38,
-      "where": "controls[0].api; Governance controls table",
-      "type": "absence",
-      "claim": "No automation call for the Work IQ MCP tenant policy switch is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Work IQ MCP policy Microsoft Graph beta API update Allowed Disallowed block server; \"Work IQ\" \"policy\" \"Microsoft Graph\" \"PATCH\". Read policy-governance-mcp and returned Graph-related excerpts; no versioned operation for this switch was documented.",
+      "quote": "In the left navigation, select Agents > Tools.\n4. In the tools registry, select Work IQ MCP.\n5. On the Work IQ MCP details pane, select the Policy tab when it's available.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[0].note; Governance controls table",
-      "type": "availability",
-      "claim": "Access to Work IQ MCP and the appropriate admin permissions are conditions for seeing its policy settings.",
+      "n": 25,
+      "where": "controls[0].api",
+      "type": "absence",
+      "claim": "No automation operation for the Work IQ MCP tenant policy switch is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
+      "source": null,
+      "quote": "Searched: Microsoft Graph beta \"Work IQ MCP\" policy update block API; Work IQ MCP policy governance default enabled disabled tenant policy Graph API PATCH policy settings block server. Read Policy governance for Work IQ MCP; no setting operation or endpoint found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].note; Governance controls: rendered note",
+      "type": "availability",
+      "claim": "Tenant access to Work IQ MCP and appropriate account permissions are prerequisites for seeing its policy settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp#open-policy-settings-in-the-microsoft-365-admin-center",
       "quote": "If you don't see the Work IQ MCP policy settings, check that your tenant has access to Work IQ MCP and that your admin account has the required permissions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[1].ui; Governance controls table",
+      "n": 27,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The Policy tab guide asks for permission to manage tenant-level Work IQ or Copilot settings but does not name a built-in administrator role.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Work IQ MCP policy governance default enabled disabled tenant policy Graph API PATCH policy settings block server. Read Policy governance for Work IQ MCP in full: account permission to manage tenant-level Work IQ or Copilot settings is stated; no built-in role is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "The tenant's Work IQ MCP server can be blocked in Microsoft 365 admin center through Agents > Tools > Work IQ MCP > Block.",
+      "claim": "Tenant-wide Work IQ MCP server access can be blocked at Microsoft 365 admin center > Agents > Tools > Work IQ MCP > Block.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access#work-iq-mcp-server-access-control",
-      "quote": "Select Agents > Tools. Select Work IQ MCP. Review its current availability. To block access to the server, select Block.",
+      "quote": "Sign in to the Microsoft 365 admin center.\n2. Select Agents > Tools.\n3. Select Work IQ MCP.\n4. Review its current availability.\n\nTo block access to the server, select Block.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].api",
+      "type": "absence",
+      "claim": "No automation operation for the Work IQ MCP server Block control is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Work IQ MCP\" \"block\" \"Graph\" API access control; Microsoft Graph beta \"Work IQ MCP\" policy update block API. Read Manage AI experience access to Business Applications in Work IQ and matching migration excerpts; no server-block API operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls: rendered note",
+      "type": "role",
+      "claim": "The access-control guide requires AI Administrator for Microsoft 365 admin center settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access",
+      "quote": "AI Administrator role to work with settings in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].note; Risk assessment: Security & identity; sources",
+      "type": "behaviour",
+      "claim": "The access-control guide is preview documentation.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Manage AI experience access\" \"Work IQ\" \"preview\". Read the cited access-control guide in full and matching search results; no preview label appears on that guide. Other Work IQ pages mark particular experiences or workloads as preview.",
+      "severity": "major",
+      "fix": "Remove 'Source is preview documentation.' from controls[1].note and the rendered note; remove '(preview)' after 'access-control guide' in Security & identity; change the source title to 'Manage AI experience access to Business Applications in Work IQ'. Keep the AI Administrator requirement."
+    },
+    {
+      "n": 32,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "POST /v1.0/servicePrincipals with appId fdcc1f02-fc51-4226-8753-f668596af7f7 provisions the Work IQ service principal for the organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq#enable-work-iq-api-in-your-organization",
+      "quote": "Set the method to POST and the URL to https://graph.microsoft.com/v1.0/servicePrincipals.\n\"appId\": \"fdcc1f02-fc51-4226-8753-f668596af7f7\"",
+      "severity": "minor",
+      "fix": "Set controls[2].api.call and the rendered call to 'POST /v1.0/servicePrincipals'. Add to its note: 'The request body sets appId to fdcc1f02-fc51-4226-8753-f668596af7f7.' Preserve the existing CLI alternative."
+    },
+    {
+      "n": 33,
+      "where": "controls[2].ui",
+      "type": "absence",
+      "claim": "No admin-center UI path for manually enabling the Work IQ resource is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Work IQ\" \"enable\" \"service principal\" \"admin center\". Read Enable your tenant for Work IQ: its Admin center tab actually instructs use of Graph Explorer POST /v1.0/servicePrincipals; it supplies no admin-center navigation path for this operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[2].note; Governance controls: rendered note",
+      "type": "command",
+      "claim": "az ad sp create --id <appId> is an alternative way to create the Work IQ service principal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq#enable-work-iq-api-in-your-organization",
+      "quote": "Create the Work IQ service principal in your organization by running the following command.\n\naz ad sp create --id fdcc1f02-fc51-4226-8753-f668596af7f7",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "App consent is granted under Entra ID > App registrations > app > API permissions > Grant admin consent for [your tenant], and revoked there by selecting WorkIQAgent.Ask > Revoke admin consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq#data-governance-and-compliance",
+      "quote": "go to Entra ID > App registrations > select the app > API permissions. Select Grant admin consent for [your tenant].\nRevoke consent: On the same API permissions page, select the WorkIQAgent.Ask permission and select Revoke admin consent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "az ad app permission admin-consent --id <appId> grants consent for the app's requested Work IQ permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/quickstart#register-the-application-in-microsoft-entra",
+      "quote": "Add the WorkIQAgent.Ask delegated permission and grant consent.\naz ad app permission admin-consent --id $APP_ID",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[3].note; Governance controls: second paragraph after table",
+      "type": "applicability",
+      "claim": "The app must request WorkIQAgent.Ask for the consent operation described.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/quickstart#register-the-application-in-microsoft-entra",
+      "quote": "The WorkIQAgent.Ask permission lets the app, on behalf of the signed-in user, query their Microsoft 365 work intelligence (mail, files, meetings, chats) through Work IQ.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[3].note; Governance controls: second paragraph after table",
+      "type": "command",
+      "claim": "The current quickstart runs az ad app permission add before az ad app permission admin-consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/quickstart#register-the-application-in-microsoft-entra",
+      "quote": "az ad app permission add --id $APP_ID \\\n  --api fdcc1f02-fc51-4226-8753-f668596af7f7 \\\n  --api-permissions \"0b1715fd-f4bf-4c63-b16d-5be31f9847c2=Scope\"\naz ad app permission admin-consent --id $APP_ID",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "The tenant enablement guide requires a Global Administrator for the one-time Work IQ setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
+      "quote": "A user with Global Administrator role for the one-time Work IQ setup",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: defaultState; rationale: risk",
+      "type": "absence",
+      "claim": "The new governance control's tenant on/off default is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Work IQ\" \"policy\" \"default\" enabled; Work IQ Agent Policy Governance licensing price roadmap 570652 default retroactive existing agents Agent 365. Read roadmap, Policy governance for Work IQ MCP and Work IQ overview; no overall tenant policy-switch default stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "controls[1].api; Governance controls table",
-      "type": "absence",
-      "claim": "No automation call for blocking Work IQ MCP server access is documented.",
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Licensing is unknown and not yet published for the governance control.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Work IQ MCP\" \"block\" \"API\" \"beta\"; Work IQ MCP policy Microsoft Graph beta API update Allowed Disallowed block server. Read manage-ai-experience-access and returned MCP governance excerpts; none gave an operation for this server's availability control.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/#access-and-pricing",
+      "quote": "Work IQ API access is independent of Microsoft 365 Copilot licensing and available through usage-based billing.",
+      "severity": "minor",
+      "fix": "Set licensing.model to 'consumption' and licensing.notes to 'Work IQ API access uses usage-based billing with Copilot Credits; no separate entitlement for this roadmap governance control is published.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/#access-and-pricing. Keep the distinction between product billing and the control's incremental administration cost."
     },
     {
       "n": 42,
-      "where": "controls[2].ui; Governance controls table",
+      "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No native admin-center UI path for provisioning the Work IQ service principal is documented.",
+      "claim": "Microsoft publishes no separate price for this roadmap governance control.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Work IQ enable service principal admin center UI policy existing agents retroactive Agent 365 roadmap 570652. Read enable-work-iq and Foundry setup: the 'Admin center' instructions actually use Graph Explorer and POST /v1.0/servicePrincipals, not a native admin-center setting.",
+      "quote": "Searched: \"Work IQ\" \"Agent Policy Governance\" price license. Read roadmap, Work IQ overview, Enable your tenant for Work IQ, Policy governance for Work IQ MCP and Plan licensing and cost; product usage billing is stated, but no separate governance-control price found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /v1.0/servicePrincipals with appId fdcc1f02-fc51-4226-8753-f668596af7f7 provisions the organisation's Work IQ resource.",
+      "where": "Cost and licensing: first paragraph",
+      "type": "record",
+      "claim": "The roadmap record names no licence, add-on or meter.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq#enable-work-iq-api-in-your-organization",
-      "quote": "Set the method to POST and the URL to https://graph.microsoft.com/v1.0/servicePrincipals. Enter the following in the Request body. { \"appId\": \"fdcc1f02-fc51-4226-8753-f668596af7f7\" }",
-      "severity": "minor",
-      "fix": "Set controls[2].api.call and the rendered call to 'POST /v1.0/servicePrincipals'. Add to its note: 'The request body sets appId to fdcc1f02-fc51-4226-8753-f668596af7f7.' Keep the Azure CLI alternative. The endpoint and property also match https://learn.microsoft.com/graph/api/serviceprincipal-post-serviceprincipals?view=graph-rest-1.0."
+      "source": "roadmap record",
+      "quote": "\"description\": \"Provide administrators with policy-based controls for governing agents and their capabilities at scale.\", \"moreInfoLink\": null",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 44,
-      "where": "controls[2].note; Governance controls table",
-      "type": "command",
-      "claim": "The Work IQ service principal can alternatively be created with az ad sp create --id <appId>.",
+      "where": "Cost and licensing; Governance controls; rationale: cost",
+      "type": "cost",
+      "claim": "Work IQ API use is billed through a consumption-based model using Copilot Credits.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq#enable-work-iq-api-in-your-organization",
-      "quote": "Create the Work IQ service principal in your organization by running the following command. az ad sp create --id fdcc1f02-fc51-4226-8753-f668596af7f7",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations#work-iq-api",
+      "quote": "You pay for use of the Work IQ API through a consumption-based model that uses Copilot Credits.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "controls[3].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "In Microsoft Entra admin center, Entra ID > App registrations > app > API permissions provides Grant admin consent for [your tenant], or WorkIQAgent.Ask > Revoke admin consent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq#data-governance-and-compliance",
-      "quote": "Go to Entra ID > App registrations > select the app > API permissions. Select Grant admin consent for [your tenant]. On the same API permissions page, select the WorkIQAgent.Ask permission and select Revoke admin consent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[3].api; Governance controls table",
-      "type": "command",
-      "claim": "az ad app permission admin-consent --id <appId> grants consent for an app configured to request WorkIQAgent.Ask.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/quickstart#register-the-application-in-microsoft-entra",
-      "quote": "Add the WorkIQAgent.Ask delegated permission and grant consent. az ad app permission admin-consent --id $APP_ID",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[3].note; Governance controls: last paragraph",
-      "type": "command",
-      "claim": "The quickstart adds WorkIQAgent.Ask using az ad app permission add before running admin-consent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/quickstart#register-the-application-in-microsoft-entra",
-      "quote": "az ad app permission add --id $APP_ID --api fdcc1f02-fc51-4226-8753-f668596af7f7 --api-permissions \"0b1715fd-f4bf-4c63-b16d-5be31f9847c2=Scope\"\naz ad app permission admin-consent --id $APP_ID",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
       "where": "Governance controls: first paragraph after table",
       "type": "behaviour",
       "claim": "In the initial release the policy layer is a single tenant-level switch.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: \"Work IQ\" \"policy\" \"Microsoft Graph\" \"PATCH\". Read policy-governance-mcp: it documents tenant-level on/off, supported mutations and toggle-style and numeric settings, not a layer consisting of one switch.",
+      "quote": "Searched: \"Work IQ MCP\" \"single\" \"switch\" policy. Read Policy governance for Work IQ MCP: it documents tenant on/off, supported mutation scenarios, toggle-style settings and numeric settings, not that the whole policy layer consists of one switch.",
       "severity": "major",
       "fix": "Replace 'In the initial release the policy layer is a single tenant-level switch' with 'In the initial release, Work IQ MCP policy control is tenant-level'."
     },
     {
-      "n": 49,
+      "n": 46,
       "where": "Governance controls: first paragraph after table",
       "type": "behaviour",
-      "claim": "More granular policy controls and templates are possible later additions, rather than committed initial capabilities.",
+      "claim": "More granular policy controls or templates are described as possible later additions, not promised features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
       "quote": "More granular controls and policy templates might be added later based on customer requests, feedback, and usage.",
@@ -564,19 +531,63 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 47,
       "where": "Governance controls: first paragraph after table",
       "type": "applicability",
-      "claim": "Consent provides a per-application control over access to Work IQ on behalf of users.",
+      "claim": "Admin consent provides application-level governance of which apps can access Work IQ on behalf of users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq#data-governance-and-compliance",
+      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq#admin-management",
       "quote": "As an Entra admin, you control which applications in your tenant can access Work IQ data on behalf of users.",
       "severity": null,
       "fix": null
     },
     {
+      "n": 48,
+      "where": "What's changing: third paragraph",
+      "type": "absence",
+      "claim": "The cited MCP policy guide does not identify itself as the implementation of this roadmap item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Work IQ Agent Policy Governance licensing price roadmap 570652 default retroactive existing agents Agent 365. Read Policy governance for Work IQ MCP in full and the roadmap record; neither links the guide to roadmap item 570652.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What's changing: final paragraph; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "The roadmap item's scope beyond documented MCP request controls is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Work IQ Agent Policy Governance licensing price roadmap 570652 default retroactive existing agents Agent 365; \"Work IQ\" \"Agent Policy Governance\" price license. Read roadmap, Work IQ overview and MCP policy guide; no expanded scope attributed to this roadmap item found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What's changing: final paragraph; Open questions",
+      "type": "absence",
+      "claim": "The relationship of this specific roadmap item to Agent 365 governance and lifecycle rules remains unconfirmed.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Work IQ Agent Policy Governance licensing price roadmap 570652 default retroactive existing agents Agent 365. Read Work IQ overview, MCP policy guide and matching Agent 365 governance/lifecycle excerpts; none maps this specific roadmap item to those controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 51,
-      "where": "Governance controls: last paragraph",
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Retroactive evaluation or remediation of already-created agents is not described for this item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Work IQ\" \"retroactively\" \"policy\". Read Policy governance for Work IQ MCP and matching Work IQ overview and Agent 365 excerpts; request-time enforcement is documented, but no retroactive agent evaluation or remediation for this item is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls: second paragraph after table",
       "type": "applicability",
       "claim": "Spending policies can include or exclude Work IQ API.",
       "status": "supported",
@@ -586,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Governance controls: last paragraph",
+      "n": 53,
+      "where": "Governance controls: second paragraph after table",
       "type": "applicability",
-      "claim": "Spending policies can set consumption limits for the services and users they cover.",
+      "claim": "Spending policies can set spending limits for covered users and services.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations#work-iq-api",
       "quote": "Set policy and per-user limits | Limit monthly consumption for selected user groups and the services covered by their policies.",
@@ -597,8 +608,8 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Governance controls: last paragraph",
+      "n": 54,
+      "where": "Governance controls: second paragraph after table",
       "type": "behaviour",
       "claim": "Spending policies do not reserve credits for a workload, user or group.",
       "status": "supported",
@@ -608,26 +619,37 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Governance controls: last sentence",
+      "n": 55,
+      "where": "Governance controls: final sentence",
       "type": "behaviour",
-      "claim": "The linked Copilot Credits setup guide describes general usage-based billing and spending-policy setup.",
+      "claim": "The linked Copilot Credits setup guide documents general spending-policy setup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-setup",
       "quote": "Use the Cost Management dashboard in the Microsoft 365 admin center to enable usage-based billing, activate the default spending policy, create identity-based and resource-based spending policies.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 56,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The supplied roadmap record was modified on 2026-10-19T23:15:15.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-10-19T23:15:15\"",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T07:35:26.491Z",
+    "at": "2026-12-19T10:26:57.238Z",
     "summary": {
       "links": 14,
-      "unreachable": 10,
+      "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -643,8 +665,8 @@
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
@@ -653,18 +675,18 @@
       },
       {
         "url": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/quickstart",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp#open-policy-settings-in-the-microsoft-365-admin-center",
@@ -673,33 +695,33 @@
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access#work-iq-mcp-server-access-control",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq#enable-work-iq-api-in-your-organization",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq#data-governance-and-compliance",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/quickstart#register-the-application-in-microsoft-entra",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations#work-iq-api",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-setup",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -721,35 +743,30 @@
         "side": "ui",
         "governs": "Work IQ MCP server access",
         "docs": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access#work-iq-mcp-server-access-control",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Agents",
           "Tools",
           "Work IQ MCP",
           "Block"
         ],
-        "missing": [
-          "Agents",
-          "Tools",
-          "Work IQ MCP",
-          "Block"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Work IQ API enablement for the organisation",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq#enable-work-iq-api-in-your-organization",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/servicePrincipals",
-        "found": false
+        "found": true
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Admin consent for an app to ask Work IQ",
         "docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq#data-governance-and-compliance",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Entra ID",
           "App registrations",
@@ -758,11 +775,7 @@
           "Revoke admin consent"
         ],
         "missing": [
-          "Entra ID",
-          "App registrations",
-          "API permissions",
-          "Grant admin consent for  ; WorkIQAgent.Ask",
-          "Revoke admin consent"
+          "Grant admin consent for  ; WorkIQAgent.Ask"
         ]
       },
       {
@@ -770,9 +783,9 @@
         "side": "api",
         "governs": "Admin consent for an app to ask Work IQ",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/quickstart#register-the-application-in-microsoft-entra",
-        "reachable": false,
+        "reachable": true,
         "token": "az ad app",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -804,6 +817,12 @@
     },
     {
       "date": "2026-12-07",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

@@ -3,7 +3,7 @@
   "roadmapId": 570467,
   "title": "Microsoft Teams: meeting policy setting for profanity filtering in transcripts",
   "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "date": "2026-12-19",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,19 +14,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 49,
-    "confirmed": 47,
+    "claims": 44,
+    "confirmed": 42,
     "unconfirmed": 0,
     "contradicted": 2,
     "blocker": 0,
     "major": 0,
     "minor": 3
   },
-  "summary": "The briefing passes: the filtering controls, default, rollout information and administrator roles are supported, and the warning about the conflicting PowerShell release note remains accurate. Minor corrections should acknowledge the general Teams licence requirement and remove governance instructions or undocumented-control statements that have no matching table row. Directions in the earlier verifier comment were ignored as historical material, not followed as instructions.",
+  "summary": "The filtering control, default, rollout information and commands are supported. Minor corrections should acknowledge the general Teams licence requirement and remove governance instructions and a claimed missing switch that have no corresponding controls-table rows.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; controls[0]; rationale: risk",
+      "where": "summary; What's changing; controls[0]",
       "type": "record",
       "claim": "A Teams meeting policy controls whether profane words are masked in live transcription.",
       "status": "supported",
@@ -37,12 +37,12 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; controls[0]; Risk assessment: Data exposure",
+      "where": "summary; What's changing; Risk assessment: Data exposure; controls[0]",
       "type": "record",
-      "claim": "The policy also controls masking in saved meeting transcripts.",
+      "claim": "The filtering policy also controls masking in the saved meeting transcript.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Teams administrators will be able to use a meeting policy to control whether profane words are masked in live transcription and saved meeting transcripts.",
+      "quote": "When an organizer is assigned a policy that turns filtering off, profane words can appear without masking in both the live and saved transcript",
       "severity": null,
       "fix": null
     },
@@ -50,51 +50,7 @@
       "n": 3,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; rationales",
       "type": "default",
-      "claim": "Transcript profanity filtering is on by default.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Filtering remains on by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "controls[0].scope; What's changing; Scope; Governance controls",
-      "type": "record",
-      "claim": "The meeting organiser's assigned policy determines the filtering behaviour.",
-      "status": "supported",
-      "source": "Message Center post MC1478003",
-      "quote": "The meeting organizer's assigned policy determines the behavior for the meeting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing; Why it matters; Risk assessment; rationale: impact",
-      "type": "record",
-      "claim": "Turning filtering off can expose otherwise masked words in the organiser's scheduled meetings' live transcripts.",
-      "status": "supported",
-      "source": "Message Center post MC1478003",
-      "quote": "If an administrator turns filtering off for the policy assigned to a meeting organizer, words that would otherwise be masked can appear in both the live and saved transcript for that organizer's scheduled meetings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: impact",
-      "type": "record",
-      "claim": "Turning filtering off can expose otherwise masked words in the organiser's scheduled meetings' saved transcripts.",
-      "status": "supported",
-      "source": "Message Center post MC1478003",
-      "quote": "If an administrator turns filtering off for the policy assigned to a meeting organizer, words that would otherwise be masked can appear in both the live and saved transcript for that organizer's scheduled meetings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing; Why it matters; summary",
-      "type": "record",
-      "claim": "Leaving filtering on preserves existing transcript-masking behaviour.",
+      "claim": "Filtering remains on by default, preserving the existing masking behaviour unless an administrator changes it.",
       "status": "supported",
       "source": "Message Center post MC1478003",
       "quote": "The setting will be on by default, preserving the current transcript-masking behavior unless an administrator changes the assigned policy.",
@@ -102,21 +58,21 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "summary; What's changing; Scope; rationale: risk",
+      "n": 4,
+      "where": "What's changing; Why it matters; Scope; controls[0].note; Governance controls",
       "type": "record",
-      "claim": "No administrator action is required to preserve current behaviour.",
+      "claim": "The meeting organiser's assigned policy determines masking for that organiser's scheduled meetings.",
       "status": "supported",
       "source": "Message Center post MC1478003",
-      "quote": "No action is required to preserve current behavior.",
+      "quote": "If an administrator turns filtering off for the policy assigned to a meeting organizer, words that would otherwise be masked can appear in both the live and saved transcript for that organizer's scheduled meetings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing; Scope",
+      "n": 5,
+      "where": "What's changing; controls[3].note; Governance controls",
       "type": "record",
-      "claim": "The new setting does not change participants' live-caption profanity preferences.",
+      "claim": "The change adds no organiser-level control.",
       "status": "supported",
       "source": "Message Center post MC1478003",
       "quote": "This change does not add an organizer-level control and does not change each participant's live-caption profanity preference.",
@@ -124,185 +80,86 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "controls[0].ui; What's changing; Governance controls; Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "The filtering control is at Teams admin center > Meetings > Meeting policies > policy > Meeting settings > Recording and transcription > Filter out profane words in live transcription.",
+      "n": 6,
+      "where": "What's changing; Why it matters; controls[3].note; Governance controls",
+      "type": "record",
+      "claim": "Organisers and co-organisers receive no per-meeting filtering override.",
       "status": "supported",
       "source": "Message Center post MC1478003",
-      "quote": "A new Filter out profane words in live transcription setting will be available in the applicable Teams meeting policy under Meeting settings > Recording and transcription.",
+      "quote": "The meeting organizer's assigned policy determines the behavior for the meeting. Organizers and co-organizers do not receive a per-meeting override.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -FilterProfanityInTranscript Enabled|Disabled configures transcript profanity filtering.",
+      "n": 7,
+      "where": "What's changing; Risk assessment: Change & support; Scope; controls[2].note",
+      "type": "record",
+      "claim": "Live captions continue to follow each participant's existing profanity preference, independently of this transcript setting.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "Controls whether meeting transcripts filter profanity.\n\nPossible values are:\n\n- **Enabled**: Filters profanity from the meeting transcript.\n- **Disabled**: Does not filter profanity from the meeting transcript.",
+      "source": "roadmap record",
+      "quote": "while live captions continue to follow each participant's existing profanity setting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
-      "where": "controls[1].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Transcription is at Teams admin center > Meetings > Meeting policies > policy > Transcription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Toggle **Transcription** **On** or **Off**. This setting is **On** by default for new policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "controls[1].api; Governance controls",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true|$false allows or prohibits transcription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "Determines whether post-meeting captions and transcriptions are allowed in a user's meetings. Set this to TRUE to allow. Set this to FALSE to prohibit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "controls[1].governs; controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The existing Transcription policy setting controls whether meeting transcription is allowed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Transcription is both a per-organizer and per-user policy setting. For meetings and events to include transcripts, the organizer must have this setting turned on. The user who starts the recording or transcript must also have this setting turned on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "controls[2].ui; controls[2].api; Open questions",
-      "type": "absence",
-      "claim": "An administrator control over each participant's live-caption profanity preference is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams profanity administrator captions. Read meeting-transcription-captions, teams-admin release notes, Set-CsTeamsMeetingPolicy and Set-CsTeamsMeetingConfiguration; no administrator control for caption-profanity preferences found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "controls[2].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Users can update their live-caption profanity preference in settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
-      "quote": "Users can update this preference in settings at any time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Licensing is unknown because no licence specific to the filtering setting is published.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": "minor",
-      "fix": "Set licensing.model to included. Replace licensing.notes and the opening Cost and licensing paragraph with: 'Except for joining Teams meetings anonymously, each user in the organisation needs a Teams licence to use Teams. Microsoft has not published a licence requirement specific to this filtering setting.' Add https://learn.microsoft.com/microsoftteams/user-access to sources. Keep only the feature-specific licensing gap in Open questions and the cost rationale."
-    },
-    {
-      "n": 18,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "No licence requirement, meter or price specific to transcript profanity filtering is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: FilterProfanityInTranscript license; Teams profanity transcript pricing licensing. Read MC1478003, the cmdlet parameter, user-access, transcription guidance and Teams Premium licensing excerpts; no filtering-specific licence, price or meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
+      "n": 8,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap item is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\",\n  \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "front matter: targetDate; What's changing",
+      "n": 9,
+      "where": "front matter: targetDate, previewDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target date is October CY2026.",
+      "claim": "The roadmap target is October CY2026, with no preview date supplied.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"October CY2026\"",
+      "quote": "\"targetDate\": \"October CY2026\", \"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
+      "n": 10,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\",\n    \"GCC\"\n  ]",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 11,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\n    \"Android\",\n    \"Desktop\",\n    \"iOS\",\n    \"Mac\",\n    \"Web\"\n  ]",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
+      "n": 12,
       "where": "front matter: releasePhase; Scope",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "claim": "The roadmap release phases are General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Targeted Release\"\n  ]",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "front matter: roadmapModified",
+      "n": 13,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap record was modified on 2026-11-04T23:59:50.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-04T23:59:50\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing: rollout paragraph",
-      "type": "date",
       "claim": "MC1478003 was published on 23 September 2026.",
       "status": "supported",
       "source": "Message Center post MC1478003",
@@ -311,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing: rollout paragraph",
+      "n": 14,
+      "where": "What's changing",
       "type": "record",
-      "claim": "MC1478003 gives Targeted Release in Worldwide as early to mid-October 2026.",
+      "claim": "The notice gives early to mid-October 2026 for Targeted Release in Worldwide.",
       "status": "supported",
       "source": "Message Center post MC1478003",
       "quote": "Targeted Release (Worldwide): We will begin rolling out on early October 2026 and expect to complete by mid-October 2026.",
@@ -322,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing: rollout paragraph",
+      "n": 15,
+      "where": "What's changing",
       "type": "record",
-      "claim": "MC1478003 gives General Availability in Worldwide and GCC as mid to late October 2026.",
+      "claim": "The notice gives mid to late October 2026 for General Availability in Worldwide and GCC.",
       "status": "supported",
       "source": "Message Center post MC1478003",
       "quote": "General Availability (Worldwide, GCC): We will begin rolling out on mid-October 2026 and expect to complete by late October 2026.",
@@ -333,8 +190,8 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing: rollout paragraph",
+      "n": 16,
+      "where": "What's changing",
       "type": "record",
       "claim": "MC1478003 sets no act-by date.",
       "status": "supported",
@@ -344,10 +201,43 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[0].note; What's changing; Governance guidance: After rollout; Open questions",
+      "n": 17,
+      "where": "summary; Why it matters",
+      "type": "record",
+      "claim": "No action is required to preserve current transcript-masking behaviour.",
+      "status": "supported",
+      "source": "Message Center post MC1478003",
+      "quote": "No action is required to preserve current behavior.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].ui; What's changing; Governance guidance",
+      "type": "admin-path",
+      "claim": "The Teams admin center path is Meetings > Meeting policies > policy > Meeting settings > Recording and transcription > Filter out profane words in live transcription.",
+      "status": "supported",
+      "source": "Message Center post MC1478003",
+      "quote": "A new Filter out profane words in live transcription setting will be available in the applicable Teams meeting policy under Meeting settings > Recording and transcription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].api; What's changing",
+      "type": "command",
+      "claim": "MicrosoftTeams Set-CsTeamsMeetingPolicy accepts -Identity <policy name> and -FilterProfanityInTranscript Enabled or Disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Controls whether meeting transcripts filter profanity.\n\nPossible values are:\n\n- **Enabled**: Filters profanity from the meeting transcript.\n- **Disabled**: Does not filter profanity from the meeting transcript.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; controls[0].note; Governance guidance: After rollout; Open questions",
       "type": "behaviour",
-      "claim": "The PowerShell reference still warns that the filtering setting has no effect until the feature is fully released.",
+      "claim": "The parameter reference still says the feature is not fully released and the setting has no effect, despite the roadmap's Launched status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
       "quote": "This feature has not been fully released yet, so the setting will have no effect.",
@@ -355,21 +245,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing: PowerShell reference paragraph",
-      "type": "default",
-      "claim": "The documented default for FilterProfanityInTranscript is Enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "| Default value: | Enabled |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
+      "n": 21,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Meeting transcripts are stored with meeting recordings in OneDrive and SharePoint storage.",
+      "claim": "Meeting transcripts are stored together with meeting recordings in OneDrive and SharePoint storage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "Transcripts are stored together with meeting recordings in OneDrive and SharePoint storage.",
@@ -377,95 +256,51 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 22,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not specified whether downstream Copilot recaps receive masked or unmasked text when filtering is off.",
+      "claim": "Microsoft has not documented whether downstream experiences such as Copilot recaps receive masked or unmasked text when filtering is off.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Copilot transcript profanity; site:learn.microsoft.com/microsoftteams profanity transcript Copilot recap. Read copilot-teams-transcription, Set-CsTeamsMeetingPolicy and recap search excerpts; none specifies masking of the text supplied to Copilot or recap.",
+      "quote": "Searched: \"Copilot\" \"profanity\" \"transcript\"; Teams transcript profanity FilterProfanityInTranscript live caption admin override Copilot licensing user-access. Opened meeting-transcription-captions, copilot-teams-transcription, Set-CsTeamsMeetingPolicy and teams-admin; none specifies downstream masking.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 23,
       "where": "Risk assessment: Security & identity; Scope; Governance controls",
       "type": "role",
       "claim": "Teams Administrator can manage meeting policies in the Teams admin center and PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Everything in the Microsoft Teams admin center and associated PowerShell controls, including:\n- Manage meetings, including meeting policies, configurations, and conference bridges.",
+      "quote": "Teams Administrator | Manage the Teams service, and manage and create Microsoft 365 Groups. | Everything in the Microsoft Teams admin center and associated PowerShell controls, including:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 24,
       "where": "Risk assessment: Security & identity; Scope; Governance controls",
       "type": "role",
       "claim": "Teams Communications Administrator can manage meeting policies in the Teams admin center and PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Manage meetings, including meeting policies, configurations, and conference bridges.",
+      "quote": "Teams Communications Administrator | Manage calling and meetings features within the Teams service. | Manage meetings, including meeting policies, configurations, and conference bridges.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Scope: Who configures it",
-      "type": "absence",
-      "claim": "The cited roles page does not name a role specifically for this filtering setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: FilterProfanityInTranscript administrator role Teams. Read using-admin-roles and the FilterProfanityInTranscript reference section; the roles page describes meeting-policy management generally, not a role specific to this setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Security & identity; Governance guidance",
+      "n": 25,
+      "where": "Risk assessment: Security & identity; Governance guidance: At rollout",
       "type": "applicability",
-      "claim": "Meeting policies can be assigned to specific users or groups.",
+      "claim": "Meeting policies can be assigned to specific users or groups using the assignment steps on the transcription page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "For details on assigning policies to users and groups by using PowerShell, see [Assign policies to users and groups](assign-policies-users-and-groups).",
+      "quote": "To specific users: Select your policy, select Manage users > Assign users ... To groups: Select the Group policy assignment tab, select Add, enter the group name, select the policy name, and then select Apply.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Governance guidance: At rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "The Global meeting policy supplies the default for users without an existing policy assignment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "To apply changes to all users in your organization who don't have an existing policy assignment, use the **Global policy**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Administrators can create and assign custom meeting policies instead of using the Global policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "To exclude certain users from the global policy, create and assign a custom meeting policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Change & support; Cost and licensing; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "Microsoft recommends notifying compliance, legal and helpdesk teams about previously masked profanity in saved transcripts.",
-      "status": "supported",
-      "source": "Message Center post MC1478003",
-      "quote": "Notify compliance, legal, and helpdesk teams that saved transcripts may contain profane words that were previously masked.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
+      "n": 26,
       "where": "Governance guidance: Before rollout",
       "type": "record",
       "claim": "Microsoft recommends confirming the business need and reviewing compliance policies and transcript requirements before disabling filtering.",
@@ -476,10 +311,21 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 27,
+      "where": "Risk assessment: Change & support; Cost and licensing; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "Microsoft recommends notifying compliance, legal and helpdesk teams about previously masked words appearing in saved transcripts.",
+      "status": "supported",
+      "source": "Message Center post MC1478003",
+      "quote": "Notify compliance, legal, and helpdesk teams that saved transcripts may contain profane words that were previously masked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "Governance guidance: After rollout",
       "type": "record",
-      "claim": "Microsoft recommends updating internal transcript guidance if the default policy behaviour is changed.",
+      "claim": "Microsoft recommends updating internal transcript guidance if the organisation changes default policy behaviour.",
       "status": "supported",
       "source": "Message Center post MC1478003",
       "quote": "Update internal transcript guidance if your organization changes the default policy behavior.",
@@ -487,92 +333,191 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "This setting changes transcript word filtering rather than introducing autonomous actions.",
+      "n": 29,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is unknown because no licence specific to the filtering setting is published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": "minor",
+      "fix": "Set licensing.model to included. Replace licensing.notes and the opening Cost and licensing paragraph with: 'Except for joining Teams meetings anonymously, each user in the organisation needs a Teams licence to use Teams. Microsoft has not published a licence requirement specific to this filtering setting.' Add https://learn.microsoft.com/microsoftteams/user-access to sources. Retain only the feature-specific licensing gap in Open questions and the cost rationale."
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No licence requirement specific to the transcript-filtering setting is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams license each user organization user-access profanity filtering transcript pricing meter; \"Teams\" \"profanity\" \"meter\" \"license\". Read MC1478003, user-access, meeting-transcription-captions, teams-admin and Set-CsTeamsMeetingPolicy; no filtering-specific licence is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is published for this filtering setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams license each user organization user-access profanity filtering transcript pricing meter; \"Teams\" \"profanity\" \"meter\" \"license\". Read MC1478003, user-access, meeting-transcription-captions, teams-admin and Set-CsTeamsMeetingPolicy; no filtering meter is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No price specific to this filtering setting is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams license each user organization user-access profanity filtering transcript pricing meter; \"Teams\" \"profanity\" \"meter\" \"license\". Read MC1478003, user-access, meeting-transcription-captions, teams-admin and Set-CsTeamsMeetingPolicy; no filtering price is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The transcription control is at Teams admin center > Meetings > Meeting policies > policy > Transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. ... Select the policy that you want to edit or create a new one. ... Toggle Transcription On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true or $false controls whether transcription is allowed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Set-CsTeamsMeetingPolicy -Identity Global -AllowTranscription $true\n\nTo manage meeting transcription using PowerShell, use the -AllowTranscription parameter in Set-CsTeamsMeetingPolicy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The existing Transcription setting allows or prevents transcription rather than deciding whether profane words are masked.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "Controls whether meeting transcripts filter profanity.",
+      "quote": "-AllowTranscription: Determines whether post-meeting captions and transcriptions are allowed in a user's meetings. Set this to TRUE to allow. Set this to FALSE to prohibit.\n-FilterProfanityInTranscript: Controls whether meeting transcripts filter profanity.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Governance controls: paragraph after table",
+      "n": 36,
+      "where": "controls[2].ui; controls[2].api; Open questions",
       "type": "absence",
-      "claim": "No separate tenant-wide master switch for transcript profanity filtering is documented.",
+      "claim": "No administrator UI or automation control over participants' live-caption profanity preference is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams transcript profanity tenant policy. Read Set-CsTeamsMeetingConfiguration, Set-CsTeamsMeetingPolicy, meeting-transcription-captions and MC1478003; found the organiser's meeting-policy setting but no separate tenant-wide filtering switch.",
+      "quote": "Searched: Teams live captions profanity preference administrator policy control override profanity transcript Copilot masked; \"Teams\" \"profanity\" \"admin\" \"captions\". Read meeting-transcription-captions, teams-admin and Set-CsTeamsMeetingPolicy: caption availability, not its profanity preference.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Governance controls: paragraph after table",
+      "n": 37,
+      "where": "controls[3].ui; controls[3].api",
       "type": "absence",
-      "claim": "The cited Learn pages do not describe the filtering control's admin UI location.",
+      "claim": "No separate organiser-level or per-meeting filtering override is documented on the UI or automation surfaces.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Filter out profane words in live transcription. Read meeting-transcription-captions, Set-CsTeamsMeetingPolicy, using-admin-roles and relevant teams-admin release notes; the UI section and label are supplied by MC1478003, not these Learn pages.",
+      "quote": "Searched: Teams FilterProfanityInTranscript tenant wide master switch organizer override meeting settings. Read MC1478003, meeting-transcription-captions, teams-admin and Set-CsTeamsMeetingPolicy. The notice expressly excludes organiser-level controls and per-meeting overrides.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[3].ui; controls[3].api; What's changing; Why it matters; Governance controls",
-      "type": "record",
-      "claim": "There is no organiser-level control or organiser/co-organiser per-meeting override of filtering.",
+      "n": 38,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "Users can update their own live-caption profanity preference in settings.",
       "status": "supported",
-      "source": "Message Center post MC1478003",
-      "quote": "The meeting organizer's assigned policy determines the behavior for the meeting. Organizers and co-organizers do not receive a per-meeting override.",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "This change will only affect users who have never configured their live captions profanity filter preference. Users who have already set their preference will keep their current setting. ... Users can update this preference in settings at any time.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 39,
+      "where": "Governance controls: paragraph after table",
+      "type": "absence",
+      "claim": "Microsoft documents no separate tenant-wide master switch for transcript profanity filtering.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams FilterProfanityInTranscript tenant wide master switch organizer override meeting settings. Read MC1478003, Set-CsTeamsMeetingPolicy, meeting-transcription-captions and teams-admin; the documented filtering control is a meeting-policy parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "The Global meeting policy provides the default for users without another policy assignment, while a custom policy can be assigned to selected users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "To apply changes to all users in your organization who don't have an existing policy assignment, use the Global policy. To exclude certain users from the global policy, create and assign a custom meeting policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls: paragraph after table",
+      "type": "absence",
+      "claim": "The cited Learn pages do not give the new filtering setting's Teams admin center location; that location comes from MC1478003.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams FilterProfanityInTranscript tenant wide master switch organizer override meeting settings. Read meeting-transcription-captions, teams-admin, using-admin-roles and Set-CsTeamsMeetingPolicy. None gives the filtering UI path; MC1478003 supplies its final steps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Who configures it",
+      "type": "absence",
+      "claim": "The cited Learn documentation does not name a role specifically for this filtering setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams transcript profanity FilterProfanityInTranscript live caption admin override Copilot licensing user-access. Read using-admin-roles, meeting-transcription-captions, teams-admin and Set-CsTeamsMeetingPolicy; roles are documented for managing meeting policies generally.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "Governance guidance: Before rollout, At rollout, After rollout; controls",
       "type": "consistency",
-      "claim": "The governance instructions to inventory, configure and review policy assignments have corresponding controls-table coverage.",
+      "claim": "The instructions to inventory, configure and review policy assignments have corresponding controls-table coverage.",
       "status": "contradicted",
       "source": "page",
-      "quote": "identify which organisers each is assigned to / Assign that policy only to named users or groups / Review membership of any filtering-off policy; the table lists filtering, transcription, caption preference and overrides, but not policy assignments.",
+      "quote": "identify which organisers each is assigned to / Assign that policy only to named users or groups / Review membership of any filtering-off policy; the table covers filtering, transcription, caption preference and overrides, but not policy assignments.",
       "severity": "minor",
       "fix": "Remove 'and identify which organisers each is assigned to' from Before rollout. Remove the At rollout bullet beginning 'Assign that policy only to named users or groups' and the After rollout bullet beginning 'Review membership of any filtering-off policy'. Do not add a control row."
     },
     {
-      "n": 48,
+      "n": 44,
       "where": "Governance controls: paragraph after table; controls",
       "type": "consistency",
-      "claim": "The prose's undocumented tenant-wide master switch is represented by a null-sided controls-table row.",
+      "claim": "The claimed undocumented tenant-wide master switch has a corresponding null-sided controls-table row.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Microsoft documents no tenant-wide master switch for it and no organiser-level or per-meeting override; the Global policy is the nearest tenant default. / The table has no tenant-wide master-switch row.",
+      "quote": "Microsoft documents no tenant-wide master switch for it and no organiser-level or per-meeting override; the Global policy is the nearest tenant default. / There is an override row but no tenant-wide master-switch row.",
       "severity": "minor",
       "fix": "Replace 'Microsoft documents no tenant-wide master switch for it and no organiser-level or per-meeting override; the Global policy is the nearest tenant default.' with 'Microsoft documents no organiser-level or per-meeting override; the Global policy is the nearest tenant default.' Do not add a control row."
-    },
-    {
-      "n": 49,
-      "where": "controls[1].note; Governance controls: final paragraph",
-      "type": "behaviour",
-      "claim": "AllowTranscription enables or disables transcription itself, rather than selecting whether transcript profanity is masked.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "Determines whether post-meeting captions and transcriptions are allowed in a user's meetings. Set this to TRUE to allow. Set this to FALSE to prohibit.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T07:35:26.290Z",
+    "at": "2026-12-19T10:26:56.285Z",
     "summary": {
       "links": 6,
-      "unreachable": 4,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -588,23 +533,23 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/teams-admin",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -634,35 +579,31 @@
         "side": "api",
         "governs": "Whether profane words are masked in live and saved meeting transcripts",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether transcription is allowed at all for users with a policy",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Meetings",
           "Meeting policies",
           "Transcription"
         ],
-        "missing": [
-          "Meetings",
-          "Meeting policies",
-          "Transcription"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether transcription is allowed at all for users with a policy",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -700,6 +641,12 @@
     },
     {
       "date": "2026-11-27",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

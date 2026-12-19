@@ -85,15 +85,17 @@ changes:
     note: "First briefing for roadmap item 559028: logged-in user email on the Windows device onboarding page for GCC, GCC High and DoD (Launched)."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
+  date: "2026-12-19"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 55
+  claims: 48
+  confirmed: 47
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -191,10 +193,10 @@ cost: Low. Endpoint DLP is included in Microsoft 365 E5/A5/G5 and the other plan
 impact: Low. Administrators who open the Devices page notice it; the roadmap item describes no change for end users.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity; Scope; controls[1].note; Governance controls / applicability: Device management access is governed by Entra role assignments rather than Purview roles. | Found: Device management currently only supports Entra roles. Purview roles are not supported. | Fix: Retain the attribution to the onboarding overview, and add: 'Microsoft's roles reference also lists the Purview View-Only Device Management role as allowing viewing of Device Management configuration and reports; the pages do not agree on role support.' Cite https://learn.microsoft.com/defender-office-365/scc-permissions#roles-in-microsoft-defender-for-office-365-and-microsoft-purview. | Source: https://learn.microsoft.com/purview/device-onboarding-overview
-- [supported, minor] Governance controls / command: Set-PolicyConfig modifies organization-wide endpoint restrictions. | Found: Use the Set-PolicyConfig cmdlet to modify the endpoint restrictions that are configured in the organization. | Fix: Add https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig to sources, titled 'Set-PolicyConfig'; the briefing relies on this reference but does not cite it. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig
-- [contradicted, minor] front matter: action / consistency: The review action rating treats this existing-page enhancement as an optional capability. | Found: action: "review"; summary: "The Purview device onboarding page shows the signed-in user's email for Windows devices"; Why it matters: "the practical work is small: confirm that Windows devices meet the client prerequisite" | Fix: Set action to 'prepare': the standard assigns prepare to enhancements of an existing experience that arrive anyway and need low-risk checks or communication, including when the default state is unknown.
+- [supported, minor] controls[1].note; Risk assessment: Security & identity; Scope; Governance controls / applicability: Learn says device management supports only Entra roles, not Purview roles, so the briefing governs page access through Entra role assignment. | Found: Device management currently only supports Entra roles. Purview roles are not supported. | Fix: Keep the attribution to the onboarding overview and add: 'Microsoft's roles reference also lists View-Only Device Management as permitting users to view Device Management configuration and reports; the pages disagree on role support.' Cite https://learn.microsoft.com/defender-office-365/scc-permissions, whose View-Only Device Management row says 'View the configuration and reports for the Device Management feature.' | Source: https://learn.microsoft.com/purview/device-onboarding-overview
+- [supported, minor] Governance controls / command: Set-PolicyConfig modifies organisation-wide endpoint restrictions. | Found: Use the Set-PolicyConfig cmdlet to modify the endpoint restrictions that are configured in the organization. | Fix: Add https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig to sources with the title 'Set-PolicyConfig'; the briefing relies on this reference without citing it. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig
+- [contradicted, minor] front matter: action / consistency: The review action rating treats this enhancement to the existing device page as an optional capability. | Found: action: "review"; summary: "The Purview device onboarding page shows the signed-in user's email for Windows devices"; Why it matters: "the practical work is small: confirm that Windows devices meet the client prerequisite" | Fix: Set action to 'prepare': the standard assigns prepare to an enhancement of an existing experience that arrives anyway and requires low-risk checks or communication, including when its default state is unknown.
 -->

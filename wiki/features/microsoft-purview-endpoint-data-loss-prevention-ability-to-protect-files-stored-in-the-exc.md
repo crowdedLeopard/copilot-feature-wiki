@@ -76,15 +76,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 47
+  claims: 52
+  confirmed: 50
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -180,10 +182,10 @@ cost: Low. The only costs the sources show are admin time, device updates and us
 impact: Medium. Users on Windows devices covered by Endpoint DLP policies notice it only if an admin extends enforcement to excluded folders; the affected group is that policy scope, not every user.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: Applications store data in application-data and temporary folders. | Found: The folders where your app can store data. These folders (local, roaming and temporary) are created when your app is installed. | Fix: Add https://learn.microsoft.com/windows/apps/develop/files/file-access-permissions to sources for the application-storage premise in 'Users and applications write to AppData and temporary folders'. | Source: https://learn.microsoft.com/windows/apps/develop/files/file-access-permissions
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The controls table covers the policy-action and device-scope controls requested by the audit-mode pilot checklist step. | Found: Start with an audit-mode pilot on a small device group ... before any block-mode enforcement. Controls: Protection of files in excluded Windows folders; Which Windows folders Endpoint DLP excludes today. | Fix: Remove the checklist bullet 'Start with an audit-mode pilot on a small device group, as the notice recommends, before any block-mode enforcement.' It names policy-action and device-scope controls without table rows. Retain the sourced pilot recommendation in Risk assessment.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The controls table covers the audit-event review control requested by the after-rollout checklist. | Found: Review audit-mode events for files in the newly covered paths and check for noise from applications that write to those folders. Controls: Protection of files in excluded Windows folders; Which Windows folders Endpoint DLP excludes today. | Fix: Remove the checklist bullet 'Review audit-mode events for files in the newly covered paths and check for noise from applications that write to those folders.' It has no monitoring control row; do not add an unverified row.
+- [supported, minor] Why it matters / behaviour: Applications can store data in application-data and temporary folders. | Found: The folders where your app can store data. These folders (local, roaming and temporary) are created when your app is installed. | Fix: Add https://learn.microsoft.com/windows/apps/develop/files/file-access-permissions to sources for the application-storage premise in 'Users and applications write to AppData and temporary folders'. | Source: https://learn.microsoft.com/windows/apps/develop/files/file-access-permissions
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The controls table covers the policy-action and device-scope controls requested by the audit-mode pilot checklist step. | Found: Start with an audit-mode pilot on a small device group ... before any block-mode enforcement. Controls: Protection of files in excluded Windows folders; Which Windows folders Endpoint DLP excludes today. | Fix: Remove the checklist bullet 'Start with an audit-mode pilot on a small device group, as the notice recommends, before any block-mode enforcement.' It has no policy-action or device-scope control row. Retain the sourced pilot recommendation in Risk assessment.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The controls table covers the audit-event review control requested by the after-rollout checklist step. | Found: Review audit-mode events for files in the newly covered paths and check for noise from applications that write to those folders. Controls: Protection of files in excluded Windows folders; Which Windows folders Endpoint DLP excludes today. | Fix: Remove the checklist bullet 'Review audit-mode events for files in the newly covered paths and check for noise from applications that write to those folders.' It has no monitoring control row; do not add an unverified row.
 -->

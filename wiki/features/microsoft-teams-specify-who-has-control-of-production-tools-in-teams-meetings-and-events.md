@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "on"
 action: "prepare"
 licensing:
-  model: "unknown"
-  notes: "Microsoft publishes licensing for the event capabilities this option controls: Manage what attendees see is an advanced event feature, available with licences including Office 365 E1, E3 and E5 and Microsoft 365 E3, E5 and E7. Separate licensing or a meter for the new dropdown is not specified."
+  model: "included"
+  notes: "Microsoft publishes licensing for the event capabilities this option controls: Manage what attendees see is an advanced event feature, available with licences including Office 365 E1, E3 and E5 and Microsoft 365 E3, E5 and E7. The Microsoft Teams Events service plan must be enabled to use advanced event features. Separate licensing or a meter for the new dropdown is not specified."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["teams","teams-events","meeting-policy","adoption","gcc","gcc-high","dod"]
 sources:
@@ -44,7 +44,7 @@ sources:
     url: "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison"
     kind: "learn"
 videos: []
-related: ["meeting-policy","microsoft-teams-chat-for-organizers-and-presenters-in-structured-meetings-and-webinars-on","microsoft-teams-external-presenter-support-for-event-group-chat"]
+related: ["meeting-policy","microsoft-teams-chat-for-organizers-and-presenters-in-structured-meetings-and-webinars-on"]
 controls:
   - governs: "Whether organisers can use the production tools option (tenant switch or default)"
     scope: "tenant"
@@ -61,7 +61,7 @@ controls:
     note: "Path is documented for town halls; the page does not cover webinars or meetings with presenters. Set by the organiser, not an admin."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-18"
+updated: "2026-12-19"
 roadmapModified: "2026-08-17T22:52:47"
 changes:
   - date: "2026-11-18"
@@ -78,19 +78,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 59 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-19"
+    note: "Corrected licensing: added that the Microsoft Teams Events service plan must be enabled for advanced event features, set the licensing model to included, and reworded the impact rationale to what MC1443520 states."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 59 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-19"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 62
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "20d64a577d21f2c33fb3397c297c48b0"
+  claims: 59
+  confirmed: 58
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "967c2d0297bcd590d03ab424cece3ded"
 ---
 
 ## What's changing
@@ -126,7 +130,7 @@ The wiki's view is that service owners should expect questions from event teams 
 
 ## Cost and licensing
 
-Microsoft publishes licensing for the event capabilities this option controls: Manage what attendees see is an advanced event feature, available with licences including Office 365 E1, E3 and E5 and Microsoft 365 E3, E5 and E7 ([Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing)). Separate licensing or a meter for the new production-control dropdown is not specified in the roadmap record, MC1443520 or the Microsoft Support page on production tools.
+Microsoft publishes licensing for the event capabilities this option controls: Manage what attendees see is an advanced event feature, available with licences including Office 365 E1, E3 and E5 and Microsoft 365 E3, E5 and E7 ([Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing)). The Microsoft Teams Events service plan must be enabled to use advanced event features. Separate licensing or a meter for the new production-control dropdown is not specified in the roadmap record, MC1443520 or the Microsoft Support page on production tools.
 
 The only cost the sources show is indirect: MC1443520 recommends informing organisers, updating internal training or event-production documentation and reviewing live event workflows.
 
@@ -179,15 +183,11 @@ The organiser setting is set per event, before or during the event. The path in 
 <!-- rationale
 risk: Low. The option only changes which people in an event already hold production controls, and Microsoft's notice says it is enabled by default; what the default setting of the dropdown is has not been stated.
 cost: Low. The cost the sources show is admin and organiser time for communication and training. Separate licensing or a meter for the new dropdown is not specified; the event features it controls are licensed as advanced event features.
-impact: Medium. Organisers of meetings with presenters and webinars, and the production staff they designate, will see a new option in meeting options; other users will not.
+impact: Medium. Organisers of meetings with presenters and webinars will see a new option in meeting options; Microsoft also identifies designated production staff as affected.
 -->
 
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: Advanced event features are available with Office 365 E1, E3 and E5 and Microsoft 365 E3, E5 and E7, without stating the required service-plan qualification. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: In licensing.notes and the first Cost and licensing paragraph, add immediately after the listed licences: 'The Microsoft Teams Events service plan must be enabled to use advanced event features.' The requirement is stated at https://learn.microsoft.com/microsoftteams/events-licensing. Retain the qualification that separate licensing for the dropdown is not specified. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown because no separate entitlement for the new dropdown is published. | Found: Advanced event features: These licenses provide the full Teams events feature set. They include the foundational capabilities plus advanced features such as event workflows, customization, production controls, monitoring, insights, and higher engagement event capacity. | Fix: Set licensing.model to 'included': the cited events licensing overview supplies the product-level entitlement, including production controls, for this new option. Retain the narrower qualification that separate dropdown licensing is not specified; apply the service-plan qualification identified in the licensing-notes finding. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
-- [unsupported, minor] rationale: impact / behaviour: Designated production staff will see the new dropdown in meeting options. | Found: Searched: Who has control of production tools default specific people; production tools onlineMeeting Graph. Read MC1443520, full Support procedure and Graph beta meetingOptionsWebUrl documentation: staff are affected, but designation is not documented as showing them the dropdown. | Fix: Replace the impact rationale with: 'Medium. Organisers of meetings with presenters and webinars will see a new option in meeting options; Microsoft also identifies designated production staff as affected.' MC1443520 supports both statements.
-- [unsupported, minor] rationale: impact / behaviour: Users other than organisers and designated production staff will not see the new option. | Found: Searched: Who has control of production tools default specific people; production tools onlineMeeting Graph. Read MC1443520, Support production tools and Graph beta onlineMeetingBase: none states this exhaustive restriction on dropdown visibility. | Fix: Remove 'other users will not'. Use the replacement impact rationale: 'Medium. Organisers of meetings with presenters and webinars will see a new option in meeting options; Microsoft also identifies designated production staff as affected.'
+- [unsupported, minor] rationale: risk / behaviour: The option only changes which people in an event already hold production controls. | Found: Searched: Teams production tools control default; "Who has control of production tools". Read MC1443520, the roadmap, the Support page and Plan for Teams events. They describe designating access, not whether selected people already held those permissions. | Fix: Replace the first clause of the risk rationale with: 'Low. The option lets organisers designate who can access production controls'. Retain the statement that Microsoft's notice says the option is enabled by default and that the dropdown's initial selection is not stated.
 -->

@@ -77,15 +77,17 @@ changes:
     note: "Corrected the Edge for Business version to 158, stopped describing the auto-created security groups as read-only, completed the policy path to the enforcement step and dropped checklist items with no matching control."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 71
+  claims: 73
+  confirmed: 72
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -182,8 +184,9 @@ cost: Low. The Purview service description lists inline DLP for cloud apps in th
 impact: Medium. Users inside a policy's scope who use generative AI sites in Edge for Business see audits or blocks, and users under a Block policy also lose access to other browsers.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The controls table covers every control the governance checklist asks administrators to set. | Found: Run new or changed policies in simulation mode first ... The table contains only app scope/enforcement location and configuration resync; neither row covers Policy mode. | Fix: Remove the checklist bullet 'Run new or changed policies in simulation mode first, as the Learn walkthrough does, before switching to enforcement.' It names a setting with no matching control row; do not add a row in this correction.
+- [supported, minor] front matter: licensing.model; Cost and licensing; rationale: cost / licensing: The licensing model is included, based on the browser DLP service-description table. | Found: | Purview Data Loss Prevention (DLP) inline data protection for data sharing to cloud apps in the browser. | Included | Included | | Fix: Keep the cited inclusion table, but add to Cost and licensing: 'Microsoft documentation differs: the other-AI-apps overview says managing browser interactions with third-party AI sites requires enabling pay-as-you-go billing, whereas the browser DLP service-description table lists this capability as Included.' Add https://learn.microsoft.com/purview/ai-other-apps to sources. That overview explicitly includes browser data security among its supported scenarios. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: Every configurable control requested by the governance checklist appears in the controls table. | Found: Run new or changed policies in simulation mode first ... The controls table has only 'Which unmanaged AI apps an inline DLP policy covers, and where it is enforced' and 'Resync of the automatic Edge and Intune configuration'. | Fix: Remove the checklist bullet 'Run new or changed policies in simulation mode first, as the Learn walkthrough does, before switching to enforcement.' Policy mode has no matching control row; do not add a row as part of this correction.
 -->

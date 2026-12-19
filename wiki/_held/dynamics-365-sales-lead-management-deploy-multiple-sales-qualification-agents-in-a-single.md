@@ -4,7 +4,7 @@ slug: "dynamics-365-sales-lead-management-deploy-multiple-sales-qualification-ag
 roadmapId: 578076
 topic: "m365-copilot"
 products: ["Microsoft Copilot (Microsoft 365)","Dynamics 365 Sales"]
-summary: "Dynamics 365 Sales can run several Sales Qualification Agents in one environment, one per product, region or team. Launched per the roadmap; admins create the agents, and usage draws on Copilot Studio message capacity."
+summary: "Dynamics 365 Sales can run several Sales Qualification Agents in one environment, one per product, region or team. Launched per the roadmap; admins create the agents, and usage draws on Copilot Studio capacity."
 status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -64,6 +64,12 @@ sources:
   - title: "SalesAgentProfile (msdyn_salesagentprofile) table/entity reference"
     url: "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_salesagentprofile"
     kind: "learn"
+  - title: "Move data across regions for Copilots, AI agents, and generative AI features"
+    url: "https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot"
+    kind: "learn"
+  - title: "Copilot Studio licensing"
+    url: "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing"
+    kind: "learn"
 videos: []
 related: ["dynamics-365-sales-an-agentic-home-for-all-sales-ai","m365-copilot-sales-development-agent-is-now-available","data-policies"]
 controls:
@@ -121,19 +127,23 @@ changes:
     note: "Correction: the Stop agent risk now gives Learn wording that stopping prevents new lead assignment and affects leads in progress, the claimed documentation conflict is removed, and the dashboard path is completed."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 108 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-19"
+    note: "Correction: completed the admin path for Move data across regions, replaced per-agent mode advice with Learn's one-mode-per-organisation rule, noted Copilot Studio now calls its units Copilot Credits, and removed the reassign step."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 104 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 5
 verification:
   status: "held"
   date: "2026-12-19"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 108
-  confirmed: 105
+  claims: 104
+  confirmed: 102
   unconfirmed: 0
-  contradicted: 3
-  attempts: 2
-  hash: "527124c6b86718af3171a20e76de0c38"
+  contradicted: 2
+  attempts: 3
+  hash: "046f8fd042e567aebc647a3779369104"
 ---
 
 ## What's changing
@@ -156,7 +166,7 @@ If nobody acts, no source says existing single-agent set-ups change. Learn docum
 
 **Data exposure**
 
-- Learn's prerequisites include accepting data movement under Generative AI features > Move data across regions in the Power Platform admin center, a one-time step that sits behind every Sales agent. Confirm that your organisation accepts that before adding agents.
+- Learn's prerequisites include accepting data movement under Power Platform admin center > Manage > Environments > environment > Generative AI features > Edit > Move data across regions, a one-time step that sits behind every Sales agent. Confirm that your organisation accepts that before adding agents.
 - The setup page lists a knowledge-source connector for SharePoint or OneDrive that is needed if an agent is configured to use internal documents for enrichment. Because the roadmap gives each agent its own knowledge sources, check which documents each agent is pointed at.
 
 **Security & identity**
@@ -173,13 +183,13 @@ If nobody acts, no source says existing single-agent set-ups change. Learn docum
 
 - The manage page says that once an agent is configured and started it cannot be deleted; deletion goes through Microsoft Support. Plan agent names and segments before starting them.
 - Edits to an agent apply to new leads; leads already processed on earlier settings are not reprocessed, so a routing change does not fix leads already handled.
-- The billing page says message capacity on the Power Platform environment is consumed by Dynamics 365 Sales environments and other Microsoft services on the tenant, so a heavy agent can use capacity others need.
+- The billing page says Copilot Studio capacity on the Power Platform environment is consumed by Dynamics 365 Sales environments and other Microsoft services on the tenant, so a heavy agent can use capacity others need.
 
 ## Cost and licensing
 
 **Licence.** The setup page lists "You have a Copilot Studio license" among the Sales Qualification Agent prerequisites and links to Copilot Studio licensing. The overview says the agent uses the capacity assigned to your tenant to process leads and generate insights.
 
-**Meter.** The billing page says selected Copilot and agent capabilities in Dynamics 365 Sales use consumption-based billing, charging per use, with Microsoft Copilot Studio messages as the billing unit. You can use prepaid capacity (Copilot Studio message packs) or pay-as-you-go. Both models need the Dynamics 365 Sales environment linked to a Power Platform environment, and prepaid capacity is consumed first. The page points to the Power Platform Licensing Guide for billing and rates.
+**Meter.** The billing page says selected Copilot and agent capabilities in Dynamics 365 Sales use consumption-based billing, charging per use, with Microsoft Copilot Studio messages as the billing unit. The Sales billing page calls the units messages; [Copilot Studio licensing](https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing) calls the common currency Copilot Credits. You can use prepaid capacity (Copilot Studio message packs) or pay-as-you-go. Both models need the Dynamics 365 Sales environment linked to a Power Platform environment, and prepaid capacity is consumed first. The page points to the Power Platform Licensing Guide for billing and rates.
 
 **Limits.** For depleted quota, the page says the AI capability is unavailable until more capacity is added, and that Dynamics 365 Sales sends in-app notifications when quota is low or depleted. For pay-as-you-go, it points to Microsoft Cost Management in the Azure portal to view usage and adjust spending limits (budgets).
 
@@ -204,13 +214,13 @@ Sellers receive leads handed over by an agent, and supervisors monitor them. The
 
 ### At rollout
 
-- Create each agent from the Agent manager in the Dynamics 365 AI hub, choosing Research, or adding Engage where the agent should email leads.
+- Choose the organisation-wide automation mode before deployment; Learn says only one of Research-only and Research and engage can be deployed in an organisation.
 - Test each new agent on a small scale before production, as the setup page recommends, using test leads that match and do not match its selection criteria.
 - Tell sellers and supervisors which agent handles which segment, and where handed-over leads appear.
 
 ### After rollout
 
-- Review the supervisor dashboard (controls table, row 3) and the leads disqualified by an agent, and reassign any worth pursuing.
+- Review the supervisor dashboard (controls table, row 3) and the leads disqualified by an agent.
 - Stop an agent (controls table, row 2) if its outreach goes wrong, and remember Learn says a started agent cannot be deleted without Microsoft Support.
 
 ## Governance controls
@@ -236,22 +246,20 @@ Learn documents no setting that is specific to multi-agent routing, such as the 
 
 - How are leads routed when several agents' selection criteria match, and how is the fallback agent chosen? Watch the Sales Qualification Agent pages on Microsoft Learn.
 - Does each additional agent need its own Azure application, Dataverse app user and shared mailbox, or can agents share them?
-- Is there a separate licence or message rate for additional agents, or does each draw on the same Copilot Studio message capacity as a single agent?
+- Is there a separate licence or message rate for additional agents, or does each draw on the same Copilot Studio capacity as a single agent?
 - Which behaviours in the roadmap item are generally available and which remain in preview, given that both phases are listed?
 - How does the handoff between agents interact with the existing handoff to sellers and with the supervisor's reassign action?
 
 <!-- rationale
 risk: Medium. In Research and engage mode an agent emails leads on its own, and several agents multiply that; Learn documents an admin creating and starting each agent, so nothing runs until someone sets it up.
-cost: Variable. The agent uses Copilot Studio message capacity, prepaid or pay-as-you-go; a rate or licence specific to running several agents is not yet published.
+cost: Variable. The agent uses Copilot Studio capacity, prepaid or pay-as-you-go; a rate or licence specific to running several agents is not yet published.
 impact: Medium. Sales teams, sellers and supervisors using the agents see leads routed, handed over and reassigned; users outside sales qualification do not.
 -->
 
 <!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure, first bullet / admin-path: The briefing gives Generative AI features > Move data across regions in the Power Platform admin center as the route to the data-movement consent control. | Found: In the Generative AI features card, select Edit. The Generative AI features pane is displayed. | Fix: Replace the abbreviated route with 'Power Platform admin center > Manage > Environments > environment > Generative AI features > Edit > Move data across regions'. The current route starts inside an environment without explaining how to reach it and omits Edit. Cite https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot for the completed route. | Source: https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot
-- [contradicted, blocker] Governance guidance: At rollout, first bullet / behaviour: Administrators can create each agent choosing Research or adding Engage according to whether that individual agent should email leads. | Found: Only one of the following modes can be deployed in an organization: | Fix: Replace the bullet with: 'Choose the organisation-wide automation mode before deployment; Learn says only one of Research-only and Research and engage can be deployed in an organisation.' The roadmap does not document removal of that restriction, so do not advise independent mode selection for different agents. This also removes a creation instruction that has no corresponding control row. | Source: https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent
+- [contradicted, blocker] Risk assessment: Data exposure, first bullet / admin-path: Every Sales-agent setup requires accepting Move data across regions via Manage > Environments > environment > Generative AI features > Edit > Move data across regions. | Found: The Move data across regions checkbox isn't displayed for environments in U.S. or government cloud regions. | Fix: Keep the documented path but replace 'a one-time step that sits behind every Sales agent' with 'part of the common one-time setup; the Move data across regions checkbox is not displayed for environments in U.S. or government cloud regions'. This qualification is stated at https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot. | Source: https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; Cost and licensing: Meter; rationale: cost / cost: The Sales billing page describes Microsoft Copilot Studio messages as the billing unit. | Found: These capabilities use Microsoft Copilot Studio messages for AI interactions and tasks, like retrieving information and responding to prompts. Messages are the billing units that measure usage. | Fix: The cited Sales billing page supports this terminology, but https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing says the common currency changed from messages to Copilot Credits on September 1, 2025. Replace unqualified 'message capacity' with 'Copilot Studio capacity' throughout and add: 'The Sales billing page calls the units messages; Copilot Studio licensing calls the common currency Copilot Credits.' Cite both pages. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
-- [contradicted, minor] Governance guidance: After rollout; controls[2] / consistency: The checklist's instruction to reassign disqualified leads has a corresponding governance-control row. | Found: and reassign any worth pursuing. Supervisor view of leads handled, disqualified and handed over by the agent | Fix: Remove 'and reassign any worth pursuing' from the After rollout checklist bullet. Row 3 documents opening the monitoring views, not the Reassign control; no new row is required for this correction.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The governance checklist tells administrators to choose the automation mode, but the controls table has no automation-mode row. | Found: Choose the organisation-wide automation mode before deployment; ... [table controls: AI Agents availability, Stop agent, supervisor view] | Fix: Remove 'Choose the organisation-wide automation mode before deployment;' from the checklist bullet and retain the factual sentence 'Learn says only one of Research-only and Research and engage can be deployed in an organisation.' Do not add a control row.
 -->

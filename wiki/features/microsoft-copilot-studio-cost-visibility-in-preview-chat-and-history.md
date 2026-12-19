@@ -50,16 +50,16 @@ controls:
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
-      path: "Licensing > Products > Copilot Studio > Manage Copilot Credits > environment"
+      path: "Licensing > Products > Copilot Studio > Manage Copilot Credits > environment > Capacity overages > Draw from the available capacity in my tenant"
       docs: "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations"
     api:
       kind: "power-platform-api"
-      call: "PUT https://api.powerplatform.com/licensing/allocationsV2?api-version=2024-10-01 -H \"Authorization: Bearer <access-token>\" -H \"Content-Type: application/json\" -d <body below>"
+      call: "PUT https://api.powerplatform.com/licensing/allocationsV2?api-version=2024-10-01"
       docs: "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations"
-    note: "Needs Power Platform Administrator, Global Administrator or an equivalent licensing role. Governs prepaid capacity; clear tenant draw to contain it. Linked pay-as-you-go usage can continue. Not a display setting."
+    note: "Needs Power Platform Administrator, Global Administrator or an equivalent licensing role. Linked pay-as-you-go usage can continue. Request body sets allocation.quantity and enforcementRules (ruleType TenantPool, enabled false)."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-17"
+updated: "2026-12-19"
 roadmapModified: "2026-09-15T23:00:36"
 changes:
   - date: "2026-11-17"
@@ -78,26 +78,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-19"
+    note: "Corrected: History column now named Estimated credits used; History replay described as stored messages with an activity view; admin path and API call for credit allocation completed and trimmed."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-19"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 64
+  claims: 62
+  confirmed: 61
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "96f4c06d5249e225e9498326ec4bf41a"
+  contradicted: 1
+  attempts: 0
+  hash: "537ab1a53faeb36547bdf1a200873b62"
 ---
 
 ## What's changing
 
 The roadmap item says makers will see their consumption costs inside the Preview tab and in agent history, for preview and testing usage and for every historical run, so they can see costs as they test, iterate and review conversations. The record lists status In development, a target of September CY2026, Worldwide (Standard Multi-Tenant), General Availability and the Web platform. That target month has passed and the record still says In development. The item has no more-info link and does not say which kind of agent it covers.
 
-Microsoft Learn already describes something close for agents powered by the Microsoft Copilot harness. The Preview chat shows a running total of estimated Copilot Credits used during the current test session, and the History view in the Preview tab has a **Credits used** column for past conversations. Learn does not say whether these pages are the shipped form of this roadmap item, so treat the roadmap text as the plan and the Learn pages as the documented behaviour for that harness.
+Microsoft Learn already describes something close for agents powered by the Microsoft Copilot harness. The Preview chat shows a running total of estimated Copilot Credits used during the current test session, and the History view in the Preview tab has an **Estimated credits used** column for past conversations. Learn does not say whether these pages are the shipped form of this roadmap item, so treat the roadmap text as the plan and the Learn pages as the documented behaviour for that harness.
 
 The figures are estimates. Learn says the Preview and Evaluate estimates are near-real-time approximations, and that the Monitor page, updated a few times a day, shows the accurate number of credits consumed. Learn describes Monitor as the final figure and the one that reflects what is billed for the period. Monitor becomes authoritative for the selected period once all its activities have been processed; before then it might not reflect the entire bill.
 
@@ -111,7 +115,7 @@ Microsoft has not stated whether this display is on for every maker or can be sw
 
 **Data exposure**
 
-- The Learn pages show credit figures beside existing conversation details such as status, duration and steps; they describe no new data source. Test conversations in History already hold full transcripts, so the same access considerations apply to who can open an agent in Copilot Studio.
+- The Learn pages show credit figures beside existing conversation details such as status, duration and steps; they describe no new data source. History lets makers review stored conversation messages. Some conversations open in an activity view instead, which can include a notice that some content was not stored.
 
 **Security & identity**
 
@@ -137,7 +141,7 @@ Not yet published: any rate or charge specific to this display, and whether the 
 
 The roadmap item targets makers using Copilot Studio on the web, in the Worldwide (Standard Multi-Tenant) cloud. Other clouds are not listed on the roadmap item.
 
-The Learn pages for the Preview credit display and the History **Credits used** column are written for agents created with the Microsoft Copilot harness, and the History page lists such an agent as a prerequisite. Learn does not state a rollout mechanism, release channel or licence prerequisite for the roadmap item itself. Managing credit allocations needs the Power Platform Administrator or Global Administrator role, or an equivalent role that can manage licensing and capacity.
+The Learn pages for the Preview credit display and the History **Estimated credits used** column are written for agents created with the Microsoft Copilot harness, and the History page lists such an agent as a prerequisite. Learn does not state a rollout mechanism, release channel or licence prerequisite for the roadmap item itself. Managing credit allocations needs the Power Platform Administrator or Global Administrator role, or an equivalent role that can manage licensing and capacity.
 
 ## Governance guidance
 
@@ -149,7 +153,7 @@ The Learn pages for the Preview credit display and the History **Credits used** 
 
 ### At rollout
 
-- Check that a maker in a test environment sees the running total in the Preview chat and the **Credits used** column under History, and record the build or date you checked.
+- Check that a maker in a test environment sees the running total in the Preview chat and the **Estimated credits used** column under History, and record the build or date you checked.
 - Confirm which agent types show the figures, since the roadmap item does not say.
 
 ### After rollout
@@ -164,11 +168,11 @@ The Learn pages for the Preview credit display and the History **Credits used** 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Prepaid Copilot Credits allocated to an environment, and whether it can draw on tenant capacity</strong><br><small>Environment</small><br><small class="controls__note">Needs Power Platform Administrator, Global Administrator or an equivalent licensing role. Governs prepaid capacity; clear tenant draw to contain it. Linked pay-as-you-go usage can continue. Not a display setting.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Licensing › Products › Copilot Studio › Manage Copilot Credits › environment <a href="https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform API</strong><br><code>PUT https://api.powerplatform.com/licensing/allocationsV2?api-version=2024-10-01 -H &quot;Authorization: Bearer &lt;access-token&gt;&quot; -H &quot;Content-Type: application/json&quot; -d &lt;body below&gt;</code> <a href="https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Prepaid Copilot Credits allocated to an environment, and whether it can draw on tenant capacity</strong><br><small>Environment</small><br><small class="controls__note">Needs Power Platform Administrator, Global Administrator or an equivalent licensing role. Linked pay-as-you-go usage can continue. Request body sets allocation.quantity and enforcementRules (ruleType TenantPool, enabled false).</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Licensing › Products › Copilot Studio › Manage Copilot Credits › environment › Capacity overages › Draw from the available capacity in my tenant <a href="https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform API</strong><br><code>PUT https://api.powerplatform.com/licensing/allocationsV2?api-version=2024-10-01</code> <a href="https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-No admin setting for the cost display itself is documented at the time of writing (November 2026). The row above governs prepaid capacity for the spend that the display reveals. It does not hide or show the figures. The request below allocates prepaid credits and disables tenant-pool draw; it does not stop consumption through a linked pay-as-you-go billing plan. Its JSON body is `{"scope":{"environmentId":"<environment-id>"},"allocatedEntitlements":[{"entitlementId":"MCSMessages","allocation":{"quantity":<credit-quantity>},"enforcementRules":[{"ruleType":"TenantPool","enabled":false}]}]}`.
+No admin setting for the cost display itself is documented at the time of writing (November 2026). The row above governs prepaid capacity for the spend that the display reveals. It does not hide or show the figures. The request in that row allocates prepaid credits and disables tenant-pool draw; it does not stop consumption through a linked pay-as-you-go billing plan. Its JSON body is `{"scope":{"environmentId":"<environment-id>"},"allocatedEntitlements":[{"entitlementId":"MCSMessages","allocation":{"quantity":<credit-quantity>},"enforcementRules":[{"ruleType":"TenantPool","enabled":false}]}]}`.
 
 The Power Platform admin center also offers an agent-level monthly limit with a notification threshold and a **Stop usage** option: go to Licensing > Copilot Studio, select **Manage Agents**, select the agent, then **Set limit**. Learn describes this on the [cost management page](https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness). If an environment group rule governs the draw setting, updates made through the admin center or the API are rejected with the `TenantPoolLockedByPolicy` error.
 
@@ -185,13 +189,8 @@ cost: Variable. Testing agents powered by the Microsoft Copilot harness consumes
 impact: Medium. Makers who test agents in Copilot Studio are the people who see the figures; end users and most administrators do not notice it.
 -->
 
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Scope; Governance guidance: At rollout / behaviour: The History column is named Credits used. | Found: Estimated credits used | The estimated Copilot Credits used during the session. | Fix: Replace the bold column label 'Credits used' with 'Estimated credits used' in What's changing, Scope and the At rollout checklist, matching https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/preview-history. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/preview-history
-- [contradicted, blocker] Risk assessment: Data exposure / behaviour: Test conversations in History hold full transcripts without qualification. | Found: Some conversations open in the activity view instead. This view preserves details that the chat replay can't display, such as a trigger's input, planner steps, or a notice that some content wasn't stored. | Fix: Replace 'Test conversations in History already hold full transcripts, so the same access considerations apply to who can open an agent in Copilot Studio.' with 'History lets makers review stored conversation messages. Some conversations open in an activity view instead, which can include a notice that some content was not stored.' The cited History page documents this qualification. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/preview-history
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; controls[0].note; Why it matters; Governance controls; rationale: risk / applicability: Power Platform environment allocations and linked billing plans govern the prepaid and pay-as-you-go spending discussed here. | Found: The capacity and consumption controls in the Power Platform admin center apply across Copilot Studio. They aren't exclusive to the Microsoft Copilot harness. | Fix: Qualify the allocation guidance and row note with: 'These controls apply while spending remains managed in the Power Platform admin center. A Microsoft 365 admin center spending policy takes precedence for the environment or agent usage it covers; Power Platform capacity allocations and linked billing plans do not apply to an environment covered by a resource-based spending policy.' Cite https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs, which states that existing Power Platform capacity allocations and linked billing plans don't apply while spending for that environment is managed by such a policy. | Source: https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Power Platform admin center > Licensing > Products > Copilot Studio > Manage Copilot Credits > environment reaches the allocation pane. | Found: Under Products, select Copilot Studio, and then select Manage Copilot Credits. ... Select the environment that you want to manage. ... Under Capacity overages, select or clear Draw from the available capacity in my tenant | Fix: Set controls[0].ui.path and the rendered table path to 'Licensing > Products > Copilot Studio > Manage Copilot Credits > environment > Capacity overages > Draw from the available capacity in my tenant'. Add to the row note: 'Allocate capacity on the same pane sets the prepaid credit allocation.' The existing path stops early on the correct pane. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
-- [supported, minor] controls[0].api; Governance controls table / command: PUT https://api.powerplatform.com/licensing/allocationsV2?api-version=2024-10-01 updates credit allocations with a bearer token and JSON body. | Found: Invoke-RestMethod -Method Put ... -Uri "$apiBaseUrl/licensing/allocationsV2?api-version=$apiVersion" ... -Headers $headers -ContentType "application/json" -Body $allocationBody | Fix: Replace controls[0].api.call and the rendered table call with 'PUT https://api.powerplatform.com/licensing/allocationsV2?api-version=2024-10-01'. Add to the row note: 'The request body sets scope.environmentId, allocatedEntitlements[].allocation.quantity and allocatedEntitlements[].enforcementRules with ruleType TenantPool and enabled false.' The tutorial supports bearer authorization and JSON ContentType; the pre-check's missing literal Content-Type is not a functional error. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist's instruction to check the agent's Monitor figures has a corresponding monitoring row in the controls table. | Found: Compare a sample of Preview estimates with the agent's Monitor figures to see how far they diverge. / The sole controls row is Prepaid Copilot Credits allocated to an environment, and whether it can draw on tenant capacity. | Fix: Remove the After rollout checklist bullet 'Compare a sample of Preview estimates with the agent's Monitor figures to see how far they diverge.' It asks readers to check Monitor, which has no row in the controls table; do not add a control row in this correction.
 -->

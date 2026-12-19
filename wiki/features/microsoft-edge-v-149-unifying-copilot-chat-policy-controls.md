@@ -66,7 +66,7 @@ controls:
     ui:
       surface: "Microsoft Intune admin center"
       path: "Devices > Manage devices > Configuration > Create > New policy > Settings catalog > Add settings > Microsoft Edge > Feature controls > Control whether Microsoft Copilot Chat shows in the Microsoft Edge for Business toolbar"
-      docs: "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-edge"
+      docs: "https://learn.microsoft.com/intune/solutions/edge-data-security/settings-catalog-step-5"
     api:
       kind: "other"
       call: "Registry value Microsoft365CopilotChatIconEnabled (REG_DWORD) under SOFTWARE\\Policies\\Microsoft\\Edge"
@@ -91,19 +91,23 @@ changes:
     note: "Corrected after verification: noted the Edge management service Copilot icon setting, removed an unsupported autonomy claim and the address bar checklist step, extended the Intune path, and set action to act-now and impact to high."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-19"
+    note: "Corrected after verification: the Intune control now links to the Learn page that documents the Feature controls Copilot Chat setting, and two checklist steps about extension-policy rules were removed."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-19"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 54
-  confirmed: 52
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 2
-  hash: "6ede5889d3444780ffc04dae1fd10947"
+  confirmed: 54
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "a064e8210413eca6cf2b628cb3d5b14b"
 ---
 
 ## What's changing
@@ -155,7 +159,6 @@ The roadmap record lists Worldwide (Standard Multi-Tenant) as the cloud, General
 ## Governance guidance
 
 ### Before rollout
-- Inventory `ExtensionSettings` and `ExtensionInstallBlockList` rules that block the Copilot extension or use the `*` wildcard, because the release notes say they no longer control Copilot Chat.
 - Decide whether Copilot should show in the Edge toolbar for users in Entra ID profiles, and whether the Show Copilot toggle in settings should stay in users' hands.
 
 ### At rollout
@@ -165,7 +168,6 @@ The roadmap record lists Worldwide (Standard Multi-Tenant) as the cloud, General
 
 ### After rollout
 - Open `edge://policy` on test devices to confirm the policy is applied, as the Intune settings catalog page suggests for checking Edge policies.
-- Remove obsolete Copilot-targeting extension rules once the new policy is confirmed.
 - Watch for user reports after the Edge 149 upgrade and update support guidance.
 
 ## Governance controls
@@ -175,7 +177,7 @@ The roadmap record lists Worldwide (Standard Multi-Tenant) as the cloud, General
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether the Microsoft 365 Copilot Chat icon shows in the Edge for Business toolbar</strong><br><small>User</small><br><small class="controls__note">Platform: macOS or Windows 10 and later. Windows registry is shown; Group Policy path is Administrative Templates/Microsoft Edge. Entra ID profiles only. Intune needs the Policy and Profile Manager role.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Manage devices › Configuration › Create › New policy › Settings catalog › Add settings › Microsoft Edge › Feature controls › Control whether Microsoft Copilot Chat shows in the Microsoft Edge for Business toolbar <a href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-edge" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value Microsoft365CopilotChatIconEnabled (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Microsoft 365 Copilot Chat icon shows in the Edge for Business toolbar</strong><br><small>User</small><br><small class="controls__note">Platform: macOS or Windows 10 and later. Windows registry is shown; Group Policy path is Administrative Templates/Microsoft Edge. Entra ID profiles only. Intune needs the Policy and Profile Manager role.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Manage devices › Configuration › Create › New policy › Settings catalog › Add settings › Microsoft Edge › Feature controls › Control whether Microsoft Copilot Chat shows in the Microsoft Edge for Business toolbar <a href="https://learn.microsoft.com/intune/solutions/edge-data-security/settings-catalog-step-5" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value Microsoft365CopilotChatIconEnabled (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -197,10 +199,8 @@ cost: Low. The only cost shown is admin time to move to the policy; the policy p
 impact: High. Users in Microsoft Entra ID Edge profiles notice if the Copilot icon appears or disappears; admins who relied on extension or sidebar blocks notice first.
 -->
 
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].ui; Governance controls table / admin-path: The Intune control's docs link documents the printed route through Feature controls to the named Copilot Chat toolbar setting. | Found: Searched: configure-edge and settings-catalog-step-5. The linked configure-edge page documents generic Edge configuration, not Feature controls or the Copilot setting. The cited settings-catalog-step-5 page documents those final labels. | Fix: Set controls[0].ui.docs and the matching table link to https://learn.microsoft.com/intune/solutions/edge-data-security/settings-catalog-step-5. It documents 'Microsoft Edge\Feature controls' and 'Control whether Microsoft Copilot Chat shows in the Microsoft Edge for Business toolbar'. Keep the existing configure-edge source for the route into the settings catalog.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance: Before rollout and After rollout; Governance controls table / consistency: The checklist asks administrators to inventory and remove extension-policy rules that have no corresponding control rows. | Found: Inventory `ExtensionSettings` and `ExtensionInstallBlockList` rules that block the Copilot extension or use the `*` wildcard Whether the Microsoft 365 Copilot Chat icon shows in the Edge for Business toolbar | Fix: Remove the Before rollout bullet beginning 'Inventory `ExtensionSettings`' and the After rollout bullet beginning 'Remove obsolete Copilot-targeting extension rules': those checklist controls have no table rows. Retain the explanation of the old policies and the migration in What's changing and Why it matters; do not add control rows.
+- [supported, minor] controls[0].ui; Governance controls: table / admin-path: The stated Intune Settings catalog route reaches the Copilot Chat toolbar control under Microsoft Edge > Feature controls. | Found: On Configuration settings, select + Add settings. ... In the Settings picker ... Microsoft Edge\Feature controls | Control whether Microsoft Copilot Chat shows in the Microsoft Edge for Business toolbar | Fix: In both copies of the Intune path, use 'Devices > Manage devices > Configuration > Create > New policy > Settings catalog > Configuration settings > Add settings > Settings picker > Microsoft Edge > Feature controls > Control whether Microsoft Copilot Chat shows in the Microsoft Edge for Business toolbar'. The existing configure-edge source supports the navigation prefix; the cited step-5 page supplies the omitted headings and the control label. | Source: https://learn.microsoft.com/intune/solutions/edge-data-security/settings-catalog-step-5
 -->

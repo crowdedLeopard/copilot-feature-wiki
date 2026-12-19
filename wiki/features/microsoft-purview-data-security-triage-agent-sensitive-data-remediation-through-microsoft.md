@@ -109,10 +109,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-27"
+  status: "verified-with-gaps"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -220,4 +222,13 @@ The policy scope is the routine control over which files trigger reminders. Bloc
 risk: Medium. Once enabled, the agent sends Teams messages that name files and describe the sensitive information found to the user who last modified each file; reminders are off in the one-click default setup.
 cost: Variable. The agent consumes Security Copilot security compute units (SCUs) billed pay-as-you-go; Learn says the remediation capability costs nothing extra beyond the SCUs needed to triage the alert.
 impact: Medium. Purview and Teams admins configure it, and end users who last modified files in policy scope receive the Teams reminders; it is not aimed at all users.
+-->
+
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing / cost: Microsoft's Security Copilot pricing page publishes SCU rates. | Found: You'll be charged for 4 SCUs (at $4 per provisioned SCU) plus 3.2 SCUs (at $6 per overage SCU), totaling $35.20 for that hour. | Fix: Add https://www.microsoft.com/security/pricing/microsoft-security-copilot/ to sources and link 'Security Copilot's pricing pages' to it. No rate needs to be added to the briefing. | Source: https://www.microsoft.com/security/pricing/microsoft-security-copilot/
+- [supported, minor] controls[2].ui; Governance controls; Governance guidance: At rollout / admin-path: App availability is at Teams apps > Manage apps > Data Security Triage Agent > Users and groups > Edit availability. | Found: Go to **Teams apps** > **Manage apps**. ... Search for **Data Security Triage Agent** and select it. ... Go to the **Users and groups** tab. ... Select **Edit availability**. | Fix: The cited feature page supports this path, but https://learn.microsoft.com/microsoftteams/app-centric-management adds an Availability selector. Use 'Teams apps > Manage apps > Data Security Triage Agent > Users and groups > Availability > Edit availability' and note that general Teams guidance includes that selector. | Source: https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-teams-config
+- [supported, minor] controls[2].note; Governance guidance: After rollout / behaviour: General Teams guidance says UI or PowerShell availability changes can take up to 24 hours to apply to all users. | Found: It takes up to 24 hours for the availability changes to take effect. In rare cases, it might take up to six days for the changes to reflect in the client. | Fix: Keep the 24-hour caveat and add 'In rare cases, changes can take up to six days to appear in the client' to controls[2].note and the After rollout propagation sentence, as stated at https://learn.microsoft.com/microsoftteams/app-centric-management. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
+- [supported, minor] controls[3].note; Why it matters; Risk assessment: Change & support / applicability: The feature-specific Teams page says the Microsoft apps toggle must be On for the agent to function. | Found: This toggle must be set to **On** for the Data Security Triage Agent to function. | Fix: Retain the feature-specific prerequisite, but add to controls[3].note: 'General Teams app-centric guidance says org-wide settings do not apply to apps whose availability was individually saved; this differs from the feature-specific prerequisite.' Cite https://learn.microsoft.com/microsoftteams/app-centric-management#default-settings-for-app-availability. | Source: https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-teams-config
 -->
