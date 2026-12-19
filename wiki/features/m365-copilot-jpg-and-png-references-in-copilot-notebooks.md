@@ -84,15 +84,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 75 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-19"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 74
+  claims: 68
+  confirmed: 67
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -196,8 +198,8 @@ cost: Low. Copilot Notebooks needs the Microsoft Copilot or Copilot Chat licence
 impact: Medium. People who use Copilot Notebooks notice it; Microsoft's notice names users with access to Copilot Notebooks as the affected group.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure, first bullet / behaviour: The user's own sharing of a generated output decides who sees it. | Found: Searched: Microsoft 365 Copilot generated Word PowerPoint files share access permissions sensitivity labels sharing settings; opened cpcn-permission. Read architecture-data-protection-auditing and ai-m365-copilot excerpts: inherited protection is documented, not this blanket audience claim. | Fix: Remove ', and the user's own sharing of that output decides who sees it' from the first Data exposure bullet. Retain the supported analysis that sensitive image content can appear in a generated presentation, report or brief.
+- [unsupported, major] Risk assessment: Data exposure, first bullet / behaviour: The user's own sharing of a generated output decides who sees it. | Found: Searched: Microsoft 365 Copilot generated output sharing audience sensitivity label permissions; opened cpcn-permission and architecture-data-protection-auditing. They document organizational sharing settings and inherited protection, not this blanket audience claim. | Fix: Remove ', and the user's own sharing of that output decides who sees it' from the first Data exposure bullet. Keep the statement that sensitive image content can appear in a generated presentation, report or brief.
 -->

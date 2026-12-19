@@ -54,18 +54,20 @@ changes:
     note: "New briefing: folder pane remembers expanded and collapsed folders and shared mailboxes after a restart; no admin setting documented."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 28 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 33 statements contradicted, 3 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-19"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 28
-  confirmed: 27
-  unconfirmed: 1
+  claims: 33
+  confirmed: 30
+  unconfirmed: 3
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "218573b60cd4b34326222144eb0d5997"
 ---
 
@@ -151,8 +153,10 @@ cost: Low. Microsoft publishes no separate licence or meter for this feature; th
 impact: Medium. Users of new Outlook for Windows and Outlook on the web with deep folder trees or several shared mailboxes will notice the folder pane opening as they left it.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions; summary / behaviour: The feature takes no action on mail and is a display change only. | Found: Searched: Outlook remember collapsed storage mailbox device mail actions; Outlook remember expanded collapsed folders shared mailboxes restart default state stored settings policy. Read roadmap and Policy Management; neither explicitly states that no action on mail occurs. | Fix: Replace 'No change: the feature takes no action on mail.' with 'No action on mail is described in the roadmap item.' Replace 'A display change only' in the summary with 'The roadmap describes a display change'.
+- [unsupported, major] summary / behaviour: The feature is a display change only. | Found: Searched: Outlook remember expanded collapsed folders shared mailboxes restart default setting storage policy; "Keep folders expanded" Outlook default storage pricing admin. Read roadmap and Policy Management; neither states that display is the feature's exclusive effect. | Fix: Replace 'A display change only' with 'The roadmap describes a display change'.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action on mail. | Found: Searched: Outlook remember expanded collapsed folders shared mailboxes restart default setting storage policy; "Keep folders expanded" Outlook default storage pricing admin. Read roadmap and Policy Management; no passage states that the feature takes no action on mail. | Fix: Replace 'No change: the feature takes no action on mail.' with 'No action on mail is described in the roadmap item.'
+- [unsupported, blocker] Scope: Users / availability: Anyone using the listed clients is in scope for the change. | Found: Searched: "579187" Outlook user eligibility availability license; "Keep folders expanded" Outlook default storage pricing admin. Read roadmap and licensing-options; these identify platforms and product licences, not universal eligibility for this feature. | Fix: Remove 'anyone using those clients;' from the Users bullet. Retain the assessment that the change matters most to people with many folders or several shared mailboxes.
 -->

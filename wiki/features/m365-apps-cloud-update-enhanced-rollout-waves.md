@@ -103,15 +103,17 @@ changes:
     note: "Corrected: the deadline cut is no longer called the only automatic change, channel moves now noted as following waves, narrowed data and group-membership statements, completed two admin paths, split audit roles by portal and PowerShell, and action is now prepare."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 87 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-28"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
+  claims: 87
+  confirmed: 87
   unconfirmed: 0
   contradicted: 0
   attempts: 0

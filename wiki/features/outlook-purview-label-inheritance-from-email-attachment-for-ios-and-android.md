@@ -84,15 +84,17 @@ changes:
     note: "Corrected after the independent check: added the Purview service description's requirement that the standard/Plan 1 entitlement is also assigned for users with a premium/P2 entitlement."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-27"
+  date: "2026-12-19"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0

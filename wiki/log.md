@@ -2650,3 +2650,12 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-19 lint: 1954 briefings ok, 0 errors (0 quarantined), 27 warnings, 2887 notes; 2064 checked, 0 awaiting correction, 13 held
 - 2026-12-19 index: 1934 briefings, 20 archived, 110 concepts indexed
 - 2026-12-19 digest: 2026-w51 written (293 updated briefings)
+- 2026-12-19 message-center: 835 posts read (federated credential (GitHub Actions OIDC)), 576 in scope and published, 1 new, 0 changed, 235 outside the topics, 24 withheld by the tenant screen (13 targeted-wording, 4 tenant-word, 2 tenant-domain, 1 email-address, 5 guid); 783 in the ledger, 24 with an act-by date ahead (5s)
+- 2026-12-19 ingest: 2439 roadmap items fetched, 1876 in scope, 0 new, 0 changed, 9 queued for compile (copilot-studio 4, power-platform 2, governance 2, m365-copilot 1, modern-work 0; 0 review due; 0 refresh after a Message Center post), 267 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 0 archived, 69 briefed item(s) missing from the feed (1s)
+- 2026-12-19 source watch: 7 of 4575 Microsoft pages cited by 2044 live pages re-read in 1s (4568 read earlier today), 7 read for the first time, 0 changed
+- 2026-12-19 compile: 1 briefings written, 0 rejected by schema, 0 not reached, 1 attempted (copilot, claude-opus-5.5, 96 AI credits)
+- 2026-12-19 verify: 25 checked (4 verified, 18 verified with gaps, 2 held, 1 not reached, 2 live page(s) held on re-check (check-expired 2; blockers: absence 2, availability 1)) on copilot gpt-6.1-sol; 14 page(s) held in total
+- 2026-12-19 spend: 1,450 AI credits this run (96 writing, 1,354 checking); 16,577 of 15,000 today over 9 runs; next run not started: today's budget of 15,000 AI credits is spent (COMPILE_DAILY_CREDITS)
+- 2026-12-19 lint: 1953 briefings ok, 0 errors (0 quarantined), 28 warnings, 2869 notes; 2063 checked, 0 awaiting correction, 14 held
+- 2026-12-19 index: 1933 briefings, 20 archived, 110 concepts indexed
+- 2026-12-19 digest: 2026-w51 written (294 updated briefings)

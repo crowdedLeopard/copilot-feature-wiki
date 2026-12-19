@@ -98,18 +98,20 @@ changes:
     note: "Corrected: case summaries come from Customer Service and lead and opportunity summaries from Sales; removed 'read-only'; completed the AI insight cards path to its setting; dropped an unbacked checklist step."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 85 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 85
+  confirmed: 83
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "a9c94d4cd065796723faaf34b1535130"
 ---
 
@@ -209,8 +211,11 @@ cost: Variable. Row summaries rely on AI Builder, which consumes AI Builder cred
 impact: Medium. Users of model-driven apps that already show row summaries will see a different layout, and the roadmap lists the feature scope as Users (always enabled).
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].api; Governance controls: first row / absence: Automation for the Row summaries environment setting is not yet documented. | Found: Update fields on the environment management setting. PATCH https://api.powerplatform.com/environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01 | Fix: Replace controls[0].api null with kind power-platform-api, call 'PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01', and docs https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings. Add to the row note: 'The Power Platform API (preview) updates the powerApps_EnableFormInsights boolean.' Cite https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/list-environment-management-settings for that property at API version 2024-10-01, and https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-data-grid#ai-row-summaries for the explicit identification of the shared AI insight cards setting as EnableFormInsights. The settings-features page confirms AI insight cards and Row summaries are the same capability. | Source: https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings
+- [contradicted, blocker] controls[1].api; Governance controls: second row / absence: Automation for the equivalent AI insight cards environment setting is not yet documented. | Found: Update fields on the environment management setting. PATCH https://api.powerplatform.com/environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01 | Fix: Replace controls[1].api null with kind power-platform-api, call 'PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01', and docs https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings. Add to the row note: 'The Power Platform API (preview) updates the powerApps_EnableFormInsights boolean.' Cite https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/list-environment-management-settings for the property and https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-data-grid#ai-row-summaries for its connection to AI insight cards. | Source: https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support / behaviour: The FAQ lists no links to related records as a row summary limitation. | Found: Row summaries can't include links to related records. | Fix: Replace 'no links to related records' with 'related-record link limitations'. Add: 'The FAQ says row summaries cannot include related-record links, while the maker guide says those hyperlinks might not render as expected.' The maker guide is https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary#known-limitations and is already cited. | Source: https://learn.microsoft.com/power-apps/maker/common/faq-record-summaries
+- [supported, minor] Risk assessment: Change & support / behaviour: The FAQ lists no links to related records as a row summary limitation. | Found: Row summaries can't include links to related records. | Fix: Replace 'no links to related records' with 'related-record link limitations'. Add: 'The FAQ says row summaries cannot include related-record links, while the maker guide says those hyperlinks might not render as expected.' The differing passage is at https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary#known-limitations, already cited. | Source: https://learn.microsoft.com/power-apps/maker/common/faq-record-summaries
 -->

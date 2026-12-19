@@ -50,15 +50,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 34 statements confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 42 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 41 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
+  date: "2026-12-19"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 41
+  claims: 41
+  confirmed: 40
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -153,8 +155,10 @@ cost: Low. The only cost the sources show is admin and support time to brief pre
 impact: Medium. Anyone who presents on a single display, such as a laptop without a second monitor, will see different Slide Show controls; presenters who use Presenter View on two screens are not the audience in the description.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: A person triggers each action. | Found: Searched: "PowerPoint" "single-screen" "Slide Show" controls automatic actions. Read roadmap and https://learn.microsoft.com/office/vba/api/powerpoint.slideshowsettings excerpt; neither establishes that every action of the new controls is person-triggered. | Fix: Remove ', so a person triggers each action'. Retain the narrower statements that no autonomous behaviour is described and that the controls help the presenter move through slides and stay in command.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: A person triggers each action of the new controls. | Found: Searched: PowerPoint single-screen Slide Show automatic actions; PowerPoint Slide Show popup toolbar policy automatic controls. Read roadmap and /office/vba/api/powerpoint.slideshowsettings; neither establishes that every action of these new controls is person-triggered. | Fix: Remove ', so a person triggers each action'. Keep the statements that no autonomous behaviour is described and that the controls help the presenter move through slides and stay in command.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] summary; front matter: licensing.notes; Cost and licensing; rationale: cost / absence: Microsoft has not published licence terms specific to this feature. | Found: Searched: PowerPoint single-screen licensing price meter. Read /microsoft-365-apps/deploy/about-microsoft-365-apps and /office365/servicedescriptions/office-online-service-description/powerpoint-online; only product-level licence terms found. | Fix: Replace the summary's 'Microsoft has published no admin controls or licence terms for it' with 'Microsoft has published no feature-specific admin controls or licence terms'. The cited Microsoft 365 Apps page already publishes product-level licensing requirements.
 -->

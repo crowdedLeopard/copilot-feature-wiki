@@ -131,19 +131,23 @@ changes:
     note: "Correction: completed the admin path for Move data across regions, replaced per-agent mode advice with Learn's one-mode-per-organisation rule, noted Copilot Studio now calls its units Copilot Credits, and removed the reassign step."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 104 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-19"
+    note: "Correction: the Move data across regions step is now described as part of the common one-time setup, noting the checkbox is not displayed for U.S. or government cloud regions; removed the automation-mode instruction from the checklist."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 104 statements confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-19"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 104
-  confirmed: 102
+  confirmed: 104
   unconfirmed: 0
-  contradicted: 2
-  attempts: 3
-  hash: "046f8fd042e567aebc647a3779369104"
+  contradicted: 0
+  attempts: 0
+  hash: "4f31136affe30e647087536a237ea938"
 ---
 
 ## What's changing
@@ -166,7 +170,7 @@ If nobody acts, no source says existing single-agent set-ups change. Learn docum
 
 **Data exposure**
 
-- Learn's prerequisites include accepting data movement under Power Platform admin center > Manage > Environments > environment > Generative AI features > Edit > Move data across regions, a one-time step that sits behind every Sales agent. Confirm that your organisation accepts that before adding agents.
+- Learn's prerequisites include accepting data movement under Power Platform admin center > Manage > Environments > environment > Generative AI features > Edit > Move data across regions, part of the common one-time setup; the Move data across regions checkbox is not displayed for environments in U.S. or government cloud regions. Confirm that your organisation accepts that before adding agents.
 - The setup page lists a knowledge-source connector for SharePoint or OneDrive that is needed if an agent is configured to use internal documents for enrichment. Because the roadmap gives each agent its own knowledge sources, check which documents each agent is pointed at.
 
 **Security & identity**
@@ -214,7 +218,7 @@ Sellers receive leads handed over by an agent, and supervisors monitor them. The
 
 ### At rollout
 
-- Choose the organisation-wide automation mode before deployment; Learn says only one of Research-only and Research and engage can be deployed in an organisation.
+- Learn says only one of Research-only and Research and engage can be deployed in an organisation.
 - Test each new agent on a small scale before production, as the setup page recommends, using test leads that match and do not match its selection criteria.
 - Tell sellers and supervisors which agent handles which segment, and where handed-over leads appear.
 
@@ -254,12 +258,4 @@ Learn documents no setting that is specific to multi-agent routing, such as the 
 risk: Medium. In Research and engage mode an agent emails leads on its own, and several agents multiply that; Learn documents an admin creating and starting each agent, so nothing runs until someone sets it up.
 cost: Variable. The agent uses Copilot Studio capacity, prepaid or pay-as-you-go; a rate or licence specific to running several agents is not yet published.
 impact: Medium. Sales teams, sellers and supervisors using the agents see leads routed, handed over and reassigned; users outside sales qualification do not.
--->
-
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure, first bullet / admin-path: Every Sales-agent setup requires accepting Move data across regions via Manage > Environments > environment > Generative AI features > Edit > Move data across regions. | Found: The Move data across regions checkbox isn't displayed for environments in U.S. or government cloud regions. | Fix: Keep the documented path but replace 'a one-time step that sits behind every Sales agent' with 'part of the common one-time setup; the Move data across regions checkbox is not displayed for environments in U.S. or government cloud regions'. This qualification is stated at https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot. | Source: https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The governance checklist tells administrators to choose the automation mode, but the controls table has no automation-mode row. | Found: Choose the organisation-wide automation mode before deployment; ... [table controls: AI Agents availability, Stop agent, supervisor view] | Fix: Remove 'Choose the organisation-wide automation mode before deployment;' from the checklist bullet and retain the factual sentence 'Learn says only one of Research-only and Research and engage can be deployed in an organisation.' Do not add a control row.
 -->
