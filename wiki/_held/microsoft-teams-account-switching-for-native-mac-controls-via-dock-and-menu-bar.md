@@ -83,18 +83,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 34 statements confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 37 statements confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 38 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
+  claims: 38
   confirmed: 37
-  unconfirmed: 0
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "ad187bce48f20ae17e806626baf48bc6"
 ---
 
@@ -184,4 +186,10 @@ If nobody acts, Mac users simply find the new controls. The documented [desktop 
 risk: Low. The roadmap describes switching between accounts and tenants users are already signed into, so this is a new route to existing access rather than new access.
 cost: None. The Teams service description says all supported subscription plans are eligible for the Teams desktop clients, and no separate licence or meter is published for this feature.
 impact: Low. The switching capability is aimed at Mac users working across accounts or organisations.
+-->
+
+<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] front matter: defaultState; summary; What's changing; Why it matters / default: The controls are on by default and appear without any administrator action. | Found: Searched: Microsoft Teams Account Switching Native Mac Controls enabled default admin action; Teams Dock account default. Read roadmap, Teams for Mac prerequisites, sign-in-teams and Set-CsTeamsClientConfiguration; no passage states this feature's default or automatic enablement. | Fix: Set defaultState to "unknown". Replace the summary's second sentence with "Optionally review which tenants managed Macs may sign in to." Replace the last sentence of the second paragraph of What's changing with "The roadmap describes another place to switch accounts, but does not state whether the controls appear automatically." Replace "If nobody acts, Mac users simply find the new controls." with "Microsoft has not stated what happens on arrival if administrators take no action."
 -->

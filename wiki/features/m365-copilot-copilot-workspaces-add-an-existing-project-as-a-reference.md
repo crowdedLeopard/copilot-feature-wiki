@@ -74,15 +74,17 @@ changes:
     note: "New briefing: linking an existing Project to a Copilot Workspace, with the Copilot Notebooks Cloud Policy setting as the nearest documented control."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 55 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-19"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 47
+  claims: 55
+  confirmed: 54
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -184,11 +186,11 @@ cost: Low. The only cost the sources show is time to brief users; no licence for
 impact: Low. Only people who use Copilot Workspaces and choose to link a Project notice it, on the web.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first paragraph / behaviour: A Copilot Workspace can be shared. | Found: Searched: "Copilot Workspaces" shared team workspace Microsoft 365; "Copilot Workspaces" "shared" "workspace" "Microsoft Copilot". Read Pages/Notebooks permissions; it supports notebook sharing, not Workspace sharing. The supplied roadmap does not establish sharing. | Fix: Replace 'A Project is, on Learn's description of Cowork projects, a personal space; a workspace can be shared. When someone links a Project to a shared workspace, the question is whether other members' chat answers draw on that project's files, and whether those members gain access to the files themselves.' with 'Learn describes Cowork projects as private to their creator. If Copilot Workspaces support sharing, confirm whether linking a Project lets other members draw on its files in chat or access the files themselves.'
+- [unsupported, major] Why it matters: first paragraph; governance advice; rationale: risk / behaviour: A Copilot Workspace can be shared. | Found: Searched: "Copilot Workspaces" shared sharing members; "Copilot Workspaces" "Project" permissions files access reference. Read Pages/Notebooks permissions and sharing search excerpts; they establish notebook or Loop sharing, not Copilot Workspace sharing. | Fix: Replace 'A Project is, on Learn's description of Cowork projects, a personal space; a workspace can be shared.' with 'Learn describes Cowork projects as private to their creator; whether Copilot Workspaces support sharing is not established by the sources checked.' Change 'When someone links a Project to a shared workspace' to 'If Copilot Workspaces support sharing and someone links a Project'. Make the Before rollout advice conditional: 'If Copilot Workspaces support sharing, advise users to link a Project only when everyone in the workspace may see its files.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; rationale: cost / licensing: Licensing is unknown because no Workspaces-specific licence requirement has been published. | Found: Microsoft Copilot | Users need a Microsoft Copilot license and a qualifying prerequisite license. | Fix: Set licensing.model to 'included' for the published product-level requirement. Replace the first licensing-notes sentence and the first Cost and licensing licence sentence with 'Microsoft Copilot requires a Microsoft Copilot license and a qualifying prerequisite license; no Workspaces-specific licensing requirement was found as of December 2026.' Cite https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements. Narrow the Not yet published statement and cost rationale to Workspaces-specific licensing, preserving the low rating for the indirect cost known for this change. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
-- [supported, minor] controls[0].api; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the setting using applyOnce. | Found: POST /admin/configurationManagement/configurationMonitors APIs under the `/beta` version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported. | Fix: Keep the call unchanged and add to controls[0].note and the rendered row note: 'Preview: this Microsoft Graph beta route is subject to change and is not supported for production applications.' | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] front matter: licensing; Cost and licensing; Open questions; rationale: cost / licensing: Licensing is unknown because no Workspaces-specific licence requirement has been published. | Found: Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Set licensing.model to 'included'. Replace the first licensing-notes sentence and the first Cost and licensing licence sentence with 'Microsoft Copilot requires a Microsoft Copilot license, and users need licenses for the Microsoft 365 apps and services where they use it; no Workspaces-specific licensing requirement was found as of December 2026.' Cite https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements. Narrow Not yet published and the cost rationale to 'Workspaces-specific licensing'. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
+- [supported, minor] controls[0].api; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the Notebooks setting using applyOnce. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Keep the call unchanged and append to controls[0].note and the rendered row note: 'Preview: this Microsoft Graph beta route is subject to change and is not supported for production applications.' | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

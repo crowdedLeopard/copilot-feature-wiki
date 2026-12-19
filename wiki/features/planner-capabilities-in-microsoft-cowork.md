@@ -105,15 +105,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 113 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-19"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 110
-  confirmed: 110
+  claims: 100
+  confirmed: 100
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -225,8 +227,8 @@ cost: Variable. Users need a Microsoft 365 Copilot licence, and Cowork activity,
 impact: Medium. Licensed Copilot users who work in Planner and Cowork notice it once an admin installs it or makes it available; users outside that group see nothing.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; rendered table / admin-path: The Cowork access and credit-limit route is Copilot > Cost Management > Configuration > + Add spending policy > Identity > Specific groups > group > Select agents and services > Cowork. | Found: choose Identity as the scope. ... switch to Specific groups and select the directory group. ... Select agents and services ... Set limits and alerts ... Limited monthly budget | Fix: The cited Cowork governance page confirms the Cowork selection, and the already-cited spending-policy guide confirms Identity. Extend controls[1].ui.path and the rendered path to 'Copilot > Cost Management > Configuration > + Add spending policy > Identity > Specific groups > group > Select agents and services > Cowork > Set limits and alerts > Limited monthly budget'. Set that UI docs link to https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits. Add to the row note: 'Optional monthly budget limits for users are also configured on Set limits and alerts.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [supported, minor] controls[1].ui; rendered table / admin-path: The Cowork access and credit-limit route is Copilot > Cost Management > Configuration > + Add spending policy > Identity > Specific groups > group > Select agents and services > Cowork. | Found: choose Identity as the scope. ... switch to Specific groups and select the directory group. ... Select agents and services ... Set limits and alerts ... Limited monthly budget | Fix: The spending-policy guide still documents Identity; its absence from the shorter Cowork governance procedure is not a wrong step. Extend controls[1].ui.path and the rendered path to 'Copilot > Cost Management > Configuration > + Add spending policy > Identity > Specific groups > group > Select agents and services > Cowork > Set limits and alerts > Limited monthly budget'. Set that UI docs link to https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits. Add to the row note: 'Optional monthly budget limits for users are also configured on Set limits and alerts.' The already-cited Cowork governance page supplies the Cowork selection. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
 -->

@@ -69,15 +69,17 @@ changes:
     note: "Corrected Why it matters and the risk rationale so they no longer say the panel leaves the people and files in reach unchanged; status updated to Launched (General Availability) per the roadmap record, removing stale target-date and Targeted Release statements."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 51 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
+  claims: 51
+  confirmed: 50
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -179,10 +181,10 @@ cost: Low. Users need a licence that includes SharePoint or OneDrive; no licence
 impact: Low. People who read PDFs in OneDrive or SharePoint on the web gain a panel they choose to open; the roadmap describes no change to existing viewer behaviour.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The panel has no automated action. | Found: Searched: "OneDrive" "thumbnail panel"; "OneDrive" "PDF" "thumbnail" "panel". Read the roadmap record and learn.microsoft.com/sharepoint/onedrive-pdf-features; neither explicitly rules out automated actions. | Fix: Replace the bullet with 'No change described: the roadmap describes navigation a person chooses to use and names no automated action.' Keep the narrower wording already used in the risk rationale.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The panel has no automated action. | Found: Searched: "OneDrive" "PDF" "thumbnail panel"; OneDrive PDF thumbnail view web panel default admin setting. Read roadmap and onedrive-pdf-features; neither explicitly rules out automated actions, although the roadmap names none. | Fix: Replace the bullet with 'No change described: the roadmap describes navigation a person chooses to use and names no automated action.' The risk rationale already uses this narrower form.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: Before rollout / admin-path: Government cloud admins select Targeted release for selected users at Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences. | Found: In the Microsoft 365 admin center, go to Settings > Org settings. Under the Organization profile tab, choose Release preferences. To enable Targeted release for some people in your organization, select Targeted release for selected users, then select Save. | Fix: For the row that governs which users receive updates early, extend controls[1].ui.path and the rendered table path to 'Settings > Org settings > Organization profile > Release preferences > Targeted release for selected users > Select users'. Learn then says to select the users to add; the existing path stops at enabling selected-user mode. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: Before rollout / admin-path: Government-cloud admins reach selected-user Targeted release through Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences > Targeted release for selected users. | Found: To enable Targeted release for some people in your organization, select Targeted release for selected users, then select Save. ... Choose Select users to add users one at a time, or Upload users to add them in bulk. | Fix: Extend controls[1].ui.path and the corresponding rendered path to 'Settings > Org settings > Organization profile > Release preferences > Targeted release for selected users > Select users'. The documented route continues to Select users to add people. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365
 -->

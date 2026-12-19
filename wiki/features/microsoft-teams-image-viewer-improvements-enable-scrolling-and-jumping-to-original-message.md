@@ -53,10 +53,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 34 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 37 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 37 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-19"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -152,10 +154,10 @@ cost: Low. The only cost the sources show is communication and service desk time
 impact: High. Anyone who opens a shared image in Teams on desktop, Mac or web is expected to meet the changed viewer once it reaches them.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing; Why it matters / behaviour: Selecting an image in a Teams conversation opens the lightbox image viewer. | Found: Searched: '"Teams" "lightbox" "select"'; '"Teams" "select an image" "viewer"'. Opened Designing lightbox for your Microsoft Teams app and Send a file, picture, or link in Microsoft Teams; neither states the native desktop conversation gesture. | Fix: Remove '(the lightbox that opens when someone selects an image in a conversation)' from What's changing. Replace the first sentence of Why it matters with 'This updates the existing Teams image viewer.'
+- [unsupported, major] What's changing; Why it matters / behaviour: Selecting an image in a native Teams chat or channel conversation opens the lightbox image viewer. | Found: Searched: '"Teams" "select an image" "viewer"'; 'Teams image viewer improvements'. Opened Designing lightbox for your Microsoft Teams app; read media capability search excerpts. These describe app media APIs and lightbox design, not this native conversation gesture. | Fix: Remove '(the lightbox that opens when someone selects an image in a conversation)' from What's changing. Replace the first sentence of Why it matters with 'This updates the existing Teams image viewer.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Release phase / behaviour: Targeted Release is an early-release mechanism. | Found: By opting-in to Targeted release, you and your users can be the first to see the latest updates and help shape the product by providing early feedback. | Fix: Add https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365 to sources for the general explanation of Targeted Release. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365
+- [supported, minor] Scope: Release phase / behaviour: Targeted Release is an early-release mechanism. | Found: By opting-in to Targeted release, you and your users can be the first to see the latest updates and help shape the product by providing early feedback. | Fix: Add https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365 to sources for the general early-release explanation. Keep the feature's release phases explicitly attributed to the roadmap; the briefing makes no claim that new commercial Targeted Release enrollment remains available. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365
 -->

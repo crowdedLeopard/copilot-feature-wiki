@@ -83,15 +83,17 @@ changes:
     note: "Corrected after verification: removed 'nothing to cap', the claim that Targeted release users see this item first and that release preferences are the only timing control; narrowed the custom web part and autonomy statements; cited the property pane page."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 60 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 59 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-19"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 59
+  confirmed: 58
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -192,8 +194,8 @@ cost: Low. It sits inside the SharePoint licence users already need; the only co
 impact: Medium. Everyone who edits SharePoint pages on the web notices the changed editing toolbars and property panes; readers of published pages are not the target.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; rationale: impact / behaviour: This item specifically changes the appearance of editing toolbars. | Found: Searched: SharePoint neutral toolbars; SharePoint neutral theme page editing property panes 566698; read roadmap record, New SharePoint Experience and property pane theming guidance; these describe editing surfaces but do not identify changed toolbars. | Fix: In Why it matters, replace 'authors who open edit mode will find toolbars and property panes that look different' with 'the roadmap describes changed page editing surfaces and property panes'. In the impact rationale, replace 'changed editing toolbars and property panes' with 'changed editing surfaces and property panes'.
+- [unsupported, major] Why it matters; rationale: impact / behaviour: This item specifically changes the appearance of editing toolbars. | Found: Searched: SharePoint neutral toolbars page editing property panes 566698 Deferred feature; SharePoint neutral-themed page editing. Read roadmap record, New SharePoint Experience, property pane theming guidance and authoring-pages excerpts; none identifies toolbar changes for this update. | Fix: In Why it matters, replace 'authors who open edit mode will find toolbars and property panes that look different' with 'the roadmap describes changed page editing surfaces and property panes'. In the impact rationale, replace 'changed editing toolbars and property panes' with 'changed editing surfaces and property panes'.
 -->

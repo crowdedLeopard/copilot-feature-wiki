@@ -142,15 +142,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 70 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 65 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-19"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 64
+  claims: 68
+  confirmed: 67
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -251,8 +253,8 @@ cost: Low. Support approval is part of Endpoint Privilege Management, which need
 impact: Low. Only tenants that use the Support approved elevation type notice it: users of devices they are not the primary user of, and the admins who review requests.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The request holds the same details as before the non-primary-user update. | Found: Searched: Endpoint Privilege Management non-primary request details previously. Read manage-support-approvals, deployment-planning, Graph privilegeManagementElevationRequest and the roadmap; they describe current fields or former request failures, not unchanged historical request fields. | Fix: Replace the Data exposure bullet with: "The request contains the user's name, device, file name and business reason; requests can now come from users other than the device's primary user." Remove "No change", "same" and "as before".
+- [unsupported, major] Risk assessment: Data exposure / behaviour: Requests hold the same details as before the non-primary-user update. | Found: Searched: Endpoint Privilege Management non-primary users support requests previous same details user device file business reason. Read manage-support-approvals, deployment-planning, the Graph approve response and the roadmap; found current fields, not unchanged historical fields. | Fix: Replace the Data exposure bullet with: "The request contains the user's name, device, file name and business reason; requests can now come from users other than the device's primary user." Remove "No change", "same" and "as before".
 -->
