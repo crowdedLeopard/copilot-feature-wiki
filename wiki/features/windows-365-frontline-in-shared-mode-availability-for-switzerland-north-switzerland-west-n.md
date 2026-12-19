@@ -96,15 +96,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-19"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -200,9 +202,9 @@ cost: Low. Shared Cloud PCs need Windows 365 Flex licences in any region; the co
 impact: Low. Only Intune administrators planning shared Cloud PCs for users in Switzerland, Norway or the UAE notice; users see a change only if a policy is moved.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support; Governance guidance: After rollout / behaviour: The Flex introduction lists cross region disaster recovery as not yet supported; the Shared-mode pool has no cross region disaster recovery. | Found: The following features aren't yet supported for Windows 365 Flex. - Resize a Cloud PC remote action - Cross region disaster recovery | Fix: After the sentence about Learn's unsupported-features list, add: 'Microsoft's Windows 365 operations guide separately says cross region disaster recovery is available for Flex Cloud PCs in Dedicated mode.' Cite https://learn.microsoft.com/windows-365/enterprise/windows-365-operations-guide#windows-365-flex-operations. Keep the Shared-mode guidance unchanged. | Source: https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex
+- [supported, minor] Risk assessment: Change & support; Governance guidance: After rollout / behaviour: The Flex introduction lists cross region disaster recovery as unsupported, including for the Shared-mode pool. | Found: The following features aren't yet supported for Windows 365 Flex. - Resize a Cloud PC remote action - Cross region disaster recovery | Fix: After the sentence about Learn's unsupported-features list, add: 'Microsoft's Windows 365 operations guide separately says cross region disaster recovery is available for Flex Cloud PCs in Dedicated mode.' Cite https://learn.microsoft.com/windows-365/enterprise/windows-365-operations-guide#windows-365-flex-operations. Keep the Shared-mode guidance unchanged. | Source: https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex
 - [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: Requirements for Windows 365 states that Flex users must have Windows E3 licences. | Found: Windows 365 Flex: Users must - Have licenses for Windows E3, Intune, Microsoft Entra ID P1. | Fix: Retain the attribution to Requirements and add: 'The separate Flex licensing page describes the Windows prerequisite as Windows 11 Enterprise or Windows 10 Enterprise.' Cite https://learn.microsoft.com/windows-365/enterprise/windows-365-flex-license#license-requirements. | Source: https://learn.microsoft.com/windows-365/enterprise/requirements
 -->

@@ -151,18 +151,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 103 statements contradicted, 3 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-14"
+  status: "held"
+  date: "2026-12-19"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 100
-  confirmed: 100
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  claims: 103
+  confirmed: 99
+  unconfirmed: 3
+  contradicted: 1
+  attempts: 1
   hash: "e0aed7fa3a2237b2d39b8fabc12cbc8d"
 ---
 
@@ -274,9 +276,15 @@ cost: Low. The only costs Learn shows are admin time and extra Dataverse storage
 impact: Medium. Sellers using Sales agent will notice changed answers; the admins and makers who manage the CRM environment do the configuring.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] summary; What's changing; Risk assessment: Change & support; Open questions / availability: Learn labels the Sales agent setup section 'Step 2: Configure the semantic model (preview)', supporting the briefing's warning that this setup step is preview with potentially restricted functionality. | Found: ## Step 2: Configure the semantic model A semantic model helps Sales agent understand what your data means by using signals from your CRM environment, such as relationships, views, and forms. | Fix: Remove 'Learn marks the Sales agent setup step as preview' from the summary. Change the quoted section heading to 'Step 2: Configure the semantic model'. Remove the sentence saying that section is still marked preview and the risk bullet attributing restricted functionality to it. Remove the question about when its preview label will come off. The setup page still labels its fine-tuning link '(preview)'; do not infer general availability of every linked capability. Leave the roadmap Preview release phase unchanged. | Source: https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat
+- [unsupported, major] controls[0].note; Governance controls: first row / availability: The Work IQ environment control is a preview control. | Found: Searched: 'Work IQ glossary preview semantic model'; opened quickstart, default-settings, Business Applications in Work IQ and manage-participation. Current instructions do not identify this environment control as preview. | Fix: Delete 'Preview.' from controls[0].note and the corresponding rendered row. Do not replace it with an unsupported general-availability assertion.
+- [unsupported, major] controls[1].note; Governance controls: second row / availability: The tenant Business Applications data in Work IQ audience control is preview. | Found: Searched: 'Work IQ glossary preview semantic model' and the tenant setting's name with 'API PowerShell'; opened default-settings, quickstart and Business Applications in Work IQ. No passage identifies this tenant control as preview. | Fix: Delete 'Preview.' from controls[1].note and the corresponding rendered row. Retain the documented audience and administrator qualifications.
+- [unsupported, major] controls[3].note; Governance controls: fourth row / availability: The semantic-model glossary control is preview. | Found: Searched: 'Work IQ glossary preview semantic model' and 'Sales agent semantic model preview'; opened manage-semantic-model-glossary, fine-tune-semantic-model-signals and copilotglossaryterm. No passage identifies glossary management itself as preview. | Fix: Delete 'Preview.' from controls[3].note and the corresponding rendered row. The configuration article's custom-model creation preview notice does not establish preview status for this glossary control.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Why it matters; Risk assessment; rationale: risk / default: Work IQ is on by default for new public production environments, subject to the documented exceptions. | Found: Business Applications in Work IQ is on by default for new public production environments created for new or existing tenants. The following environments are exceptions: | Fix: After the qualified default statement, add: 'The Manage feature settings reference separately lists Turn on Dataverse intelligence (Work IQ) for agents and AI experiences as Off by default; the Work IQ default-settings page gives the environment-qualified default.' Cite https://learn.microsoft.com/power-platform/admin/settings-features#dataverse-intelligence-preview. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings
+- [supported, minor] controls[2].note; Risk assessment: Change & support; Governance controls / behaviour: Sales agent and Copilot in Dynamics 365 Sales share the SalesSpecificQnA model. | Found: If multiple apps or agents share the same semantic model (for example, Sales Agent and Copilot in Dynamics 365 Sales both use SalesSpecificQnA), changes to that model apply to all experiences associated with it. | Fix: Qualify the model-name statements with 'For Dynamics 365'. The cited Salesforce glossary page instead documents a Salesforce-organization-specific skill, for example SalesChatSalesforceQnA <yoursuffix>, so do not present SalesSpecificQnA as the universal name for both CRMs. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals
 - [supported, minor] front matter: licensing.notes; Cost and licensing; Scope; rationale: cost / licensing: Dynamics 365 Sales Enterprise or Premium access without a Microsoft 365 Copilot licence provides CRM data only. | Found: Dynamics 365 Sales Enterprise or Premium access, without a Microsoft 365 Copilot license | CRM data only | Fix: After the licensing options, add: 'The Sales agent FAQ separately says a Microsoft 365 Copilot licence is required; the setup and usage pages explicitly document the Dynamics 365 Sales Enterprise or Premium CRM-only option without that licence.' Cite https://learn.microsoft.com/microsoft-sales-copilot/sales-m365-copilot-faq#sales-agent-in-microsoft-365-copilot. | Source: https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat
 -->

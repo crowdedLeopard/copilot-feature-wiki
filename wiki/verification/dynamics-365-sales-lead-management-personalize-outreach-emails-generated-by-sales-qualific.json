@@ -2,261 +2,36 @@
   "slug": "dynamics-365-sales-lead-management-personalize-outreach-emails-generated-by-sales-qualific",
   "roadmapId": 578077,
   "title": "Dynamics 365 Sales: personalise outreach emails written by the Sales Qualification Agent",
-  "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "status": "held",
+  "date": "2026-12-19",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
-  "counts": {
-    "claims": 74,
-    "confirmed": 73,
-    "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 0,
-    "major": 0,
-    "minor": 3
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-19",
+    "reasons": [
+      "5 blocking findings (claims 24, 49, 60, 62, 65)"
+    ]
   },
-  "summary": "The roadmap facts, optional default, consumption licensing and three settings paths are supported; all cited pages opened successfully. Minor corrections should narrow the statement about nonbinding preferences, cite the email-capacity FAQ and reconcile the checklist with the controls table.",
+  "counts": {
+    "claims": 75,
+    "confirmed": 68,
+    "unconfirmed": 1,
+    "contradicted": 6,
+    "blocker": 5,
+    "major": 0,
+    "minor": 5
+  },
+  "summary": "Hold: the AI personalisation and fixed-template paths use labels that differ from the current Microsoft instructions, and the promise that fixed-template emails consume no credits is unsupported. Microsoft also documents an API for the compliance settings reported as having no automation, and now describes event follow-up as a custom rather than predefined scenario.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationale: impact",
-      "type": "behaviour",
-      "claim": "Administrators can give the Sales Qualification Agent written guidance to personalize its outreach emails.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "As an administrator, you can personalize these emails to align with your organization's brand voice, outreach scenarios, and messaging preferences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "summary; What's changing",
-      "type": "behaviour",
-      "claim": "Email guidance can define the outreach scenario or goal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "The purpose or goal of the email. For example, end of trial, event follow-up, re-engagement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "summary; What's changing; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Email guidance can specify the call-to-action.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "The desired next step for the recipient. For example, book a meeting, request an introduction.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Email guidance can give a fixed subject line suggestion or subject line style recommendation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "A fixed suggestion or style recommendation for subject lines.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "summary; What's changing; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Email guidance can specify brand-aligned tone and voice preferences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "Brand-aligned tone guidance, name-usage limits, and preferred terminology.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance",
-      "type": "behaviour",
-      "claim": "Brand language guidance can specify approved phrases and banned words.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "Approved phrases, banned words, and voice guardrails.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Email guidance can specify message length and brevity preferences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "Brevity targets and word count preferences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "summary; What's changing",
-      "type": "behaviour",
-      "claim": "Email guidance can specify bullet or paragraph formatting preferences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "Bullet or paragraph style, paragraph length, and maximum bullet count",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: defaultState; summary; What's changing",
-      "type": "default",
-      "claim": "The personalization guidance is optional and requires administrator configuration, supporting admin-opt-in.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "All email personalization settings are optional. If you don't configure any settings, the agent continues to generate outreach emails using the default instructions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing; Why it matters",
-      "type": "default",
-      "claim": "If nothing is configured, the agent continues generating outreach emails with its default instructions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "If you don't configure any settings, the agent continues to generate outreach emails using the default instructions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "The default email personalization instructions are designed for cold outreach.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "The default email instructions are designed to create effective cold outreach emails",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Administrators can start from predefined example scenarios such as event follow-up or trial ending outreach.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "These examples cover common outreach scenarios such as event follow-up, trial ending outreach, and website visitor engagement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Editing the instructions of a selected example scenario turns it into a custom scenario.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "When you edit the instructions for a selected example scenario, it becomes a custom scenario.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; Risk assessment: Change & support; Open questions",
-      "type": "behaviour",
-      "claim": "Only one custom outreach scenario can be saved.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "You can save only one custom outreach scenario.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Selecting and editing another example overwrites the earlier custom instructions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "If you select another example scenario and edit it, the previous custom instructions will be overwritten.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Personalization tokens can pull information from the lead record.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "These tokens pull information from the lead record, account research, or agent settings to personalize email content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Personalization tokens can pull information from the agent's account research.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "From the Sales Qualification Agent account research:\n- `[accountResearch.accountoverview]`\n- `[accountResearch.accountnews]`",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Personalization tokens can pull information from the agent settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "From the Sales Qualification Agent settings:\n- `[sellerCompanyName]`\n- `[valueProposition]`\n- `[sellerCompanyWebsite]`",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Custom personalization tokens can be based on text fields in the Lead table.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "Select a text-based field from the `Lead` table and then select **Add**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: At rollout; Open questions",
-      "type": "behaviour",
-      "claim": "Up to 3 custom Lead fields can be added as personalization tokens.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "You can add up to 3 custom fields as personalization tokens.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Default lead tokens include first name, company name, industry, city and country.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "`[lead.firstname]`\n`[lead.lastname]`\n`[lead.companyname]`\n`[lead.subject]`\n`[lead.industry]`\n`[lead.city]`\n`[lead.country]`",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap item is marked Launched.",
@@ -267,21 +42,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap preview target is April CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"April CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
+      "n": 2,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap general availability target is July CY2026.",
+      "claim": "The general availability target is July CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"July CY2026\"",
@@ -289,10 +53,21 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 3,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The preview target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant) and no other clouds.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -300,10 +75,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 5,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists the Web platform.",
+      "claim": "The record lists the Web platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -311,10 +86,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 6,
       "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "claim": "General Availability is a listed release phase.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -322,10 +97,21 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 7,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "Preview is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap associates this item with Microsoft Copilot (Microsoft 365) and Dynamics 365 Sales.",
+      "claim": "Microsoft Copilot (Microsoft 365) is a listed product.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Sales\"]",
@@ -333,19 +119,19 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "front matter: roadmapModified",
+      "n": 9,
+      "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap record's modification timestamp is 2026-10-23T22:46:12.",
+      "claim": "Dynamics 365 Sales is a listed product.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-23T22:46:12\"",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Sales\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Scope; rationale: impact; Open questions",
+      "n": 10,
+      "where": "Scope; rationale: impact",
       "type": "record",
       "claim": "The roadmap says the feature is enabled by admins, makers or marketers for end users.",
       "status": "supported",
@@ -355,62 +141,260 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 11,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes the same seven customization areas listed by Learn.",
+      "claim": "The roadmap describes the same seven personalisation areas listed in the briefing.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Define outreach scenario/goal in natural language.\n- Choose desired call-to-action to drive next steps.\n- Provide subject line guidance: fixed suggestion or style recommendation.",
+      "quote": "Set message length and brevity targets.\n- Specify tone rules, including name-usage limits and preferred terminology.\n- Configure brand language and voice guardrails: approved phrases and banned words.\n- Set formatting preferences: bullets, paragraph length, and maximum bullet count.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "title; summary; What's changing; Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "Administrators can give the Sales Qualification Agent written guidance to personalise its outreach emails.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "As an administrator, you can personalize these emails to align with your organization's brand voice, outreach scenarios, and messaging preferences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "Guidance can define the outreach scenario or goal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "**Outreach scenario** | The purpose or goal of the email. For example, end of trial, event follow-up, re-engagement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Guidance can specify the desired call-to-action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "**Call-to-action** | The desired next step for the recipient. For example, book a meeting, request an introduction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Guidance can specify a subject line suggestion or subject line style.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "**Subject line** | A fixed suggestion or style recommendation for subject lines.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "Guidance can set brand-aligned tone and voice preferences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "**Tone and voice** | Brand-aligned tone guidance, name-usage limits, and preferred terminology.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Guidance can include approved phrases and banned words.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "**Brand language** | Approved phrases, banned words, and voice guardrails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Guidance can set message length preferences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "**Message length** | Brevity targets and word count preferences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "Guidance can set formatting preferences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "**Formatting** | Bullet or paragraph style, paragraph length, and maximum bullet count",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState; summary; What's changing",
+      "type": "default",
+      "claim": "Custom email personalisation guidance is optional and requires administrator configuration, supporting admin-opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "As an administrator, you can personalize these emails to align with your organization's brand voice, outreach scenarios, and messaging preferences. ... All email personalization settings are optional.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Why it matters",
+      "type": "default",
+      "claim": "If no personalisation settings are configured, the agent continues generating outreach emails using its default instructions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "If you don't configure any settings, the agent continues to generate outreach emails using the default instructions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The default instructions are designed for cold outreach emails.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "The default email instructions are designed to create effective cold outreach emails",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Administrators can start from predefined example outreach scenarios.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "Select a prompt from the **Prompt** drop-down that best matches your requirements. The agent uses the associated prompt to personalize outreach emails for leads that fit the scenario.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "Event follow-up is an example of a predefined outreach scenario.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "For other scenarios, such as event follow-up or website visitor engagement, define custom guidance.",
+      "severity": "blocker",
+      "fix": "Replace '(such as event follow-up or trial ending outreach)' with '(such as customer re-engagement or trial conversion)'. Those are examples in the current predefined list at https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization."
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Editing the instructions of a predefined scenario turns it into a custom scenario.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "When you edit the instructions for a selected example scenario, it becomes a custom scenario.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout; Open questions",
+      "type": "behaviour",
+      "claim": "Only one custom outreach scenario can be saved.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "You can save only one custom outreach scenario.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Editing another example scenario overwrites the previous custom instructions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "If you select another example scenario and edit it, the previous custom instructions will be overwritten. So make sure to save your custom instructions externally if you want to reuse or modify them later.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Default personalisation tokens can draw on the lead record, including first name, company name, industry, city and country.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "From the lead record:\n    - `[lead.firstname]`\n    - `[lead.lastname]`\n    - `[lead.companyname]`\n    - `[lead.subject]`\n    - `[lead.industry]`\n    - `[lead.city]`\n    - `[lead.country]`",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Default personalisation tokens can draw on the agent's account research.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "From the Sales Qualification Agent account research:\n    - `[accountResearch.accountoverview]`\n    - `[accountResearch.accountnews]`",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Default personalisation tokens can draw on the agent settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "From the Sales Qualification Agent settings:\n    - `[sellerCompanyName]`\n    - `[valueProposition]`\n    - `[sellerCompanyWebsite]`",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Custom personalisation tokens can use text-based fields from the Lead table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "Select a text-based field from the `Lead` table and then select **Add**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "What's changing; controls[0].note; Open questions",
-      "type": "availability",
-      "claim": "The personalization article is still marked preview and prerelease documentation subject to change.",
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: At rollout; Open questions",
+      "type": "behaviour",
+      "claim": "Up to 3 custom Lead fields can be added as personalisation tokens.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "Personalize outreach emails generated by the Sales Qualification Agent (preview)\n\n[This article is prerelease documentation and is subject to change.]",
+      "quote": "You can add up to 3 custom fields as personalization tokens.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "In Research and engage mode the agent generates outreach email drafts.",
+      "where": "What's changing; controls[0].note; Open questions",
+      "type": "availability",
+      "claim": "The email personalisation Learn article remains marked preview and prerelease documentation subject to change.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent",
-      "quote": "| Generate outreach emails | ✅ | ✅ |",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "[This article is prerelease documentation and is subject to change.] ... This is a preview feature.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Why it matters; rationale: risk; rationale: impact",
-      "type": "behaviour",
-      "claim": "In Research and engage mode the agent sends outreach emails to leads.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent",
-      "quote": "| Send outreach emails | ❌ | ✅ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The personalization article includes an example of guidance specifying different discounts by industry.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "Manufacturing: Highlight a 30% discount on the annual subscription.\n- Retail: Highlight a 15% discount on the annual subscription.\n- Vehicle Retail: Highlight a 50% discount on the annual subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
       "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls",
       "type": "role",
       "claim": "Setting up the agent requires admin permissions in Dynamics 365 Sales.",
@@ -421,54 +405,54 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment: Security & identity; Open questions",
+      "n": 35,
+      "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Learn does not describe a separate permission for editing the email guidance field.",
+      "claim": "Learn does not describe a separate permission for the email guidance field.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Sales Qualification Agent\" \"email guidance\" permissions role. Read personalization, setup and opening-settings articles; none states a separate permission for this field.",
+      "quote": "Searched: \"Sales Qualification Agent\" \"personalization\" \"permission\"; read configure-sales-qualification-agent prerequisites and roles, open-sales-qualification-agent-settings, and sales-qualification-agent-email-personalization; no field-specific permission found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "In Research and engage mode the agent generates and sends outreach emails to leads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent",
+      "quote": "| Generate outreach emails | ✅ | ✅ |\n| Send outreach emails | ❌ | ✅ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The personalisation article includes an example of guidance specifying different discounts by industry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "Manufacturing: Highlight a 30% discount on the annual subscription.\n- Retail: Highlight a 15% discount on the annual subscription.\n- Vehicle Retail: Highlight a 50% discount on the annual subscription.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: After rollout; rationale: risk",
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "behaviour",
-      "claim": "Message length instructions are targets rather than rigid constraints.",
+      "claim": "Learn describes message length and formatting preferences as targets rather than rigid constraints.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "These are preferences that guide the agent's output. The agent uses them as targets rather than rigid constraints.",
+      "quote": "### Set message length and formatting preferences ... These are preferences that guide the agent's output. The agent uses them as targets rather than rigid constraints.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: After rollout; rationale: risk",
-      "type": "behaviour",
-      "claim": "Formatting instructions are targets rather than rigid constraints.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "These are preferences that guide the agent's output. The agent uses them as targets rather than rigid constraints.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Governance guidance: After rollout; rationale: risk",
-      "type": "behaviour",
-      "claim": "Learn's description of preferences as targets is used to recommend reviewing banned words alongside length and formatting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "Set message length and formatting preferences\n\nThese are preferences that guide the agent's output. The agent uses them as targets rather than rigid constraints.",
-      "severity": "minor",
-      "fix": "Replace the After rollout bullet with 'Read a sample of generated emails against the banned words, length and formatting rules. Learn describes message length and formatting preferences as targets rather than rigid constraints.' In the risk rationale replace 'so a banned word or limit is not a guaranteed block' with 'so a length or formatting preference is not a guaranteed block'. The targets passage does not discuss banned words."
-    },
-    {
-      "n": 41,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The agent setup article advises testing the agent on a smaller scale before a production scenario.",
+      "claim": "The agent setup article recommends testing on a smaller scale before testing a production scenario.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
       "quote": "We recommend that you test the agent's functionality on a smaller scale before testing it for your production scenario.",
@@ -476,21 +460,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 40,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The agent setup prerequisites include a Copilot Studio license.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
-      "quote": "You have a Copilot Studio license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "cost",
-      "claim": "Selected Dynamics 365 Sales Copilot and agent capabilities use consumption-based billing that charges per use.",
+      "claim": "Selected Copilot and agent capabilities in Dynamics 365 Sales use consumption-based billing, charging per use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
       "quote": "Selected Copilot and agent capabilities in Dynamics 365 Sales use consumption-based billing, charging per use.",
@@ -498,10 +471,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 41,
       "where": "Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "The Dynamics 365 Sales billing article identifies Copilot Studio messages as the billing unit.",
+      "claim": "The Dynamics 365 Sales billing article names Microsoft Copilot Studio messages as the billing unit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
       "quote": "These capabilities use Microsoft Copilot Studio messages for AI interactions and tasks, like retrieving information and responding to prompts. Messages are the billing units that measure usage.",
@@ -509,10 +482,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance: Before rollout; rationale: cost",
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Prepaid capacity through Copilot Studio message packs is a supported billing model.",
+      "claim": "Prepaid capacity uses Copilot Studio message pack subscriptions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
       "quote": "The prepaid capacity model uses Copilot Studio message pack subscriptions, which are a licensing option for Microsoft Copilot Studio that you purchase in advance.",
@@ -520,10 +493,10 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance: Before rollout; rationale: cost",
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Pay-as-you-go is a supported billing model.",
+      "claim": "Pay-as-you-go is supported and charges for the actual number of messages consumed during the month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
       "quote": "The pay-as-you-go model charges for the actual number of messages consumed by agents during the month.",
@@ -531,7 +504,18 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Sales Qualification Agent uses capacity assigned to the tenant, with prepaid or pay-as-you-go capacity available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent",
+      "quote": "The Sales Qualification Agent uses the capacity assigned to your tenant to process leads and generate insights. You can set up either prepaid capacity or pay-as-you-go capacity for the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Cost and licensing; Governance guidance: Before rollout",
       "type": "licensing",
       "claim": "Both billing models require linking the Dynamics 365 Sales environment to a Power Platform environment.",
@@ -542,106 +526,106 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance: After rollout",
-      "type": "cost",
-      "claim": "The Sales Qualification Agent uses capacity assigned to the tenant.",
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "A Copilot Studio licence is a prerequisite for setting up the Sales Qualification Agent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent",
-      "quote": "The Sales Qualification Agent uses the capacity assigned to your tenant to process leads and generate insights. You can set up either prepaid capacity or pay-as-you-go capacity for the agent.",
+      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
+      "quote": "You have a Copilot Studio license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].note; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Fixed-template emails do not use generative AI to draft the email content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-instruction-validation",
+      "quote": "When you select **Fixed template**, the agent doesn't use generative AI or the configured knowledge sources to draft the email content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].note; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Fixed-template emails do not use the configured knowledge sources to draft the email content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-instruction-validation",
+      "quote": "When you select **Fixed template**, the agent doesn't use generative AI or the configured knowledge sources to draft the email content.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "front matter: licensing.model; front matter: cost; summary; Why it matters; rationale: cost",
-      "type": "licensing",
-      "claim": "Generating AI-written initial outreach emails consumes billed Copilot Studio capacity, supporting consumption licensing and variable cost.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-faq",
-      "quote": "The Sales Qualification Agent uses Copilot Studio capacity for research, matching the target customer profile, and generating the initial outreach email.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-faq to sources and cite its 'What activities consume Copilot Studio capacity?' section for the statement that generating initial outreach emails consumes capacity."
+      "where": "controls[1].note; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "No Copilot credits are consumed for emails generated using a fixed template.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Sales Qualification Agent\" \"Fixed template\" \"credits\" and \"Sales Qualification Agent\" \"Fixed template\" \"no Copilot credits\"; read email-instruction-validation, copilot-consumption-based-billing, FAQ and Copilot Studio billing rates. No fixed-template credit exemption found.",
+      "severity": "blocker",
+      "fix": "Remove 'and consume no Copilot credits' from controls[1].note and the rendered note; remove 'and no Copilot credits are consumed for emails generated that way' from Cost and licensing; remove '; a fixed email template is documented as consuming no Copilot credits' from the cost rationale. Retain the independently supported statement that fixed templates do not use generative AI or configured knowledge sources."
     },
     {
       "n": 50,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft Learn publishes no rate or message count specific to personalized outreach emails.",
+      "where": "Cost and licensing; controls[1].note",
+      "type": "behaviour",
+      "claim": "AI personalisation uses generative AI, unlike the fixed-template alternative.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales Qualification Agent\" \"outreach\" \"credits\" rate; Copilot Studio billing rates Sales Qualification Agent personalized outreach emails. Read Sales billing, agent FAQ, email settings, personalization and Copilot Studio requirements-messages-management; no personalization-specific rate.",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-instruction-validation",
+      "quote": "**AI-generated personalization**: Select this option to either use the default prompt for personalized outreach emails or to define your own custom outreach scenario. The agent uses generative AI to create personalized email content based on the instructions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "controls[1].note; Cost and licensing",
-      "type": "behaviour",
-      "claim": "Selecting a fixed email template means the agent does not use generative AI to draft its content.",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft Learn publishes no rate or message count specific to personalised outreach emails.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-instruction-validation",
-      "quote": "When you select fixed template, the agent doesn't use generative AI or the configured knowledge sources to draft the email content.",
+      "source": null,
+      "quote": "Searched: Sales Qualification Agent personalized outreach email Copilot credits rate billing fixed template. Read personalisation, email settings, Sales consumption billing, agent overview, FAQ and Copilot Studio requirements-messages-management; no personalised-email-specific rate found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "controls[1].note; Cost and licensing",
-      "type": "behaviour",
-      "claim": "Selecting a fixed email template means the agent does not use the configured knowledge sources to draft its content.",
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Microsoft Learn uses both messages and Copilot credits for usage metering.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-instruction-validation",
-      "quote": "When you select fixed template, the agent doesn't use generative AI or the configured knowledge sources to draft the email content.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+      "quote": "Copilot Credits are the unit that measures agent usage.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management to sources for the Copilot Credits terminology. Retain the attribution of 'messages' to the Dynamics 365 Sales consumption billing article."
     },
     {
       "n": 53,
-      "where": "controls[1].note; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Outreach emails generated using fixed templates consume no Copilot credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-instruction-validation",
-      "quote": "Hence, no Copilot credits are consumed for outreach emails generated using fixed templates.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Cost and licensing; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "The AI personalization option uses generative AI to create email content from instructions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-instruction-validation",
-      "quote": "The agent uses generative AI to create personalized email content based on the instructions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
       "where": "Scope",
       "type": "default",
       "claim": "Research is selected by default when choosing the agent's automation level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/open-sales-qualification-agent-settings",
-      "quote": "Research is selected by default and is non-editable.",
+      "quote": "**Research** is selected by default and is non-editable.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 54,
       "where": "Scope",
       "type": "behaviour",
       "claim": "The selected Research capability is non-editable.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/open-sales-qualification-agent-settings",
-      "quote": "Research is selected by default and is non-editable.",
+      "quote": "**Research** is selected by default and is non-editable.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
+      "n": 55,
       "where": "Scope",
       "type": "behaviour",
       "claim": "Engage capabilities can optionally be added to the agent.",
@@ -652,10 +636,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 56,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "The setup article describes customized email instructions as an additional Engage setting.",
+      "claim": "The setup article describes customised email instructions as an additional setting for Research and engage mode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
       "quote": "The configuration steps are similar for both types, but the Engage has additional settings such as adding email signature, customized email instructions, and configuring BANT criteria for handover to work autonomously.",
@@ -663,10 +647,10 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 57,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "The setup prerequisites include server-side synchronization between Dynamics 365 and Exchange.",
+      "claim": "The setup article lists server-side synchronisation by integrating Dynamics 365 with Exchange as a prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
       "quote": "You configured server-side synchronization by integrating Dynamics 365 with Exchange.",
@@ -674,10 +658,10 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 58,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "The setup article says the agent does not generate outreach emails without server-side synchronization.",
+      "claim": "Without server-side synchronisation, the agent does not generate outreach emails.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
       "quote": "If server-side synchronization isn't set up, the agent doesn't generate outreach emails or engage with leads.",
@@ -685,84 +669,84 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 59,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "The agent does not engage with leads without server-side synchronization.",
+      "claim": "Without server-side synchronisation, the agent does not engage with leads.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
       "quote": "If server-side synchronization isn't set up, the agent doesn't generate outreach emails or engage with leads.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "The Sales Hub path to Email guidance passes through an option labelled AI Personalization.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "In the **Email instructions** section, select the **AI-generated personalization** option.\n3. In the **Email guidance** field, select the pencil icon to open the text editor.",
+      "severity": "blocker",
+      "fix": "Replace controls[0].ui.path and its rendered path with 'Change area > App Settings > General settings > Dynamics 365 AI hub > Agent manager > Create and manage agent > Email instructions > AI-generated personalization > Email guidance'. The opening route is supported by the already cited open-sales-qualification-agent-settings page; the cited personalisation page gives the corrected option label."
+    },
+    {
+      "n": 61,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not document an API operation that sets the email personalisation guidance.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Sales Qualification Agent\" \"email guidance\" \"API\" and \"Sales Qualification Agent\" \"email guidance\" \"table\". Read email settings and the msdyn_salesagentconfiguration, msdyn_salesagentconfigurationv2 and msdyn_salesagentprofile references; no guidance property or setter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 62,
-      "where": "controls[0].ui; Governance controls: first row",
+      "where": "controls[1].ui; Governance controls: second row",
       "type": "admin-path",
-      "claim": "AI guidance is at Sales Hub > Change area > App Settings > General settings > Dynamics 365 AI hub > Agent manager > Create and manage agent > Email instructions > AI Personalization > Email guidance.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-      "quote": "In the **Email instructions** section, select the **AI Personalization** option.\n3. In the **Email guidance** field, select the pencil icon to open the text editor.",
-      "severity": null,
-      "fix": null
+      "claim": "The Sales Hub path selects an Email template option under Outreach emails.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-instruction-validation",
+      "quote": "**Fixed template**: Select this option to have the agent use a predefined email template for outreach so that all emails follow a consistent format. Select **Choose template** to pick an email template",
+      "severity": "blocker",
+      "fix": "Replace controls[1].ui.path and its rendered path with 'Change area > App Settings > General settings > Dynamics 365 AI hub > Agent manager > Create and manage agent > Email instructions > Outreach emails > Fixed template > Choose template'. The opening route is on the already cited open-sales-qualification-agent-settings page and the final options are on the row's cited email settings page."
     },
     {
       "n": 63,
-      "where": "controls[0].api; Governance controls",
+      "where": "controls[1].api; Governance controls: second row",
       "type": "absence",
-      "claim": "No API operation is documented for setting this email guidance.",
+      "claim": "Microsoft does not document an API operation that selects the agent's fixed outreach email template.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Sales Qualification Agent\" \"email guidance\" API Dataverse personalization. Read personalization and both cited salesagentconfiguration table references; searched their full text for email, outreach, guidance, instruction, prompt and personal; no guidance-setting operation.",
+      "quote": "Searched: \"Sales Qualification Agent\" \"email template\" \"Web API\" and \"msdyn_salesagentconfiguration\" \"template\" \"compliance\". Read the three Sales agent configuration/profile table references and email settings; no documented fixed-template selection property found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 64,
-      "where": "controls[1].ui; Governance controls: second row",
+      "where": "controls[2].ui; Governance controls: third row",
       "type": "admin-path",
-      "claim": "The fixed-template choice is at Sales Hub > Change area > App Settings > General settings > Dynamics 365 AI hub > Agent manager > Create and manage agent > Email instructions > Outreach emails > Email template.",
+      "claim": "The Sales Hub route through Change area, App Settings, the Dynamics 365 AI hub and Agent manager reaches Compliance under Email instructions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-instruction-validation",
-      "quote": "Open the **Email instructions** section.\n3. Under **Outreach emails**, specify whether you want the agent to generate emails from scratch or use an existing email template",
+      "quote": "Open the **Email instructions** section. ... (Research and engage mode only) Turn on **Compliance** and select the compliance profile, purpose, and topic",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
-      "where": "controls[1].api; Governance controls: second row",
+      "where": "controls[2].api; Governance controls: third row",
       "type": "absence",
-      "claim": "No API operation is documented for selecting fixed email templates instead of generative outreach.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales Qualification Agent\" \"email template\" \"Dataverse\" \"configuration\"; \"msdyn_salesagentconfiguration\" \"template\" \"compliance\". Read email settings and searched both cited configuration table references for template, email and instruction; no option-setting operation.",
-      "severity": null,
-      "fix": null
+      "claim": "No API operation is documented for setting the agent's compliance profile, purpose and topic.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_salesagentprofile",
+      "quote": "`PATCH` /msdyn\\_salesagentprofiles(*msdyn\\_salesagentprofileid*) ... Writable columns/attributes ... msdyn_complianceprofile ... msdyn_iscomplianceenabled ... msdyn_purpose ... msdyn_topic",
+      "severity": "blocker",
+      "fix": "Replace controls[2].api null with kind 'rest', call 'PATCH /msdyn_salesagentprofiles(msdyn_salesagentprofileid)', and docs 'https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_salesagentprofile'. Add to that row's note: 'The request body sets msdyn_iscomplianceenabled, msdyn_complianceprofile, msdyn_purpose and msdyn_topic; the latter three contain the corresponding record IDs.' Add the reference to sources and replace the rendered API absence with this call."
     },
     {
       "n": 66,
-      "where": "controls[2].ui; Governance controls: third row",
-      "type": "admin-path",
-      "claim": "Compliance is at Sales Hub > Change area > App Settings > General settings > Dynamics 365 AI hub > Agent manager > Create and manage agent > Email instructions > Compliance.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-instruction-validation",
-      "quote": "(Research and engage mode only) Turn on **Compliance** and select the compliance profile, purpose, and topic that the agent should use",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "controls[2].api; Governance controls: third row",
-      "type": "absence",
-      "claim": "No API operation is documented for applying the outreach compliance profile, purpose and topic to this agent.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales Qualification Agent\" \"Compliance\" \"Web API\"; \"msdyn_salesagentconfiguration\" \"template\" \"compliance\". Read email settings; searched both cited configuration table references for compliance, purpose and topic; no operation mapped to this setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
       "where": "controls[2].note; Governance controls",
       "type": "applicability",
       "claim": "The email Compliance setting is documented for Research and engage mode only.",
@@ -773,21 +757,21 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "controls[2].governs; controls[2].note; Governance controls",
+      "n": 67,
+      "where": "controls[2].governs; controls[2].note",
       "type": "behaviour",
-      "claim": "Compliance selects the profile, purpose and topic for the email's adherence to the organization's compliance requirements.",
+      "claim": "Compliance selects the profile, purpose and topic used to ensure outreach emails adhere to the organisation's compliance requirements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-instruction-validation",
-      "quote": "select the compliance profile, purpose, and topic that the agent should use to ensure that the email adheres to your organization's compliance requirements.",
+      "quote": "Turn on **Compliance** and select the compliance profile, purpose, and topic that the agent should use to ensure that the email adheres to your organization's compliance requirements.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
-      "where": "Governance controls",
+      "n": 68,
+      "where": "Governance controls: paragraph after table",
       "type": "role",
-      "claim": "Trouble finding or accessing Dynamics 365 AI hub can be caused by permission restrictions.",
+      "claim": "Trouble finding or accessing the Dynamics 365 AI hub can be due to permission restrictions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/open-sales-qualification-agent-settings",
       "quote": "If you have trouble finding or accessing the AI hub, it might be due to permission restrictions.",
@@ -795,55 +779,88 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Governance controls; Open questions",
+      "n": 69,
+      "where": "Governance controls: final paragraph",
       "type": "absence",
-      "claim": "The msdyn_salesagentconfiguration reference exists but lists no column described as email or outreach guidance.",
+      "claim": "The msdyn_salesagentconfiguration reference lists no column described as email or outreach guidance.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"msdyn_salesagentconfiguration\" \"template\" \"compliance\". Opened learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_salesagentconfiguration; searched full text for email, outreach, guidance, instruction, prompt and personal. Email Validation Config is not email guidance.",
+      "quote": "Searched: email, outreach, guidance, personalization, template, compliance and prompt in the fetched msdyn_salesagentconfiguration reference. Read writable column names and descriptions; Email Validation Config is not email guidance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance controls: final paragraph",
+      "type": "absence",
+      "claim": "The msdyn_salesagentconfigurationv2 reference lists no column described as email or outreach guidance.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: email, outreach, guidance, personalization, template, compliance and prompt in the fetched msdyn_salesagentconfigurationv2 reference. Read writable names/descriptions; MicroAgentConfiguration has no documented guidance schema.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "Billing and capacity are configured outside the listed email controls, using the capacity resources linked by the billing article.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
+      "quote": "Assign prepaid capacity to the Power Platform environment using the Power Platform admin center (customer or reseller). ... You can view Copilot Studio message capacity and usage for prepaid capacity and pay-as-you-go in the Power Platform admin center.",
       "severity": null,
       "fix": null
     },
     {
       "n": 72,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The msdyn_salesagentconfigurationv2 reference exists but lists no column described as email or outreach guidance.",
+      "where": "Governance guidance: After rollout; rationale: risk",
+      "type": "behaviour",
+      "claim": "Learn's description of length and formatting preferences as targets is used to qualify the recommendation to review banned words as well.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales Qualification Agent\" \"email guidance\" API Dataverse personalization. Opened learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_salesagentconfigurationv2; searched full text for email, outreach, guidance, instruction, prompt and personal; no email-guidance column.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
+      "quote": "### Set message length and formatting preferences ... These are preferences that guide the agent's output. The agent uses them as targets rather than rigid constraints.",
+      "severity": "minor",
+      "fix": "Replace the After rollout sample-review bullet with 'Read a sample of generated emails against the banned words, length and formatting rules. Learn describes message length and formatting preferences as targets rather than rigid constraints.' In the risk rationale replace 'so a banned word or limit is not a guaranteed block' with 'so a length or formatting preference is not a guaranteed block'. The targets passage does not discuss banned words."
     },
     {
       "n": 73,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "Billing and capacity are managed outside the listed email controls, through capacity pages linked by the billing article.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
-      "quote": "You can view Copilot Studio message capacity and usage for prepaid capacity and pay-as-you-go in the Power Platform admin center. Learn more in Manage Copilot Studio messages and capacity.",
-      "severity": null,
-      "fix": null
+      "where": "Governance guidance: Before rollout and After rollout",
+      "type": "consistency",
+      "claim": "The checklist's billing-model and capacity checks have corresponding rows in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Confirm the billing model for the agent ... Review consumption against the capacity you assigned ... Controls rows: AI personalisation guidance; fixed email template; Compliance.",
+      "severity": "minor",
+      "fix": "Remove the Before rollout bullet beginning 'Confirm the billing model' and the After rollout bullet beginning 'Review consumption'. Their controls have no table rows; retain the independently supported billing descriptions elsewhere rather than adding rows."
     },
     {
       "n": 74,
-      "where": "Governance guidance: Before rollout, At rollout and After rollout",
+      "where": "Governance guidance: At rollout",
       "type": "consistency",
-      "claim": "The checklist asks readers to check billing and capacity and configure custom Lead-field tokens, but those controls have no rows.",
+      "claim": "The checklist's custom Lead-field token configuration has a corresponding row in the controls table.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Confirm the billing model for the agent ... Add only the `Lead` table fields ... Review consumption against the capacity you assigned ... Controls rows: AI personalisation guidance; fixed email template; Compliance.",
+      "quote": "Add only the `Lead` table fields you intend to appear in emails as custom personalisation tokens (maximum 3). ... Controls rows: AI personalisation guidance; fixed email template; Compliance.",
       "severity": "minor",
-      "fix": "Remove the Before rollout bullet beginning 'Confirm the billing model', the At rollout bullet beginning 'Add only the `Lead` table fields', and the After rollout bullet beginning 'Review consumption'. These checklist controls have no table rows; retain the independently supported descriptions elsewhere rather than adding unverified rows."
+      "fix": "Remove the At rollout bullet beginning 'Add only the `Lead` table fields'. This token-selection control has no table row; retain the independently supported description of tokens elsewhere rather than adding a row."
+    },
+    {
+      "n": 75,
+      "where": "front matter: licensing.model and cost; summary; Why it matters; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Generating AI-written initial outreach emails consumes Copilot Studio capacity, supporting consumption licensing and variable cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-faq",
+      "quote": "The Sales Qualification Agent uses Copilot Studio capacity for research, matching the target customer profile, and generating the initial outreach email.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-faq to sources and cite its 'What activities consume Copilot Studio capacity?' section for the statement that generating initial outreach emails consumes capacity."
     }
   ],
   "precheck": {
-    "at": "2026-12-14T10:22:05.187Z",
+    "at": "2026-12-19T07:59:07.948Z",
     "summary": {
       "links": 9,
-      "unreachable": 6,
+      "unreachable": 0,
       "uiPaths": 3,
       "uiPathsWithMissingWords": 3,
       "apiCalls": 0,
@@ -858,13 +875,13 @@
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-instruction-validation",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/open-sales-qualification-agent-settings",
@@ -873,13 +890,13 @@
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
@@ -888,13 +905,13 @@
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_salesagentconfiguration",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_salesagentconfigurationv2",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -903,7 +920,7 @@
         "side": "ui",
         "governs": "Whether outreach emails use AI personalisation guidance written by an admin",
         "docs": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Change area",
           "App Settings",
@@ -922,9 +939,7 @@
           "Dynamics 365 AI hub",
           "Agent manager",
           "Create and manage agent",
-          "Email instructions",
-          "AI Personalization",
-          "Email guidance"
+          "AI Personalization"
         ]
       },
       {
@@ -932,7 +947,7 @@
         "side": "ui",
         "governs": "Whether outreach emails use a fixed email template instead of generative AI",
         "docs": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-instruction-validation",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Change area",
           "App Settings",
@@ -950,10 +965,7 @@
           "General settings",
           "Dynamics 365 AI hub",
           "Agent manager",
-          "Create and manage agent",
-          "Email instructions",
-          "Outreach emails",
-          "Email template"
+          "Create and manage agent"
         ]
       },
       {
@@ -961,7 +973,7 @@
         "side": "ui",
         "governs": "Compliance profile, purpose and topic applied to outreach emails",
         "docs": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-instruction-validation",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Change area",
           "App Settings",
@@ -978,9 +990,7 @@
           "General settings",
           "Dynamics 365 AI hub",
           "Agent manager",
-          "Create and manage agent",
-          "Email instructions",
-          "Compliance"
+          "Create and manage agent"
         ]
       }
     ],
@@ -995,6 +1005,12 @@
     },
     {
       "date": "2026-11-26",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

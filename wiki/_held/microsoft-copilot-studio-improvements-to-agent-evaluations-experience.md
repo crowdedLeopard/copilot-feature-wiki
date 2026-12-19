@@ -125,18 +125,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 98 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 98 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 109 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-14"
+  status: "held"
+  date: "2026-12-19"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 96
+  claims: 109
+  confirmed: 106
   unconfirmed: 1
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "984c013b479e94989ef73a6aa06066f0"
 ---
 
@@ -250,13 +252,14 @@ cost: Variable. Microsoft documents that evaluating Copilot harness agents can c
 impact: Low. Makers who build and test agents notice the change; end users and most administrators do not.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Richer explanations and cited knowledge sources will put more of the agent's source material in results. | Found: Searched: "Copilot Studio" "evaluation" "reasoning traces" "cited". Read roadmap, standard evaluation results and Microsoft Copilot evaluation results-view pages; no statement establishes that the planned views disclose additional source content. | Fix: Replace the sentence with: 'Treat the planned richer explanations and cited knowledge sources as a potential additional exposure to review.'
+- [contradicted, blocker] What's changing: third paragraph; Open questions: dataset size / behaviour: The standard harness has a general limit of 100 test cases per test set. | Found: This article describes features used in agents or agent flows powered by the standard harness. ... A test set for conversational evaluations consists of a group of up to 20 test cases. | Fix: Narrow both occurrences of the 100-case limit to single-response test sets: replace 'The standard harness pages allow up to 100 test cases per test set' with 'The standard harness single-response page allows up to 100 test cases per test set', and replace '100 test cases for the standard harness' in Open questions with '100 test cases for standard harness single-response test sets'. The cited single-response creation page supports that narrower statement; https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-multi-turn gives a different, 20-case conversational limit. | Source: https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-multi-turn
+- [unsupported, major] Risk assessment: Data exposure / behaviour: Richer explanations and cited knowledge sources will put more of the agent's source material in results. | Found: Searched: Copilot Studio evaluation reasoning traces cited. Read the roadmap, standard evaluation results and Microsoft Copilot evaluation results-view pages; none establishes that the planned views disclose additional source content. | Fix: Replace the sentence with: 'Treat the planned richer explanations and cited knowledge sources as a potential additional exposure to review.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Caps / cost: Environment allocations and agent monthly limits are general Copilot Studio spending controls. | Found: An agent's monthly limit doesn't stop the agent flows that the agent calls. Agent flows are billed and checked for capacity separately | Fix: Add to the Caps paragraph: 'An agent monthly limit does not stop agent flows it calls; those flows are billed and checked for capacity separately. Manage the environment allocation, tenant-capacity draw and pay-as-you-go billing plan to control that consumption.' | Source: https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity
-- [supported, minor] Scope: Who; Governance controls: maker side / role: An agent owner can assign Agent viewer to let a user view and run evaluations. | Found: If you're the agent owner ... enable the *agent viewer* sharing role. ... View and run evaluation test sets from other makers. | Fix: After the Agent viewer description, add: 'The About agent evaluation page also says that evaluations require at least Editor or co-owner access and that view-only users might encounter a permission message; this differs from the Agent viewer guidance on the run-results page.' Cite https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-intro. | Source: https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results
-- [supported, minor] Governance controls: maker side / admin-path: Share in the agent's Copilot Studio menu is the entry point for assigning Agent viewer. | Found: Open the agent and select the three dots (**...**) > **Share**. ... Under **Has permissions for this agent as**, select **Agent viewer** from the role list. | Fix: Replace the parenthesis with '(Copilot Studio > agent > Share > user or group > Has permissions for this agent as > Agent viewer)'. | Source: https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist tells readers to decide which makers may access evaluations, but the controls table has no sharing/access row. | Found: Decide which makers may evaluate agents that use sensitive knowledge ... On the maker side, the **Agent viewer** sharing role controls who can manage an agent's evaluations ... It is not in the table | Fix: Remove the first Before rollout checklist bullet: 'Decide which makers may evaluate agents that use sensitive knowledge, because any maker with access can see the linked test sets.'
+- [supported, minor] Cost and licensing: Caps / cost: Environment allocation and agent monthly limits are general Copilot Studio spending controls. | Found: An agent's monthly limit doesn't stop the agent flows that the agent calls. Agent flows are billed and checked for capacity separately | Fix: Add the qualification to Caps: 'An agent monthly limit does not stop agent flows it calls; those flows are billed and checked for capacity separately.' The page already notes continued pay-as-you-go usage; retain that qualification. | Source: https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity
+- [supported, minor] Scope: Who; Governance controls: maker side / role: Agent viewer permits managing evaluations without access to the agent itself. | Found: Users with this role can manage evaluations for a specific agent without access to the agent itself. | Fix: After the Agent viewer description, add: 'The About agent evaluation page also says that evaluations require at least Editor or co-owner access and that view-only users might see a permission message; this differs from the Agent viewer guidance on the run-results page.' The differing page is already cited: https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-intro. | Source: https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results
+- [supported, minor] Governance controls: maker side / admin-path: Share in the agent's Copilot Studio menu is the entry point for assigning Agent viewer. | Found: Open the agent and select the three dots (...) > Share. ... Under Has permissions for this agent as, select Agent viewer from the role list. | Fix: Replace '(Share in the agent's menu, in Copilot Studio)' with '(Copilot Studio > agent > Share > user or group > Has permissions for this agent as > Agent viewer)'. | Source: https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls: maker side / consistency: The governance checklist asks readers to decide which makers may access evaluations, but the controls table has no sharing/access row. | Found: Decide which makers may evaluate agents that use sensitive knowledge ... On the maker side, the Agent viewer sharing role controls who can manage an agent's evaluations ... It is not in the table | Fix: Remove the first Before rollout checklist bullet: 'Decide which makers may evaluate agents that use sensitive knowledge, because any maker with access can see the linked test sets.'
 -->

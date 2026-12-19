@@ -103,18 +103,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 82 statements contradicted, 5 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-17"
+  status: "held"
+  date: "2026-12-19"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  claims: 82
+  confirmed: 76
+  unconfirmed: 5
+  contradicted: 1
+  attempts: 1
   hash: "e8a1c00d115714a23ca490aaeab49c29"
 ---
 
@@ -208,4 +210,17 @@ Enforcement and the resync are set only through SharePoint Online Management She
 risk: Medium. Microsoft's page schedules enforcement without admin action, and inline script and unlisted external scripts in custom SharePoint Framework solutions are then blocked; the trusted sources list and audit log cover it but need attention.
 cost: Low. The setting sits in the SharePoint admin center and SharePoint Online Management Shell, which the SharePoint service description lists across plans that include SharePoint; the cost is admin and developer time to fix affected solutions.
 impact: Medium. Owners and developers of custom SharePoint Framework solutions and Script Editor web parts notice, as do users of the modern pages those solutions run on.
+-->
+
+<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] What's changing; Scope / applicability: CSP does not apply to SharePoint Add-ins. | Found: Searched: "SharePoint" "CSP" "Add-ins"; "Content Security Policy" "SharePoint Add-ins". Read the CSP article and SPFx enterprise guidance; neither states an Add-ins exemption. | Fix: Remove 'and not to SharePoint Add-ins' from What's changing and 'and does not apply to SharePoint Add-ins' from Scope. Retain the documented exclusion for SPFx web parts hosted on classic pages.
+- [unsupported, blocker] Scope: Testing / admin-path: Adding csp=enforce to a page URL tests a solution with CSP enforced. | Found: Searched: "SharePoint" "csp=enforce" "csp=report"; "csp=enforce" SharePoint. Read the current CSP article, including Testing with CSP Enforced; it no longer documents this URL switch. | Fix: Replace the Testing bullet with: 'Test the deployed solution on a modern SharePoint page with the tenant policy in effect. Exercise every feature that loads a script, and review reported violations.' This is the current guidance at https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources#testing-with-csp-enforced.
+- [unsupported, blocker] Scope: Testing / admin-path: Adding csp=report to a page URL uses reporting mode. | Found: Searched: "SharePoint" "csp=enforce" "csp=report"; "csp=report" SharePoint. Read the CSP article and search results; no current Microsoft passage documents this URL switch. | Fix: Remove the csp=report clause when replacing the Testing bullet with the current documented tenant-policy testing guidance.
+- [unsupported, blocker] Governance controls / command: The CSP page requires reading back the value with Get-SPOTenant after each Set-SPOTenant change to persist it. | Found: Searched: "Set-SPOTenant" "persist" "ContentSecurityPolicyEnforcement". Read the CSP article and Set-SPOTenant reference. The mandatory read-back comment appears only with the resync example, not every tenant-setting change. | Fix: Replace the blanket sentence with: 'For the resync, the CSP page requires reading back (Get-SPOTenant).ResyncContentSecurityPolicyConfigurationEntries after setting it, to persist the setting.' Source: https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources#frequently-asked-questions.
+- [unsupported, major] Governance controls / behaviour: The current CSP article uses ContentSecurityPolicyEnforcement in its enforcement instructions. | Found: Searched: SharePoint Content Security Policy enforcement resync admin center UI ContentSecurityPolicyEnforcement ResyncContentSecurityPolicyConfigurationEntries. Read the full current CSP article; it no longer contains ContentSecurityPolicyEnforcement instructions. | Fix: Replace 'the CSP page uses -ContentSecurityPolicyEnforcement' with 'the same Set-SPOTenant reference also lists -ContentSecurityPolicyEnforcement'. Both names are documented at https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant.
+- [contradicted, blocker] front matter: defaultState / default: The CSP enforcement control is on by default. | Found: The temporary deferral period ended on June 1, 2026. Content Security Policy (CSP) is currently rolling out in SharePoint Online; no scripts are currently being blocked. CSP violations are only being logged at this time. | Fix: Set defaultState to unknown. For a feature that is itself a control, the standard's 'on' means enforcement by default, not merely reporting. Retain the existing warning that Microsoft still carries a reporting-only notice despite the expired deferral; do not infer a resolved enforcement default. | Source: https://learn.microsoft.com/sharepoint/dev/spfx/content-securty-policy-trusted-script-sources
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; summary; Open questions / date: Microsoft scheduled CSP enforcement to start March 1, 2026. | Found: False - The Content Security Enforcement checking will start from March 1, 2026. | Fix: In What's changing, attribute the historical March 1, 2026 start and June 1, 2026 delay dates to the already-cited Set-SPOTenant reference, not the current CSP article. Say: 'The Set-SPOTenant reference gives a March 1, 2026 enforcement start, with a delay to June 1, 2026; the CSP article now says the temporary deferral ended on June 1, 2026, but still carries a reporting-only notice.' | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant
 -->

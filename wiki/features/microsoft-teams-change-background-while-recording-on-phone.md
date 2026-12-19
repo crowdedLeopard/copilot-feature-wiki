@@ -75,15 +75,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-19"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 40
+  claims: 38
+  confirmed: 38
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -173,8 +175,8 @@ cost: Low. The only cost the sources show is admin time to check the messaging p
 impact: Low. Only users who record video clips in Teams on iOS notice it, and the record lists no other platform.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance controls table; Open questions / applicability: The documented video-message control is accompanied by a caveat asking readers to confirm that it covers clips on iOS. | Found: Record video messages directly from within a Teams chat using Video clips.: Video clip is a new feature in Microsoft Teams that enables the user to record, review, send, and view short-form video in Teams chat from desktop and mobile. | Fix: Replace controls[0].note and the rendered table note with: 'Video messages controls whether users can send video messages in chats and channels; the Government Channel release notes describe video clips as video messages on desktop and mobile.' Both supporting pages are already cited. | Source: https://learn.microsoft.com/officeupdates/governmentchannel
+- [supported, minor] controls[0].note; Governance controls table; Open questions: Video messages / applicability: The otherwise correctly documented Video messages control is qualified by asking readers to confirm that it covers clips on iOS. | Found: Record video messages directly from within a Teams chat using Video clips.: Video clip is a new feature in Microsoft Teams that enables the user to record, review, send, and view short-form video in Teams chat from desktop and mobile. | Fix: Replace controls[0].note and the rendered table note with: 'Video messages controls whether users can send video messages in chats and channels; the Government Channel release notes describe video clips as video messages on desktop and mobile.' Remove the Open questions bullet asking whether Video messages covers clips recorded with a changed background. Both supporting pages are already cited. | Source: https://learn.microsoft.com/officeupdates/governmentchannel
 -->

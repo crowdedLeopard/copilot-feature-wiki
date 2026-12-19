@@ -14,7 +14,7 @@ previewDate: null
 risk: "medium"
 cost: "low"
 impact: "medium"
-defaultState: "admin-opt-in"
+defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
@@ -45,6 +45,9 @@ sources:
     kind: "learn"
   - title: "Purchase third-party Microsoft Teams apps and manage subscriptions and licenses"
     url: "https://learn.microsoft.com/microsoftteams/purchase-third-party-apps"
+    kind: "learn"
+  - title: "Set-CsTeamsSettingsCustomApp"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamssettingscustomapp?view=teams-ps"
     kind: "learn"
 videos: []
 related: ["microsoft-teams-m365-admin-centers-manage-teams-apps-that-work-on-outlook-and-m365-app"]
@@ -89,7 +92,7 @@ controls:
     note: "As of November 2026, no automation for these defaults was found. Set-CsTeamsSettingsCustomApp is for the custom-app upload switch, not Let users install and use available apps by default. Changes take effect after a few hours."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-20"
+updated: "2026-12-19"
 roadmapModified: "2025-11-13T00:15:06"
 changes:
   - date: "2026-11-20"
@@ -106,19 +109,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-19"
+    note: "Correction: default state changed to on, because Learn says tenants that never modified their app settings are unified automatically; added the Set-CsTeamsSettingsCustomApp reference as a source."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-19"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 66
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "ce66b7951c80e4f388ab2c29e5663fff"
+  contradicted: 0
+  attempts: 0
+  hash: "373f8c2dbf5394c2d44de6c9fa2a4c33"
 ---
 
 ## What's changing
@@ -217,12 +224,4 @@ The Update-M365TeamsApp cmdlet is a Teams module cmdlet. Its reference page desc
 risk: Medium. Once a tenant is unified, a block or availability change in either admin centre reaches Teams, Outlook and Microsoft 365 Copilot, and Microsoft's notice says tenants that do not act will be unified automatically in a later phase.
 cost: Low. The Learn pages name the Teams Administrator role and no licence or meter; the cost shown is admin time to compare settings and run the wizard. A licence specific to unified management is not yet published.
 impact: Medium. Administrators do the work, but the availability they align decides which agents and apps users see in Teams, Outlook and Microsoft 365 Copilot.
--->
-
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState / default: The feature's overall default state is admin-opt-in. | Found: If your tenant never modified its org-wide defaults, app availability, or app block or unblock settings in either TAC or MAC, then your tenant's app availability and installation policies are automatically unified. | Fix: Set defaultState to 'on'. Retain the existing distinction in the summary and body: unmodified tenants unify automatically, modified tenants currently choose the Phase 2 wizard, and remaining tenants will unify automatically in Phase 3 on a date not yet announced. | Source: https://learn.microsoft.com/microsoftteams/uam-tac-mac
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].note; Governance controls: row 4 / command: Set-CsTeamsSettingsCustomApp sets the custom-app upload switch, not the availability-default switch. | Found: If the isSideloadedAppsInteractionEnabled is set to true, the switch is enabled. So that the custom apps can be uploaded as app packages and available in the organization's app store, vice versa. | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamssettingscustomapp?view=teams-ps to sources with title 'Set-CsTeamsSettingsCustomApp' and kind 'learn'; keep the explanatory note. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamssettingscustomapp?view=teams-ps
 -->

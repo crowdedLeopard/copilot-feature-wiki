@@ -2,231 +2,50 @@
   "slug": "microsoft-edge-v-149-unifying-copilot-chat-policy-controls",
   "roadmapId": 561041,
   "title": "Microsoft Edge: one policy now controls Copilot Chat in the toolbar",
-  "status": "verified-with-gaps",
-  "date": "2026-12-18",
+  "status": "held",
+  "date": "2026-12-19",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-19",
+    "reasons": [
+      "1 blocking finding (claim 53)"
+    ]
+  },
   "counts": {
-    "claims": 48,
-    "confirmed": 44,
+    "claims": 53,
+    "confirmed": 48,
     "unconfirmed": 1,
-    "contradicted": 3,
-    "blocker": 0,
+    "contradicted": 4,
+    "blocker": 1,
     "major": 1,
     "minor": 6
   },
-  "summary": "The roadmap facts, policy behaviour, registry setting and licensing explanation are supported. The claim that agent behaviour is unchanged is not documented; the Intune route and several governance and rating details need minor corrections.",
+  "summary": "Hold: the open question presents a Microsoft 365 admin center control as a future possibility, but Microsoft already documents the toolbar-icon control in the Edge management service. The core Edge 149 policy migration is supported, but the assertion that agent behaviour is unchanged is not documented.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; changes; rationale: risk",
-      "type": "behaviour",
-      "claim": "From Edge 149, Microsoft365CopilotChatIconEnabled is the standard policy for configuring Copilot Chat.",
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap products are Microsoft Edge and Microsoft Copilot (Microsoft 365).",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1490402252-june-04,-2026-stable",
-      "quote": "The Microsoft365CopilotChatIconEnabled policy is the standard for configuring Copilot Chat.",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Edge\", \"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
-      "type": "behaviour",
-      "claim": "Extension and sidebar policies no longer affect Copilot Chat's appearance in Edge 149.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1490402252-june-04,-2026-stable",
-      "quote": "Extension and sidebar policies no longer affect the appearance or functionality of Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Extension and sidebar policies no longer affect Copilot Chat's functionality.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1490402252-june-04,-2026-stable",
-      "quote": "Extension and sidebar policies no longer affect the appearance or functionality of Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing; Why it matters; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Previously, explicitly blocking the Copilot extension through ExtensionSettings or ExtensionInstallBlockList controlled this behaviour.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1490402252-june-04,-2026-stable",
-      "quote": "Previously, this behavior was controlled by blocking the Copilot extension, either explicitly or by using the * wildcard via the ExtensionSettings or ExtensionInstallBlockList policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Previously, the wildcard extension block in ExtensionSettings or ExtensionInstallBlockList could control this behaviour.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1490402252-june-04,-2026-stable",
-      "quote": "Previously, this behavior was controlled by blocking the Copilot extension, either explicitly or by using the * wildcard via the ExtensionSettings or ExtensionInstallBlockList policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing: ExtensionSettings attribution",
-      "type": "behaviour",
-      "claim": "The ExtensionSettings reference states that Microsoft365CopilotChatIconEnabled controls toolbar display starting in Edge 149.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
-      "quote": "Starting in Microsoft Edge version 149, the Microsoft365CopilotChatIconEnabled policy controls the display of Copilot in the toolbar.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "The Stable release notes place this change under version 149.0.4022.52.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1490402252-june-04,-2026-stable",
-      "quote": "Version 149.0.4022.52: June 04, 2026 (Stable)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing; Scope",
-      "type": "date",
-      "claim": "The Stable release-note entry is dated June 04, 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1490402252-june-04,-2026-stable",
-      "quote": "Version 149.0.4022.52: June 04, 2026 (Stable)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Copilot address bar suggestions were previously tied to extension policy settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1490402252-june-04,-2026-stable",
-      "quote": "Copilot address bar suggestions were also tied to extension policy settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "From Edge 149, CopilotAddressBarSuggestionsEnabled manages Copilot address bar suggestions separately.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1490402252-june-04,-2026-stable",
-      "quote": "Starting in Microsoft Edge version 149, admins can use the CopilotAddressBarSuggestionsEnabled policy to manage this behavior.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "controls[0].note; What's changing; Risk assessment: Security & identity; Scope; rationale: impact",
-      "type": "applicability",
-      "claim": "The toolbar policy applies to users in a Microsoft Entra ID Edge profile.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
-      "quote": "For users in an Entra ID Microsoft Edge profile, this policy controls whether the Microsoft 365 Copilot Chat icon is shown in the Microsoft Edge for Business toolbar",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "title; controls[0].governs; What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The policy controls whether the Microsoft 365 Copilot Chat icon appears in the Edge for Business toolbar.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
-      "quote": "this policy controls whether the Microsoft 365 Copilot Chat icon is shown in the Microsoft Edge for Business toolbar for Microsoft 365 Copilot licensed and unlicensed users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "licensing.notes; What's changing; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The policy covers Microsoft 365 Copilot licensed and unlicensed users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
-      "quote": "for Microsoft 365 Copilot licensed and unlicensed users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Governance controls",
-      "type": "applicability",
-      "claim": "The policy applies only when users access Copilot in the sidepane.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
-      "quote": "This policy only applies when users are accessing Copilot in the sidepane.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Enabling the policy makes Copilot appear in the toolbar.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
-      "quote": "If the policy is enabled: Copilot appears in the toolbar.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Disabling the policy hides Copilot from the toolbar.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
-      "quote": "If the policy is disabled: Copilot doesn't appear in the toolbar.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: defaultState; What's changing; Why it matters; Risk assessment; rationale: risk",
-      "type": "default",
-      "claim": "The default state is on: Copilot shows in the toolbar when the policy is not configured.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
-      "quote": "If the policy isn't configured: Otherwise, Copilot shows in the toolbar",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "When the policy is not configured, users can change toolbar visibility with the Show Copilot toggle in settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
-      "quote": "users can enable or disable Copilot from showing by using the Show Copilot toggle in settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap item is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -234,29 +53,18 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "front matter: targetDate, previewDate; What's changing",
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target is June CY2026, with no preview date specified.",
+      "claim": "The roadmap target is June CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"June CY2026\", \"previewDate\": null",
+      "quote": "\"targetDate\": \"June CY2026\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
+      "n": 4,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -267,7 +75,18 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -278,7 +97,216 @@
       "fix": null
     },
     {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-06-09T20:46:16.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-09T20:46:16\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "From Edge 149, Microsoft365CopilotChatIconEnabled is the standard policy for configuring Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Unifying Copilot Chat policy controls. The Microsoft365CopilotChatIconEnabled policy is the standard for configuring Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "Extension policies no longer affect the appearance or functionality of Copilot Chat in Edge 149.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Extension and sidebar policies no longer affect the appearance or functionality of Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Sidebar policies no longer affect the appearance or functionality of Copilot Chat in Edge 149.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Extension and sidebar policies no longer affect the appearance or functionality of Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Scope",
+      "type": "date",
+      "claim": "The Stable release notes place the change under version 149.0.4022.52, June 04, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Version 149.0.4022.52: June 04, 2026 (Stable)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Previously, explicitly blocking the Copilot extension through ExtensionSettings or ExtensionInstallBlockList controlled this behaviour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Previously, this behavior was controlled by blocking the Copilot extension, either explicitly or by using the * wildcard via the ExtensionSettings or ExtensionInstallBlockList policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Previously, the wildcard block in ExtensionSettings or ExtensionInstallBlockList also controlled this behaviour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Previously, this behavior was controlled by blocking the Copilot extension, either explicitly or by using the * wildcard via the ExtensionSettings or ExtensionInstallBlockList policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The ExtensionSettings reference says Microsoft365CopilotChatIconEnabled controls toolbar display starting in Edge 149.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
+      "quote": "Starting in Microsoft Edge version 149, the Microsoft365CopilotChatIconEnabled policy controls the display of Copilot in the toolbar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Copilot address bar suggestions were also tied to extension policy settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Copilot address bar suggestions were also tied to extension policy settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Starting in Edge 149, administrators can manage Copilot address bar suggestions using CopilotAddressBarSuggestionsEnabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Starting in Microsoft Edge version 149, admins can use the CopilotAddressBarSuggestionsEnabled policy to manage this behavior.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].governs; What's changing; Risk assessment: Autonomy & actions; Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft365CopilotChatIconEnabled controls whether the Microsoft 365 Copilot Chat icon appears in the Edge for Business toolbar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
+      "quote": "For users in an Entra ID Microsoft Edge profile, this policy controls whether the Microsoft 365 Copilot Chat icon is shown in the Microsoft Edge for Business toolbar for Microsoft 365 Copilot licensed and unlicensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].scope and note; What's changing; Risk assessment: Security & identity; Scope",
+      "type": "applicability",
+      "claim": "The policy applies to users in Microsoft Entra ID Edge profiles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
+      "quote": "For users in an Entra ID Microsoft Edge profile, this policy controls whether the Microsoft 365 Copilot Chat icon is shown in the Microsoft Edge for Business toolbar for Microsoft 365 Copilot licensed and unlicensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "licensing.notes; What's changing; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The policy covers Microsoft 365 Copilot licensed and unlicensed users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
+      "quote": "For users in an Entra ID Microsoft Edge profile, this policy controls whether the Microsoft 365 Copilot Chat icon is shown in the Microsoft Edge for Business toolbar for Microsoft 365 Copilot licensed and unlicensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance controls",
+      "type": "applicability",
+      "claim": "The policy applies only when users access Copilot in the sidepane.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
+      "quote": "This policy only applies when users are accessing Copilot in the sidepane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "When the policy is enabled, Copilot appears in the toolbar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
+      "quote": "If the policy is enabled: Copilot appears in the toolbar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Disabling the policy hides Copilot from the toolbar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
+      "quote": "If the policy is disabled: Copilot doesn't appear in the toolbar.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 24,
+      "where": "front matter: defaultState; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "default",
+      "claim": "The default state is on: Copilot shows in the toolbar when the policy is not configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
+      "quote": "If the policy isn't configured: Otherwise, Copilot shows in the toolbar and users can enable or disable Copilot from showing by using the Show Copilot toggle in settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "When the policy is unconfigured, users can control visibility with the Show Copilot toggle in settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
+      "quote": "If the policy isn't configured: Otherwise, Copilot shows in the toolbar and users can enable or disable Copilot from showing by using the Show Copilot toggle in settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
       "where": "Risk assessment: Security & identity; Scope",
       "type": "applicability",
       "claim": "The policy does not apply to a profile signed in with a Microsoft account.",
@@ -289,7 +317,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 27,
       "where": "Risk assessment: Change & support; Scope; Open questions",
       "type": "availability",
       "claim": "The policy reference lists Windows support from version 139.",
@@ -300,7 +328,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 28,
       "where": "Risk assessment: Change & support; Scope; Open questions",
       "type": "availability",
       "claim": "The policy reference lists macOS support from version 139.",
@@ -311,7 +339,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 29,
       "where": "Risk assessment: Change & support; Scope",
       "type": "availability",
       "claim": "The policy is not supported on Android.",
@@ -322,7 +350,7 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 30,
       "where": "Risk assessment: Change & support; Scope",
       "type": "availability",
       "claim": "The policy is not supported on iOS.",
@@ -333,7 +361,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 31,
       "where": "Scope; Governance guidance: At rollout; Governance controls",
       "type": "behaviour",
       "claim": "The policy can be mandatory.",
@@ -344,7 +372,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 32,
       "where": "Scope; Governance guidance: At rollout; Governance controls",
       "type": "behaviour",
       "claim": "The policy can be recommended.",
@@ -355,8 +383,8 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[0].scope; Scope",
+      "n": 33,
+      "where": "Scope",
       "type": "applicability",
       "claim": "The policy applies per profile.",
       "status": "supported",
@@ -366,7 +394,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 34,
       "where": "Scope",
       "type": "behaviour",
       "claim": "The policy supports dynamic policy refresh.",
@@ -377,76 +405,54 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Intune route is Devices > Manage devices > Configuration > Create > New policy > Settings catalog > Add settings > Microsoft Edge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-edge",
-      "quote": "Select Devices > Manage devices > Configuration > Create > New policy. ... Profile type: Select Settings catalog. ... In Configuration settings, select Add settings, and search for Edge: ... Select the Microsoft Edge category.",
-      "severity": "minor",
-      "fix": "Extend the route to 'Devices > Manage devices > Configuration > Create > New policy > Settings catalog > Configuration settings > Add settings > Microsoft Edge > Feature controls > Control whether Microsoft Copilot Chat shows in the Microsoft Edge for Business toolbar'. The category and setting label are on the already cited https://learn.microsoft.com/intune/solutions/edge-data-security/settings-catalog-step-5. In the note, specify Platform 'Windows 10 and later' or 'macOS'."
-    },
-    {
-      "n": 34,
-      "where": "controls[0].api; Governance controls table; Governance guidance: At rollout",
-      "type": "command",
-      "claim": "The Windows registry control is Microsoft365CopilotChatIconEnabled, a REG_DWORD value under SOFTWARE\\Policies\\Microsoft\\Edge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge; Value name: Microsoft365CopilotChatIconEnabled; Value type: REG_DWORD",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 35,
-      "where": "controls[0].note; Governance controls table; Cost and licensing; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The policy is available through Group Policy at Administrative Templates/Microsoft Edge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
-      "quote": "GP unique name: Microsoft365CopilotChatIconEnabled; GP path (Mandatory): Administrative Templates/Microsoft Edge",
-      "severity": null,
-      "fix": null
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The change adds no new agent behaviour.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge 149 unifying Copilot Chat policy controls new agent behavior autonomy unchanged; read Microsoft365CopilotChatIconEnabled and Edge 149 Stable release notes. Neither states that agent behaviour is unchanged.",
+      "severity": "major",
+      "fix": "Remove 'No change:' and 'It adds no new agent behaviour.' Retain 'The policy controls whether the icon shows in the toolbar and applies when users access Copilot in the sidepane.'"
     },
     {
       "n": 36,
-      "where": "controls[0].note; Governance controls table and prose",
-      "type": "role",
-      "claim": "Configuring the Intune settings catalog policy requires at least the Policy and Profile Manager role.",
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The policy reference lists no licence requirement.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-edge",
-      "quote": "To configure the settings catalog policy, at a minimum, sign in to the Intune admin center with the Policy and Profile Manager role.",
+      "source": null,
+      "quote": "Searched: Microsoft365CopilotChatIconEnabled licensing price meter Edge policy; read the complete Microsoft365CopilotChatIconEnabled reference and Updated Windows and Microsoft Copilot Chat experience. The policy reference names no required licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The policy reference lists no licence requirement for the setting.",
+      "claim": "The policy reference names no meter for this setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft365CopilotChatIconEnabled policy licence license pricing meter. Read the full Microsoft365CopilotChatIconEnabled reference; it covers licensed and unlicensed users and lists no licence prerequisite.",
+      "quote": "Searched: Microsoft365CopilotChatIconEnabled licensing price meter Edge policy; read the complete Microsoft365CopilotChatIconEnabled reference and Updated Windows and Microsoft Copilot Chat experience. The policy reference names no meter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The policy reference names no meter for the setting.",
+      "where": "licensing.notes; Cost and licensing",
+      "type": "cost",
+      "claim": "Microsoft's Windows documentation says the web scope of Copilot Chat is available at no additional cost to customers signed in with a Microsoft Entra account.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft365CopilotChatIconEnabled policy licence license pricing meter. Read the full policy reference and search excerpts for Copilot pay-as-you-go meters; neither names a meter for configuring the toolbar policy.",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "The web scope of Microsoft Copilot Chat is available at no additional cost to customers signed in with a Microsoft Entra account.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "front matter: licensing.model, licensing.notes; Cost and licensing",
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The included licensing model is consistent with the cited Windows documentation's no-additional-cost web scope for Entra account users.",
+      "claim": "The included licensing model describes the documented no-additional-cost web Chat experience, rather than a new paid policy entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
       "quote": "The web scope of Microsoft Copilot Chat is available at no additional cost to customers signed in with a Microsoft Entra account.",
@@ -466,20 +472,53 @@
     },
     {
       "n": 41,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "A recommended policy value allows users to override it.",
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Intune route is Devices > Manage devices > Configuration > Create > New policy > Settings catalog > Add settings > Microsoft Edge.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
-      "quote": "Recommended policies provide a default setting that the user can override.",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-edge",
+      "quote": "Select Devices > Manage devices > Configuration > Create > New policy. ... Profile type: Select Settings catalog. ... In Configuration settings, select Add settings, and search for Edge: ... Select the Microsoft Edge category.",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/deployedge/configure-microsoft-edge to sources for the statement that users can override recommended policy values."
+      "fix": "Extend the route to 'Devices > Manage devices > Configuration > Create > New policy > Settings catalog > Configuration settings > Add settings > Microsoft Edge > Feature controls > Control whether Microsoft Copilot Chat shows in the Microsoft Edge for Business toolbar'. The category and setting label are documented on the already cited https://learn.microsoft.com/intune/solutions/edge-data-security/settings-catalog-step-5. Specify Platform 'Windows 10 and later' or 'macOS' in the note."
     },
     {
       "n": 42,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "The Windows mandatory policy uses the REG_DWORD value Microsoft365CopilotChatIconEnabled under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: Microsoft365CopilotChatIconEnabled\nValue type: REG_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].note; Governance controls table",
+      "type": "admin-path",
+      "claim": "The policy reference gives the mandatory Group Policy path as Administrative Templates/Microsoft Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
+      "quote": "GP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "Configuring the Intune settings catalog policy requires at least the Policy and Profile Manager role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-edge",
+      "quote": "To configure the settings catalog policy, at a minimum, sign in to the Intune admin center with the Policy and Profile Manager role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The Intune policy can be assigned to Microsoft Entra groups containing the intended users.",
+      "type": "applicability",
+      "claim": "An Intune Edge settings catalog policy can be assigned to Microsoft Entra groups containing its target users or devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-edge",
       "quote": "In production, select Add groups. Select a Microsoft Entra group that includes users or devices that should receive this policy.",
@@ -487,10 +526,21 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 46,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "A recommended value allows users to override the policy setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-browser-policies/microsoft365copilotchaticonenabled",
+      "quote": "GP path (Recommended): Administrative Templates/Microsoft Edge - Default Settings (users can override)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
       "where": "Governance guidance: After rollout",
       "type": "admin-path",
-      "claim": "The Intune settings catalog page recommends opening edge://policy to see applied Edge policies.",
+      "claim": "The Intune settings catalog documentation recommends opening edge://policy to see configured Edge policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
       "quote": "To see the Microsoft Edge policies you configured, open Microsoft Edge and go to edge://policy.",
@@ -498,40 +548,40 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 48,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "ExtensionSettings and ExtensionInstallBlockList still exist as extension controls despite no longer controlling Copilot Chat.",
+      "claim": "The ExtensionSettings policy still exists.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
-      "quote": "Setting this policy controls extension management settings for Microsoft Edge, including those configured by other extension-related policies. ... Note that any per-ID extension setting from either ... ExtensionInstallBlocklist ... or ExtensionSettings",
+      "quote": "Setting this policy controls extension management settings for Microsoft Edge, including those configured by other extension-related policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 49,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The change adds no new agent behaviour.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge 149 Microsoft365CopilotChatIconEnabled new agent behavior autonomy unchanged. Read the policy reference and Edge 149 Stable release-note excerpts; neither states that agent behaviour is unchanged.",
-      "severity": "major",
-      "fix": "Remove 'No change:' and 'It adds no new agent behaviour.' Retain 'The policy controls whether the icon shows in the toolbar and applies when users access Copilot in the sidepane.'"
+      "claim": "The ExtensionInstallBlockList policy still exists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallblocklist",
+      "quote": "Lets you specify which extensions the users CANNOT install. Extensions already installed will be disabled if blocked, without a way for the user to enable them.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallblocklist to sources for the statement that this policy still exists."
     },
     {
-      "n": 46,
+      "n": 50,
       "where": "front matter: action",
       "type": "consistency",
-      "claim": "The prepare action rating fits this launched, medium-risk change that can restore Copilot visibility without admin action.",
+      "claim": "The prepare action rating fits this launched, medium-risk change that can restore Copilot visibility without administrator action.",
       "status": "contradicted",
       "source": "page",
       "quote": "action: \"prepare\"; status: \"launched\"; risk: \"medium\"; 'a tenant that has not set Microsoft365CopilotChatIconEnabled may find Copilot Chat showing in the toolbar where it was hidden before.'",
       "severity": "minor",
-      "fix": "Set action to 'act-now': the assessment scale assigns that rating to launched changes reaching users without admin action when risk is medium and there is a control to set."
+      "fix": "Set action to 'act-now': the assessment scale assigns that rating to launched changes reaching users without administrator action when risk is medium and there is a control to set."
     },
     {
-      "n": 47,
+      "n": 51,
       "where": "front matter: impact; rationale: impact",
       "type": "consistency",
       "claim": "Medium impact fits this change to default toolbar behaviour.",
@@ -542,19 +592,30 @@
       "fix": "Set impact to 'high' and start its rationale with 'High.': the impact scale explicitly includes a change to default behaviour. Retain the existing explanation of which users notice."
     },
     {
-      "n": 48,
+      "n": 52,
       "where": "Governance guidance: Before rollout; Governance controls table",
       "type": "consistency",
       "claim": "Every control the governance checklist asks readers to decide or configure appears in the controls table.",
       "status": "contradicted",
       "source": "page",
-      "quote": "'Decide separately whether Copilot address bar suggestions are wanted, using CopilotAddressBarSuggestionsEnabled.' The table contains only the Copilot Chat toolbar icon control.",
+      "quote": "'Decide separately whether Copilot address bar suggestions are wanted, using CopilotAddressBarSuggestionsEnabled.' The controls table contains only the Copilot Chat toolbar-icon control.",
       "severity": "minor",
       "fix": "Remove the Before rollout checklist step for CopilotAddressBarSuggestionsEnabled, which has no controls-table row. The explanatory address-bar discussion can remain."
+    },
+    {
+      "n": 53,
+      "where": "Open questions: Microsoft 365 admin center setting",
+      "type": "absence",
+      "claim": "The question asking whether a Microsoft 365 admin center setting for the Edge Copilot icon will be added implies that this control is not already documented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features",
+      "quote": "In the Microsoft Edge management service, select the Copilot tab, then use each dropdown to select Enabled or Disabled and assign the changes to either a new or existing configuration policy. ... Copilot icon in the toolbar: Shows the Copilot icon in the Microsoft Edge for Business toolbar.",
+      "severity": "blocker",
+      "fix": "Remove the question 'Will a Microsoft 365 admin center setting for the Edge Copilot icon be added? Watch Message center and the roadmap.' The control is already documented at https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features; https://learn.microsoft.com/deployedge/microsoft-edge-management-service places that service in the Microsoft 365 admin center under Settings > Microsoft Edge."
     }
   ],
   "precheck": {
-    "at": "2026-12-18T07:57:38.369Z",
+    "at": "2026-12-19T07:58:58.227Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -646,6 +707,12 @@
     },
     {
       "date": "2026-12-07",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-18",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

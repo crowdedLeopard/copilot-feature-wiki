@@ -2,36 +2,63 @@
   "slug": "microsoft-teams-unified-agent-and-app-availability-management-across-m365-and-teams-admin",
   "roadmapId": 503105,
   "title": "Teams and Microsoft 365 admin centres: unified agent and app availability across Teams, Outlook and Microsoft 365 Copilot",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-19",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-19",
-    "reasons": [
-      "1 blocking finding (claim 65)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 67,
-    "confirmed": 66,
+    "claims": 70,
+    "confirmed": 70,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 0
   },
-  "summary": "The default-state field incorrectly describes unification as administrator opt-in for everyone: Microsoft documents automatic unification for unmodified tenants and a future automatic phase for remaining tenants. The rollout description and documented management controls are otherwise supported; the custom-app PowerShell explanation also needs its reference added to the sources.",
+  "summary": "The briefing passes: its rollout distinctions, administrator roles, controls and licensing statements are supported by the supplied records and Microsoft documentation. Automatic unification for unmodified tenants supports the default state, while modified tenants still choose whether to run the wizard before the future automatic phase.",
   "claims": [
     {
       "n": 1,
+      "where": "title; summary; What's changing; Scope: Surfaces",
+      "type": "record",
+      "claim": "The roadmap plans unified agent and app availability across Teams, Outlook and Microsoft 365 Copilot through the two admin centres.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this change, app and agent availability  will be unified across Teams, Outlook and Microsoft 365 copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing: first paragraph",
+      "type": "record",
+      "claim": "The roadmap describes earlier Integrated Apps changes in the Microsoft 365 admin center as affecting these apps only in Outlook and Microsoft 365 Copilot.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Before this update, changes made through the Integrated Apps section in the Microsoft 365 admin center would only affect these apps on Outlook and the Microsoft 365 copilot",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing: first paragraph",
+      "type": "record",
+      "claim": "The roadmap describes earlier Teams admin center changes as affecting only Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "similarly, changes made in the Teams admin center would exclusively affect Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -42,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 5,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is November CY2025.",
@@ -53,7 +80,40 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -64,87 +124,21 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: clouds; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: platforms; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Desktop.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap products are Microsoft Teams, Microsoft Copilot (Microsoft 365), and Outlook.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\", \"Microsoft Copilot (Microsoft 365)\", \"Outlook\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "title; summary; What's changing; Scope: Surfaces",
-      "type": "record",
-      "claim": "Availability management for agents and apps that work across Teams, Outlook and Microsoft 365 Copilot is being unified across the two admin centres.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "With this change, app and agent availability  will be unified across Teams, Outlook and Microsoft 365 copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing: first paragraph",
-      "type": "record",
-      "claim": "Before the update, Integrated apps changes in the Microsoft 365 admin center affected these apps only in Outlook and Microsoft 365 Copilot.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Before this update, changes made through the Integrated Apps section in the Microsoft 365 admin center would only affect these apps on Outlook and the Microsoft 365 copilot",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 10,
-      "where": "What's changing: first paragraph",
+      "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "Before the update, changes in the Teams admin center affected only Teams.",
+      "claim": "The roadmap modification timestamp is 2025-11-13T00:15:06.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "similarly, changes made in the Teams admin center would exclusively affect Teams.",
+      "quote": "\"modified\": \"2025-11-13T00:15:06\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing: first paragraph; Risk assessment: Security & identity",
+      "where": "What's changing; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "After unification, org-wide setting changes in either admin centre synchronise to the other.",
+      "claim": "After unification, org-wide setting changes are synchronised between the admin centres.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
       "quote": "After unification, changes made to the app status, org-wide settings, and user assignment in either admin center are synchronized in the other.",
@@ -153,20 +147,20 @@
     },
     {
       "n": 12,
-      "where": "What's changing; Why it matters; Governance controls; rationale: risk",
+      "where": "What's changing; Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "After unification, app status changes synchronise between the admin centres, and an app can be allowed or blocked in either centre.",
+      "claim": "After unification, agent and app status changes are synchronised between the admin centres.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "If your organization is migrated to unified app management, allow or block the agent or app in Teams admin center or under the Integrated apps page in Microsoft 365 admin center.",
+      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
+      "quote": "After unification, changes made to the app status, org-wide settings, and user assignment in either admin center are synchronized in the other.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: impact",
+      "where": "What's changing; summary; Why it matters; rationale: risk and impact",
       "type": "behaviour",
-      "claim": "In a unified tenant, availability settings govern access across Teams, Outlook and Microsoft Copilot apps.",
+      "claim": "After unification, availability changes are synchronised and govern availability across Teams, Outlook and Microsoft Copilot apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
       "quote": "Ensures org-wide defaults for both admin centers are in sync and governs agent and app availability and installation across Teams, Outlook, and Microsoft Copilot apps",
@@ -175,42 +169,9 @@
     },
     {
       "n": 14,
-      "where": "What's changing: second paragraph",
-      "type": "record",
-      "claim": "MC796790 associates the change with roadmap IDs 393931, 485712 and 503105.",
-      "status": "supported",
-      "source": "Message Center post MC796790",
-      "quote": "This message is associated with Microsoft 365 Roadmap ID 393931, 485712 and 503105.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing: second paragraph",
-      "type": "record",
-      "claim": "Phase 1 began rolling out at the end of September 2025.",
-      "status": "supported",
-      "source": "Message Center post MC796790",
-      "quote": "Phase 1 – Default Tenant Unification of App/Agent Availability\n\nWe will begin rolling out this feature at the end of September 2025.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing: second paragraph",
-      "type": "record",
-      "claim": "Phase 1 targets tenants that never modified org-wide defaults, app availability or block/unblock settings in either admin centre.",
-      "status": "supported",
-      "source": "Message Center post MC796790",
-      "quote": "This initial phase targets tenants that have never modified their organization-wide defaults, app availability, or block/unblock in either the Microsoft 365 admin center or the Teams admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing: second paragraph; Scope: Who gets it",
+      "where": "front matter: defaultState; What's changing; Scope",
       "type": "default",
-      "claim": "Tenants with unmodified settings are unified automatically.",
+      "claim": "Default state on reflects automatic unification for tenants that never modified org-wide defaults, app availability or block/unblock settings in either admin centre.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
       "quote": "If your tenant never modified its org-wide defaults, app availability, or app block or unblock settings in either TAC or MAC, then your tenant's app availability and installation policies are automatically unified.",
@@ -218,8 +179,41 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 15,
       "where": "What's changing: second paragraph",
+      "type": "record",
+      "claim": "MC796790 associates roadmap items 393931, 485712 and 503105.",
+      "status": "supported",
+      "source": "Message Center post MC796790",
+      "quote": "This message is associated with Microsoft 365 Roadmap ID 393931, 485712 and 503105.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: second paragraph",
+      "type": "record",
+      "claim": "The notice describes three phases of availability unification.",
+      "status": "supported",
+      "source": "Message Center post MC796790",
+      "quote": "1. Phase 1 – Default Tenant Unification of App/Agent Availability; 2.Phase 2 – Modified Tenants Unification of App/Agent Availability; 3. Phase 3 – Automatic Unification (Future)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: second paragraph",
+      "type": "record",
+      "claim": "Phase 1 began rolling out at the end of September 2025.",
+      "status": "supported",
+      "source": "Message Center post MC796790",
+      "quote": "App and agent availability unification (Section A): Rollout began in late September 2025.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: second paragraph; Scope",
       "type": "record",
       "claim": "Phase 2 targets tenants that previously modified org-wide defaults, app availability or block/unblock settings.",
       "status": "supported",
@@ -230,9 +224,9 @@
     },
     {
       "n": 19,
-      "where": "What's changing: second paragraph; Scope: Who gets it",
+      "where": "What's changing: second paragraph; Scope",
       "type": "record",
-      "claim": "The notice says Phase 2 has fully rolled out.",
+      "claim": "The notice says Phase 2 is fully rolled out.",
       "status": "supported",
       "source": "Message Center post MC796790",
       "quote": "This phase has been fully rolled out to all tenants.",
@@ -241,9 +235,9 @@
     },
     {
       "n": 20,
-      "where": "summary; What's changing: second paragraph; Scope: Who gets it",
+      "where": "summary; What's changing; Scope",
       "type": "record",
-      "claim": "Modified tenants can choose to align through the Teams admin center wizard in Phase 2.",
+      "claim": "Modified tenants can choose to align through the Teams admin center wizard.",
       "status": "supported",
       "source": "Message Center post MC796790",
       "quote": "Tenants can choose to align through the wizard experience available in Teams admin center.",
@@ -252,12 +246,12 @@
     },
     {
       "n": 21,
-      "where": "What's changing: second paragraph; Why it matters: second paragraph",
+      "where": "What's changing; Why it matters",
       "type": "record",
       "claim": "Phase 2 applies no org-wide or app-level setting changes without administrator action.",
       "status": "supported",
       "source": "Message Center post MC796790",
-      "quote": "Note: In this phase, no changes will be applied to org-wide settings or app-level settings without administrator action.",
+      "quote": "In this phase, no changes will be applied to org-wide settings or app-level settings without administrator action.",
       "severity": null,
       "fix": null
     },
@@ -274,9 +268,9 @@
     },
     {
       "n": 23,
-      "where": "What's changing: second paragraph; Governance guidance: After rollout",
+      "where": "What's changing; Governance guidance: After rollout",
       "type": "record",
-      "claim": "Microsoft promises the Phase 3 timeline and additional details at least 60 days before it starts.",
+      "claim": "Microsoft says the Phase 3 timeline and additional details will be announced at least 60 days before it starts.",
       "status": "supported",
       "source": "Message Center post MC796790",
       "quote": "We will inform customers of the timeline and additional details at least 60 days in advance before this phase begins.",
@@ -285,130 +279,75 @@
     },
     {
       "n": 24,
-      "where": "What's changing; Why it matters; Scope; Open questions: Phase 3",
-      "type": "absence",
+      "where": "What's changing; Why it matters; Risk assessment; Scope; Open questions",
+      "type": "record",
       "claim": "The supplied notice gives no Phase 3 start date.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Phase 3 timeline in supplied MC796790 and Learn unified app management; read the notice and microsoftteams/uam-tac-mac. The notice defers the timeline to a later announcement and supplies no start date.",
+      "source": "Message Center post MC796790",
+      "quote": "The Phase 3 timeline will be announced separately, at least 60 days before that phase begins.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "Why it matters: second paragraph; Open questions: Phase 3",
-      "type": "absence",
-      "claim": "The notice does not specify how Phase 3 resolves differences between admin centres.",
+      "where": "Why it matters; Open questions",
+      "type": "record",
+      "claim": "The supplied notice does not specify how Phase 3 will resolve differences between the admin centres.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Phase 3 automatic unification differences in MC796790 and microsoftteams/uam-tac-mac. Read the supplied Phase 3 section and the Learn wizard instructions; neither specifies Phase 3 conflict resolution.",
+      "source": "Message Center post MC796790",
+      "quote": "We will inform customers of the timeline and additional details at least 60 days in advance before this phase begins.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "What's changing: third paragraph",
-      "type": "behaviour",
-      "claim": "A modified tenant with no availability differences is asked for consent to move to unified management.",
+      "where": "What's changing: fourth paragraph",
+      "type": "record",
+      "claim": "The notice text identifies its installation-management update as 18 November 2026.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
-      "quote": "Select Move to unified app management. A dialog box appears to ask for your consent to move to the unified agent and app management experience.",
+      "source": "Message Center post MC796790",
+      "quote": "Updated November 18, 2026: Unified app and agent installation management is now generally available.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "What's changing: third paragraph; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "For a tenant with differences, the wizard first lets the administrator select org-wide defaults on Align org-wide app settings.",
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The notice says installation management is also unified across the Microsoft 365 and Teams admin centres.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
-      "quote": "The Align org-wide app settings page appears. Here you can select the org-wide default settings that you want to apply across TAC and MAC.",
+      "source": "Message Center post MC796790",
+      "quote": "This capability unifies installation management across the Teams admin center and Microsoft 365 admin center.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "What's changing: third paragraph; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The wizard lets administrators resolve individual app-status and availability differences by choosing an admin centre's settings.",
+      "where": "What's changing: fourth paragraph",
+      "type": "record",
+      "claim": "Installation unification completes within 24 to 48 hours after availability unification.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
-      "quote": "Select any individual app and review the App status and Availability. Go to Review settings for the selected app to check the App status and Availability.",
+      "source": "Message Center post MC796790",
+      "quote": "Installation unification completes within 24–48 hours after a tenant completes app availability unification(Section A) in Phase 1, 2, or 3",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "What's changing: third paragraph; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The wizard also supports bulk selection of the admin centre whose app settings should apply.",
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "record",
+      "claim": "Installations previously made through Teams app setup policies are not unified by this change.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
-      "quote": "Bulk app resolution: Select multiple apps at a time and select either Teams admin center or Microsoft 365 admin center from the Apply settings from drop-down list.",
+      "source": "Message Center post MC796790",
+      "quote": "App installation is no longer managed through Teams app setup policies. Installations previously made through those policies are not unified as part of this change.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "What's changing: third paragraph",
-      "type": "behaviour",
-      "claim": "App-status and availability comparisons can be downloaded from the wizard as CSV.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
-      "quote": "Download the CSV file: Select the Excel icon in the top-right corner to download the App status and Availability settings as a CSV file.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0].note; What's changing; Risk assessment; Scope; Governance guidance",
-      "type": "role",
-      "claim": "Any Teams or Global admin can prepare changes up to the Review summary page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
-      "quote": "Any Teams or Global admin can make updates up to the Review summary page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[0].note; What's changing; Risk assessment; Scope; Governance guidance",
-      "type": "role",
-      "claim": "Only a Global admin can give consent and apply final unification changes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
-      "quote": "Only a Global admin can give consent and apply the final changes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "What's changing: fourth paragraph",
-      "type": "record",
-      "claim": "The notice says installation management is unified within 24 to 48 hours after availability unification.",
-      "status": "supported",
-      "source": "Message Center post MC796790",
-      "quote": "For any tenant that unifies app/agent availability through Phase 1, Phase 2, or Phase 3, app and agent installations are also unified across the Microsoft 365 admin center (MAC) and Teams admin center (TAC) within 24–48 hours of completing availability unification.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "What's changing: fourth paragraph; Risk assessment: Change & support",
-      "type": "record",
-      "claim": "Installations previously made through Teams app setup policies are not unified by this change.",
-      "status": "supported",
-      "source": "Message Center post MC796790",
-      "quote": "Important: App installation is no longer managed through Teams app setup policies. Installations previously made through those policies are not unified as part of this change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
       "where": "What's changing: fourth paragraph",
       "type": "behaviour",
-      "claim": "The Learn unified-management page refers readers to roadmap ID 485712 for timelines.",
+      "claim": "Learn's unified management page points to roadmap item 485712 for timelines.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
       "quote": "For timelines, see Microsoft 365 Roadmap ID 485712.",
@@ -416,7 +355,84 @@
       "fix": null
     },
     {
+      "n": 31,
+      "where": "What's changing: third paragraph",
+      "type": "behaviour",
+      "claim": "A modified tenant without availability differences is asked for consent when moving to unified management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
+      "quote": "Select Move to unified app management. A dialog box appears to ask for your consent to move to the unified agent and app management experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Governance guidance: Before rollout and At rollout",
+      "type": "behaviour",
+      "claim": "Tenants with differences first select which org-wide default settings to apply across the admin centres.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
+      "quote": "The Align org-wide app settings page appears. Here you can select the org-wide default settings that you want to apply across TAC and MAC.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The wizard lets administrators resolve app status and availability differences individually by selecting an admin centre's settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
+      "quote": "Select the admin center’s settings that you want to apply from the Apply settings from drop-down list and select Apply settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The wizard supports bulk resolution using the settings from either admin centre.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
+      "quote": "Bulk app resolution: Select multiple apps at a time and select either Teams admin center or Microsoft 365 admin center from the Apply settings from drop-down list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing: third paragraph",
+      "type": "behaviour",
+      "claim": "The wizard lets administrators download app status and availability settings as CSV.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
+      "quote": "Select the Excel icon in the top-right corner to download the App status and Availability settings as a CSV file.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 36,
+      "where": "controls[0].note; What's changing; Risk assessment; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Any Teams or Global admin can prepare updates up to the Review summary page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
+      "quote": "Any Teams or Global admin can make updates up to the Review summary page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].note; What's changing; Risk assessment; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Only a Global admin can give consent and apply the final changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
+      "quote": "Only a Global admin can give consent and apply the final changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "Why it matters: first paragraph",
       "type": "behaviour",
       "claim": "Learn lists avoiding mismatched configurations as a purpose of unification.",
@@ -427,19 +443,30 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment: Security & identity",
+      "n": 39,
+      "where": "Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "A single third-party org-wide control manages bulk availability for both new and existing third-party agents and apps.",
+      "claim": "Applying one side's app status and availability settings resolves differences and applies the aligned settings across the unified admin centres.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "Under Third-party apps, a single control manages the bulk availability of both the new and existing third-party agents and apps.",
+      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
+      "quote": "All the aligned app settings are now applied. With unified agent and app management, you can now manage agents and apps via the Teams admin center or Integrated apps page in the Microsoft 365 admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[1].note; Risk assessment: Change & support; Governance guidance: After rollout",
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "A single third-party org-wide control manages bulk availability for new and existing third-party agents and apps, subject to app-level assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "After migrating to app-centric management, a single control now manages bulk availability for both new and existing third-party apps. Toggle on to enable all new and existing third-party apps across the tenant; toggle off to disable all. App-level settings stay intact.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].note; Risk assessment; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Availability changes take up to 24 hours to take effect.",
       "status": "supported",
@@ -449,7 +476,7 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 42,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "In rare cases availability changes take up to six days to reflect in the client.",
@@ -460,21 +487,21 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Data exposure; Autonomy & actions",
-      "type": "absence",
-      "claim": "The change's description covers availability and installation, not changes to the data agents read or the actions they perform.",
+      "n": 43,
+      "where": "Risk assessment: Data exposure and Autonomy & actions",
+      "type": "record",
+      "claim": "The supplied feature descriptions discuss management changes, not new agent data-reading or autonomous-action capabilities.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: unified agent app management in Learn; read roadmap 503105, supplied MC796790 and microsoftteams/uam-tac-mac. These describe availability and installation alignment, not a change to agent data access or actions.",
+      "source": "roadmap record",
+      "quote": "Administrators using the Microsoft 365 admin center and Teams admin center who manage agents and apps that work across Teams, Outlook and the Microsoft 365 copilot will be able to apply their changes consistently across all these surfaces.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 44,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Each organisational user needs a Teams licence to use Teams, except for joining meetings anonymously.",
+      "claim": "Each organisational user needs a Teams licence to use Teams, apart from the stated anonymous-meeting exception.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-access",
       "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
@@ -482,54 +509,65 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "front matter: licensing.model",
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The licensing model is included under the product-level Teams licence requirement, with no published unification-specific entitlement.",
+      "claim": "Joining Teams meetings anonymously is an exception to the Teams licence requirement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "You manage access to Teams at the user level by assigning or removing a Microsoft Teams product license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "No licence specific to availability unification is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams unified agent app management licensing license pricing meter unification; \"unified app management\" \"license\" \"price\". Opened microsoftteams/uam-tac-mac, user-access, manage-apps and purchase-third-party-apps; no unification-specific licence stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Cost and licensing; Scope: Roles; rationale: cost",
-      "type": "role",
-      "claim": "Learn names Teams Administrator as the role needed to use the Teams admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "To use Teams admin center, you must have a Teams Administrator role. Some admins with a higher privilege role can accomplish agent and app governance tasks",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Cost and licensing; rationale: cost; front matter: cost",
-      "type": "absence",
-      "claim": "The cited pages document no meter or charge for unification; the cost assessment therefore covers administrator time.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams unified agent app management licensing license pricing meter unification. Read microsoftteams/uam-tac-mac, manage-apps, user-access and purchase-third-party-apps; none states a unification charge or meter. Administrator time is the briefing's analysis.",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Included is the applicable licensing classification for this management option within Teams, with the existing Teams licence requirement named in the notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No licence specific to availability unification is published in the Microsoft documentation found for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: unified agent app management licensing license pricing meter unification Teams. Opened learn.microsoft.com/microsoftteams/uam-tac-mac, /manage-apps and /user-access; found the general Teams requirement, not a unification-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The cited Microsoft pages document no meter or charge for unification itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: unified agent app management licensing license pricing meter unification Teams. Read uam-tac-mac, manage-apps, user-access and purchase-third-party-apps on learn.microsoft.com/microsoftteams; no unification meter or charge stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing; Scope: Roles; rationale: cost",
+      "type": "role",
+      "claim": "Learn names Teams Administrator for using the Teams admin center, while acknowledging higher-privilege administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "To use Teams admin center, you must have a Teams Administrator role. Some admins with a higher privilege role can accomplish agent and app governance tasks but we recommend using the lower privilege role where possible.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "Cost and licensing: second paragraph",
-      "type": "cost",
-      "claim": "Paid-app functionality can require a separate service subscription for the app.",
+      "type": "licensing",
+      "claim": "Paid third-party app functionality can require a separate service subscription for the app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/purchase-third-party-apps",
       "quote": "Some Teams apps require purchasing a service subscription to use app functionality. These service subscriptions are called Software as a Service (SaaS) offers.",
@@ -537,7 +575,7 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 51,
       "where": "Scope: Surfaces",
       "type": "availability",
       "claim": "Administrators can view and manage only agents and apps deployed in the same release channel as their tenant.",
@@ -548,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 52,
       "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The Teams admin center can export the agent and app catalogue as CSV for checking status and availability.",
+      "claim": "The Teams admin center can export the organisation's agent and app catalogue as CSV for checking status and availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "As an admin, you can export the entire agent and app catalog for your org from the Teams admin center. It can help you to coordinate with admin and security teams to evaluate agents and apps, verify availability, verify status, and more.",
@@ -559,65 +597,76 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[0].ui; Governance controls: row 1; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Teams admin center > Teams apps > Manage apps > Move to unified app management opens the tenant-unification experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
-      "quote": "Go to Teams apps > Manage apps. Select Move to unified app management. A dialog box appears to ask for your consent to move to the unified agent and app management experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[0].api; Governance controls: wizard automation; Open questions",
-      "type": "absence",
-      "claim": "No documented cmdlet or API runs the move-to-unified-management wizard.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: unified app management migration wizard PowerShell Microsoft Graph API; \"unified app management\" \"API\" \"migration\". Read microsoftteams/uam-tac-mac and Update-M365TeamsApp; these document the wizard and post-migration app changes, not a migration call.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[1].ui; Governance controls: row 2",
-      "type": "admin-path",
-      "claim": "The printed Teams admin center path through Manage apps, app, Users and groups, Availability, Edit availability and Available to reaches per-app user availability.",
+      "n": 53,
+      "where": "Governance guidance: After rollout; Governance controls: second paragraph",
+      "type": "behaviour",
+      "claim": "Org-wide availability defaults do not override individually saved app availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "Under Select to manage who this app is installed for or available to in your organization, select Availability. Select Edit availability. Select the required option from Available to menu.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[1].api; Governance controls: row 2",
-      "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone sets app availability to Everyone.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone\n\nUpdates the availability value for Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b) to Everyone.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[1].note; Governance controls: row 2",
-      "type": "command",
-      "claim": "AppAssignmentType supports Everyone, UsersAndGroups and Noone.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "-AppAssignmentType\n\nApp availability type.\n\nParameter sets\n\n(Everyone\n\nUsersandGroups\n\nNoone)",
+      "quote": "Your change to the org-wide app setting applies only to those apps for which you didn't change the availability.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "controls[2].ui; Governance controls: row 3",
+      "where": "controls[0].ui; Governance guidance: At rollout; Governance controls table",
       "type": "admin-path",
-      "claim": "Teams admin center > Teams apps > Manage apps > app > Allow or Block controls organisational app status.",
+      "claim": "The move to unified management is reached in Teams admin center through Teams apps > Manage apps > Move to unified app management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
+      "quote": "Go to Teams apps > Manage apps. The Manage apps page appears. Select Move to unified app management. The Align org-wide app settings page appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].api; Governance controls: first paragraph; Open questions",
+      "type": "absence",
+      "claim": "No documented cmdlet or API that performs the move to unified app management was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: unified app management move migration wizard PowerShell Microsoft Graph API org-wide default app availability settings. Opened learn.microsoft.com/microsoftteams/uam-tac-mac and the Update-M365TeamsApp reference; no migration operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed Teams admin center route through Manage apps, app, Users and groups, Availability and Edit availability reaches Available to.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Select the Users and groups tab. Under Select to manage who this app is installed for or available to in your organization, select Availability. Select Edit availability. Select the required option from Available to menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone sets the selected app's availability to Everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone\nUpdates the availability value for Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b) to Everyone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "AppAssignmentType supports Everyone, UsersAndGroups and Noone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "-AppAssignmentType\nApp availability type.\nParameter sets\n(Everyone\nUsersandGroups\nNoone)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "An app can be allowed or blocked in Teams admin center through Teams apps > Manage apps > app > Allow or Block.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. Select the app on the Manage apps page and select Allow or Block option.",
@@ -625,63 +674,74 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[2].api; Governance controls: row 3",
+      "n": 60,
+      "where": "controls[2].api; Governance controls table",
       "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app id> -IsBlocked $true is a documented app-state operation.",
+      "claim": "Update-M365TeamsApp -Id <app id> -IsBlocked $true is a documented app-state operation, with its documented ambiguity called out in the note.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true\n\nUnblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b).",
+      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true\nUnblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[2].note; Governance controls: row 3",
+      "n": 61,
+      "where": "controls[2].note; Governance controls table",
       "type": "command",
-      "claim": "The reference describes IsBlocked as app state but labels the example with $true as unblocking, warranting testing before scripting.",
+      "claim": "The reference describes IsBlocked as the app's state in the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "-IsBlocked\n\nThe state of the app in the tenant.\n\nExample 3\n\nUpdate-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true\n\nUnblocks Bookings app",
+      "quote": "-IsBlocked\nThe state of the app in the tenant.\nType: Boolean",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[3].ui; Governance controls: row 4",
+      "n": 62,
+      "where": "controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "The reference labels an IsBlocked $true example as unblocking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true\nUnblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[3].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Teams apps > Manage apps > Actions > Org-wide app settings > app type > Let users install and use available apps by default reaches app-availability defaults.",
+      "claim": "Teams apps > Manage apps > Actions > Org-wide app settings > app type > Let users install and use available apps by default reaches the org-wide defaults; app type is a placeholder for the documented app categories.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "Under Custom apps, turn off or turn on Let users install and use available apps by default option. This setting controls whether users can install and use the custom agents and apps that you make available to them.",
+      "quote": "On Manage apps page, under the Actions menu, select Org-wide app settings. You can then configure the settings in the pane. Under Custom apps, turn off or turn on Let users install and use available apps by default option.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
-      "where": "controls[3].api; controls[3].note; Governance controls: row 4",
+      "n": 64,
+      "where": "controls[3].api; controls[3].note; Governance controls table",
       "type": "absence",
-      "claim": "No automation is documented for the org-wide Let users install and use available apps by default settings.",
+      "claim": "No documented automation for the org-wide default availability switches was found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: org-wide app defaults PowerShell Microsoft Graph API; \"Let users install and use available apps by default\" \"PowerShell\". Read manage-apps, app-centric-management, Update-M365TeamsApp and Set-CsTeamsSettingsCustomApp; no call for these defaults identified.",
+      "quote": "Searched: site:learn.microsoft.com/powershell/module/microsoftteams \"org-wide\" \"default\" \"apps\"; site:learn.microsoft.com/graph/api \"org-wide\" \"app\" \"availability\". Read manage-apps and Set-CsTeamsSettingsCustomApp; no default-availability operation found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[3].note; Governance controls: row 4",
+      "n": 65,
+      "where": "controls[3].note; Governance controls table",
       "type": "command",
-      "claim": "Set-CsTeamsSettingsCustomApp sets the custom-app upload switch, not the availability-default switch.",
+      "claim": "Set-CsTeamsSettingsCustomApp controls custom-app uploading rather than the availability-default switch.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamssettingscustomapp?view=teams-ps",
       "quote": "If the isSideloadedAppsInteractionEnabled is set to true, the switch is enabled. So that the custom apps can be uploaded as app packages and available in the organization's app store, vice versa.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamssettingscustomapp?view=teams-ps to sources with title 'Set-CsTeamsSettingsCustomApp' and kind 'learn'; keep the explanatory note."
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[3].note; Governance controls: row 4",
+      "n": 66,
+      "where": "controls[3].note; Governance controls table",
       "type": "behaviour",
       "claim": "Org-wide app setting changes take effect after a few hours.",
       "status": "supported",
@@ -691,32 +751,21 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Governance guidance: After rollout; Governance controls: defaults paragraph",
-      "type": "behaviour",
-      "claim": "An org-wide availability-default change does not override an app whose availability was individually configured.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "Your change to the org-wide app setting applies only to those apps for which you didn't change the availability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Governance controls: final paragraph",
+      "n": 67,
+      "where": "Governance controls: third paragraph",
       "type": "command",
       "claim": "Update-M365TeamsApp belongs to the MicrosoftTeams PowerShell module.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Module:\nMicrosoftTeams PowerShell module",
+      "quote": "Module: MicrosoftTeams PowerShell module",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Governance controls: final paragraph",
+      "n": 68,
+      "where": "Governance controls: third paragraph",
       "type": "command",
-      "claim": "Update-M365TeamsApp documents modification of app state, availability and installation.",
+      "claim": "The cmdlet reference describes modifying app state, availability and installation status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
       "quote": "This cmdlet allows administrators to modify app state, availability and installation status by adding or removing users and groups or changing assignment type or installation status.",
@@ -724,59 +773,37 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Governance controls: final paragraph; Open questions: scripted synchronisation",
+      "n": 69,
+      "where": "Governance controls: third paragraph; Open questions",
       "type": "absence",
-      "claim": "The Update-M365TeamsApp reference does not state whether its changes synchronise to the Microsoft 365 admin center in a unified tenant.",
+      "claim": "The Update-M365TeamsApp reference does not explicitly mention unified management or cross-admin-centre synchronisation.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Update-M365TeamsApp\" \"synchronized\"; read the entire Update-M365TeamsApp reference including description, examples and parameters. It documents Teams app changes but does not mention unified management or cross-centre synchronisation.",
+      "quote": "Searched: \"unified\" \"Update-M365TeamsApp\" synchronized admin center. Read the complete Update-M365TeamsApp reference and uam-tac-mac; the cmdlet reference describes state, availability and installation without a unified-management or synchronisation statement.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "front matter: defaultState",
-      "type": "default",
-      "claim": "The feature's overall default state is admin-opt-in.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
-      "quote": "If your tenant never modified its org-wide defaults, app availability, or app block or unblock settings in either TAC or MAC, then your tenant's app availability and installation policies are automatically unified.",
-      "severity": "blocker",
-      "fix": "Set defaultState to 'on'. Retain the existing distinction in the summary and body: unmodified tenants unify automatically, modified tenants currently choose the Phase 2 wizard, and remaining tenants will unify automatically in Phase 3 on a date not yet announced."
-    },
-    {
-      "n": 66,
-      "where": "What's changing: fourth paragraph",
-      "type": "record",
-      "claim": "The notice's text gives an update date of 18 November 2026 for the installation-management announcement.",
+      "n": 70,
+      "where": "Governance controls: first paragraph",
+      "type": "behaviour",
+      "claim": "After unification, administrators can allow or block apps in either Teams admin center or the Microsoft 365 admin center's Integrated apps page.",
       "status": "supported",
-      "source": "Message Center post MC796790",
-      "quote": "Updated November 18, 2026: Unified app and agent installation management is now generally available.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "What's changing: second paragraph",
-      "type": "record",
-      "claim": "The notice describes three phases of availability unification.",
-      "status": "supported",
-      "source": "Message Center post MC796790",
-      "quote": "1. Phase 1 – Default Tenant Unification of App/Agent Availability\n2.Phase 2 – Modified Tenants Unification of App/Agent Availability\n3. Phase 3 – Automatic Unification (Future)",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "If your organization is migrated to unified app management, allow or block the agent or app in Teams admin center or under the Integrated apps page in Microsoft 365 admin center.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-19T06:53:34.572Z",
+    "at": "2026-12-19T07:58:37.207Z",
     "summary": {
-      "links": 8,
-      "unreachable": 6,
+      "links": 9,
+      "unreachable": 0,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 4,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -792,33 +819,38 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/manage-apps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/user-access",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/purchase-third-party-apps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamssettingscustomapp?view=teams-ps",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -827,24 +859,20 @@
         "side": "ui",
         "governs": "Moving the tenant to unified agent and app management",
         "docs": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Teams apps",
           "Manage apps",
           "Move to unified app management"
         ],
-        "missing": [
-          "Teams apps",
-          "Manage apps",
-          "Move to unified app management"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which users can use an agent or app (everyone, specific users or groups, no one)",
         "docs": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Teams apps",
           "Manage apps",
@@ -854,57 +882,45 @@
           "Edit availability",
           "Available to"
         ],
-        "missing": [
-          "Teams apps",
-          "Manage apps",
-          "Users and groups",
-          "Select to manage who this app is installed for or available to in your organization",
-          "Availability",
-          "Edit availability",
-          "Available to"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which users can use an agent or app (everyone, specific users or groups, no one)",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-        "reachable": false,
+        "reachable": true,
         "token": "Update-M365TeamsApp",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether an agent or app is allowed or blocked for the organisation",
         "docs": "https://learn.microsoft.com/microsoftteams/manage-apps",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Teams apps",
           "Manage apps",
           "Allow or Block"
         ],
-        "missing": [
-          "Teams apps",
-          "Manage apps",
-          "Allow or Block"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether an agent or app is allowed or blocked for the organisation",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-        "reachable": false,
+        "reachable": true,
         "token": "Update-M365TeamsApp",
-        "found": false
+        "found": true
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Org-wide defaults for Microsoft, third-party and custom apps",
         "docs": "https://learn.microsoft.com/microsoftteams/manage-apps",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Teams apps",
           "Manage apps",
@@ -914,12 +930,7 @@
           "Let users install and use available apps by default"
         ],
         "missing": [
-          "Teams apps",
-          "Manage apps",
-          "Actions",
-          "Org-wide app settings",
-          "app type",
-          "Let users install and use available apps by default"
+          "app type"
         ]
       }
     ],
@@ -947,6 +958,12 @@
     {
       "date": "2026-12-06",
       "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-19",
+      "status": "held",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

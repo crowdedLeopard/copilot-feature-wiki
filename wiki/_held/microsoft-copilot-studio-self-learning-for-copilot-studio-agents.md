@@ -84,18 +84,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 84 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-19"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 79
+  claims: 84
+  confirmed: 81
   unconfirmed: 0
-  contradicted: 2
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "fb312ee39b76f339abc458bb40050c24"
 ---
 
@@ -197,9 +199,11 @@ cost: Low. The only cost the sources show is maker and admin time; the roadmap s
 impact: Medium. Makers see the recommendations and publish the refined copies; end users notice only if a refined agent behaves differently from the original.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: The applicable pay-as-you-go access configuration is named Copilot Studio authors. | Found: Copilot Studio pay-as-you-go users tenant setting in Power Platform admin center. ... The Copilot Studio pay-as-you-go users setting grants access for applicable pay-as-you-go scenarios. | Fix: In licensing.notes and the first Cost and licensing paragraph, replace 'the Copilot Studio authors configuration for applicable pay-as-you-go scenarios' with 'the Copilot Studio pay-as-you-go users tenant setting for applicable pay-as-you-go scenarios', as named at https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing. | Source: https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist asks readers to review workflow connections and credentials, but the controls table has no corresponding row. | Found: Compare the connections and credentials used by any workflow the feature proposes with those the original agent used. / Whether self-learning recommendations are available to makers / Monthly Copilot Credit limit for an agent | Fix: Remove the checklist bullet 'Compare the connections and credentials used by any workflow the feature proposes with those the original agent used.' It asks readers to review connection/credential controls that have no controls-table row.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks readers to check agent sharing, but the controls table has no sharing row. | Found: Confirm that the original agent and its refined copy are not both shared with users unintentionally. / Whether self-learning recommendations are available to makers / Monthly Copilot Credit limit for an agent | Fix: Remove the checklist bullet 'Confirm that the original agent and its refined copy are not both shared with users unintentionally.' It asks readers to check sharing controls that have no controls-table row.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist asks readers to review workflow connections and credentials, but the controls table has no corresponding row. | Found: Compare the connections and credentials used by any workflow the feature proposes with those the original agent used. / Whether self-learning recommendations are available to makers / Monthly Copilot Credit limit for an agent | Fix: Remove the At rollout bullet 'Compare the connections and credentials used by any workflow the feature proposes with those the original agent used.' It names connection and credential controls with no controls-table row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to check agent sharing, but the controls table has no sharing row. | Found: Confirm that the original agent and its refined copy are not both shared with users unintentionally. / Whether self-learning recommendations are available to makers / Monthly Copilot Credit limit for an agent | Fix: Remove the After rollout bullet 'Confirm that the original agent and its refined copy are not both shared with users unintentionally.' It names sharing controls with no controls-table row.
 -->

@@ -102,17 +102,19 @@ changes:
     note: "Corrected: Shared-mode session limit now tied to provisioned Cloud PCs rather than licences; GPU page lists Germany West Central for shared GPU Flex; removed the ANC checklist step."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-19"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 76
+  confirmed: 75
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "6a237d0532eb0d1c97c7ef2eb4b21b3b"
 ---
@@ -206,8 +208,9 @@ cost: Low. Shared mode runs on the Windows 365 Flex licences a tenant already bu
 impact: Low. Endpoint administrators notice it, and frontline users notice it only when they are moved to a shared Cloud PC provisioned in Germany West Central or Korea Central.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Intune provisioning-policy creation route reaches the Shared-mode Region control. | Found: Choose a License type: Windows 365 Flex If you choose Windows 365 Flex, you must also select a Windows 365 Flex type: Shared then you need to select a Join type. Microsoft Entra Join: You have three options for Network: | Fix: Include the intermediate field headings in controls[0].ui.path and the rendered row: 'Devices > Provision Cloud PCs > Provisioning policies > Create policy > General > Experience type > Access a full Cloud PC desktop > License type > Windows 365 Flex > Windows 365 Flex type > Shared > Join type > Microsoft Entra Join > Network > Microsoft hosted network > Geography > Region'. The choices already printed are correct; the cited creation page supplies these headings. | Source: https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Microsoft Intune admin center creation route reaches the Shared-mode Region setting. | Found: Choose a **License type**: - **Enterprise**: Provision Cloud PCs for Windows 365 Enterprise. - **Windows 365 Flex**: Provision Cloud PCs for [Windows 365 Flex](introduction-windows-365-flex). | Fix: Include the intermediate field headings in controls[0].ui.path and the rendered row: 'Devices > Provision Cloud PCs > Provisioning policies > Create policy > General > Experience type > Access a full Cloud PC desktop > License type > Windows 365 Flex > Windows 365 Flex type > Shared > Join type > Microsoft Entra Join > Network > Microsoft hosted network > Geography > Region'. The choices already printed are correct; https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy supplies the omitted headings. | Source: https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The governance checklist asks administrators to check user licence assignments, but that control has no table row. | Found: Check that every member of the target Entra group holds Windows Enterprise, Microsoft Intune and Microsoft Entra ID P1 licences. / Table rows: Azure region in which a policy's Shared-mode Cloud PCs are provisioned; Which Entra groups a provisioning policy is assigned to. | Fix: Remove the Before rollout bullet 'Check that every member of the target Entra group holds Windows Enterprise, Microsoft Intune and Microsoft Entra ID P1 licences.' Its licence requirements are already stated in Cost and licensing; no new control row is requested.
 -->

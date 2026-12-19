@@ -3,7 +3,7 @@
   "roadmapId": 471004,
   "title": "Microsoft 365 app on Windows: settings to pin the app to the taskbar",
   "status": "verified-with-gaps",
-  "date": "2026-12-05",
+  "date": "2026-12-19",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,19 +14,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 45,
-    "confirmed": 45,
+    "claims": 44,
+    "confirmed": 44,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: the roadmap facts and documented pinning controls are supported, and the cited pages opened successfully despite the pre-check's rate-limit errors. One correction is needed to report conflicting Microsoft licensing guidance: the updated taskbar article requires at least one active Intune licence in the tenant, while the companion article still describes a per-user requirement.",
+  "summary": "The roadmap facts and documented taskbar-pinning controls are supported. One minor correction is needed: Microsoft's pages give different Intune licensing conditions, and the briefing should report both rather than repeat only the per-user requirement.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Why it matters; rationale: risk and impact",
+      "where": "title; summary; What's changing; Why it matters; Scope; rationale",
       "type": "record",
       "claim": "The roadmap describes settings in the Microsoft 365 app on Windows to pin the app to the taskbar.",
       "status": "supported",
@@ -37,83 +37,127 @@
     },
     {
       "n": 2,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the in-app taskbar-pin settings identified by this roadmap item.",
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The record lists Microsoft 365 and Microsoft Copilot (Microsoft 365) as products.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 app Windows in-app settings pin taskbar 471004 default automatically license price hide disable setting; opened taskbar pinning, Group Policy, Copilot settings overview, app deployment and 2025 release notes. Results describe admin policies, not this in-app setting.",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft 365\", \"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing; Scope: Users",
-      "type": "absence",
-      "claim": "The sources do not state which users see the in-app taskbar-pin settings.",
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 app Windows in-app settings pin taskbar 471004 default automatically license price hide disable setting; read roadmap record, taskbar pinning, Copilot settings overview and app deployment. None identifies the audience for these in-app settings.",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions; rationale: impact",
-      "type": "default",
-      "claim": "The default state of the roadmap's in-app taskbar-pin settings is unknown.",
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The record lists General Availability as the release phase.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft 365 app\" \"pin\" \"taskbar\" \"automatically\" settings; read roadmap, taskbar pinning, Copilot settings overview and app deployment. Documented defaults concern admin pinning or Chat navigation, not this in-app setting.",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether the in-app setting offers or applies the pin automatically.",
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft 365 app\" \"pin\" \"taskbar\" \"automatically\" settings; read roadmap, taskbar pinning and Chat pinning. Automatic pinning passages describe the separate admin policy or Chat navigation, not the roadmap's in-app setting.",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "front matter: licensing.model and notes; Cost and licensing; Scope: Users; rationale: cost",
-      "type": "licensing",
-      "claim": "The licensing model for the in-app taskbar-pin settings is unknown, with no feature-specific licence published.",
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Desktop as the platform.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft 365 app\" \"settings\" \"taskbar\" \"license\"; Microsoft Copilot app license requirements free app Windows taskbar pin settings price meter. Read app deployment, pinning and licence-options excerpts; requirements distinguish app capabilities and admin pinning, not these settings.",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no price specific to the in-app taskbar-pin settings as of December 2026.",
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is February CY2025, which has passed by this run.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Copilot app license requirements free app Windows taskbar pin settings price meter; read taskbar pinning, app deployment and Copilot licence-options excerpts. No price for the in-app taskbar-pin settings was found.",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2025\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no meter specific to the in-app taskbar-pin settings as of December 2026.",
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Copilot app license requirements free app Windows taskbar pin settings price meter; read taskbar pinning, app deployment and Copilot licensing/overview excerpts. Usage-based experiences are described, but no meter for taskbar-pin settings was found.",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
+      "where": "front matter: roadmapModified; What's changing",
+      "type": "record",
+      "claim": "The roadmap record was last modified in January 2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-01-10T23:15:46\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; What's changing; Why it matters; Risk assessment; Open questions; rationale",
+      "type": "absence",
+      "claim": "The arrival behavior and default of the item's in-app taskbar-pin settings are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 app Windows in-app settings pin taskbar default automatically roadmap 471004; read the roadmap, taskbar-pinning guidance and unified-app deployment guidance. No default for these in-app settings was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.model, licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Licensing specific to the in-app taskbar-pin settings is not published, so the feature's licensing model is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot app Windows taskbar pin settings licence pricing license requirements; Microsoft 365 Copilot app license free Windows app. Read app-overview excerpts, Copilot requirements and pinning guidance; none assigns a licence to the in-app pin settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no price or meter for the in-app taskbar-pin settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot app Windows taskbar pin settings licence pricing license requirements. Read pinning guidance, Copilot requirements and license-options search excerpts; no price or meter for these in-app settings was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
       "where": "front matter: licensing.notes; controls[0].note; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "The separate admin centre taskbar-pinning policy applies only to users with an active Intune licence.",
@@ -121,35 +165,35 @@
       "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
       "quote": "This setting applies only to users who have an active Intune license.",
       "severity": "minor",
-      "fix": "Keep the attribution to the Chat pinning page, but replace the unqualified per-user requirement wherever repeated with: 'Microsoft's pages differ: the Chat pinning page says the setting applies only to users with an active Intune licence, while the updated taskbar pinning page says the tenant must have at least one active Intune licence to configure it.' Cite https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar alongside https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar."
+      "fix": "Replace the unqualified per-user requirement wherever repeated with: \"Microsoft's pages differ: the Chat pinning page says this setting applies only to users with an active Intune licence, while the taskbar pinning page says the tenant must have at least one active Intune licence to configure it.\" Cite https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar and https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar; the latter states: \"To configure this setting in the Microsoft 365 admin center, your tenant must have at least one active Intune license.\""
     },
     {
-      "n": 10,
-      "where": "controls[0].ui; Governance controls table",
+      "n": 14,
+      "where": "controls[0].ui; Governance controls table; Governance guidance",
       "type": "admin-path",
-      "claim": "The taskbar-pinning control is in Microsoft 365 admin center > Copilot > Settings > View all > Pin Microsoft Copilot to the Windows taskbar.",
+      "claim": "The Microsoft 365 admin center path is Copilot > Settings > View all > Pin Microsoft Copilot to the Windows taskbar.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar",
-      "quote": "Sign in to the Microsoft 365 admin center. ... Go to Copilot > Settings > View all. ... Select Pin Microsoft Copilot to the Windows taskbar.",
+      "quote": "Sign in to the Microsoft 365 admin center. Go to Copilot > Settings > View all. Select Pin Microsoft Copilot to the Windows taskbar.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
+      "n": 15,
       "where": "controls[0].api; Governance controls table",
       "type": "absence",
-      "claim": "An API equivalent for the Microsoft 365 admin centre taskbar-pinning setting is not yet documented.",
+      "claim": "An API for the specific Microsoft 365 admin center taskbar-pinning setting is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Copilot Windows taskbar pinning admin center Microsoft Graph Intune API pin policy setting; \"taskbar\" \"pin\" \"copilot\" \"Graph\" \"policySettings\". Read copilotPolicySetting and pinning pages: no taskbar setting identifier; Start CSP is separately documented in row 2.",
+      "quote": "Searched: Microsoft 365 admin center pin Microsoft Copilot Windows taskbar API Graph Intune automation. Read pin-copilot-taskbar and copilotPolicySetting supported settings; no operation for this specific setting was found. Generic taskbar CSP is separately listed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
-      "where": "controls[0].governs; What's changing; Scope: Admin pinning policy",
+      "n": 16,
+      "where": "controls[0].governs; What's changing; Scope; Governance guidance",
       "type": "applicability",
-      "claim": "The separate admin policy pins the Microsoft Copilot app to the Windows 11 taskbar on Intune-managed devices.",
+      "claim": "The separate admin centre policy pins the Microsoft Copilot app to the Windows 11 taskbar on Intune-managed devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar",
       "quote": "As an admin, you can pin the Microsoft Copilot app to the Windows 11 taskbar on Intune-managed devices.",
@@ -157,43 +201,21 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "controls[0].note; Scope: Admin pinning policy; Governance guidance: At rollout",
-      "type": "role",
-      "claim": "Configuring taskbar pinning in the Microsoft 365 admin center requires the Intune Administrator role.",
+      "n": 17,
+      "where": "controls[0].governs; Governance controls table and following prose",
+      "type": "behaviour",
+      "claim": "The admin policy has a Pin for all devices option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar",
-      "quote": "To configure Copilot taskbar pinning in the Microsoft 365 admin center, you need to be assigned the Intune Administrator role.",
+      "quote": "Pin for all devices. Select this option to automatically pin the Microsoft Copilot app to the Windows taskbar for all devices in the tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
-      "where": "Scope: Admin pinning policy; Governance guidance: Before rollout",
+      "n": 18,
+      "where": "controls[0].governs; Governance guidance: At rollout; Governance controls table",
       "type": "behaviour",
-      "claim": "The app must already be installed for the admin taskbar-pinning policy to have an effect.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar",
-      "quote": "Install the Microsoft Copilot app before you configure this policy. ... If the app isn't installed for the users in the tenant, this policy has no effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "controls[0].governs; Governance controls",
-      "type": "behaviour",
-      "claim": "The admin setting offers Pin for all devices to pin the app across the tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar",
-      "quote": "Pin for all devices ... Select this option to automatically pin the Microsoft Copilot app to the Windows taskbar for all devices in the tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "controls[0].governs; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Pin for selected groups pins the app on devices used by members of selected user groups and can support a pilot.",
+      "claim": "Pin for selected groups targets devices used by members of selected user groups and can be used for a pilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar",
       "quote": "Use the group picker to select one or more existing user groups. The Microsoft Copilot app is pinned to the taskbar on devices used by members of those groups. Use this option to roll out the app in phases - from a pilot or champions group to broader groups",
@@ -201,21 +223,32 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 19,
+      "where": "controls[0].note; Scope; Governance guidance: At rollout; Governance controls table",
+      "type": "role",
+      "claim": "Configuring the admin centre taskbar-pinning policy requires the Intune Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar",
+      "quote": "To configure Copilot taskbar pinning in the Microsoft 365 admin center, you need to be assigned the Intune Administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "controls[0].note; Governance controls table",
       "type": "default",
-      "claim": "The separate admin taskbar policy defaults to Do not pin for anyone.",
+      "claim": "The separate admin taskbar-pinning policy defaults to Do not pin for anyone.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar#configure-copilot-app-pinning-policy",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar",
       "quote": "Do not pin for anyone This is the default setting: Managed policy stops pinning Microsoft Copilot app to the Windows taskbar.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
-      "where": "controls[1].ui; Governance controls table; Scope: Group Policy pinning",
+      "n": 21,
+      "where": "controls[1].ui; Scope; Governance controls table",
       "type": "admin-path",
-      "claim": "The Group Policy Management Editor path is User Configuration > Policies > Administrative Templates > Start Menu and Taskbar > Start Layout.",
+      "claim": "In Group Policy Management Editor, the user policy path is User Configuration > Policies > Administrative Templates > Start Menu and Taskbar > Start Layout.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-app-windows-taskbar-group-policy",
       "quote": "User Configuration > Policies > Administrative Templates > Start Menu and Taskbar ... Open the Start Layout policy setting, select Enabled, and paste the UNC path to your XML file",
@@ -223,21 +256,32 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 22,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "The Start CSP OMA-URI ./User/Vendor/MSFT/Policy/Config/Start/StartLayout configures the taskbar layout.",
+      "claim": "The user-scoped Start CSP OMA-URI for taskbar layout is ./User/Vendor/MSFT/Policy/Config/Start/StartLayout.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/configuration/taskbar/pinned-apps",
-      "quote": "OMA-URI: ./User/Vendor/MSFT/Policy/Config/Start/StartLayout ... Data type: String ... Value: content of the XML file",
+      "quote": "OMA-URI: ./User/Vendor/MSFT/Policy/Config/Start/StartLayout",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 23,
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "The Start CSP setting takes the content of the XML file as its value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/taskbar/pinned-apps",
+      "quote": "Data type: String - Value: content of the XML file",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "controls[1].note; Governance controls table",
       "type": "admin-path",
-      "claim": "Computer Configuration has the same Start Layout policy for device targeting.",
+      "claim": "Computer Configuration has the equivalent Start Layout policy for device targeting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-app-windows-taskbar-group-policy",
       "quote": "Computer Configuration > Policies > Administrative Templates > Start Menu and Taskbar (if targeting devices). ... Open the Start Layout policy setting",
@@ -245,19 +289,8 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "The Start CSP value is the content of the taskbar layout XML file.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows/configuration/taskbar/pinned-apps",
-      "quote": "Data type: String ... Value: content of the XML file",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[1].note; Why it matters; Risk assessment: Change & support; Governance guidance",
+      "n": 25,
+      "where": "controls[1].note; Why it matters; Risk assessment; Governance guidance; Governance controls table",
       "type": "behaviour",
       "claim": "Reapplying a policy-managed taskbar layout can overwrite user pin changes.",
       "status": "supported",
@@ -267,120 +300,43 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "controls[2]; Governance controls table; Open questions",
+      "n": 26,
+      "where": "controls[2].ui; controls[2].api; controls[2].note; summary; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Microsoft Learn documents no admin UI or API switch to hide or lock the app's own taskbar-pin settings.",
+      "claim": "No admin UI or API is documented specifically to hide or lock the app's own taskbar-pin settings.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Copilot app Windows settings pin taskbar hide lock policy in app; \"Microsoft Copilot\" \"taskbar\" \"hide\" \"settings\" policy; \"copilotPolicySetting\" \"taskbar\". Read Copilot settings overview, taskbar pinning and copilotPolicySetting; none documents hiding this in-app option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[1].governs; What's changing; Scope: Group Policy pinning",
-      "type": "applicability",
-      "claim": "Group Policy can pin the Microsoft Copilot app on domain-joined devices.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-app-windows-taskbar-group-policy",
-      "quote": "You can pin the Microsoft Copilot app to the Windows taskbar on domain-joined devices by using Group Policy (GPO).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Cost and licensing; Scope: Group Policy pinning",
-      "type": "applicability",
-      "claim": "The documented Group Policy method requires an Active Directory Domain Services setup.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-app-windows-taskbar-group-policy",
-      "quote": "Prerequisites ... Active Directory Domain Services (AD DS) setup",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Cost and licensing; Scope: Group Policy pinning",
-      "type": "behaviour",
-      "claim": "The Group Policy method uses a taskbar layout XML file hosted on a network share.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-app-windows-taskbar-group-policy",
-      "quote": "When you use Group Policy, the Start Layout policy stores a UNC (network) path. Windows reads the XML file from that path each time it processes the policy and pins the apps it defines.",
+      "quote": "Searched: Microsoft Copilot app disable hide lock in-app taskbar pin setting administrator policy. Read Copilot admin settings, taskbar pinning, Group Policy pinning and copilotPolicySetting references; none describes hiding or locking the in-app settings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Microsoft advises Intune-managed devices to use the admin centre setting and advises against equivalent Group Policy and Intune/MDM taskbar settings on the same device.",
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe the particular in-app settings from this roadmap item.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-app-windows-taskbar-group-policy",
-      "quote": "If you manage your devices with Intune, use the built-in setting in the Microsoft 365 admin center instead. ... Avoid configuring the equivalent taskbar setting through both Group Policy and Intune/MDM on the same device.",
+      "source": null,
+      "quote": "Searched: \"Microsoft 365 app\" \"settings\" \"taskbar\" \"471004\"; \"Microsoft 365\" \"in-app\" \"taskbar\" \"pin\". Read taskbar-pinning and unified-app deployment guidance; results describe admin pinning or other pinning experiences, not these in-app settings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "controls[0].note; What's changing; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft does not tie the existing admin centre and Group Policy pinning methods to roadmap item 471004 or describe them as controls over its in-app settings.",
+      "where": "What's changing; Scope: Users",
+      "type": "record",
+      "claim": "The roadmap description does not identify which users or licences see the in-app settings.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 app Windows in-app settings pin taskbar 471004 default automatically license price hide disable setting; read roadmap, taskbar pinning, Group Policy and Copilot settings overview. No relationship to item 471004 or control over its in-app settings is stated.",
+      "source": "roadmap record",
+      "quote": "The Microsoft 365 app on Windows added settings to pin the app to the taskbar.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Governance controls: different admin centre paths",
-      "type": "admin-path",
-      "claim": "The Copilot settings overview places taskbar pinning under Copilot > Settings > User access, unlike the feature page's View all route.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
-      "quote": "Use the taskbar-pinning control in Copilot > Settings > User access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Governance controls: Pin for all devices",
+      "where": "What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "Under Pin for all devices, a user's unpin preference is respected at future refreshes on Windows 11 version 24H2 with KB5058499.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar",
-      "quote": "Their preference is respected during future policy refreshes on the following versions of Windows 11 or later: ... Windows 11, version 24H2 with KB5058499",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Governance controls: Pin for all devices",
-      "type": "behaviour",
-      "claim": "Under Pin for all devices, a user's unpin preference is respected at future refreshes on Windows 11 version 23H2 with KB5058502.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar",
-      "quote": "Their preference is respected during future policy refreshes on the following versions of Windows 11 or later: ... Windows 11, version 23H2 with KB5058502",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Admin centre taskbar-pinning changes take up to eight hours to apply on Windows 11.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar",
-      "quote": "On devices running Windows 11 or later, changes take up to eight hours to apply and don't require a restart.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The Microsoft 365 app was renamed Microsoft 365 Copilot app with a new icon.",
+      "claim": "The Microsoft 365 app was renamed Microsoft 365 Copilot app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
       "quote": "The Microsoft 365 Copilot app (formerly Microsoft 365 app) has a new name and icon.",
@@ -388,106 +344,40 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "summary; What's changing; Risk assessment: Change & support; Governance guidance",
+      "n": 30,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The Microsoft 365 Copilot app received a new icon.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "The Microsoft 365 Copilot app (formerly Microsoft 365 app) has a new name and icon.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "summary; What's changing; Risk assessment; Governance guidance",
       "type": "behaviour",
       "claim": "The Microsoft 365 Copilot app is now called Microsoft Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/deploy-unified-copilot-app",
-      "quote": "The Microsoft 365 Copilot app is now called Microsoft Copilot. If you previously used the Microsoft 365 Copilot app for work, look for the updated name and icon.",
+      "quote": "The Microsoft 365 Copilot app is now called Microsoft Copilot. If you previously used the Microsoft 365 Copilot app for work, look for the updated name and icon. Your experience is the same.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "front matter: status; What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap record lists the item as In development.",
+      "n": 32,
+      "where": "controls[0].note; What's changing; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft does not tie the documented admin centre policy or Group Policy method to this roadmap item's in-app settings.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "source": null,
+      "quote": "Searched: Microsoft 365 app Windows in-app settings pin taskbar default automatically roadmap 471004; \"Microsoft 365 app\" \"settings\" \"taskbar\" \"471004\". Read both Copilot pinning pages and the roadmap; no such relationship is stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "front matter: targetDate; What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap target is February CY2025, which has passed by the December 2026 run.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"February CY2025\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap record has no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Desktop as the platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as the cloud.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap lists General Availability as the release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "front matter: roadmapModified; What's changing",
-      "type": "record",
-      "claim": "The roadmap record was last modified on January 10, 2025.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2025-01-10T23:15:46\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap products are Microsoft 365 and Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft 365\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
+      "n": 33,
       "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "record",
       "claim": "The roadmap describes taskbar pinning and does not describe new data access.",
@@ -498,37 +388,136 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 34,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Microsoft documents no added sign-in, permission or identity behaviour for this roadmap item.",
+      "claim": "Microsoft documents no new sign-in, permission or identity behavior for this taskbar-pin settings item.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Microsoft 365 app\" \"taskbar\" \"sign-in\" \"permissions\"; Microsoft 365 app Windows in-app settings pin taskbar 471004 default automatically license price hide disable setting. Read roadmap, pinning and app deployment; no identity change for this item is described.",
+      "quote": "Searched: \"Microsoft Copilot app\" \"taskbar\" \"sign-in\" \"permissions\". Read roadmap, Copilot requirements, both pinning pages and unified-app deployment guidance; no identity or permission change is attributed to the in-app pin settings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Why it matters; rationale: impact",
-      "type": "absence",
-      "claim": "No source says the roadmap's in-app setting changes existing taskbars on arrival.",
+      "n": 35,
+      "where": "Scope; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The admin pinning policy has no effect if the Microsoft Copilot app is not installed.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft 365 app\" \"pin\" \"taskbar\" \"automatically\" settings; read roadmap, taskbar pinning, Chat pinning and app deployment. Existing-taskbar changes are described for a separately configured admin policy, not arrival of this in-app setting.",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar",
+      "quote": "If the app isn't installed for the users in the tenant, this policy has no effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].governs; What's changing; Cost and licensing; Scope; Governance guidance",
+      "type": "applicability",
+      "claim": "Microsoft documents Group Policy pinning for domain-joined devices managed through on-premises Active Directory Domain Services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-app-windows-taskbar-group-policy",
+      "quote": "You can pin the Microsoft Copilot app to the Windows taskbar on domain-joined devices by using Group Policy (GPO). Use this method if your organization manages devices through on-premises Active Directory Domain Services (AD DS) instead of Intune.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].governs; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Group Policy method uses Start Layout and a taskbar layout XML file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-app-windows-taskbar-group-policy",
+      "quote": "When you use Group Policy, the Start Layout policy stores a UNC (network) path. Windows reads the XML file from that path each time it processes the policy and pins the apps it defines.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "The documented Group Policy method requires a network share for the taskbar layout file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-app-windows-taskbar-group-policy",
+      "quote": "A network-accessible UNC path to host the taskbar XML file",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft's Group Policy guidance directs administrators of Intune-managed devices to the admin centre setting instead.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-app-windows-taskbar-group-policy",
+      "quote": "If you manage your devices with Intune, use the built-in setting in the Microsoft 365 admin center instead.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft advises against configuring the equivalent taskbar setting through both Group Policy and Intune/MDM on one device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-app-windows-taskbar-group-policy",
+      "quote": "Avoid configuring the equivalent taskbar setting through both Group Policy and Intune/MDM on the same device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls: paragraph on different paths",
+      "type": "admin-path",
+      "claim": "The settings overview places taskbar pinning under Copilot > Settings > User access, whereas the feature page uses View all.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "Use the taskbar-pinning control in Copilot > Settings > User access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Admin centre pinning changes take up to eight hours to apply on Windows 11.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar",
+      "quote": "On devices running Windows 11 or later, changes take up to eight hours to apply and don't require a restart.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "With Pin for all devices, a user's unpin preference is respected at later policy refreshes on Windows 11 24H2 with KB5058499.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar",
+      "quote": "The user can manually unpin the app from the taskbar. Their preference is respected during future policy refreshes on the following versions of Windows 11 or later: Windows 11, version 24H2 with KB5058499",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "With Pin for all devices, a user's unpin preference is respected at later policy refreshes on Windows 11 23H2 with KB5058502.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar",
+      "quote": "Their preference is respected during future policy refreshes on the following versions of Windows 11 or later: ... Windows 11, version 23H2 with KB5058502",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-05T02:09:56.756Z",
+    "at": "2026-12-19T07:58:53.222Z",
     "summary": {
       "links": 9,
-      "unreachable": 6,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -539,18 +528,18 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/pin-copilot-app-windows-taskbar-group-policy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
@@ -559,8 +548,8 @@
       },
       {
         "url": "https://learn.microsoft.com/windows/configuration/taskbar/pinned-apps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
@@ -569,13 +558,13 @@
       },
       {
         "url": "https://learn.microsoft.com/windows/client-management/deploy-unified-copilot-app",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -584,26 +573,21 @@
         "side": "ui",
         "governs": "Whether the Microsoft Copilot app is pinned to the taskbar on Intune-managed devices, for all or selected groups",
         "docs": "https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Copilot",
           "Settings",
           "View all",
           "Pin Microsoft Copilot to the Windows taskbar"
         ],
-        "missing": [
-          "Copilot",
-          "Settings",
-          "View all",
-          "Pin Microsoft Copilot to the Windows taskbar"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Taskbar pins on domain-joined or MDM-managed devices through a taskbar layout XML file",
         "docs": "https://learn.microsoft.com/copilot/implement/pin-copilot-app-windows-taskbar-group-policy",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "User Configuration",
           "Policies",
@@ -611,22 +595,16 @@
           "Start Menu and Taskbar",
           "Start Layout"
         ],
-        "missing": [
-          "User Configuration",
-          "Policies",
-          "Administrative Templates",
-          "Start Menu and Taskbar",
-          "Start Layout"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Taskbar pins on domain-joined or MDM-managed devices through a taskbar layout XML file",
         "docs": "https://learn.microsoft.com/windows/configuration/taskbar/pinned-apps",
-        "reachable": false,
+        "reachable": true,
         "token": "./User/Vendor/MSFT/Policy/Config/Start/StartLayout",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -641,6 +619,12 @@
     {
       "date": "2026-12-03",
       "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-05",
+      "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

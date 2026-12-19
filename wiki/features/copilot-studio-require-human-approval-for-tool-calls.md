@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "General Copilot Studio entitlement applies: a Copilot Studio user license with a tenant prepaid Copilot Credit pack subscription, the Copilot Studio authors role for applicable pay-as-you-go scenarios, a Microsoft 365 Copilot license, or a trial license (which cannot publish agents). Microsoft publishes no approval-specific requirement or credit rate at the time of writing (November 2026)."
+  notes: "Copilot Studio entitlement: a user license with a tenant prepaid Copilot Credit pack, the Copilot Studio pay-as-you-go users tenant setting (security group) for applicable pay-as-you-go scenarios, a Microsoft 365 Copilot license, or a trial license. No approval-specific requirement or credit rate is published (November 2026)."
 audiences: ["maker","power-platform-admin","security","service-owner"]
 tags: ["copilot-studio","tool-approval","human-in-the-loop","guardrails","tools","teams","m365-copilot"]
 sources:
@@ -47,7 +47,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-copilot-studio/guidance/generative-mode-guidance"
     kind: "learn"
 videos: []
-related: ["work-iq-human-in-the-loop","copilot-credits"]
+related: ["copilot-credits"]
 controls:
   - governs: "The per-tool, per-agent approval toggle described on the roadmap"
     scope: "agent"
@@ -79,7 +79,7 @@ controls:
     note: "General control: blocks a connector rather than pausing it for approval. Requires tenant admin or Environment Admin. Moves the supplied connectors into the policy's Blocked group; each connector object requires id, type and name."
 confidence: "medium"
 created: "2026-11-13"
-updated: "2026-11-19"
+updated: "2026-12-19"
 roadmapModified: "2026-09-01T22:59:38"
 changes:
   - date: "2026-11-13"
@@ -104,19 +104,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-19"
+    note: "Corrected after verification: the pay-as-you-go entitlement in the licensing notes and Licence paragraph is now the Copilot Studio pay-as-you-go users tenant setting, not an authors role."
+  - date: "2026-12-19"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-19"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "dd8c30be1e9a6547b6dc05d01f5b31e0"
+  contradicted: 0
+  attempts: 0
+  hash: "dbb9f76dd79660cf83eb5aa1adf7e844"
 ---
 
 ## What's changing
@@ -154,7 +158,7 @@ The catch is that, as described, makers set it. Plan for it to protect only the 
 
 ## Cost and licensing
 
-**Licence:** General Copilot Studio entitlement applies: a Copilot Studio user license with a tenant prepaid Copilot Credit pack subscription, the Copilot Studio authors role for applicable pay-as-you-go scenarios, a Microsoft 365 Copilot license, or a trial license (which cannot publish agents), as the [licensing page for the standard harness](https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing) sets out. Microsoft publishes no approval-specific licence requirement for this toggle at the time of writing (November 2026).
+**Licence:** General Copilot Studio entitlement applies: a Copilot Studio user license with a tenant prepaid Copilot Credit pack subscription, the Copilot Studio pay-as-you-go users tenant setting in Power Platform admin center, configured with a security group for applicable pay-as-you-go scenarios, a Microsoft 365 Copilot license, or a trial license (which cannot publish agents), as the [licensing page for the standard harness](https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing) sets out. Microsoft publishes no approval-specific licence requirement for this toggle at the time of writing (November 2026).
 
 **Meter:** No approval-specific meter or credit rate is documented at the time of writing (November 2026). General background: the Learn page for adding tools to Microsoft Copilot harness agents states that "the harness used to build this agent uses usage-based billing" and that using, building, testing and evaluating agents "might consume Copilot Credits". It does not say how a paused or approved tool call is billed. See [Copilot Credits](/concepts/copilot-credits/).
 
@@ -217,8 +221,8 @@ cost: Low. The only cost known is maker and admin time to decide which tools to 
 impact: Medium. Makers must adopt it tool by tool, and users of gated agents in Microsoft Teams and Microsoft 365 Copilot will see approval requests.
 -->
 
-<!-- verifier-findings (2026-12-19, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence / licensing: A Copilot Studio authors role is the general entitlement for applicable pay-as-you-go scenarios. | Found: Copilot Studio pay-as-you-go users tenant setting in Power Platform admin center. ... In Power Platform admin center, assign the security group to the Copilot Studio pay-as-you-go users setting. | Fix: In licensing.notes and the Licence paragraph, replace 'the Copilot Studio authors role for applicable pay-as-you-go scenarios' with 'the Copilot Studio pay-as-you-go users tenant setting in Power Platform admin center, configured with a security group for applicable pay-as-you-go scenarios', as documented at https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing. | Source: https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters / behaviour: A prompt instruction asking for confirmation is not a reliable system-enforced prevention of unauthorized actions. | Found: Robust guardrails and fail-safes: Enforce strict limits on the agent's actions. Don't rely on instructions, such as "only send an email after checking a knowledge source," to prevent unauthorized actions. | Fix: Add https://learn.microsoft.com/microsoft-copilot-studio/guidance/autonomous-agents to sources to support the statement that prompt instructions may not prevent an action. | Source: https://learn.microsoft.com/microsoft-copilot-studio/guidance/autonomous-agents
 -->
