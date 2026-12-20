@@ -84,18 +84,20 @@ changes:
     note: "Corrected the new Outlook path for editing a rule, removed unsupported claims about the action's data, identity and connections, and added the multiple-account licensing case."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 44 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 41
+  claims: 44
+  confirmed: 42
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "fbc6c08d829e6e3f1e2bd9ec43d400f1"
 ---
 
@@ -188,9 +190,11 @@ cost: Low. Microsoft publishes no separate licence or meter for the rule action;
 impact: Low. Only users who choose to add the action to a rule notice it; Microsoft does not describe any change to existing rules or default notifications.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance guidance: At rollout / admin-path: In new Outlook users reach rule editing through Settings > Mail > Rules > rule > More actions > Edit rule. | Found: Edit an inbox rule in new Outlook for Windows: 1. Go to File > Settings. 2. Select Mail > Rules. 3. In the rule you want to edit, select More actions (...) > Edit rule. | Fix: Replace the At rollout instruction with: 'Tell users moving to new Outlook for Windows how to add the action to an existing rule: go to File > Settings > Mail > Rules > rule > More actions > Edit rule, then select Add an action.' The cited support article now explicitly begins at File. | Source: https://support.microsoft.com/office/manage-email-messages-by-using-rules-in-outlook-c24f5dea-9465-4df4-ad17-a50704d66c59
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Exchange admin center route is Roles > Outlook web app policies > policy > Manage features > Information management > Inbox Rules. | Found: In the EAC, go to Roles > Outlook web app policies. ... Features: Select Manage features. In the Edit features flyout ... Information management | Fix: Include the omitted headings: 'Roles > Outlook web app policies > policy > Details > Features > Manage features > Edit features > Information management > Inbox Rules'. The cited create-outlook-web-app-mailbox-policy page supplies Inbox Rules under Information management. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
-- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The checklist's instruction to edit a user rule and add an action has no corresponding controls-table row. | Found: Tell users moving to new Outlook how to add the action to an existing rule ... Add an action. | Controls rows cover Inbox Rules policy access and an absent action-specific admin switch. | Fix: The At rollout step for editing a user rule and adding an action has no corresponding row; the two existing rows describe administrative policy controls, not this user setting.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Exchange admin center route is Roles > Outlook web app policies > policy > Manage features > Information management > Inbox Rules. | Found: In the EAC, go to Roles > Outlook web app policies. ... In the Details flyout ... Features: Select Manage features. In the Edit features flyout ... Information management | Fix: Use 'Roles > Outlook web app policies > policy > Details > Features > Manage features > Edit features > Information management > Inbox Rules' in controls[0].ui and the rendered table. The already-cited create-outlook-web-app-mailbox-policy page supplies the Inbox Rules label under Information management. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist tells readers to configure a user rule action, but that control has no corresponding controls-table row. | Found: Tell users ... Edit rule, then select Add an action. | The controls table contains only Inbox Rules policy access and an absent action-specific tenant switch. | Fix: The At rollout checklist step for editing a user rule and selecting Add an action has no corresponding table row; the existing rows describe administrative policy controls, not the user rule setting.
 -->

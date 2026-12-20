@@ -109,15 +109,17 @@ changes:
     note: "Corrected: the Graph connection API note now gives both the overview's statement and the ExternalConnection.ReadWrite.All permission; removed an unbacked monitoring step; status updated to Launched per the roadmap record."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 82
+  claims: 95
+  confirmed: 94
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -214,8 +216,8 @@ cost: Low. Microsoft says synced connector indexing costs nothing extra for tena
 impact: Low. Only administrators are involved until a connection is deployed; after that, support staff and others granted access see Zendesk tickets in Copilot and search results.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: The checklist asks readers to choose indexed properties, but Manage properties has no controls-table row. | Found: Agree with the support team's data owner whether ticket data may enter the Microsoft 365 index and which properties may be indexed. ... Controls cover creation, access permissions, identity mapping and staged rollout, but not Manage properties. | Fix: Narrow the first Before rollout bullet to 'Agree with the support team's data owner whether ticket data may enter the Microsoft 365 index.' This removes the checklist control lacking a row without adding a new row.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The rollout checklist asks readers to choose indexed properties, but Manage properties has no controls-table row. | Found: Agree with the support team's data owner whether ticket data may enter the Microsoft 365 index and which properties may be indexed. | The controls table covers creation, access permissions, identity mapping and staged rollout, but not Manage properties. | Fix: Replace the first Before rollout bullet with: "Agree with the support team's data owner whether ticket data may enter the Microsoft 365 index."
 -->

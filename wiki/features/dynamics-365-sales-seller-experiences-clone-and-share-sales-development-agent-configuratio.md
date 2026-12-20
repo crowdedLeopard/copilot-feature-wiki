@@ -104,16 +104,18 @@ changes:
     note: "Corrected after verification: Sales Development Agent public preview and consumption billing now start December 7, 2026; the file-parsing warning now matches Learn; the activation path ends at users or groups; removed an After rollout step with no control row."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 76 statements not yet confirmed"
 version: 7
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-20"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
-  unconfirmed: 0
+  claims: 76
+  confirmed: 75
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "71656d813d2c0529ccbb44704d998dea"
@@ -209,8 +211,9 @@ cost: Variable. Microsoft publishes consumption billing via Copilot Credits for 
 impact: Low. Per the Learn page, those who manage both agents carry out the copy; sellers notice only that a new agent starts with the same playbook and settings.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / cost: The service description says all agent activity, including model, context, tools and runtime usage, is billed consumptively. | Found: All agent activity is billed consumptively. This includes: Any model, context, tools, or runtime usage. | Fix: After this statement, add: "The Sales Development agent's spending-policy page qualifies this: failed attempts aren't charged, and new activity performed after credits run out isn't recorded for billing." Cite https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/spend-policy, whose billing-exceptions section states both qualifications. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents
+- [supported, minor] Cost and licensing / cost: The service description says all agent activity, including model, context, tools and runtime usage, is billed consumptively. | Found: All agent activity is billed consumptively. This includes: ... Any model, context, tools, or runtime usage. | Fix: After this sentence, add: "The Sales Development agent's spending-policy page qualifies this: failed attempts aren't charged, and new activity performed after credits run out isn't recorded for billing." Cite https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/spend-policy, whose billing-exceptions section states both qualifications. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents
+- [unsupported, minor] rationale: impact / behaviour: Sellers notice only that a new agent starts with the same playbook and settings. | Found: Searched: Sales Development agent configuration copy seller experience after import. Opened copy-configuration and onboard-agent; read scale-agent search excerpts. These describe manager copying, configuration and outreach, but do not state this exhaustive limit on what sellers notice. | Fix: Remove the clause "; sellers notice only that a new agent starts with the same playbook and settings" from the impact rationale. Retain: "Low. Per the Learn page, those who manage both agents carry out the copy."
 -->

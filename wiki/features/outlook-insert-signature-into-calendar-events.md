@@ -4,7 +4,7 @@ slug: "outlook-insert-signature-into-calendar-events"
 roadmapId: 422817
 topic: "modern-work"
 products: ["Outlook"]
-summary: "Users of new Outlook for Windows and Outlook on the web can manually insert a signature into a calendar event, as in classic Outlook. The item is Launched; nothing is inserted unless a user chooses to, so admins mainly decide what to tell users."
+summary: "Users of new Outlook for Windows and Outlook on the web can manually insert a signature into a calendar event, as in classic Outlook. The item is Launched; the roadmap describes manual insertion, so admins mainly decide what to tell users."
 status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -49,6 +49,12 @@ sources:
   - title: "Map classic Outlook policies to new Outlook"
     url: "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook"
     kind: "learn"
+  - title: "Create and add an email signature in Outlook"
+    url: "https://support.microsoft.com/en-us/office/create-and-add-an-email-signature-in-outlook-8ee5d4f4-68fd-464a-a1c1-0e1c80bb27f2"
+    kind: "docs"
+  - title: "Create event"
+    url: "https://learn.microsoft.com/graph/api/user-post-events?view=graph-rest-1.0"
+    kind: "learn"
 videos: []
 related: ["outlook-insert-graphic","outlook-calendar-support-for-copying-cutting-and-pasting-events-and-appointments"]
 controls:
@@ -76,7 +82,7 @@ controls:
     note: "OwaMailboxPolicy-Default is applied to all user mailboxes; a mailbox can have only one policy."
 confidence: "low"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-20"
 roadmapModified: "2026-11-05T00:00:11"
 changes:
   - date: "2026-12-04"
@@ -85,19 +91,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 47 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-20"
+    note: "Corrected the statements that nothing is inserted unless a user chooses to and that classic Outlook is unchanged; both now give only the roadmap's description. Added sources for signature content and event invitations."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 50 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-20"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 45
-  unconfirmed: 2
-  contradicted: 0
-  attempts: 1
-  hash: "a775c40b03c0c0147f0cd75ca5546cdc"
+  claims: 50
+  confirmed: 48
+  unconfirmed: 1
+  contradicted: 1
+  attempts: 0
+  hash: "cce7ba7331bfaa7f76b0b38fd6082bb3"
 ---
 
 ## What's changing
@@ -110,7 +120,7 @@ The roadmap record lists the item as **Launched**, with a target of April CY2026
 
 ## Why it matters
 
-This closes a gap for people moving from classic Outlook, who could already insert a signature into a calendar event. Expect a small number of questions from those users rather than any change in how most people work, because, on the roadmap's description, a signature appears in an event only when a user chooses to insert one.
+This closes a gap for people moving from classic Outlook, who could already insert a signature into a calendar event. Expect a small number of questions from those users rather than any change in how most people work, because, on the roadmap's description, users can choose to insert a signature manually.
 
 The content of a signature (name, job title, phone numbers, sometimes a disclaimer or image) will now travel in event invitations, including those sent to external attendees. Organisations that already turn signatures off for some users through an Outlook on the web mailbox policy should confirm that the setting also removes the option from calendar events, because Microsoft's pages describe it in terms of Outlook on the web and email signatures.
 
@@ -123,7 +133,7 @@ The content of a signature (name, job title, phone numbers, sometimes a disclaim
 - No change described: the roadmap describes a manual insert by the user composing the event.
 
 **Autonomy & actions**
-- No change: the roadmap describes a manual action, with nothing inserted on the user's behalf.
+- No change: the roadmap describes a manual action.
 
 **Change & support**
 - Users whose signatures are turned off by policy may ask why the option does or does not appear on events; confirm the behaviour in a pilot mailbox before answering.
@@ -143,7 +153,7 @@ The content of a signature (name, job title, phone numbers, sometimes a disclaim
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the record lists it.
 - **Rollout:** status Launched, target April CY2026, release phases General Availability and Preview.
 - **Roles:** changing Outlook on the web mailbox policies needs the permissions listed under the "Outlook on the web mailbox policies" entry in *Feature permissions in Exchange Online*.
-- **Classic Outlook:** the roadmap compares the feature with classic Outlook but does not change it.
+- **Classic Outlook:** the roadmap compares the feature with classic Outlook, where users can already insert a signature into a calendar event.
 
 ## Governance guidance
 
@@ -185,15 +195,14 @@ Most mailbox policies apply to both Outlook on the web and new Outlook for Windo
 <!-- rationale
 risk: Low. The roadmap describes a manual action a user takes while composing an event, and the Outlook on the web mailbox policy setting SignaturesEnabled already decides whether signatures are available in Outlook on the web.
 cost: Low. The only cost the sources show is the time to tell users. Outlook's own licence applies, and Microsoft has published no separate licence or meter for this feature.
-impact: Low. Nothing changes until a user chooses to insert a signature into an event; users moving from classic Outlook, where they already did this, are the ones likely to look for it.
+impact: Low. The roadmap describes a capability users can choose to use manually. Users moving from classic Outlook, where they already did this, are the ones likely to look for it.
 -->
 
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] summary; Why it matters; Risk assessment: Autonomy & actions; rationale: impact / default: Nothing is inserted into an event unless a user chooses to insert a signature. | Found: Searched: Outlook calendar event signature automatically added default insert signature meeting 422817 administrator; opened Outlook signature help, policy-management, Set-MailboxMessageConfiguration and new Outlook release notes. None states manual insertion is the only mechanism for this feature. | Fix: Replace the summary's 'nothing is inserted unless a user chooses to' with 'the roadmap describes manual insertion'. Replace Why it matters' 'a signature appears in an event only when a user chooses to insert one' with 'users can choose to insert a signature manually'. Remove 'with nothing inserted on the user's behalf' from Autonomy & actions. Replace the impact rationale's first sentence with 'Low. The roadmap describes a capability users can choose to use manually.' Keep defaultState user-opt-in for that capability; do not claim that the roadmap rules out automatic insertion.
-- [unsupported, major] Scope: Classic Outlook / behaviour: The change does not alter classic Outlook. | Found: Searched: Outlook 422817 insert signature calendar events classic Outlook unchanged. Read the roadmap, new Outlook release notes, signature help and classic-policy mapping; they establish the comparison with classic Outlook, not an explicit guarantee that classic Outlook is unchanged. | Fix: Replace 'the roadmap compares the feature with classic Outlook but does not change it' with 'the roadmap compares the feature with classic Outlook, where users can already insert a signature into a calendar event'.
+- [unsupported, major] Risk assessment: Change & support, second bullet / behaviour: Because the record lists General Availability and Preview, some users may see the option before others. | Found: Searched: Outlook insert signature calendar events 422817 admin policy automatic signature licensing meter charge; "422817" "signature". Opened release-notes-outlook-new and signature help. Neither those pages nor the record establish staggered availability for this feature. | Fix: Replace the bullet with 'The record lists both General Availability and Preview; it does not explain which parts of the feature remain in preview.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Email signatures can contain contact information, text and images. | Found: Email signatures create professional consistency across your business communications and ensure recipients have your contact information in every message. Your signature can include text, links, pictures, and images (such as your handwritten signature or a logo). | Fix: Add https://support.microsoft.com/en-us/office/create-and-add-an-email-signature-in-outlook-8ee5d4f4-68fd-464a-a1c1-0e1c80bb27f2 to sources for the explanation of signature content. | Source: https://support.microsoft.com/en-us/office/create-and-add-an-email-signature-in-outlook-8ee5d4f4-68fd-464a-a1c1-0e1c80bb27f2
-- [supported, minor] Why it matters; Risk assessment: Data exposure; Governance guidance / behaviour: Content inserted into an event accompanies invitations sent to its attendees. | Found: When you create an event that includes attendees, the server sends invitations to all attendees. This ensures consistency between the organizer's and attendees' views of the event and can't be configured. | Fix: Add https://learn.microsoft.com/graph/api/user-post-events?view=graph-rest-1.0 to sources for the statement that event content accompanies invitations to attendees. | Source: https://learn.microsoft.com/graph/api/user-post-events?view=graph-rest-1.0
+- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Exchange admin center > Roles > Outlook web app policies leads to the page for checking the Email signature setting. | Found: In the EAC, go to Roles > Outlook web app policies. On the Outlook web app policies page, select the policy that you want to view or configure | Fix: Expand the first Before rollout bullet's parenthetical route to 'Exchange admin center > Roles > Outlook web app policies > policy > Features > Manage features > User experience > Email signature', using the already cited policy-management and configure-outlook-web-app-mailbox-policy-properties pages. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
+- [contradicted, minor] front matter: action; Governance guidance: Before rollout / consistency: The action rating of none agrees with the briefing's recommended policy decision and review. | Found: action: "none"; 'Check the Email signature setting on OwaMailboxPolicy-Default and on every custom Outlook on the web mailbox policy'; 'Decide whether any group of users should not use signatures' | Fix: Set action to 'review': this is an optional capability for which the briefing recommends checking fit and existing signature-policy behaviour, not awareness alone.
 -->

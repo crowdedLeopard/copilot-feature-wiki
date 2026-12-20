@@ -104,15 +104,17 @@ changes:
     note: "New briefing: Asana connector deployment, what it indexes, per-user default access, licensing by connector type and five admin centre controls."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 78
+  claims: 91
+  confirmed: 89
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -216,10 +218,10 @@ cost: Low. Microsoft's prerequisites page says indexing synced connector data co
 impact: Medium. Only tenants that create an Asana connection see a change; there, Asana users find tasks in Copilot and Microsoft Search, and an administrator owns the connection.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: identity mapping / behaviour: Identity mapping is chosen before publication and cannot be changed on the published connection. | Found: These steps are relevant for AI administrators who choose Only people with access to this data source when you Customize connector settings and choose Non-Entra ID. You can't change your mapping after the connection is published. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/map-non-entra-id to sources and cite it for the identity-mapping immutability statement. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/map-non-entra-id
-- [contradicted, minor] Governance guidance: Before rollout, workspace distribution / consistency: The checklist asks administrators to decide OAuth app workspace distribution, but the controls table has no row for that control. | Found: Decide with the Asana admin which workspaces the connector should reach ... specific workspaces or Any workspace for the OAuth app's distribution. The five table rows cover creation, access permissions, initial staging, existing staging and permission review. | Fix: Remove the Before rollout bullet beginning 'Decide with the Asana admin which workspaces'; keep the documented distribution options and advice in Risk assessment. Do not add a control row.
-- [contradicted, minor] Governance guidance: Before rollout, identity mapping / consistency: The checklist asks administrators to prepare custom identity mapping, but the table only mentions mapping in a note rather than giving it a control row. | Found: Check whether Asana email addresses match Microsoft Entra UPNs, and prepare a custom mapping formula where they do not. The access-permissions row only notes: Identity mapping is set in the same user settings. | Fix: Remove the Before rollout bullet beginning 'Check whether Asana email addresses'; retain the identity-mapping prerequisite in Risk assessment and the explanation in Why it matters. Do not add a control row.
+- [supported, minor] Governance controls: identity mapping / behaviour: The identity mapping chosen at creation cannot be changed on the published connection. | Found: You can't change your mapping after the connection is published. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/map-non-entra-id to sources and cite it for the identity-mapping immutability statement in Governance controls. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/map-non-entra-id
+- [contradicted, minor] Governance guidance: Before rollout, workspace distribution / consistency: The checklist's OAuth app workspace-distribution decision has a corresponding controls-table row. | Found: Checklist: 'Decide with the Asana admin which workspaces the connector should reach'. Table: connection creation, access permissions, initial staging, existing staging and permission review; no workspace-distribution row. | Fix: Remove the Before rollout bullet beginning 'Decide with the Asana admin which workspaces the connector should reach'; retain the documented distribution options and advice in Risk assessment. Do not add a control row.
+- [contradicted, minor] Governance guidance: Before rollout, identity mapping / consistency: The checklist's custom identity-mapping decision has a corresponding controls-table row. | Found: Checklist: 'Check whether Asana email addresses match Microsoft Entra UPNs, and prepare a custom mapping formula where they do not.' The table mentions identity mapping only in the access-permissions row's note. | Fix: Remove the Before rollout bullet beginning 'Check whether Asana email addresses match Microsoft Entra UPNs'; retain the identity-mapping prerequisite in Risk assessment and the explanation in Why it matters. Do not add a control row.
 -->

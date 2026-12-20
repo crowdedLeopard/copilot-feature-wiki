@@ -53,21 +53,24 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Solutions > Information Protection > Publishing policies > Publish label > Apply meeting label to artifacts"
+      path: "Solutions > Information Protection > Publishing policies > Publish label > Choose sensitivity labels to publish > Apply meeting label to artifacts"
       docs: "https://learn.microsoft.com/purview/sensitivity-labels-meetings#configure-a-corresponding-sensitivity-label-publishing-policy"
     api: null
-    note: "The Apply meeting label to artifacts setting is described on the meetings page; it is in preview there. Edit an existing policy with Edit Policy."
+    note: "The Apply meeting label to artifacts setting is described on the meetings page. Edit an existing policy with Edit Policy."
   - governs: "Whether .mp4 meeting recordings can carry a sensitivity label"
     scope: "tenant"
-    ui: null
+    ui:
+      surface: "Microsoft Purview portal"
+      path: "Settings > Information Protection > MP4 video file support"
+      docs: "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files"
     api:
       kind: "powershell"
       call: "Set-SPOTenant -EnableSensitivityLabelForVideoFiles $true"
       docs: "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files"
-    note: "Without it, .mp4 files aren't labelled when Apply meeting label to artifacts is selected. Also controls Clipchamp project labels."
+    note: "Without it, .mp4 files aren't labelled when Apply meeting label to artifacts is selected. Also controls Clipchamp project labels. The portal enables support; disabling it is PowerShell-only."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-20"
+updated: "2026-12-20"
 roadmapModified: "2026-11-19T00:35:27"
 changes:
   - date: "2026-11-20"
@@ -88,26 +91,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-20"
+    note: "Correction: removed the statements that Learn marks Apply meeting label to artifacts as preview, added the Purview portal route for enabling MP4 label support, and extended the label policy path."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 61 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-20"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 58
+  claims: 61
+  confirmed: 60
   unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "c8c19fd29bd360742a2e9e57470b6434"
+  contradicted: 0
+  attempts: 0
+  hash: "bb2343a5c7c107fe7308f68e51052f22"
 ---
 
 ## What's changing
 
 Microsoft plans to let Teams meeting artifacts (recordings, transcripts and Loop notes) inherit the sensitivity label of the meeting they came from, so that nobody has to label them by hand. The roadmap item describes this as something an administrator can configure.
 
-Microsoft Learn already documents a label policy setting for this, **Apply meeting label to artifacts**. It applies the meeting's label to recordings and their transcripts (.mp4 files) and to meeting notes (.loop files) when the artifact is saved to SharePoint or OneDrive. If the meeting's label changes later, the inherited label doesn't change automatically. Learn marks the setting as in preview, and for .mp4 files it requires sensitivity label support for MP4 to be enabled in SharePoint and OneDrive; without it, those files aren't labelled. Learn does not say whether the setting is available in GCC, GCC High or DoD.
+Microsoft Learn already documents a label policy setting for this, **Apply meeting label to artifacts**. It applies the meeting's label to recordings and their transcripts (.mp4 files) and to meeting notes (.loop files) when the artifact is saved to SharePoint or OneDrive. If the meeting's label changes later, the inherited label doesn't change automatically. For .mp4 files it requires sensitivity label support for MP4 to be enabled in SharePoint and OneDrive; without it, those files aren't labelled. Learn does not say whether the setting is available in GCC, GCC High or DoD.
 
 This page covers roadmap item 581739: status In development, target December CY2026, release phase General Availability, platform Web, clouds GCC, GCC High and DoD. Microsoft lists the feature under a second roadmap item, 558686, for Worldwide (Standard Multi-Tenant): status Launched, target June CY2026, preview May CY2026. The dates are targets, and the two items differ in clouds and status.
 
@@ -170,8 +177,8 @@ For a label to protect a meeting, its scope must include **Files & other data as
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether a label policy applies the meeting's label to recordings, transcripts and Loop notes</strong><br><small>User</small><br><small class="controls__note">The Apply meeting label to artifacts setting is described on the meetings page; it is in preview there. Edit an existing policy with Edit Policy.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Publishing policies › Publish label › Apply meeting label to artifacts <a href="https://learn.microsoft.com/purview/sensitivity-labels-meetings#configure-a-corresponding-sensitivity-label-publishing-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether .mp4 meeting recordings can carry a sensitivity label</strong><br><small>Tenant</small><br><small class="controls__note">Without it, .mp4 files aren't labelled when Apply meeting label to artifacts is selected. Also controls Clipchamp project labels.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -EnableSensitivityLabelForVideoFiles $true</code> <a href="https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a label policy applies the meeting's label to recordings, transcripts and Loop notes</strong><br><small>User</small><br><small class="controls__note">The Apply meeting label to artifacts setting is described on the meetings page. Edit an existing policy with Edit Policy.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Publishing policies › Publish label › Choose sensitivity labels to publish › Apply meeting label to artifacts <a href="https://learn.microsoft.com/purview/sensitivity-labels-meetings#configure-a-corresponding-sensitivity-label-publishing-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether .mp4 meeting recordings can carry a sensitivity label</strong><br><small>Tenant</small><br><small class="controls__note">Without it, .mp4 files aren't labelled when Apply meeting label to artifacts is selected. Also controls Clipchamp project labels. The portal enables support; disabling it is PowerShell-only.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Information Protection › MP4 video file support <a href="https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -EnableSensitivityLabelForVideoFiles $true</code> <a href="https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -182,7 +189,7 @@ The SharePoint setting is tenant-wide, and Learn says Multi-Geo tenants must run
 ## Open questions
 
 - Is the artifact setting available in GCC, GCC High and DoD, and from which date within the December CY2026 target? Watch the roadmap item and the Learn page on labelling Teams meetings.
-- Is **Apply meeting label to artifacts** off until a policy configures it, and does it change when it moves out of preview?
+- Is **Apply meeting label to artifacts** off until a policy configures it?
 - Which licence covers this setting specifically, beyond the service description's labelling and Teams Premium statements?
 - Will Microsoft document a PowerShell or API setting for the artifact option, so that it can be scripted?
 
@@ -192,11 +199,9 @@ cost: Low. The only cost the sources show is admin time and licences organisatio
 impact: Medium. Meeting organisers and participants who record or transcribe meetings notice it: a labelled recording that is encrypted cannot be downloaded, and an unencrypted download loses its label.
 -->
 
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing; controls[0].note; Open questions / behaviour: Learn marks Apply meeting label to artifacts as in preview. | Found: Searched: Teams meeting artifact sensitivity label inheritance preview default enabled license. Opened sensitivity-labels-meetings and sensitivity-labels-sharepoint-onedrive-files; neither marks the artifact setting as preview. | Fix: Remove 'Learn marks the setting as in preview', 'it is in preview there', and 'does it change when it moves out of preview'. The current meetings page documents the setting without a preview qualification.
-- [contradicted, blocker] controls[1].ui; Governance controls: second row / absence: No admin UI is documented for enabling sensitivity label support for MP4 recordings. | Found: Option 1: Microsoft Purview portal ... Sign in to the Microsoft Purview portal. ... Go to Settings > Information Protection > MP4 video file support. ... Enable MP4 video file support. | Fix: Set controls[1].ui to surface 'Microsoft Purview portal', path 'Settings > Information Protection > MP4 video file support', docs 'https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files', and replace the second rendered row's UI absence with that route. This documents enabling support; disabling it remains PowerShell-only. | Source: https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: The Purview route is Solutions > Information Protection > Publishing policies > Publish label > Apply meeting label to artifacts. | Found: Solutions > Information Protection > Publishing policies. ... select Publish label ... On the Choose sensitivity labels to publish page, select the Choose sensitivity labels to publish link. | Fix: Replace the path in front matter and the rendered table with 'Solutions > Information Protection > Publishing policies > Publish label > Choose sensitivity labels to publish > Apply meeting label to artifacts'. The existing meetings-page docs link supports the final control; the already-cited create-sensitivity-labels page supports the navigation. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
+- [supported, minor] controls[0].api; Governance controls prose; Open questions / absence: No specific PowerShell or API operation for configuring artifact inheritance is documented in the searched references. | Found: Searched: "Apply meeting label to artifacts" PowerShell API; "Apply meeting label to artifacts" PowerShell Set-LabelPolicy default GCC licensing approval role. Read Set-LabelPolicy advanced settings and create-sensitivity-labels; no artifact-specific key or call found. | Fix: Keep controls[0].api null. Replace the automation sentence in Governance controls with: 'Create and configure sensitivity labels and their policies says label policy settings can be fully scripted, but the Set-LabelPolicy reference does not list an artifact-inheritance key at the time of writing (December 2026).' Both cited pages are already in sources.
+- [unsupported, minor] rationale: risk / default: Until a policy applies the meeting label to artifacts, recordings, transcripts and Loop notes are not labelled from the meeting. | Found: Searched: "Apply meeting label to artifacts" "default". Read roadmap 581739, sensitivity-labels-meetings and create-sensitivity-labels. They describe configurable inheritance, but do not state the initial policy-option state or guarantee the asserted preconfiguration behaviour. | Fix: Replace the risk rationale with: 'Medium. Microsoft has not stated the default for this setting. Assess the remaining exposure on the assumption that today's behaviour continues, and decide whether meeting labels should reach artifacts.' This removes the unsupported promise without changing the rating.
 -->

@@ -94,15 +94,17 @@ changes:
     note: "Corrected: removed the unsupported statement on where AWS crawl charges are billed; added the troubleshooting page's full-crawl-only note; completed the create and bucket-filter admin paths."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 77
+  claims: 91
+  confirmed: 90
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -211,8 +213,8 @@ cost: Low. Microsoft's connector prerequisites page says synced connector indexi
 impact: Low. Only administrators are involved until a connection is created; after that, users in the rollout audience see S3 files in Copilot and search results.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance versus Governance controls table / consistency: Some controls the governance checklist tells readers to configure or check have no corresponding controls-table row. | Found: Checklist: 'Create a dedicated IAM user', 'Use Preview data', 'Check the Connection state column ... and Service health Issues'. Table: connection creation, bucket filter, staged rollout and item-level permission gap only. | Fix: The checklist's 'Create a dedicated IAM user', 'Use Preview data' and 'Check the Connection state column on Your Connections and Service health Issues' steps name controls absent from the table. This is a checklist/table alignment finding; do not add control rows as part of the correction.
+- [contradicted, minor] Governance guidance versus Governance controls table / consistency: Some controls the governance checklist tells the reader to configure or check have no controls-table row. | Found: Checklist: 'Create a dedicated IAM user', 'Use Preview data', 'Check the Connection state column ... and Service health Issues'. Table: connection creation, bucket filter, staged rollout and item-level permission gap. | Fix: Remove the checklist bullets beginning 'Create a dedicated IAM user', 'Use Preview data' and 'Check the Connection state column'. Their factual guidance is supported, but the controls have no table row. Do not add control rows as part of this correction.
 -->

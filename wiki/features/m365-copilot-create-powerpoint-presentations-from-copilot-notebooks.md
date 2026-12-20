@@ -110,15 +110,17 @@ changes:
     note: "Corrected: the Notebooks Cloud Policy row now gives its Microsoft Graph beta automation (Tenant Configuration Management applyOnce, preview, tenant-level only) instead of saying none is documented."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -212,8 +214,8 @@ cost: Low. It is part of Copilot Notebooks, which Microsoft's requirements page 
 impact: Medium. Copilot Notebooks users with the required Copilot licence see a new Quick create option; other users and admins notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the Notebooks setting using an applyOnce desired-state baseline. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors mode | monitorMode | ... monitorOnly, applyOnce, unknownFutureValue ... defaults to monitorOnly. | Fix: Append to controls[0].note: 'The request body sets mode to applyOnce and baseline.resources contains resourceType microsoft.copilot.copilotpagesnotebooks, resourceVersion 1 and properties.value as the string "0" to disable or "1" to enable.' Keep the call unchanged; these properties are documented at https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta and https://learn.microsoft.com/graph/utcm-copilot-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[0].api; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the Notebooks setting using an applyOnce baseline. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors mode | monitorMode | The monitor mode. The possible values are: monitorOnly, applyOnce, unknownFutureValue. Optional; defaults to monitorOnly. | Fix: Append to controls[0].note and its rendered counterpart: 'The request body sets mode to applyOnce; baseline.resources contains resourceType microsoft.copilot.copilotpagesnotebooks, resourceVersion 1 and properties.value as the string "0" to disable or "1" to enable.' Keep the call unchanged. These properties are documented at https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta and https://learn.microsoft.com/graph/utcm-copilot-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

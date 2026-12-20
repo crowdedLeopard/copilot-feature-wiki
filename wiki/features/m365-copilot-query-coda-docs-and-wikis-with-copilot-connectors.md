@@ -46,6 +46,12 @@ sources:
   - title: "Work with the Copilot connectors API"
     url: "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview"
     kind: "learn"
+  - title: "Delete externalConnection"
+    url: "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0"
+    kind: "learn"
+  - title: "Microsoft-built connectors gallery"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft"
+    kind: "learn"
   - title: "Whether the connection's data appears in Copilot Search and Copilot Chat (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector"
     kind: "learn"
@@ -55,11 +61,11 @@ sources:
 videos: []
 related: ["copilot-connectors","m365-copilot-query-structured-data-via-copilot-connectors-for-postgresql","m365-copilot-support-for-refining-query-filters-for-confluence-copilot-connectors","m365-admin-center-usage-reports-m365-copilot-connectors"]
 controls:
-  - governs: "Whether a Coda (Superhuman Docs) Enterprise connection exists in the tenant"
+  - governs: "Deployment of a Coda (Superhuman Docs) Enterprise connection from the gallery"
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Connectors > Gallery > Superhuman Docs Enterprise"
+      path: "Copilot > Connectors > Gallery > Superhuman Docs Enterprise > Create"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment"
     api: null
     note: "AI administrator. Needs an API token from a Coda Org Admin; indexing starts as soon as the connection is created."
@@ -89,7 +95,7 @@ controls:
     note: "Up to 100 users and 15 Microsoft 365 groups. AI administrator."
 confidence: "high"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-20"
 roadmapModified: "2026-03-12T23:15:41"
 changes:
   - date: "2026-12-04"
@@ -98,19 +104,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 81 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-20"
+    note: "Corrected: the deployment control now covers gallery deployment only, the Graph note names what is undocumented, the deployment path ends at Create, and checklist steps without a control row were removed."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-20"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 79
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "445b8641eea87b38e893c3aecead1079"
+  contradicted: 0
+  attempts: 0
+  hash: "d590761bc7bccf6a8307af037153013f"
 ---
 
 ## What's changing
@@ -169,18 +179,15 @@ Nothing happens if nobody acts: Microsoft documents the connector as something a
 
 ### Before rollout
 - Confirm with the Coda owner that the organisation is on Coda Enterprise and that a Coda Org Admin will issue and own the API token.
-- Compare Coda user emails with Entra user principal names, and prepare a custom mapping formula where they differ.
 - Decide the **Access permissions** value; keep **Only people with access to this data source** unless every user should see the content.
 - Choose a pilot group of up to 100 users and 15 Microsoft 365 groups for staged rollout.
 
 ### At rollout
 - Deploy from **Copilot > Connectors > Gallery** with **Rollout to limited audience** turned on.
-- Set the content filter time range under **Custom setup** rather than **All time** for a large Coda organisation.
 - Store the Coda API token as a secret and record who can rotate it.
 
 ### After rollout
 - Test with pilot users that Copilot answers only from Coda documents they can open in Coda.
-- Watch the **Connection state** on **Your Connections** and Service health **Issues** for crawl failures.
 - Turn off **Copilot Visibility** for the connection if results need withdrawing quickly; crawling continues while it is off.
 - End staging from the **Staged Rollout** column once the pilot is clean.
 
@@ -191,7 +198,7 @@ Nothing happens if nobody acts: Microsoft documents the connector as something a
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether a Coda (Superhuman Docs) Enterprise connection exists in the tenant</strong><br><small>Tenant</small><br><small class="controls__note">AI administrator. Needs an API token from a Coda Org Admin; indexing starts as soon as the connection is created.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › Superhuman Docs Enterprise <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Deployment of a Coda (Superhuman Docs) Enterprise connection from the gallery</strong><br><small>Tenant</small><br><small class="controls__note">AI administrator. Needs an API token from a Coda Org Admin; indexing starts as soon as the connection is created.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › Superhuman Docs Enterprise › Create <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether indexed Coda content shows for everyone or only for people with access in Coda</strong><br><small class="controls__note">Default is Only people with access to this data source. Identity mapping is set in the same custom setup.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › Superhuman Docs Enterprise › Custom setup › Access permissions <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether the connection's data appears in Copilot Search and Copilot Chat</strong><br><small class="controls__note">Visible by default. Crawling continues when off; Microsoft says declarative agents and their data are not affected. Allow up to 30 minutes.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connection › Copilot Visibility <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users and groups see the connection's results during staged rollout</strong><br><small>Group</small><br><small class="controls__note">Up to 100 users and 15 Microsoft 365 groups. AI administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connector › Staged Rollout › Edit <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -202,7 +209,7 @@ All four controls need the AI administrator role.
 
 **Copilot Visibility** removes the connection from Copilot Search and Copilot Chat results but keeps crawling, and Microsoft says it does not affect declarative agents and their data, so an agent built on the connection is not covered by it. Changes can take up to 30 minutes to propagate. Staged rollout applies to Search and Copilot experiences; when staging ends, results appear to all users in the organisation who have access.
 
-Microsoft Learn documents no Microsoft Graph operation for these settings at the time of writing (December 2026): the Graph connection update operation changes a connection's name, description and configuration (authorised app IDs), and the Copilot connectors REST API is described for building custom connectors.
+Microsoft Learn documents no Microsoft Graph operation for deploying this gallery connector or changing its Access permissions, Copilot Visibility or staged rollout settings at the time of writing (December 2026).
 
 ## Open questions
 
@@ -217,12 +224,8 @@ cost: Low. Microsoft says synced connector indexing incurs no extra cost for ten
 impact: Medium. Once a connection is created, people who use Coda see its documents in Copilot and Microsoft Search answers; nobody notices before an administrator deploys it.
 -->
 
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; Governance controls table and concluding paragraph / absence: No API or automation is documented for governing whether a Coda Enterprise connection exists in the tenant. | Found: Deletes an externalConnection object. ... DELETE /external/connections/{connectionsId} ... Higher privileged permissions ... ExternalConnection.ReadWrite.All | Fix: Narrow controls[0].governs and its rendered table wording to 'Deployment of a Coda (Superhuman Docs) Enterprise connection from the gallery', retaining api: null for that narrower operation. Replace the concluding absence sentence with 'Microsoft Learn documents no Microsoft Graph operation for deploying this gallery connector or changing its Access permissions, Copilot Visibility or staged rollout settings at the time of writing (December 2026).' Graph documents deletion of an existing externalConnection, not deployment of this gallery connector: https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing / behaviour: This is a Microsoft-built connector. | Found: | Coda Enterprise | Microsoft | Enables integration with Coda enterprise for improved workflow management and team collaboration. | [Coda Enterprise connector](coda-enterprise-overview) | | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft to sources with the title 'Microsoft-built connectors gallery'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft
-- [supported, minor] controls[0].ui; What's changing; Governance controls table / admin-path: The connection-creation route is Microsoft 365 admin center > Copilot > Connectors > Gallery > Superhuman Docs Enterprise. | Found: choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Superhuman Docs Enterprise. ... Choose Create to deploy the connection. | Fix: Set controls[0].ui.path and its rendered table path to 'Copilot > Connectors > Gallery > Superhuman Docs Enterprise > Create'. The current path stops on the correct setup page before the creation control. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment
-- [contradicted, minor] Governance guidance versus Governance controls / consistency: Every control the governance checklist asks the reader to configure or monitor is represented in the controls table. | Found: prepare a custom mapping formula where they differ ... Set the content filter time range under Custom setup ... Watch the Connection state on Your Connections and Service health Issues | Fix: The checklist instructions to prepare identity mapping, set the content filter, and monitor Connection state and Service health Issues have no corresponding control rows. Remove those checklist bullets to reconcile the checklist with the existing table; do not add rows.
+- [supported, minor] title; What's changing / behaviour: Microsoft Learn now documents the Coda Enterprise connector as Superhuman Docs Enterprise. | Found: Deploy the Superhuman Docs Enterprise connector | Fix: Add after the naming comparison: 'The Microsoft-built connectors gallery still lists this connector as Coda Enterprise.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft, whose Coda Enterprise row links to the same connector overview. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment
 -->

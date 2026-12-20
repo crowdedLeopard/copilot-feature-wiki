@@ -2,58 +2,63 @@
   "slug": "outlook-new-copilot-entry-point-in-classic-outlook",
   "roadmapId": 567007,
   "title": "Outlook: new Copilot entry point in classic Outlook",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-20",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-20",
-    "reasons": [
-      "1 blocking finding (claim 44)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 60,
-    "confirmed": 59,
+    "claims": 66,
+    "confirmed": 66,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "Hold: the licensing paragraph attributes an outdated prerequisite to Microsoft Learn. The current requirements page explicitly allows purchasing Microsoft Copilot without a qualifying Microsoft 365 subscription, while requiring licences for the apps and services used with it. The rollout, default state and licence-management controls are supported.",
+  "summary": "The rollout facts, default state, corrected licensing requirements and licensing controls are supported. One sentence should describe late-November completion as Microsoft's expectation, not a certainty.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; Scope",
+      "where": "title; front matter: roadmapId; What's changing",
       "type": "record",
-      "claim": "Microsoft is updating the Copilot entry point in classic Outlook for Windows.",
+      "claim": "Roadmap item 567007 concerns a new Copilot entry point in classic Outlook.",
       "status": "supported",
-      "source": "Message Center post MC1441784",
-      "quote": "The entry point for Copilot in classic Outlook will be updated and located next to the Outlook ribbon:",
+      "source": "roadmap record",
+      "quote": "\"id\": 567007, \"title\": \"Outlook: New Copilot entry point in Classic Outlook\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Governance guidance",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "The new entry point is next to the Outlook ribbon.",
+      "claim": "The roadmap products are Outlook and Microsoft Copilot (Microsoft 365).",
       "status": "supported",
-      "source": "Message Center post MC1441784",
-      "quote": "Located next to the Outlook ribbon, the Copilot entry point makes it easier for users to discover and use Copilot as they work.",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\", \"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
+      "where": "summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The Copilot entry point in classic Outlook for Windows is being updated and moved next to the Outlook ribbon.",
+      "status": "supported",
+      "source": "Message Center post MC1441784",
+      "quote": "Classic Outlook for Windows. The entry point for Copilot in classic Outlook will be updated and located next to the Outlook ribbon",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "record",
       "claim": "Users retain access to the Copilot side pane.",
@@ -64,51 +69,62 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "What's changing; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "The entry point surfaces contextual, AI-powered recommendations based on the task at hand.",
-      "status": "supported",
-      "source": "Message Center post MC1441784",
-      "quote": "This new entry point will surface contextual, AI-powered recommendations based on the task at hand.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 5,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "Reading email is one of the tasks the notice gives as an example for contextual recommendations.",
+      "claim": "The entry point surfaces contextual AI-powered recommendations based on tasks such as reading email, composing messages or managing a calendar.",
       "status": "supported",
       "source": "Message Center post MC1441784",
-      "quote": "such as reading email, composing messages, or managing a calendar.",
+      "quote": "In addition to chat, it also surfaces contextual, AI-powered recommendations based on the task at hand, such as reading email, composing messages, or managing a calendar.",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "Composing messages is one of the tasks the notice gives as an example for contextual recommendations.",
+      "claim": "Users can act on the suggestions with a single click.",
       "status": "supported",
       "source": "Message Center post MC1441784",
-      "quote": "such as reading email, composing messages, or managing a calendar.",
+      "quote": "With a single click, users can act on these suggestions",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "Managing a calendar is one of the tasks the notice gives as an example for contextual recommendations.",
+      "claim": "The suggestions can help users summarise content.",
       "status": "supported",
       "source": "Message Center post MC1441784",
-      "quote": "such as reading email, composing messages, or managing a calendar.",
+      "quote": "With a single click, users can act on these suggestions to quickly summarize content",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The suggestions can help users draft responses.",
+      "status": "supported",
+      "source": "Message Center post MC1441784",
+      "quote": "quickly summarize content, draft responses, organize information",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The suggestions can help users organise information.",
+      "status": "supported",
+      "source": "Message Center post MC1441784",
+      "quote": "quickly summarize content, draft responses, organize information",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap describes a consistent Copilot entry point across Microsoft 365 apps.",
@@ -119,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 11,
       "where": "What's changing; Scope: Apps and platforms",
       "type": "record",
       "claim": "The roadmap says the experience is already available across other Outlook endpoints.",
@@ -130,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 12,
       "where": "What's changing; Scope: Apps and platforms",
       "type": "record",
       "claim": "The roadmap says the experience is already available in Word.",
@@ -141,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 13,
       "where": "What's changing; Scope: Apps and platforms",
       "type": "record",
       "claim": "The roadmap says the experience is already available in Excel.",
@@ -152,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 14,
       "where": "What's changing; Scope: Apps and platforms",
       "type": "record",
       "claim": "The roadmap says the experience is already available in PowerPoint.",
@@ -163,8 +179,19 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: status; What's changing; summary",
+      "n": 15,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn has no feature page documenting this specific entry-point change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"567007\"; \"classic Outlook\" \"entry point\" \"Copilot\". Opened the cited Copilot release notes and requirements; searched release-note text for 567007, new Copilot entry point and next to the Outlook ribbon. No matching feature documentation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
       "status": "supported",
@@ -174,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 17,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap target is November CY2026.",
@@ -185,73 +212,117 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 18,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap release phases are Current Channel and General Availability.",
+      "claim": "Current Channel is a listed release phase.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"Current Channel\", \"General Availability\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Desktop.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Desktop\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: clouds; Scope: Clouds",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Governance guidance: After rollout; Open questions",
-      "type": "record",
-      "claim": "The supplied notice was updated on 26 October 2026 to change the timeline.",
-      "status": "supported",
-      "source": "Message Center post MC1441784",
-      "quote": "Updated October 26, 2026: We have updated the timeline. Thank you for your patience.",
+      "quote": "\"releasePhase\": [\"Current Channel\", \"General Availability\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "summary; What's changing; Scope; Governance guidance",
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The notice schedules Worldwide General Availability to begin in mid-November 2026.",
+      "claim": "General Availability is a listed release phase.",
       "status": "supported",
-      "source": "Message Center post MC1441784",
-      "quote": "Worldwide: Beginning mid-November 2026 (previously late October)",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"Current Channel\", \"General Availability\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing; Why it matters; Governance guidance",
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The notice expects Worldwide rollout to complete by late November 2026.",
+      "claim": "The roadmap platform is Desktop.",
       "status": "supported",
-      "source": "Message Center post MC1441784",
-      "quote": "expected to complete by late November 2026 (previously mid-November)",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
+      "where": "front matter: clouds; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: clouds; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: clouds; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: clouds; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The supplied notice was last updated on 26 October 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1441784",
+      "quote": "last updated 2026-10-26; Updated October 26, 2026: We have updated the timeline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The notice schedules Worldwide General Availability to begin in mid-November 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1441784",
+      "quote": "General Availability - Worldwide: Beginning mid-November 2026 (previously late October)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "The notice expects Worldwide rollout to finish by late November 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1441784",
+      "quote": "Worldwide: Beginning mid-November 2026 (previously late October) and expected to complete by late November 2026 (previously mid-November)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "What's changing; Scope; Governance guidance: At rollout",
       "type": "record",
       "claim": "The notice schedules GCC and GCC High rollout to begin in early December 2026.",
@@ -262,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 29,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The notice expects GCC and GCC High rollout to complete by late December 2026.",
+      "claim": "The notice expects GCC and GCC High rollout to finish by late December 2026.",
       "status": "supported",
       "source": "Message Center post MC1441784",
       "quote": "GCC and GCC High: Beginning early December 2026 (previously mid-November) and expected to complete by late December 2026 (previously early December)",
@@ -273,7 +344,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 30,
       "where": "What's changing; Scope; Governance guidance: At rollout",
       "type": "record",
       "claim": "The notice schedules DoD rollout to begin in early December 2026.",
@@ -284,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 31,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The notice expects DoD rollout to complete by late December 2026.",
+      "claim": "The notice expects DoD rollout to finish by late December 2026.",
       "status": "supported",
       "source": "Message Center post MC1441784",
       "quote": "DoD: Beginning early December 2026 (previously mid-November) and expected to complete by late December 2026 (previously early December)",
@@ -295,21 +366,21 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 32,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice sets no act-by date.",
+      "claim": "The supplied notice sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1441784",
-      "quote": "Act by: none; No action is required.",
+      "quote": "Act by: none",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 33,
       "where": "front matter: defaultState; Why it matters; Cost and licensing",
       "type": "default",
-      "claim": "The entry point is on by default for eligible users without an administrator having to enable it.",
+      "claim": "The entry point is on by default for eligible users with the required Microsoft 365 Copilot licence, without an administrator switching it on.",
       "status": "supported",
       "source": "Message Center post MC1441784",
       "quote": "The feature will be available by default for eligible users with the required Microsoft 365 Copilot license.",
@@ -317,7 +388,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 34,
       "where": "Why it matters; Scope: Users; rationale: impact",
       "type": "record",
       "claim": "All users with a Copilot licence will see the new entry point.",
@@ -328,8 +399,8 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Why it matters; Scope: Users; controls[0].note; rationale: impact",
+      "n": 35,
+      "where": "Why it matters; Risk assessment; Scope; controls[0].note; rationale: impact",
       "type": "record",
       "claim": "Enterprise-licence users with or without a Copilot licence will see the new entry point.",
       "status": "supported",
@@ -339,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "licensing.notes; Risk assessment; Cost and licensing; Governance controls; rationales",
+      "n": 36,
+      "where": "front matter: licensing; Risk assessment; Cost and licensing; Governance controls; rationales",
       "type": "record",
-      "claim": "The notice says no existing Copilot licensing requirements change with this update.",
+      "claim": "The notice says existing Copilot licensing requirements are not changing as part of this update.",
       "status": "supported",
       "source": "Message Center post MC1441784",
       "quote": "No existing Copilot licensing requirements or admin settings are changing as part of this update.",
@@ -350,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 37,
       "where": "Risk assessment: Security & identity; Governance controls; rationale: risk",
       "type": "record",
-      "claim": "The notice says existing admin settings do not change with this update.",
+      "claim": "The notice says existing admin settings are not changing as part of this update.",
       "status": "supported",
       "source": "Message Center post MC1441784",
       "quote": "No existing Copilot licensing requirements or admin settings are changing as part of this update.",
@@ -361,21 +432,21 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 38,
       "where": "summary; Why it matters",
       "type": "record",
-      "claim": "The notice says no administrator action is required.",
+      "claim": "Microsoft's notice says no action is required.",
       "status": "supported",
       "source": "Message Center post MC1441784",
-      "quote": "[Action required and recommendations] No action is required.",
+      "quote": "No action is required.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Governance guidance: Before rollout",
+      "n": 39,
+      "where": "Why it matters; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Microsoft recommends informing users that the entry point is moving.",
+      "claim": "Microsoft recommends informing users that the Copilot entry point in classic Outlook is moving.",
       "status": "supported",
       "source": "Message Center post MC1441784",
       "quote": "Inform users that the Copilot entry point in classic Outlook is moving to a new location.",
@@ -383,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 40,
       "where": "Why it matters; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Microsoft recommends updating internal documentation or training that references the current button location.",
+      "claim": "Microsoft recommends updating internal documentation or training materials that reference the current Copilot button location.",
       "status": "supported",
       "source": "Message Center post MC1441784",
       "quote": "Update any internal documentation or training materials that reference the current location of the Copilot button.",
@@ -394,8 +465,8 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Why it matters; Governance guidance: Before rollout",
+      "n": 41,
+      "where": "summary; Why it matters; Governance guidance: Before rollout",
       "type": "record",
       "claim": "Microsoft recommends communicating the change to help desk and support teams.",
       "status": "supported",
@@ -405,98 +476,54 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Neither the notice nor the roadmap describes a new permission or identity requirement for this update.",
-      "status": "supported",
-      "source": "Message Center post MC1441784",
-      "quote": "No existing Copilot licensing requirements or admin settings are changing as part of this update.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The notice says users can act on suggestions with a single click.",
-      "status": "supported",
-      "source": "Message Center post MC1441784",
-      "quote": "With a single click, users can act on these suggestions",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "Summarising content is one of the suggestion actions the notice describes.",
-      "status": "supported",
-      "source": "Message Center post MC1441784",
-      "quote": "quickly summarize content, draft responses, organize information, and accomplish tasks more efficiently.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "Drafting responses is one of the suggestion actions the notice describes.",
-      "status": "supported",
-      "source": "Message Center post MC1441784",
-      "quote": "quickly summarize content, draft responses, organize information, and accomplish tasks more efficiently.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "Organising information is one of the suggestion actions the notice describes.",
-      "status": "supported",
-      "source": "Message Center post MC1441784",
-      "quote": "quickly summarize content, draft responses, organize information, and accomplish tasks more efficiently.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The roadmap and notice do not describe actions running without user selection.",
-      "status": "supported",
-      "source": "Message Center post MC1441784",
-      "quote": "With a single click, users can act on these suggestions",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn has no page describing this specific entry-point change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: classic Outlook new Copilot entry point contextual recommendations 567007 ribbon admin policy hide data pricing; \"567007\"; \"Outlook\" \"dynamic action\" Copilot. Opened requirements and release notes; searched release notes for 567007 and new Copilot entry point; no matching feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 42,
       "where": "Risk assessment: Data exposure; Open questions; rationale: risk",
       "type": "absence",
-      "claim": "Microsoft has not specified new data access for these recommendations or whether it differs from the existing side pane.",
+      "claim": "Microsoft has not documented whether this entry point's recommendations access data beyond the existing Copilot side pane.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: classic Outlook new Copilot entry point contextual recommendations 567007 ribbon admin policy hide data pricing; \"Copilot\" \"contextual recommendations\" Outlook pricing data. Read notice, roadmap, requirements, overview excerpts and release-note entry-point matches; no comparison found.",
+      "quote": "Searched: \"Copilot\" \"entry point\" \"classic Outlook\" \"data\" \"recommendations\". Read MC1441784, the roadmap, Copilot requirements and searched the cited release notes. No description of additional data access for this change found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "licensing.notes; Cost and licensing",
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The roadmap item and supplied notice describe no new permission requirement for this update.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"classic Outlook\" \"new entry point\" Copilot permissions identity autonomous recommendations. Read the roadmap and MC1441784 in full; neither describes a new permission requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The roadmap item and supplied notice describe no new identity requirement for this update.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"classic Outlook\" \"new entry point\" Copilot permissions identity autonomous recommendations. Read the roadmap and MC1441784 in full; neither describes a new identity requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The roadmap item and notice do not describe actions running without a user selecting them.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"classic Outlook\" \"new entry point\" Copilot permissions identity autonomous recommendations. Read the roadmap and MC1441784; the notice describes acting on suggestions with a single click, not unattended actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing; Risk assessment: Change & support",
       "type": "licensing",
-      "claim": "Microsoft Learn says users need a Microsoft Copilot licence for licensed Microsoft Copilot capabilities.",
+      "claim": "A Microsoft Copilot licence is required for licensed Microsoft Copilot capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "Microsoft Copilot license | Required for licensed Microsoft Copilot capabilities",
@@ -504,20 +531,31 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "licensing.notes; Cost and licensing",
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft Learn's requirements page says users need a qualifying prerequisite licence in addition to the Microsoft Copilot licence.",
-      "status": "contradicted",
+      "claim": "Users need licences for the Microsoft 365 apps and services where they plan to use Copilot.",
+      "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot.",
-      "severity": "blocker",
-      "fix": "In licensing.notes and Cost and licensing, replace the qualifying-prerequisite claim with: 'Microsoft Learn says users need a Microsoft Copilot licence for licensed Copilot capabilities and licences for the Microsoft 365 apps and services where they plan to use it; Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription.' Retain the requirements-page citation: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements."
+      "quote": "Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 45,
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
       "where": "Cost and licensing; Scope: Prerequisites",
-      "type": "behaviour",
+      "type": "availability",
       "claim": "Microsoft Copilot works with supported versions of classic Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
@@ -526,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 50,
       "where": "Scope: Prerequisites",
-      "type": "licensing",
-      "claim": "An Exchange Online mailbox is required for mailbox-grounded experiences.",
+      "type": "behaviour",
+      "claim": "An Exchange Online mailbox is required for mailbox-grounded Copilot experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "The user must have an Exchange Online mailbox for mailbox-grounded experiences.",
@@ -537,43 +575,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Neither the roadmap nor the notice attaches a meter to this entry-point change.",
-      "status": "supported",
-      "source": "Message Center post MC1441784",
-      "quote": "No existing Copilot licensing requirements or admin settings are changing as part of this update.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No price or credit rate specific to this entry point is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Outlook\" \"entry point\" \"meter\"; \"Copilot\" \"contextual recommendations\" Outlook pricing data. Read the notice, roadmap, requirements and licensing-related service-description excerpts; no entry-point-specific price or credit rate found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Cost and licensing",
-      "type": "record",
-      "claim": "The roadmap does not suggest a separate entry-point price or credit rate is planned.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "With this release, we are rolling out this new experience - already available across other Outlook endpoints, as well as in Word, Excel and PowerPoint - to classic Outlook.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[0].ui; Governance controls: table",
+      "n": 51,
+      "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "Licences can be assigned in Microsoft 365 admin center through Billing > Licenses > product > Assign licenses.",
+      "claim": "Microsoft 365 admin center > Billing > Licenses > product > Assign licenses reaches the licensing control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "In the admin center, go to the Billing > Licenses page. 2. Select a product. 3. On the product details page, select Assign licenses.",
@@ -581,21 +586,21 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[0].api; Governance controls: table",
+      "n": 52,
+      "where": "controls[0].api",
       "type": "command",
-      "claim": "POST /v1.0/users/{id | userPrincipalName}/assignLicense adds or removes a user's licences.",
+      "claim": "Microsoft Graph POST /v1.0/users/{id | userPrincipalName}/assignLicense adds or removes a user's licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0",
-      "quote": "Add or remove licenses for the user to enable or disable their use of Microsoft cloud offerings that the company has licenses to. HTTP request: POST /users/{id | userPrincipalName}/assignLicense",
+      "quote": "user: assignLicense - Microsoft Graph v1.0. Add or remove licenses for the user to enable or disable their use of Microsoft cloud offerings that the company has licenses to. POST /users/{id | userPrincipalName}/assignLicense",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 53,
       "where": "controls[0].note; Governance controls",
       "type": "role",
-      "claim": "Assigning licences in the admin center requires at least License Administrator or User Administrator.",
+      "claim": "Assigning licences in the Microsoft 365 admin center requires at least the License Administrator or User Administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "You must be at least a License or User Administrator to assign licenses.",
@@ -603,8 +608,8 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[0].note; Governance controls: table",
+      "n": 54,
+      "where": "controls[0].note",
       "type": "command",
       "claim": "The assignLicense request body takes addLicenses to specify licences to add.",
       "status": "supported",
@@ -614,8 +619,8 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[0].note; Governance controls: table",
+      "n": 55,
+      "where": "controls[0].note",
       "type": "command",
       "claim": "The assignLicense request body takes removeLicenses to specify licences to remove.",
       "status": "supported",
@@ -625,43 +630,65 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The redesigned entry point is included under existing entitlements rather than requiring a new licence for this update.",
-      "status": "supported",
-      "source": "Message Center post MC1441784",
-      "quote": "No existing Copilot licensing requirements or admin settings are changing as part of this update.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 56,
-      "where": "Governance controls",
-      "type": "record",
-      "claim": "The notice does not describe licence assignment as a way to hide the entry point from enterprise-licence users.",
+      "where": "controls[0].governs; controls[0].scope; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "The licensing control decides which individual users hold the Copilot licence.",
       "status": "supported",
-      "source": "Message Center post MC1441784",
-      "quote": "All users with Copilot license and enterprise license users (with or without Copilot license) will see the new DAB.",
+      "source": "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0",
+      "quote": "Add or remove licenses for the user to enable or disable their use of Microsoft cloud offerings that the company has licenses to.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "Governance controls",
-      "type": "record",
-      "claim": "The notice names no setting specific to this entry point.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The entry-point update is included in the existing Copilot entitlement rather than requiring a new licence for this change.",
       "status": "supported",
       "source": "Message Center post MC1441784",
-      "quote": "No existing Copilot licensing requirements or admin settings are changing as part of this update. No action is required.",
+      "quote": "The feature will be available by default for eligible users with the required Microsoft 365 Copilot license. No existing Copilot licensing requirements or admin settings are changing as part of this update.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "Open questions",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Neither the roadmap item nor the supplied notice names a meter for this entry-point change or suggests a future entry-point-specific charge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: read the full roadmap description and MC1441784 for an entry-point meter, price or planned charge. Neither names one; the notice says no existing Copilot licensing requirements are changing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not published a price or credit rate specific to this entry point.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot\" \"entry point\" \"classic Outlook\" \"price\" \"credits\". Read the roadmap, MC1441784 and Copilot requirements; searched the cited release notes and search results for this change. No entry-point-specific price or credit rate found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The supplied notice names no setting specifically for the new entry point.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: read MC1441784 in full for an entry-point setting; searched \"classic Outlook\" \"Copilot\" \"entry point\" disable policy. The notice names none. General Copilot admin settings and navigation-bar pinning documentation do not identify this ribbon-adjacent control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls",
       "type": "record",
-      "claim": "The notice does not say what enterprise-licence users without Copilot licences see after selecting the new entry point.",
+      "claim": "The notice does not describe licence assignment as a way to hide the entry point from enterprise-licence users without Copilot licences.",
       "status": "supported",
       "source": "Message Center post MC1441784",
       "quote": "All users with Copilot license and enterprise license users (with or without Copilot license) will see the new DAB.",
@@ -669,30 +696,63 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Risk assessment: Change & support",
-      "type": "licensing",
-      "claim": "Users without a Copilot licence may see the entry point without being entitled to every licensed Copilot capability.",
+      "n": 62,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "The notice does not explain what enterprise-licence users without a Copilot licence see when they select the new entry point.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Microsoft Copilot license | Required for licensed Microsoft Copilot capabilities | Not required for eligible users",
+      "source": null,
+      "quote": "Searched: read MC1441784 in full for the selection experience of enterprise-licence users without a Copilot licence. It says those users will see the entry point but gives no description of what selecting it shows them.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[0].governs; Governance controls",
-      "type": "applicability",
-      "claim": "The documented licence-assignment control decides which users hold the Copilot licence mentioned in the notice.",
+      "n": 63,
+      "where": "Governance guidance: After rollout; Open questions",
+      "type": "record",
+      "claim": "Microsoft has already updated the notice's timeline.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "You can assign or unassign licenses for users in the Microsoft 365 admin center on either the Active users page, or on the Licenses page.",
+      "source": "Message Center post MC1441784",
+      "quote": "Updated October 26, 2026: We have updated the timeline. Thank you for your patience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Why it matters",
+      "type": "date",
+      "claim": "Worldwide rollout completes in late November 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1441784",
+      "quote": "Worldwide: Beginning mid-November 2026 (previously late October) and expected to complete by late November 2026 (previously mid-November)",
+      "severity": "minor",
+      "fix": "Replace 'brief the help desk before the Worldwide rollout completes in late November 2026' with 'brief the help desk; the notice expected Worldwide rollout to finish by late November 2026'."
+    },
+    {
+      "n": 65,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record specifies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-11-17T18:36:41.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-11-17T18:36:41\"",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-20T19:43:55.721Z",
+    "at": "2026-12-20T22:44:06.073Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -777,6 +837,12 @@
     {
       "date": "2026-12-04",
       "status": "verified",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-20",
+      "status": "held",
       "version": 1,
       "model": "gpt-6.1-sol"
     }

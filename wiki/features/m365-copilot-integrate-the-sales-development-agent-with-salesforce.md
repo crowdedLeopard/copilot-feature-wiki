@@ -119,15 +119,17 @@ changes:
     note: "Corrected after the independent check: the Sales Development agent's Copilot Credit billing is now dated December 7, 2026, when Microsoft lists its Frontier public preview availability and consumption billing begins."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-20"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 93
-  confirmed: 93
+  claims: 95
+  confirmed: 95
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -234,10 +236,9 @@ cost: Variable. Microsoft publishes Copilot Credit billing for Sales Development
 impact: Low. Only the sales managers who create agent instances and the Salesforce users who authorise the connection work with it directly; admins notice it through activation and blocking.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Where / behaviour: The overview describes chat as a 1:1 Teams chat between the agent's creator and the agent. | Found: Teams chat | Supports only 1:1 chats between the agent's creator and the agent. Other people can't chat with the agent. | Fix: Replace the Scope chat sentence with: 'The overview describes creator-only 1:1 Teams chat, but Microsoft also documents manager and supervisor collaboration in Teams group chats.' Add https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/multi-users to sources; it says managers can give supervisors access and collaborate in group chats. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
-- [supported, minor] Open questions: after preview / absence: The final feature-specific post-preview licensing requirements remain unspecified. | Found: Searched: "Sales Development agent" "general availability" "license". Read activation, Resources for Agents and Frontier. Resources terms apply to preview and allow additional GA requirements; Frontier publishes general Agent 365 ownership licensing, not final integration-specific terms. | Fix: Replace the first Open questions bullet with: 'Will additional licensing requirements apply at general availability? Watch the Learn activation page and Message center.' The general entitlement is already described at https://learn.microsoft.com/microsoft-agent-365/frontier: all agents managed or owned by a licensed user are covered under that user's Agent 365 or Microsoft 365 E7 licence.
-- [supported, minor] rationale: impact / behaviour: Only instance-creating sales managers and Salesforce connection authorisers work with the integration directly. | Found: Supports only 1:1 chats between the agent's creator and the agent. Other people can't chat with the agent. | Fix: Remove 'Only' and replace the impact rationale with: 'Low. The integration is aimed at an opted-in sales group; administrators govern activation and blocking.' The cited overview's creator-only premise conflicts with https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/multi-users, which says supervisors can chat with the agent and use most of its capabilities. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
+- [supported, minor] Scope: Where / behaviour: The agent's Teams chat supports a 1:1 conversation between its creator and the agent. | Found: Teams chat | Supports only 1:1 chats between the agent's creator and the agent. Other people can't chat with the agent. | Fix: Replace the Scope chat sentence with: 'The overview describes creator-only 1:1 Teams chat, but Microsoft also documents manager and supervisor collaboration in Teams group chats.' Cite https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/multi-users, which says managers can give supervisors access and collaborate in group chats. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
+- [supported, minor] rationale: impact / behaviour: Only instance-creating sales managers and Salesforce connection authorisers work with the integration directly. | Found: Teams chat | Supports only 1:1 chats between the agent's creator and the agent. Other people can't chat with the agent. | Fix: Replace the impact rationale with: 'Low. The integration is aimed at an opted-in sales group; administrators govern activation and blocking.' The cited overview's creator-only statement conflicts with https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/multi-users, which says supervisors can chat with the agent and use most of its capabilities. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
 -->

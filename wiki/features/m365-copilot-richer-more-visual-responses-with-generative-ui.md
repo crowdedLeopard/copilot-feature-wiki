@@ -71,15 +71,17 @@ changes:
     note: "New briefing: generative UI for Copilot responses, targeted for December CY2026; no admin setting or feature-specific licensing documented yet."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 41 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 49 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 39
+  claims: 49
+  confirmed: 47
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -176,12 +178,12 @@ cost: Low. The only known cost is admin and training time; Microsoft has not pub
 impact: Medium. Copilot users on desktop and web would see responses laid out differently; Microsoft has not said which users or licence tiers get it, or whether it is on by default.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: first paragraph / behaviour: Existing Copilot responses are mostly text. | Found: Searched: 'Microsoft 365 Copilot responses mostly text screen most users daily usage generative UI'; read release notes, including April 21 and July 29, 2026. They document existing answer cards and inline images, not the claimed mostly-text baseline or replacement. | Fix: Replace the first sentence with 'Microsoft plans richer, more visual and interactive Copilot responses with generative UI, according to the roadmap item.'
-- [unsupported, major] Why it matters: first paragraph / behaviour: Most Copilot users look at the response screen every day. | Found: Searched: 'Microsoft 365 Copilot responses mostly text screen most users daily usage generative UI'; read returned release-note and usage-report excerpts. No passage established that most Copilot users view this screen daily. | Fix: Replace 'This is a change to the screen most Copilot users look at every day' with 'This is a change to how Copilot responses are presented'.
+- [unsupported, major] What's changing: first paragraph / behaviour: Existing Copilot responses are mostly text. | Found: Searched: Microsoft 365 Copilot responses mostly text most users every day; opened Copilot release notes and searched for visual responses, inline images and answer cards. Existing cards and images are documented, but no mostly-text baseline is stated. | Fix: Replace the first sentence with 'Microsoft plans richer, more visual and interactive Copilot responses with generative UI, according to the roadmap item.'
+- [unsupported, major] Why it matters: first paragraph / behaviour: Most Copilot users look at the response screen every day. | Found: Searched: Microsoft 365 Copilot responses mostly text most users every day. Read readiness, usage and overview excerpts, and opened Copilot release notes. They describe usage metrics, not evidence that most users view this screen daily. | Fix: Replace 'This is a change to the screen most Copilot users look at every day' with 'This is a change to how Copilot responses are presented'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance guidance: Before rollout / admin-path: The Microsoft 365 admin center path Billing > Licenses > product > Assign licenses assigns licences for a product. | Found: In the admin center, go to the Billing > Licenses page. Select a product. On the product details page, select Assign licenses. | Fix: Keep controls[1].ui unchanged. In the Before rollout licence-inventory bullet, expand 'Microsoft 365 admin center > Billing > Licenses' to 'Microsoft 365 admin center > Billing > Licenses > product', where the product's assignments are listed. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
-- [supported, minor] Governance controls: closing paragraph; controls[1].note / applicability: Licence assignment governs licensed Microsoft Copilot access, and removing the licence removes that licensed access rather than configuring generative UI separately. | Found: Copilot is only available to users with a license assigned. If you remove the license from a user, the user loses access to Copilot. | Fix: Add https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig#license-assignment to sources for the statement about removing licensed Copilot access. | Source: https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig#license-assignment
+- [supported, minor] Governance guidance: Before rollout, licence-inventory bullet / admin-path: Billing > Licenses in the Microsoft 365 admin center is where administrators check product licence assignments. | Found: In the admin center, go to the Billing > Licenses page. Select a product. If a license is assigned directly to a user, the user appears individually in the list of assignments for that product. | Fix: In the Before rollout licence-inventory bullet, replace 'Microsoft 365 admin center > Billing > Licenses' with 'Microsoft 365 admin center > Billing > Licenses > product'. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
+- [supported, minor] Governance controls: closing paragraph / licensing: Removing a user's Copilot licence removes their licensed Copilot access. | Found: Copilot is only available to users with a license assigned. If you remove the license from a user, the user loses access to Copilot. | Fix: Add https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig#license-assignment to sources for the statement about removing licensed Copilot access. | Source: https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig
 -->

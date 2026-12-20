@@ -98,15 +98,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-05"
+  status: "verified-with-gaps"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 82
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -199,4 +201,10 @@ Sensitivity labels, DLP and retention policies for all SharePoint sites apply to
 risk: Medium. Chat answers can become saved, shareable .page files when Copilot Chat detects a relevant scenario; sensitivity labels, DLP and retention cover Copilot Pages, but Information Barriers do not and no switch for the automatic behaviour alone is documented.
 cost: Low. Copilot Pages need a OneDrive licence and an active OneDrive site, and new Pages count against the user's OneDrive storage limit; the cost the sources show is storage and admin time.
 impact: High. It changes Copilot Chat behaviour on the web: users may see a Page open beside the chat when Copilot Chat detects a relevant scenario.
+-->
+
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance controls / behaviour: When creation is disabled, users can still view and edit existing items if they have permission. | Found: Users can still view and edit existing items if they have permission. ... Loop application: For viewing and editing Pages | Fix: Replace the access clause with: 'Users can still view and edit existing Pages in the Loop application if they have permission; the Graph resource documentation separately says that disabling this policy removes Copilot Chat live access to view or edit shared Loop files.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type alongside the admin policies page. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
 -->

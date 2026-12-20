@@ -81,7 +81,7 @@ controls:
     note: "Up to 100 users and 15 Microsoft 365 groups. Documented as applying to all Search and Copilot experiences. AI administrator required."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-20"
 roadmapModified: "2026-06-09T20:46:16"
 changes:
   - date: "2026-12-04"
@@ -90,26 +90,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 65 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-20"
+    note: "Corrected the Copilot Visibility note: the toggle is documented for partner connectors, and its availability on the AEM Assets connector is not stated; removed an unneeded release-notes clause."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-20"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 64
-  unconfirmed: 1
+  claims: 69
+  confirmed: 69
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "f8377f75559f24061ba421848c149ec6"
+  attempts: 0
+  hash: "70fdbbc2688b92e122ae80bb714460c8"
 ---
 
 ## What's changing
 
 Copilot in PowerPoint on the web can use images held in an organisation's Adobe Experience Manager (AEM) Assets library when it creates presentations. The roadmap item states that once the asset library is connected to Microsoft 365 and Copilot, "Copilot will create presentations using your organization's images".
 
-The Microsoft 365 Copilot release notes (August 11, 2026, Web) say Copilot in PowerPoint "now accesses enterprise image assets hosted on Adobe Experience Manager when creating presentations in Edit mode", that previously Copilot used only publicly available or user-uploaded images, and that the integration requires connecting the AEM library to Microsoft 365. Microsoft's way of connecting AEM Assets is the [Adobe Experience Manager Assets Copilot connector](https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment), which indexes published assets from AEM Assets (Cloud) so Copilot and Microsoft Search can surface them. Microsoft Learn does not describe how PowerPoint picks or inserts the images beyond this.
+The Microsoft 365 Copilot release notes (August 11, 2026, Web) say Copilot in PowerPoint "now accesses enterprise image assets hosted on Adobe Experience Manager when creating presentations in Edit mode", and that the integration requires connecting the AEM library to Microsoft 365. Microsoft's way of connecting AEM Assets is the [Adobe Experience Manager Assets Copilot connector](https://learn.microsoft.com/microsoft-365/copilot/connectors/adobe-experience-manager-assets-deployment), which indexes published assets from AEM Assets (Cloud) so Copilot and Microsoft Search can surface them. Microsoft Learn does not describe how PowerPoint picks or inserts the images beyond this.
 
 The roadmap item is **Launched** for General Availability, with a target of April CY2026, on the Web platform in the Worldwide (Standard Multi-Tenant) cloud. Microsoft lists the same feature for PowerPoint for Mac (roadmap 516037) and PowerPoint for desktop (roadmap 516039); this page covers the web item only.
 
@@ -185,12 +189,12 @@ Nothing reaches users until an AI administrator deploys the connector. In a tena
 </tbody>
 </table>
 
-The controls are on the connection in the Microsoft 365 admin center, which feeds Microsoft Search and Copilot generally. The AI administrator role is required to deploy connectors and to use staged rollout. Excluded content paths take priority over included paths. Staged rollout settings apply to all Search and Copilot experiences. The connection pane also has a [Copilot Visibility](https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector#manage-visibility-of-partner-data-sources-in-copilot) toggle, documented for partner data sources as excluding a connector from Copilot Search and Copilot Chat; its effect on Copilot in PowerPoint is not stated. The Microsoft Graph externalConnection resource (v1.0) lists no property for ingestion filters or staged rollout at the time of writing (December 2026).
+The controls are on the connection in the Microsoft 365 admin center, which feeds Microsoft Search and Copilot generally. The AI administrator role is required to deploy connectors and to use staged rollout. Excluded content paths take priority over included paths. Staged rollout settings apply to all Search and Copilot experiences. Microsoft documents a [Copilot Visibility](https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector#manage-visibility-of-partner-data-sources-in-copilot) toggle for partner connectors that excludes them from Copilot Search and Copilot Chat; its availability on the AEM Assets connector and effect on PowerPoint are not stated. The Microsoft Graph externalConnection resource (v1.0) lists no property for ingestion filters or staged rollout at the time of writing (December 2026).
 
 ## Open questions
 
 - Which licence must a PowerPoint on the web user hold to receive AEM images: Microsoft 365 Copilot only, or also Copilot Chat users of Edit with Copilot? Watch the release notes and the Copilot in PowerPoint documentation.
-- Does the Copilot Visibility toggle on the AEM Assets connection also remove its images from Copilot in PowerPoint?
+- Is Copilot Visibility available for the AEM Assets connector, and does it affect images in PowerPoint?
 - Does Copilot in PowerPoint use only images indexed by the connector, or fetch them from AEM when inserting, and what happens when an asset is unpublished?
 - Will there be a PowerPoint-side setting to turn AEM images off while keeping the connector for Microsoft Search?
 
@@ -198,12 +202,4 @@ The controls are on the connection in the Microsoft 365 admin center, which feed
 risk: Medium. The Adobe Experience Manager Assets connector does not crawl Adobe permissions, so every published asset it indexes is visible to all Microsoft 365 users; path and metadata filters and staged rollout are the controls.
 cost: Low. Microsoft's connectors licensing table includes Copilot grounding on synced connectors with the Microsoft 365 Copilot add-on or Microsoft 365 E7, with no extra charges; the cost is admin and Adobe-side set-up time.
 impact: Medium. Presentation authors using Copilot in PowerPoint on the web, in organisations that keep brand images in Adobe Experience Manager Assets, notice it; other tenants see no change.
--->
-
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance controls: 'The connection pane also has'; Open questions: AEM Assets connection / applicability: The AEM Assets connection's pane has a Copilot Visibility toggle. | Found: Searched: "Adobe Experience Manager" "Copilot Visibility"; "Copilot Visibility" "Microsoft" "prebuilt" connectors. Read manage-connector and AEM overview/deployment; the toggle guidance names partner connectors, not the AEM Assets connector. | Fix: Replace the Copilot Visibility sentence with 'Microsoft documents a Copilot Visibility toggle for partner connectors that excludes them from Copilot Search and Copilot Chat; its availability on the AEM Assets connector and effect on PowerPoint are not stated.' Replace the second open question with 'Is Copilot Visibility available for the AEM Assets connector, and does it affect images in PowerPoint?' Keep the existing manage-connector citation.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: The August release notes say that previously Copilot used only publicly available or user-uploaded images. | Found: Previously, Copilot used only publicly available or user-uploaded images. | Fix: Remove the clause 'that previously Copilot used only publicly available or user-uploaded images'. The same cited page's June 16, 2026 entry says 'Previously, Copilot could only pull images from a single Organizational Asset Library. It can now access enterprise assets stored across multiple SharePoint OALs'. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
 -->

@@ -101,15 +101,17 @@ changes:
     note: "Corrected: the connection-creation path now ends at Create; removed the After rollout step to watch connection states, which had no control row; status updated to Launched to match the roadmap record."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 86
+  claims: 91
+  confirmed: 91
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -203,8 +205,8 @@ cost: Low. Microsoft's prerequisites page says indexing synced connector data co
 impact: Medium. Only tenants that create a Trello connection see a change; there, Trello users find cards in Copilot and Microsoft Search, and the AI administrator owns the connection.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing / behaviour: Microsoft builds the Trello connector. | Found: | Trello | Microsoft | Allows organizations to enhance their project management by connecting with Trello's visual project management tools. | [Trello connector](trello-overview) | | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft to sources with title 'Microsoft-built connectors gallery' and kind 'learn'; it explicitly identifies Microsoft as the publisher of the Trello connector linked to trello-overview. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft
+- [supported, minor] summary; What's changing; Governance controls / behaviour: Microsoft builds the Trello connector. | Found: | Trello | Microsoft | Allows organizations to enhance their project management by connecting with Trello's visual project management tools. | [Trello connector](trello-overview) | | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft to sources with title 'Microsoft-built connectors gallery' and kind 'learn'; its Trello row identifies Microsoft as the publisher and links to trello-overview. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft
 -->

@@ -2,42 +2,36 @@
   "slug": "m365-copilot-query-coda-docs-and-wikis-with-copilot-connectors",
   "roadmapId": 515165,
   "title": "Microsoft 365 Copilot connectors: index Coda Enterprise (now Superhuman Docs Enterprise) documents for Copilot and Search",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-20",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-20",
-    "reasons": [
-      "1 blocking finding (claim 70)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 81,
-    "confirmed": 79,
+    "claims": 78,
+    "confirmed": 78,
     "unconfirmed": 0,
-    "contradicted": 2,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 3
+    "minor": 1
   },
-  "summary": "Hold: the connection-existence control incorrectly reports that no automation is documented, although Microsoft Graph documents deleting an external connection. The deployment instructions, licensing and roadmap facts are supported; minor corrections concern a missing citation, the creation path and checklist controls absent from the table.",
+  "summary": "The deployment paths, licensing, defaults and roadmap details are supported by Microsoft documentation. Microsoft still uses different connector names across its pages: the deployment guide says Superhuman Docs Enterprise, while the connectors gallery still lists Coda Enterprise.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing",
-      "type": "behaviour",
-      "claim": "The connector makes Coda documents and pages available to Microsoft 365 Copilot and Microsoft Search.",
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft 365 Copilot can query Coda collaborative documents and wikis through Copilot connectors.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-overview",
-      "quote": "After you configure the connector, users can search and retrieve Superhuman Docs content directly from Microsoft 365 Copilot and Microsoft Search.",
+      "source": "roadmap record",
+      "quote": "Customers can now connect Microsoft 365 Copilot to Coda with Copilot connectors to query collaborative documents and wikis.",
       "severity": null,
       "fix": null
     },
@@ -45,18 +39,18 @@
       "n": 2,
       "where": "summary; What's changing",
       "type": "behaviour",
-      "claim": "This is a Microsoft-built connector.",
+      "claim": "The Coda Enterprise connector is built by Microsoft.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft",
-      "quote": "| Coda Enterprise | Microsoft | Enables integration with Coda enterprise for improved workflow management and team collaboration. | [Coda Enterprise connector](coda-enterprise-overview) |",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft to sources with the title 'Microsoft-built connectors gallery'."
+      "quote": "| Coda Enterprise | Microsoft | Enables integration with Coda enterprise for improved workflow management and team collaboration. |",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing",
+      "where": "summary; What's changing",
       "type": "behaviour",
-      "claim": "The synced connector copies source content into the Microsoft 365 index on a recurring schedule rather than querying the source live.",
+      "claim": "This is a synced connector that indexes a copy of source content on a schedule rather than querying it live.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Synced connectors index content from an external data source into the Microsoft 365 substrate on a recurring schedule.",
@@ -67,12 +61,12 @@
       "n": 4,
       "where": "title; What's changing",
       "type": "behaviour",
-      "claim": "Microsoft Learn now names the connector Superhuman Docs Enterprise.",
+      "claim": "Microsoft Learn now documents the Coda Enterprise connector as Superhuman Docs Enterprise.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-overview",
-      "quote": "# Superhuman Docs Enterprise connector overview",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
+      "quote": "Deploy the Superhuman Docs Enterprise connector",
+      "severity": "minor",
+      "fix": "Add after the naming comparison: 'The Microsoft-built connectors gallery still lists this connector as Coda Enterprise.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft, whose Coda Enterprise row links to the same connector overview."
     },
     {
       "n": 5,
@@ -89,40 +83,29 @@
       "n": 6,
       "where": "What's changing",
       "type": "date",
-      "claim": "The March 24, 2026 Microsoft 365 Copilot release notes call this the Coda Enterprise Copilot connector.",
+      "claim": "The March 24, 2026 release notes call the feature the Coda Enterprise Copilot connector.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "What changed: Microsoft 365 Copilot now supports a Coda Enterprise Copilot connector that can index Coda documents and pages for use in Microsoft 365 Copilot and Microsoft Search.",
+      "source": "https://learn.microsoft.com/copilot/improve/release-notes#march-24,-2026",
+      "quote": "March 24, 2026\nWhat changed: Microsoft 365 Copilot now supports a Coda Enterprise Copilot connector that can index Coda documents and pages for use in Microsoft 365 Copilot and Microsoft Search.",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
       "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The Coda connector release-note entry describes roadmap item 515165, whose Learn connector pages now use the Superhuman Docs name.",
+      "type": "record",
+      "claim": "The release-notes entry describes roadmap item 515165.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Query Coda docs and wikis with Copilot connectors ... Roadmap ID: 515165 ... Microsoft 365 Copilot now supports a Coda Enterprise Copilot connector",
+      "source": "https://learn.microsoft.com/copilot/improve/release-notes#march-24,-2026",
+      "quote": "Query Coda docs and wikis with Copilot connectors [Web]\nConnect Microsoft 365 Copilot to Coda with Copilot connectors so you can query collaborative documents and wikis from Copilot.\nRoadmap ID: 515165",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "controls[0].ui; What's changing; Governance controls table",
-      "type": "admin-path",
-      "claim": "The connection-creation route is Microsoft 365 admin center > Copilot > Connectors > Gallery > Superhuman Docs Enterprise.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
-      "quote": "choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Superhuman Docs Enterprise. ... Choose Create to deploy the connection.",
-      "severity": "minor",
-      "fix": "Set controls[0].ui.path and its rendered table path to 'Copilot > Connectors > Gallery > Superhuman Docs Enterprise > Create'. The current path stops on the correct setup page before the creation control."
-    },
-    {
-      "n": 9,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: risk and impact",
+      "where": "front matter: defaultState; summary; Why it matters; rationales",
       "type": "default",
-      "claim": "The default is admin-opt-in: indexing does not begin until an administrator creates the connection.",
+      "claim": "The connector is admin-opt-in: indexing starts only after an administrator creates the connection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
       "quote": "Choose Create to deploy the connection. The Superhuman Docs Enterprise connector starts indexing content immediately.",
@@ -130,13 +113,24 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 9,
       "where": "What's changing; Scope; controls[0].note",
       "type": "role",
-      "claim": "A Coda organisation administrator account is required to obtain the API token.",
+      "claim": "Deployment requires the AI administrator role in the Microsoft 365 tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
-      "quote": "You must have a Superhuman Docs organization administrator account to obtain the API token for indexing content.",
+      "quote": "You must be a AI administrator for your organization's Microsoft 365 tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Risk assessment; Scope; controls[0].note",
+      "type": "role",
+      "claim": "The API token must be obtained from a Coda organisation administrator account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
+      "quote": "Superhuman Docs Enterprise supports API token authentication. Use a token generated by a Superhuman Docs Org Admin.",
       "severity": null,
       "fix": null
     },
@@ -144,10 +138,10 @@
       "n": 11,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Deployment requires the Enterprise organisation ID and API token authentication.",
+      "claim": "Deployment requires entering the Coda Enterprise organisation ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
-      "quote": "Enter the Superhuman Docs Enterprise organization ID. ... Superhuman Docs Enterprise supports API token authentication.",
+      "quote": "Enter the Superhuman Docs Enterprise organization ID.",
       "severity": null,
       "fix": null
     },
@@ -155,7 +149,7 @@
       "n": 12,
       "where": "What's changing; controls[0].note",
       "type": "behaviour",
-      "claim": "Choosing Create deploys the connection and starts indexing immediately.",
+      "claim": "Choosing Create starts indexing immediately.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
       "quote": "Choose Create to deploy the connection. The Superhuman Docs Enterprise connector starts indexing content immediately.",
@@ -188,7 +182,7 @@
       "n": 15,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Indexed container information includes folder or workspace names and URLs.",
+      "claim": "The connector indexes folder or workspace names and URLs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-overview",
       "quote": "Container information, such as folder or workspace names and URLs.",
@@ -197,7 +191,7 @@
     },
     {
       "n": 16,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "where": "What's changing; Risk assessment",
       "type": "default",
       "claim": "The default content filter indexes only content modified in the last year.",
       "status": "supported",
@@ -230,9 +224,9 @@
     },
     {
       "n": 19,
-      "where": "controls[1].note; What's changing; Risk assessment; Scope",
+      "where": "What's changing; Risk assessment; controls[1].note; Governance guidance",
       "type": "default",
-      "claim": "Only people with access to this data source is the default and displays indexed content only to users with source access.",
+      "claim": "The default Access permissions choice is Only people with access to this data source.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
       "quote": "Only people with access to this data source (default): Indexed data appears only for users who have access to it.",
@@ -241,53 +235,64 @@
     },
     {
       "n": 20,
-      "where": "What's changing",
+      "where": "What's changing; controls[1].note",
       "type": "default",
-      "claim": "Data-source identities are mapped using Microsoft Entra IDs by default.",
+      "claim": "Identity mapping uses Microsoft Entra ID by default and is configurable in custom setup.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
-      "quote": "| Map identities | Data source identities mapped using Microsoft Entra IDs |",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-overview",
+      "quote": "Identity mapping uses Microsoft Entra ID by default. If email identifiers differ, admins can configure custom mapping rules.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "What's changing",
+      "where": "What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "The connector is a knowledge source for declarative agents built with Copilot Studio.",
+      "claim": "Identity mapping matches source email IDs to Microsoft Entra user principal names or email addresses.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-overview",
-      "quote": "Developers can use this connector as a knowledge source in declarative agents they build with Copilot Studio",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
+      "quote": "Identity mapping is based on matching a Superhuman Docs user's email ID to the user principal name (UPN) or email in Microsoft Entra ID. You can also define a custom mapping formula.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
       "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The connector is a knowledge source for declarative agents built with Agent Builder.",
+      "type": "applicability",
+      "claim": "The connector can supply knowledge to declarative agents built with Copilot Studio.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-overview",
-      "quote": "Developers can use this connector as a knowledge source in declarative agents they build with ... Agent Builder in Microsoft 365 Copilot",
+      "quote": "Developers can use this connector as a knowledge source in declarative agents they build with Copilot Studio, Agent Builder in Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
       "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The connector is a knowledge source for declarative agents built with Microsoft 365 Agents Toolkit.",
+      "type": "applicability",
+      "claim": "The connector can supply knowledge to declarative agents built with Agent Builder.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-overview",
-      "quote": "Developers can use this connector as a knowledge source in declarative agents they build with ... the Microsoft 365 Agents Toolkit.",
+      "quote": "Developers can use this connector as a knowledge source in declarative agents they build with Copilot Studio, Agent Builder in Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "What's changing; Cost and licensing; Scope",
+      "where": "What's changing",
+      "type": "applicability",
+      "claim": "The connector can supply knowledge to declarative agents built with the Microsoft 365 Agents Toolkit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-overview",
+      "quote": "Developers can use this connector as a knowledge source in declarative agents they build with Copilot Studio, Agent Builder in Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Cost and licensing; Scope; Governance guidance; rationale: cost",
       "type": "licensing",
-      "claim": "The source must use the Enterprise edition.",
+      "claim": "The connector requires the Coda Enterprise edition.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-overview",
       "quote": "Only the Superhuman Docs Enterprise edition is supported.",
@@ -295,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 26,
       "where": "Cost and licensing; Scope",
       "type": "availability",
-      "claim": "Free, Pro and Team source editions are not supported.",
+      "claim": "Coda Free, Pro and Team editions are not supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-overview",
       "quote": "Free, Pro, and Team editions aren't supported due to API restrictions.",
@@ -306,7 +311,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 27,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Documents larger than 125 MB cannot be exported through the source API.",
@@ -317,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 28,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -328,7 +333,7 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 29,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -339,7 +344,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 30,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is January CY2026.",
@@ -350,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 31,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -361,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 32,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists Web.",
+      "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -372,31 +377,53 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Why it matters; Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Incorrect access settings or identity mapping can make users see content they should not see or hide content they should see.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-troubleshooting",
-      "quote": "Users might see content they should or shouldn't have access to. ... Review Access permissions settings. Confirm identity mapping alignment between Superhuman Docs email IDs and Microsoft Entra UPNs.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 33,
-      "where": "Why it matters; Risk assessment: Security & identity; Open questions",
-      "type": "default",
-      "claim": "The documented default token-creation access is Read and write.",
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Copilot can summarise indexed Coda content.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
-      "quote": "The following table lists the default values for token creation. ... | Type of access | Read and write |",
+      "source": "https://learn.microsoft.com/copilot/improve/release-notes#march-24,-2026",
+      "quote": "Ask Copilot to summarize content in a Coda workspace.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Risk assessment: Data exposure; rationale: risk",
+      "where": "Why it matters",
       "type": "behaviour",
+      "claim": "Copilot responses can cite items from the connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
+      "quote": "The display name identifies references in Copilot responses to help users recognize the associated file or item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Misaligned source email IDs and Entra identities can cause users to see content they should not see or miss content they should see.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-troubleshooting",
+      "quote": "Users might see content they should or shouldn't have access to. | Review Access permissions settings. Confirm identity mapping alignment between Superhuman Docs email IDs and Microsoft Entra UPNs. Provide a custom mapping formula if needed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters; Risk assessment; Open questions",
+      "type": "default",
+      "claim": "Microsoft's documented token-creation defaults include Type of access: Read and write.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
+      "quote": "| Type of access | Read and write |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment; controls[1]; rationale: risk",
+      "type": "applicability",
       "claim": "The Everyone access option makes indexed data appear in search results for all users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
@@ -405,32 +432,21 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risk assessment: Security & identity; controls[1].note; Governance guidance",
-      "type": "behaviour",
-      "claim": "Identity mapping matches source email IDs to Entra UPNs or email and allows a custom mapping formula.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
-      "quote": "Identity mapping is based on matching a Superhuman Docs user's email ID to the user principal name (UPN) or email in Microsoft Entra ID. You can also define a custom mapping formula.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
+      "n": 38,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "All time removes the last-year time restriction on the documents indexed.",
+      "claim": "All time removes the last-year restriction on the documents considered for indexing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
-      "quote": "Only content modified within the defined time range is indexed. ... choosing All time can affect platform performance.",
+      "quote": "The default time range is the last one year. Only content modified within the defined time range is indexed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment: Data exposure; Governance guidance",
+      "n": 39,
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Microsoft warns that choosing All time for a large source environment can affect platform performance.",
+      "claim": "Microsoft warns that All time can affect platform performance for large source environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
       "quote": "If your Superhuman Docs environment contains a large amount of content, choosing All time can affect platform performance.",
@@ -438,32 +454,32 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Security & identity; Open questions",
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Microsoft does not state that the connector writes to the source or accepts a read-only token.",
+      "claim": "Microsoft does not document the connector writing to Coda.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Coda Superhuman Docs Enterprise connector Copilot pricing billing rate read only token actions write; opened overview, deployment and troubleshooting. They specify token defaults but no source-writing action or read-only-token support.",
+      "quote": "Searched: 'Coda Superhuman Docs Enterprise connector actions write read-only API token pricing rate Copilot Studio'; opened connector overview, deployment and troubleshooting. They describe indexing and token scopes, not writes to Coda.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 41,
       "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "Microsoft documents retrieval and indexing, not actions the connector takes in Coda.",
+      "claim": "Microsoft documents no actions this connector takes in Coda beyond retrieval and indexing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Coda Superhuman Docs Enterprise connector Copilot pricing billing rate read only token actions write; opened connector overview, deployment and troubleshooting. No source-side actions are documented.",
+      "quote": "Searched: 'Coda Superhuman Docs Enterprise connector actions write read-only API token pricing rate Copilot Studio'; opened overview, deployment and troubleshooting. No Coda-side action capability was documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 42,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Source API request limits can affect large-scale indexing.",
+      "claim": "Source API request limits can affect large indexing runs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-overview",
       "quote": "Superhuman Docs API request limits might affect large-scale indexing unless you configure filters or multiple connections.",
@@ -471,18 +487,29 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 43,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Microsoft recommends content filters or multiple connections to mitigate high API usage or rate limiting.",
+      "claim": "Microsoft suggests content filters to address high API usage or rate limiting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-troubleshooting",
-      "quote": "Apply a content filter to limit the time range of indexed items. Consider setting up multiple connections to distribute the load.",
+      "quote": "Apply a content filter to limit the time range of indexed items.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 44,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Microsoft suggests multiple connections to distribute indexing load.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-troubleshooting",
+      "quote": "Consider setting up multiple connections to distribute the load.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "A permanent crawl failure marks the connection Failed.",
@@ -493,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Risk assessment: Change & support; Governance guidance",
-      "type": "behaviour",
-      "claim": "Permanent crawl failures generate notifications in the service health dashboard's Issues section.",
+      "n": 46,
+      "where": "Risk assessment: Change & support",
+      "type": "admin-path",
+      "claim": "Permanent crawl failure notifications appear in the service health dashboard under Issues.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "notifications are sent to the service health dashboard under the Issues section for your organization to act on.",
@@ -504,46 +531,13 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The connector's licensing model is included with the named Microsoft 365 Copilot entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Connector grounding in Copilot incurs no extra charges for organisations with Microsoft 365 Copilot licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 with the Copilot add-on and Microsoft 365 E7 support synced connector grounding and agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "| Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅ |\n| Microsoft 365 E7 | ✅ | ✅ | ✅ |",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 47,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Any Microsoft 365 plan supports synced connector Microsoft Search results but not Copilot grounding and agents on that entitlement alone.",
+      "claim": "Connector grounding is included with Microsoft 365 Copilot licences without extra charges.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "| Microsoft 365 (any plan) | ✅ | ❌ | ❌ |",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
       "severity": null,
       "fix": null
     },
@@ -551,10 +545,10 @@
       "n": 48,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 with a Copilot Studio licence supports agents but not Copilot grounding for synced connector content.",
+      "claim": "Microsoft 365 with the Microsoft 365 Copilot add-on supports synced connector Copilot grounding and agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "| Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌ |",
+      "quote": "| Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅ |",
       "severity": null,
       "fix": null
     },
@@ -562,7 +556,40 @@
       "n": 49,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 Copilot pay-as-you-go supports agents but not Copilot grounding for synced connector content.",
+      "claim": "Microsoft 365 E7 supports synced connector Copilot grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 E7 | ✅ | ✅ | ✅ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 any plan alone covers synced connector Microsoft Search results, not Copilot grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 (any plan) | ✅ | ❌ | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 with a Copilot Studio licence supports agents but not synced connector Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot pay-as-you-go supports agents but not synced connector Copilot grounding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "| Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌ |",
@@ -570,7 +597,7 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 53,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Semantic search requires at least one Microsoft 365 Copilot licence in the tenant.",
@@ -581,7 +608,7 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 54,
       "where": "Cost and licensing; rationale: cost",
       "type": "cost",
       "claim": "Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences.",
@@ -592,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 55,
       "where": "Cost and licensing: Meters",
       "type": "cost",
-      "claim": "The prerequisites page points readers to Copilot Studio Billing rates and management for usage billing rates.",
+      "claim": "The prerequisites page points to Copilot Studio Billing rates and management for usage billing rates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "For information about usage billing rates, see Billing rates and management.",
@@ -603,65 +630,109 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 56,
       "where": "Cost and licensing: Meters",
       "type": "absence",
       "claim": "No billing rate specific to this connector is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Coda Superhuman Docs Enterprise connector Copilot pricing billing rate read only token actions write; opened connector overview, deployment, prerequisites and Billing rates and management. General agent rates exist; none names a Coda-specific rate.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The access-permissions route is Microsoft 365 admin center > Copilot > Connectors > Gallery > Superhuman Docs Enterprise > Custom setup > Access permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
-      "quote": "choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Superhuman Docs Enterprise. ... choose Custom setup. ... Access permissions",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The visibility route is Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Copilot Visibility.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Go to Copilot > Connectors > Your Connections. ... Select the connection that you want to modify. ... Under Copilot Visibility, select the toggle to turn the connector on or off",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[2].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Turning off Copilot Visibility excludes the connection from Copilot Search and Copilot Chat results and responses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
+      "quote": "Searched: 'Coda Superhuman Docs Enterprise connector actions write read-only API token pricing rate Copilot Studio'; opened prerequisites and Billing rates and management. Searched the full billing page for Coda and Superhuman; neither occurs.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "controls[2].note; Governance guidance; Governance controls",
-      "type": "behaviour",
-      "claim": "The connection can continue crawling while visibility is off.",
+      "where": "controls[0].ui; What's changing",
+      "type": "admin-path",
+      "claim": "Gallery deployment uses Microsoft 365 admin center > Copilot > Connectors > Gallery > Superhuman Docs Enterprise > Create.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "If the connection is off, it can still crawl the data source, but the data isn't used for search results.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
+      "quote": "choose Copilot > Connectors. Choose the Gallery tab. From the list of available connectors, choose Superhuman Docs Enterprise. Choose Create to deploy the connection.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "controls[2].note; Governance controls; Open questions",
-      "type": "applicability",
-      "claim": "Microsoft says the visibility setting does not affect declarative agents and their data.",
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not document an automation operation that deploys this gallery connector.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'site:learn.microsoft.com/graph Coda Superhuman Docs Enterprise gallery connector deployment create API'; opened deployment, connectors API overview, externalConnection beta resource and update/delete references. Custom-connection APIs do not document this gallery deployment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[1].ui; Why it matters; Governance guidance",
+      "type": "admin-path",
+      "claim": "Access permissions is configured at Microsoft 365 admin center > Copilot > Connectors > Gallery > Superhuman Docs Enterprise > Custom setup > Access permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
+      "quote": "To edit settings, on the connector page in the admin center, choose Custom setup.\nCustomize user settings\nAccess permissions\nChoose one of the following access permissions:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft does not document automation for this gallery connector's Access permissions setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'site:learn.microsoft.com Copilot connector Access permissions Everyone API PowerShell externalConnection'; read deployment, Manage access permissions, Graph API overview, externalConnection beta and update reference. No operation sets this gallery permission choice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[2].ui; Governance guidance; Governance controls",
+      "type": "admin-path",
+      "claim": "Copilot Visibility uses Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Copilot Visibility.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. Under Copilot Visibility, select the toggle to turn the connector on or off, and choose Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[2].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not document automation for this connection's Copilot Visibility toggle.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'site:learn.microsoft.com Copilot Visibility connector API Microsoft Graph PowerShell'; opened Manage connector connections, Graph API overview, externalConnection beta and update reference. No operation or property documents the Copilot Visibility toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Staged rollout is edited at Microsoft 365 admin center > Copilot > Connectors > Your Connections > connector > Staged Rollout > Edit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "go to Copilot > Connectors > Your Connections. Find the connector that you want to modify. In the Staged Rollout column, next to Staged, choose Edit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[3].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not document automation for this connector's staged rollout settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'site:learn.microsoft.com connector staged rollout API Microsoft Graph PowerShell'; read Staged rollout for connectors, Graph API overview, externalConnection beta and update reference. Results about Entra authentication rollout do not govern connector audiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[2].note; Governance controls",
+      "type": "default",
+      "claim": "Copilot Visibility is visible by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "The default behavior is visible by default, with changes syncing automatically with search, without affecting declarative agents and their data.",
@@ -669,7 +740,29 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 66,
+      "where": "controls[2].note; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off Copilot Visibility does not stop the connection crawling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If the connection is off, it can still crawl the data source, but the data isn't used for search results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[2].note; Governance controls; Open questions",
+      "type": "applicability",
+      "claim": "Copilot Visibility does not affect declarative agents and their data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "The default behavior is visible by default, with changes syncing automatically with search, without affecting declarative agents and their data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
       "where": "controls[2].note; Governance controls",
       "type": "behaviour",
       "claim": "Visibility changes can take up to 30 minutes to propagate.",
@@ -680,21 +773,10 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[3].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The staged-rollout edit route is Microsoft 365 admin center > Copilot > Connectors > Your Connections > connector > Staged Rollout > Edit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "go to Copilot > Connectors > Your Connections. ... Find the connector that you want to modify. ... In the Staged Rollout column, next to Staged, choose Edit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
+      "n": 69,
       "where": "controls[3].note; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "Staged rollout supports up to 100 users.",
+      "claim": "The staged rollout list supports up to 100 users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
       "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
@@ -702,10 +784,10 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 70,
       "where": "controls[3].note; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "Staged rollout supports up to 15 Microsoft 365 groups.",
+      "claim": "The staged rollout list supports up to 15 Microsoft 365 groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
       "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
@@ -713,10 +795,10 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls notes; summary; Scope; Governance controls",
+      "n": 71,
+      "where": "Scope; Governance controls",
       "type": "role",
-      "claim": "An AI administrator is required to deploy and manage connections, including the four listed controls.",
+      "claim": "Managing connector connections, including visibility, requires the AI administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization.",
@@ -724,7 +806,18 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 72,
+      "where": "controls[3].note; Governance controls",
+      "type": "role",
+      "claim": "Staged rollout requires the AI administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You must be an AI administrator to access this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
       "where": "Governance controls",
       "type": "applicability",
       "claim": "Staged rollout applies to Search and Copilot experiences.",
@@ -735,10 +828,10 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 74,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "After staging ends, connection results appear to all users in the organisation who have access.",
+      "claim": "Ending staged rollout makes results available to all users in the organisation who have access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
       "quote": "When you remove staged rollout, the connection results start appearing to all users in the organization who have access.",
@@ -746,134 +839,35 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Rollout to limited audience can be enabled when deploying a connector from the Gallery under Copilot > Connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "go to Copilot > Connectors. ... On the Gallery tab, choose the connector ... Select the toggle next to Rollout to limited audience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "Staging can be ended from the Staged Rollout column.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "In the Staged Rollout column, next to Staged, choose Edit. ... Choose End Staging, and when prompted, choose Remove.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "Connection state can be monitored on Your Connections.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "You can view the connection state for your deployed connectors on the Your Connections tab in the admin center. The state shows in the Connection state column.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The content-filter time range is configurable under Custom setup.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-troubleshooting",
-      "quote": "Verify content filters under Custom setup > Data > Content filter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "controls[0].api; Governance controls table and concluding paragraph",
-      "type": "absence",
-      "claim": "No API or automation is documented for governing whether a Coda Enterprise connection exists in the tenant.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0",
-      "quote": "Deletes an externalConnection object. ... DELETE /external/connections/{connectionsId} ... Higher privileged permissions ... ExternalConnection.ReadWrite.All",
-      "severity": "blocker",
-      "fix": "Narrow controls[0].governs and its rendered table wording to 'Deployment of a Coda (Superhuman Docs) Enterprise connection from the gallery', retaining api: null for that narrower operation. Replace the concluding absence sentence with 'Microsoft Learn documents no Microsoft Graph operation for deploying this gallery connector or changing its Access permissions, Copilot Visibility or staged rollout settings at the time of writing (December 2026).' Graph documents deletion of an existing externalConnection, not deployment of this gallery connector: https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0."
-    },
-    {
-      "n": 71,
-      "where": "controls[1].api; Governance controls table and concluding paragraph",
-      "type": "absence",
-      "claim": "No documented automation sets this prebuilt connector's Access permissions choice.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph API beta deploy prebuilt Coda Superhuman Docs Enterprise connector access permissions; opened deployment, Graph API overview, externalConnection beta resource, and v1.0/beta update references. No equivalent setting operation is documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "controls[2].api; Governance controls table; Open questions",
-      "type": "absence",
-      "claim": "No documented automation sets this connector's Copilot Visibility toggle.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph API Copilot connectors Copilot Visibility toggle staged rollout users groups; opened manage-connector, Graph API overview, externalConnection beta resource and update references. No operation is identified as setting Copilot Visibility.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "controls[3].api; Governance controls table; Open questions",
-      "type": "absence",
-      "claim": "No documented automation sets this connector's staged-rollout audience.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph API Copilot connectors Copilot Visibility toggle staged rollout users groups; opened staged-rollout, Graph API overview, externalConnection beta resource and update references. No staged-rollout audience operation is documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The Graph connection update reference documents changing name, description and configuration containing authorised application IDs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update",
-      "quote": "configuration ... Specifies additional application IDs that are allowed to manage the connection and to index content in the connection. ... description ... name",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 75,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft describes the Copilot connectors REST API as the API for building custom connectors.",
+      "where": "Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "New gallery deployments can be restricted using Rollout to limited audience.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
-      "quote": "To build custom connectors, you use the Copilot connectors REST API.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
+      "quote": "To roll out to a limited audience, choose the toggle next to Rollout to limited audience and specify the users and groups to roll the connector out to.",
       "severity": null,
       "fix": null
     },
     {
       "n": 76,
-      "where": "Governance guidance versus Governance controls",
-      "type": "consistency",
-      "claim": "Every control the governance checklist asks the reader to configure or monitor is represented in the controls table.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "prepare a custom mapping formula where they differ ... Set the content filter time range under Custom setup ... Watch the Connection state on Your Connections and Service health Issues",
-      "severity": "minor",
-      "fix": "The checklist instructions to prepare identity mapping, set the content filter, and monitor Connection state and Service health Issues have no corresponding control rows. Remove those checklist bullets to reconcile the checklist with the existing table; do not add rows."
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Staging can be ended from the connection's Staged Rollout column.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "In the Staged Rollout column, next to Staged, choose Edit. Choose End Staging, and when prompted, choose Remove.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 77,
-      "where": "controls[2].note; Governance controls table",
-      "type": "default",
-      "claim": "The connection is visible in Copilot by default.",
+      "where": "controls[2].governs; Governance controls; Governance guidance",
+      "type": "applicability",
+      "claim": "Turning off Copilot Visibility excludes the connector from Copilot Search and Copilot Chat results and responses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "The default behavior is visible by default, with changes syncing automatically with search, without affecting declarative agents and their data.",
+      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
       "severity": null,
       "fix": null
     },
@@ -881,51 +875,18 @@
       "n": 78,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap record specifies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 79,
-      "where": "controls[3].governs; Scope; Governance guidance",
-      "type": "behaviour",
-      "claim": "During staged rollout only the specified users and groups see connector results, subject to their permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "When the rollout finishes, only the users and groups you specified see connector data in results, depending on their permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Copilot can summarise content in a Coda workspace.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Ask Copilot to summarize content in a Coda workspace.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Copilot responses can reference indexed source items.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
-      "quote": "The display name identifies references in Copilot responses to help users recognize the associated file or item.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-20T19:43:46.379Z",
+    "at": "2026-12-20T22:44:03.183Z",
     "summary": {
-      "links": 10,
+      "links": 12,
       "unreachable": 0,
       "uiPaths": 4,
       "uiPathsWithMissingWords": 0,
@@ -975,6 +936,16 @@
         "status": 200
       },
       {
+        "url": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft",
+        "ok": true,
+        "status": 200
+      },
+      {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
         "ok": true,
         "status": 200
@@ -989,14 +960,15 @@
       {
         "index": 0,
         "side": "ui",
-        "governs": "Whether a Coda (Superhuman Docs) Enterprise connection exists in the tenant",
+        "governs": "Deployment of a Coda (Superhuman Docs) Enterprise connection from the gallery",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment",
         "reachable": true,
         "segments": [
           "Copilot",
           "Connectors",
           "Gallery",
-          "Superhuman Docs Enterprise"
+          "Superhuman Docs Enterprise",
+          "Create"
         ],
         "missing": []
       },
@@ -1053,6 +1025,12 @@
     {
       "date": "2026-12-04",
       "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-20",
+      "status": "held",
       "version": 1,
       "model": "gpt-6.1-sol"
     }

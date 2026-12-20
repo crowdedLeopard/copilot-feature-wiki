@@ -73,7 +73,7 @@ controls:
     note: "Engage admin or Answers admin role. Removing a topic also removes all applications of the topic and can't be undone."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-20"
 roadmapModified: "2026-11-19T01:58:21"
 changes:
   - date: "2026-12-04"
@@ -82,19 +82,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 53 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-20"
+    note: "Corrected Why it matters: removed the unsupported statement that topic notifications change neither data access nor spend."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-20"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 51
-  unconfirmed: 2
-  contradicted: 0
-  attempts: 1
-  hash: "bdcf0c0d8c41ce46f62f54c599aeb4ef"
+  claims: 51
+  confirmed: 49
+  unconfirmed: 1
+  contradicted: 1
+  attempts: 2
+  hash: "a9a4eaaf95d4f195ab4f612667665aaf"
 ---
 
 ## What's changing
@@ -107,7 +111,7 @@ The roadmap item shows the feature as Launched, in General Availability, with a 
 
 ## Why it matters
 
-For a service owner this is a change in how people learn about posts, not a change in data access or spend. It gives Answers and community owners a way to reach the people who care about a subject without sending an announcement, and it gives users one more source of notifications to manage. The likeliest support issue is the icons: on the Learn page the Bell icon follows a topic for the feed only, and the plus sign is what turns on notifications, which is the reverse of what many users will expect from a bell.
+For a service owner, this is a change in how people learn about posts. It gives Answers and community owners a way to reach the people who care about a subject without sending an announcement, and it gives users one more source of notifications to manage. The likeliest support issue is the icons: on the Learn page the Bell icon follows a topic for the feed only, and the plus sign is what turns on notifications, which is the reverse of what many users will expect from a bell.
 
 Because subscribing is each user's choice, users who never select the plus sign get no topic notifications if nobody acts. Administrators should not expect to manage this for people: Microsoft's guidance on data subject requests in Viva Engage says of user settings, including notification settings, that an admin can't change them for a user.
 
@@ -190,8 +194,8 @@ impact: Low. The notifications go to users who choose to subscribe to a topic; f
 <!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Topic subscription notifications do not change data access. | Found: Searched: 'Viva Engage topic subscription notifications private communities permissions identity content actions'; '"Viva Engage" "topic subscription" "private"'. Read roadmap, Answers guide and FAQ; privacy excerpts do not state this feature's data-access behaviour. | Fix: Replace the opening sentence with: 'For a service owner, this is a change in how people learn about posts.' Keep the existing open question about notifications from private communities.
-- [unsupported, blocker] Why it matters / cost: Topic subscription notifications do not change spend. | Found: Searched: 'Viva Engage topic subscriptions licensing price notifications Answers Knowledge service plan'; '"Viva Engage" "topic" "subscription" "price"'. Read service description, setup and Answers FAQ; none states that this feature leaves spend unchanged. | Fix: Replace the opening sentence with: 'For a service owner, this is a change in how people learn about posts.' Retain the narrower Cost and licensing statement that the service description publishes no meter or charge for topic notifications.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action on content. | Found: Searched: Viva Engage topic subscription notifications private communities permissions identity content actions. Read roadmap and Answers admin guide; they describe notifications but do not state that the feature takes no action on content. | Fix: Replace 'As described, the feature sends a bell notification and takes no action on content.' with 'The roadmap describes the feature as sending a Viva Engage bell notification.'
+- [contradicted, blocker] Open questions: availability without Answers / absence: Microsoft Learn describes topic subscription only on the Answers admin page. | Found: Viva Engage supports a simplified topics experience as a subset of Answers. Licensed users can subscribe to topics in Answers' Discover new topics panel. | Fix: Replace the open question with 'Is topic subscription available to users without Answers in Viva?' Remove the assertion that Learn describes subscription only on the Answers admin page. | Source: https://learn.microsoft.com/viva/engage/eac-answers-faq
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model, licensing.notes; Cost and licensing; rationale: cost / licensing: The included licensing model relies on the setup page placing Engage and Answers core experiences under the Microsoft 365 Viva Engage Core service plan. | Found: Viva Engage Core or Yammer enterprise | Engage core experiences and the Answers in Viva core experiences Examples: Communities, storyline | Microsoft 365 | Fix: Keep the cited setup-page statement, but add to the licensing notes and licensing paragraph: 'The Answers FAQ separately says that using Answers requires the Viva Engage Knowledge service plan, available in Viva Suite and Employee Communications and Communities, and describes topic subscriptions for licensed Answers users.' Cite https://learn.microsoft.com/viva/engage/eac-answers-faq. Preserve the open question about subscriptions outside Answers; do not infer which licence covers that case. | Source: https://learn.microsoft.com/viva/engage/setup
+- [supported, minor] front matter: licensing.model and licensing.notes; Cost and licensing / licensing: The licensing model is included, based on Topics and Hashtags availability and the Microsoft 365 Viva Engage Core service plan. | Found: Viva Engage Core or Yammer enterprise | Engage core experiences and the Answers in Viva core experiences ... | Microsoft 365 | Fix: Keep the product-level Core licensing description, but add: 'The Answers FAQ says the Answers experience requires the Viva Engage Knowledge service plan and describes topic subscription within Answers for licensed users; this differs from the setup page's reference to Answers core experiences.' Cite https://learn.microsoft.com/viva/engage/eac-answers-faq. Do not resolve that difference by assuming all Core users can access the Answers subscription screen. | Source: https://learn.microsoft.com/viva/engage/setup
 -->

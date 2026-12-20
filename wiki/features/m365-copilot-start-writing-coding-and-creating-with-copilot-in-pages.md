@@ -40,8 +40,17 @@ sources:
   - title: "Overview of Cloud Policy service for Microsoft 365"
     url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
     kind: "learn"
+  - title: "Supported Copilot resources for Tenant Configuration Management (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-copilot-resources"
+    kind: "learn"
+  - title: "Supported resources for remediation and applyOnce (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources"
+    kind: "learn"
+  - title: "Create and configure sensitivity labels and their policies"
+    url: "https://learn.microsoft.com/purview/create-sensitivity-labels"
+    kind: "learn"
 videos: []
-related: ["m365-copilot-create-interactive-visuals-in-copilot-pages","m365-copilot-increased-efficiency-with-auto-generated-copilot-pages","m365-copilot-use-copilot-to-make-on-canvas-edits-on-pages","cloud-policy","copilot-notebooks"]
+related: ["cloud-policy","copilot-notebooks"]
 controls:
   - governs: "Whether users can create and view Copilot Pages and Copilot Notebooks"
     scope: "group"
@@ -50,7 +59,7 @@ controls:
       path: "Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks"
       docs: "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration"
     api: null
-    note: "Default Enabled; Not configured also leaves Pages available. Scope is All users or a group. Office Apps Administrator is the recommended role."
+    note: "Default Enabled; Not configured also leaves Pages available. Scope is All users or a group. Office Apps Administrator is the recommended role. Microsoft Graph beta TCM supports it only in tenant-level policies, not group-level ones."
   - governs: "Whether Copilot runs AI-generated code previews, including lightweight apps, in Copilot Chat and Copilot Pages"
     scope: "group"
     ui:
@@ -66,7 +75,7 @@ controls:
     note: "Microsoft states Information Barriers are not supported for Copilot Pages and suggests disabling Pages where they are required."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-20"
 roadmapModified: "2026-05-26T23:00:59"
 changes:
   - date: "2026-12-04"
@@ -75,19 +84,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 56 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 64 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-20"
+    note: "Corrected: Microsoft Graph beta Tenant Configuration Management can set the Pages and Notebooks policy at tenant level only; removed an unsupported claim about every conversation and the audit checklist step."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-20"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
+  claims: 62
   confirmed: 61
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "55f011ca7bd27f766d40c7e83c373782"
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "8b1d54463f65a661c44f1807b1fe097c"
 ---
 
 ## What's changing
@@ -100,7 +113,7 @@ The roadmap item is **Rolling out**, with a target of May CY2026, as General Ava
 
 ## Why it matters
 
-This puts Pages, and code that Copilot writes and runs as a preview, one menu away from every Copilot Chat conversation on the web. Because both Cloud Policy settings are enabled by default, users in scope can start creating and sharing Pages, and building lightweight apps from AI-generated code, without an administrator doing anything. Organisations that have not yet decided whether AI-generated code previews belong in their tenant should take that decision now, while the entry point rolls out.
+The roadmap describes a tools-menu entry in Copilot Chat for co-creating content or code with Copilot in a Page. Because both Cloud Policy settings are enabled by default, users in scope can start creating and sharing Pages, and building lightweight apps from AI-generated code, without an administrator doing anything. Organisations that have not yet decided whether AI-generated code previews belong in their tenant should take that decision now, while the entry point rolls out.
 
 Pages are files that persist and can be shared, so content drafted with Copilot leaves the chat and becomes something colleagues open and edit. Microsoft's own pages differ on where new pages are stored (OneDrive for Business, or a user-owned SharePoint Embedded container), which affects quota, retention scoping and how compliance teams find them.
 
@@ -151,7 +164,6 @@ Pages are files that persist and can be shared, so content drafted with Copilot 
 - Tell users that Pages they create can be shared, and that sensitivity labels apply to Pages.
 
 ### After rollout
-- Search Microsoft Purview audit for Page activity by filtering on the `page` source file extension.
 - Watch OneDrive storage for users who create many Pages.
 
 ## Governance controls
@@ -161,20 +173,20 @@ Pages are files that persist and can be shared, so content drafted with Copilot 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can create and view Copilot Pages and Copilot Notebooks</strong><br><small>Group</small><br><small class="controls__note">Default Enabled; Not configured also leaves Pages available. Scope is All users or a group. Office Apps Administrator is the recommended role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create and view Copilot Pages and Copilot Notebooks</strong><br><small>Group</small><br><small class="controls__note">Default Enabled; Not configured also leaves Pages available. Scope is All users or a group. Office Apps Administrator is the recommended role. Microsoft Graph beta TCM supports it only in tenant-level policies, not group-level ones.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether Copilot runs AI-generated code previews, including lightweight apps, in Copilot Chat and Copilot Pages</strong><br><small>Group</small><br><small class="controls__note">Default Enabled. Disabling it blocks code previews only and leaves Pages creation as set.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Enable code previews for AI-generated content in Microsoft Copilot Chat and Copilot Pages <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Information Barriers segmentation of Copilot Pages</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft states Information Barriers are not supported for Copilot Pages and suggests disabling Pages where they are required.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Both Cloud Policy rows are set in the same policy configuration, scoped to All users or to groups; where two configurations apply to the same users, the one with the higher priority wins. Disabling **Create and view Copilot Pages and Copilot Notebooks** stops new Pages but leaves existing ones viewable and editable. Disabling code previews only leaves Pages creation enabled. The recommended role for Cloud Policy is Office Apps Administrator. Microsoft Learn documents no API or PowerShell for setting Cloud Policy configurations at the time of writing (December 2026). Conditional Access reaches only the whole Microsoft Copilot app (see /concepts/conditional-access/). Sensitivity labels are available for Copilot Pages and are configured in Microsoft Purview (see /concepts/sensitivity-labels/).
+Both Cloud Policy rows are set in the same policy configuration, scoped to All users or to groups; where two configurations apply to the same users, the one with the higher priority wins. Disabling **Create and view Copilot Pages and Copilot Notebooks** stops new Pages but leaves existing ones viewable and editable. Disabling code previews only leaves Pages creation enabled. The recommended role for Cloud Policy is Office Apps Administrator. Microsoft Graph beta [Tenant Configuration Management](https://learn.microsoft.com/graph/utcm-copilot-resources) supports setting the Pages and Notebooks policy in tenant-level policies only; it fails if the target setting is configured in any group-level policy ([supported resources for remediation and applyOnce](https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources)). Conditional Access reaches only the whole Microsoft Copilot app (see /concepts/conditional-access/). Sensitivity labels are available for Copilot Pages and are configured in Microsoft Purview (see /concepts/sensitivity-labels/).
 
 ## Open questions
 
 - Does the tools-menu entry appear for users whose Cloud Policy sets **Create and view Copilot Pages and Copilot Notebooks** to Disabled, and what do they see? Watch the admin policies page.
 - Which storage location applies to Pages created from this entry point, given that Microsoft's storage overview names OneDrive for Business while the admin policies and compliance pages describe a SharePoint Embedded container?
 - With whom can a Page created from the tools menu be shared, and do tenant sharing settings for OneDrive apply? Watch the Copilot Pages documentation.
-- Will Microsoft publish an API for the Cloud Policy settings that govern Pages and code previews?
+- Will Microsoft publish automation for group-scoped Pages policies and the code-previews policy?
 
 <!-- rationale
 risk: Medium. Pages and AI-generated code previews, including lightweight apps, are enabled by default and Pages can be shared; Cloud Policy can switch either off by group, but Information Barriers are not supported for Copilot Pages.
@@ -182,13 +194,12 @@ cost: Low. Copilot Pages needs a OneDrive licence and an active OneDrive site, a
 impact: Medium. Copilot Chat users on the web who open the tools menu see the new way into Pages; it changes nothing for users who do not choose it.
 -->
 
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: closing paragraph; Open questions: Cloud Policy API / absence: Microsoft Learn documents no API or PowerShell for setting Cloud Policy configurations. | Found: The 20 Copilot resources are Office Cloud Policy Service (OCPS) settings. TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center. | Fix: Replace the blanket absence sentence with: 'Microsoft Graph beta Tenant Configuration Management supports setting the Pages and Notebooks policy in tenant-level policies only; it fails if the target setting is configured in any group-level policy.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Narrow the final open question to: 'Will Microsoft publish automation for group-scoped Pages policies and the code-previews policy?' | Source: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources
-- [unsupported, major] Why it matters: first sentence / behaviour: Pages and code previews are one menu away from every Copilot Chat conversation on the web. | Found: Searched: Copilot Pages tools menu Copilot Chat start writing coding creating Page; "Copilot Pages" "tools menu". Read roadmap description and cpcn-admin-configuration; neither states that the entry is present in every conversation. | Fix: Replace the sentence with: 'The roadmap describes a tools-menu entry in Copilot Chat for co-creating content or code with Copilot in a Page.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls: first table row / absence: No automation is documented for the group-scoped Pages creation policy shown in this row. | Found: Searched: Cloud Policy configurations Microsoft 365 Apps API Graph PowerShell create update Enable code previews Create and view Copilot Pages. Read utcm-copilot-resources: TCM supports tenant-level policies only and fails when the target is in any group-level policy. | Fix: Keep the group-scoped API side null, but add to this row's note: 'Microsoft Graph beta TCM supports this setting only in tenant-level policies, not when configured in any group-level policy.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources.
-- [supported, minor] Governance controls: closing paragraph / admin-path: Sensitivity labels are configured in Microsoft Purview. | Found: All Microsoft Purview Information Protection solutions are implemented by using sensitivity labels. To create and publish these labels, use the Microsoft Purview portal. | Fix: Add https://learn.microsoft.com/purview/create-sensitivity-labels to sources for this existing statement. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist's audit-search control has no corresponding controls-table row. | Found: Checklist: 'Search Microsoft Purview audit for Page activity by filtering on the page source file extension.' Table rows: Pages creation; code previews; Information Barriers. | Fix: Remove the 'Search Microsoft Purview audit for Page activity' checklist bullet to align the checklist with the existing table without adding a row.
+- [supported, minor] Risk assessment: Security & identity; Governance controls / applicability: The Copilot Pages compliance summary says Conditional Access applies only to the entire Microsoft Copilot app. | Found: **Conditional Access**: Only applies at the app level. Because Copilot Pages and Copilot Notebooks are features of the Microsoft Copilot app ... applies to the entire app at m365.cloud.microsoft. | Fix: Add: 'The SharePoint Embedded governance page separately documents container-level Conditional Access through Set-SPOContainer; its guidance differs from the Copilot Pages compliance summary.' Cite https://learn.microsoft.com/sharepoint/dev/embedded/plan/security-compliance-governance#conditional-access. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary
+- [supported, minor] controls[2].note; Risk assessment; Governance guidance; rationale: risk / applicability: The Copilot Pages compliance summary states that Information Barriers are not supported. | Found: Information Barriers are **not supported** for content stored in SharePoint Embedded containers. Copilot Pages and Copilot Notebooks use SharePoint Embedded for storage. | Fix: Add: 'The general SharePoint Embedded governance page separately documents an informationBarrier property on the beta fileStorageContainer resource and warns against production use; this differs from the Copilot Pages support statement.' Cite https://learn.microsoft.com/sharepoint/dev/embedded/plan/security-compliance-governance#information-barriers. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary
+- [supported, minor] Risk assessment: Change & support; Governance controls / behaviour: Users with permission can still view and edit existing Pages when creation is disabled, for example in Loop. | Found: Users can still view and edit existing items if they have permission. ... **Loop application**: For viewing and editing Pages | Fix: Add: 'The TCM resource reference separately says that when this setting is disabled, Copilot Chat does not provide live access to view or edit shared Loop files.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
+- [supported, minor] controls[0].note; Governance controls / applicability: Microsoft Graph beta TCM supports setting the Pages and Notebooks policy. | Found: Copilot resource types supported in preview ... These resources also support remediation and applyOnce. ... Controls whether users can create and view Copilot Pages and Copilot Notebooks | Fix: Change 'Microsoft Graph beta Tenant Configuration Management supports' to 'Microsoft Graph beta Tenant Configuration Management, in preview, supports' in the prose, and add 'in preview' after 'TCM' in controls[0].note. | Source: https://learn.microsoft.com/graph/utcm-copilot-resources
+- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist tells administrators to set policy priority, but the controls table contains no policy-priority row. | Found: Checklist: 'Set policy priority so a group-scoped configuration wins over the All users configuration'. The table contains only Pages creation, code previews and Information Barriers. | Fix: Replace the checklist bullet with 'Allow up to 24 hours for a first Cloud Policy configuration to take effect.' Keep the verified priority explanation in Governance controls; do not add a control row.
 -->

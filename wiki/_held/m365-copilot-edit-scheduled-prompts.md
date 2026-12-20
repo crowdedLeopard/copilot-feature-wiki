@@ -83,18 +83,20 @@ changes:
     note: "Corrected: removed the unsupported claim that editing leaves Copilot's data access unchanged and the claims that the licence is the only lever and that removing it removes Copilot; cited the April 7, 2026 release notes for editing steps."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 49
-  confirmed: 48
+  confirmed: 45
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 4
+  attempts: 1
   hash: "3020dca54c6a3964936120d5eb8d80af"
 ---
 
@@ -186,10 +188,14 @@ cost: Low. Learn says scheduled prompts are available to all users with a Micros
 impact: Low. Only licensed users who already schedule prompts notice, plus owners of legacy Power Platform prompts who must recreate them.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] summary; What's changing; Why it matters; Scope; Governance guidance; Governance controls; rationales / date: Legacy Power Platform scheduled prompts retire on 31 December 2026, this month, with the legacy policy applying until that retirement date. | Found: Power Platform scheduled prompts will be retired on January 25, 2027 | Fix: Replace the legacy Power Platform retirement date throughout the summary, body, governance guidance and rationales with '25 January 2027'; change 'this month' to 'next month'. Say the legacy connected experiences policy remains applicable until that retirement. Do not change the separately documented preview-prompt expiry wording. Source: https://learn.microsoft.com/copilot/manage/scheduled-prompts. | Source: https://learn.microsoft.com/copilot/manage/scheduled-prompts
+- [contradicted, blocker] summary; What's changing; Why it matters; Risk assessment: Change & support / date: Legacy Power Platform scheduled prompts stop running after 31 December 2026. | Found: Legacy scheduled prompts will be retired on January 25, 2027, and will no longer run after that date. | Fix: Replace the stop-running statement with 'Legacy Power Platform scheduled prompts will no longer run after 25 January 2027.' Replace the predicted January interruption with 'expect support calls after 25 January from users who have not recreated their legacy schedules'. Source: https://learn.microsoft.com/copilot/manage/scheduled-prompts. | Source: https://learn.microsoft.com/copilot/manage/scheduled-prompts
+- [contradicted, blocker] Open questions: legacy inventory from 1 January 2027 / date: 1 January 2027 marks the legacy inventory transition relevant to new scheduled tasks. | Found: Power Platform scheduled prompts will be retired on January 25, 2027. ... starting January 26, 2027 scheduled tasks will not appear in this inventory. | Fix: Replace the dated question with 'Will Microsoft add an admin setting or report for new scheduled tasks, which do not appear in the legacy Power Platform inventory?' In the following question replace 'after the legacy inventory stops covering them' with 'given that the legacy inventory does not cover new scheduled tasks'. Source: https://learn.microsoft.com/copilot/manage/scheduled-prompts-inventory. | Source: https://learn.microsoft.com/copilot/manage/scheduled-prompts-inventory
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope: Surfaces / availability: The admin page describes scheduled prompts across Microsoft Teams, Office.com chat and Microsoft Outlook. | Found: Microsoft Copilot scheduled prompts let users automate Copilot interactions at specified times and frequencies across Microsoft Teams, Office.com chat, and Microsoft Outlook. | Fix: Add after the surfaces statement: 'However, the linked Microsoft Support page says the new scheduled tasks initial release supports Copilot Chat on web or Desktop and excludes Microsoft Teams, Microsoft Outlook and mobile.' Cite https://support.microsoft.com/topic/29dfd5fb-211a-4515-88a6-730b8074e489. | Source: https://learn.microsoft.com/copilot/manage/scheduled-prompts
-- [supported, minor] What's changing; Scope: Users; Governance guidance: At rollout / availability: The admin page says scheduled prompts can be created and managed only in the Work IQ tab. | Found: Scheduled Prompts is available only in the Work IQ tab in Microsoft Copilot. Users won't see the option to create or manage scheduled prompts outside of the Work IQ tab. | Fix: Add after the Work IQ statement: 'The linked Microsoft Support page instead describes the new experience in Task Hub: select the Task icon in the left sidebar header, then the Scheduled tab; it notes that Home is still rolling out and experiences can differ.' Cite https://support.microsoft.com/topic/29dfd5fb-211a-4515-88a6-730b8074e489. | Source: https://learn.microsoft.com/copilot/manage/scheduled-prompts
-- [contradicted, minor] rationale: risk / behaviour: Editing changes only when a user's own scheduled prompt runs. | Found: Edit Schedule – Select if you’d like to update the task and/or its run schedule. | Fix: Replace the rationale with: 'Low. Users can adjust the timing of their scheduled prompts, and Learn says scheduled task data is processed and stored within the Microsoft 365 compliance boundary.' | Source: https://support.microsoft.com/topic/29dfd5fb-211a-4515-88a6-730b8074e489
+- [supported, minor] What's changing: surfaces; Scope: Surfaces / availability: Microsoft's admin page describes scheduled prompts across Microsoft Teams, Office.com chat and Microsoft Outlook. | Found: Microsoft Copilot scheduled prompts let users automate Copilot interactions at specified times and frequencies across Microsoft Teams, Office.com chat, and Microsoft Outlook. | Fix: Add: 'However, the linked Microsoft Support page says the new scheduled tasks initial release supports Copilot Chat on web or Desktop and excludes Microsoft Teams, Microsoft Outlook and mobile.' Cite https://support.microsoft.com/topic/29dfd5fb-211a-4515-88a6-730b8074e489. | Source: https://learn.microsoft.com/copilot/manage/scheduled-prompts
+- [supported, minor] What's changing: Work IQ; Scope: Users; Governance guidance: At rollout / availability: The admin page says scheduled prompts can be created and managed only in the Work IQ tab. | Found: Scheduled Prompts is available only in the Work IQ tab in Microsoft Copilot. Users won't see the option to create or manage scheduled prompts outside of the Work IQ tab. | Fix: Add: 'The linked Microsoft Support page instead describes the new management experience in Task Hub: select the Task icon in the left sidebar header of the Copilot app, then the Scheduled tab.' Cite https://support.microsoft.com/topic/29dfd5fb-211a-4515-88a6-730b8074e489. | Source: https://learn.microsoft.com/copilot/manage/scheduled-prompts
+- [contradicted, minor] rationale: risk / behaviour: Editing changes only when a user's scheduled prompt runs. | Found: Edit Schedule – Select if you’d like to update the task and/or its run schedule. | Fix: Replace the risk rationale with 'Low. Users can adjust the timing of their scheduled prompts, and Learn says scheduled task data is processed and stored within the Microsoft 365 compliance boundary.' Sources: https://learn.microsoft.com/microsoft-365/copilot/release-notes and https://learn.microsoft.com/copilot/manage/scheduled-prompts. | Source: https://support.microsoft.com/topic/29dfd5fb-211a-4515-88a6-730b8074e489
 -->

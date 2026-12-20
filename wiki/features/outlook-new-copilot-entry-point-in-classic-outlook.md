@@ -18,7 +18,7 @@ defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "The notice says the entry point is available by default for eligible users with the required Microsoft 365 Copilot licence and that no licensing requirements change. Microsoft Learn says users need a Microsoft Copilot licence and a qualifying prerequisite licence."
+  notes: "The notice says no licensing requirements change. Microsoft Learn says users need a Microsoft Copilot licence for licensed Copilot capabilities and licences for the Microsoft 365 apps and services where they plan to use it; Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription."
 audiences: ["m365-admin","change-adoption","end-user"]
 tags: ["m365-copilot","outlook","copilot","gcc","gcc-high","dod"]
 sources:
@@ -56,7 +56,7 @@ controls:
     note: "Role: at least License Administrator or User Administrator. The request body takes addLicenses and removeLicenses. The notice also says enterprise-licence users without a Copilot licence will see the entry point."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-20"
+updated: "2026-12-20"
 roadmapModified: "2026-11-17T18:36:41"
 changes:
   - date: "2026-11-20"
@@ -69,19 +69,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-20"
+    note: "Corrected the licensing statement: Microsoft Learn says Microsoft Copilot can be bought without a qualifying Microsoft 365 subscription, and users need licences for the apps where they use it."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-20"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "ffdec5eaa4c659ed79e1ab5d28805436"
+  contradicted: 0
+  attempts: 0
+  hash: "41788756348e9c794fa4f26188fc389b"
 ---
 
 ## What's changing
@@ -114,7 +118,7 @@ The notice says no action is required, and the wiki's view is that the useful wo
 
 ## Cost and licensing
 
-The notice says the feature is available by default for eligible users with the required Microsoft 365 Copilot licence, and that no existing Copilot licensing requirements are changing. Microsoft Learn's requirements page says users need a Microsoft Copilot license and a qualifying prerequisite license, and that Microsoft Copilot works with supported versions of classic Outlook ([Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements)).
+The notice says the feature is available by default for eligible users with the required Microsoft 365 Copilot licence, and that no existing Copilot licensing requirements are changing. Microsoft Learn says users need a Microsoft Copilot licence for licensed Copilot capabilities and licences for the Microsoft 365 apps and services where they plan to use it; Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription. The same page says Microsoft Copilot works with supported versions of classic Outlook ([Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements)).
 
 No meter is attached to this change in the roadmap item or the notice. The indirect cost is admin and help desk time. A price or credit rate specific to this entry point is not published, and nothing on the roadmap item suggests one is planned.
 
@@ -169,8 +173,8 @@ cost: Low. The notice says no Copilot licensing requirements are changing, so th
 impact: High. The notice says all users with a Copilot licence, and enterprise-licence users with or without one, will see the new entry point, and the Copilot button moves in a daily-use app.
 -->
 
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] licensing.notes; Cost and licensing / licensing: Microsoft Learn's requirements page says users need a qualifying prerequisite licence in addition to the Microsoft Copilot licence. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: In licensing.notes and Cost and licensing, replace the qualifying-prerequisite claim with: 'Microsoft Learn says users need a Microsoft Copilot licence for licensed Copilot capabilities and licences for the Microsoft 365 apps and services where they plan to use it; Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription.' Retain the requirements-page citation: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters / date: Worldwide rollout completes in late November 2026. | Found: Worldwide: Beginning mid-November 2026 (previously late October) and expected to complete by late November 2026 (previously mid-November) | Fix: Replace 'brief the help desk before the Worldwide rollout completes in late November 2026' with 'brief the help desk; the notice expected Worldwide rollout to finish by late November 2026'.
 -->
