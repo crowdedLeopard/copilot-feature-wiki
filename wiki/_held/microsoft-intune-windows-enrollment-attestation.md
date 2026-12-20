@@ -107,18 +107,20 @@ changes:
     note: "Corrected the role needed to manage Intune role assignments to the assign-role page's permission set, noted the create-custom-role page's differing role, extended the custom-role path to the attestation permission and removed an app-permission checklist item."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 67 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 72 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-30"
+  status: "held"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 66
+  claims: 72
+  confirmed: 70
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "8119402e76b7bc7d77a9eb4e9128da44"
 ---
 
@@ -221,8 +223,9 @@ cost: Low. The feature comes with the Intune licence each user or device already
 impact: Low. What Microsoft documents is an admin report and an admin device action; Intune administrators and help desk staff are the people who notice.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: There is no change to user data. | Found: Searched: "Windows enrollment attestation" "user data". Read Windows enrollment attestation, its report fields and TPM fundamentals. These describe the attestation and report but do not state a blanket assurance that user data is unchanged. | Fix: Remove 'No change to user data: ' and retain 'The documented feature is a check on where the enrollment key is stored and a report listing device name, device ID, UPN, OS and TPM details for administrators.'
+- [contradicted, blocker] controls[0].ui; Governance controls: row 1 / admin-path: Reports > Device Management > Device attestation status (preview) > device > Attest device is the complete route to the action. | Found: Filter by Attestation status or Ownership type and select Generate report. After the report is generated, The top-level details that you see include: | Fix: Replace controls[0].ui.path and the rendered row's path with 'Reports > Device Management > Device attestation status (preview) > Generate report > device > Attest device'. Microsoft requires generating the report before selecting a device; select its checkbox rather than opening its detail entry. | Source: https://learn.microsoft.com/intune/device-enrollment/windows/attestation
+- [unsupported, major] Risk assessment: Data exposure / behaviour: There is no change to user data. | Found: Searched: "Windows enrollment attestation" "user data". Read Windows enrollment attestation, its report fields and TPM fundamentals; none states a blanket assurance that user data is unchanged. | Fix: Remove 'No change to user data: ' and retain 'The documented feature is a check on where the enrollment key is stored and a report listing device name, device ID, UPN, OS and TPM details for administrators.'
 -->

@@ -61,10 +61,10 @@ controls:
       kind: "powershell"
       call: "Set-M365DataAtRestEncryptionPolicyAssignment -DataEncryptionPolicy <PolicyName or ID>"
       docs: "https://learn.microsoft.com/purview/customer-key-manage"
-    note: "Exchange Online PowerShell, Exchange admin permissions. Multi-workload DEP assignment; the eDiscovery page does not name the DEP type. It assigns the policy, so do not use it as a status check."
+    note: "Exchange Online PowerShell, Exchange admin permissions. Multi-workload DEP assignment; the export page requires MDEP, which Customer Key setup identifies as Multiple Workloads. It assigns the policy, so do not use it as a status check."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-20"
 roadmapModified: "2026-08-17T22:52:47"
 changes:
   - date: "2026-11-22"
@@ -79,19 +79,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 59 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-20"
+    note: "Corrected the cloud statement to say the CMK section does not specify GCC, GCC High or DoD availability; stated that the export page's MDEP prerequisite is the Multiple Workloads DEP; marked January CY2027 as a target."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-20"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 59
-  confirmed: 58
+  confirmed: 59
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "1992d54221f0da5bc6235c1aa5e496f9"
+  contradicted: 0
+  attempts: 0
+  hash: "82677689d24011e7eeac623b7c70d001"
 ---
 
 ## What's changing
@@ -100,7 +104,7 @@ Microsoft plans to let organisations that use Customer Key (customer-managed key
 
 This roadmap item covers the GCC, GCC High and DoD clouds on the web, with a General Availability phase and a January CY2027 target. Its status is In development. Microsoft lists the Worldwide version of the feature under a separate roadmap item, 557684; see [the Worldwide briefing](/features/microsoft-purview-ediscovery-cmk-customer-managed-key-for-ediscovery-direct-export/).
 
-The behaviour comes from the [Export search results in eDiscovery](https://learn.microsoft.com/purview/edisc-search-export) page, whose section is headed "Enable CMK (Customer Managed Key) for direct exports (preview)". It says that for organisations that configure Customer Key through the Microsoft 365 Data-at-Rest Encryption Platform (MDEP) with a Data Encryption Policy (DEP) in policy assigned status, exported investigation data is encrypted at rest using tenant-specific encryption scopes backed by customer-managed keys, once the feature is enabled. The page does not name the US Government clouds, so whether and when it applies to GCC, GCC High and DoD rests on the roadmap item.
+The behaviour comes from the [Export search results in eDiscovery](https://learn.microsoft.com/purview/edisc-search-export) page, whose section is headed "Enable CMK (Customer Managed Key) for direct exports (preview)". It says that for organisations that configure Customer Key through the Microsoft 365 Data-at-Rest Encryption Platform (MDEP) with a Data Encryption Policy (DEP) in policy assigned status, exported investigation data is encrypted at rest using tenant-specific encryption scopes backed by customer-managed keys, once the feature is enabled. The CMK section does not specify availability for GCC, GCC High or DoD; this briefing takes their planned availability and timing from the roadmap item.
 
 ## Why it matters
 
@@ -154,7 +158,7 @@ To export, the [Export search results in eDiscovery](https://learn.microsoft.com
 - Decide with security and compliance leads whether direct export packages need to sit under your own keys, and name who will make the request to Microsoft Support.
 - Confirm that Customer Key is configured and that your DEP is in PolicyAssigned state. Do not run the assignment cmdlet as a status check: it assigns a policy at the tenant level.
 - Check Customer Key licensing against the Purview service description, and check that exporting users hold the Microsoft 365 Enterprise E3 or E5 licence the export page requires.
-- Ask your Microsoft contact which DEP type satisfies the PolicyAssigned prerequisite and whether GCC, GCC High or DoD changes the request route, because the export page names neither.
+- Ask your Microsoft contact whether GCC, GCC High or DoD changes the request route, because the CMK section does not specify a cloud-specific route.
 
 ### At rollout
 
@@ -176,32 +180,22 @@ To export, the [Export search results in eDiscovery](https://learn.microsoft.com
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether CMK for eDiscovery direct export is enabled for the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Learn gives a request to Microsoft Support or your Customer Success Account Manager as the way to enable it. The section is labelled preview.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>The data encryption policy assigned to the tenant, a prerequisite for CMK direct export</strong><br><small>Tenant</small><br><small class="controls__note">Exchange Online PowerShell, Exchange admin permissions. Multi-workload DEP assignment; the eDiscovery page does not name the DEP type. It assigns the policy, so do not use it as a status check.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-M365DataAtRestEncryptionPolicyAssignment -DataEncryptionPolicy &lt;PolicyName or ID&gt;</code> <a href="https://learn.microsoft.com/purview/customer-key-manage" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>The data encryption policy assigned to the tenant, a prerequisite for CMK direct export</strong><br><small>Tenant</small><br><small class="controls__note">Exchange Online PowerShell, Exchange admin permissions. Multi-workload DEP assignment; the export page requires MDEP, which Customer Key setup identifies as Multiple Workloads. It assigns the policy, so do not use it as a status check.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-M365DataAtRestEncryptionPolicyAssignment -DataEncryptionPolicy &lt;PolicyName or ID&gt;</code> <a href="https://learn.microsoft.com/purview/customer-key-manage" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 Nothing in Microsoft's pages read for this briefing gives an administrator a switch for the feature: Learn describes enablement as a request to Microsoft Support or your Customer Success Account Manager. DEP assignment is a prerequisite for the feature, not its enablement setting.
 
-The Customer Key manage page says all DEP operations run through Exchange Online PowerShell and need Exchange admin permissions. It documents the assignment cmdlet for a multi-workload DEP; the eDiscovery page does not say which DEP type it requires, so confirm that before relying on it. The cmdlet changes the tenant's assigned policy and is not a read-only check.
+The Customer Key manage page says all DEP operations run through Exchange Online PowerShell and need Exchange admin permissions. It documents the assignment cmdlet for a multi-workload DEP; the export page requires MDEP, which Customer Key setup identifies as Multiple Workloads. The cmdlet changes the tenant's assigned policy and is not a read-only check.
 
 ## Open questions
 
-- Which DEP type satisfies the PolicyAssigned prerequisite: the multi-workload DEP assigned with `Set-M365DataAtRestEncryptionPolicyAssignment`, or another? Watch the Export search results in eDiscovery page.
 - Does the Learn page's request route for CMK on direct export differ for GCC, GCC High and DoD tenants, given that Customer Key setup for GCC High and DoD needs a US Government onboarding request? Watch the Learn page and the roadmap item.
 - What does a direct export do if the tenant is not CMK enabled at export time, and can an administrator see whether a given export was encrypted with the customer key? The page says only that the tenant must remain CMK enabled.
-- Will the feature stay request-only at general availability in January CY2027, or become available without a support request? Watch the roadmap item and Message center.
+- Will the feature stay request-only at general availability, currently targeted for January CY2027, or become available without a support request? Watch the roadmap item and Message center.
 
 <!-- rationale
 risk: Low. Learn says the feature is enabled by a request to Microsoft Support, so no source says existing export behaviour changes until a tenant asks; the exposure that remains is review set data, which is not covered.
 cost: Low. Learn names no charge specific to CMK on direct export; the cost is Customer Key itself (licences, two paid Azure subscriptions) and admin time.
 impact: Low. Only administrators who set up Customer Key and the eDiscovery users who run direct exports are involved; Learn describes no change to the export steps.
--->
-
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: final paragraph / absence: The Export search results in eDiscovery page does not name the US Government clouds. | Found: GCC: gccm.proxyservice.ediscovery.gcc.svc.cloud.microsoft; GCCH: gcch.proxyservice.ediscovery.svc.usgovcloud.microsoft; DOD: dod.proxyservice.ediscovery.svc.usgovcloud.microsoft | Fix: Replace 'The page does not name the US Government clouds, so whether and when it applies to GCC, GCC High and DoD rests on the roadmap item.' with 'The CMK section does not specify availability for GCC, GCC High or DoD; this briefing takes their planned availability and timing from the roadmap item.' | Source: https://learn.microsoft.com/purview/edisc-search-export
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance controls; Governance guidance: Before rollout; Open questions: DEP type / applicability: The correctly documented multi-workload assignment control is qualified as unconfirmed because the export page does not explicitly name its DEP type. | Found: | -Scenario | Workload: MDEP (Multiple Workloads) or EXO (Exchange) | MDEP or EXO | | Fix: Keep the command. Replace 'Multi-workload DEP assignment; the eDiscovery page does not name the DEP type.' in controls[1].note with 'Multi-workload DEP assignment; the export page requires MDEP, which Customer Key setup identifies as Multiple Workloads.' Replace the DEP-type caveat in Governance controls with the same statement. Remove the first Open questions bullet. Replace the last Before rollout bullet with 'Ask your Microsoft contact whether GCC, GCC High or DoD changes the request route, because the CMK section does not specify a cloud-specific route.' The existing cited https://learn.microsoft.com/purview/customer-key-set-up supplies the mapping. | Source: https://learn.microsoft.com/purview/customer-key-set-up
-- [supported, minor] Open questions: final bullet / date: The final question describes general availability in January CY2027 without identifying that date as a target. | Found: "status": "In development"; "targetDate": "January CY2027"; "releasePhase": ["General Availability"] | Fix: Replace the final question with 'Will the feature stay request-only at general availability, currently targeted for January CY2027, or become available without a support request? Watch the roadmap item and Message center.'
 -->

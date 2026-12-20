@@ -94,15 +94,17 @@ changes:
     note: "Correction: What's changing now says the portal walkthrough shows only the policy-tip option while the PowerShell reference lists all four NotifyUserType values; added roadmap item 396575 as a source."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-20"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -197,9 +199,9 @@ cost: Low. The only cost the sources show is admin time to review rules; the roa
 impact: Low. DLP rule authors have new notification choices; the effect on existing rules and their users is not stated.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: The stated Microsoft Purview portal route reaches the SharePoint and OneDrive rule's User Notifications control. | Found: Select Data loss prevention > Policies > + Create policy. Select Enterprise applications & devices. Select Custom from both the Categories list and the Regulations list. On the Customize advanced DLP rules page, select + Create rule. Set the User Notifications toggle to On. | Fix: Set controls[0].ui.path and its rendered table path to 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom > Assign admin units > Full directory > SharePoint sites > OneDrive accounts > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > User Notifications', retaining the existing note. The omitted intermediate headings/default selections are documented at https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
-- [supported, minor] controls[1].ui / admin-path: The stated Microsoft Purview portal route reaches the rule's User overrides section. | Found: On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. On the Customize advanced DLP rules page, select + Create rule. Under User overrides, make sure that Allow override from M365 services is NOT selected. | Fix: Set controls[1].ui.path and its rendered table path to 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom > Assign admin units > Full directory > SharePoint sites > OneDrive accounts > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > User overrides > Allow override from M365 services', as documented at https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
+- [supported, minor] controls[0].ui; Governance controls: notification row / admin-path: The stated Microsoft Purview portal path reaches the SharePoint and OneDrive rule's User Notifications section. | Found: Select Data loss prevention > Policies > + Create policy. Select Enterprise applications & devices. Select Custom from both the Categories list and the Regulations list. On the Customize advanced DLP rules page, select + Create rule. Set the User Notifications toggle to On. | Fix: Set controls[0].ui.path and the rendered path to 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom > Assign admin units > Full directory > SharePoint sites > OneDrive accounts > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > User Notifications'. These additions are headings, scope selections or already-selected defaults documented at https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external; retain the existing note. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
+- [supported, minor] controls[1].ui; Governance controls: override row / admin-path: The stated Microsoft Purview portal path reaches the rule's User overrides section. | Found: On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. ... On the Customize advanced DLP rules page, select + Create rule. ... Under User overrides, make sure that Allow override from M365 services is NOT selected. | Fix: Set controls[1].ui.path and the rendered path to 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom > Assign admin units > Full directory > SharePoint sites > OneDrive accounts > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > User overrides > Allow override from M365 services', as documented at https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
 -->

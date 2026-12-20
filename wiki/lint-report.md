@@ -1,7 +1,7 @@
 # Lint report
 
-Generated 2026-12-20T03:16:17.939Z. 1951 briefings, 110 concepts, 0 quarantined.
-Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 16 held and not published.
+Generated 2026-12-20T04:21:37.643Z. 1952 briefings, 110 concepts, 0 quarantined.
+Independent check: 696 verified, 1366 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 15 held and not published.
 
 ## Errors (0)
 
@@ -12,12 +12,11 @@ Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction 
 - _held/dataverse-agent-users-entra-agent-identity.md: held (parked since 2026-11-16, 6 attempts): 2 blocking findings (claims 33, 49)
 - _held/facilitator.md: held (parked since 2026-11-22, 4 attempts): 1 blocking finding (claim 14)
 - _held/m365-admin-center-cross-tenant-orchestrated-migration.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 25, 53, 59, 70)
-- _held/m365-admin-center-organizational-messages-now-supports-action-segments.md: held (failed since 2026-12-20, 1 attempt): 1 blocking finding (claim 27)
-- _held/m365-change-meeting-organizer-via-powershell-cmdlet-in-exchange-online.md: held (failed since 2026-12-20, 1 attempt): 3 major findings
 - _held/microsoft-copilot-studio-conversational-configuration-of-connectors-in-copilot-studio.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 28, 70)
-- _held/microsoft-purview-ediscovery-cmk-customer-managed-key-for-ediscovery-direct-us-government.md: held (failed since 2026-12-20, 1 attempt): 1 blocking finding (claim 20)
+- _held/microsoft-intune-windows-backup-for-organizations-in-intune.md: held (failed since 2026-12-20, 1 attempt): 1 blocking finding (claim 61)
+- _held/microsoft-intune-windows-enrollment-attestation.md: held (failed since 2026-12-20, 1 attempt): 1 blocking finding (claim 19)
+- _held/microsoft-purview-data-lifecycle-management-auto-archive-for-exchange-online.md: held (failed since 2026-12-20, 1 attempt): 1 blocking finding (claim 93)
 - _held/microsoft-purview-integration-with-entra-gsa-internet-access-to-enable-sensitive-file-filt.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 68, 73)
-- _held/microsoft-teams-collect-information-with-list-form-in-workflows.md: held (failed since 2026-12-20, 1 attempt): 2 blocking findings (claims 27, 79)
 - _held/planner-support-for-microsoft-information-protection-mip-content-sensitivity-labels.md: held (parked since 2026-12-03, 5 attempts): 3 blocking findings (claims 25, 45, 54)
 - _held/power-apps-manage-model-driven-app-ai-features-from-consolidated-settings.md: held (parked since 2026-11-18, 6 attempts): 8 blocking findings (claims 24, 26, 27, 28, 29, 80, 81, 82)
 - _held/retention.md: held (parked since 2026-11-18, 4 attempts): 4 blocking findings (claims 71, 73, 77, 115)
@@ -32,12 +31,13 @@ Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction 
 - concepts/enterprise-data-protection.md: body link to missing concepts/retention
 - concepts/file-upload.md: body link to missing concepts/retention
 - concepts/intelligent-recap.md: body link to missing concepts/retention
+- concepts/intune-rbac.md: body link to missing features/microsoft-intune-windows-enrollment-attestation
 - concepts/meeting-transcripts.md: body link to missing concepts/retention
 - concepts/outlook-data-files.md: body link to missing concepts/retention
 - concepts/sensitivity-labels.md: body link to missing concepts/retention
 - concepts/version-history.md: body link to missing concepts/retention
 
-## Info (2868)
+## Info (2847)
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: control "Administrator switch for LinkMasterFields and LinkChildFields on Access combo and list boxes" has neither an admin UI nor an API documented
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: low confidence, roadmap text only
 - features/access-design-access-forms-and-reports-without-22-inch-size-constraints.md: control "Whether designers can build forms and reports wider than 22 inches" has neither an admin UI nor an API documented
@@ -163,7 +163,6 @@ Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction 
 - features/m365-copilot-auto-update-document-sections-from-new-sources.md: last checked 8 days ago (re-check due)
 - features/m365-copilot-auto-update-document-sections-from-new-sources.md: control "Admin setting for this section-update capability on its own" has neither an admin UI nor an API documented
 - features/m365-copilot-automatically-generate-a-segment-of-your-target-groups-contacts.md: control "Switch for the segmentation skill on its own, separate from the plugin" has neither an admin UI nor an API documented
-- features/m365-copilot-branded-footer-in-the-m365-copilot-app.md: last checked 20 days ago (re-check due)
 - features/m365-copilot-build-interactive-reports-and-dashboards-with-pages.md: last checked 12 days ago (re-check due)
 - features/m365-copilot-build-interactive-reports-and-dashboards-with-pages.md: control "Tenant-wide switch for the new interactive reports and dashboards capability" has neither an admin UI nor an API documented
 - features/m365-copilot-business-skill-learning-from-your-system.md: last checked 9 days ago (re-check due)
@@ -391,7 +390,6 @@ Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction 
 - features/m365-copilot-list-email-attachments-in-m365-copilot.md: control "Tenant-wide switch for listing email attachments in Copilot" has neither an admin UI nor an API documented
 - features/m365-copilot-lists-in-context-iq.md: last checked 9 days ago (re-check due)
 - features/m365-copilot-lists-in-context-iq.md: control "Tenant-wide switch for referencing SharePoint lists in Copilot Chat" has neither an admin UI nor an API documented
-- features/m365-copilot-live-subtitles-on-voice-chat-in-copilot-when-using-the-quick-composer.md: last checked 20 days ago (re-check due)
 - features/m365-copilot-live-subtitles-on-voice-chat-in-copilot-when-using-the-quick-composer.md: control "Admin switch for voice chat or its live subtitles" has neither an admin UI nor an API documented
 - features/m365-copilot-local-file-support-for-agent-mode-in-excel.md: control "Switch for local file support in Agent Mode in Excel" has neither an admin UI nor an API documented
 - features/m365-copilot-local-inferencing.md: last checked 10 days ago (re-check due)
@@ -586,7 +584,6 @@ Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction 
 - features/m365-esignature-smart-tagging-for-electronically-signed-documents.md: last checked 17 days ago (re-check due)
 - features/m365-esignature-smart-tagging-for-electronically-signed-documents.md: control "Switch for automatic 'Signed' tagging and the retroactive update of existing files" has neither an admin UI nor an API documented
 - features/m365-information-barriers-ib-upgrading-from-ib-v1-to-ib-v2-with-new-capabilities.md: control "Upgrade of a Legacy-mode organisation to IB v2" has neither an admin UI nor an API documented
-- features/m365-introducing-exchange-online-cross-tenant-message-recall.md: last checked 20 days ago (re-check due)
 - features/m365-introducing-ink-canvas-for-capturing-and-developing-ideas-with-pen-and-touch.md: last checked 15 days ago (re-check due)
 - features/m365-introducing-ink-canvas-for-capturing-and-developing-ideas-with-pen-and-touch.md: control "Whether Ink Canvas is available in the tenant or to chosen users" has neither an admin UI nor an API documented
 - features/m365-m365-archive-search.md: control "Dedicated tenant-wide switch for the Archived filter in end-user SharePoint and OneDrive search" has neither an admin UI nor an API documented
@@ -663,7 +660,6 @@ Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction 
 - features/microsoft-dataverse-improved-enterprise-experiences-in-power-platform-enhance-dataverse-re.md: last checked 12 days ago (re-check due)
 - features/microsoft-dataverse-improved-enterprise-experiences-in-power-platform-improve-bulk-delete.md: last checked 12 days ago (re-check due)
 - features/microsoft-dataverse-m365-collaboration-discover-build-customize-and-extend-with-management.md: control "Controls specific to the management MCP server" has neither an admin UI nor an API documented
-- features/microsoft-dataverse-support-customer-managed-key-cmk-in-sovereign-clouds.md: related "microsoft-purview-ediscovery-cmk-customer-managed-key-for-ediscovery-direct-us-government" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-defender-for-identity-unified-identity-timeline-on-the-identity-page.md: control "Tenant-wide switch to turn the unified identity timeline on or off" has neither an admin UI nor an API documented
 - features/microsoft-defender-for-office-365-agentic-ai-phish-submission-analysis-and-response.md: control "Whether reported messages go through agentic AI grading or get AI-generated explanations" has neither an admin UI nor an API documented
 - features/microsoft-defender-for-office-365-automated-investigation-and-response-air-platform-modern.md: last checked 18 days ago (re-check due)
@@ -755,12 +751,10 @@ Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction 
 - features/microsoft-intune-ios-app-multiple-managed-accounts.md: last checked 16 days ago (re-check due)
 - features/microsoft-intune-ios-app-multiple-managed-accounts.md: control "Tenant-wide switch to enable or disable multiple managed accounts" has neither an admin UI nor an API documented
 - features/microsoft-intune-macos-custom-compliance.md: last checked 13 days ago (re-check due)
+- features/microsoft-intune-managed-device-attestation-for-ios-ipados-and-macos-device-enrollment-and.md: related "microsoft-intune-windows-enrollment-attestation" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-intune-managed-device-attestation-for-ios-ipados-and-macos-device-enrollment-and.md: last checked 18 days ago (re-check due)
 - features/microsoft-intune-managed-device-attestation-for-ios-ipados-and-macos-device-enrollment-and.md: control "Tenant-wide switch for ACME or managed device attestation on Apple enrolments" has neither an admin UI nor an API documented
 - features/microsoft-intune-new-enrollment-policies-experience-for-ios-ipados-ade.md: last checked 12 days ago (re-check due)
-- features/microsoft-intune-windows-backup-for-organizations-in-intune-501437.md: last checked 20 days ago (re-check due)
-- features/microsoft-intune-windows-backup-for-organizations-in-intune.md: last checked 20 days ago (re-check due)
-- features/microsoft-intune-windows-enrollment-attestation.md: last checked 20 days ago (re-check due)
 - features/microsoft-power-platform-governance-and-administration-auto-claim-power-apps-premium-licen.md: control "Whether auto-claim also assigns licences to users covered by a Copilot Managed Runtime spending policy" has neither an admin UI nor an API documented
 - features/microsoft-power-platform-governance-and-administration-create-and-manage-filter-based-secu.md: last checked 7 days ago (re-check due)
 - features/microsoft-power-platform-governance-and-administration-low-latency-alerts-and-metrics-in-m.md: last checked 7 days ago (re-check due)
@@ -789,7 +783,6 @@ Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction 
 - features/microsoft-purview-compliance-portal-communication-compliance-alert-improvements.md: control "Tenant-wide switch for the new alert frequency and recipient settings" has neither an admin UI nor an API documented
 - features/microsoft-purview-compliance-portal-copilot-prompt-gallery-in-data-security-posture-manage.md: control "A switch to show or hide the DSPM Copilot prompt gallery itself" has neither an admin UI nor an API documented
 - features/microsoft-purview-compliance-portal-custom-permissions-ui-enhancements-in-microsoft-purvie.md: last checked 13 days ago (re-check due)
-- features/microsoft-purview-compliance-portal-data-lifecycle-management-apply-a-retention-policy-to.md: last checked 20 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-data-lifecycle-management-bulk-replaceme-us-government.md: last checked 13 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-data-lifecycle-management-bulk-replaceme-us-government.md: control "Tenant-wide bulk replacement or removal of retention labels" has neither an admin UI nor an API documented
 - features/microsoft-purview-compliance-portal-data-lifecycle-management-bulk-replacement-or-removal.md: last checked 13 days ago (re-check due)
@@ -797,13 +790,9 @@ Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction 
 - features/microsoft-purview-compliance-portal-data-lifecycle-management-introduction-o-us-government.md: last checked 8 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-data-loss-prevention-ability-to-rename-the-policy-and.md: last checked 12 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-data-loss-prevention-ability-to-rename-the-policy-and.md: control "Tenant-wide switch for the rename capability" has neither an admin UI nor an API documented
-- features/microsoft-purview-compliance-portal-data-loss-prevention-actionable-email-notifications-fo.md: last checked 20 days ago (re-check due)
-- features/microsoft-purview-compliance-portal-data-loss-prevention-decoupling-of-policy-tips-394279.md: last checked 20 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-data-loss-prevention-dlp-policy-tip-support-in-outlook.md: last checked 18 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-data-loss-prevention-enforce-dlp-protection-upon-new-c.md: control "Separate switch for protection of unsaved content" has neither an admin UI nor an API documented
-- features/microsoft-purview-compliance-portal-data-loss-prevention-expanding-access-to-diagnostics-t.md: last checked 20 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-data-loss-prevention-m365-groups-scoping-in-teams-dlp.md: last checked 12 days ago (re-check due)
-- features/microsoft-purview-compliance-portal-data-loss-prevention-trigger-power-automate-workflows.md: last checked 20 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-dlp-policy-tip-support-in-outlook-mobile-491016.md: last checked 18 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-dlp-policy-tip-support-in-outlook-mobile.md: last checked 18 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-ediscovery-advanced-review-set-explorer.md: last checked 8 days ago (re-check due)
@@ -813,20 +802,16 @@ Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction 
 - features/microsoft-purview-compliance-portal-ediscovery-premium-hold-reports-u-s-government-clouds.md: roadmap record modified 2026-12-11T23:02:19, briefing based on 2026-11-25T00:10:31
 - features/microsoft-purview-compliance-portal-ediscovery-premium-hold-reports.md: last checked 21 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-ediscovery-premium-hold-reports.md: roadmap record modified 2026-12-11T23:02:19, briefing based on 2026-08-17T22:52:47
-- features/microsoft-purview-compliance-portal-endpoint-data-loss-prevention-endpoint-dlp-shows-full.md: last checked 20 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-endpoint-data-loss-prevention-endpoint-dlp-shows-full.md: control "How much of the target address Activity explorer shows for Endpoint DLP events" has neither an admin UI nor an API documented
 - features/microsoft-purview-compliance-portal-endpoint-data-loss-prevention-endpoint-dlp-supp-500895.md: control "Separate switch for classifying Azure RMS protected Office files" has neither an admin UI nor an API documented
 - features/microsoft-purview-compliance-portal-endpoint-data-loss-prevention-endpoint-dlp-support-cla.md: control "Separate switch for classifying Azure RMS protected Office files" has neither an admin UI nor an API documented
 - features/microsoft-purview-compliance-portal-endpoint-data-loss-prevention-optical-character-recogn.md: last checked 13 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-enhancements-to-global-exclusions-in-irm-settings.md: last checked 15 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-enhancements-to-variant-limits-and-detection-groups.md: last checked 15 days ago (re-check due)
-- features/microsoft-purview-compliance-portal-expanding-access-to-diagnostics-to-compliance-administ.md: last checked 20 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-information-barriers-v2-support-for-all-new-onboarding.md: last checked 12 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-information-protection-admin-unit-scoping-in-content-e.md: last checked 13 days ago (re-check due)
-- features/microsoft-purview-compliance-portal-information-protection-enhanced-classification-365059.md: last checked 20 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-information-protection-enhanced-classification-365059.md: control "Tenant switch to turn automatic Thai keyword spacing on devices on or off" has neither an admin UI nor an API documented
 - features/microsoft-purview-compliance-portal-information-protection-enhanced-classification-365059.md: low confidence, roadmap text only
-- features/microsoft-purview-compliance-portal-information-protection-enhanced-classification-support.md: last checked 20 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-information-protection-enhanced-classification-support.md: control "Tenant switch to turn the Thai word breaker on or off" has neither an admin UI nor an API documented
 - features/microsoft-purview-compliance-portal-information-protection-enhanced-classification-support.md: low confidence, roadmap text only
 - features/microsoft-purview-compliance-portal-information-protection-exact-data-match-adding-support.md: last checked 12 days ago (re-check due)
@@ -859,7 +844,6 @@ Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction 
 - features/microsoft-purview-compliance-portal-tip-support-in-outlook-for-mac.md: last checked 18 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-unique-counting-of-edm-matches.md: last checked 12 days ago (re-check due)
 - features/microsoft-purview-data-lifecycle-management-archive-sharepoint-files-under-retention.md: last checked 16 days ago (re-check due)
-- features/microsoft-purview-data-lifecycle-management-auto-archive-for-exchange-online.md: last checked 20 days ago (re-check due)
 - features/microsoft-purview-data-lifecycle-management-enable-version-trimming-for-data-covered-by-re.md: last checked 11 days ago (re-check due)
 - features/microsoft-purview-data-lifecycle-management-enable-version-trimming-for-data-covered-by-re.md: control "Whether SharePoint may trim versions of files covered by a retention policy" has neither an admin UI nor an API documented
 - features/microsoft-purview-data-lifecycle-management-ensure-regulatory-compliance-by-deletin-566527.md: last checked 13 days ago (re-check due)
@@ -871,21 +855,17 @@ Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction 
 - features/microsoft-purview-data-lifecycle-management-insights-and-policy-recommendations-on-sensiti.md: last checked 15 days ago (re-check due)
 - features/microsoft-purview-data-lifecycle-management-insights-and-policy-recommendations-on-sensiti.md: control "Switch or role scoping for the insights and recommendations" has neither an admin UI nor an API documented
 - features/microsoft-purview-data-lifecycle-management-legacy-teams-retention-policies-covering-copil.md: last checked 12 days ago (re-check due)
-- features/microsoft-purview-data-lifecycle-management-new-cmdlet-to-remove-retention-from-inactive-m.md: last checked 20 days ago (re-check due)
 - features/microsoft-purview-data-lifecycle-management-power-automate-integration-with-records-manage.md: last checked 17 days ago (re-check due)
 - features/microsoft-purview-data-lifecycle-management-retention-capabilities-based-on-files-last-acc.md: last checked 19 days ago (re-check due)
 - features/microsoft-purview-data-lifecycle-management-retention-capabilities-based-on-files-last-acc.md: control "Last-accessed start option for retention policies and labels" has neither an admin UI nor an API documented
-- features/microsoft-purview-data-loss-prevention-actionable-email-notifications-for-enhanced-inciden.md: last checked 20 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-adaptive-scopes-for-dlp-for-sharepoint.md: last checked 12 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-adaptive-scopes-for-dlp-for-sharepoint.md: control "Which SharePoint sites a DLP policy covers, by adaptive scope" has neither an admin UI nor an API documented
 - features/microsoft-purview-data-loss-prevention-additional-diagnostics-for-data-loss-prevention-and.md: last checked 17 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-admin-units-support-for-copilot-and-cowork-dlp.md: last checked 9 days ago (re-check due)
-- features/microsoft-purview-data-loss-prevention-ai-powered-data-loss-prevention-policy-optimizer.md: last checked 20 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-ai-powered-data-loss-prevention-policy-optimizer.md: low confidence, roadmap text only
 - features/microsoft-purview-data-loss-prevention-alert-classification-property-for-dlp-alerts-on-pur.md: last checked 11 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-alert-classification-property-for-dlp-alerts-on-pur.md: control "Tenant-wide switch for the DLP alert classification property" has neither an admin UI nor an API documented
 - features/microsoft-purview-data-loss-prevention-apply-purview-network-data-security-dlp-policies-to.md: last checked 12 days ago (re-check due)
-- features/microsoft-purview-data-loss-prevention-block-external-domain-user-action-in-dlp-for-sharep.md: last checked 20 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-collection-and-dlp-policies-for-intune-policy-manag.md: last checked 19 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-collection-and-dlp-policies-for-intune-policy-manag.md: control "Purview DLP policy for Intune MAM-protected mobile apps" has neither an admin UI nor an API documented
 - features/microsoft-purview-data-loss-prevention-data-security-for-non-microsoft-connected-apps.md: last checked 12 days ago (re-check due)
@@ -894,14 +874,10 @@ Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction 
 - features/microsoft-purview-data-loss-prevention-dlp-policy-change-insights-with-security-copilot.md: roadmap record modified 2026-12-11T00:13:55, briefing based on 2026-07-28T22:43:45
 - features/microsoft-purview-data-loss-prevention-dlp-policy-change-insights-with-security-copilot.md: low confidence, roadmap text only
 - features/microsoft-purview-data-loss-prevention-enable-dlp-diagnostics-for-all-roles-with-purview-d.md: control "Tenant switch to turn off DLP diagnostics or restrict them separately from viewing DLP policies" has neither an admin UI nor an API documented
-- features/microsoft-purview-data-loss-prevention-endpoint-dlp-now-detects-sensitivity-labels-on-file.md: last checked 20 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-enrich-defender-alerts-graph-api-with-dlp-event-dat.md: last checked 17 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-enrich-defender-alerts-graph-api-with-dlp-event-dat.md: control "Tenant switch for including DLP event data in Graph alerts" has neither an admin UI nor an API documented
-- features/microsoft-purview-data-loss-prevention-enriched-audit-data-for-matched-rules.md: last checked 20 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-extend-purview-data-security-to-the-network-layer-v.md: last checked 12 days ago (re-check due)
-- features/microsoft-purview-data-loss-prevention-file-quarantine-action-in-dlp-for-sharepoint-onedri.md: last checked 20 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-file-testing-against-sensitive-information-c-557554.md: control "Whether the classifier file test is available in the tenant" has neither an admin UI nor an API documented
-- features/microsoft-purview-data-loss-prevention-file-testing-against-sensitive-information-classifi.md: last checked 20 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-for-m365-copilot-to-safeguard-prompts.md: last checked 7 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-granular-classification-error-controls-exchange-onl.md: last checked 20 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-new-guided-experience-to-diagnose-and-resolve-dlp-i.md: last checked 12 days ago (re-check due)
@@ -950,6 +926,7 @@ Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction 
 - features/microsoft-purview-dspm-data-risk-assessments-item-level-investigation-and-remediation.md: control "Setting to disable individual remediation actions such as Remove sharing link" has neither an admin UI nor an API documented
 - features/microsoft-purview-ediscovery-add-sample-to-review-set.md: control "Tenant-wide switch or default for sampling options" has neither an admin UI nor an API documented
 - features/microsoft-purview-ediscovery-cmk-customer-managed-key-for-ediscovery-direct-export.md: control "Whether CMK for eDiscovery direct export is enabled for the tenant" has neither an admin UI nor an API documented
+- features/microsoft-purview-ediscovery-cmk-customer-managed-key-for-ediscovery-direct-us-government.md: control "Whether CMK for eDiscovery direct export is enabled for the tenant" has neither an admin UI nor an API documented
 - features/microsoft-purview-ediscovery-enhancement-of-loop-and-copilot-pages-in-review-and-export.md: control "HTML format for .loop and .page files in an export from a search" has neither an admin UI nor an API documented
 - features/microsoft-purview-ediscovery-in-product-diagnostics-to-troubleshoot-common-challenges.md: last checked 13 days ago (re-check due)
 - features/microsoft-purview-ediscovery-select-user-owned-sharepoint-embedded-container-as-a-data-sou.md: last checked 24 days ago (re-check due)
@@ -2240,7 +2217,7 @@ Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction 
 - features/m365-admin-center-google-to-entra-identity-sync-service.md: orphan (no inbound related links)
 - features/m365-admin-center-m365-copilot-billing-and-usage-usage-insights.md: orphan (no inbound related links)
 - features/m365-admin-center-new-dedicated-license-requests-page-in-m365-admin-center.md: orphan (no inbound related links)
-- features/m365-admin-center-organizational-messages-now-supports-hybrid-joined-devices.md: orphan (no inbound related links)
+- features/m365-admin-center-organizational-messages-now-supports-action-segments.md: orphan (no inbound related links)
 - features/m365-admin-center-unified-google-workspace-migration.md: orphan (no inbound related links)
 - features/m365-app-add-search-results-as-references-to-your-copilot-notebooks-in-the-m365-copilot-ap.md: orphan (no inbound related links)
 - features/m365-app-catch-up-improvements-on-web.md: orphan (no inbound related links)
@@ -2248,6 +2225,7 @@ Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction 
 - features/m365-app-microsoft-loop-require-existing-m365-group-for-new-loop-workspaces.md: orphan (no inbound related links)
 - features/m365-app-new-copilot-notebooks-design-in-the-m365-copilot-app.md: orphan (no inbound related links)
 - features/m365-app-overview-page-in-copilot-notebooks.md: orphan (no inbound related links)
+- features/m365-change-meeting-organizer-via-powershell-cmdlet-in-exchange-online.md: orphan (no inbound related links)
 - features/m365-cloud-update-rollback-all-devices.md: orphan (no inbound related links)
 - features/m365-cloud-update-rollback-by-group.md: orphan (no inbound related links)
 - features/m365-copilot-access-audio-overviews-from-the-top-of-your-word-document.md: orphan (no inbound related links)
@@ -2461,7 +2439,6 @@ Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction 
 - features/microsoft-intune-managed-device-attestation-for-ios-ipados-and-macos-device-enrollment-and.md: orphan (no inbound related links)
 - features/microsoft-intune-recovery-lock-management-for-macos.md: orphan (no inbound related links)
 - features/microsoft-intune-windows-backup-for-organizations-in-intune-501437.md: orphan (no inbound related links)
-- features/microsoft-intune-windows-backup-for-organizations-in-intune.md: orphan (no inbound related links)
 - features/microsoft-intune-windows-quality-update-management-policies-501449.md: orphan (no inbound related links)
 - features/microsoft-places-microsoft-places-support-to-gcc-cloud.md: orphan (no inbound related links)
 - features/microsoft-power-platform-governance-and-administration-auto-claim-power-apps-premium-licen.md: orphan (no inbound related links)
@@ -2507,7 +2484,6 @@ Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction 
 - features/microsoft-purview-compliance-portal-unique-counting-of-edm-matches.md: orphan (no inbound related links)
 - features/microsoft-purview-data-catalog-advanced-resource-sets.md: orphan (no inbound related links)
 - features/microsoft-purview-data-lifecycle-management-adaptive-protection-integration-with-data-life.md: orphan (no inbound related links)
-- features/microsoft-purview-data-lifecycle-management-auto-archive-for-exchange-online.md: orphan (no inbound related links)
 - features/microsoft-purview-data-lifecycle-management-azure-pst-import-us-government.md: orphan (no inbound related links)
 - features/microsoft-purview-data-lifecycle-management-insights-and-policy-recommendations-on-sensiti.md: orphan (no inbound related links)
 - features/microsoft-purview-data-lifecycle-management-new-cmdlet-to-remove-retention-from-inactive-m.md: orphan (no inbound related links)
@@ -2580,6 +2556,7 @@ Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-chat-notes.md: orphan (no inbound related links)
 - features/microsoft-teams-chat-panel-open-by-default-in-the-gallery-view-on-teams-rooms-on-android.md: orphan (no inbound related links)
 - features/microsoft-teams-choose-your-enter-key-behavior-in-teams-chat.md: orphan (no inbound related links)
+- features/microsoft-teams-collect-information-with-list-form-in-workflows.md: orphan (no inbound related links)
 - features/microsoft-teams-configurable-keyboard-shortcuts.md: orphan (no inbound related links)
 - features/microsoft-teams-consult-and-merge-a-pstn-caller-through-dtmf.md: orphan (no inbound related links)
 - features/microsoft-teams-context-preservation-in-teams.md: orphan (no inbound related links)
@@ -2890,6 +2867,7 @@ Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction 
 - concepts/adaptive-protection.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/app-management.md: related "facilitator" is held and not published (the link is dropped from the page until it returns)
 - concepts/archive-mailboxes.md: related "retention" is held and not published (the link is dropped from the page until it returns)
+- concepts/archive-mailboxes.md: related "microsoft-purview-data-lifecycle-management-auto-archive-for-exchange-online" is held and not published (the link is dropped from the page until it returns)
 - concepts/auditing.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/backup-and-recovery.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/copilot-notebooks.md: related "retention" is held and not published (the link is dropped from the page until it returns)
@@ -2899,6 +2877,7 @@ Independent check: 696 verified, 1365 verified with gaps, 0 awaiting correction 
 - concepts/file-upload.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/insider-risk-management.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/intelligent-recap.md: related "retention" is held and not published (the link is dropped from the page until it returns)
+- concepts/intune-rbac.md: related "microsoft-intune-windows-enrollment-attestation" is held and not published (the link is dropped from the page until it returns)
 - concepts/m365-archive.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/meeting-transcripts.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/memory.md: related "retention" is held and not published (the link is dropped from the page until it returns)

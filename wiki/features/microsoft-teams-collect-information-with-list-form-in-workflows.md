@@ -61,7 +61,7 @@ sources:
 videos: []
 related: ["microsoft-teams-workflow-to-automatically-add-tag-members-to-relevant-channels","data-policies","connectors"]
 controls:
-  - governs: "Whether the Workflows app is allowed or blocked for the organisation"
+  - governs: "Whether the Workflows app is allowed or blocked in the Teams admin center"
     scope: "app"
     ui:
       surface: "Teams admin center"
@@ -71,12 +71,12 @@ controls:
       kind: "powershell"
       call: "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean>"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    note: "Select the Workflows app. The Learn page says the Workflows app must be enabled in the Teams admin center for it to work. Needs the Teams Administrator role."
+    note: "Select the Workflows app. Before migration to unified app management, allow or block it in both Teams and Microsoft 365 admin center > Integrated apps, kept in sync; after migration, either admin centre can manage it."
   - governs: "Which connector actions and triggers Power Automate flows may use (data policy connector action control)"
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
-      path: "Security > Data and privacy > Data policy > policy > Edit policy > Prebuilt connectors > blockable connector > More actions > Configure connectors > Connector actions > Allow or Deny"
+      path: "Security > Data and privacy > Data protection and privacy > Data policy > policy > Edit policy > Prebuilt connectors > blockable connector > More actions > Configure connectors > Connector actions > Allow or Deny"
       docs: "https://learn.microsoft.com/power-platform/admin/connector-action-control"
     api:
       kind: "powershell"
@@ -85,7 +85,7 @@ controls:
     note: "Existing control, not specific to this trigger. Set-PowerAppDlpPolicyConnectorConfigurations updates existing rules. Applies to blockable connectors; the page says triggers can be allowed or blocked only through PowerShell."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-20"
 roadmapModified: "2026-10-27T23:05:02"
 changes:
   - date: "2026-11-22"
@@ -100,19 +100,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 80 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-20"
+    note: "Correction: removed the outdated preview label from the SharePoint When a form is submitted operation, noted that before unified app management the Workflows app is allowed or blocked in both admin centres, and completed the data policy path."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-20"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 78
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "44a6ef79ecb02dd4d83c1c6dc5f9b001"
+  contradicted: 0
+  attempts: 0
+  hash: "02303a507f9c0d2db3ef0219c5363ce8"
 ---
 
 ## What's changing
@@ -121,7 +125,7 @@ Teams Workflows gets a new trigger, **A form is submitted**, that runs a workflo
 
 Microsoft's notice MC1466757 says individual answers become workflow variables. A creator can post one response value as a parent Teams channel message and publish the rest as threaded replies. Each submitted response is stored as a SharePoint list item, and the backing list can be pinned as a tab in a Teams channel for tracking and export. Users see the trigger when they create a workflow from scratch in the Workflows app. The notice says existing workflows that use the equivalent trigger in Power Automate are not affected.
 
-The roadmap record lists the item as Launched, with a target of September CY2026, for Worldwide (Standard Multi-Tenant) on Android, Desktop, iOS, Mac and Web, in the General Availability and Targeted Release phases. MC1466757 (published 3 September 2026) gave a Targeted Release rollout from early to late September 2026 and a General Availability rollout from late September to late October 2026. It sets no act-by date. At the time of writing (November 2026) the Learn pages on creating flows in Teams do not describe this trigger, so its behaviour here is as the notice and roadmap describe it. The Teams roadmap item is Launched; the equivalent SharePoint connector operation is still labelled When a form is submitted (preview) in its reference.
+The roadmap record lists the item as Launched, with a target of September CY2026, for Worldwide (Standard Multi-Tenant) on Android, Desktop, iOS, Mac and Web, in the General Availability and Targeted Release phases. MC1466757 (published 3 September 2026) gave a Targeted Release rollout from early to late September 2026 and a General Availability rollout from late September to late October 2026. It sets no act-by date. At the time of writing (November 2026) the Learn pages on creating flows in Teams do not describe this trigger, so its behaviour here is as the notice and roadmap describe it. The SharePoint connector reference documents the equivalent When a form is submitted operation, GetOnNewItemsFromForm.
 
 ## Why it matters
 
@@ -154,7 +158,7 @@ Access to form responses follows existing SharePoint site and list permissions. 
 
 No licence or meter specific to this trigger is published at the time of writing (November 2026). The Learn page on creating flows in Teams lists an account with access to Microsoft Teams as the prerequisite for the Workflows app and names no licence, and MC1466757 names none.
 
-Power Automate's licensing pages say that Microsoft 365 licences carry seeded rights to create and run cloud flows with standard connectors. The SharePoint connector is Standard in Power Automate and documents the equivalent When a form is submitted (preview) trigger for list forms. Additional actions in a workflow must be assessed against their own connector requirements. Beyond that, the cost the sources show is admin time (communication, documentation updates and permission reviews).
+Power Automate's licensing pages say that Microsoft 365 licences carry seeded rights to create and run cloud flows with standard connectors. The SharePoint connector is Standard in Power Automate and documents the equivalent When a form is submitted trigger for list forms. Additional actions in a workflow must be assessed against their own connector requirements. Beyond that, the cost the sources show is admin time (communication, documentation updates and permission reviews).
 
 The forms are backed by SharePoint lists, so responses are stored in SharePoint. The sources read give no storage figure for them.
 
@@ -169,7 +173,7 @@ Users can build and run these workflows only if they already have permission to 
 ### Before rollout
 
 - Decide which SharePoint sites should hold form-backed lists, and tell makers to create forms there, as MC1466757 recommends.
-- Check that the Workflows app is allowed in the Teams admin center (see the first controls row) if you want users to reach the trigger.
+- Check that the Workflows app is allowed in the Teams admin center (see the first controls row) if you want users to reach the trigger. Before migration to unified app management, allow or block the app in both the Teams admin center and Microsoft 365 admin center > Integrated apps, keeping the settings synchronised. After migration, either admin centre can manage the app.
 - Review the data policies that apply to the default environment, because flows from the Workflows app are created there.
 
 ### At rollout
@@ -188,8 +192,8 @@ Users can build and run these workflows only if they already have permission to 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether the Workflows app is allowed or blocked for the organisation</strong><br><small>App</small><br><small class="controls__note">Select the Workflows app. The Learn page says the Workflows app must be enabled in the Teams admin center for it to work. Needs the Teams Administrator role.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which connector actions and triggers Power Automate flows may use (data policy connector action control)</strong><br><small>Environment</small><br><small class="controls__note">Existing control, not specific to this trigger. Set-PowerAppDlpPolicyConnectorConfigurations updates existing rules. Applies to blockable connectors; the page says triggers can be allowed or blocked only through PowerShell.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Data and privacy › Data policy › policy › Edit policy › Prebuilt connectors › blockable connector › More actions › Configure connectors › Connector actions › Allow or Deny <a href="https://learn.microsoft.com/power-platform/admin/connector-action-control" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-PowerAppDlpPolicyConnectorConfigurations -TenantId $TenantId -PolicyName $PolicyName -NewDlpPolicyConnectorConfigurations $ConnectorConfigurations</code> <a href="https://learn.microsoft.com/power-platform/admin/connector-action-control" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Workflows app is allowed or blocked in the Teams admin center</strong><br><small>App</small><br><small class="controls__note">Select the Workflows app. Before migration to unified app management, allow or block it in both Teams and Microsoft 365 admin center &gt; Integrated apps, kept in sync; after migration, either admin centre can manage it.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which connector actions and triggers Power Automate flows may use (data policy connector action control)</strong><br><small>Environment</small><br><small class="controls__note">Existing control, not specific to this trigger. Set-PowerAppDlpPolicyConnectorConfigurations updates existing rules. Applies to blockable connectors; the page says triggers can be allowed or blocked only through PowerShell.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Data and privacy › Data protection and privacy › Data policy › policy › Edit policy › Prebuilt connectors › blockable connector › More actions › Configure connectors › Connector actions › Allow or Deny <a href="https://learn.microsoft.com/power-platform/admin/connector-action-control" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-PowerAppDlpPolicyConnectorConfigurations -TenantId $TenantId -PolicyName $PolicyName -NewDlpPolicyConnectorConfigurations $ConnectorConfigurations</code> <a href="https://learn.microsoft.com/power-platform/admin/connector-action-control" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -197,13 +201,13 @@ Microsoft's notice says no new administrative controls are introduced and that e
 
 The notice also names SharePoint site and list permissions, retention policies and restrictions on site or list creation. Those are not in the table because the notice names them without a path.
 
-The connector action page says connector actions can be configured for blockable connectors, not unblockable connectors or custom connectors, and the data policy connector classification page lists SharePoint among the connectors that cannot be blocked. The SharePoint connector reference documents the equivalent When a form is submitted (preview) trigger, operation GetOnNewItemsFromForm, and classifies the connector as Standard for Power Automate. MC1466757 nevertheless says existing DLP policies that block the trigger continue to apply; the notice and connector-control documentation do not explain that difference.
+The connector action page says connector actions can be configured for blockable connectors, not unblockable connectors or custom connectors. The data policy connector classification page lists SharePoint among connectors that cannot be blocked using classic data policies; it also says advanced connector policies (ACP) can limit or block those connectors. The SharePoint connector reference documents the equivalent When a form is submitted trigger, operation GetOnNewItemsFromForm, and classifies the connector as Standard for Power Automate. MC1466757 nevertheless says existing DLP policies that block the trigger continue to apply; the notice and connector-control documentation do not explain that difference.
 
 The Teams admin center needs the Teams Administrator role. For tenant-level data policies, sign in as a Power Platform Administrator. For environment-level policies, use Power Apps Environment Admin permissions, or the System Administrator role instead when the environment has a Dataverse database.
 
 ## Open questions
 
-- How can a data policy block this trigger, given that MC1466757 says policies that block it continue to apply while the SharePoint connector is documented as unblockable? Watch the Power Platform data policy pages and Message center.
+- How can a data policy block this trigger, given that MC1466757 says policies that block it continue to apply while classic data policies document SharePoint as unblockable? Watch the Power Platform data policy pages and Message center.
 - Are the forms and backing lists created in a site chosen by the creator or in a default location, and can administrators restrict where they are created? The notice says only that existing site and list creation restrictions apply.
 - Is there an audit event specific to this Teams list-form trigger? None was found at the time of writing (November 2026). General cloud-flow run history lists executions, including status, start time, duration, inputs and outputs, and can be downloaded as CSV.
 
@@ -213,13 +217,8 @@ cost: Low. The only cost the sources show is admin time to communicate and revie
 impact: Medium. Users who can create workflows in Teams see a new trigger and can start collecting form responses in SharePoint lists, which may create new lists and sites.
 -->
 
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Cost and licensing; Governance controls / behaviour: The equivalent SharePoint connector operation is still labelled When a form is submitted (preview) in its cited reference. | Found: ### When a form is submitted - Operation ID: - GetOnNewItemsFromForm This operation triggers a flow when a list, document generation, or file upload form is submitted. | Fix: Replace the preview-status comparison in What's changing with 'The SharePoint connector reference documents the equivalent When a form is submitted operation, GetOnNewItemsFromForm.' Remove '(preview)' from the operation name in Cost and licensing and Governance controls. The current connector reference reserves the preview qualification for document generation forms; the SDK reference still uses the older preview name. | Source: https://learn.microsoft.com/connectors/sharepointonline/
-- [contradicted, blocker] controls[0].governs; controls[0].note; Governance guidance: Before rollout / applicability: The Teams admin center app-state control is sufficient on its own to decide Workflows availability for the organisation. | Found: If your organization isn't migrated to unified app management, allow or block the agent or app in Teams admin center and under the Integrated apps page in Microsoft 365 admin center. | Fix: Add to controls[0].note, its rendered note and the Workflows availability checklist item: 'Before migration to unified app management, allow or block the app in both the Teams admin center and Microsoft 365 admin center > Integrated apps, keeping the settings synchronised. After migration, either admin centre can manage the app.' Cite https://learn.microsoft.com/microsoftteams/manage-apps. Keep the documented Teams path and PowerShell call unchanged. | Source: https://learn.microsoft.com/microsoftteams/manage-apps
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: second table row / admin-path: The printed Power Platform admin center path reaches the connector-action Allow or Deny control. | Found: On the Data protection and privacy page, select Data policy. ... Select Configure connectors and then Connector actions. ... Use the side panel to allow or deny specific actions. | Fix: Set controls[1].ui.path and the rendered path to 'Security > Data and privacy > Data protection and privacy > Data policy > policy > Edit policy > Prebuilt connectors > blockable connector > More actions > Configure connectors > Connector actions > Allow or Deny'. The omitted Data protection and privacy step is a page heading, not an additional selection. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
-- [supported, minor] Governance controls; Open questions / applicability: The connector classification page lists SharePoint among connectors that cannot be blocked. | Found: The following connectors can't be blocked by using data policies. ... SharePoint ... Use advanced connector policies (ACP) to limit or block these connectors. | Fix: Replace the classification clause with 'The data policy connector classification page lists SharePoint among connectors that cannot be blocked using classic data policies; it also says advanced connector policies (ACP) can limit or block those connectors.' In the first open question, replace 'while the SharePoint connector is documented as unblockable' with 'while classic data policies document SharePoint as unblockable'. Cite https://learn.microsoft.com/power-platform/admin/dlp-connector-classification. | Source: https://learn.microsoft.com/power-platform/admin/dlp-connector-classification
-- [supported, minor] Governance controls / role: Manage data policies specifies Power Platform Administrator for tenant-level policies. | Found: To follow the steps described in this article for tenant-level policies, sign in as a user with the Power Platform Administrator role. | Fix: Keep the tenant-level role sentence and add 'The connector action control article separately instructs administrators to sign in as a System Administrator and requires Power Apps maker access and completion of its user consent process to retrieve connector actions.' Cite https://learn.microsoft.com/power-platform/admin/connector-action-control. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
+- [supported, minor] What's changing; Cost and licensing; Governance controls / behaviour: The SharePoint connector reference documents When a form is submitted, operation GetOnNewItemsFromForm, for list forms. | Found: When a form is submitted ... Operation ID: ... GetOnNewItemsFromForm ... This operation triggers a flow when a list, document generation, or file upload form is submitted. | Fix: After the operation reference, add: 'The SharePoint connector reference does not label this operation preview, although the Azure Connectors SDK reference still calls the equivalent trigger "When a form is submitted (preview)".' Cite https://learn.microsoft.com/dotnet/api/azure.connectors.sdk.sharepointonline.models.sharepointonlineonnewitemsfromformtriggerpayload?view=azure-dotnet. That page states: 'Typed trigger payload for the OnNewItemsFromForm trigger (SharePointOnline "When a form is submitted (preview)", operationId: GetOnNewItemsFromForm).' Keep the roadmap status Launched. | Source: https://learn.microsoft.com/connectors/sharepointonline/
 -->

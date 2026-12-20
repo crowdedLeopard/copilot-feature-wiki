@@ -17,8 +17,8 @@ impact: "low"
 defaultState: "admin-opt-in"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Not yet published. Neither the roadmap item nor the Invoke-ChangeMeetingOrganizer reference page names a licence or meter for this cmdlet."
+  model: "included"
+  notes: "Each user who accesses Exchange Online must be assigned to a subscription plan. No cmdlet-specific licence or meter is documented at the time of writing (November 2026)."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["exchange","outlook","powershell","teams","gcc","gcc-high","dod"]
 sources:
@@ -30,6 +30,9 @@ sources:
     kind: "learn"
   - title: "Exchange Online service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description"
+    kind: "learn"
+  - title: "Find the permissions required to run any Exchange cmdlet"
+    url: "https://learn.microsoft.com/powershell/exchange/find-exchange-cmdlet-permissions"
     kind: "learn"
 videos: []
 related: []
@@ -44,7 +47,7 @@ controls:
     note: "Exchange Online only; needs assigned permissions, role not named on the page. Use -Subject instead of -EventId for a subject match, -WhatIf to preview."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-20"
 roadmapModified: "2026-09-29T23:05:21"
 changes:
   - date: "2026-11-23"
@@ -55,28 +58,32 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-20"
+    note: "Corrected: removed unsupported statements about the previous organiser; online meeting wording now follows the cmdlet reference; licensing set to included under the Exchange Online subscription requirement; linked the cmdlet permissions guidance."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-20"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 56
-  unconfirmed: 3
-  contradicted: 1
-  attempts: 1
-  hash: "298d399fda32a84536d672db2c52baa3"
+  claims: 62
+  confirmed: 62
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "5a41bc868a622941d4e0a0022948247e"
 ---
 
 ## What's changing
 
 Exchange Online administrators can now change the organiser of an existing meeting or meeting series with the Invoke-ChangeMeetingOrganizer cmdlet. The roadmap item gives continuity as the reason: a long-running series can keep its history when the organiser changes role, is on leave or is being offboarded. It also states that the new organiser can maintain the event's properties, including time, recurrence, attendees and description.
 
-The cmdlet reference says the change takes effect from the next instance of the series or from a date you set with `-TransferSeriesStartDate`. Instances before that date stay in the original organiser's calendar; later instances move to the new organiser's calendar. The previous organiser is not kept as an attendee, though the new organiser can invite them again. Attendees in the same Exchange Online organisation do not need to re-RSVP, and their calendar entries are updated silently, keeping local settings such as Reminder and Category.
+The cmdlet reference says the change takes effect from the next instance of the series or from a date you set with `-TransferSeriesStartDate`. Instances before that date stay in the original organiser's calendar; later instances move to the new organiser's calendar. Attendees in the same Exchange Online organisation do not need to re-RSVP, and their calendar entries are updated silently, keeping local settings such as Reminder and Category.
 
-The reference page also sets out what is not seamless. Attendees outside the organisation, and attendees with on-premises mailboxes in a hybrid deployment, receive a message from the old organiser ending the series and then an invitation from the new organiser, so they need to re-RSVP. For Teams-enabled meetings the cmdlet does not change the organiser of the Teams online meeting, and the new organiser should update the series with new Teams meeting information. OneDrive attachments and links may not be accessible to the new organiser.
+The reference page also sets out what is not seamless. Attendees outside the organisation, and attendees with on-premises mailboxes in a hybrid deployment, receive a message from the old organiser ending the series and then an invitation from the new organiser, so they need to re-RSVP. For meetings with online meeting information, the new organiser might not have permission to join or manage the existing online meeting and should manually update the series with new online meeting information. OneDrive attachments and links may not be accessible to the new organiser.
 
 The roadmap record shows the item as Launched in General Availability, with a target of June CY2026, for Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD. The roadmap item also says a later feature will let users change the organiser in Modern Calendar in OWA, New Outlook and Teams, with the new organiser having to accept before the transfer completes; that feature is not part of this item.
 
@@ -105,12 +112,12 @@ No source says existing behaviour changes for users on arrival, so if nobody act
 
 **Change & support**
 
-- Teams-enabled meetings keep the old Teams online meeting organiser, so the new organiser may be unable to join or manage the meeting until they update the series. Expect help desk calls after offboarding transfers.
+- For meetings with online meeting information, the new organiser might not have permission to join or manage the existing online meeting and should manually update the series with new online meeting information. Expect help desk calls after offboarding transfers.
 - A series that has been transferred once cannot have the portion that remains on the original organiser's calendar transferred again. The reference page also says the cmdlet transfers only meetings on the user's default calendar and not meetings in Group or Shared mailboxes.
 
 ## Cost and licensing
 
-No licence or meter for this cmdlet is documented. The roadmap item and the Invoke-ChangeMeetingOrganizer reference page name none, and the page lists no charge. A licence for this feature is not yet published; the Exchange Online service description, searched at the time of writing (November 2026), does not mention it either.
+No licence or meter for this cmdlet is documented. The roadmap item and the Invoke-ChangeMeetingOrganizer reference page name none, and the page lists no charge. Exchange Online publishes a user subscription requirement, but no cmdlet-specific licence is documented; the Exchange Online service description, searched at the time of writing (November 2026), does not mention the cmdlet either.
 
 The costs the sources show are indirect: administrator time to find the meeting and run the command, and communication to external attendees who receive a new invitation and must re-RSVP.
 
@@ -126,7 +133,7 @@ The roadmap record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and Do
 
 ### Before rollout
 
-- Decide who in your organisation may run `Invoke-ChangeMeetingOrganizer`, and check the permissions assigned for it against the guidance on finding the permissions required to run any Exchange cmdlet.
+- Decide who should perform meeting transfers in your offboarding and leave procedures.
 - Add the transfer to your offboarding and leave procedures, with the owner of the step named.
 - Write the message you will send to external and hybrid attendees, who receive an ending message and a new invitation.
 
@@ -153,31 +160,19 @@ The roadmap record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and Do
 </tbody>
 </table>
 
-The only documented control is the cmdlet itself. The reference page says you need assigned permissions to run it and links to guidance on finding the permissions required, but does not name a role or role group for this cmdlet, so confirm which role groups hold it in your tenant. Microsoft Learn documents no admin-centre screen for the transfer at the time of writing (November 2026).
+The only documented control is the cmdlet itself. The reference page says you need assigned permissions to run it and links to guidance on [finding the permissions required to run any Exchange cmdlet](https://learn.microsoft.com/powershell/exchange/find-exchange-cmdlet-permissions), but does not name a role or role group for this cmdlet, so confirm which role groups hold it in your tenant. Microsoft Learn documents no admin-centre screen for the transfer at the time of writing (November 2026).
 
 The cmdlet has no tenant-wide on or off switch documented on its reference page. `-WhatIf` and `-Confirm` are the cmdlet's own safety switches and apply per command.
 
 ## Open questions
 
-- Which licence, if any, does this cmdlet require, and will Microsoft publish it on the Exchange Online service description or the cmdlet page?
+- Will Microsoft publish a cmdlet-specific licence requirement on the Exchange Online service description or cmdlet page?
 - Which Exchange role or role group is assigned the cmdlet by default, and can it be delegated to a narrower group?
 - Does a transfer produce an audit record, and under which event name? The cmdlet page does not say.
 - When will the user-initiated transfer in Modern Calendar in OWA, New Outlook and Teams be available, and will it need the same permissions as the cmdlet? Watch the roadmap and Message center.
 
 <!-- rationale
-risk: Medium. The cmdlet changes who owns a meeting, and for attendees outside the organisation it ends the old series and sends a new invitation; the Teams online meeting is not updated.
-cost: Low. The only cost the sources show is admin time and attendee communication; the roadmap item and the cmdlet page name no licence or meter, and licensing is not yet published.
+risk: Medium. The cmdlet changes who owns a meeting, and for attendees outside the organisation it ends the old series and sends a new invitation; existing online meeting information may need updating.
+cost: Low. The only cost the sources show is admin time and attendee communication; the roadmap item and the cmdlet page name no licence or meter, and no cmdlet-specific licence or meter is documented.
 impact: Low. Only administrators run it, and only the attendees of meetings an admin chooses to transfer notice; nothing reaches other users unless an admin acts.
--->
-
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing / behaviour: The previous organiser is not retained as an attendee after transfer. | Found: Searched: "Invoke-ChangeMeetingOrganizer" "previous organizer" "Teams"; "Invoke-ChangeMeetingOrganizer" "attendee" "previous"; "Invoke-ChangeMeetingOrganizer" "removed" "organizer". Read the full cmdlet reference and Learn excerpts; no statement of removal. | Fix: Remove 'The previous organiser is not kept as an attendee' from What's changing: the current reference does not state the previous organiser's attendee status.
-- [unsupported, major] What's changing / behaviour: The new organiser can invite the previous organiser again after transfer. | Found: Searched: "Invoke-ChangeMeetingOrganizer" "attendee" "previous"; "Invoke-ChangeMeetingOrganizer" "previous organizer" "Teams". Read Invoke-ChangeMeetingOrganizer and Learn excerpts; no passage states this reinvitation behaviour. | Fix: Remove 'though the new organiser can invite them again' from What's changing. Do not replace it with an inferred claim about the previous organiser.
-- [unsupported, major] What's changing; Risk assessment: Change & support; rationale: risk / behaviour: The cmdlet leaves the Teams online meeting organiser unchanged. | Found: Searched: "Invoke-ChangeMeetingOrganizer" "Teams online meeting"; "Invoke-ChangeMeetingOrganizer" "Teams" "organizer" "change". Read the cmdlet reference and Learn results; generic Teams Q&A does not establish this cmdlet's organiser behaviour. | Fix: Replace the explicit Teams-organiser statements in What's changing and Risk assessment with 'For meetings with online meeting information, the new organiser might not have permission to join or manage the existing online meeting and should manually update the series with new online meeting information.' Replace 'the Teams online meeting is not updated' in the risk rationale with 'existing online meeting information may need updating'. This is the wording supported by https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout; Governance controls / behaviour: Microsoft provides guidance for finding the roles and role groups that permit a specified Exchange cmdlet. | Found: This procedure shows the role-based access control (RBAC) management roles and role groups that give you access to a specified cmdlet | Fix: Add https://learn.microsoft.com/powershell/exchange/find-exchange-cmdlet-permissions to sources and link the existing permissions-discovery guidance to it. | Source: https://learn.microsoft.com/powershell/exchange/find-exchange-cmdlet-permissions
-- [supported, minor] front matter: licensing.model; Cost and licensing; Open questions; rationale: cost / licensing: Licensing is unknown because no licence specific to this cmdlet has been published. | Found: Each user who accesses the Exchange Online service must be assigned to a subscription plan, and each user subscription has its own mailbox. | Fix: Set licensing.model to included. Replace licensing.notes with 'Each user who accesses Exchange Online must be assigned to a subscription plan. No cmdlet-specific licence or meter is documented at the time of writing (November 2026).' Replace 'A licence for this feature is not yet published' in Cost and licensing with 'Exchange Online publishes a user subscription requirement, but no cmdlet-specific licence is documented.' Replace 'licensing is not yet published' in the cost rationale with 'no cmdlet-specific licence or meter is documented'. Replace the licensing open question with 'Will Microsoft publish a cmdlet-specific licence requirement on the Exchange Online service description or cmdlet page?' Retain the service-description citation. | Source: https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description
-- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: The checklist asks readers to check assigned cmdlet permissions, but the controls table has no permissions control row. | Found: Before rollout: 'check the permissions assigned for it against the guidance on finding the permissions required to run any Exchange cmdlet'; table's sole row: 'Changing the organiser of a meeting or meeting series'. | Fix: Replace the first Before rollout bullet with 'Decide who should perform meeting transfers in your offboarding and leave procedures.' Keep the permissions-discovery guidance in Governance controls; do not add a control row.
 -->

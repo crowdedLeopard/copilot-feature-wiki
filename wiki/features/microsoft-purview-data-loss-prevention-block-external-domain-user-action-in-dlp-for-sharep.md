@@ -70,15 +70,17 @@ changes:
     note: "Corrected the admin path to show both Custom selections and the wizard pages, removed an unsupported claim about alternate addresses, and trimmed checklist items that named controls without a table row."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -176,8 +178,8 @@ cost: Low. The only cost the sources show is admin time to build and test rules;
 impact: Low. Compliance admins configure it. External collaborators can notice when a matching file stops opening; Learn notes that users in neither list are also blocked by default when a file matches both an allow rule and a block rule. User notifications are not supported.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Microsoft Purview portal route through both Custom selections, Define policy settings, Customize advanced DLP rules and Create rule reaches Actions. | Found: Select Custom from both the Categories list and the Regulations list. On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. On the Customize advanced DLP rules page, select + Create rule. | Fix: Extend the supported route to the control and include the intervening heading/default option: 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories: Custom > Regulations: Custom > Assign admin units > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > Actions > Restrict access or encrypt the content in Microsoft 365 locations > Block access for specific external domains or users'. Keep the existing prose instructing readers to choose SharePoint sites and/or OneDrive accounts on the way. The cited procedure confirms both Custom selections; the pre-check's missing-word warning is not a wrong-label finding. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Microsoft Purview portal route through both Custom selections, Define policy settings and Create rule reaches Actions. | Found: Select Custom from both the Categories list and the Regulations list. On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. On the Customize advanced DLP rules page, select + Create rule. | Fix: Set controls[0].ui.path and the rendered route to 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories: Custom > Regulations: Custom > Assign admin units > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > Actions > Restrict access or encrypt the content in Microsoft 365 locations > Block access for specific external domains or users', as documented at https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external. Keep the existing instruction to select SharePoint sites and/or OneDrive accounts on the way. The Custom labels are correct; the automatic missing-word warning is not a contradiction. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
 -->

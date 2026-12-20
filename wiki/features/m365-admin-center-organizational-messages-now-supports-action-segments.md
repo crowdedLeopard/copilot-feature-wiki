@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "Advanced targeting, which includes Usage, needs a tenant with Microsoft 365 E3 or E5, Office 365 E3 or E5, or Windows Enterprise E3 or E5. The segments cover users with a Microsoft Copilot licence. No separate price or meter for Action Segments is documented at the time of writing (November 2026)."
+  notes: "Usage is an advanced feature available when the tenant has at least one Microsoft 365 E3, E5, or E7 licence, Office 365 E3, E5, or E7 licence, or Windows Enterprise E3, E5, or E7 licence. The segments cover users with a Microsoft Copilot licence. No separate price or meter for Action Segments is documented at the time of writing (November 2026)."
 audiences: ["m365-admin","change-adoption"]
 tags: ["organizational-messages","m365-admin-center","adoption","m365-copilot","licensing"]
 sources:
@@ -44,7 +44,7 @@ controls:
       path: "Show all > Reports > Organizational messages > Top actions > Create a message > Objective > Adoption > Location > Windows Spotlight > Template > Create your own > Customize > Recipients > Select message recipients > Target audience > Usage"
       docs: "https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365"
     api: null
-    note: "Offered only when the tenant has a qualifying E3 or E5 licence. Usage does not require Adoption Score group-level insights. Segments: Inactive Copilot users; Inactive Copilot users in Teams."
+    note: "Offered only when the tenant has a qualifying E3, E5, or E7 licence. Usage does not require Adoption Score group-level insights. Segments: Inactive Copilot users; Inactive Copilot users in Teams."
   - governs: "Who can write and schedule organizational messages"
     scope: "user"
     ui:
@@ -66,7 +66,7 @@ controls:
     note: "Learn lists cancel, delete, approve and copy as the actions available from Manage messages."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-20"
 roadmapModified: "2026-07-13T23:07:14"
 changes:
   - date: "2026-11-23"
@@ -81,19 +81,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 47 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-20"
+    note: "Corrected the licence condition for advanced targeting, including Usage: Microsoft 365, Office 365 and Windows Enterprise E7 licences also qualify, alongside E3 and E5."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-20"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 46
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "107d765b32fe5bfefa7b79485a5be1c3"
+  contradicted: 0
+  attempts: 0
+  hash: "ba71a01ce1e66d176693dc40cfb29878"
 ---
 
 ## What's changing
@@ -135,7 +139,7 @@ Qualifying message authors can select Usage in the message wizard without enabli
 
 ## Cost and licensing
 
-Learn lists "Advanced targeting by group level aggregates, including Department, Location, Company, and Usage" among the advanced features of organizational messages. Those features are available when the tenant has at least one of: Microsoft 365 E3 or E5, Office 365 E3 or E5, or Windows Enterprise E3 or E5. Source: [Organizational messages in the Microsoft 365 admin center](https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365).
+Learn lists "Advanced targeting by group level aggregates, including Department, Location, Company, and Usage" among the advanced features of organizational messages. Usage is an advanced feature available when the tenant has at least one Microsoft 365 E3, E5, or E7 licence, Office 365 E3, E5, or E7 licence, or Windows Enterprise E3, E5, or E7 licence. Source: [Organizational messages in the Microsoft 365 admin center](https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365).
 
 The two predefined segments only include users who hold a Microsoft Copilot licence, so the segments are empty for anyone without one. The Learn page documents no separate price or meter for Action Segments at the time of writing (November 2026). The indirect cost is the time of message authors and approvers, plus any Intune policy work needed for Windows surfaces.
 
@@ -155,7 +159,7 @@ The two predefined segments only include users who hold a Microsoft Copilot lice
 
 ### Before rollout
 
-- Confirm the tenant holds one of the licences that unlock advanced targeting; if it does not, the Usage option is part of the advanced features that Learn says are restricted to those tenants.
+- Confirm the tenant holds at least one Microsoft 365 E3, E5, or E7 licence, Office 365 E3, E5, or E7 licence, or Windows Enterprise E3, E5, or E7 licence; if it does not, the Usage option is part of the advanced features that Learn says are restricted to those tenants.
 - Decide which people hold the Organizational Messages Writer and Organizational Messages Approver roles, and assign them in the Microsoft 365 admin center.
 
 ### At rollout
@@ -176,7 +180,7 @@ The two predefined segments only include users who hold a Microsoft Copilot lice
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether a message is targeted by usage segment (Usage audience)</strong><br><small>Tenant</small><br><small class="controls__note">Offered only when the tenant has a qualifying E3 or E5 licence. Usage does not require Adoption Score group-level insights. Segments: Inactive Copilot users; Inactive Copilot users in Teams.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Show all › Reports › Organizational messages › Top actions › Create a message › Objective › Adoption › Location › Windows Spotlight › Template › Create your own › Customize › Recipients › Select message recipients › Target audience › Usage <a href="https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether a message is targeted by usage segment (Usage audience)</strong><br><small>Tenant</small><br><small class="controls__note">Offered only when the tenant has a qualifying E3, E5, or E7 licence. Usage does not require Adoption Score group-level insights. Segments: Inactive Copilot users; Inactive Copilot users in Teams.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Show all › Reports › Organizational messages › Top actions › Create a message › Objective › Adoption › Location › Windows Spotlight › Template › Create your own › Customize › Recipients › Select message recipients › Target audience › Usage <a href="https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who can write and schedule organizational messages</strong><br><small>User</small><br><small class="controls__note">The Organizational Messages Approver role is assigned the same way. The request body sets principalId, roleDefinitionId and directoryScopeId.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Show all › Users › Active users › user › Roles › Manage roles › Admin center access › Show all by category › Other › Organizational Messages Writer <a href="https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/roleManagement/directory/roleAssignments</code> <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Cancelling or deleting a scheduled or active message</strong><br><small>Tenant</small><br><small class="controls__note">Learn lists cancel, delete, approve and copy as the actions available from Manage messages.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Show all › Reports › Organizational messages › Manage messages <a href="https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -194,14 +198,12 @@ Microsoft Learn documents no API for authoring, targeting or cancelling organiza
 
 <!-- rationale
 risk: Low. It adds a way for message authors to choose recipients by Copilot usage; the two segments hold only users with a Microsoft Copilot licence, and authoring is gated by the Organizational Messages Writer role.
-cost: Low. The Learn page ties advanced targeting, including Usage, to Microsoft 365, Office 365 or Windows Enterprise E3 or E5 licences and documents no separate meter; the cost is author and approver time.
+cost: Low. The Learn page ties advanced targeting, including Usage, to Microsoft 365, Office 365 or Windows Enterprise E3, E5, or E7 licences and documents no separate meter; the cost is author and approver time.
 impact: Low. Admins and message authors choose it; end users notice only a message an author aims at them, which for these segments means Copilot-licensed users who have not used Copilot recently.
 -->
 
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; Scope; controls[0].note; Before rollout; rationale: cost / licensing: Usage advanced targeting requires a tenant with Microsoft 365 E3/E5, Office 365 E3/E5 or Windows Enterprise E3/E5, and is offered only to tenants with a qualifying E3 or E5 licence. | Found: Microsoft 365 E3, E5, or E7 license Office 365 E3, Office 365 E5, or Office 365 E7 license Windows Enterprise E3, E5, or E7 license | Fix: Replace the qualifying-licence requirement wherever repeated with: 'Usage is an advanced feature available when the tenant has at least one Microsoft 365 E3, E5, or E7 licence, Office 365 E3, E5, or E7 licence, or Windows Enterprise E3, E5, or E7 licence.' Replace 'qualifying E3 or E5 licence' in controls[0].note and the rendered table with 'qualifying E3, E5, or E7 licence'; include E7 in the before-rollout requirement and cost rationale. | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; Cost and licensing; controls[0].note / licensing: The included licensing model reflects access to Usage as an advanced feature under a qualifying existing product licence. | Found: Admins and users can access these advanced features for organizational messages when the tenant has at least one of the following licenses: | Fix: Keep licensing.model as 'included'. Append to controls[0].note and its rendered note: 'The main Learn page includes Office 365 in its general advanced-features requirement, but the FAQ says Windows custom messages require Windows Enterprise E3, E5, or E7, or Microsoft 365 E3, E5, or E7; check this distinction for the Windows Spotlight > Create your own route.' Cite https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq. | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365
+- [supported, minor] controls[0].ui; What's changing; Governance controls / admin-path: The printed Microsoft 365 admin center route through Show all, Reports, Organizational messages and the message wizard reaches Target audience > Usage. | Found: Under the Top actions section of the Organizational messages page, select Create a message. ... at the Recipients step and Select message recipients page of the Create a message wizard, the following options are available for a Target audience | Fix: Keep the path. Add to controls[0].note: 'The overview ties Create your own to the general advanced-feature licences, but the FAQ says Windows custom messages require Windows Enterprise E3, E5, or E7, or Microsoft 365 E3, E5, or E7.' Cite https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq for this differing requirement. | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365
 -->

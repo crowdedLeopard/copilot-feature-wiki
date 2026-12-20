@@ -3,7 +3,7 @@
   "roadmapId": 500894,
   "title": "Microsoft Purview DLP: Diagnostics opened to Compliance Administrator, Security Administrator and Organization Management",
   "status": "verified-with-gaps",
-  "date": "2026-11-30",
+  "date": "2026-12-20",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -12,25 +12,25 @@
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "pass",
   "notes": [
-    "claim 72: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+    "claim 69: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
   ],
   "hold": null,
   "counts": {
-    "claims": 73,
-    "confirmed": 71,
+    "claims": 71,
+    "confirmed": 68,
     "unconfirmed": 2,
-    "contradicted": 0,
+    "contradicted": 1,
     "blocker": 0,
     "major": 1,
-    "minor": 2
+    "minor": 3
   },
-  "summary": "The roadmap facts, diagnostic capabilities, licensing background and both access-management controls are supported. Two descriptive assertions should be narrowed, and the permissions discussion should acknowledge Microsoft's conflicting descriptions of which default groups hold Role Management.",
+  "summary": "The briefing passes: the roadmap facts, diagnostic capabilities, role assignments and control routes are supported. Microsoft does not substantiate who performs most DLP troubleshooting or guarantee that end users notice nothing; these descriptive claims should be narrowed. The permissions sources disagree about Purview Administrators, and the diagnostic entry point named in the checklist has no controls row.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap expands DLP Diagnostics access beyond Global Admin to Compliance Administrator, Security Administrator and Organization Management.",
+      "claim": "The access expansion is beyond the previous Global Admin access.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We are expanding the access to Diagnostics beyond Global Admin to: Compliance Administrator, Security Administrator and Organization Management.",
@@ -39,9 +39,42 @@
     },
     {
       "n": 2,
+      "where": "title; summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap expands DLP Diagnostics access to Compliance Administrator.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We are expanding the access to Diagnostics beyond Global Admin to: Compliance Administrator, Security Administrator and Organization Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap expands DLP Diagnostics access to Security Administrator.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We are expanding the access to Diagnostics beyond Global Admin to: Compliance Administrator, Security Administrator and Organization Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "title; summary; What's changing; Scope; controls[0]",
+      "type": "record",
+      "claim": "The roadmap expands DLP Diagnostics access to Organization Management.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We are expanding the access to Diagnostics beyond Global Admin to: Compliance Administrator, Security Administrator and Organization Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -49,7 +82,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 6,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is February CY2026.",
@@ -60,7 +93,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 7,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is October CY2025.",
@@ -71,7 +104,18 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 8,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The release phases are General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -82,7 +126,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 10,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -93,51 +137,29 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The record lists General Availability and Preview as release phases.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-02-10T00:15:36.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-02-10T00:15:36\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: defaultState; What's changing; Why it matters",
-      "type": "absence",
-      "claim": "Microsoft does not explicitly state the default state of this access expansion.",
+      "n": 11,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "Microsoft has not stated the default state of the access expansion beyond the documented role list.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Purview DLP diagnostics tenant setting enable disable default; Purview Solutions diagnostics enable disable tenant. Read roadmap and self-help diagnostics page: role eligibility and gradual availability, but no explicit default or activation requirement.",
+      "quote": "Searched: Purview DLP Diagnostics enable disable tenant default Check-PurviewConfig PowerShell. Read roadmap, self-help diagnostics, Purview permissions and Check-PurviewConfig search excerpts; no default or enablement prerequisite for this expansion is stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
+      "n": 12,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The licensing model is included, based on the published licensing of the DLP workloads this diagnostic option supports.",
+      "claim": "The licensing model is included within the licences that cover the DLP workload.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Which licenses provide the rights for a user to benefit from the service? ... Microsoft 365 E5/A5/G5/E3/A3/G3 ... Endpoint Data Loss Prevention (DLP) | Included",
+      "quote": "Which licenses provide the rights for a user to benefit from the service? Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
+      "n": 13,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "Microsoft 365 E3 provides rights for DLP in Exchange Online, SharePoint Online and OneDrive for Business.",
@@ -148,7 +170,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 14,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "Microsoft 365 E5 includes Endpoint DLP.",
@@ -159,32 +181,32 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 15,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
       "claim": "A diagnostics-specific licence requirement is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview DLP diagnostics license meter. Read self-help diagnostics, Microsoft Purview service description (searched diagnostic and DLP sections), and billing models. No separate entitlement for Solutions-page DLP diagnostics was stated.",
+      "quote": "Searched: \"Purview\" \"self-help diagnostics\" \"licensing\"; \"DLP\" \"diagnostics\" license pricing meter charge. Read self-help diagnostics, service description and Purview billing models; these give roles or general workload licensing, not a diagnostics-specific licence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
+      "n": 16,
       "where": "Cost and licensing: Meter",
       "type": "absence",
-      "claim": "Microsoft documents no meter for Diagnostics as of November 2026.",
+      "claim": "Microsoft documents no meter for these Diagnostics.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview DLP diagnostics license meter; Microsoft Purview DLP diagnostics tenant setting enable disable default licensing meter audit log diagnostic runs. Read self-help diagnostics, service description and Purview billing models; no self-help diagnostic meter stated.",
+      "quote": "Searched: \"Purview\" \"Diagnostics\" \"pay-as-you-go\"; \"DLP\" \"diagnostics\" license pricing meter charge. Read self-help diagnostics, service description and Purview billing models, including capability tables; no meter for Solutions-page DLP Diagnostics is listed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
+      "n": 17,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Purview role membership is edited at Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users.",
+      "claim": "Purview role group members are added through Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "Go to Settings > Roles and scopes ... Select Role groups. On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group ... Select Edit ... On Edit members of the role group, select Choose users or Choose groups.",
@@ -192,10 +214,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 18,
       "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a member to the specified role group.",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to the specified role group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
       "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... User ID or user principal name (UPN)",
@@ -203,35 +225,13 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Tenant-scope Entra role assignments are added at Identity > Roles & admins > role > Add assignments in the Microsoft Entra admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "Browse to Identity > Roles & admins. ... Select a role name to open the role. Don't add a check mark next to the role. ... Select Add assignments and then select the users, groups, or agent identities you want to assign to this role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra directory role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "Use the Create unifiedRoleAssignment API to assign the role. ... POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 19,
       "where": "controls[0].note; Scope; Governance controls",
       "type": "role",
-      "claim": "Managing Purview role group membership requires the Role Management role.",
+      "claim": "Managing Purview role group membership in the portal needs the Role Management role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Sign in to the Microsoft Purview portal ... using credentials for an admin account assigned the Role management role. ... The Role Management role allows users to view, create, and modify role groups.",
+      "quote": "Sign in to the Microsoft Purview portal ... using credentials for an admin account assigned the Role management role.",
       "severity": null,
       "fix": null
     },
@@ -239,7 +239,7 @@
       "n": 20,
       "where": "controls[0].note; Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Global admins are automatically added to Organization Management.",
+      "claim": "Global admins are automatically members of Organization Management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
       "quote": "Global admins are automatically added as members of this role group",
@@ -250,7 +250,7 @@
       "n": 21,
       "where": "controls[0].note; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Automatically added Global admins do not appear in Security & Compliance Get-RoleGroupMember output.",
+      "claim": "Automatically added Global admins do not appear in Get-RoleGroupMember output.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
       "quote": "Global admins are automatically added as members of this role group, but you don't see them in the output of the Get-RoleGroupMember cmdlet in Security & Compliance PowerShell.",
@@ -259,31 +259,31 @@
     },
     {
       "n": 22,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "Organization Management includes Role Management by default.",
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Tenant-scope Microsoft Entra roles are assigned through Identity > Roles & admins > role > Add assignments.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "The table in this section lists the default role groups ... and the roles that are assigned to the role groups by default. ... Organization Management ... Role Management",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Browse to Identity > Roles & admins. ... Select a role name to open the role. ... Select Add assignments",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "Purview Administrators includes Role Management by default.",
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra directory role.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "Role Management ... assigned only to the Organization Management and Purview Administrators role groups by default. ... Purview Administrators ... Admin Unit Extension Manager Purview Domain Manager Role Management",
-      "severity": "minor",
-      "fix": "After this statement add: 'The Permissions in the Microsoft Purview portal page says Role Management is assigned only to Organization Management, while the roles-and-role-groups page lists it in both groups.' Cite https://learn.microsoft.com/purview/purview-permissions and https://learn.microsoft.com/defender-office-365/scc-permissions."
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Use the Create unifiedRoleAssignment API to assign the role. POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 24,
       "where": "controls[1].note; Scope; Governance controls",
       "type": "role",
-      "claim": "Assigning the Entra roles requires at least Privileged Role Administrator.",
+      "claim": "Assigning the Microsoft Entra roles needs at least Privileged Role Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
       "quote": "Sign in to the Microsoft Entra admin center ... as at least a Privileged Role Administrator.",
@@ -294,7 +294,7 @@
       "n": 25,
       "where": "controls[1].note",
       "type": "command",
-      "claim": "The role assignment request body sets principalId.",
+      "claim": "The roleAssignments request body uses principalId to identify the assignee.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
       "quote": "\"principalId\": \"<Object ID of user or group>\"",
@@ -305,7 +305,7 @@
       "n": 26,
       "where": "controls[1].note",
       "type": "command",
-      "claim": "The role assignment request body sets roleDefinitionId.",
+      "claim": "The roleAssignments request body uses roleDefinitionId to identify the role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
       "quote": "\"roleDefinitionId\": \"<ID of role definition>\"",
@@ -314,97 +314,9 @@
     },
     {
       "n": 27,
-      "where": "Scope; Governance controls",
-      "type": "role",
-      "claim": "Compliance Administrator is a Microsoft Entra role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Entra role | Description | Mapped Purview role groups ... Compliance Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Scope; Governance controls",
-      "type": "role",
-      "claim": "Security Administrator is a Microsoft Entra role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Entra role | Description | Mapped Purview role groups ... Security Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "The Compliance Administrator Entra role maps to the Compliance Administrator Purview role group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Compliance Administrator ... Mapped Purview role groups ... Compliance Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "The Security Administrator Entra role maps to the Security Administrator Purview role group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Security Administrator ... Mapped Purview role groups ... Security Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "An Entra role takes precedence over a user's administrative-unit-scoped Purview assignment for overlapping capabilities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "When both scoped Microsoft Purview role assignments and Entra roles are present, Entra roles always take precedence, and scoping applied through Administrative Units doesn't restrict the user's effective permissions for overlapping capabilities.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "An Entra Compliance Administrator's effective access is not restricted by a scoped Purview Compliance Administrator assignment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "The user's effective access is unscoped, and they can access all entities available to that role without Administrative Unit scoping.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "What's changing; Scope",
-      "type": "role",
-      "claim": "Organization Management holds Organization Configuration by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "The table ... lists ... the roles that are assigned to the role groups by default. ... Organization Management ... Organization Configuration",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "What's changing; Scope",
-      "type": "role",
-      "claim": "Organization Management holds DLP Compliance Management by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "The table ... lists ... the roles that are assigned to the role groups by default. ... Organization Management ... DLP Compliance Management",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
       "where": "What's changing; Scope; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "Solutions > Data Loss Prevention > Diagnostics reaches the DLP diagnostics in the Microsoft Purview portal.",
+      "claim": "DLP diagnostics are at Microsoft Purview portal > Solutions > Data Loss Prevention > Diagnostics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "You can find these diagnostics on the following portal pages: ... Solutions > Data Loss Prevention > Diagnostics",
@@ -412,10 +324,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 28,
       "where": "What's changing; rationale: risk",
-      "type": "command",
-      "claim": "Selecting a Solutions-page diagnostic runs Check-PurviewConfig against the organisation's Purview configuration.",
+      "type": "behaviour",
+      "claim": "Selecting a Solutions-page diagnostic first runs Check-PurviewConfig against the organisation's Purview configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "When you select a diagnostic on a Solutions page, the diagnostic runs the Check-PurviewConfig cmdlet to check your organization's configuration settings in Microsoft Purview.",
@@ -423,10 +335,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 29,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "After the configuration check, the diagnostic runs issue-specific cmdlets.",
+      "claim": "The diagnostic then runs the appropriate issue-specific cmdlet.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "Then, the diagnostic calls the appropriate cmdlet that's listed in the following table to perform checks that are specific to your issue.",
@@ -434,10 +346,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "n": 30,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "The user diagnostic checks which DLP policies apply to a named user.",
+      "claim": "A DLP diagnostic checks which DLP policies apply to a user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "Checks which DLP policies apply to a user.",
@@ -445,10 +357,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 31,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "User diagnostic results include policy names.",
+      "claim": "The user-policy diagnostic returns policy names.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "Diagnostic results include the policy names and where the policies apply.",
@@ -456,10 +368,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 32,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "User diagnostic results include where the policies apply.",
+      "claim": "The user-policy diagnostic returns where the policies apply.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "Diagnostic results include the policy names and where the policies apply.",
@@ -467,10 +379,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "n": 33,
+      "where": "Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The SharePoint or OneDrive file diagnostic checks file properties.",
+      "claim": "The file diagnostic checks file properties.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "Check a file's properties and classification to review whether a DLP rule matched or didn't match.",
@@ -478,10 +390,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "n": 34,
+      "where": "Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The SharePoint or OneDrive file diagnostic checks file classification.",
+      "claim": "The file diagnostic checks file classification.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "Check a file's properties and classification to review whether a DLP rule matched or didn't match.",
@@ -489,8 +401,8 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "What's changing",
+      "n": 35,
+      "where": "What's changing; Why it matters; rationale: risk",
       "type": "behaviour",
       "claim": "The file diagnostic reviews whether a DLP rule matched a SharePoint or OneDrive file.",
       "status": "supported",
@@ -500,32 +412,32 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 36,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "DLP diagnostics investigate missing alerts and DLP rule configuration issues.",
+      "claim": "DLP diagnostics investigate missing rule alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
-      "quote": "Check for alerts, and determine whether any issues affect the DLP rule configuration. ... Check for the alert related to an activity or audit event, and investigate why the alert could be missing.",
+      "quote": "Alerts aren't working for a DLP rule. ... Check for alerts, and determine whether any issues affect the DLP rule configuration.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 37,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "DLP diagnostics check Endpoint DLP policy sync problems.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
-      "quote": "Endpoint DLP isn't working as expected. Are there any issues that affect policy sync on the device? ... Check for policy sync issues, and provide recommendations for how to resolve them.",
+      "quote": "Endpoint DLP isn't working as expected. ... Check for policy sync issues, and provide recommendations for how to resolve them.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 38,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The email diagnostic takes an uploaded message trace log in CSV format.",
+      "claim": "The email diagnostic takes an uploaded message trace log in .csv format.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "Upload the message trace log (.csv) to review the DLP rules applied to email messages.",
@@ -533,10 +445,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 39,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "The message trace diagnostic reviews DLP rules applied to email.",
+      "claim": "The email diagnostic reviews the DLP rules applied to email messages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "Upload the message trace log (.csv) to review the DLP rules applied to email messages.",
@@ -544,10 +456,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 40,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance",
       "type": "behaviour",
-      "claim": "Microsoft says diagnostics can fix some configuration issues.",
+      "claim": "The diagnostics can fix some configuration issues.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "Although the diagnostics can fix some configuration issues, they don't make changes to your tenant without your consent.",
@@ -555,8 +467,8 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "n": 41,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance; rationale: risk",
       "type": "behaviour",
       "claim": "Diagnostics make no tenant change without consent.",
       "status": "supported",
@@ -566,43 +478,21 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "Solutions-page diagnostics are rolled out gradually.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
-      "quote": "Diagnostics on Solutions pages are being rolled out gradually and might not yet be available in your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "Solutions-page diagnostics might not yet be available in every organisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
-      "quote": "Diagnostics on Solutions pages are being rolled out gradually and might not yet be available in your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether a tenant setting gates the Solutions-page diagnostic access expansion.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview Solutions diagnostics enable disable tenant; Microsoft Purview DLP diagnostics tenant setting enable disable default. Read self-help diagnostics and permissions pages; results documented separate Always-on diagnostics and analytics settings, not this access expansion.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "What's changing; Scope; Governance guidance",
+      "n": 42,
+      "where": "What's changing",
       "type": "role",
-      "claim": "Compliance Administrator is eligible to run Solutions-page DLP diagnostics.",
+      "claim": "The Learn role list is wider than the three additional roles named in the roadmap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
+      "quote": "To run the DLP diagnostics, you need to have any of the following roles: ... Organization Configuration ... View-Only Configuration ... Security Reader ... DLP Compliance Management ... View-Only DLP Compliance Management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing: Learn role list; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Compliance Administrator is an accepted role for Solutions-page DLP diagnostics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "To run the DLP diagnostics, you need to have any of the following roles: Compliance Administrator",
@@ -610,10 +500,10 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "What's changing; Scope",
+      "n": 44,
+      "where": "What's changing: Learn role list; Scope; Governance guidance",
       "type": "role",
-      "claim": "Security Administrator is eligible to run Solutions-page DLP diagnostics.",
+      "claim": "Security Administrator is an accepted role for Solutions-page DLP diagnostics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "To run the DLP diagnostics, you need to have any of the following roles: ... Security Administrator",
@@ -621,10 +511,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "What's changing; Scope",
+      "n": 45,
+      "where": "What's changing: Learn role list; Scope",
       "type": "role",
-      "claim": "Organization Configuration is eligible to run Solutions-page DLP diagnostics.",
+      "claim": "Organization Configuration is an accepted role for DLP diagnostics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "To run the DLP diagnostics, you need to have any of the following roles: ... Organization Configuration",
@@ -632,10 +522,10 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "What's changing; Scope",
+      "n": 46,
+      "where": "What's changing: Learn role list",
       "type": "role",
-      "claim": "View-Only Configuration is eligible to run Solutions-page DLP diagnostics.",
+      "claim": "View-Only Configuration is an accepted role for DLP diagnostics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "To run the DLP diagnostics, you need to have any of the following roles: ... View-Only Configuration",
@@ -643,10 +533,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "What's changing; Scope",
+      "n": 47,
+      "where": "What's changing: Learn role list",
       "type": "role",
-      "claim": "Security Reader is eligible to run Solutions-page DLP diagnostics.",
+      "claim": "Security Reader is an accepted role for DLP diagnostics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "To run the DLP diagnostics, you need to have any of the following roles: ... Security Reader",
@@ -654,10 +544,10 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "What's changing; Scope; Governance guidance",
+      "n": 48,
+      "where": "What's changing: Learn role list; Scope; Governance guidance",
       "type": "role",
-      "claim": "DLP Compliance Management is eligible to run Solutions-page DLP diagnostics.",
+      "claim": "DLP Compliance Management is an accepted role for DLP diagnostics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "To run the DLP diagnostics, you need to have any of the following roles: ... DLP Compliance Management",
@@ -665,10 +555,10 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "What's changing; Scope",
+      "n": 49,
+      "where": "What's changing: Learn role list",
       "type": "role",
-      "claim": "View-Only DLP Compliance Management is eligible to run Solutions-page DLP diagnostics.",
+      "claim": "View-Only DLP Compliance Management is an accepted role for DLP diagnostics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "To run the DLP diagnostics, you need to have any of the following roles: ... View-Only DLP Compliance Management",
@@ -676,10 +566,10 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "What's changing; Scope",
+      "n": 50,
+      "where": "What's changing: Learn role list",
       "type": "role",
-      "claim": "Insider Risk Management Administrator is eligible to run Solutions-page DLP diagnostics.",
+      "claim": "Insider Risk Management Administrator is an accepted role for DLP diagnostics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "To run the DLP diagnostics, you need to have any of the following roles: ... Insider Risk Management Administrator",
@@ -687,10 +577,10 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "What's changing; Scope",
+      "n": 51,
+      "where": "What's changing: Learn role list",
       "type": "role",
-      "claim": "Information Protection Administrator is eligible to run Solutions-page DLP diagnostics.",
+      "claim": "Information Protection Administrator is an accepted role for DLP diagnostics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "To run the DLP diagnostics, you need to have any of the following roles: ... Information Protection Administrator",
@@ -698,10 +588,10 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "What's changing; Scope",
+      "n": 52,
+      "where": "What's changing: Learn role list",
       "type": "role",
-      "claim": "Information Protection Analyst is eligible to run Solutions-page DLP diagnostics.",
+      "claim": "Information Protection Analyst is an accepted role for DLP diagnostics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "To run the DLP diagnostics, you need to have any of the following roles: ... Information Protection Analyst",
@@ -709,10 +599,10 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "What's changing; Scope",
+      "n": 53,
+      "where": "What's changing: Learn role list",
       "type": "role",
-      "claim": "Information Protection Investigator is eligible to run Solutions-page DLP diagnostics.",
+      "claim": "Information Protection Investigator is an accepted role for DLP diagnostics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "To run the DLP diagnostics, you need to have any of the following roles: ... Information Protection Investigator",
@@ -720,10 +610,10 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "What's changing; Scope",
+      "n": 54,
+      "where": "What's changing: Learn role list",
       "type": "role",
-      "claim": "Data Security AI Administrator is eligible to run Solutions-page DLP diagnostics.",
+      "claim": "Data Security AI Administrator is an accepted role for DLP diagnostics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "To run the DLP diagnostics, you need to have any of the following roles: ... Data Security AI Administrator",
@@ -731,32 +621,153 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance; Open questions",
+      "n": 55,
+      "where": "What's changing; Scope",
       "type": "role",
-      "claim": "Help-pane DLP policy and rule configuration diagnostics still list Global admin as the minimum role.",
+      "claim": "Organization Management includes Organization Configuration by default.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
-      "quote": "DLP policy and rule configuration ... Global admin",
+      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
+      "quote": "Organization Management ... Default roles assigned ... Organization Configuration",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
+      "n": 56,
+      "where": "What's changing; Scope",
+      "type": "role",
+      "claim": "Organization Management includes DLP Compliance Management by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
+      "quote": "Organization Management ... Default roles assigned ... DLP Compliance Management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
       "where": "What's changing; Risk assessment: Change & support; Governance guidance; Open questions",
       "type": "role",
-      "claim": "Help-pane DLP policy-tip configuration diagnostics still list Global admin as the minimum role.",
+      "claim": "Help-pane DLP diagnostics still list Global admin as the minimum role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
-      "quote": "DLP policy and rule configuration for policy tips ... Global admin",
+      "quote": "DLP policy and rule configuration ... Global admin ... DLP policy and rule configuration for policy tips ... Global admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "What's changing; Scope: Rollout",
+      "type": "availability",
+      "claim": "Learn says Solutions-page diagnostics are rolled out gradually.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
+      "quote": "Diagnostics on Solutions pages are being rolled out gradually",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "What's changing; Scope: Rollout",
+      "type": "availability",
+      "claim": "Learn says Solutions-page diagnostics might not yet be available in every organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
+      "quote": "Diagnostics on Solutions pages are being rolled out gradually and might not yet be available in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "What's changing; Open questions: tenant setting",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether a tenant setting gates this access expansion.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Purview DLP Solutions Diagnostics tenant enable disable default setting licensing diagnostics meter audit runs; Purview DLP Diagnostics enable disable tenant default Check-PurviewConfig PowerShell. Read self-help diagnostics and permissions; no gate is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Why it matters: first sentence",
+      "type": "behaviour",
+      "claim": "Most DLP troubleshooting is done by compliance and security staff.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Microsoft Purview DLP diagnostics compliance security staff most troubleshooting end users. Read self-help diagnostics, Purview permissions and related search excerpts; these establish eligible roles, not who performs most troubleshooting.",
+      "severity": "major",
+      "fix": "Replace the first sentence with 'This change gives compliance and security administrators a troubleshooting route that does not require Global Administrator.'"
+    },
+    {
+      "n": 62,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "An Entra role takes precedence over a scoped Purview role group assignment held by the same user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "If you assign both an Entra role and a scoped Microsoft Purview role group assignment to a user or group ... the Entra role takes precedence at runtime.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "An Entra Compliance Administrator's effective access is unscoped despite a Purview administrative-unit-scoped assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "If you assign the Compliance Administrator role in Entra to a user and also assign a scoped Compliance Administrator role in Microsoft Purview, the Entra role overrides the scoped assignment. The user's effective access is unscoped",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls: notes",
+      "type": "role",
+      "claim": "Organization Management includes Role Management by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
+      "quote": "Role Management ... assigned only to the Organization Management and Purview Administrators role groups by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls: notes",
+      "type": "role",
+      "claim": "The role groups page lists Role Management in Purview Administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
+      "quote": "Purview Administrators ... Admin Unit Extension Manager Purview Domain Manager Role Management",
+      "severity": "minor",
+      "fix": "Add 'The Permissions in the Microsoft Purview portal page says Role Management is assigned only to Organization Management, while the roles-and-role-groups page lists it in both groups.' Cite https://learn.microsoft.com/purview/purview-permissions and https://learn.microsoft.com/defender-office-365/scc-permissions."
+    },
+    {
+      "n": 66,
+      "where": "Governance controls: notes; Scope",
+      "type": "role",
+      "claim": "Compliance Administrator is a Microsoft Entra role mapped to the Purview role group of the same name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Entra role ... Compliance Administrator ... Mapped Purview role groups ... Compliance Administrator",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
-      "where": "Why it matters; Risk assessment: Data exposure; controls[].governs; Governance controls",
+      "where": "Governance controls: notes; Scope",
+      "type": "role",
+      "claim": "Security Administrator is a Microsoft Entra role mapped to the Purview role group of the same name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Entra role ... Security Administrator ... Mapped Purview role groups ... Security Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Risk assessment: Data exposure; Why it matters",
       "type": "applicability",
-      "claim": "Membership of eligible Entra roles and Purview role groups governs access to run the diagnostics and their displayed results.",
+      "claim": "The listed roles can run the diagnostics that expose user-policy information and file properties and classification.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics",
       "quote": "To run the DLP diagnostics, you need to have any of the following roles ... Diagnostic results include the policy names and where the policies apply. ... Check a file's properties and classification",
@@ -764,74 +775,41 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The diagnostics Learn page describes access requirements by eligible roles rather than a separate diagnostic activation setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview Solutions diagnostics enable disable tenant; DLP diagnostics results role access scope. Read the full self-help diagnostics page and Purview permissions. The diagnostic page lists eligible roles and gradual rollout, not an activation setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 69,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "Whether each newly entitled role can accept every DLP diagnostic fix remains unconfirmed.",
-      "status": "supported",
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Only administrators in the named roles notice the change and end users see nothing.",
+      "status": "unsupported",
       "source": null,
-      "quote": "Searched: Purview diagnostics fix roles permissions results administrative units; DLP diagnostics results role access scope. Read self-help diagnostics and Purview permissions. Consent is stated, but no DLP fix-by-fix role matrix was found.",
-      "severity": null,
-      "fix": null
+      "quote": "Searched: Microsoft Purview DLP diagnostics compliance security staff most troubleshooting end users. Read roadmap and self-help diagnostics; they describe administrator access, not a guarantee that all end-user-visible effects are absent.",
+      "severity": "minor",
+      "fix": "Replace the impact rationale with 'Low. The documented change expands access to administrator diagnostics in the Microsoft Purview portal.'"
     },
     {
       "n": 70,
-      "where": "Open questions: audit",
-      "type": "absence",
-      "claim": "A unified audit log activity name for Solutions-page DLP diagnostic runs remains unconfirmed.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview DLP diagnostics audit; Microsoft Purview DLP diagnostics tenant setting enable disable default licensing meter audit log diagnostic runs. Read self-help diagnostics and returned Audit log activities and auditing overview excerpts; none identifies a diagnostic-run event.",
-      "severity": null,
-      "fix": null
+      "where": "Governance guidance: At rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The diagnostic access check named in the governance checklist has no corresponding controls row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Open Solutions > Data Loss Prevention > Diagnostics as a Compliance Administrator ... Controls rows cover only Purview role group membership and Microsoft Entra role assignment.",
+      "severity": "minor",
+      "fix": "Remove the checklist bullet 'Open Solutions > Data Loss Prevention > Diagnostics as a Compliance Administrator to confirm the page is available in your tenant.' The verified diagnostic path remains in What's changing and Scope."
     },
     {
       "n": 71,
-      "where": "Why it matters: first sentence",
-      "type": "behaviour",
-      "claim": "Most DLP troubleshooting is done by compliance and security staff.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview DLP diagnostics compliance security staff troubleshooting end users change. Read self-help diagnostics and Purview permissions; these establish eligible roles, not which staff perform most troubleshooting.",
-      "severity": "major",
-      "fix": "Replace the first sentence with: 'This change gives compliance and security administrators a troubleshooting route that does not require Global Administrator.' This is supported by https://learn.microsoft.com/troubleshoot/microsoft-365/purview/diagnostics/purview-compliance-diagnostics."
-    },
-    {
-      "n": 72,
-      "where": "rationale: impact",
-      "type": "behaviour",
-      "claim": "End users see nothing from this change.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview DLP diagnostics compliance security staff troubleshooting end users change. Read roadmap and self-help diagnostics: they describe expanded administrator access but do not explicitly guarantee an absence of all end-user-visible effects.",
-      "severity": "minor",
-      "fix": "Replace the impact rationale with: 'Low. The documented change expands access to administrator diagnostics in the Microsoft Purview portal.'"
-    },
-    {
-      "n": 73,
-      "where": "Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "A role group granting DLP Compliance Management can provide the documented diagnostic entitlement instead of relying on Organization Management.",
+      "where": "Governance controls: notes; Why it matters",
+      "type": "absence",
+      "claim": "The self-help diagnostics Learn page describes access in terms of the roles that may run diagnostics, without documenting another access control.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "To grant permissions to a user to perform tasks in Defender for Office 365 or Microsoft Purview, add them to the appropriate role group.",
+      "source": null,
+      "quote": "Searched: Purview DLP Diagnostics enable disable tenant default Check-PurviewConfig PowerShell. Read the entire self-help diagnostics page and Purview permissions; Solutions-page access is described by a role list and gradual availability, not a separate switch.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-30T03:44:10.077Z",
+    "at": "2026-12-20T03:50:17.555Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -937,6 +915,12 @@
       "date": "2026-11-30",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-30",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

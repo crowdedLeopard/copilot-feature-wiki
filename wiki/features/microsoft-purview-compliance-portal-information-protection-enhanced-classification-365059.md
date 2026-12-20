@@ -107,15 +107,17 @@ changes:
     note: "Corrected the rule-package update command to Set-DlpSensitiveInformationTypeRulePackage, narrowed the Endpoint DLP scoping prerequisite, and added supporting Learn sources."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 56 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 55
+  claims: 64
+  confirmed: 63
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -209,9 +211,10 @@ cost: Low. Endpoint DLP is included in Microsoft 365 E5/A5/G5 and the other plan
 impact: Medium. Users who write in Thai on devices covered by Endpoint DLP policies may see more policy tips or blocks; other users notice nothing.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The Thai spacing change reads no new data and makes no change to the files or devices scanned. | Found: Searched: "Purview" "Thai" "classification" "data access"; Purview Thai keyword spacing endpoint 365059 license charge meter automatic classification new data access. Read endpoint settings, Endpoint DLP overview and custom SIT creation; no unchanged-data-access assurance found. | Fix: Replace the Data exposure bullet with 'The roadmap describes improved keyword matching, not an expansion of the files or devices scanned.' Replace 'it reads no new data' in the risk rationale with 'the roadmap describes improved keyword matching, not an expansion of the files or devices scanned'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: After rollout / behaviour: Administrators can edit an existing custom SIT in the Purview portal. | Found: Information Protection > Classifiers > Sensitive info types and choose the sensitive information type from the list that you want to modify. ... Choose Edit. ... or edit/remove the existing ones. | Fix: Cite https://learn.microsoft.com/purview/sit-manage-custom-sits-compliance-center for 'by editing the SIT in the portal' in the After rollout bullet and add it to sources as 'Manage custom sensitive information types'. | Source: https://learn.microsoft.com/purview/sit-manage-custom-sits-compliance-center
-- [unsupported, minor] rationale: risk / behaviour: The Thai spacing change reads no new data. | Found: Searched: Purview Thai enhanced classification endpoint 365059 data access scanned files no new data; read endpoint settings, Endpoint DLP overview and custom SIT documentation. The roadmap describes matching, but no source explicitly assures unchanged data access. | Fix: Replace 'it reads no new data' in the risk rationale with 'the roadmap describes improved keyword matching, not an expansion of the files or devices scanned'.
+- [supported, minor] Governance guidance: After rollout / behaviour: Administrators can edit an existing custom sensitive information type in the Microsoft Purview portal. | Found: Information Protection > Classifiers > Sensitive info types and choose the sensitive information type from the list that you want to modify. ... Choose Edit. ... or edit/remove the existing ones. | Fix: Cite https://learn.microsoft.com/purview/sit-manage-custom-sits-compliance-center for 'by editing the SIT in the portal' in the After rollout bullet and add it to sources with the title 'Manage custom sensitive information types'. | Source: https://learn.microsoft.com/purview/sit-manage-custom-sits-compliance-center
 -->

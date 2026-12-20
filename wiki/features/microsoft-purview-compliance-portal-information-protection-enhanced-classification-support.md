@@ -119,15 +119,17 @@ changes:
     note: "Corrected: replaced the open question on string or word match with Microsoft's guidance that string match suits Thai keyword lists; added roadmap item 365059 and the Purview service description as sources."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-30"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
   contradicted: 0
   attempts: 0

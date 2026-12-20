@@ -62,15 +62,17 @@ changes:
     note: "Corrected: the page no longer says supported languages are unstated; it gives the voice FAQ's statement that voice works in all languages Microsoft Copilot supports."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-30"
+  status: "verified-with-gaps"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -168,4 +170,10 @@ The same Windows page says web grounding for voice can be disabled by turning of
 risk: Low. Subtitles display a voice conversation the user is already having; Microsoft's Windows page says voice chat transcripts are stored and managed like regular Copilot conversations, and the roadmap describes no new data access.
 cost: Low. The only cost the sources show is help-desk and communication time. A price or licence rule specific to subtitles is not yet published; the Copilot requirements page sets the licence rules for Copilot and Copilot Chat.
 impact: Low. This roadmap item concerns users who start voice chats from the quick composer on desktop; nothing in the record changes what voice chat can reach or do.
+-->
+
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Microsoft's requirements page says Microsoft Copilot users also need a qualifying prerequisite licence. | Found: Users need a Microsoft Copilot license and a qualifying prerequisite license. | Fix: The indexed requirements excerpt supports this wording, but the fetched requirements page and https://learn.microsoft.com/copilot/plan/copilot-license-options explicitly allow purchase without a qualifying Microsoft 365 subscription. In licensing.notes and Cost and licensing, replace the prerequisite-licence statement with: "Microsoft's current Copilot requirements page says users need a Microsoft Copilot licence, which can be purchased without a qualifying Microsoft 365 subscription. Users need licences for the Microsoft 365 apps and services where they plan to use Copilot." Cite the license-options page as well. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements#licensing-requirements
 -->

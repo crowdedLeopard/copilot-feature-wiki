@@ -83,15 +83,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
+  claims: 63
+  confirmed: 62
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -182,8 +184,8 @@ cost: Low. No separate licence or meter for this detail is published; the cost i
 impact: Low. Compliance and security staff who work DLP alerts and Activity Explorer notice it; mail senders and recipients see no change described.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist's instruction to tune DLP rules is represented in the controls table. | Found: Checklist: Use the matched values to tune rules that fire on common sender domains or attachment extensions. Table: Whether the unified audit log ... records activity; Searching the audit records that feed Activity Explorer. | Fix: Remove the After rollout bullet beginning 'Use the matched values to tune rules': DLP rule configuration has no row in the controls table. Do not add a control row as part of this correction.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist's instruction to tune DLP rules has a corresponding control in the controls table. | Found: Checklist: Use the matched values to tune rules that fire on common sender domains or attachment extensions. Table: Whether the unified audit log ... records activity; Searching the audit records that feed Activity Explorer. | Fix: Remove the After rollout bullet beginning 'Use the matched values to tune rules': DLP rule configuration has no row in the controls table. Do not add a control row as part of this correction.
 -->

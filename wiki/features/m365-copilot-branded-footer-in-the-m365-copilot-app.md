@@ -74,15 +74,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 52
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -181,9 +183,10 @@ cost: Low. Admin time is needed to configure the default theme; optional Azure B
 impact: Low. Nobody sees a change until an admin enables the footer; once enabled, every user of the Chat screen sees the same logo and label.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: Microsoft Learn now calls the Microsoft 365 Copilot app Microsoft Copilot. | Found: The Microsoft 365 Copilot app is now called Microsoft Copilot. | Fix: Add https://learn.microsoft.com/copilot/plan/copilot-app-overview to sources to support the sentence about the app's new name. | Source: https://learn.microsoft.com/copilot/plan/copilot-app-overview
-- [supported, minor] Why it matters / behaviour: Users can also sign in to Copilot using personal accounts. | Found: Users can switch between their Microsoft account (personal) and Microsoft Entra ID (work or school) account using the account switcher in their navigation pane. | Fix: Add https://learn.microsoft.com/copilot/plan/copilot-app-overview to sources to support the personal-account context in Why it matters. | Source: https://learn.microsoft.com/copilot/plan/copilot-app-overview
+- [supported, minor] controls[0].note; What's changing; Governance guidance; Open questions / behaviour: Learn documents four Footer style options: No label, Approved by, Provided by and Managed by. | Found: In the Footer style dropdown, select one of the following options: - No label - Approved by - Provided by - Managed by | Fix: After the sentence comparing Learn with the roadmap, add: 'The December 15, 2026 Copilot release notes also describe a fixed Approved by label, while the theme instructions document four footer styles.' Add https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026 to sources. | Source: https://learn.microsoft.com/microsoft-365/admin/setup/customize-your-organization-theme
+- [supported, minor] What's changing: app naming / behaviour: Microsoft Learn now calls the Microsoft 365 Copilot app Microsoft Copilot. | Found: The Microsoft 365 Copilot app is now called Microsoft Copilot. | Fix: Add https://learn.microsoft.com/copilot/plan/copilot-app-overview to sources to support the app-renaming statement. | Source: https://learn.microsoft.com/copilot/plan/copilot-app-overview
+- [supported, minor] Why it matters: personal accounts / behaviour: Users can also sign in to Copilot with personal Microsoft accounts. | Found: Users can switch between their Microsoft account (personal) and Microsoft Entra ID (work or school) account using the account switcher in their navigation pane. | Fix: Add https://learn.microsoft.com/copilot/plan/copilot-app-overview to sources to support the personal-account context. | Source: https://learn.microsoft.com/copilot/plan/copilot-app-overview
 -->

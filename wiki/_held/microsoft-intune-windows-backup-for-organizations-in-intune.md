@@ -95,18 +95,20 @@ changes:
     note: "Corrected the backup policy's Graph call to the settings catalog setting operation, the Autonomy & actions bullet on automatic eight-day backups, the summary's default statement and several attributions; added roadmap item 501437 to sources."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 80 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-30"
+  status: "held"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 82
+  claims: 80
+  confirmed: 78
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "e003eaeb6b83b282e8e2285d4154389e"
 ---
 
@@ -208,8 +210,10 @@ cost: Low. It sits inside Intune, which needs an Intune licence for each user or
 impact: Low. Microsoft documents restore as off until an administrator turns it on. Once the tenant-wide restore page is on, every user who sets up a qualifying new or reset PC is offered a restore.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: Devices > Managed devices > Configuration > Create > Windows 10 and later > Settings Catalog > Sync your settings > Enable Windows backup is the complete route to the backup setting. | Found: Select Devices > Manage devices > Configuration > Create > New policy. ... Select Create. ... In Configuration settings, select Add settings. In the settings picker, select a category to see all the available settings. | Fix: Insert the missing New policy choice and Add settings step. Use 'Devices > Managed devices > Configuration > Create > New policy > Windows 10 and later > Settings Catalog > Create > Configuration settings > Add settings > Sync your settings > Enable Windows backup' in controls[1].ui and its rendered table row. Cite https://learn.microsoft.com/intune/device-configuration/settings-catalog/ alongside the existing feature page for the wizard steps; that general page calls the navigation heading 'Manage devices', whereas the cited feature page calls it 'Managed devices'. | Source: https://learn.microsoft.com/intune/device-configuration/settings-catalog/
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; After rollout; Governance controls table / consistency: Every control the governance checklist tells administrators to review, check or monitor has a controls-table row. | Found: Review Conditional Access policies ... Check that your Autopilot profiles use user-driven mode ... Install Windows quality updates configured. ... Check restore results per device ... Table: restore page, backup policy, deleting backup data. | Fix: The checklist steps for Conditional Access, Autopilot user-driven mode, enrollment status page quality updates and per-device restore reporting have no controls-table rows. Remove these checklist bullets from Governance guidance; retain their already documented explanations in Risk assessment and Scope. Do not add rows.
+- [contradicted, minor] Governance guidance: Before rollout; After rollout; Governance controls table / consistency: Every control that the governance checklist tells administrators to review, check or monitor has a controls-table row. | Found: Review Conditional Access policies ... Check that your Autopilot profiles use user-driven mode ... Install Windows quality updates configured. ... Check restore results per device ... Table: restore page, backup policy, deleting backup data. | Fix: The Conditional Access review, Autopilot user-driven mode, enrollment status page quality updates and per-device restore reporting checklist steps have no controls-table rows. Remove the two corresponding Before rollout bullets and the per-device reporting After rollout bullet; retain their documented explanations elsewhere. Do not add rows.
 -->

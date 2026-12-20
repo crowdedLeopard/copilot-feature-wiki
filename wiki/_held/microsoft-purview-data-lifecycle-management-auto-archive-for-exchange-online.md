@@ -110,18 +110,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 92 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 97 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-30"
+  status: "held"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 92
+  claims: 97
+  confirmed: 96
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "bcf46f06e8f2a47bf3e83631b7b05526"
 ---
 
@@ -216,4 +218,10 @@ All documented automation is Exchange Online PowerShell; Microsoft Learn documen
 risk: Medium. Learn says auto-archiving is enabled by default per mailbox and moves the oldest items to the archive without a user or admin step; the threshold and per-mailbox switches are documented, but only in PowerShell.
 cost: Low. Learn's Pricing section gives the same licence requirements as time-based archiving and states no separate price or meter; the cost is admin time and an archive-capable licence for each affected user.
 impact: Medium. Users whose primary mailbox crosses the threshold and who have an archive mailbox find their oldest items under Online Archive; mailboxes below the threshold, or without an archive, see no move.
+-->
+
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance controls: final sentence / absence: Learn gives no role for the organisation threshold cmdlet. | Found: find the feature that's most related to the procedure you want to perform or the cmdlet you want to run. ... You must be assigned one of those role groups, an equivalent custom role group, or an equivalent management role. ... Organization configuration | Organization Management | Fix: Remove the clause 'Learn gives no role for the threshold cmdlet.' Learn documents Organization Management for organisation configuration at https://learn.microsoft.com/exchange/permissions-exo/feature-permissions; the Set-OrganizationConfig reference also directs readers to check permissions for their cmdlet or parameter. | Source: https://learn.microsoft.com/exchange/permissions-exo/feature-permissions
 -->
