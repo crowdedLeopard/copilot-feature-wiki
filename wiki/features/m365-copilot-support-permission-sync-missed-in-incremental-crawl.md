@@ -95,10 +95,12 @@ changes:
     note: "Corrected after review: removed the claim that the stale-permission window shrinks to the incremental interval, added the Connectors tab to both admin paths, noted the Confluence On-premises page still syncs permissions only in full crawls, and qualified on-demand crawls."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-29"
+  status: "verified-with-gaps"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -195,4 +197,10 @@ The Manage Microsoft 365 Copilot connector connections page also describes on-de
 risk: Low. It refreshes access rules on content already indexed, so no new data is reached; the exposure that remains is stale permissions on connectors where Learn still says incremental crawls skip permission updates.
 cost: None. Learn's connector prerequisites page says indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses, and no separate charge for this feature is published.
 impact: Low. Connector owners and AI administrators notice it in sync settings; access changes may reach the index sooner on supported connectors.
+-->
+
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing: Microsoft Learn does not yet describe this as one tenant-wide feature / absence: Learn does not document this as one tenant-wide feature. | Found: Searched: Copilot connectors incremental permission sync 503570 default automatically enable tenant wide supported connectors. December 15 release notes describe incremental permission synchronization generally; deployment and connector pages do not establish a tenant-wide switch or universal suppor | Fix: Replace the first two sentences of the second paragraph with 'Microsoft Learn's December 15, 2026 release notes now describe support for incremental permission synchronization generally. Detailed deployment documentation still varies by connector; no tenant-wide switch is documented.' Add https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026 to sources. Keep the connector-specific qualifications.
 -->

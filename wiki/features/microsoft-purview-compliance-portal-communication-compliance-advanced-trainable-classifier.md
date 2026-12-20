@@ -115,15 +115,17 @@ changes:
     note: "Corrected: default state now On, as reported Teams messages are scored automatically; action now Prepare; custom-policy path expanded; Learn's conflicting licensing, Global Administrator and policy-start statements added; Test your conditions step removed."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 81
+  claims: 98
+  confirmed: 97
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -232,8 +234,8 @@ cost: Low. The classifiers sit inside Communication Compliance, which the Purvie
 impact: Low. Communication Compliance admins, analysts and investigators see the new conditions and the Severity column.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] rationale: risk / role: Only the User-reported messages policy's reviewers can see its scored results. | Found: Communication Compliance role: Communication Compliance role can create policies for the organization and review policy matches for every policy. | Fix: Replace 'which only that policy's reviewers see' in the risk rationale with 'which that policy's reviewers and users with the Communication Compliance role can review'. The latter role has access to every policy's matches, as documented at https://learn.microsoft.com/purview/communication-compliance-solution-overview. | Source: https://learn.microsoft.com/purview/communication-compliance-solution-overview
+- [contradicted, minor] rationale: risk / role: Only the User-reported messages policy's reviewers see its scored messages. | Found: Communication Compliance role can create policies for the organization and review policy matches for every policy. | Fix: Replace 'which only that policy's reviewers see' with 'which that policy's reviewers and users with the Communication Compliance role can review', as documented at https://learn.microsoft.com/purview/communication-compliance-solution-overview. | Source: https://learn.microsoft.com/purview/communication-compliance-solution-overview
 -->

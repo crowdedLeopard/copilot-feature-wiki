@@ -130,18 +130,20 @@ changes:
     note: "Corrected: added the Graph PowerShell plugin cmdlet and group-membership call, narrowed auto-provisioning, Purview role inheritance and data-location statements, fixed the SCU role qualification, and set action to review."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 83 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-29"
+  status: "held"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 85
+  claims: 83
+  confirmed: 82
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "c7386ebdf0feff8e798bf5ee0bca30e3"
 ---
 
@@ -239,8 +241,10 @@ cost: Variable. Each use consumes Security Compute Units (SCUs): from the monthl
 impact: Low. The documented workflow is for building searches in eDiscovery cases.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Scope: Prerequisites; Scope: Users; Cost and licensing: Licence; front matter: licensing.notes / licensing: The builder's stated prerequisites cover Security Copilot provisioning, roles and enabled data access without qualifying that premium eDiscovery entitlement is also required. | Found: Capability | eDiscovery feature support | Premium eDiscovery feature support ... Security Copilot | [blank] | Supported. ... If your organization has an Office 365 E5 or Microsoft 365 E5 subscription (or related E5 add-on subscriptions) | Fix: Add 'Security Copilot capabilities in eDiscovery require premium eDiscovery entitlement: an Office 365 E5 or Microsoft 365 E5 subscription, or related E5 add-on subscription' to the licensing notes, Licence paragraph and Scope prerequisites. Qualify Scope Users as users working with premium eDiscovery features. Cite https://learn.microsoft.com/purview/edisc. | Source: https://learn.microsoft.com/purview/edisc
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Copilot role assignment is at Home menu > Role assignment > Add members > Copilot owner or Copilot contributor. | Found: Select Role assignment > Add members. ... Select the person or group. Select the Security Copilot role to assign (Copilot owner or Copilot contributor). | Fix: Clarify the target-selection step by changing the path to 'Home menu > Role assignment > Add members > person or group > Copilot owner or Copilot contributor', following https://learn.microsoft.com/copilot/security/authentication. | Source: https://learn.microsoft.com/copilot/security/authentication
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Copilot role assignment is at Microsoft Security Copilot > Home menu > Role assignment > Add members > Copilot owner or Copilot contributor. | Found: Select Role assignment > Add members. ... Select the person or group. ... Select the Security Copilot role to assign (Copilot owner or Copilot contributor). | Fix: Replace the path with 'Home menu > Role assignment > Add members > person or group > Copilot owner or Copilot contributor', following https://learn.microsoft.com/copilot/security/authentication. | Source: https://learn.microsoft.com/copilot/security/authentication
 -->

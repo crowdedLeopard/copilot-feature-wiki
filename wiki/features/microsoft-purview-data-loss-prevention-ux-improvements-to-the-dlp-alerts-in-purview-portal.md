@@ -86,15 +86,17 @@ changes:
     note: "Default state corrected to Not stated: Microsoft has not said the redesign reaches users automatically. Removed a Customize columns step that had no control row."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-29"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0

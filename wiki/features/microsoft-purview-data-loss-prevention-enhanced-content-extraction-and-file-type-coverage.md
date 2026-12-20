@@ -89,17 +89,19 @@ changes:
     note: "Corrected how Endpoint DLP re-evaluates already classified files, the policy-scope note, the Data exposure bullet and the Disable classification note; removed three checklist steps with no matching control."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 59
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "e54f1a2168dacdb79af2eec7a110a877"
 ---
@@ -195,8 +197,10 @@ cost: Low. Endpoint DLP is included in Microsoft 365 E5/A5/G5 and the Purview su
 impact: Medium. Mac users covered by a Devices-location DLP policy are the ones who notice, through new policy tips or blocked actions on file types that were not scanned before.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: Disable classification is at Microsoft Purview portal > Data loss prevention > Overview > Data loss prevention settings > Endpoint settings > Disable classification. | Found: from the Microsoft Purview portal, go to Data loss prevention > Overview > Data loss prevention settings > Endpoint settings. ... Disable classification ... Use this setting to exclude specific file extensions from Endpoint DLP classification. | Fix: Keep the cited path, and add to controls[1].note: 'The disable-scanning scenario documents an alternative route: Settings > Data Loss Prevention > Endpoint DLP settings > Disable classification (https://learn.microsoft.com/purview/dlp-create-policy-disable-scan-supported-files).' Both Microsoft pages were read and give different navigation routes. | Source: https://learn.microsoft.com/purview/dlp-configure-endpoint-settings
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Disable classification is at Purview portal > Data loss prevention > Overview > Data loss prevention settings > Endpoint settings > Disable classification. | Found: from the Microsoft Purview portal, go to Data loss prevention > Overview > Data loss prevention settings > Endpoint settings. ... Disable classification | Fix: Keep the path. Add to controls[1].note: 'The disable-scanning scenario also documents Settings > Data Loss Prevention > Endpoint DLP settings > Disable classification (https://learn.microsoft.com/purview/dlp-create-policy-disable-scan-supported-files).' The two cited Microsoft pages give different routes. | Source: https://learn.microsoft.com/purview/dlp-configure-endpoint-settings
+- [supported, minor] controls[1].note; Governance guidance: Before rollout / behaviour: Disable classification excludes configured extensions on the Monitored files list from content scanning. | Found: When you add a file extension to this setting, Endpoint DLP doesn't scan content in files with this extension. | Fix: Add to controls[1].note: 'The disable-scanning-and-controls scenario is documented as preview (https://learn.microsoft.com/purview/dlp-create-policy-disable-scan-supported-files).' That page states: 'Disable scanning for some supported files and apply controls is in preview.' | Source: https://learn.microsoft.com/purview/dlp-configure-endpoint-settings
+- [contradicted, minor] Governance guidance: At rollout and After rollout / consistency: The checklist directs Activity explorer verification and alert/block-volume checks without corresponding monitoring rows in the controls table. | Found: confirm the result in Activity explorer; Compare DLP alert and block volumes from Mac devices ... Table rows: Mac path exclusions, Disable classification, Always audit file activity for devices. | Fix: The At rollout Activity explorer check and After rollout alert/block-volume comparison have no matching monitoring-control row. Remove 'and confirm the result in Activity explorer' from the first At rollout bullet and remove the first After rollout bullet; do not add a control row.
 -->

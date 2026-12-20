@@ -140,16 +140,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 65 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-20"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
-  unconfirmed: 0
+  claims: 65
+  confirmed: 64
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "bf941e674e2ab567fa6042a39981d903"
@@ -238,8 +240,11 @@ cost: Low. Copilot Chat is included with eligible Microsoft 365 subscriptions an
 impact: Medium. Users who work with saved email messages gain a new upload option; service desks and compliance teams may need to explain it.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] What's changing / behaviour: Copilot can summarise or reason over a message received as an attachment. | Found: Searched: "Copilot Chat" "eml" "attachments"; "Copilot Chat" "msg" "mailbox" action. Read supported formats, privacy/protections and MIP email processing; none explicitly states this received-attachment scenario. | Fix: Remove 'or received as an attachment' from the second sentence of What's changing.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing / licensing: Purview DLP for prompts is available to all users of Microsoft Copilot and Copilot Chat. | Found: Purview DLP for prompts is available to all users of Microsoft Copilot and Copilot Chat | Fix: After this sentence, add: 'Sensitive-prompt blocking is in preview and rolling out; check whether rollout has reached your tenant.' This qualification is stated at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#block-sensitive-information-types-in-prompts. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+- [supported, minor] Cost and licensing / licensing: Purview DLP for prompts is available to all users of Microsoft Copilot and Copilot Chat. | Found: Purview DLP for prompts is available to all users of Microsoft Copilot and Copilot Chat | Fix: After this sentence, add: 'Sensitive-prompt blocking is in preview and rolling out; check whether rollout has reached your tenant.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#block-sensitive-information-types-in-prompts. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+- [supported, minor] controls[0].ui; Governance controls / admin-path: The Microsoft 365 Apps admin center Cloud Policy route is Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings > policy. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Configure Settings page, select the policies that you want to include | Fix: Insert the omitted page heading: 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > policy', as documented at https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

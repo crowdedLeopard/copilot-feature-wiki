@@ -79,15 +79,17 @@ changes:
     note: "Corrected: the Autonomy & actions risk no longer ties AI explanations to the agentic layer, the reporting-mailbox-only parameters are qualified to the built-in Report button, and the dispute checklist step was removed."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -182,8 +184,8 @@ cost: Low. Learn ties agentic grading to Defender for Office 365 Plan 2 and publ
 impact: Low. Security analysts who read results on the Submissions page notice the change; Learn describes the explanations as written for admins.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters: second paragraph / behaviour: Phishing reports reaching Microsoft from a Plan 2 tenant go through its grading without an administrator enabling the grading feature. | Found: If machine learning returns a verdict with high confidence, this verdict is shown for the submission result. If not, the message goes to agentic grading for additional analysis/response. | Fix: Replace 'so phishing reports that reach Microsoft from a Plan 2 tenant go through it without any admin action' with 'so phishing reports that reach Microsoft from a Plan 2 tenant enter the documented grading workflow; the agentic layer is used when machine learning does not return a high-confidence verdict'. This distinguishes the grading system from the conditional agentic layer, as described at https://learn.microsoft.com/defender-office-365/submissions-result-definitions. | Source: https://learn.microsoft.com/defender-office-365/submissions-result-definitions
+- [supported, minor] Why it matters: second paragraph / behaviour: Phishing reports reaching Microsoft from a Plan 2 tenant go through its grading without administrator action. | Found: If machine learning returns a verdict with high confidence, this verdict is shown for the submission result. If not, the message goes to agentic grading for additional analysis/response. | Fix: Replace 'so phishing reports that reach Microsoft from a Plan 2 tenant go through it without any admin action' with 'so phishing reports that reach Microsoft from a Plan 2 tenant enter the documented grading workflow; the agentic layer is used when machine learning does not return a high-confidence verdict'. | Source: https://learn.microsoft.com/defender-office-365/submissions-result-definitions
 -->

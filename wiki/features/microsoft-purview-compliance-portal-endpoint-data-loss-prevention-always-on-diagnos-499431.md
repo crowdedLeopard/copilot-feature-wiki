@@ -87,15 +87,17 @@ changes:
     note: "First briefing for the Windows item of Always-on diagnostics for Endpoint DLP; reports the mid-April 2026 on-by-default note for Windows beside the feature page's admin-enable wording."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 114 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 106
-  confirmed: 105
+  claims: 114
+  confirmed: 113
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -209,10 +211,11 @@ cost: Low. Endpoint DLP is listed as Included in Microsoft 365 E5 and the other 
 impact: Low. Compliance and security admins and the support team notice it; the roadmap item says logs are retrieved without disrupting end users.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note / admin-path: Data Loss Prevention > Alerts > Events is an alternative starting location for device log requests. | Found: From Data Loss Prevention > Alerts > Events, select an event from the list. ... under Always-on Diagnostics select Request device log. | Fix: Replace 'Also from Data Loss Prevention > Alerts > Events' in controls[2].note and the rendered table with 'Also from Data Loss Prevention > Alerts > Events > event > Always-on Diagnostics > Request device log', as documented at https://learn.microsoft.com/purview/dlp-always-on-diagnostics. | Source: https://learn.microsoft.com/purview/dlp-always-on-diagnostics
-- [supported, minor] controls[3].ui / admin-path: The Windows Server support control is reached through Microsoft Purview portal > Data loss prevention > Overview > Settings > Endpoint settings > Endpoint DLP support for onboarded servers. | Found: go to Data loss prevention > Overview. Choose Settings in the upper right corner. On Settings, select Endpoint settings and expand Endpoint DLP support for onboarded servers. Set the toggle to On. | Fix: Complete controls[3].ui.path and the rendered table route as 'Data loss prevention > Overview > Settings > Endpoint settings > Endpoint DLP support for onboarded servers > On', as documented at https://learn.microsoft.com/purview/dlp-configure-endpoint-settings#enable-endpoint-dlp-for-windows-servers. | Source: https://learn.microsoft.com/purview/dlp-configure-endpoint-settings
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instructs administrators to delete requests, but no controls row describes request deletion. | Found: Delete requests that are no longer needed so the device can take a new one ... [The request row governs] Requesting one device's logs for a support case. | Fix: Remove the 'Delete requests that are no longer needed so the device can take a new one, given one active request per device' bullet from Governance guidance > After rollout. Request deletion has no corresponding control row; do not add a row as part of this correction.
+- [supported, minor] controls[3].ui; Governance controls: row 4 / admin-path: Windows Server support is configured at Microsoft Purview portal > Data loss prevention > Overview > Settings > Endpoint settings > Endpoint DLP support for onboarded servers. | Found: go to Data loss prevention > Overview. Choose Settings in the upper right corner. On Settings, select Endpoint settings and expand Endpoint DLP support for onboarded servers. Set the toggle to On. | Fix: Complete controls[3].ui.path and the rendered row as 'Data loss prevention > Overview > Settings > Endpoint settings > Endpoint DLP support for onboarded servers > On', as documented at https://learn.microsoft.com/purview/dlp-configure-endpoint-settings#enable-endpoint-dlp-for-windows-servers. | Source: https://learn.microsoft.com/purview/dlp-configure-endpoint-settings
+- [supported, minor] Risk assessment: Change & support; Governance guidance: At rollout / applicability: The briefing describes the upload prerequisite as HTTPS without proxy interception. | Found: any proxy configuration must allow outbound HTTPS traffic without interception or modification that would prevent uploads | Fix: In Risk assessment > Change & support and Governance guidance > At rollout, replace 'without proxy interception' with 'without interception or modification that would prevent uploads', preserving Microsoft's qualification at https://learn.microsoft.com/purview/dlp-always-on-diagnostics#prerequisites. | Source: https://learn.microsoft.com/purview/dlp-always-on-diagnostics
+- [supported, minor] controls[2].note; Governance controls: row 3 / admin-path: Data Loss Prevention > Alerts > Events is an alternative starting location for device-log requests. | Found: From Data Loss Prevention > Alerts > Events, select an event from the list. Based on the location you chose, under Always-on Diagnostics select Request device log. | Fix: Replace 'Also from Data Loss Prevention > Alerts > Events' in controls[2].note and the rendered row with 'Also from Data Loss Prevention > Alerts > Events > event > Always-on Diagnostics > Request device log', as documented at https://learn.microsoft.com/purview/dlp-always-on-diagnostics#request-device-logs. | Source: https://learn.microsoft.com/purview/dlp-always-on-diagnostics
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist tells administrators to delete requests, but the controls table has no request-deletion control. | Found: Delete requests that are no longer needed so the device can take a new one, given one active request per device. The request row governs: Requesting one device's logs for a support case. | Fix: Remove the 'Delete requests that are no longer needed so the device can take a new one, given one active request per device' bullet from Governance guidance > After rollout. Request deletion has no corresponding controls row; do not add a row.
 -->

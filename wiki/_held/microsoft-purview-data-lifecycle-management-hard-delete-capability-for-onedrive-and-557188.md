@@ -136,18 +136,20 @@ changes:
     note: "Corrected the policy-creation path to the full static-policy route through the wizard's type and location choices; noted item 558343's In development status and cited roadmap items 558343 and 561034; removed an approver checklist step with no matching control."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 92 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 91 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-29"
+  status: "held"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 92
+  claims: 91
+  confirmed: 90
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "f61c4e0225b687e38724578a4b82d23f"
 ---
 
@@ -248,4 +250,10 @@ In Security & Compliance PowerShell, New-RetentionCompliancePolicy has a Priorit
 risk: Low. Nothing is permanently deleted until a Priority Cleanup Admin creates a policy with Delete data permanently, a second admin turns it on after simulation, and approvers approve disposal.
 cost: Medium. The Purview service description gives Priority cleanup user rights to E5-level suites and add-ons such as Microsoft 365 E5 Information Protection and Governance; nothing specific to permanent deletion is published.
 impact: Low. Compliance and eDiscovery administrators notice; users see a retention label named after the policy on files a policy identifies.
+-->
+
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing / record: Roadmap item 558343 is targeted for December CY2026. | Found: 558343: "targetDate": "January CY2027", "modified": "2026-12-01T23:59:32" | Fix: Replace 'targeted for December CY2026' with 'targeted for January CY2027' in the sentence about item 558343, as its current roadmap record states.
 -->

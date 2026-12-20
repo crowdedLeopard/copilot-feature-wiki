@@ -55,18 +55,20 @@ changes:
     note: "Corrected four unsupported statements: no longer says data access is unchanged, that the feature takes no action, that file names were written into prompts, or that no admin role is needed."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 39 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 40 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-29"
+  status: "held"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
+  claims: 40
   confirmed: 39
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "daca94a9be087ac1ead62b198aebbadc"
 ---
 
@@ -153,4 +155,10 @@ Microsoft documents no admin setting for how added content is shown in the Copil
 risk: Low. The roadmap describes a change to how referenced content is displayed in the input box, and Microsoft documents no new data access or admin setting for it.
 cost: Low. The only cost the sources show is the time to update training material and brief the helpdesk; Microsoft publishes no licence or meter specific to this change.
 impact: Medium. Copilot users who add files through 'Add Work Content' will see added content as a pill rather than repeated in their prompt; administrators see nothing new.
+-->
+
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: Microsoft Copilot requires a qualifying prerequisite licence. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: In licensing.notes and Cost and licensing, replace the mandatory qualifying-prerequisite wording with: 'Users need a Microsoft Copilot licence and licences for the Microsoft 365 apps and services where they plan to use Copilot. A qualifying Microsoft 365 subscription is not required to purchase Copilot.' Keep the requirements-page citation. Its fetched text and https://learn.microsoft.com/copilot/plan/copilot-license-options both state this; some indexed search excerpts still show the older prerequisite wording. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
 -->

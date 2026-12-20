@@ -84,10 +84,12 @@ changes:
     note: "Corrected after the independent check: removed unsupported claims that detection, alert content and enforcement are unchanged, reworded the risk and impact rationales, and replaced the tenant-setting checklist step."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-29"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"

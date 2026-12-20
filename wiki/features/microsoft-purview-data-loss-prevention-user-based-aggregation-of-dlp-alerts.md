@@ -82,15 +82,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
+  claims: 75
+  confirmed: 74
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -184,9 +186,9 @@ cost: Low. Learn lists no separate licence or meter for user-based aggregation; 
 impact: Low. Mainly the compliance and security administrators and analysts who triage DLP alerts notice it.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Change & support; Cost and licensing / behaviour: The preview aggregates single-event alerts based on users. | Found: single event alerts are aggregated based on users. | Fix: After the preview behaviour paragraph, add: 'The DLP policy reference separately says SharePoint and OneDrive rules send only one alert per file per rule, even when multiple users commit the same violation.' Cite https://learn.microsoft.com/purview/dlp-policy-reference, which says 'we only send one alert per file per rule' and 'even if the same violation has been committed by multiple users'. Keep both accounts attributed to their sources. | Source: https://learn.microsoft.com/purview/dlp-alerts-get-started
-- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The checklist asks administrators to check tenant-level user aggregation and choose its window, but the controls table gives only rule-level alert notification. | Found: Check whether the tenant-level DLP setting for user-based alert aggregation is present ... Choose a time window ... Existing rule-level alert setting ... it does not set the tenant-level aggregation. | Fix: Remove the first two At rollout bullets about checking the tenant-level aggregation setting and choosing its window. Keep the documented preview explanation, the three-hour guidance and Open questions; do not add a control row.
+- [supported, minor] What's changing; Risk assessment: Change & support; Cost and licensing / behaviour: The preview aggregates single-event alerts based on users. | Found: single event alerts are aggregated based on users. | Fix: After the preview behaviour paragraph, add: 'The DLP policy reference separately says SharePoint and OneDrive rules send only one alert per file per rule, even when the same violation has been committed by multiple users.' Cite https://learn.microsoft.com/purview/dlp-policy-reference, which states that exception. Keep both descriptions attributed to their sources. | Source: https://learn.microsoft.com/purview/dlp-alerts-get-started
+- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The checklist asks administrators to check tenant-level user aggregation and choose its time window, but neither control appears in the table. | Found: Check whether the tenant-level DLP setting for user-based alert aggregation is present ... Choose a time window ... Existing rule-level alert setting ... it does not set the tenant-level aggregation. | Fix: Remove the first two At rollout bullets, beginning 'Check whether the tenant-level DLP setting' and 'Choose a time window'. Keep the preview explanation, the three-hour guidance and Open questions; do not add a control row.
 -->
