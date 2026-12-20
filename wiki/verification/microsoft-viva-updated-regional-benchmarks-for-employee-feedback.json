@@ -3,7 +3,7 @@
   "roadmapId": 501590,
   "title": "Viva Glint: 2025 country and region external benchmark suites for survey reports",
   "status": "verified",
-  "date": "2026-12-03",
+  "date": "2026-12-20",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 61,
-    "confirmed": 61,
+    "claims": 66,
+    "confirmed": 66,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: the roadmap facts, benchmark dates, licensing and administrative controls are supported. It correctly distinguishes the external-benchmark consent default from the undocumented effect of the refresh on existing suite selections, and reports the disagreement between the roadmap status and published release dates.",
+  "summary": "The briefing passes: the roadmap facts, benchmark dates, licensing and five admin paths are supported. It correctly reports the difference between the roadmap status and Learn's release dates, and leaves the refresh's effect on previously selected suites unstated.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; title; summary; Risk assessment; rationale: risk",
+      "where": "title; summary; What's changing; rationale: impact",
       "type": "record",
-      "claim": "Microsoft plans to refresh Viva Glint Country and Region external benchmark suites for 2025.",
+      "claim": "Microsoft plans to refresh Viva Glint's Country and Region external benchmark suites for 2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Viva Glint will refresh its Country & Region external benchmark suites for 2025.",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes more current comparisons of employee feedback across geographies.",
+      "claim": "The roadmap says the update provides more current comparisons of employee feedback across geographies.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "These updated benchmarks provide organizations with more accurate and current comparative insights into employee feedback across geographies",
@@ -70,6 +70,17 @@
     },
     {
       "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -80,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -91,24 +102,13 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
@@ -127,18 +127,29 @@
       "n": 10,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "External benchmarks are comparison scores drawn from survey data across Glint customers and used alongside an organisation's survey results.",
+      "claim": "External benchmarks are comparison scores built from survey data across Viva Glint customers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/survey-comparison-data",
-      "quote": "Provides a comparison point for feedback based on survey data compiled from all Viva Glint customers, not just within your organization.",
+      "quote": "External: Compared to external benchmarks, comprised of scores across Glint customers",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing; Open questions",
-      "type": "date",
-      "claim": "Learn lists 11/10/2025 as the release date of the 2025 Country/Region (September) suite.",
+      "where": "What's changing; Scope: Who sees it",
+      "type": "behaviour",
+      "claim": "External benchmarks provide comparisons against an organisation's survey results in reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/survey-comparison-data",
+      "quote": "Benchmark | Provides a comparison point for feedback based on survey data compiled from all Viva Glint customers, not just within your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "Learn lists a 2025 Country/Region (September) benchmark suite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/benchmarks",
       "quote": "| 2025 Country/Region (September) | 11/10/2025 | October 1, 2024 - September 30, 2025 |",
@@ -146,8 +157,19 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Why it matters",
+      "n": 13,
+      "where": "What's changing; Open questions",
+      "type": "date",
+      "claim": "Learn gives the September suite's release date as 11/10/2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/benchmarks",
+      "quote": "| 2025 Country/Region (September) | 11/10/2025 | October 1, 2024 - September 30, 2025 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Governance guidance: Before rollout",
       "type": "date",
       "claim": "The September suite covers October 1, 2024 through September 30, 2025.",
       "status": "supported",
@@ -157,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 15,
       "where": "What's changing",
-      "type": "date",
-      "claim": "Learn lists 6/01/2026 as the release date of the 2025 Country/Region (Calendar Year) suite.",
+      "type": "availability",
+      "claim": "Learn lists a 2025 Country/Region (Calendar Year) benchmark suite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/benchmarks",
       "quote": "| 2025 Country/Region (Calendar Year) | 6/01/2026 | January 1, 2025 - December 31, 2025 |",
@@ -168,8 +190,19 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 16,
       "where": "What's changing",
+      "type": "date",
+      "claim": "Learn gives the Calendar Year suite's release date as 6/01/2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/benchmarks",
+      "quote": "| 2025 Country/Region (Calendar Year) | 6/01/2026 | January 1, 2025 - December 31, 2025 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Governance guidance: Before rollout",
       "type": "date",
       "claim": "The Calendar Year suite covers calendar 2025.",
       "status": "supported",
@@ -179,32 +212,32 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing",
+      "n": 18,
+      "where": "What's changing; Governance guidance: Before rollout",
       "type": "availability",
       "claim": "The benchmark collateral lists seven region suites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/benchmarks",
-      "quote": "| **Region**\\* | - Africa<br>- Asia<br>- Europe<br>- Latin America<br>- Middle East<br>- North America<br>- Oceania |",
+      "quote": "Africa; Asia; Europe; Latin America; Middle East; North America; Oceania",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
+      "n": 19,
       "where": "What's changing",
       "type": "availability",
-      "claim": "The longer country suite list contains five countries marked Developing.",
+      "claim": "Five country suites in the collateral are marked Developing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/benchmarks",
-      "quote": "Costa Rica - Developing^<br>- Croatia - Developing^<br>- Lithuania - Developing^<br>- Peru - Developing^<br>- Ukraine - Developing^",
+      "quote": "Costa Rica - Developing^; Croatia - Developing^; Lithuania - Developing^; Peru - Developing^; Ukraine - Developing^",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "For developing suites, benchmarks are shown only for questions meeting Glint's sample requirements.",
+      "claim": "Developing suites show a benchmark only for questions that meet Glint's sample requirements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/benchmarks",
       "quote": "Developing means most, but not all, questions meet Glint's sample requirements. Benchmark shown only for questions that meet the requirement.",
@@ -212,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "summary; What's changing; Why it matters; controls[0].note; rationale: risk",
+      "n": 21,
+      "where": "summary; controls[0].note; What's changing; Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "An administrator opts into and enables external benchmarks by consenting and switching the external benchmark toggle On.",
+      "claim": "An administrator consents to and enables external benchmarks by switching the external benchmark option On.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/opting-into-external-benchmarks",
       "quote": "Review the external benchmark statement and switch the toggle to On to opt into and enable external benchmarks.",
@@ -223,32 +256,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "summary; What's changing; controls[1].note; Scope; rationale: risk",
-      "type": "behaviour",
-      "claim": "An administrator selects each external benchmark suite's checkbox to make it available to users in reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/opting-into-external-benchmarks",
-      "quote": "Select the checkbox next to each external benchmark that should be available to users in reports and select Save changes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "External benchmark suites can be selected only when the external benchmark toggle is enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/opting-into-external-benchmarks",
-      "quote": "External benchmark suites are only available for admins to select when the external benchmark toggle is enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[0].note; What's changing; rationale: risk",
+      "n": 22,
+      "where": "controls[0].note; What's changing; Governance controls; rationale: risk",
       "type": "default",
-      "claim": "The external benchmark consent option is Off by default.",
+      "claim": "The external benchmark option is Off by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/opting-into-external-benchmarks",
       "quote": "In the edit pane that appears, the external benchmark option is Off by default",
@@ -256,21 +267,43 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk; Open questions",
-      "type": "absence",
-      "claim": "The refresh default is unknown because Microsoft has not stated how the 2025 refresh affects suites already selected.",
+      "n": 23,
+      "where": "summary; controls[1].note; What's changing; Scope; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "An administrator selects each benchmark suite's checkbox to make that suite available to users in reports.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint 2025 country region benchmark refresh automatically existing selected suites. Read roadmap record and Learn setup/benchmarks and setup/opting-into-external-benchmarks; found release dates and consent/selection steps, not replacement or preservation of existing selections.",
+      "source": "https://learn.microsoft.com/viva/glint/setup/opting-into-external-benchmarks",
+      "quote": "Select the checkbox next to each external benchmark that should be available to users in reports and select Save changes.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 24,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Admins can select external benchmark suites only when the external benchmark toggle is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/opting-into-external-benchmarks",
+      "quote": "External benchmark suites are only available for admins to select when the external benchmark toggle is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not stated how the refresh affects suites already selected, so the change's default state is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint 2025 country region benchmark refresh existing selected suites automatically default. Read roadmap record, benchmark collateral, external benchmark opt-in and General Settings; none specifies replacement of already selected suites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "The opt-in page still carries a note saying new benchmark creation was paused.",
+      "claim": "The opt-in page still says new benchmark creation is paused.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/opting-into-external-benchmarks",
       "quote": "New benchmark creation is paused until all remaining customers of LinkedIn Glint are transitioned to Viva Glint.",
@@ -278,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing",
+      "n": 27,
+      "where": "What's changing; Open questions",
       "type": "date",
-      "claim": "The opt-in page's note projects benchmark updates resuming in late 2025.",
+      "claim": "The opt-in page projects benchmark updates resuming in late 2025.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/opting-into-external-benchmarks",
       "quote": "The projection to resume benchmark updates is late 2025.",
@@ -289,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 28,
       "where": "Why it matters; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Deploying new benchmarks retroactively affects reports for past surveys.",
@@ -300,7 +333,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 29,
       "where": "Why it matters; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Deploying new benchmarks retroactively affects action plans for past surveys.",
@@ -311,7 +344,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 30,
       "where": "Why it matters; Cost and licensing; Governance guidance: At rollout; rationale: cost",
       "type": "behaviour",
       "claim": "Microsoft advises announcing a benchmark change through internal communications.",
@@ -322,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Risk assessment: Data exposure; controls[0].note",
+      "n": 31,
+      "where": "controls[0].note; Risk assessment: Data exposure; Governance controls",
       "type": "behaviour",
-      "claim": "Consent authorises Microsoft to process the organisation's Viva Glint survey content for aggregated benchmarks provided to participating customers.",
+      "claim": "External benchmark consent authorises Microsoft to process the organisation's Viva Glint survey content for aggregated benchmarks for participating customers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/opting-into-external-benchmarks",
       "quote": "you authorize Microsoft to process your organization's Viva Glint survey content—including data collected through your use of Viva Glint—for the purpose of providing aggregated survey benchmarks to participating Viva Glint customers, including your organization.",
@@ -333,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 32,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The consent agreement says Microsoft will not identify the organisation in these benchmarks.",
+      "claim": "The consent agreement states Microsoft will not identify the organisation in benchmarks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/opting-into-external-benchmarks",
       "quote": "We will not identify your organization or reveal the content of survey comments in these benchmarks",
@@ -344,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 33,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The consent agreement says Microsoft will not reveal survey comment content in these benchmarks.",
+      "claim": "The consent agreement states Microsoft will not reveal survey comment content in benchmarks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/opting-into-external-benchmarks",
       "quote": "We will not identify your organization or reveal the content of survey comments in these benchmarks",
@@ -355,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment: Security & identity; Scope; Governance controls",
+      "n": 34,
+      "where": "Risk assessment: Security & identity; Scope: Who configures it",
       "type": "role",
-      "claim": "Viva Glint administrators configure benchmark availability and comparison settings in General Settings on the admin dashboard.",
+      "claim": "Viva Glint admins configure external benchmarks in General Settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/opting-into-external-benchmarks",
       "quote": "Viva Glint Administrators can opt into external benchmarks. ... Go to Configuration and choose General settings in Service configuration.",
@@ -366,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 35,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The platform's Strengths and Opportunities highlights take available comparisons into account.",
+      "claim": "The platform considers available comparisons when highlighting Strengths and Opportunities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/survey-comparison-data",
       "quote": "The Glint platform intelligently highlights Strengths and Opportunities. The platform considers a combination of survey results, their impact on the outcomes you care about, and where you stand on available comparisons.",
@@ -377,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 36,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "A saved report whose external benchmark is no longer available needs an available benchmark selected and must be saved again before it displays data.",
+      "claim": "A saved report whose external benchmark is no longer available must be updated with an available benchmark and saved again before displaying data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
       "quote": "If an external benchmark originally associated with a saved report is no longer available, the report will need to be updated with a currently available benchmark and saved again before data can be displayed.",
@@ -388,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 37,
       "where": "Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Changing a standard survey item's wording can invalidate its benchmark comparison.",
+      "claim": "Editing a standard survey item's wording can invalidate its benchmark comparison.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/benchmarks",
       "quote": "Our benchmarks are created using the exact text from these items. Even a slight change to a question or statement can alter the meaning enough to invalidate a comparison to the benchmark.",
@@ -399,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[3].note; Risk assessment; Governance guidance; Governance controls",
+      "n": 38,
+      "where": "controls[3].note; Risk assessment: Change & support; Governance guidance; Governance controls",
       "type": "behaviour",
-      "claim": "Selecting Percent favorable as the calculation method disables external benchmarks.",
+      "claim": "Choosing Percent favorable as the calculation method disables external benchmarks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
       "quote": "Important: Selecting the percent favorable option disables external benchmarks.",
@@ -410,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[3].note",
+      "n": 39,
+      "where": "controls[3].note; Governance controls: row 4",
       "type": "applicability",
-      "claim": "The rating-question calculation setting affects engagement and lifecycle reports only.",
+      "claim": "The rating question score calculation setting affects only engagement and lifecycle survey reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
       "quote": "This setting only affects Viva Glint engagement and lifecycle survey reports. Viva Glint 360 feedback reports use their own calculation method.",
@@ -421,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 40,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Using Viva Glint requires a Viva Suite or Viva Glint subscription plan.",
+      "claim": "Using Viva Glint requires purchase of a Viva Suite or Viva Glint subscription plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
       "quote": "The purchase of a Viva Suite or Viva Glint subscription plan is required for using Microsoft Viva Glint.",
@@ -432,8 +465,19 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Cost and licensing",
+      "n": 41,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Benchmark comparisons are part of Viva Glint under its existing subscription, so the licensing model for this refresh is included.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-service-description",
+      "quote": "Viva Glint | Internal and external benchmarks to compare results and identify best practices ... Available only as a standalone SKU or as part of the Viva Suite.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Licence",
       "type": "licensing",
       "claim": "Individual user licence assignment is not required for Viva Glint itself.",
       "status": "supported",
@@ -443,54 +487,43 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Benchmark comparisons are included capabilities of the Viva Glint product under its existing subscription requirement.",
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "Microsoft has published no licence specific to the 2025 country and region benchmark suites.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-service-description",
-      "quote": "Internal and external benchmarks to compare results and identify best practices ... Available only as a standalone SKU or as part of the Viva Suite.",
+      "source": null,
+      "quote": "Searched: Viva Glint 2025 country region benchmarks licensing price charge meter; \"Viva Glint\" \"benchmarks\" \"licensing\" \"price\". Read Viva Glint licensing, benchmark collateral and Microsoft Viva service description; no suite-specific licence is stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "Microsoft has published no price specific to the 2025 country and region benchmark suites.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint 2025 country region benchmarks licensing price charge meter; \"Viva Glint\" \"benchmarks\" \"licensing\" \"price\". Read Viva Glint licensing, benchmark collateral and Microsoft Viva service description; no suite-specific price is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Cost and licensing: Meter",
       "type": "absence",
-      "claim": "The Viva Glint licensing page documents no benchmark meter or separate benchmark charge.",
+      "claim": "The Viva Glint licensing page documents no meter or separate benchmark charge.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Glint benchmarks 2025 country region licensing price meter charge. Read setup/glint-order-teams in full and the Viva service description; found subscription requirements, not a benchmark meter or separate charge.",
+      "quote": "Searched: Viva Glint 2025 country region benchmarks licensing price charge meter; \"Viva Glint\" \"benchmarks\" \"licensing\" \"price\". Read the full Viva Glint licensing page and Microsoft Viva service description; neither documents a benchmark meter or separate charge.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "No licence specific to the 2025 country and region suites is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint benchmarks 2025 country region licensing price meter charge. Opened setup/glint-order-teams, setup/benchmarks and the Viva service description; no separate 2025-suite licence was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "No price specific to the 2025 country and region suites is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint benchmarks 2025 country region licensing price meter charge. Opened setup/glint-order-teams, setup/benchmarks and the Viva service description; no separate 2025-suite price was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Scope: Who sees it",
+      "n": 46,
+      "where": "Scope: Who sees it; Governance guidance: At rollout",
       "type": "role",
-      "claim": "The Service Admin chooses the default comparison for survey data.",
+      "claim": "The Service Admin chooses the default comparison for survey reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/survey-comparison-data",
       "quote": "The Service Admin chooses the default comparison for survey data.",
@@ -498,43 +531,32 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[2].note; Scope; Governance controls",
+      "n": 47,
+      "where": "controls[2].note; Scope: Who sees it; Governance controls",
       "type": "behaviour",
-      "claim": "Managers can change the comparison through a report's Report Settings.",
+      "claim": "Managers can change their report's comparison in Report Settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/survey-comparison-data",
-      "quote": "From the Reports tab, choose the report and then select the Settings button. The Report Settings slider window opens. ... Under Comparison, use the down-facing arrow next to change the comparator.",
+      "quote": "Managers can choose to view a different comparison group ... The Report Settings slider window opens. ... Under Comparison, use the down-facing arrow next to change the comparator.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[4].note; Scope: Who configures it",
-      "type": "role",
-      "claim": "Microsoft 365 Global Administrators or Viva Glint Tenant Administrators assign Viva Glint Service Administrators in the Microsoft 365 admin center.",
+      "n": 48,
+      "where": "controls[2].note; Governance controls: row 3",
+      "type": "default",
+      "claim": "If the Default Benchmark setting is empty, it defaults to Benchmark.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
-      "quote": "Users can only be added/removed to this role by a Microsoft 365 Global Administrator or a Viva Glint Tenant Administrator from the Microsoft 365 Admin Center.",
+      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
+      "quote": "Default Benchmark | Your preferred default comparison statistic. If left empty, it defaults to Benchmark.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "The Viva Glint Service Administrator role has access to all administrative functionality and all survey data within the app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
-      "quote": "Users in this role are the \"owners\" of the Viva Glint app, having access to all administrative functionality and all survey data within the app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Scope: Clouds",
+      "n": 49,
+      "where": "Scope: Clouds; Open questions",
       "type": "availability",
-      "claim": "Microsoft's benchmark page says benchmark capabilities are currently unavailable in GCC.",
+      "claim": "The benchmark page says benchmark capabilities are currently unavailable in GCC.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/benchmarks",
       "quote": "Benchmark capabilities are currently not available in GCC.",
@@ -542,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 50,
       "where": "Scope: Clouds; Open questions",
       "type": "date",
-      "claim": "Microsoft targets benchmark capabilities in GCC by the end of 2026.",
+      "claim": "The benchmark page targets GCC benchmark capabilities by the end of 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/benchmarks",
       "quote": "Benchmark capabilities in GCC are targeted to release by the end of 2026.",
@@ -553,7 +575,7 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 51,
       "where": "Scope: Out of scope",
       "type": "applicability",
       "claim": "The General Settings Reporting section does not apply to 360 Feedback programs.",
@@ -564,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Governance controls; controls[0..3].scope",
+      "n": 52,
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "The General Settings page says its initial actions and subsequent changes apply across survey programs in the Viva Glint platform.",
+      "claim": "General Settings changes apply across all survey programs in the Viva Glint platform.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
       "quote": "Any initial actions or subsequent changes in General Settings apply to all survey programs in your Viva Glint platform.",
@@ -575,10 +597,54 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[0].ui; Governance controls table",
+      "n": 53,
+      "where": "controls[4].governs; Governance controls",
+      "type": "role",
+      "claim": "The Viva Glint Service Administrator role has access to all administrative functionality within the app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Users in this role are the \"owners\" of the Viva Glint app, having access to all administrative functionality and all survey data within the app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The Viva Glint Service Administrator role has access to all survey data within the app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Users in this role are the \"owners\" of the Viva Glint app, having access to all administrative functionality and all survey data within the app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[4].note; Scope: Who configures it; Governance controls: row 5",
+      "type": "role",
+      "claim": "A Microsoft 365 Global Administrator can assign Viva Glint Service Administrators in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Users can only be added/removed to this role by a Microsoft 365 Global Administrator or a Viva Glint Tenant Administrator from the Microsoft 365 Admin Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[4].note; Scope: Who configures it; Governance controls: row 5",
+      "type": "role",
+      "claim": "A Viva Glint Tenant Administrator can assign Viva Glint Service Administrators in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Users can only be added/removed to this role by a Microsoft 365 Global Administrator or a Viva Glint Tenant Administrator from the Microsoft 365 Admin Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "External benchmark consent is at Viva Glint admin dashboard > Configuration > Service configuration > General settings > Reporting > External benchmarks > Add external benchmarks > external benchmark option.",
+      "claim": "The consent control is in the Viva Glint admin dashboard at Configuration > Service configuration > General settings > Reporting > External benchmarks > Add external benchmarks > external benchmark option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/opting-into-external-benchmarks",
       "quote": "Go to Configuration and choose General settings in Service configuration. ... In Reporting, go to External benchmarks and select Add external benchmarks. ... In the edit pane that appears, the external benchmark option is Off by default",
@@ -586,118 +652,107 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no PowerShell or API control for external benchmark consent at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint external benchmark consent suite selection Default Benchmark calculation method PowerShell Microsoft Graph API settings; \"Glint\" \"external benchmarks\" \"PowerShell\" consent select suites. Opened opt-in and General Settings pages; no consent API found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[1].ui; Governance guidance: At rollout; Governance controls table",
+      "n": 58,
+      "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "Suite selection is at Viva Glint admin dashboard > Configuration > Service configuration > General settings > Reporting > External benchmarks > Modify external benchmarks > benchmark suite.",
+      "claim": "Suite selection is in the Viva Glint admin dashboard at Configuration > Service configuration > General settings > Reporting > External benchmarks > Modify external benchmarks > benchmark suite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/opting-into-external-benchmarks",
-      "quote": "Select the checkbox next to each external benchmark that should be available to users in reports and select Save changes. ... Edit benchmark selections after consenting and saving changes by choosing Modify external benchmarks.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[1].api; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no PowerShell or API control for selecting external benchmark suites at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint external benchmark consent suite selection Default Benchmark calculation method PowerShell Microsoft Graph API settings; \"Glint\" \"external benchmarks\" \"PowerShell\" consent select suites. Read opt-in and General Settings pages; no suite-selection API found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[2].ui; Governance guidance: At rollout; Governance controls table",
-      "type": "admin-path",
-      "claim": "The default comparison is at Viva Glint admin dashboard > Configuration > Service Configuration > General Settings > Reporting > Default Benchmark.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
-      "quote": "Select the Configuration symbol on your Viva Glint admin dashboard and then General Settings in the Service Configuration section. ... Reporting ... Default Benchmark ... Your preferred default comparison statistic.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[2].api; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no PowerShell or API control for Default Benchmark at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Glint\" \"Default Benchmark\" \"PowerShell\"; Viva Glint external benchmark consent suite selection Default Benchmark calculation method PowerShell Microsoft Graph API settings. Read General Settings and comparison guidance; no default-comparison API found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[3].ui; Governance guidance: Before rollout; Governance controls table",
-      "type": "admin-path",
-      "claim": "The score calculation control is at Viva Glint admin dashboard > Configuration > Service Configuration > General Settings > Reporting > Calculation method for rating question scores.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
-      "quote": "Select the Configuration symbol on your Viva Glint admin dashboard and then General Settings in the Service Configuration section. ... Reporting ... Calculation method for rating question scores ... Choose the calculation method for rating question and aggregate index scores.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[3].api; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no PowerShell or API control for the rating-question calculation setting at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Glint\" \"Calculation method\" \"API\"; Viva Glint external benchmark consent suite selection Default Benchmark calculation method PowerShell Microsoft Graph API settings. Read General Settings; no operation for setting the product's calculation method found.",
+      "quote": "Go to Configuration and choose General settings in Service configuration. ... In Reporting, go to External benchmarks ... Select the checkbox next to each external benchmark ... Edit benchmark selections after consenting and saving changes by choosing Modify external benchmarks.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "controls[4].ui; Governance controls table",
+      "where": "controls[2].ui",
       "type": "admin-path",
-      "claim": "Service Administrator assignment is at Microsoft 365 admin center > Settings > Viva > Viva Glint > Assign Glint service admin > Add users.",
+      "claim": "The default comparison control is in the Viva Glint admin dashboard at Configuration > Service Configuration > General Settings > Reporting > Default Benchmark.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
-      "quote": "Go to Settings and select Viva. ... In the list of applications, select Viva Glint. ... Select Assign Glint service admin and choose Add users.",
+      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
+      "quote": "Select the Configuration symbol on your Viva Glint admin dashboard and then General Settings in the Service Configuration section. ... Reporting ... Default Benchmark | Your preferred default comparison statistic.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "controls[4].api",
-      "type": "absence",
-      "claim": "An API or automation operation for assigning the Viva Glint Service Administrator role is not documented.",
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "The calculation method control is in the Viva Glint admin dashboard at Configuration > Service Configuration > General Settings > Reporting > Calculation method for rating question scores.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint Service Administrator assign role Microsoft Graph PowerShell API; \"Glint\" \"Service\" \"Administrator\" \"API\" assignment; site:learn.microsoft.com/graph \"Glint\" \"Service Administrator\". Read assignment and role pages; no Service Admin assignment API found.",
+      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
+      "quote": "Select the Configuration symbol on your Viva Glint admin dashboard and then General Settings in the Service Configuration section. ... Reporting ... Calculation method for rating question scores",
       "severity": null,
       "fix": null
     },
     {
       "n": 61,
-      "where": "controls[2].note",
-      "type": "default",
-      "claim": "If Default Benchmark is left empty, the default comparison is Benchmark.",
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "Service Admin assignment is in the Microsoft 365 admin center at Settings > Viva > Viva Glint > Assign Glint service admin > Add users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
-      "quote": "Default Benchmark ... Your preferred default comparison statistic. If left empty, it defaults to Benchmark.",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Sign in to the Microsoft 365 admin center. ... Go to Settings and select Viva. ... In the list of applications, select Viva Glint. ... Select Assign Glint service admin and choose Add users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[0].api",
+      "type": "absence",
+      "claim": "Microsoft documents no API or PowerShell operation for the Viva Glint external benchmark consent toggle.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint external benchmarks consent suites default benchmark calculation method percent favorable PowerShell API Microsoft Graph; \"Viva Glint\" \"external benchmarks\" \"API\". Read opt-in and General Settings; results document UI, not a consent-setting operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[1].api",
+      "type": "absence",
+      "claim": "Microsoft documents no API or PowerShell operation for selecting Viva Glint external benchmark suites.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint external benchmarks consent suites default benchmark calculation method percent favorable PowerShell API Microsoft Graph; \"Viva Glint\" \"external benchmarks\" \"API\". Read opt-in and General Settings; no operation for suite selection was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "Microsoft documents no API or PowerShell operation for setting Viva Glint's Default Benchmark.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint external benchmarks consent suites default benchmark calculation method percent favorable PowerShell API Microsoft Graph. Read General Settings and survey comparison guidance; no operation for setting Default Benchmark was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[3].api",
+      "type": "absence",
+      "claim": "Microsoft documents no API or PowerShell operation for Viva Glint's rating question score calculation method.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint external benchmarks consent suites default benchmark calculation method percent favorable PowerShell API Microsoft Graph. Read General Settings and reporting features search excerpts; they give UI steps, not a calculation-method operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[4].api",
+      "type": "absence",
+      "claim": "Microsoft documents no API or PowerShell operation specifically assigning the Viva Glint Service Administrator app role.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint Service Administrator assign users Microsoft Graph PowerShell API; \"Viva Glint\" \"Service Administrator\" \"PowerShell\" \"Graph\". Read role definitions and assignment guidance; generic Entra app and directory role results do not identify this Glint role.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-03T09:48:25.899Z",
+    "at": "2026-12-20T13:41:12.828Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -842,6 +897,12 @@
       "date": "2026-12-03",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-03",
+      "status": "verified",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

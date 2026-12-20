@@ -2,50 +2,44 @@
   "slug": "m365-copilot-create-copilot-pages-on-your-mobile-phone",
   "roadmapId": 485720,
   "title": "Microsoft Copilot on Android: create Copilot Pages from Copilot Chat on your phone",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-20",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-20",
-    "reasons": [
-      "1 blocking finding (claim 19)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 51,
-    "confirmed": 49,
+    "claims": 58,
+    "confirmed": 58,
     "unconfirmed": 0,
-    "contradicted": 2,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 3
+    "minor": 1
   },
-  "summary": "Hold: Microsoft now documents preview automation for the Pages creation setting, so the unqualified statement that no automation is documented is misleading. The roadmap facts, creation policy and OneDrive requirements are supported; the automation must distinguish tenant-level configuration from group policies.",
+  "summary": "The briefing accurately distinguishes the Android roadmap target from the later mobile release notes and reports Microsoft's conflicting storage documentation. The creation policy, OneDrive requirements and preview Graph automation are supported; the automation row should also name the request-body property that sets the policy.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope: Users",
+      "where": "title; summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "The roadmap plans creation of Copilot Pages from Copilot Chat on an Android phone.",
+      "claim": "Microsoft plans to let Android users create Copilot Pages from Copilot Chat on their phone.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Create Copilot Pages from Copilot Chat on your mobile phone to continue working on the go. Platforms: Android.",
-      "severity": "minor",
-      "fix": "Add https://support.microsoft.com/topic/create-edit-and-share-microsoft-365-copilot-pages-from-your-phone-6426dfd5-081c-4a9f-b35e-830685deeda7 to sources and add: 'Microsoft Support now gives creation steps for Android and iOS, although the roadmap record still says In development.'"
+      "severity": null,
+      "fix": null
     },
     {
       "n": 2,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes the aim as continuing work on the go.",
+      "claim": "The roadmap describes the aim as letting users continue working on the go.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Create Copilot Pages from Copilot Chat on your mobile phone to continue working on the go.",
@@ -54,7 +48,7 @@
     },
     {
       "n": 3,
-      "where": "front matter: status; What's changing; Scope: Rollout",
+      "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is In development.",
       "status": "supported",
@@ -65,9 +59,9 @@
     },
     {
       "n": 4,
-      "where": "front matter: targetDate; What's changing; Scope: Rollout",
+      "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap target is May CY2025, which has passed by this run.",
+      "claim": "The roadmap target is May CY2025, which has passed by the run date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"May CY2025\"",
@@ -78,7 +72,7 @@
       "n": 5,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -87,7 +81,18 @@
     },
     {
       "n": 6,
-      "where": "front matter: clouds; What's changing; Scope: Clouds; Open questions",
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Android is the platform listed for this roadmap item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
       "status": "supported",
@@ -97,32 +102,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: platforms; What's changing; Scope: Platforms",
-      "type": "record",
-      "claim": "Android is the platform listed in the roadmap record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 8,
-      "where": "front matter: roadmapModified; What's changing; Governance guidance: After rollout",
-      "type": "record",
-      "claim": "The supplied roadmap record was last modified in April 2025.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2025-04-14T23:15:33\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -130,10 +113,21 @@
       "fix": null
     },
     {
+      "n": 9,
+      "where": "front matter: roadmapModified; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "The record was last modified in April 2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-04-14T23:15:33\"",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 10,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Microsoft's release notes describe turning Copilot Chat responses into editable and shareable pages.",
+      "claim": "Copilot Pages transform Copilot Chat responses into editable and shareable pages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes-archive",
       "quote": "Transform Microsoft 365 Copilot Chat Copilot responses in work mode into editable and shareable pages, so you can easily access and distribute important information.",
@@ -144,106 +138,62 @@
       "n": 11,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn has no dedicated page for the Android creation capability itself.",
+      "claim": "Microsoft Learn has no dedicated page for this Android creation capability beyond the release notes and general Pages documentation.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Pages Android mobile creation Cloud Policy separate setting API Graph PowerShell; \"Copilot Pages\" \"Android\" creation documentation policy. Opened release notes and Pages admin, requirements and storage pages; dedicated phone instructions are on Microsoft Support.",
+      "quote": "Searched: Copilot Pages Android create mobile phone documentation 485720 August 25 2026 release; Copilot Pages mobile phone separate admin creation policy. Read release notes, Pages admin, requirements, storage and permissions pages; no dedicated Android feature page found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "front matter: defaultState; summary; Why it matters",
-      "type": "default",
-      "claim": "Copilot Pages creation is on by default, subject to the creation policy and prerequisites.",
+      "where": "What's changing; Scope",
+      "type": "date",
+      "claim": "The June 10, 2025 release notes list the same-titled phone creation capability for iOS only.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "Copilot Pages and Copilot Notebooks creation | Cloud Policy: Create and view Copilot Pages and Copilot Notebooks | Enabled",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "June 10, 2025 ... Create Copilot Pages from Copilot Chat on your mobile phone [iOS]",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "Copilot Pages is included under the existing OneDrive licensing requirement.",
+      "where": "What's changing; Open questions",
+      "type": "date",
+      "claim": "The August 25, 2026 release notes list Page steering and auto-triggering of pages on mobile for Android and iOS.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
-      "quote": "Copilot Pages license | OneDrive license (requires OneDrive site)",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "August 25, 2026 ... Page steering and auto-triggering of pages on mobile [Android, iOS]",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "Microsoft's requirements page says users need a OneDrive license for Copilot Pages.",
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The August 2026 mobile capability lets users prompt Copilot to create pages from chat.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
-      "quote": "Users need a OneDrive license and an active OneDrive site.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Users can now steer, refine, and edit pages using Copilot commands like \"Shorten this page.\" They can also prompt Copilot to auto-create pages from chat, such as \"Create a new page for XYZ.\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Users need an active OneDrive site for Copilot Pages.",
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not identified the August 2026 release-note entry as delivery of roadmap item 485720.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
-      "quote": "Users need a OneDrive license and an active OneDrive site.",
+      "source": null,
+      "quote": "Searched: Copilot Pages Android create mobile phone documentation 485720 August 25 2026 release; \"485720\" \"Android\". Read the roadmap record and current and previous-year release notes; the August entry gives no mapping to this roadmap item.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Copilot Pages continues working if the OneDrive license is removed after a OneDrive site exists.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
-      "quote": "If a OneDrive site exists and the license is later removed, Copilot Pages continue to work.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "absence",
-      "claim": "No separate licensing requirement specific to creating Pages on Android is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Pages create Android mobile license pricing meter charge. Opened cpcn-requirements and Microsoft Support phone instructions; they give general Pages entitlement, not a separate Android requirement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Pages creation setting is reached in Microsoft 365 Apps admin center through Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "Select Customization from the left pane. Select Policy Management. Create a new policy configuration or edit an existing one. From the Choose the scope dropdown list ... In Configure Settings ... Create and view Copilot Pages and Copilot Notebooks",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[0].api; Governance controls table and lead",
-      "type": "absence",
-      "claim": "Microsoft has not documented API or automation for the Pages and Notebooks creation control, including its all-users scope.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
-      "quote": "TCM drift remediation and applyOnce monitors change workload configuration ... available in preview through Microsoft Graph beta. ... TCM supports these settings only in tenant-level policies ... microsoft.copilot.copilotpagesnotebooks",
-      "severity": "blocker",
-      "fix": "Set controls[0].api to kind 'graph', call 'POST /beta/admin/configurationManagement/configurationMonitors', docs 'https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta'. Append to its note: 'Preview automation is tenant-level only: use mode applyOnce with baseline resourceType microsoft.copilot.copilotpagesnotebooks, resourceVersion 1 and properties.value \"0\" to disable or \"1\" to enable. It fails if this setting is configured in any group-level policy; it does not configure group policies.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources."
-    },
-    {
-      "n": 20,
-      "where": "controls[0].governs; What's changing; Governance controls; rationale: risk",
+      "where": "What's changing; Why it matters; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "The Create and view Copilot Pages and Copilot Notebooks policy governs creation of both Pages and Notebooks.",
+      "claim": "The Create and view Copilot Pages and Copilot Notebooks policy governs Pages creation, including the Pages that this Android entry point creates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "IT administrators can control creation and use of Copilot Pages and Copilot Notebooks through Cloud Policy settings.",
@@ -251,21 +201,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "controls[0].note; summary; Why it matters",
-      "type": "behaviour",
-      "claim": "Enabled makes Pages and Notebooks creation available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "Enabled: Copilot Pages and Copilot Notebooks creation and integration are available to the users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[0].note; What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Not configured makes Pages and Notebooks creation and integration available.",
+      "n": 17,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Pages creation is on by default when the Cloud Policy setting is Not configured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "Not configured: Copilot Pages and Copilot Notebooks creation and integration are available to the users.",
@@ -273,10 +212,21 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 18,
       "where": "controls[0].note; Why it matters; Governance controls",
       "type": "behaviour",
-      "claim": "Disabling the shared policy prevents new Pages and Notebooks creation.",
+      "claim": "Setting the policy to Enabled makes Pages and Notebooks creation and integration available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "Enabled: Copilot Pages and Copilot Notebooks creation and integration are available to the users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].note; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling the policy prevents creation of new Pages and Notebooks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "When creation is disabled, users are unable to create new Copilot Pages or Notebooks.",
@@ -284,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 20,
       "where": "controls[0].note; Governance controls",
       "type": "behaviour",
       "claim": "Disabling creation does not delete existing Pages or Notebooks.",
@@ -295,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 21,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Users with permission can still view and edit existing items when creation is disabled.",
+      "claim": "Users with permission can still view and edit existing Pages when creation is disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "Users can still view and edit existing items if they have permission.",
@@ -306,21 +256,131 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "controls[0].scope and note; Governance controls",
+      "n": 22,
+      "where": "controls[0].scope; controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "Cloud Policy applies to users and can target all users or selected groups.",
+      "claim": "The Cloud Policy setting is user-based and can be scoped to all users or selected groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Only user-based policy settings are available. ... On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The creation setting is reached in Microsoft 365 Apps admin center through Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "From the Choose the scope dropdown list, choose either All users or select the group for which you want to apply the policy.",
+      "quote": "Select Customization from the left pane. ... Select Policy Management. ... Create a new policy configuration or edit an existing one. ... Choose the scope ... In Configure Settings ... Create and view Copilot Pages and Copilot Notebooks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].api; controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply a baseline to change the Pages and Notebooks policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... applies a desired-state baseline once in applyOnce mode.",
+      "severity": "minor",
+      "fix": "Keep the call unchanged. Add to controls[0].note: 'The baseline uses resourceType microsoft.copilot.copilotpagesnotebooks, resourceVersion 1 and properties.value \"0\" to disable or \"1\" to enable.' These properties are documented at https://learn.microsoft.com/graph/utcm-copilot-resources."
+    },
+    {
+      "n": 25,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "A configuration monitor with mode applyOnce applies the desired-state baseline once rather than merely monitoring drift.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "mode ... The possible values are: monitorOnly, applyOnce, unknownFutureValue. ... An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The Tenant Configuration Management applyOnce automation is preview functionality in Microsoft Graph beta.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "Tenant Configuration Management (TCM) drift remediation and applyOnce monitors change workload configuration on behalf of the signed-in administrator. These capabilities are available in preview through Microsoft Graph beta.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "TCM supports this Copilot policy only at tenant level and does not configure group-level policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "The 20 Copilot resources are Office Cloud Policy Service (OCPS) settings. TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "TCM applyOnce fails for this resource if the setting is configured in any group-level policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "Before using TCM, ensure that the target setting isn't configured in any group-level policy in that admin center. If it is, monitoring, snapshots, remediation, and applyOnce fail for that resource.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The baseline resourceType for this policy is microsoft.copilot.copilotpagesnotebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "\"resourceType\": \"microsoft.copilot.copilotpagesnotebooks\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The Copilot Pages and Notebooks baseline resourceVersion is 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "All resources on this page use resourceVersion: 1 and are singletons.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Setting the baseline properties.value string to \"0\" disables the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "value | Write | String ... 0 disables the setting; 1 enables the setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Setting the baseline properties.value string to \"1\" enables the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "\"properties\": { \"value\": \"1\" } ... 0 disables the setting; 1 enables the setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "The storage page places new Copilot Pages in the user's OneDrive for Business.",
+      "claim": "The storage page places new Copilot Pages, without a platform distinction, in the user's OneDrive for Business.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-storage",
       "quote": "Pages and Notebooks are stored in OneDrive for Business: the same visible file system where Word, Excel, and PowerPoint files live.",
@@ -328,7 +388,7 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 34,
       "where": "What's changing; Why it matters; Cost and licensing; Governance guidance; rationale: cost",
       "type": "cost",
       "claim": "New Pages count against the user's OneDrive storage limit.",
@@ -339,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Pages created before November 2025 remain in a user-owned SharePoint Embedded container.",
+      "n": 35,
+      "where": "What's changing; Risk assessment: Change & support; Cost and licensing",
+      "type": "date",
+      "claim": "Pages created before November 2025 remain in the user-owned SharePoint Embedded container.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-storage",
       "quote": "Copilot Pages and Copilot Notebooks created before November 2025 continue to be stored in the user-owned SharePoint Embedded container. These legacy Copilot Pages and legacy Copilot Notebooks haven't moved to OneDrive for Business.",
@@ -350,8 +410,8 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Cost and licensing: Indirect costs",
+      "n": 36,
+      "where": "Cost and licensing",
       "type": "cost",
       "claim": "Legacy Pages count against the organisation's SharePoint storage quota.",
       "status": "supported",
@@ -361,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing; Open questions: storage",
+      "n": 37,
+      "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "The admin policy page still describes Pages storage as the SharePoint Embedded container shared with Loop My workspace, unlike the current storage page.",
+      "claim": "The admin policy page still describes Pages storage as the SharePoint Embedded container shared with Loop My workspace, unlike the storage page's current OneDrive description.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "Copilot Pages (.page files) and Copilot Notebooks are stored in the same user-owned SharePoint Embedded container used by Loop My workspace.",
@@ -372,79 +432,13 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "What's changing; Scope: Platforms",
-      "type": "date",
-      "claim": "The same-titled phone creation release-note entry is under June 10, 2025.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
-      "quote": "June 10, 2025 ... Create Copilot Pages from Copilot Chat on your mobile phone [iOS]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "What's changing; Scope: Platforms",
-      "type": "availability",
-      "claim": "The June 2025 same-titled release-note entry lists iOS only.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
-      "quote": "Create Copilot Pages from Copilot Chat on your mobile phone [iOS]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "What's changing; Open questions",
-      "type": "date",
-      "claim": "Page steering and auto-triggering of pages on mobile appears under August 25, 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "August 25, 2026 ... Page steering and auto-triggering of pages on mobile [Android, iOS]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "availability",
-      "claim": "The August 2026 page steering and auto-triggering entry lists Android and iOS.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Page steering and auto-triggering of pages on mobile [Android, iOS]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The August 2026 mobile feature lets users prompt Copilot to create pages from chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "They can also prompt Copilot to auto-create pages from chat, such as \"Create a new page for XYZ.\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not explicitly identified the August 2026 page steering release as delivery of roadmap item 485720.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: release-notes text for 485720, August 25, 2026 and Page steering and auto-triggering. Read the matching entry and supplied roadmap record; neither identifies that release as delivery of this item.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 38,
-      "where": "Why it matters; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no separate mobile-only Pages creation switch.",
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Users can choose company or people-specific sharing links for a Page.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Pages Android mobile creation Cloud Policy separate setting API Graph PowerShell; \"Copilot Pages\" \"Android\" creation documentation policy. Opened Pages admin policies, Cloud Policy overview and TCM Copilot resources; found shared Pages settings, not a mobile-only switch.",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-permission",
+      "quote": "The user can choose to use a company share link or people-specific share link, based on your organizational sharing settings.",
       "severity": null,
       "fix": null
     },
@@ -452,15 +446,26 @@
       "n": 39,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Sharing follows choices made by the user.",
+      "claim": "Page sharing offers edit or read-only access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-permission",
-      "quote": "The user can choose to use a company share link or people-specific share link, based on your organizational sharing settings.",
-      "severity": "minor",
-      "fix": "Replace 'Sharing follows the user's own choices' with 'Users choose sharing links and edit or read-only access within the organisation's sharing settings.' Add https://learn.microsoft.com/microsoft-365/loop/cpcn-permission to sources."
+      "quote": "Page Sharing: Grants access to a specific page (not the whole notebook) with options for edit or read-only access.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 40,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Page sharing-link choices are subject to the organisation's sharing settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-permission",
+      "quote": "The user can choose to use a company share link or people-specific share link, based on your organizational sharing settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "Risk assessment: Data exposure; Governance controls",
       "type": "applicability",
       "claim": "Without Loop components enabled, Pages are interactive only within the Microsoft Copilot app and supported chat experiences.",
@@ -471,21 +476,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 42,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap description does not describe a new sign-in, identity or permission model.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Create Copilot Pages from Copilot Chat on your mobile phone to continue working on the go.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap describes user creation of a Page, not autonomous activity.",
+      "claim": "The roadmap description specifies no new sign-in, identity or permission model.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Create Copilot Pages from Copilot Chat on your mobile phone to continue working on the go.",
@@ -494,12 +488,12 @@
     },
     {
       "n": 43,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "A policy change can take up to 90 minutes if policy configurations already existed.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes user creation of a Page, not autonomous behaviour.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "If there were existing policy configurations before the change, the change takes up to 90 minutes to be reflected.",
+      "source": "roadmap record",
+      "quote": "Create Copilot Pages from Copilot Chat on your mobile phone to continue working on the go.",
       "severity": null,
       "fix": null
     },
@@ -507,7 +501,18 @@
       "n": 44,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "A policy change can take up to 24 hours if no policy configurations existed.",
+      "claim": "Policy changes can take up to 90 minutes where policy configurations already existed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "If there were existing policy configurations before the change, the change takes up to 90 minutes to be reflected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Policy changes can take up to 24 hours where no policy configurations existed before.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "If there were no policy configurations before the change, the change takes up to 24 hours to be reflected.",
@@ -515,10 +520,76 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "The Copilot Pages requirements page names a OneDrive license as a user requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "Users need a OneDrive license and an active OneDrive site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Copilot Pages requirements page requires an active OneDrive site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "Users need a OneDrive license and an active OneDrive site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Copilot Pages continue working if the user's OneDrive site exists and the license is later removed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "If a OneDrive site exists and the license is later removed, Copilot Pages continue to work.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Copilot Pages entitlement is included under the documented OneDrive license requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "Copilot Pages license | OneDrive license (requires OneDrive site)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no license requirement specific to creating Copilot Pages on Android.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Pages\" \"license\" \"Android\"; \"Copilot Pages\" \"Android\" \"license\" pricing meter charge. Read Pages requirements, mobile release notes and app/licensing search excerpts; they give general Pages entitlement, not a separate Android requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft's Copilot Pages documentation publishes no meter or charge for creating a Page as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Pages\" \"meter\" \"creating\"; \"Copilot Pages\" \"Android\" \"license\" pricing meter charge. Read Pages requirements and storage pages and Copilot pay-as-you-go meter excerpts; no Page-creation meter or charge was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
       "where": "Scope: Policy reach",
       "type": "availability",
-      "claim": "Cloud Policy settings are available on Windows, macOS, iOS and Android devices.",
+      "claim": "Cloud Policy settings are available for devices running Windows, macOS, iOS and Android.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "Policy settings are available for devices running Windows, macOS, iOS, and Android, although not all policy settings are available for all operating systems.",
@@ -526,21 +597,21 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Scope: Policy reach; Open questions: Android policy",
+      "n": 53,
+      "where": "Scope: Policy reach",
       "type": "availability",
-      "claim": "Not every Cloud Policy setting is available on every operating system.",
+      "claim": "Not every Cloud Policy setting is available for every operating system.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Although not all policy settings are available for all operating systems.",
+      "quote": "Policy settings are available for devices running Windows, macOS, iOS, and Android, although not all policy settings are available for all operating systems.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Scope: Prerequisite; Governance controls",
+      "n": 54,
+      "where": "Scope: Prerequisite noted by Microsoft; Governance controls",
       "type": "applicability",
-      "claim": "Users for whom OneDrive creation is disabled cannot create Pages or Notebooks regardless of the creation policy.",
+      "claim": "Disabling OneDrive creation for a user prevents that user creating Pages and Notebooks regardless of the Pages Cloud Policy setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "If your organization disabled the creation of OneDrive, regardless of the setting noted here, these people in your organization can't create Copilot Pages or Copilot Notebooks.",
@@ -548,21 +619,21 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Governance guidance: After rollout",
-      "type": "applicability",
-      "claim": "The Purview audit log can be reviewed for changes to Cloud Policy configurations.",
+      "n": 55,
+      "where": "Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no separate mobile-only Pages creation policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "When auditing is enabled, events such as the creation, deletion, modification of policy configurations ... are tracked. You can use the portal or PowerShell to search the audit log for such changes.",
+      "source": null,
+      "quote": "Searched: Copilot Pages mobile phone separate admin creation policy. Read Pages admin and Cloud Policy pages and Microsoft Copilot mobile app configuration search excerpts; no mobile-only Pages creation setting found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Governance controls",
+      "n": 56,
+      "where": "Governance controls: final paragraph",
       "type": "admin-path",
-      "claim": "Microsoft 365 Apps admin center is also reachable in Microsoft Intune admin center under Apps > Policy > Policies for Office apps.",
+      "claim": "Cloud Policy configuration is accessed through Microsoft 365 Apps admin center or Microsoft Intune admin center > Apps > Policy > Policies for Office apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "Commercial and US Government customers can access the Microsoft 365 Apps admin center at https://config.office.com or directly in the Microsoft Intune admin center, under Apps > Policy > Policies for Office apps.",
@@ -570,36 +641,36 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Governance guidance: After rollout; Governance controls table",
-      "type": "consistency",
-      "claim": "The audit monitoring control named in the governance checklist is missing from the controls table.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Review the Purview audit log for changes to Cloud Policy configurations ... / The sole controls row is 'Whether users can create and view Copilot Pages and Copilot Notebooks'.",
-      "severity": "minor",
-      "fix": "Remove the After rollout bullet beginning 'Review the Purview audit log': it names a monitoring control with no controls-table row. Do not add a row as part of this correction."
+      "n": 57,
+      "where": "rationale: impact",
+      "type": "record",
+      "claim": "This roadmap item changes Android, not desktop or web users' experience.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\"]",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 51,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "The Copilot Pages documentation publishes no separate meter or charge for creating a Page.",
+      "n": 58,
+      "where": "Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Pages creation already exists on another platform, so this item adds an Android entry point to an existing capability.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Pages create Android mobile license pricing meter charge. Opened Pages requirements, admin and storage pages; read Microsoft Copilot pay-as-you-go meters search excerpt, which meters agents, not Page creation. No separate Page-creation charge found.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "June 10, 2025 ... Create Copilot Pages from Copilot Chat on your mobile phone [iOS] ... Create Copilot Pages on your mobile phone to continue working on the go.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-20T10:10:26.626Z",
+    "at": "2026-12-20T13:41:08.180Z",
     "summary": {
-      "links": 9,
+      "links": 13,
       "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
-      "apiCalls": 0,
+      "apiCalls": 1,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
@@ -620,7 +691,22 @@
         "status": 200
       },
       {
+        "url": "https://learn.microsoft.com/microsoft-365/loop/cpcn-permission",
+        "ok": true,
+        "status": 200
+      },
+      {
         "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
         "ok": true,
         "status": 200
       },
@@ -641,6 +727,11 @@
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=485720",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
         "ok": true,
         "status": 200
       },
@@ -666,6 +757,15 @@
           "Create and view Copilot Pages and Copilot Notebooks"
         ],
         "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can create and view Copilot Pages and Copilot Notebooks",
+        "docs": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/admin/configurationManagement",
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -674,6 +774,12 @@
     {
       "date": "2026-12-03",
       "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-20",
+      "status": "held",
       "version": 1,
       "model": "gpt-6.1-sol"
     }

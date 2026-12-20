@@ -83,18 +83,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 50 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 50
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  claims: 50
+  confirmed: 47
+  unconfirmed: 1
+  contradicted: 2
+  attempts: 1
   hash: "9554aa67175f1c950a8b8361b620a552"
 ---
 
@@ -188,9 +190,13 @@ cost: Low. The known cost is admin time plus licences already needed to label Te
 impact: Medium. People who record, transcribe or take Loop notes in labelled meetings notice it: a recording whose label applies encryption plays in the browser but cannot be downloaded.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] Why it matters / default: Artifacts can be assumed to stay unlabelled from the meeting until a label policy is configured. | Found: Searched: '"Apply meeting label to artifacts" licensing price meter default enabled'; opened sensitivity-labels-meetings and Set-LabelPolicy. Neither states the inheritance policy's default; the documented MP4 default does not establish the Loop-note or policy default. | Fix: Replace the sentence beginning 'Microsoft has not stated what this setting does on arrival' with 'Microsoft has not stated this setting's default, and no source says existing behaviour changes; review the setting in your label policies rather than assuming artifacts will remain unlabelled.'
+- [contradicted, blocker] controls[1].ui; Governance controls table / absence: No admin UI for enabling MP4 sensitivity label support is documented. | Found: Option 1: Microsoft Purview portal ... Go to Settings > Information Protection > MP4 video file support. ... Enable MP4 video file support. | Fix: Replace controls[1].ui null with surface 'Microsoft Purview portal', path 'Settings > Information Protection > MP4 video file support', and docs 'https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files'. Update the matching rendered cell. This UI enables support; disabling remains PowerShell-only. | Source: https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Purview portal route is Solutions > Information Protection > Publishing policies > Publish label > Apply meeting label to artifacts. | Found: Solutions > Information Protection > Publishing policies. ... On the Label policies page, select Publish label to start the Create policy configuration. | Fix: In controls[0].ui.path and the rendered table, use 'Solutions > Information Protection > Publishing policies > Label policies > Publish label > Apply meeting label to artifacts'. Label policies is an omitted page heading, not a missing navigation choice. Keep the existing meetings-page docs link, which documents the final setting. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
-- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: Every control the governance checklist asks readers to check or set appears in the controls table. | Found: Checklist: 'Check that encrypting meeting labels use Assign permissions now' and 'Relabel, from the file's Details pane'. The table contains only artifact inheritance and MP4 support. | Fix: Remove the Before rollout bullet 'Check that encrypting meeting labels use Assign permissions now, since MP4 files need it' and the After rollout bullet beginning 'Relabel, from the file's Details pane'. They name controls without table rows. Retain the verified prerequisite and relabeling guidance in Risk assessment; do not add control rows.
+- [supported, minor] summary; What's changing; Scope: Status; controls[0].note; Open questions / availability: Microsoft Learn describes the artifact inheritance setting as preview. | Found: In preview: Rolling out, a new label policy setting for meetings, Apply meeting label to artifacts | Fix: The current meetings page no longer marks the setting preview; the May 2026 announcement does. Cite https://learn.microsoft.com/purview/whats-new#may-2026 and replace the preview-status wording with 'The roadmap says Launched; Microsoft's May 2026 announcement described the setting as preview.' Replace the preview-dependent first Open question with 'What is the default for Apply meeting label to artifacts? Watch the Learn page on labelling Teams meetings.' | Source: https://learn.microsoft.com/purview/whats-new#may-2026
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Purview portal route is Solutions > Information Protection > Publishing policies > Publish label > Apply meeting label to artifacts. | Found: Solutions > Information Protection > Publishing policies. ... On the Label policies page, select Publish label to start the Create policy configuration. | Fix: Use 'Solutions > Information Protection > Publishing policies > Label policies > Publish label > Apply meeting label to artifacts' in controls[0].ui.path and the rendered table. Label policies is an omitted page heading. Retain the meetings-page docs link, which supplies the final setting. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
+- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: Every control the governance checklist asks readers to check or set is represented in the controls table. | Found: Checklist: 'Check that encrypting meeting labels use Assign permissions now' and 'Relabel, from the file's Details pane'. The table contains only artifact inheritance and MP4 support. | Fix: Remove the Before rollout bullet beginning 'Check that encrypting meeting labels use Assign permissions now' and the After rollout bullet beginning 'Relabel, from the file's Details pane'. Keep the prerequisite and relabelling explanation in Risk assessment; do not add control rows.
 -->

@@ -92,15 +92,17 @@ changes:
     note: "Corrected: added the admin centre path for assigning the Corporate Communicator role, removed the claim that tenants meeting the licence threshold pay nothing more, and stated that disabling AI Summarization stops all Engage thread processing."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-03"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0

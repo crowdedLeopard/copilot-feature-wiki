@@ -105,15 +105,17 @@ changes:
     note: "Corrected: default state is now Not stated, as Microsoft has not said how the refresh affects suites already selected; removed unsupported claims that the refresh leaves consent and access unchanged; extended the two external benchmark paths."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-03"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0

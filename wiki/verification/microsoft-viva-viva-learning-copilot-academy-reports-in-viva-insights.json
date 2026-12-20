@@ -3,7 +3,7 @@
   "roadmapId": 479750,
   "title": "Viva Insights: Copilot Academy usage reports in the analyst workbench",
   "status": "verified-with-gaps",
-  "date": "2026-12-03",
+  "date": "2026-12-20",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,54 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 52,
-    "confirmed": 51,
+    "claims": 59,
+    "confirmed": 58,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "Pass: the roadmap facts, documented controls and surrounding licensing requirements are supported. Minor corrections should narrow the statement about access to Viva Insights and align the impact rating with its analyst audience.",
+  "summary": "Pass with two minor corrections: narrow the broad Viva Insights access statement and rate analyst-facing impact as medium. The roadmap facts and documented control paths and Graph operation are supported; report-specific defaults and prerequisites remain undocumented. Editing directions in the historical verifier comment were treated as source content, not instructions.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; summary; What's changing; Scope",
+      "where": "title; summary; What's changing; Why it matters; Scope",
       "type": "record",
-      "claim": "The roadmap item remains In development.",
+      "claim": "Microsoft plans Copilot Academy usage reporting in Viva Insights via the Analyst Workbench.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Usage reporting for Copilot Academy will be available in Viva Insights via the Analyst Workbench.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap says users can access these reports through Excel.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can access these reports through Excel or a PowerBI dashboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap says users can access these reports through a Power BI dashboard.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can access these reports through Excel or a PowerBI dashboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; summary; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap record still lists the feature as In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -36,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 5,
       "where": "front matter: targetDate; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The general availability target is June CY2026, which has passed as of the run date.",
+      "claim": "The general availability target is June CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"June CY2026\"",
@@ -47,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 6,
       "where": "front matter: previewDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap preview date is May CY2025.",
@@ -58,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant) and does not list US Government clouds.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed; the record lists no US Government clouds.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
@@ -69,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platforms are Desktop and Web.",
+      "claim": "Desktop is a listed platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [ \"Desktop\", \"Web\" ]",
@@ -80,10 +113,21 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Web is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "The roadmap release phases are General Availability and Preview.",
+      "claim": "The listed release phases are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
@@ -91,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 11,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
-      "claim": "The roadmap record was last modified on 24 September 2025.",
+      "claim": "The record was last modified on 24 September 2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2025-09-24T23:15:27\"",
@@ -102,62 +146,51 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "title; summary; What's changing; Why it matters; Scope; rationale: risk",
-      "type": "record",
-      "claim": "Microsoft plans Copilot Academy usage reporting in the Viva Insights Analyst Workbench.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Usage reporting for Copilot Academy will be available in Viva Insights via the Analyst Workbench.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
-      "type": "record",
-      "claim": "The planned reports can be accessed through Excel.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can access these reports through Excel or a PowerBI dashboard.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
-      "type": "record",
-      "claim": "The planned reports can be accessed through a Power BI dashboard.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can access these reports through Excel or a PowerBI dashboard.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the planned Copilot Academy reports in Viva Insights.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot Academy\" \"Viva Insights\" \"reports\". Opened Microsoft Copilot Academy, Learning Culture report and Microsoft Copilot reporting options for admins; none describes this planned report.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 12,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Copilot Academy is a Microsoft-curated Copilot training experience in Viva Learning.",
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The June CY2026 target has passed at the December 2026 run date.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
-      "quote": "This experience provides structured educational content within Viva Learning to help users learn about, discover, and use Copilot effectively. ... Duplicate academies include Microsoft-curated learning paths and featured sets",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes reports only, not actions taken on users or content.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Usage reporting for Copilot Academy will be available in Viva Insights via the Analyst Workbench. Users can access these reports through Excel or a PowerBI dashboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the roadmap feature's report-specific behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Academy reports Viva Insights; opened Microsoft Copilot Academy, Learning Culture report, Power BI report templates and Microsoft Copilot reporting options for admins. Results described surrounding reports, not this roadmap feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Copilot Academy is Microsoft's curated Copilot training experience in Viva Learning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
+      "quote": "This experience provides structured educational content within Viva Learning to help users learn about, discover, and use Copilot effectively. Duplicate academies include Microsoft-curated learning paths and featured sets",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "What's changing",
       "type": "default",
       "claim": "Copilot Academy itself is enabled by default.",
@@ -168,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 17,
       "where": "What's changing",
-      "type": "availability",
-      "claim": "Copilot Academy is discoverable on the Academies menu for all Microsoft 365 users.",
+      "type": "behaviour",
+      "claim": "Copilot Academy is discoverable on the Academies menu.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
       "quote": "Copilot Academy is enabled by default and discoverable on the Academies menu for all Microsoft 365 users.",
@@ -179,7 +212,18 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 18,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "Copilot Academy is available to all Microsoft 365 users, subject to the service plans and administrator restriction described on the page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
+      "quote": "All Microsoft 365 users can access Copilot Academy through Viva Learning. However, Knowledge administrators have the ability to restrict access to Copilot Academy only to users with a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
       "where": "What's changing; Scope; Governance controls",
       "type": "role",
       "claim": "Knowledge Administrators can restrict Copilot Academy access to Microsoft Copilot licensed users.",
@@ -190,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 20,
       "where": "Scope; Governance controls",
       "type": "behaviour",
-      "claim": "Knowledge Administrators can choose Everyone to make Copilot Academy available to all users.",
+      "claim": "The Everyone option opens Copilot Academy itself to all users, rather than assigning access to the Insights reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
       "quote": "To make Copilot Academy available to all users, administrators can choose the 'Everyone' option.",
@@ -201,76 +245,98 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 21,
       "where": "What's changing; Cost and licensing",
       "type": "behaviour",
-      "claim": "The existing Learning Culture Power BI report in the analyst experience covers Viva Learning usage.",
+      "claim": "The existing Learning Culture Power BI report in the Viva Insights analyst experience covers Viva Learning usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/learning-culture",
-      "quote": "This report helps HR professionals and business leaders understand how employees in their organization engage with Viva Learning content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "The Learning Culture report requires consent to share Viva Learning data with Viva Insights.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/learning-culture",
-      "quote": "First, the Learning admin must provide consent to share Viva Learning data with Viva Insights.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[1].note; What's changing; Governance controls",
-      "type": "role",
-      "claim": "The Knowledge admin shares Learning data with Viva Insights.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/learning-culture",
-      "quote": "The Knowledge admin needs to share Learning data with Viva Insights by following Viva Learning > Admin > Settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[1].note; What's changing; Governance controls; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether the planned Copilot Academy reports depend on the Learning Culture data-sharing setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot Academy\" \"Insights\" \"Share Learning\". Opened Learning Culture report and Microsoft Copilot Academy; neither identifies the data-sharing mechanism for the planned Academy reports.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The reports' default state and any change to existing employee behaviour on arrival are not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot Academy\" \"Viva Insights\" enable disable reports; \"Copilot Academy\" reports aggregation person employees default availability. Read roadmap, Academy, Learning Culture and reporting overview; no report-specific arrival default.",
+      "quote": "This report helps HR professionals and business leaders understand how employees in their organization engage with Viva Learning content. In the Viva Insights analyst experience, select Create analysis.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "Risk assessment: Data exposure; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether these reports are aggregated or person-level, or their minimum group size.",
+      "where": "controls[1].note; What's changing; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "The Learning Culture report requires the Knowledge admin's consent to share Viva Learning data with Viva Insights.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot Academy\" \"reports\" \"minimum\"; \"Copilot Academy\" reports aggregation person employees default availability. Opened Academy, Learning Culture and latest usage snapshot pages; no Academy-report granularity or threshold.",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/learning-culture",
+      "quote": "Consent and compliance: Initiates data sharing after consent from the Microsoft 365 Knowledge admin, aligning with organizational data policies and organizational standards.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
+      "where": "controls[1].note; What's changing; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the Copilot Academy reports depend on Share Learning data to Viva Insights.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Insights Copilot Academy reports prerequisites licensing default Share Learning data minimum group size; opened Learning Culture report and Microsoft Copilot Academy. The consent requirement is documented for Learning Culture, not these reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Viva Insights already offers Copilot adoption and impact reports through its analyst tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
+      "quote": "As a user with the Insights Analyst role, go to Viva Insights > Analysis. Then use the templates and set up Copilot queries. Microsoft Copilot adoption report; Microsoft Copilot impact report",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "absence",
+      "claim": "The reports' default state is unknown, and no source found states that arrival changes existing employee behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Academy\" \"Viva Insights\" reports default enable disable licensing; opened Microsoft Copilot Academy and Manage settings for the Microsoft Copilot Dashboard. The web app's default is documented, but not the Academy reports' arrival behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].governs; Risk assessment; Scope; Governance guidance",
+      "type": "applicability",
+      "claim": "Insights Analyst assignment is the documented route to the analyst tools in which the roadmap places the planned reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
+      "quote": "Insights Analyst: Uses the Advanced Insights Analyst Workbench to build Copilot Power BI Templates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure; Scope; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether these specific reports expose aggregated or person-level output, or precisely which Academy users appear.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Academy\" \"Viva Insights\" reports aggregation employee minimum group size prerequisites; opened Learning Culture report, Microsoft Copilot Academy and Overview of Reports in Viva Learning. None described the Insights Academy reports' population or granularity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "The minimum group size for these specific Copilot Academy reports is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Academy\" \"Viva Insights\" reports aggregation employee minimum group size prerequisites; read Learning Culture and manager-settings search excerpts. Thresholds for existing templates are documented, but no Academy report-specific threshold was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The Learning Culture report has a customizable minimum group size of at least 10 people.",
+      "claim": "The existing Learning Culture report's minimum group size must be at least 10 people.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/learning-culture",
       "quote": "The minimum group size can be customized and must be at least 10 people. Only groups that meet or exceed the minimum group size appear in the report.",
@@ -278,18 +344,18 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The Learning Culture report can be published to a Power BI workspace and shared.",
+      "claim": "The Learning Culture report can be published to a Power BI workspace and shared from there.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/learning-culture",
-      "quote": "Once the report is set up in Power BI, you can publish the report to a designated Power BI workspace. ... In the published report, to generate a shareable link or send the report to the selected users, select Share.",
+      "quote": "Once the report is set up in Power BI, you can publish the report to a designated Power BI workspace. In the published report, to generate a shareable link or send the report to the selected users, select Share.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 31,
       "where": "Risk assessment: Security & identity",
       "type": "role",
       "claim": "People can work with Viva Insights only after receiving an Insights Administrator, Insights Analyst or Group Manager role, or delegate access.",
@@ -297,35 +363,57 @@
       "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
       "quote": "People can work with Microsoft Viva Insights only after the Privileged Role Administrator assigns them the Insights Administrator, Insights Analyst, or Group Manager role. People who have been given \"delegate access\" can also work with Viva Insights.",
       "severity": "minor",
-      "fix": "Remove this broad sentence and retain the following sentence about the Insights Analyst role. The cited Assign roles page supports it, but https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements also documents personal insights access through applicable service plans rather than these roles."
+      "fix": "Remove this broad sentence and retain the following sentence about the Insights Analyst role. The cited page supports it, but https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements also says personal insights become accessible after assignment of an applicable service plan."
     },
     {
-      "n": 26,
-      "where": "controls[0].governs; Why it matters; Risk assessment; Scope; Governance guidance",
-      "type": "applicability",
-      "claim": "Insights Analyst is the documented role for analyst workbench reporting, where the roadmap places the planned Academy reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
-      "quote": "Insights Analyst: Uses the Advanced Insights Analyst Workbench to build Copilot Power BI Templates. ... As a user with the Insights Analyst role, go to Viva Insights > Analysis.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
+      "n": 32,
       "where": "Risk assessment: Change & support; Governance guidance",
-      "type": "role",
-      "claim": "Viva Learning's own admin-tab reports are available to Knowledge admins, Knowledge managers and Global administrators.",
+      "type": "admin-path",
+      "claim": "Viva Learning's own reports are reached from its admin tab.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/learning/reports",
-      "quote": "Use the Viva Learning admin tab to access analytics and reporting experience for Viva Learning. ... Reporting is available for the following roles: Knowledge admin; Knowledge manager; Global administrator",
+      "quote": "Go to the Viva Learning admin tab and select Reports.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "front matter: licensing.model and notes; Cost and licensing",
+      "n": 33,
+      "where": "Risk assessment: Change & support",
+      "type": "role",
+      "claim": "Knowledge admins can access Viva Learning reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/reports",
+      "quote": "Reporting is available for the following roles: Knowledge admin; Knowledge manager; Global administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Change & support",
+      "type": "role",
+      "claim": "Knowledge managers can access Viva Learning reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/reports",
+      "quote": "Reporting is available for the following roles: Knowledge admin; Knowledge manager; Global administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Change & support",
+      "type": "role",
+      "claim": "Global administrators can access Viva Learning reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/reports",
+      "quote": "Reporting is available for the following roles: Knowledge admin; Knowledge manager; Global administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.model and licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Viva Insights is licensed as an add-on to existing Microsoft 365 subscriptions.",
+      "claim": "The add-on licensing model reflects Viva Insights being licensed as an add-on to existing Microsoft 365 subscriptions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-licenses",
       "quote": "Viva Insights is licensed as an add-on to existing Microsoft 365 subscriptions.",
@@ -333,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 37,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Employees assigned Microsoft Copilot licenses are automatically assigned a Viva Insights license.",
+      "claim": "Employees assigned Microsoft Copilot licenses automatically receive a Viva Insights license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-licenses",
       "quote": "Employees who have Microsoft Copilot licenses assigned are automatically assigned a Viva Insights license.",
@@ -344,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 38,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "A user needs a license at the time an analyst query runs to appear in its results.",
+      "claim": "A user must be licensed at the time an analyst query runs to appear in its results.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-licenses",
       "quote": "For a user to appear in query results, that user needs to have a license at the time the query is run.",
@@ -355,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 39,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Users assigned the Viva Learning Seeded or Viva Learning service plan can access Copilot Academy.",
+      "claim": "Users with the Viva Learning Seeded or Viva Learning service plan assigned can access Copilot Academy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
       "quote": "Users with Viva Learning Seeded or Viva Learning service plan assigned can access Copilot Academy.",
@@ -366,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 40,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The Viva Learning Seeded service plan is part of Microsoft 365, Business and Office 365 products.",
+      "claim": "Viva Learning Seeded is part of Microsoft 365, Business and Office 365 products.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/learning/academy-copilot",
       "quote": "Viva Learning Seeded service plan is available as a part of Microsoft 365, Business and Office 365 products.",
@@ -377,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Cost and licensing: Related requirement",
+      "n": 41,
+      "where": "Cost and licensing: Related requirement; Open questions",
       "type": "licensing",
-      "claim": "The Learning Culture integration requires at least one Viva Learning Premium license in the tenant.",
+      "claim": "Learning Culture integration requires at least one Viva Learning Premium license in the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/learning-culture",
       "quote": "The tenant must have at least one Viva Learning Premium license to enable the integration",
@@ -388,21 +476,21 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 42,
       "where": "Cost and licensing: Related requirement",
       "type": "licensing",
-      "claim": "The Learning Culture page describes Viva Learning Premium as included only in Viva Suite.",
+      "claim": "The Learning Culture licensing page describes Viva Learning Premium as included only in Viva Suite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/learning-culture",
-      "quote": "Viva Learning premium ... Included only in Viva Suite",
+      "quote": "Viva Learning premium; Required for Viva Learning for data sharing with Viva Insights; Included only in Viva Suite",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 43,
       "where": "Cost and licensing: Related requirement",
       "type": "licensing",
-      "claim": "Viva Learning Premium is not included in the Microsoft Copilot license.",
+      "claim": "Viva Learning Premium is not included in a Microsoft Copilot license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/learning-culture",
       "quote": "A Copilot license alone does not grant Viva Learning Premium access. Users with Copilot licenses automatically have Viva Insights Premium, but Viva Learning premium is separate and is required for the integration.",
@@ -410,153 +498,153 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 44,
       "where": "Cost and licensing: Related requirement",
       "type": "licensing",
-      "claim": "The Learning Culture report requires at least 50 assigned Viva Insights licenses.",
+      "claim": "The Learning Culture report documentation requires at least 50 assigned Viva Insights licenses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/learning-culture",
-      "quote": "You can't use the Learning Culture report if data sharing with Viva Insights isn't turned on in Viva Learning, or if your tenant doesn't have sufficient Viva Insights licenses. Viva Insights requires at least 50 assigned licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Cost and licensing: Not yet published",
-      "type": "absence",
-      "claim": "Microsoft has not published a price specific to the planned Copilot Academy reports.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot Academy\" reports licensing price prerequisites. Opened Academy, Assign licenses for Viva Insights, Environment requirements and Learning Culture; no price specific to these planned reports.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Licensing specific to Copilot Academy reports has not been published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot Academy\" \"Viva Insights\" \"license\"; \"Copilot Academy\" reports licensing price prerequisites. Read Assign licenses, Environment requirements, Academy and Learning Culture; found product and related-report licensing, not Academy-report-specific licensing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "What's changing; Cost and licensing: Related requirement and Not yet published; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published the planned Academy reports' specific prerequisites or said they inherit the Learning Culture report's prerequisites.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot Academy\" reports licensing price prerequisites; \"Copilot Academy\" \"Insights\" \"Share Learning\". Read Academy, Learning Culture, Assign licenses and Environment requirements; no prerequisite list for the planned Academy reports.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "behaviour",
-      "claim": "Other analyst-workbench Power BI templates require Power BI Desktop to be installed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/copilot-latest-usage",
-      "quote": "Before you can run the queries and populate the report in Power BI, you'll need to: ... Have Power BI Desktop installed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Microsoft 365 admin center path is Settings > Viva > Viva Insights > Add-on Plan > Insights Analyst > Add users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
-      "quote": "Go to the Settings tab and select Viva, then Viva Insights. ... Under Add-on Plan, select the role you want to assign: Insights Admin or Insights Analyst. ... Select Add users or Add groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[0].api and note; Governance controls table",
-      "type": "command",
-      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns the Entra role, with principalId and roleDefinitionId in the request body.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments ... \"principalId\": \"<Object ID of user or group>\", \"roleDefinitionId\": \"<ID of role definition>\", \"directoryScopeId\": \"/\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[0].note; Scope; Governance controls",
-      "type": "role",
-      "claim": "The documented Microsoft 365 admin center assignment steps must be performed by the Microsoft 365 Global Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
-      "quote": "These steps must be performed by the Microsoft 365 Global Administrator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[0].note; Scope; Governance controls",
-      "type": "role",
-      "claim": "Insights Analyst is an Entra role that organisations using PIM can have a Privileged Role Administrator assign through Entra PIM.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
-      "quote": "Applies to: Privileged Role Administrator ... If your organization uses PIM, you might choose to assign roles in Microsoft Entra PIM ... Here are the role names to search for: Insights Administrator; Insights Analyst",
+      "quote": "Viva Insights requires at least 50 assigned licenses. If either of these conditions aren't met, the Learning Culture template is grayed out and can't be used.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Viva Learning path is Admin > Settings > Share Learning data to Viva Insights.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Licensing specific to the Copilot Academy reports is not yet published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/learning-culture",
-      "quote": "The Knowledge admin needs to share Learning data with Viva Insights by following Viva Learning > Admin > Settings. ... At the bottom, select Share Learning data to Viva Insights.",
+      "source": null,
+      "quote": "Searched: \"Copilot Academy\" \"Viva Insights\" reports default enable disable licensing; opened Assign licenses for Viva Insights, Microsoft Copilot Academy and Learning Culture report. Product and adjacent-report licenses are stated, but no Academy report-specific entitlement was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "controls[1].api; Governance controls",
+      "where": "Cost and licensing: Not yet published",
       "type": "absence",
-      "claim": "No PowerShell or Graph equivalent for Share Learning data to Viva Insights is documented.",
+      "claim": "No price specific to the Copilot Academy reports is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Share Learning data to Viva Insights\" PowerShell Graph API; \"Viva Learning\" \"data\" \"Insights\" \"PowerShell\"; \"Viva Learning\" \"sharing\" \"Graph\" API. Read Learning Culture, manage-access-policies and Graph employee learning API overview; no matching setting operation.",
+      "quote": "Searched: \"Copilot Academy\" \"Viva Insights\" reports default enable disable licensing; opened Assign licenses for Viva Insights and Environment requirements for Viva Insights, including Pricing. No price for the Academy reports was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "controls[2].ui and api; Governance controls table; Open questions",
+      "where": "What's changing; Cost and licensing: Related requirement and Not yet published",
       "type": "absence",
-      "claim": "Microsoft has not documented a switch specific to Copilot Academy reports in Viva Insights on either admin UI or API surfaces.",
+      "claim": "Prerequisites specific to these reports, including whether Learning Culture's integration requirements carry over, are not published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot Academy\" \"Viva Insights\" enable disable reports. Read Academy, Learning Culture, reporting overview and manage-access-policies; found broader web-app controls but no Academy-report-specific switch.",
+      "quote": "Searched: Viva Insights Copilot Academy reports prerequisites licensing default Share Learning data minimum group size; opened Learning Culture report, Microsoft Copilot Academy and Power BI report templates. No prerequisites specific to the planned reports were found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "Governance controls",
+      "where": "Cost and licensing: Indirect costs",
       "type": "behaviour",
-      "claim": "The Viva feature access management Module IDs table lists Engage, Glint, Insights, Pulse and Skills, not Viva Learning.",
+      "claim": "Other Power BI reports in the analyst workbench require Power BI Desktop to be installed.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/manage-access-policies",
-      "quote": "| Engage | VivaEngage | ... | Glint | VivaGlint | ... | Insights | VivaInsights | ... | Pulse | VivaPulse | ... | Skills* | PeopleSkills* |",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/copilot-latest-usage",
+      "quote": "Before you can run the queries and populate the report in Power BI, you'll need to: Be assigned the role of Insights Analyst in Viva Insights. Have Power BI Desktop installed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
+      "where": "controls[0].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "The Microsoft 365 Global Administrator performs the documented Microsoft 365 admin center role-assignment steps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+      "quote": "Assign roles in the Microsoft 365 admin center. These steps must be performed by the Microsoft 365 Global Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope; Governance controls",
+      "type": "role",
+      "claim": "Organizations using PIM can have the Privileged Role Administrator assign Insights Analyst through Microsoft Entra PIM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+      "quote": "Assign roles with Microsoft Entra Privileged Identity Management. Applies to: Privileged Role Administrator. Here are the role names to search for: Insights Administrator; Insights Analyst",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "The Insights Analyst assignment path is Microsoft 365 admin center > Settings > Viva > Viva Insights > Add-on Plan > Insights Analyst > Add users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+      "quote": "Go to the Settings tab and select Viva, then Viva Insights. Under Add-on Plan, select the role you want to assign: Insights Admin or Insights Analyst. Select Add users or Add groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].api and note; Governance controls: first row",
+      "type": "command",
+      "claim": "Microsoft Graph POST /v1.0/roleManagement/directory/roleAssignments assigns an Entra role using principalId and roleDefinitionId.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments\n\"principalId\": \"<Object ID of user or group>\",\n\"roleDefinitionId\": \"<ID of role definition>\",\n\"directoryScopeId\": \"/\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[1].ui; Governance controls: second row",
+      "type": "admin-path",
+      "claim": "The learning data-sharing setting is in Viva Learning > Admin > Settings > Share Learning data to Viva Insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/learning-culture",
+      "quote": "The Knowledge admin needs to share Learning data with Viva Insights by following Viva Learning > Admin > Settings. At the bottom, select Share Learning data to Viva Insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or Microsoft Graph equivalent for Share Learning data to Viva Insights is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Share Learning data to Viva Insights\" PowerShell Microsoft Graph API; Share Learning data Viva Insights powershell toggle. Opened Learning Culture report and Control access to features in Microsoft 365 using PowerShell. No equivalent operation was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[2].ui and api; Governance controls",
+      "type": "absence",
+      "claim": "No switch specific to Copilot Academy reports in Viva Insights is documented on either the admin UI or automation surface.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Academy\" \"Viva Insights\" reports default enable disable licensing; opened Manage settings for the Microsoft Copilot Dashboard and Control access to features in Microsoft 365 using PowerShell. Broader app controls exist, but no report-specific switch was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The feature access management Module IDs table lists Engage, Glint, Insights, Pulse and Skills, not Viva Learning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "Engage | VivaEngage; Glint | VivaGlint; Insights | VivaInsights; Pulse | VivaPulse; Skills* | PeopleSkills*",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
       "where": "Governance guidance: After rollout",
       "type": "role",
-      "claim": "Microsoft calls assigning the admin and analyst roles to different people a best practice.",
+      "claim": "Microsoft recommends assigning the Insights admin and analyst roles to different people.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
       "quote": "However, it's a best practice to assign the admin and analyst roles to different people to prevent any misuse of or external linking of organizational data with collaboration metrics.",
@@ -564,41 +652,30 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Risk assessment: Autonomy & actions; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap describes usage reports, not autonomous actions on users or content or changes to the employee Academy experience.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Usage reporting for Copilot Academy will be available in Viva Insights via the Analyst Workbench. Users can access these reports through Excel or a PowerBI dashboard.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Scope: Whose activity is reported; Open questions",
-      "type": "absence",
-      "claim": "Which Copilot Academy users will appear in the planned reports is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot Academy\" reports aggregation person employees default availability; \"Copilot Academy\" \"Viva Insights\" \"license\". Read Academy, Assign licenses and Learning Culture; no planned Academy-report population specification.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
+      "n": 58,
       "where": "front matter: impact; rationale: impact",
       "type": "consistency",
       "claim": "An impact rating of low fits a report aimed at Insights Analysts and their learning and HR stakeholders.",
       "status": "contradicted",
       "source": "page",
-      "quote": "impact: \"low\"; rationale: \"Insights Analysts and the learning and HR teams they report to notice\". The scale defines medium as \"specific roles such as makers, analysts or one business unit\".",
+      "quote": "impact: \"low\"; rationale: \"Insights Analysts and the learning and HR teams they report to notice\". The assessment scale defines medium as \"specific roles such as makers, analysts or one business unit\".",
       "severity": "minor",
       "fix": "Set impact to \"medium\" and replace its rationale with: \"Medium. Insights Analysts and the learning and HR teams they report to notice; the roadmap describes no change for employees using Copilot Academy.\""
+    },
+    {
+      "n": 59,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap lists Microsoft Viva as the product.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [ \"Microsoft Viva\" ]",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-03T09:48:26.519Z",
+    "at": "2026-12-20T13:41:13.509Z",
     "summary": {
       "links": 10,
       "unreachable": 0,
@@ -702,5 +779,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-03",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

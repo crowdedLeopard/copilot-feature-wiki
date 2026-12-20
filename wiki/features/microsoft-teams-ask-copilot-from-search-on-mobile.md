@@ -56,7 +56,7 @@ controls:
       kind: "powershell"
       call: "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean>"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    note: "Teams Administrator role. Learn documents this for Copilot Chat in Teams; it does not say whether the Ask Copilot entry in mobile search follows it."
+    note: "Teams Administrator role. If your organization is not migrated to unified app management, Microsoft says to allow or block the app in both the Teams admin center and the Integrated apps page in the Microsoft 365 admin center."
   - governs: "A dedicated switch for Ask Copilot in Teams mobile search"
     scope: "tenant"
     ui: null
@@ -83,19 +83,23 @@ changes:
     note: "Corrected the Microsoft Copilot licence requirement to the current wording (no qualifying Microsoft 365 subscription needed to buy it), cited the Copilot overview for Copilot Chat eligibility, and raised impact to high."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 59 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-20"
+    note: "Corrected the Teams admin center control note: organisations not yet migrated to unified app management must allow or block the app in both the Teams admin center and Integrated apps in the Microsoft 365 admin center."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-20"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 58
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "3775a5eca74d3aa1b7661e1502155e60"
+  contradicted: 0
+  attempts: 0
+  hash: "9a304a342ee55d274aae618d588c55ce"
 ---
 
 ## What's changing
@@ -162,7 +166,7 @@ The Copilot requirements page says Copilot in Teams is available on supported Wi
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether the Copilot app is available in Teams</strong><br><small>Tenant</small><br><small class="controls__note">Teams Administrator role. Learn documents this for Copilot Chat in Teams; it does not say whether the Ask Copilot entry in mobile search follows it.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Copilot app is available in Teams</strong><br><small>Tenant</small><br><small class="controls__note">Teams Administrator role. If your organization is not migrated to unified app management, Microsoft says to allow or block the app in both the Teams admin center and the Integrated apps page in the Microsoft 365 admin center.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>A dedicated switch for Ask Copilot in Teams mobile search</strong><br><small>Tenant</small><br><small class="controls__note">None documented at the time of writing (November 2026); the Copilot app setting above is the closest documented control.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -182,12 +186,4 @@ Learn also says blocking Copilot through Integrated Apps in the Microsoft 365 ad
 risk: Low. Microsoft's notice describes a shortcut that opens Copilot with the user's query and says it follows existing Copilot licensing and admin controls; no new data store or action is described.
 cost: Low. The notice says the feature follows existing Copilot licensing, so the only cost the sources show is admin time to inform users; a licence or charge specific to this feature is not yet published.
 impact: High. The suggestion and Ask Copilot button appear automatically in Teams mobile search as rollout reaches the tenant, changing default search behaviour on iOS and Android.
--->
-
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0]: governs and note; Governance controls / applicability: The Teams admin center availability control is presented without the additional admin-center requirement for tenants not migrated to unified app management. | Found: If your organization isn't migrated to unified app management, allow or block the agent or app in Teams admin center and under the Integrated apps page in Microsoft 365 admin center. | Fix: Retain controls[0].ui and controls[0].api, but add to controls[0].note and its rendered note: 'If your organization is not migrated to unified app management, Microsoft says to allow or block the app in both the Teams admin center and the Integrated apps page in the Microsoft 365 admin center; migrated organizations can use either center.' The existing https://learn.microsoft.com/microsoftteams/manage-apps citation documents this qualification. | Source: https://learn.microsoft.com/microsoftteams/manage-apps
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity; Governance controls / applicability: Manage Copilot Chat says Integrated Apps blocking blocks Copilot in Teams. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: Keep the attribution to Manage Copilot Chat, but add: 'The linked Integrated Apps instructions give different guidance: they say the app is blocked only in the Microsoft Copilot application and Outlook, while Teams honors its Teams admin center settings.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
 -->

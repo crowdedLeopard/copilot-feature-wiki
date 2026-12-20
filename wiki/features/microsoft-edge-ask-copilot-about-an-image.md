@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
-  notes: "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription. Licensed Microsoft Copilot capabilities require a Microsoft Copilot licence and a qualifying prerequisite licence. No image-option-specific licence requirement is published."
+  notes: "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription. Licensed Microsoft Copilot capabilities require a Microsoft Copilot licence. Microsoft says it can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot. No image-option licence requirement is published."
 audiences: ["m365-admin","security","end-user"]
 tags: ["microsoft-edge","edge-for-business","copilot-chat","m365-copilot","policy"]
 sources:
@@ -64,7 +64,7 @@ controls:
     note: "Named by the roadmap for this feature; the policy page covers the toolbar icon for Copilot in the side pane. Windows and macOS 139 or later. Can be recommended."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-11-25"
+updated: "2026-12-20"
 roadmapModified: "2026-10-28T23:04:31"
 changes:
   - date: "2026-11-19"
@@ -85,19 +85,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-20"
+    note: "Corrected the licensing statement: a Microsoft Copilot licence can be bought without a qualifying Microsoft 365 subscription; removed the DLP stock-take checklist step that had no control row."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-20"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 65
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "48e96a6341fa1a716bdf9b8f8f51f1b1"
+  contradicted: 0
+  attempts: 0
+  hash: "b9fd745394c7140915a0a4c4e2822a47"
 ---
 
 ## What's changing
@@ -139,7 +143,7 @@ The two policies the roadmap names are the controls to check first. EdgeEntraCop
 
 No price or meter for this feature is published. The roadmap item and the two policy pages name no licence for it.
 
-Microsoft's Copilot requirements page says Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription, and that licensed Microsoft Copilot capabilities need a Microsoft Copilot licence and a qualifying prerequisite licence. The page publishes no image-option-specific licence requirement.
+Microsoft's Copilot requirements page says Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription. Licensed Microsoft Copilot capabilities require a Microsoft Copilot licence. Microsoft says it can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot. The page publishes no image-option-specific licence requirement.
 
 The cost known today is admin time to review the two Edge policies and brief users.
 
@@ -155,7 +159,6 @@ The EdgeEntraCopilotPageContext page says it applies to users signed in to Edge 
 
 - Check whether EdgeEntraCopilotPageContext is set in your Edge policy source, and record the value; the first control row gives where it lives.
 - Check whether Microsoft365CopilotChatIconEnabled is set, and decide whether the toolbar icon should show for your users (second control row).
-- Identify which pages your DLP policies protect, so a pilot can test whether an image on such a page can be sent to Copilot.
 
 ### At rollout
 
@@ -196,12 +199,4 @@ EdgeEntraCopilotPageContext is mandatory-only, and the page says it cannot be se
 risk: Medium. Images from web pages go to Copilot; the EdgeEntraCopilotPageContext policy documents image sharing and a DLP exclusion, but the arrival default is not stated, so existing controls only mostly cover it.
 cost: Low. The only cost the sources show is admin time to review two Edge policies; a licence or meter specific to this feature is not yet published.
 impact: Medium. Users signed in to Edge with a work account who right-click images would notice it; Microsoft has not stated whether it arrives on by default.
--->
-
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: Licensed Microsoft Copilot capabilities require a qualifying prerequisite licence in addition to a Microsoft Copilot licence. | Found: Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: In licensing.notes and Cost and licensing, replace the qualifying-prerequisite sentence with: 'Licensed Microsoft Copilot capabilities require a Microsoft Copilot licence. Microsoft says it can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Keep the existing requirements-page citation. Its fetched current text and the fetched https://learn.microsoft.com/copilot/plan/copilot-license-options agree; older indexed excerpts still show the prerequisite wording. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, DLP bullet / consistency: The checklist asks readers to take stock of DLP protection, but the controls table has no corresponding DLP control row. | Found: Identify which pages your DLP policies protect, so a pilot can test whether an image on such a page can be sent to Copilot. The controls table contains only EdgeEntraCopilotPageContext and Microsoft365CopilotChatIconEnabled. | Fix: Remove the Before rollout bullet 'Identify which pages your DLP policies protect, so a pilot can test whether an image on such a page can be sent to Copilot.' Retain the sourced DLP exclusion and pilot advice in Risk assessment.
 -->

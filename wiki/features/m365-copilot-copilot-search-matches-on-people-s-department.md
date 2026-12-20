@@ -97,16 +97,18 @@ changes:
     note: "New briefing: Copilot Search matches people on department and lists everyone in a department; covers licensing, where department values are edited and the absence of a switch."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 34 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 35 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 34
+  claims: 35
   confirmed: 34
-  unconfirmed: 0
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "cfe8dbc1708ad38713939c3d6551fe63"
@@ -199,8 +201,10 @@ cost: None. Microsoft's Copilot Search FAQ says there is no additional cost for 
 impact: Medium. Users with an eligible Microsoft Copilot licence who look people up in Copilot Search see department-based matches; users without one keep Microsoft Search.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Security & identity / behaviour: Department matching makes no change to sign-in. | Found: Searched: "Copilot Search" "department" "sign-in" authentication. Read Copilot Search overview, FAQ and the department-matching release note; these describe eligibility and existing security boundaries but do not state that sign-in is unchanged. | Fix: Replace 'No change to sign-in or permissions.' with 'Copilot Search respects existing permissions and security boundaries.' The cited Copilot Search FAQ supports the replacement.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The department value is edited through Microsoft Entra admin center > Entra ID > Users > user > Edit properties > Job information. | Found: Browse to Entra ID > Users. Select a user. Either select Edit properties from the top of the page or select Properties. Job information: Add any job-related information, such as the user's job title, department, or manager. | Fix: Extend controls[2].ui.path and the corresponding rendered path to 'Entra ID > Users > user > Edit properties > Job information > Department'. The existing path reaches the correct category but stops before the field. | Source: https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: A user's department is edited through Microsoft Entra admin center > Entra ID > Users > user > Edit properties > Job information. | Found: Browse to **Entra ID** > **Users**. Select a user. Either select **Edit properties** from the top of the page or select **Properties**. **Job information:** Add any job-related information, such as the user's job title, department, or manager. | Fix: Set controls[2].ui.path and the corresponding rendered path to 'Entra ID > Users > user > Edit properties > Job information > Department'. The existing path reaches the correct category but stops before the field. | Source: https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info
 -->

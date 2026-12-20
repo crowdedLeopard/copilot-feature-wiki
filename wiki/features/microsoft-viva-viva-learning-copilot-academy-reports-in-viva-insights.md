@@ -88,15 +88,17 @@ changes:
     note: "New briefing: planned Copilot Academy reports in the Viva Insights analyst workbench, with the Insights Analyst role and the Viva Learning data-share setting as today's controls."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 51
+  claims: 59
+  confirmed: 58
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -198,9 +200,9 @@ cost: Low. Viva Insights licences come automatically with Microsoft Copilot lice
 impact: Low. Insights Analysts and the learning and HR teams they report to notice; the roadmap describes no change for employees using Copilot Academy.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity / role: People can work with Viva Insights only after receiving an Insights Administrator, Insights Analyst or Group Manager role, or delegate access. | Found: People can work with Microsoft Viva Insights only after the Privileged Role Administrator assigns them the Insights Administrator, Insights Analyst, or Group Manager role. People who have been given "delegate access" can also work with Viva Insights. | Fix: Remove this broad sentence and retain the following sentence about the Insights Analyst role. The cited Assign roles page supports it, but https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements also documents personal insights access through applicable service plans rather than these roles. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: An impact rating of low fits a report aimed at Insights Analysts and their learning and HR stakeholders. | Found: impact: "low"; rationale: "Insights Analysts and the learning and HR teams they report to notice". The scale defines medium as "specific roles such as makers, analysts or one business unit". | Fix: Set impact to "medium" and replace its rationale with: "Medium. Insights Analysts and the learning and HR teams they report to notice; the roadmap describes no change for employees using Copilot Academy."
+- [supported, minor] Risk assessment: Security & identity / role: People can work with Viva Insights only after receiving an Insights Administrator, Insights Analyst or Group Manager role, or delegate access. | Found: People can work with Microsoft Viva Insights only after the Privileged Role Administrator assigns them the Insights Administrator, Insights Analyst, or Group Manager role. People who have been given "delegate access" can also work with Viva Insights. | Fix: Remove this broad sentence and retain the following sentence about the Insights Analyst role. The cited page supports it, but https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements also says personal insights become accessible after assignment of an applicable service plan. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: An impact rating of low fits a report aimed at Insights Analysts and their learning and HR stakeholders. | Found: impact: "low"; rationale: "Insights Analysts and the learning and HR teams they report to notice". The assessment scale defines medium as "specific roles such as makers, analysts or one business unit". | Fix: Set impact to "medium" and replace its rationale with: "Medium. Insights Analysts and the learning and HR teams they report to notice; the roadmap describes no change for employees using Copilot Academy."
 -->

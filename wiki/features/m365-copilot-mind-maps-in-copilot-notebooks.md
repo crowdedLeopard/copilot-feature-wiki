@@ -43,6 +43,9 @@ sources:
   - title: "Summary of governance, lifecycle, and compliance capabilities for Copilot Pages and Copilot Notebooks"
     url: "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary"
     kind: "learn"
+  - title: "Microsoft 365 Copilot application card"
+    url: "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card"
+    kind: "learn"
   - title: "Which users hold the Microsoft Copilot or Copilot Chat licence that Copilot Notebooks needs (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
@@ -59,7 +62,7 @@ controls:
       path: "Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks"
       docs: "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration"
     api: null
-    note: "Covers Copilot Pages and Copilot Notebooks as a whole, not mind maps alone. Not configured means available. Office Apps Administrator recommended."
+    note: "Covers Copilot Pages and Copilot Notebooks as a whole. Not configured makes creation and integration available, except where the organisation has disabled OneDrive creation. Office Apps Administrator recommended."
   - governs: "Separate switch for mind maps in Copilot Notebooks"
     scope: "tenant"
     ui: null
@@ -78,7 +81,7 @@ controls:
     note: "Decides access to Copilot Notebooks generally; it is not a mind-map control."
 confidence: "medium"
 created: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-20"
 roadmapModified: "2026-06-12T22:00:47"
 changes:
   - date: "2026-12-03"
@@ -91,19 +94,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-20"
+    note: "Corrected: the Cloud Policy note now says users cannot create Notebooks where OneDrive creation is disabled, and the storage bullet separates current notebooks (OneDrive limit) from legacy ones (SharePoint quota)."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-20"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 54
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "ecfbbe816b6aeedd76098b2673a5742f"
+  contradicted: 0
+  attempts: 0
+  hash: "c4254b11f91ee0a6462cb43f8fa2f56b"
 ---
 
 ## What's changing
@@ -140,7 +147,7 @@ The practical work is for help desk and adoption teams: users will ask why a map
 
 - **Licence:** Microsoft's *Requirements for Copilot Pages and Copilot Notebooks* page says Copilot Notebooks users need the Microsoft Copilot or Copilot Chat licence; the summary table on the same page lists the Copilot Notebooks licence as Microsoft Copilot licence. Mind maps sit inside Copilot Notebooks, so this is the licence that governs access to them.
 - **Meter:** No meter, credit rate or price specific to mind maps is published at the time of writing (December 2026).
-- **Storage:** Copilot Notebooks count against the user's OneDrive storage limit, according to Microsoft's storage page; whether a mind map adds anything to that is not stated.
+- **Storage:** Current Copilot Notebooks count against the user's OneDrive storage limit, according to Microsoft's storage page. Legacy notebooks created before November 2025 remain in SharePoint Embedded and count against the organisation's SharePoint storage quota. Whether a mind map adds anything to that consumption is not stated.
 - **Indirect cost:** communication and help desk time.
 
 ## Scope
@@ -173,7 +180,7 @@ The practical work is for help desk and adoption teams: users will ask why a map
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can create and view Copilot Notebooks, and with them mind maps</strong><br><small>Group</small><br><small class="controls__note">Covers Copilot Pages and Copilot Notebooks as a whole, not mind maps alone. Not configured means available. Office Apps Administrator recommended.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create and view Copilot Notebooks, and with them mind maps</strong><br><small>Group</small><br><small class="controls__note">Covers Copilot Pages and Copilot Notebooks as a whole. Not configured makes creation and integration available, except where the organisation has disabled OneDrive creation. Office Apps Administrator recommended.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for mind maps in Copilot Notebooks</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no mind-map-specific setting at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users hold the Microsoft Copilot or Copilot Chat licence that Copilot Notebooks needs</strong><br><small>User</small><br><small class="controls__note">Decides access to Copilot Notebooks generally; it is not a mind-map control.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -194,14 +201,9 @@ cost: Low. Copilot Notebooks needs the Microsoft Copilot or Copilot Chat licence
 impact: Medium. Copilot Notebooks users in OneNote and the Microsoft 365 Copilot app see a new Mind map option under Quick create; people who do not use Notebooks see nothing new.
 -->
 
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; Governance controls table / availability: Not configured means Copilot Notebooks creation and integration are available. | Found: If your organization disabled the creation of OneDrive, regardless of the setting noted here, these people in your organization can't create Copilot Pages or Copilot Notebooks. | Fix: Replace 'Not configured means available' in the structured and rendered note with 'Not configured makes creation and integration available, except that users cannot create Copilot Pages or Copilot Notebooks if the organisation has disabled OneDrive creation.' | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
-- [contradicted, blocker] Cost and licensing: Storage / cost: Copilot Notebooks count against the user's OneDrive storage limit without a legacy-storage qualification. | Found: Quota | Counts against user's OneDrive storage limit ... All legacy Copilot Pages and legacy Copilot Notebooks count against your organization's SharePoint storage quota. | Fix: Replace the storage bullet with: 'Current Copilot Notebooks count against the user's OneDrive storage limit. Legacy notebooks created before November 2025 remain in SharePoint Embedded and count against the organisation's SharePoint storage quota. Whether a mind map adds anything to that consumption is not stated.' Keep the existing storage-page citation. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope; controls[2].note; rationale: cost / licensing: The requirements page says users need the Microsoft Copilot or Copilot Chat licence for Copilot Notebooks. | Found: Users need the Microsoft Copilot or Copilot Chat license. | Fix: Retain the quoted requirement, but add: 'Microsoft's service description instead marks Copilot Notebooks as a Premium feature requiring a Microsoft 365 Copilot licence.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
-- [supported, minor] controls[0].api; Governance controls / absence: No automation is documented for this group-scoped Notebooks Cloud Policy setting. | Found: Searched: Copilot Notebooks mind map admin disable policy Microsoft Graph Cloud Policy API PowerShell Create and view Copilot Pages and Copilot Notebooks; "Copilot Notebooks" "Cloud Policy" "Graph" "group". Read Cloud Policy and TCM resources: TCM supports tenant-level policies only. | Fix: Keep the group-scoped API side null, but clarify the note: 'No group-scoped automation is documented. Microsoft Graph TCM preview supports this setting only in tenant-level policies and fails if the setting is configured in any group-level policy.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources. Do not insert a tenant-scoped call into the group-scoped row.
-- [supported, minor] Why it matters; Risk assessment: Change & support; Governance guidance: At rollout / behaviour: Copilot-generated summaries can be inaccurate or incomplete. | Found: AI might still make mistakes. The outputs generated may be inaccurate, incomplete, biased, misaligned, or irrelevant to your intended goals. | Fix: Add https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card to sources for the existing warning about inaccurate or incomplete Copilot-generated summaries. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card
-- [supported, minor] title; summary; What's changing / behaviour: The surrounding product is referred to solely by its Copilot Notebooks name. | Found: Copilot Notebooks is now Copilot Workspaces, a shared place where your team can work together with Copilot. Updates will roll out over the next few days. ... Last updated: December 2026 | Fix: Keep the historical roadmap title, but add to What's changing: 'Microsoft's December 2026 support article says Copilot Notebooks is now Copilot Workspaces, with updates rolling out over the next few days.' Cite https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-microsoft-365-copilot-notebooks. Do not assume the mind-map command labels have changed. | Source: https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-microsoft-365-copilot-notebooks
+- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope; controls[2].note; rationale: cost / licensing: The requirements page says Copilot Notebooks users need the Microsoft Copilot or Copilot Chat licence. | Found: ### Copilot Notebooks Users need the Microsoft Copilot or Copilot Chat license. | Fix: Keep the attributed requirements-page statement. Add to Cost and licensing: "Microsoft's Copilot service description separately lists Copilot Notebooks as a premium feature requiring a Microsoft 365 Copilot licence." Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. That page marks Notebooks with footnote 2, which requires the Microsoft 365 Copilot licence; the requirements page also names Copilot Chat. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
+- [supported, minor] controls[0].api; Governance controls table / absence: No API that sets this group-scoped Cloud Policy control is documented. | Found: Searched: Cloud Policy group API Copilot Pages Notebooks; PowerShell Microsoft Graph Cloud Policy automation. Read cpcn-admin-configuration, overview-cloud-policy and utcm-copilot-resources. TCM documents tenant-level policies only and fails for group-level settings. | Fix: Keep controls[0].api null for its group scope. Append to controls[0].note: "The automation gap here is group-scoped: Microsoft Graph TCM (preview) supports this setting only in tenant-level policies and fails if the setting is configured in a group-level policy." Cite https://learn.microsoft.com/graph/utcm-copilot-resources. Do not present the tenant-only API as a group-scoped equivalent.
 -->

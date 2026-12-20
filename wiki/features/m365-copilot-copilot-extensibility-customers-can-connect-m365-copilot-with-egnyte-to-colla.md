@@ -31,6 +31,9 @@ sources:
   - title: "Deploy the Egnyte connector"
     url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/egnyte-deployment"
     kind: "learn"
+  - title: "Set up the Egnyte service for Egnyte connector ingestion"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/egnyte-admin-setup"
+    kind: "learn"
   - title: "Prerequisites for deploying connectors"
     url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites"
     kind: "learn"
@@ -46,6 +49,9 @@ sources:
   - title: "Delete externalConnection"
     url: "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete"
     kind: "learn"
+  - title: "Create, update, and delete connections in Microsoft Graph"
+    url: "https://learn.microsoft.com/graph/connecting-external-content-manage-connections"
+    kind: "learn"
   - title: "Microsoft 365 Copilot release notes"
     url: "https://learn.microsoft.com/microsoft-365/copilot/release-notes"
     kind: "learn"
@@ -56,7 +62,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Connectors > Gallery > Egnyte > Custom setup > Customize user settings > Access permissions"
+      path: "Copilot > Connectors > Connectors > Gallery > Egnyte > Custom setup > Customize user settings > Access permissions"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/egnyte-deployment"
     api: null
     note: "Choose Only people with access to this data source (recommended) or Everyone. Updating after creation isn't currently supported; delete and recreate."
@@ -81,7 +87,7 @@ controls:
     note: "Graph reference for deleting an externalConnection; least-privileged permission is ExternalConnection.ReadWrite.OwnedBy."
 confidence: "high"
 created: "2026-11-25"
-updated: "2026-11-25"
+updated: "2026-12-20"
 roadmapModified: "2026-03-24T23:15:57"
 changes:
   - date: "2026-11-25"
@@ -92,19 +98,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 73 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 72 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-20"
+    note: "Corrected the setup path to include the Connectors tab, restated the two pages' access-permission guidance, removed an unsupported open question and three checklist items without table rows, and added two sources."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-20"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 72
-  confirmed: 68
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "372c9bd9983026a52cb6999595d0b807"
+  confirmed: 72
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "40dcec8b34a8e5d1b33def9ece02363f"
 ---
 
 ## What's changing
@@ -113,7 +123,7 @@ The roadmap item states that customers can connect Microsoft 365 Copilot with Eg
 
 Microsoft Learn documents the connector. The Egnyte Microsoft 365 Copilot connector "enables your organization to index files stored in Egnyte so users can retrieve them through Microsoft 365 Copilot and Microsoft Search" ([overview](https://learn.microsoft.com/microsoft-365/copilot/connectors/egnyte-overview)). Microsoft's March 24, 2026 release notes also list it, describing that Copilot can now access files stored in Egnyte ([release notes](https://learn.microsoft.com/microsoft-365/copilot/release-notes)).
 
-An admin adds the connection in the Microsoft 365 admin center under Copilot > Connectors > Gallery, and per the deployment guide "The Egnyte connector starts indexing content right away" after **Create**. The connector indexes files only; comments and replies are not indexed. Developers can also use it as a knowledge source in declarative agents built with Copilot Studio, Agent Builder in Microsoft 365 Copilot or the Microsoft 365 Agents Toolkit.
+An admin adds the connection in the Microsoft 365 admin center under Copilot > Connectors, then the **Connectors** tab and **Gallery**, and per the deployment guide "The Egnyte connector starts indexing content right away" after **Create**. The connector indexes files only; comments and replies are not indexed. Developers can also use it as a knowledge source in declarative agents built with Copilot Studio, Agent Builder in Microsoft 365 Copilot or the Microsoft 365 Agents Toolkit.
 
 The overview lists limitations: it doesn't support incremental crawl, large file annotations might cause ingestion errors, and Egnyte API rate limits can prevent successful crawls unless those limits are increased with Egnyte. The deployment guide's default table lists a full crawl every day.
 
@@ -121,7 +131,7 @@ The overview lists limitations: it doesn't support incremental crawl, large file
 
 This connector puts the contents of a file store into the reach of Copilot and Microsoft Search, so the service owner is deciding who can find Egnyte documents from Microsoft 365. The decision is made in the connection's access permissions, and Learn says that setting cannot be updated after the connection is created.
 
-Learn describes the connection as created by an admin in the Gallery, and no page read says a tenant receives it without that step. The two Learn pages also differ on default visibility (see Data exposure below), which is the point to resolve before the first crawl.
+Learn describes the connection as created by an admin in the Gallery, and no page read says a tenant receives it without that step. The deployment guide lists tenant-wide visibility by default, while the overview recommends restricting access to people with access to the data source.
 
 ## Risk assessment
 
@@ -167,18 +177,15 @@ Defaults in the deployment guide: all published files are selected, default Egny
 - Decide whether indexed Egnyte files should be visible to **Everyone** or only to **people with access to this data source**, because the setting cannot be updated after creation.
 - Ask the Egnyte admin to register the developer application, supply the client ID and secret, and confirm the API rate limit for the expected crawl volume.
 - Confirm the person deploying holds the AI administrator role.
-- Check whether Egnyte user emails match Microsoft Entra ID user principal names, to choose the identity mapping option.
 
 ### At rollout
 
 - Create the connection from the Gallery, using **Custom setup** so access permissions are chosen explicitly.
 - Turn on **Rollout to limited audience** and name a pilot set of users and groups before opening results to the organisation.
-- Check the connection state on the **Your Connections** tab after the first crawl.
 
 ### After rollout
 
 - Review the **Permissions** shown in the connection's details pane, and delete and recreate the connection if they don't match the intended visibility.
-- Watch for **Failed** connection states and the service health notifications Learn describes for permanent crawl failures.
 - End the staged rollout only once pilot users confirm the results respect Egnyte permissions.
 
 ## Governance controls
@@ -188,7 +195,7 @@ Defaults in the deployment guide: all published files are selected, default Egny
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Who can see indexed Egnyte files (set when the connection is created)</strong><br><small>Tenant</small><br><small class="controls__note">Choose Only people with access to this data source (recommended) or Everyone. Updating after creation isn't currently supported; delete and recreate.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › Egnyte › Custom setup › Customize user settings › Access permissions <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/egnyte-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Who can see indexed Egnyte files (set when the connection is created)</strong><br><small>Tenant</small><br><small class="controls__note">Choose Only people with access to this data source (recommended) or Everyone. Updating after creation isn't currently supported; delete and recreate.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Connectors › Gallery › Egnyte › Custom setup › Customize user settings › Access permissions <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/egnyte-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users and groups see connector results during a staged rollout</strong><br><small>Group</small><br><small class="controls__note">AI administrator role. Up to 100 users and 15 Microsoft 365 groups. Applies to Search and Copilot experiences.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connection › Staged Rollout › Edit <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether the connection exists and its indexed data is kept (delete)</strong><br><small>Tenant</small><br><small class="controls__note">Graph reference for deleting an externalConnection; least-privileged permission is ExternalConnection.ReadWrite.OwnedBy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connection › Delete <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>DELETE /v1.0/external/connections/{connectionsId}</code> <a href="https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -200,7 +207,6 @@ Staged rollout settings apply to all Search and Copilot experiences. Removing st
 
 ## Open questions
 
-- Which default applies to access permissions when an admin accepts the quick setup: the deployment guide's default table says visible to all Microsoft 365 users, while the overview recommends only people with access to the data source? Watch the Egnyte deployment and overview pages.
 - Does the deployment guide's list of daily full crawl only match the connector's behaviour, given the overview says incremental crawl isn't supported? Watch the Learn pages for revision.
 - Is a price or meter specific to the Egnyte connector planned beyond the Microsoft 365 licensing described on the prerequisites page? Watch the prerequisites page and Message center.
 - Which Microsoft Graph or PowerShell operation, if any, will cover Egnyte connection access permissions and staged rollout? Watch the Copilot connectors pages on Learn.
@@ -209,16 +215,4 @@ Staged rollout settings apply to all Search and Copilot experiences. Removing st
 risk: Medium. Learn's default table lists all files accessible to any Egnyte user as visible to all Microsoft 365 users in the tenant, so the access choice made at setup decides how far Egnyte files spread.
 cost: Low. Learn says indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences; the cost shown is admin time and Egnyte-side API setup. Copilot grounding needs the Copilot add-on or Microsoft 365 E7.
 impact: Low. Admins deploy it; users notice only once a connection exists, when Egnyte files can appear in Copilot answers and search results.
--->
-
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].ui; What's changing: admin setup route; Governance controls table / admin-path: The access-permissions setup route is Copilot > Connectors > Gallery > Egnyte > Custom setup > Customize user settings > Access permissions. | Found: 1. In the Microsoft 365 admin center, go to Copilot > Connectors. 2. Select the Connectors tab, and then choose Gallery. 3. From the list of available connectors, select Egnyte. | Fix: Include the explicitly selected Connectors tab after the Connectors navigation entry: 'Copilot > Connectors > Connectors > Gallery > Egnyte > Custom setup > Customize user settings > Access permissions'. Apply the same tab distinction to the shorter setup route in What's changing. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/egnyte-deployment
-- [unsupported, major] Why it matters: second paragraph; Open questions: first bullet / behaviour: The overview and deployment guide state different default visibility settings. | Found: Searched: Egnyte Copilot connector admin create connection automatically default enabled. Opened egnyte-overview and egnyte-deployment: deployment states a tenant-wide default; overview recommends restricted access without stating a different default. | Fix: Replace the differing-defaults sentence with 'The deployment guide lists tenant-wide visibility by default, while the overview recommends restricting access to people with access to the data source.' Remove the first Open questions bullet: a recommendation does not establish a competing default.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].governs; Governance controls table / behaviour: Deleting a connection removes its indexed items. | Found: To remove all items that were indexed via a connection, you can delete a connection. | Fix: Add https://learn.microsoft.com/graph/connecting-external-content-manage-connections to sources; it explicitly supports removal of the indexed items. | Source: https://learn.microsoft.com/graph/connecting-external-content-manage-connections
-- [supported, minor] Scope: second paragraph / behaviour: The Egnyte instance URL has the form https://<domain>.egnyte.com. | Found: Egnyte Domain: Enter only the domain prefix (for example, if your Egnyte URL is https://<your-domain>.egnyte.com, enter your-domain). | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/egnyte-admin-setup to sources; it supplies the domain placeholder absent from the deployment page's rendered URL. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/egnyte-admin-setup
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The identity-mapping control the checklist tells administrators to choose is represented in the controls table. | Found: Check whether Egnyte user emails match Microsoft Entra ID user principal names, to choose the identity mapping option. ... Table: access permissions; staged rollout; delete. | Fix: Remove the Before rollout identity-mapping checklist bullet, which has no matching controls-table row; retain the supported identity-mapping description in Risk assessment.
-- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls table / consistency: The connection-state and service-health monitoring controls the checklist tells administrators to check are represented in the controls table. | Found: Check the connection state on the Your Connections tab after the first crawl. ... Watch for Failed connection states and the service health notifications Learn describes for permanent crawl failures. ... Table: access permissions; staged rollout; delete. | Fix: Remove the At rollout connection-state checklist bullet and the After rollout Failed-state/service-health checklist bullet; these monitoring controls have no corresponding table row.
 -->

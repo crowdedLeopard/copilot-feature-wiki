@@ -125,18 +125,20 @@ changes:
     note: "Corrected the target of the GCC, GCC High and DoD item 575283 to December CY2026, cited its roadmap record, and renamed the first control row to say it opens the policy creation wizard."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 93 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 89 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-20"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 93
-  confirmed: 93
+  claims: 89
+  confirmed: 88
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "5bdeb4bbba76bfb33d69ab4fad811aaa"
 ---
 
@@ -239,4 +241,10 @@ There is no separate switch for the feature itself: the policy does not exist un
 risk: Low. Microsoft's notice says the feature is opt-in and needs administrator configuration, so nothing is relabelled until a policy is created; once enabled it labels existing files at scale, which simulation lets you review first.
 cost: Low. For service-side auto-labeling, Learn points to the Client and service-side automatic sensitivity labeling entry in Microsoft's licensing matrix; no price or meter specific to this policy type is published. The known cost is admin time.
 impact: Low. Microsoft's notice says users are affected only if administrators enable and configure the policy; the people who notice are Purview and SharePoint administrators, then owners of the labelled libraries.
+-->
+
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: separate government-cloud roadmap item / record: Roadmap item 575283 is In development. | Found: "id": 575283; "status": "Rolling out"; "statusKey": "rolling-out"; "modified": "2026-12-11T23:02:19" | Fix: In What's changing, replace '(In development, target December CY2026)' with '(Rolling out, target December CY2026)' for roadmap item 575283. Its current record at raw/roadmap/items/575283.json gives Rolling out; retain the existing roadmap citation.
 -->

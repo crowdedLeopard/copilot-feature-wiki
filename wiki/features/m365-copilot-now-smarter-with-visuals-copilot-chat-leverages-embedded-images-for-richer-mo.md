@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "Microsoft Learn says Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription and that a Microsoft Copilot licence is needed for licensed Copilot capabilities. Nothing specific to this feature is published."
+  notes: "Microsoft Learn's overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licences, and the requirements page says a Microsoft Copilot licence is needed for licensed Copilot capabilities. Nothing specific to this feature is published."
 audiences: ["m365-admin","security","end-user"]
 tags: ["copilot-chat","m365-copilot","knowledge-grounding","word","powerpoint","restricted-content-discovery"]
 sources:
@@ -27,6 +27,9 @@ sources:
     kind: "roadmap"
   - title: "Microsoft Copilot requirements"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements"
+    kind: "learn"
+  - title: "Microsoft Copilot overview"
+    url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
     kind: "learn"
   - title: "Manage Copilot Chat"
     url: "https://learn.microsoft.com/copilot/manage/manage-copilot-chat"
@@ -75,7 +78,7 @@ controls:
     note: "Limits discovery, not permissions. Needs a Copilot licence and SharePoint Advanced Management prerequisites. Does not affect content already in use, such as an open document."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-12-03"
+updated: "2026-12-20"
 roadmapModified: "2026-08-27T22:38:48"
 changes:
   - date: "2026-11-23"
@@ -92,19 +95,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-20"
+    note: "Corrected the licence statement: the requirements page says a Microsoft Copilot licence can be bought without a qualifying Microsoft 365 subscription; Copilot Chat (Basic) inclusion is now attributed to the Learn overview."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-20"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 47
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "2c7d69bf58e365bf184165a711c99bef"
+  contradicted: 0
+  attempts: 0
+  hash: "66be3987f2ee5bd3d2f198b406229c61"
 ---
 
 ## What's changing
@@ -143,7 +150,7 @@ Because Microsoft has not stated a default or a switch, plan on the behaviour al
 
 ## Cost and licensing
 
-Licence: Microsoft Learn's requirements page says Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription. The same page says users need a Microsoft Copilot licence and a qualifying prerequisite licence for Microsoft Copilot, and the table marks the Copilot licence as required for licensed Copilot capabilities. The roadmap title names Copilot Chat, but neither the record nor Learn says which licensed capabilities, if any, include this feature.
+Licence: Microsoft Learn's overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licences. The requirements page says that, for Microsoft Copilot, users need a Microsoft Copilot licence, which can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot. Its table marks the Copilot licence as required for licensed Copilot capabilities. The roadmap title names Copilot Chat, but neither the record nor Learn says which licensed capabilities, if any, include this feature.
 
 Meter: the roadmap record and the Learn pages read for this briefing name no meter or charge for this feature, and no price specific to it is published. Indirect cost is admin time for an oversharing review and user communication.
 
@@ -151,7 +158,7 @@ Restricted Content Discovery, one control in the table, has its own prerequisite
 
 ## Scope
 
-**Users and licences.** Roadmap title: Copilot Chat. Learn says Copilot Chat is available with an eligible Microsoft 365 subscription and requires a work or school account in Microsoft Entra ID.
+**Users and licences.** Roadmap title: Copilot Chat. Microsoft Learn's overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licences, and the requirements page says users must have a work or school account in Microsoft Entra ID.
 
 **Files.** The roadmap description names Word (.docx), PowerPoint (.pptx) and PDF files, and names charts, diagrams and screenshots as the kinds of image.
 
@@ -203,15 +210,13 @@ The Integrated Apps block is app-wide: it blocks Copilot Chat as well as Copilot
 
 <!-- rationale
 risk: Medium. Copilot's answers can now rest on charts and screenshots inside files, and Microsoft Learn documents no setting for this feature alone; the existing discovery and app-level controls are the levers.
-cost: Low. The roadmap record names no charge, and Learn says Copilot Chat is available with an eligible Microsoft 365 subscription; no price or meter specific to this feature is published, so the known cost is admin and communication time.
+cost: Low. The roadmap record names no charge, and Microsoft Learn's overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licences; no price or meter specific to this feature is published, so the known cost is admin and communication time.
 impact: Medium. People who ask Copilot Chat about documents that contain charts, diagrams or screenshots will notice different, fuller answers; administrators see no new setting.
 -->
 
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Licence / licensing: Users need a qualifying prerequisite licence in addition to a Microsoft Copilot licence for Microsoft Copilot. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Replace 'The same page says users need a Microsoft Copilot licence and a qualifying prerequisite licence for Microsoft Copilot' with 'The same page says users need a Microsoft Copilot licence, which can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout; Governance controls / applicability: Learn says the Integrated Apps block includes the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web for all users. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: Add: 'Microsoft Learn guidance conflicts on Teams: Manage Copilot Chat says this block includes Teams, but Apps for Microsoft 365 that work across application hosts says the app is blocked only in the Microsoft Copilot application and Outlook, with Teams continuing to honour Teams admin center settings.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365 alongside https://learn.microsoft.com/copilot/manage/manage-copilot-chat. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; Scope: Users and licences; rationale: cost / licensing: The licensing model is included, based on Copilot Chat being included with an eligible Microsoft 365 subscription. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Keep licensing.model as 'included'. Replace the attribution 'Microsoft Learn's requirements page says Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription' with 'Microsoft Learn's overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licences.' Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources and use it for this claim in the licensing notes, Scope and cost rationale. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] title; What's changing: product name / behaviour: Microsoft Learn now calls Microsoft 365 Copilot Chat Microsoft Copilot Chat. | Found: Microsoft 365 Copilot is now named Microsoft Copilot, and Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat. | Fix: Change the title to 'Microsoft Copilot Chat: answers draw on images embedded in Word, PowerPoint and PDF files'. Replace 'this page keeps the roadmap's name' with 'The roadmap uses the earlier product name'. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
+- [supported, minor] controls[0].note; Governance guidance: Before rollout; Governance controls / applicability: The Integrated Apps block blocks the whole Copilot app, including Copilot Chat in the app, Teams, Outlook and the web for all users. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: After the sentence listing blocked hosts, add: 'The Integrated Apps reference gives a different scope: it says the app is blocked only in the Microsoft Copilot application and Outlook, while Teams honours its Teams admin center setting (https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app).' | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
 -->

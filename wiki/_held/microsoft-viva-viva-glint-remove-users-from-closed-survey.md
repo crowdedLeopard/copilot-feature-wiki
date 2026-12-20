@@ -89,18 +89,20 @@ changes:
     note: "New briefing: removing participants and their results from closed Viva Glint survey cycles, with the documented 25-at-a-time limit, admin path and audit gap."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 49 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 61 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 46
+  claims: 61
+  confirmed: 54
   unconfirmed: 2
-  contradicted: 1
-  attempts: 0
+  contradicted: 5
+  attempts: 1
   hash: "52b04906720e2ae53aa1dde0c9daa00e"
 ---
 
@@ -197,11 +199,16 @@ cost: Low. Viva Glint needs a Viva Suite or Viva Glint subscription plan, and Mi
 impact: Low. Only Viva Glint Admins use it; managers and leaders notice only when a removal recalculates the results of a cycle they have already seen.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: No new data is read. | Found: Searched: Viva Glint "remove participants" "data" "shared"; opened Delete user data from Viva Glint. It describes deletion scope and recalculation, but does not state that the action reads no new data. | Fix: Remove 'No new data is read or shared.' Keep the following sentence describing the documented removal scope.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: No new data is shared. | Found: Searched: Viva Glint "remove participants" "data" "shared"; opened Delete user data from Viva Glint. No passage states that participant removal shares no new data; the documented claim is that no other cycle or user data is affected. | Fix: Remove 'No new data is read or shared.' Keep the following sentence describing the documented removal scope.
+- [contradicted, blocker] summary; What's changing; Risk assessment: Autonomy & actions; Scope; controls[0].note; controls table / behaviour: Participant removal is limited to up to 25 participants at a time. | Found: Select participants manually | A small number of specific participants | Up to 25 participants per removal. Upload a file | Large removals | No limit on the number of participants. | Fix: Qualify every occurrence of the 25-participant limit with 'when selecting participants manually'. In controls[0].note and the rendered note, use 'Closed cycles only; manual selection supports up to 25 participants per removal; irreversible.' Retain the separate bulk-removal briefing link. | Source: https://learn.microsoft.com/viva/glint/setup/delete-user-data
+- [contradicted, blocker] controls[0].ui; What's changing; Governance guidance: At rollout; Governance controls table / admin-path: The removal path is Viva Glint admin dashboard > Configuration > Survey programs > program > closed cycle > Actions > Exclude participants from results. | Found: Go to Configuration. Select Survey programs. Choose the relevant program. Open the closed cycle ... From the Actions menu or the overflow menu (...), select [Remove participants from results]. | Fix: Replace controls[0].ui.path and the rendered path with 'Configuration > Survey programs > program > closed cycle > Actions > Remove participants from results'. Replace 'Exclude participants from results' with 'Remove participants from results' in What's changing and the At rollout checklist. | Source: https://learn.microsoft.com/viva/glint/setup/delete-user-data
+- [unsupported, major] Risk assessment: Data exposure / behaviour: No new data is read. | Found: Searched: Viva Glint remove participants results reads shares data. Opened Delete user data from Viva Glint; it documents deletion, reporting effects and recalculation, not that the action reads no new data. | Fix: Remove 'No new data is read or shared.' Retain the following sentence describing the documented removal scope.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: No new data is shared. | Found: Searched: Viva Glint remove participants results reads shares data. Opened Delete user data from Viva Glint; it states that other cycles and user data are unaffected, not that removal shares no new data. | Fix: Remove 'No new data is read or shared.' Retain the following sentence describing the documented removal scope.
+- [contradicted, blocker] Open questions: first bullet; Governance guidance: After rollout / absence: Whether participant removal appears as an event in the in-app Activity Audit Log is still an open question. | Found: Every removal, whether manual or by file upload, is recorded in the Activity Audit Log. ... Find the participant removal event. Download the summary file. | Fix: Replace the first Open questions bullet with 'Will a removal appear under the VivaGlint record type in Microsoft Purview audit? Watch the Viva Glint activities section of the Audit log activities page on Learn.' Replace the first After rollout bullet with 'Review the participant removal event in the Viva Glint Activity Audit Log, download its summary, and keep your own record alongside.' | Source: https://learn.microsoft.com/viva/glint/setup/delete-user-data
+- [contradicted, blocker] Open questions: third bullet / absence: Microsoft has not explained what happens to removed participants if the closed survey is later reopened. | Found: If you reopen the cycle later, removed participants don't get new email notifications, and their access to the survey isn't restored. | Fix: Remove the third Open questions bullet, 'What happens to a removal if the closed survey is later reopened? Watch the Delete user data page.' | Source: https://learn.microsoft.com/viva/glint/setup/delete-user-data
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: Every control the governance checklist tells readers to use appears in the controls table. | Found: Use Delete User on the People page, not this action, when a DSR requires deleting the person from Viva Glint rather than one cycle's results. The table covers participant removal, Service Admin assignment, the Activity Audit Log and a disable switch, but not Delete User. | Fix: The final After rollout bullet instructs readers to use Delete User, which has no controls-table row. Remove that checklist bullet; retain the documented comparison in What's changing.
+- [supported, minor] controls[2].note; Why it matters; Risk assessment: Change & support; Governance guidance; controls table / absence: The Activity Audit Log page's event table does not name participant removal. | Found: Searched: Viva Glint Activity Audit Log API PowerShell download. Opened Activity Audit Log and read its Event descriptions table: no participant removal entry. Opened Delete user data: every removal is recorded and a participant removal event has a summary. | Fix: Where the missing event-table entry is used to imply an undocumented audit gap, replace that wording with 'Microsoft documents every removal in the Activity Audit Log, with a downloadable summary, although the Activity Audit Log page's event table does not list it.' Keep the recommendation to maintain an independent record.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: Every control the governance checklist tells the reader to use appears in the controls table. | Found: Checklist: 'Use Delete User on the People page'. Table: participant removal, Service Admin assignment, Activity Audit Log, and a disable switch; no Delete User row. | Fix: Remove the final After rollout checklist bullet instructing readers to use Delete User. Retain the documented comparison in What's changing; do not add a control row.
 -->
