@@ -13,12 +13,12 @@ targetDate: "November CY2026"
 previewDate: null
 risk: "low"
 cost: "low"
-impact: "medium"
+impact: "high"
 defaultState: "on"
 action: "prepare"
 licensing:
   model: "mixed"
-  notes: "Microsoft's notice says the feature follows existing Copilot licensing. Learn says Microsoft Copilot needs a Copilot licence plus a qualifying licence, and Copilot Chat is available with an eligible Microsoft 365 subscription. Nothing specific to this feature is published."
+  notes: "MC1523087 says the feature follows existing Copilot licensing. Learn says users need a Microsoft Copilot licence and licences for the Microsoft 365 apps and services where they use Copilot, and that Copilot Chat is included with eligible Microsoft 365 licences. Nothing specific to this feature is published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["teams","mobile","m365-copilot","copilot-chat"]
 sources:
@@ -30,6 +30,9 @@ sources:
     kind: "message-center"
   - title: "Microsoft Copilot requirements"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements"
+    kind: "learn"
+  - title: "Microsoft Copilot overview"
+    url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
     kind: "learn"
   - title: "Manage Copilot Chat"
     url: "https://learn.microsoft.com/copilot/manage/manage-copilot-chat"
@@ -61,7 +64,7 @@ controls:
     note: "None documented at the time of writing (November 2026); the Copilot app setting above is the closest documented control."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-12-02"
+updated: "2026-12-20"
 roadmapModified: "2026-12-01T23:59:32"
 changes:
   - date: "2026-11-22"
@@ -76,19 +79,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-20"
+    note: "Corrected the Microsoft Copilot licence requirement to the current wording (no qualifying Microsoft 365 subscription needed to buy it), cited the Copilot overview for Copilot Chat eligibility, and raised impact to high."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 59 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-12-20"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 56
+  claims: 59
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "b5e22f74de9fab2fc95e46c8d81a47cc"
+  contradicted: 1
+  attempts: 2
+  hash: "3775a5eca74d3aa1b7661e1502155e60"
 ---
 
 ## What's changing
@@ -121,7 +128,7 @@ The wiki's view is that this is a communication and support task, not a configur
 
 ## Cost and licensing
 
-No separate licence is stated for this feature. MC1523087 says it follows existing Copilot licensing. The [Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements) page says users of Microsoft Copilot need a Microsoft Copilot licence and a qualifying prerequisite licence, and that Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription. Which of the two opens from Teams search for a given user is not stated.
+No separate licence is stated for this feature. MC1523087 says it follows existing Copilot licensing. The [Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements) page says users need a Microsoft Copilot licence and licences for the Microsoft 365 apps and services where they plan to use Copilot, and that Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription. The [Microsoft Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) says Copilot Chat (Basic) is included with eligible Microsoft 365 licences. Which of the two opens from Teams search for a given user is not stated.
 
 No meter is stated in the roadmap record or the notice. A licence, meter or charge specific to this feature is not yet published. The cost the sources show is indirect: admin time to communicate the change and update guidance.
 
@@ -174,14 +181,13 @@ Learn also says blocking Copilot through Integrated Apps in the Microsoft 365 ad
 <!-- rationale
 risk: Low. Microsoft's notice describes a shortcut that opens Copilot with the user's query and says it follows existing Copilot licensing and admin controls; no new data store or action is described.
 cost: Low. The notice says the feature follows existing Copilot licensing, so the only cost the sources show is admin time to inform users; a licence or charge specific to this feature is not yet published.
-impact: Medium. Teams users on iOS and Android see a new Copilot suggestion in search as rollout reaches the tenant; Microsoft has not said which users it appears for.
+impact: High. The suggestion and Ask Copilot button appear automatically in Teams mobile search as rollout reaches the tenant, changing default search behaviour on iOS and Android.
 -->
 
 <!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: Microsoft Copilot users must also have a qualifying prerequisite licence. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Replace the blanket prerequisite requirement in both places with: "Users need a Microsoft Copilot licence and licences for the Microsoft 365 apps and services where they plan to use Copilot; Microsoft says Copilot can be purchased without a qualifying Microsoft 365 subscription." Use the currently fetched requirements page. An indexed excerpt still gives the older prerequisite wording. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
+- [contradicted, blocker] controls[0]: governs and note; Governance controls / applicability: The Teams admin center availability control is presented without the additional admin-center requirement for tenants not migrated to unified app management. | Found: If your organization isn't migrated to unified app management, allow or block the agent or app in Teams admin center and under the Integrated apps page in Microsoft 365 admin center. | Fix: Retain controls[0].ui and controls[0].api, but add to controls[0].note and its rendered note: 'If your organization is not migrated to unified app management, Microsoft says to allow or block the app in both the Teams admin center and the Integrated apps page in the Microsoft 365 admin center; migrated organizations can use either center.' The existing https://learn.microsoft.com/microsoftteams/manage-apps citation documents this qualification. | Source: https://learn.microsoft.com/microsoftteams/manage-apps
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Microsoft Copilot Chat is available with an eligible Microsoft 365 subscription. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Cite https://learn.microsoft.com/copilot/plan/copilot-overview for the eligible-subscription statement; the currently fetched requirements page instead states that a Microsoft Copilot licence is not required for Copilot Chat. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: Medium impact is inconsistent with an automatically appearing suggestion and button changing default search behaviour. | Found: impact: "medium"; rationale: "Teams users on iOS and Android see a new Copilot suggestion in search as rollout reaches the tenant". The scale defines high impact as "most users, or a change to default behaviour". | Fix: Set impact to "high" and replace its rationale with: "High. The suggestion and Ask Copilot button appear automatically in Teams mobile search as rollout reaches the tenant, changing default search behaviour on iOS and Android."
+- [supported, minor] Risk assessment: Security & identity; Governance controls / applicability: Manage Copilot Chat says Integrated Apps blocking blocks Copilot in Teams. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: Keep the attribution to Manage Copilot Chat, but add: 'The linked Integrated Apps instructions give different guidance: they say the app is blocked only in the Microsoft Copilot application and Outlook, while Teams honors its Teams admin center settings.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
 -->

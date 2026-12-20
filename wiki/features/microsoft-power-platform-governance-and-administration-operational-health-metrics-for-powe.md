@@ -14,7 +14,7 @@ previewDate: "December CY2026"
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "on"
+defaultState: "admin-opt-in"
 action: "prepare"
 licensing:
   model: "unknown"
@@ -72,19 +72,23 @@ changes:
     note: "Corrected: Microsoft Learn now documents Power Pages in Monitor as a preview; removed the read-only claim; added the preview pages' 30-day history and role-based site visibility; completed the tenant-level analytics path."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-20"
+    note: "Corrected the default state to admin opt-in, since Monitor data needs tenant-level analytics turned on; the rollout check now gives the full Monitor > Products > Power Pages path."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-20"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 72
+  claims: 67
+  confirmed: 66
   unconfirmed: 0
   contradicted: 1
-  attempts: 2
-  hash: "6ddb3847c3762439e29de480ff3ce30b"
+  attempts: 0
+  hash: "143868ba962241f1ecb3dbe8be42d82a"
 ---
 
 ## What's changing
@@ -143,7 +147,7 @@ The cost that remains is admin time to enable the setting and review the list.
 - Tell Power Pages site owners that daily session and page load metrics will be visible to administrators.
 
 ### At rollout
-- Open Monitor, select Power Pages and confirm that active production sites appear; expect sites without traffic to be missing.
+- Open Monitor > Products > Power Pages in the Power Platform admin center and confirm that active production sites appear; expect sites without traffic to be missing.
 - Record a page load time baseline for each business-critical site.
 
 ### After rollout
@@ -176,10 +180,9 @@ cost: Low. Microsoft states tenant-level analytics is free and Monitor needs no 
 impact: Low. Power Platform and Dynamics 365 administrators can view all tenant sites; System administrators can view sites in environments where they have that role.
 -->
 
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState / default: The change's default state is on. | Found: Tenant-level analytics must be turned on to make data available for Monitor experiences. | Fix: Set defaultState to "admin-opt-in": tenant-level analytics must be enabled by an administrator. Retain the body's qualification that tenants where this prerequisite is already enabled need no further action for the new metrics. | Source: https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: At rollout / admin-path: Open Monitor and select Power Pages to review site metrics. | Found: In the navigation pane, select Monitor. In the Monitor pane, under Products, select Power Pages. | Fix: Replace "Open Monitor, select Power Pages" with "Open Monitor > Products > Power Pages in the Power Platform admin center" to include the documented Products heading. | Source: https://learn.microsoft.com/power-pages/admin/monitor-site-usage-performance
+- [supported, minor] Governance guidance: At rollout / admin-path: The site list is reached at Power Platform admin center > Monitor > Products > Power Pages. | Found: In the navigation pane, select Monitor. In the Monitor pane, under Products, select Power Pages. Preview features aren't meant for production use and might have restricted functionality. | Fix: Replace 'Open Monitor > Products > Power Pages in the Power Platform admin center and confirm that active production sites appear; expect sites without traffic to be missing.' with 'Open Monitor > Products > Power Pages in the Power Platform admin center to evaluate the preview with active test sites; expect sites without traffic to be missing.' | Source: https://learn.microsoft.com/power-pages/admin/monitor-site-usage-performance
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The rollout checklist directs readers to check the Power Pages Monitor view, but the controls table has no row for that check. | Found: Open Monitor > Products > Power Pages in the Power Platform admin center and confirm that active production sites appear; the controls table contains only the tenant-level analytics setting. | Fix: Remove the checklist bullet beginning 'Open Monitor > Products > Power Pages' because its Monitor view has no controls-table row; do not add a row during this correction.
 -->

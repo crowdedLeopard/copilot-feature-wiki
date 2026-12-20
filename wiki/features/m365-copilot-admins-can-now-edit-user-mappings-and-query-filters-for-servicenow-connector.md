@@ -74,15 +74,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 62
+  claims: 75
+  confirmed: 72
   unconfirmed: 0
   contradicted: 3
   attempts: 0
@@ -183,12 +185,12 @@ cost: Low. The only cost the sources show is admin time and a possible full craw
 impact: Low. This is an administrator-side connection-editing capability.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: An in-place query-filter edit lets an administrator narrow what the connection indexes without rebuilding it. | Found: ✔️ Query string (ServiceNow) ... To update this connection, first delete the existing connection and create a new one with a data source exclusion filter that excludes the items you no longer want to index. | Fix: After the narrowing-filter advice, add: 'The manage page also says that excluding items already indexed requires deleting the existing connection and creating a new one with a data source exclusion filter; this conflicts with its edit-support table.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
-- [supported, minor] Governance guidance: After rollout / behaviour: Search and validate indexed content documents verifying an indexed item and a user's access to it. | Found: To search for indexed content, enter the unique identifier of the item in the index browser. ... Check user access - Search for a specific user to verify their access to the item. | Fix: If retaining the indexed-content validation advice, add 'Search and validate indexed content' at https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content to sources. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist tells readers to run mapping Preview, but the controls table contains no mapping-preview row. | Found: Run the mapping preview where you change the user mapping ... The table has one row because the manage page documents the edit itself as the control. | Fix: Remove the 'Run the mapping preview' checklist bullet because it has no corresponding control row. The mapping-preview advice in Risk assessment can remain.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist tells readers to check connection state, but the controls table contains no connection-monitoring row. | Found: Check the connection state on the Your Connections tab returns to Ready after any crawl the edit triggers. ... The table has one row | Fix: Remove the 'Check the connection state' checklist bullet because it has no corresponding control row.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist tells readers to validate indexed content and user access, but the controls table contains no index-browser row. | Found: Validate indexed content by searching for a known record and checking who can see it, using the Search and validate indexed content guidance for connectors. ... The table has one row | Fix: Remove the 'Validate indexed content' checklist bullet because it has no corresponding control row.
+- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: Changing a query filter can tighten what a ServiceNow connection indexes without rebuilding it. | Found: Query string (ServiceNow) ... Identify connections that contain items you no longer want to index. To update this connection, first delete the existing connection and create a new one with a data source exclusion filter that excludes the items you no longer want to index. | Fix: After the narrowing-filter advice in Why it matters, add: 'The manage page also says that excluding items already indexed requires deleting the existing connection and creating a new one with a data source exclusion filter; this conflicts with its edit-support table.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
+- [supported, minor] Governance guidance: After rollout / behaviour: Search and validate indexed content documents verifying an indexed item and a user's access. | Found: To search for indexed content, enter the unique identifier of the item in the index browser. ... Check user access - Search for a specific user to verify their access to the item. | Fix: If retaining this validation advice, add 'Search and validate indexed content' at https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content to sources. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content
+- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist asks readers to run mapping Preview, but the controls table has no corresponding preview row. | Found: Run the mapping preview where you change the user mapping ... The table has one row because the manage page documents the edit itself as the control. | Fix: Remove the 'Run the mapping preview' bullet from At rollout because it has no corresponding control row. Keep the factual mapping-preview advice in Risk assessment.
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks readers to check connection state, but the controls table has no monitoring row. | Found: Check the connection state on the Your Connections tab returns to Ready after any crawl the edit triggers. ... The table has one row | Fix: Remove the 'Check the connection state' bullet from After rollout because it has no corresponding control row.
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks readers to validate indexed content and user access, but the controls table has no index-browser row. | Found: Validate indexed content by searching for a known record and checking who can see it, using the Search and validate indexed content guidance for connectors. ... The table has one row | Fix: Remove the 'Validate indexed content' bullet from After rollout because it has no corresponding control row.
 -->

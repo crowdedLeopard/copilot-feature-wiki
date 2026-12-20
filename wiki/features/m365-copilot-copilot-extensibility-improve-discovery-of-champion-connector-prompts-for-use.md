@@ -93,15 +93,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 56 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 54 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 55
+  claims: 54
+  confirmed: 53
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -197,11 +199,11 @@ cost: Low. Connector grounding in Copilot is included with Microsoft 365 Copilot
 impact: Low. Copilot users on the web see extra prompt suggestions for connectors; what Copilot can reach does not change.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Meter / cost: The prerequisites page says indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences. | Found: Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses. | Fix: Keep the attribution, then add: 'Microsoft's Copilot Search FAQ gives different guidance: connectors are licensed separately and may require Microsoft 365 E5, Microsoft Viva, or additional capacity units depending on the volume and type of data indexed.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-faq#is-there-an-additional-cost-for-microsoft-copilot-search and add it to sources. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Copilot > Connectors > Connectors > Gallery > data source in the Microsoft 365 admin center opens connector setup. | Found: In the left pane, choose Copilot > Connectors. On the Connectors tab, in the left pane, choose Gallery, and select the data source you want to connect (for example, ServiceNow Knowledge or Salesforce). | Fix: The route stops on the right setup page before deployment. Extend controls[1].ui.path and the corresponding table path to 'Copilot > Connectors > Connectors > Gallery > data source > authentication method > Create'. The cited page directs the admin to choose an authentication method and then Create to deploy the connection. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview
-- [unsupported, minor] rationale: impact / behaviour: The impact rationale states that what Copilot can reach does not change. | Found: Searched: "Champion" "connector" "prompts" "permissions"; Copilot Champion connector prompt suggestions licensing meter default prompt library. Read roadmap, prerequisites, deployment-overview, copilot-prompt-gallery and release-notes; none guarantees unchanged reach for this item. | Fix: In rationale: impact, replace 'what Copilot can reach does not change' with 'the roadmap describes prompt discovery, not a change to data access'.
-- [supported, minor] Governance guidance: Before rollout / admin-path: Microsoft 365 admin center > Copilot > Connectors is where the administrator can list deployed connectors. | Found: You can view the connection state for your deployed connectors on the Your Connections tab in the admin center. Go to Copilot > Connectors > Your Connections. | Fix: Replace the parenthesised inventory route with 'Microsoft 365 admin center > Copilot > Connectors > Your Connections' and add https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector to sources. The current route stops early on the right page. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
+- [supported, minor] Cost and licensing: Meter / cost: The prerequisites page says indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences. | Found: Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses. | Fix: Keep the attribution and add: 'Microsoft's Copilot Search FAQ gives different guidance: connectors are licensed separately and may require Microsoft 365 E5, Microsoft Viva, or additional capacity units depending on the volume and type of data indexed.' Cite and add to sources https://learn.microsoft.com/copilot/manage/copilot-search-faq#is-there-an-additional-cost-for-microsoft-copilot-search. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Copilot > Connectors > Connectors > Gallery > data source in the Microsoft 365 admin center opens connector setup. | Found: In the left pane, choose Copilot > Connectors. On the Connectors tab, in the left pane, choose Gallery, and select the data source you want to connect | Fix: Extend controls[1].ui.path and the corresponding table path to 'Copilot > Connectors > Connectors > Gallery > data source > authentication method > Create'. The current path reaches the correct setup page but stops before choosing the authentication method and creating the connection. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview
+- [supported, minor] Governance guidance: Before rollout / admin-path: Microsoft 365 admin center > Copilot > Connectors is where administrators can list deployed connectors. | Found: You can view the connection state for your deployed connectors on the Your Connections tab in the admin center. ... Go to Copilot > Connectors > Your Connections. | Fix: Replace the parenthesised inventory route with 'Microsoft 365 admin center > Copilot > Connectors > Your Connections' and add https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector to sources. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
+- [unsupported, minor] rationale: impact / behaviour: What Copilot can reach does not change. | Found: Searched: "Champion connector" prompts suggestions filtering permissions tenant licensed user; "champion connectors". Read roadmap, prerequisites, deployment-overview, copilot-search-faq and release-notes; no unchanged-reach guarantee found. | Fix: In rationale: impact, replace 'what Copilot can reach does not change' with 'the roadmap describes prompt discovery, not a change to data access'.
 -->

@@ -76,17 +76,19 @@ changes:
     note: "New briefing: planned welcome message and progress bar for the app on Windows, with the app's renames and its update Group Policies."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 42 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 50 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 40
-  unconfirmed: 2
-  contradicted: 0
+  claims: 50
+  confirmed: 48
+  unconfirmed: 1
+  contradicted: 1
   attempts: 0
   hash: "1eac842a5d3585fb302c133260b81d84"
 ---
@@ -177,9 +179,12 @@ cost: Low. Microsoft publishes no licence, price or meter for the welcome screen
 impact: Low. Users who open the app on Windows see a different screen while it starts; nothing they do in the app is described as changing.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: A loading screen takes no actions on the user's behalf. | Found: Searched: 'Microsoft 365 app Windows welcome loading screen progress bar autonomous actions default rollout'; read the record and app overview and searched 2025 release notes. The record describes the display but does not state that no actions occur. | Fix: Replace the bullet with 'No new actions described: the roadmap describes a welcome message and progress bar while the app loads.'
-- [unsupported, major] Governance guidance: Before rollout / behaviour: Selecting Beta lets the pilot see app builds before Stable. | Found: Searched: 'Microsoft Copilot app Beta channel early preview Stable updates'; read update-policy and unified-app deployment guidance. The reference specifies latest beta versus latest stable but does not establish their relative delivery timing. | Fix: Replace the bullet with 'Decide whether a pilot group of domain-joined devices should follow the Beta channel through Target Channel overrides; Microsoft has not said which channel carries this change.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: A loading screen takes no actions on the user's behalf. | Found: Searched: 'Microsoft 365 Copilot app Windows welcome screen progress bar loading setting default license price meter autonomous actions'; read record and app overview; searched 2025 release notes for the screen. No source establishes that no actions occur while the app loads. | Fix: Replace the bullet with 'No new actions described: the roadmap describes a welcome message and progress bar while the app loads.'
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance guidance: Before rollout / behaviour: A Beta validation group can receive new app versions before devices remaining on Stable. | Found: Move a validation group to the Beta channel so it receives new versions before the rest of your devices, which stay on Stable. | Fix: Add 'Deploy the unified Microsoft Copilot application' at https://learn.microsoft.com/windows/client-management/deploy-unified-copilot-app to sources and cite it on the Beta-channel bullet. | Source: https://learn.microsoft.com/windows/client-management/deploy-unified-copilot-app
+- [supported, minor] Governance controls / behaviour: Turning app updates off also holds back security fixes. | Found: We don't recommend turning off updates. Turning off updates also stops security fixes. | Fix: Cite https://learn.microsoft.com/windows/client-management/deploy-unified-copilot-app on the sentence 'Turning updates off holds back every app update, fixes included'. Add that page to sources once. | Source: https://learn.microsoft.com/windows/client-management/deploy-unified-copilot-app
+- [contradicted, minor] front matter: impact; Risk assessment: Change & support; rationale: impact / consistency: The low impact rating does not fit the standard's definition for a change to existing user-facing app behaviour. | Found: impact: "low"; 'Users who open the app on Windows see a different screen while it starts'. The standard defines low as 'admins only, or a small opt-in group' and high as 'most users, or a change to default behaviour'. | Fix: Set impact to 'high': the described change alters the existing app's user-facing start-up behaviour, rather than affecting only administrators or a small opt-in group.
 -->

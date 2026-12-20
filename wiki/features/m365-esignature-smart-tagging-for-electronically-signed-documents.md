@@ -78,15 +78,17 @@ changes:
     note: "New briefing: planned automatic 'Signed' tagging and two optional signature columns for e-signed files in eSignature-enabled tenants."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -182,9 +184,10 @@ cost: Low. No charge for the tagging is published; eSignature itself already bil
 impact: Medium. People who handle signed agreements in eSignature-enabled tenants see the tags and can add the columns; other users are not described as affected.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The site-scope control is reached through Microsoft 365 admin center > Settings > Org settings > Pay-as-you-go services > Settings > Document & image services > eSignature > Where can eSignature be used? | Found: On the eSignature panel, in the Where can eSignature be used? section, select All sites or Selected sites (up to 100). | Fix: Extend controls[1].ui.path to 'Settings > Org settings > Pay-as-you-go services > Settings > Document & image services > eSignature > Where can eSignature be used? > All sites or Selected sites (up to 100)' as documented at https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup. | Source: https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The provider control is reached through Microsoft 365 admin center > Settings > Org settings > Pay-as-you-go services > Settings > Document & image services > eSignature > Which signature providers can be used? | Found: On the eSignature panel, in the Which signature providers can be used? section, select the providers you want to use. You can choose 1 provider, all providers or a combination of providers. | Fix: Extend controls[2].ui.path to 'Settings > Org settings > Pay-as-you-go services > Settings > Document & image services > eSignature > Which signature providers can be used? > providers', using 'providers' as the selection placeholder, as documented at https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup. | Source: https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup
+- [supported, minor] What's changing / behaviour: eSignature lets users send signature requests from Word documents stored in SharePoint. | Found: The document is stored in a SharePoint site that is enabled for eSignature. ... Open a document from a eSignature enabled site in Word (Desktop). | Fix: Cite https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-create-request-word for the Word background and clarify the existing sentence to say 'eSignature lets users send requests from PDFs in SharePoint and from Word documents stored in SharePoint using Word (Desktop)'. | Source: https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-create-request-word
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed site-scope path reaches Where can eSignature be used? on the eSignature panel through the documented Microsoft 365 admin center navigation. | Found: On the eSignature panel, in the Where can eSignature be used? section, select All sites or Selected sites (up to 100). | Fix: Extend controls[1].ui.path and its rendered table entry to 'Settings > Org settings > Pay-as-you-go services > Settings > Document & image services > eSignature > Where can eSignature be used? > All sites or Selected sites (up to 100)' as documented at https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup. | Source: https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed provider path reaches Which signature providers can be used? on the eSignature panel through the documented Microsoft 365 admin center navigation. | Found: On the eSignature panel, in the Which signature providers can be used? section, select the providers you want to use. You can choose 1 provider, all providers or a combination of providers. | Fix: Extend controls[2].ui.path and its rendered table entry to 'Settings > Org settings > Pay-as-you-go services > Settings > Document & image services > eSignature > Which signature providers can be used? > providers', using 'providers' as the selection placeholder, as documented at https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup. | Source: https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup
 -->

@@ -4,7 +4,7 @@ slug: "microsoft-teams-line-key-configuration-on-teams-phone-devices-from-teams-
 roadmapId: 493320
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Admins can assign line keys (contacts, shared lines, call queues) to personal and common area Teams phones through configuration profiles. Nothing appears on a phone until a profile with line keys is applied."
+summary: "Admins can assign line keys (contacts, shared lines, call queues) to personal and common area Teams phones through configuration profiles. Admin-assigned line keys appear after a profile with line keys is applied."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC High","DoD"]
@@ -37,6 +37,12 @@ sources:
   - title: "teamworkDeviceConfiguration resource type"
     url: "https://learn.microsoft.com/graph/api/resources/teamworkdeviceconfiguration?view=graph-rest-beta"
     kind: "learn"
+  - title: "Line keys on Microsoft Teams certified phones"
+    url: "https://learn.microsoft.com/microsoftteams/phones/line-keys"
+    kind: "learn"
+  - title: "Plan your deployment for Teams Phones"
+    url: "https://learn.microsoft.com/microsoftteams/phones/plan-device-deployment"
+    kind: "learn"
 videos: []
 related: ["microsoft-teams-teams-phone-user-multi-line","microsoft-teams-multi-line-call-history-tabs-in-the-calls-app","microsoft-teams-one-stop-admin-portal-for-teams-devices-with-teams-rooms-pro-management"]
 controls:
@@ -65,7 +71,7 @@ controls:
     note: "Set on the device; on by default per Learn. Learn pages disagree on whether a configuration profile can set it."
 confidence: "high"
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-20"
 roadmapModified: "2026-02-20T23:15:06"
 changes:
   - date: "2026-12-02"
@@ -74,19 +80,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 55 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 75 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-20"
+    note: "Corrected the summary to say admin-assigned line keys appear once a profile is applied, removed an unsupported sign-in statement, and reworded the app version check to the documented Teams admin center path."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-20"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 72
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "45b38a1df52d3e779653a286ac8297f4"
+  claims: 66
+  confirmed: 65
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "b6b74878b3492985b8ce94f145f8d710"
 ---
 
 ## What's changing
@@ -109,7 +119,7 @@ Line keys appear on a phone once an admin applies a profile with line keys. Wher
 - Keys show directory contacts, PSTN numbers, shared lines and call queues chosen by the admin. Learn states shared-line keys apply only to phones signed in with the boss or delegate accounts associated with that line, and call queue keys only to accounts with the required queue permissions, so a key on its own does not open a line to an account outside it.
 
 **Security & identity**
-- No change to sign-in. Configuring profiles is a device management task; Learn lists Teams Service admin and Teams Device admin as the roles that can change device configuration.
+- Configuring profiles is a device management task; Learn lists Teams Service admin and Teams Device admin as the roles that can change device configuration.
 
 **Autonomy & actions**
 - No change: pressing a key starts a call or calling action that the user chooses.
@@ -137,7 +147,7 @@ Line keys appear on a phone once an admin applies a profile with line keys. Wher
 ## Governance guidance
 
 ### Before rollout
-- Check which phones run Teams Phone App 1449/1.0.94.2025443703 or later in Teams admin center > Teams Devices > Phones, and update those that do not.
+- Check Teams admin center > Teams Devices > Phones > phone, then Software type > Teams > Current version, for Teams Phone App 1449/1.0.94.2025443703 or later; plan updates for phones below that version.
 - Identify phones that need shared-line or call queue keys, and confirm the signed-in accounts are the boss or delegate for that line or have the queue permissions.
 - Decide per device type whether admin layouts should replace user-set keys, and tell users of affected personal phones.
 
@@ -178,15 +188,8 @@ cost: Low. Microsoft Learn ties the feature to licences the phones already need 
 impact: Low. Only users of Teams-certified desk phones on supported software notice, and only on phones where an admin applies line keys.
 -->
 
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary / default: Nothing appears on a phone until a profile with line keys is applied. | Found: Only speed dials, delegates, and delegators sync automatically to line keys. Regular contacts and favorites don't sync automatically. | Fix: Replace the summary's second sentence with 'Admin-assigned line keys appear after a profile with line keys is applied.' The feature page supports that narrower statement: https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac. | Source: https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/line-keys-issues-teams-phones
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The feature makes no change to sign-in. | Found: Searched: 'Teams phone line keys sign in authentication pressing key call'. Opened configuring-line-keys-tac, line-keys-issues-teams-phones, line-keys and manage-teams-phones; none states that sign-in is unchanged. | Fix: Remove 'No change to sign-in.' Keep the following documented sentence about device-management roles.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: definition of line keys / behaviour: Line keys are physical or on-screen buttons providing quick access to contacts or calling actions. | Found: This feature allows your users to use a phone line key to set up line keys for quick access using buttons on touch, nontouch, and sidecar devices. | Fix: Add https://learn.microsoft.com/microsoftteams/phones/line-keys to sources to support the definition of line keys. | Source: https://learn.microsoft.com/microsoftteams/phones/line-keys
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The configuration path is Teams admin center > Teams Devices > Phones > Configuration Profile > Add Profile > Line Keys > Configure line keys. | Found: Go to Teams Devices > Phones > Configuration Profile > Add Profile. Scroll to the Line Keys section. Toggle Configure line keys to ON. | Fix: Keep the feature-specific path and add the note 'The Manage Teams phones page instead labels profile creation Teams Devices > Phone > Configuration profiles > Add.' The differing path is at https://learn.microsoft.com/microsoftteams/phones/manage-teams-phones. | Source: https://learn.microsoft.com/microsoftteams/phones/configuring-line-keys-tac
-- [supported, minor] Governance guidance: Before rollout / admin-path: Teams admin center > Teams Devices > Phones is the place to check target phones' Teams app versions. | Found: Go to Teams devices > Phones > then select the phone you want to look at. Then in the table under Software type look for Teams and in the Current version column you can see the version. | Fix: Replace the first Before rollout bullet with 'Check Teams admin center > Teams Devices > Phones > phone, then Software type > Teams > Current version, for Teams Phone App 1449/1.0.94.2025443703 or later; plan updates for phones below that version.' Cite https://learn.microsoft.com/microsoftteams/phones/line-keys. | Source: https://learn.microsoft.com/microsoftteams/phones/line-keys
-- [supported, minor] rationale: cost / licensing: Teams Shared Device License and Teams Phone License are licenses the respective shared and personal phones already need. | Found: If the phone device is used at a user's desk, you can use the same Teams Phone License used on Teams desktop or Teams mobile app ... If you're using the phone device in a shared space ... you'll need a Shared Device license | Fix: Add 'Plan your deployment for Teams Phones' at https://learn.microsoft.com/microsoftteams/phones/plan-device-deployment to sources to support the statement about existing phone licensing. | Source: https://learn.microsoft.com/microsoftteams/phones/plan-device-deployment
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist tells administrators to update phones, but the controls table has no software-update control. | Found: 'Check which phones run ... and update those that do not.' The controls table covers profile line keys, profile assignment and Allow admin override, not software updates. | Fix: Replace the imperative 'update those that do not' with the advisory 'plan updates for phones below that version' in the first Before rollout bullet. Do not add a control row.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist's software-version check has no corresponding control row. | Found: Checklist: Check Teams admin center > Teams Devices > Phones > phone, then Software type > Teams > Current version. Table: only line key configuration, profile assignment and Allow admin override. | Fix: Remove the Before rollout bullet beginning 'Check Teams admin center > Teams Devices > Phones > phone'; the software prerequisite already remains in Scope. Do not add a control row.
 -->

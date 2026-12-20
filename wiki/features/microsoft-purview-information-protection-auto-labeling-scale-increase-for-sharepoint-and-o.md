@@ -50,7 +50,7 @@ sources:
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1461154"
     kind: "message-center"
 videos: []
-related: ["microsoft-purview-auto-labeling-scalability-policy-management-and-reporting-enhancements","sensitivity-labels","auditing"]
+related: ["sensitivity-labels","auditing"]
 controls:
   - governs: "Which SharePoint and OneDrive locations an auto-labeling policy covers"
     scope: "other"
@@ -98,7 +98,7 @@ controls:
     note: "Run in Exchange Online PowerShell; needs the Audit Logs role. The portal banner appears only if auditing is not already on."
 confidence: "high"
 created: "2026-11-20"
-updated: "2026-11-27"
+updated: "2026-12-20"
 roadmapModified: "2026-10-06T22:56:31"
 changes:
   - date: "2026-11-20"
@@ -119,19 +119,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 93 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 89 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-20"
+    note: "Correction: removed the unsupported claim that simulation is the only checkpoint, dropped the 48-hour refresh clause from the Activity explorer step, and removed the label encryption checklist step that had no control row."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-20"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 86
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "057985c514adf181d63908cbd3c062cd"
+  claims: 91
+  confirmed: 91
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "dddf234eae6b7b6326c34e5e67411081"
 ---
 
 ## What's changing
@@ -161,7 +165,7 @@ The roadmap frames the change as closing labeling gaps before Microsoft 365 Copi
 - Turning a policy on after simulation requires the Compliance Administrator or Compliance Data Administrator role, so those roles decide what runs at the new ceiling.
 
 **Autonomy & actions**
-- Once on, a policy labels files without user interaction, and Learn says it cannot label or remove labels until it has run at least one simulation. Simulation is the only documented checkpoint before the service acts.
+- Once on, a policy labels files without user interaction, and Learn says it cannot label or remove labels until it has run at least one simulation.
 - Learn says files that are open, and PDFs when PDF labeling is not enabled for the tenant, are not labeled, so a higher ceiling does not by itself extend coverage to them.
 
 **Change & support**
@@ -185,7 +189,6 @@ Learn lists these related conditions for SharePoint and OneDrive auto-labeling: 
 ### Before rollout
 - Inventory the auto-labeling policies that are On in the Microsoft Purview portal, and confirm each one's SharePoint and OneDrive locations still match your intent.
 - Confirm auditing is turned on for the organisation, because Learn lists it as required for simulation.
-- Check every label used by a SharePoint or OneDrive policy: those that apply encryption need **Assign permissions now** and **User access to content expires** set to **Never**.
 
 ### At rollout
 - Treat any policy already On as running at the higher ceiling, and decide whether any should stay in simulation until its results are reviewed.
@@ -194,7 +197,7 @@ Learn lists these related conditions for SharePoint and OneDrive auto-labeling: 
 
 ### After rollout
 - Review **Labeled items** and **Labeling failures** for each policy through **View details**, and read the failure reasons even when few files fail.
-- Export labeling activity from Activity explorer to follow tenant-wide trends, and note Learn says its labeling progress figures refresh every 48 hours.
+- Export labeling activity from Activity explorer to follow tenant-wide trends.
 - Revisit estimates for clearing labeling backlogs: Learn says 500,000 files a day is a ceiling and not a guaranteed rate.
 
 ## Governance controls
@@ -226,13 +229,4 @@ Roles: Learn says turning a policy from Ready to turn on to On needs Compliance 
 risk: Medium. Active auto-labeling policies can label up to 500,000 files a day without an admin doing anything, so a mis-scoped policy that applies encryption or replaces labels acts on files faster. Simulation and policy scope are the controls.
 cost: Low. Auto-labeling policies are listed as included with E5-tier licences, and the Learn page names no separate charge for the higher ceiling at the time of writing (November 2026). The remaining cost is admin time for simulation and review.
 impact: Low. Only tenants with active auto-labeling policies for SharePoint or OneDrive are affected, and Microsoft's notice MC1461154 says no end-user experience changes are expected. Compliance admins will see faster labeling.
--->
-
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Simulation is the only documented checkpoint before the service acts. | Found: Searched: Purview auto labeling simulation only checkpoint before policy acts prerequisites. Read apply-sensitivity-label-automatically and troubleshoot-auto-labeling-policies search excerpts; no passage states that simulation is the only checkpoint. | Fix: Remove the sentence 'Simulation is the only documented checkpoint before the service acts.' Retain the preceding requirement to run at least one simulation.
-- [contradicted, blocker] Governance guidance: After rollout / behaviour: Activity explorer's labeling progress figures refresh every 48 hours. | Found: For core services (Exchange, SharePoint, OneDrive, and Teams), allow 60 to 90 minutes after an activity for it to appear in activity explorer. | Fix: Replace the After rollout bullet with 'Export labeling activity from Activity explorer to follow tenant-wide trends.' Remove the 48-hour clause, which applies to policy progress information rather than Activity explorer. | Source: https://learn.microsoft.com/purview/data-classification-activity-explorer
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist tells readers to check label encryption settings, but the controls table has no row for those settings. | Found: Checklist: 'Check every label ... Assign permissions now ... User access to content expires ... Never.' Controls rows cover policy locations, policy mode, monitoring and auditing, not label encryption settings. | Fix: Remove the Before rollout bullet beginning 'Check every label used by a SharePoint or OneDrive policy'. Retain the supported encryption prerequisites in Risk assessment; do not add a control row as part of this correction.
 -->

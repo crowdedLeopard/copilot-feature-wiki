@@ -88,16 +88,18 @@ changes:
     note: "Corrected the storage quota statement: current Pages and Notebooks count against the user's OneDrive limit, legacy ones created before November 2025 against the organisation's SharePoint quota. Action changed to review."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 59 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
+  claims: 59
   confirmed: 58
-  unconfirmed: 0
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "aab640e19ed48b50c1bfd8b8279a5102"
@@ -193,9 +195,12 @@ cost: Low. The option sits inside Copilot Notebooks, which needs a Microsoft Cop
 impact: Medium. People who use Copilot Notebooks on Windows and the web see a new Create > Document option; it does not reach users who have no access to Notebooks.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: The draft copies notebook content and references into a new Word file. | Found: Searched: Copilot Notebooks create Word documents separate policy setting Graph PowerShell document generation; read roadmap and release notes. They state the draft is grounded in notebook context, not that references themselves are copied into the file. | Fix: Replace the first sentence with: "Copilot drafts a structured Word document grounded in the notebook's content and references."
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Indirect costs / behaviour: The storage page says current Copilot Pages and Notebooks are stored in OneDrive for Business. | Found: Pages and Notebooks are stored in OneDrive for Business: the same visible file system where Word, Excel, and PowerPoint files live. | Fix: After the storage-location statement add: "The requirements and admin policies pages still describe Pages and Notebooks as stored in a user-owned SharePoint Embedded container, unlike the storage page's distinction between current and legacy items." Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements and https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
-- [supported, minor] Cost and licensing: Indirect costs / cost: The storage page says current Pages and Notebooks count against the user's OneDrive storage limit. | Found: Quota | Counts against user's OneDrive storage limit | Fix: Add: "The requirements and admin policies pages still say storage counts against the organisation's SharePoint quota, without the storage page's current-versus-legacy distinction." Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements and https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
+- [supported, minor] Cost and licensing: Indirect costs / behaviour: The storage page says current Copilot Pages and Notebooks are stored in OneDrive for Business. | Found: Pages and Notebooks are stored in OneDrive for Business: the same visible file system where Word, Excel, and PowerPoint files live. | Fix: Add: "The requirements, admin policies and compliance summary pages still describe Pages and Notebooks as stored in a user-owned SharePoint Embedded container, without the storage page's current-versus-legacy distinction." Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements, https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration and https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
+- [supported, minor] Cost and licensing: Indirect costs / cost: Current Pages and Notebooks count against the user's OneDrive storage limit. | Found: Quota | Counts against user's OneDrive storage limit | Fix: Add: "The requirements, admin policies and compliance summary pages still say Pages and Notebooks storage counts against the organisation's SharePoint quota, without distinguishing current from legacy items." Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements, https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration and https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
+- [supported, minor] Governance guidance: At rollout / applicability: Microsoft's compliance summary advises disabling Pages and Notebooks for groups that Information Barriers must separate. | Found: If your organization requires Information Barriers, consider using admin policies to disable Copilot Pages and Copilot Notebooks. | Fix: Replace the bullet with: "Consider disabling Create and view Copilot Pages and Copilot Notebooks if your organisation requires Information Barriers, as Microsoft's compliance summary advises; use the two-group priority pattern on the admin page for targeted groups." | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary
 -->

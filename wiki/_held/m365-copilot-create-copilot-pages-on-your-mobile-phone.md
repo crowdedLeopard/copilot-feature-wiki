@@ -66,18 +66,20 @@ changes:
     note: "New briefing: Android Pages creation from Copilot Chat, with the Cloud Policy creation setting, OneDrive licence and storage, and the iOS and August 2026 release-note entries."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 51 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 51
-  confirmed: 50
+  confirmed: 49
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "6a75b9f0a3501a03d1638d38184844e2"
 ---
 
@@ -171,9 +173,12 @@ cost: Low. Microsoft's requirements page names a OneDrive licence for Copilot Pa
 impact: Medium. Android phone users of Copilot Chat notice a new way to create Pages; desktop and web users see no change from this item.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].api; Governance controls table and lead / absence: Microsoft has not documented API or automation for the Pages and Notebooks creation control, including its all-users scope. | Found: TCM drift remediation and applyOnce monitors change workload configuration ... available in preview through Microsoft Graph beta. ... TCM supports these settings only in tenant-level policies ... microsoft.copilot.copilotpagesnotebooks | Fix: Set controls[0].api to kind 'graph', call 'POST /beta/admin/configurationManagement/configurationMonitors', docs 'https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta'. Append to its note: 'Preview automation is tenant-level only: use mode applyOnce with baseline resourceType microsoft.copilot.copilotpagesnotebooks, resourceVersion 1 and properties.value "0" to disable or "1" to enable. It fails if this setting is configured in any group-level policy; it does not configure group policies.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. | Source: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: Page sharing follows choices made by the user. | Found: Page Sharing: Grants access to a specific page (not the whole notebook) with options for edit or read-only access. The user can choose to use a company share link or people-specific share link, based on your organizational sharing settings. | Fix: Replace 'Sharing follows the user's own choices' with 'Users choose sharing links and edit or read-only access within the organisation's sharing settings.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-permission in sources. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-permission
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist instruction to review Cloud Policy changes in Purview has a corresponding control row. | Found: Review the Purview audit log for changes to Cloud Policy configurations ... / The sole controls row is 'Whether users can create and view Copilot Pages and Copilot Notebooks'. | Fix: Remove the After rollout bullet beginning 'Review the Purview audit log': it names a monitoring control with no controls-table row. Do not add a row as part of this correction.
+- [supported, minor] title; summary; What's changing; Scope: Users / record: The roadmap plans creation of Copilot Pages from Copilot Chat on an Android phone. | Found: Create Copilot Pages from Copilot Chat on your mobile phone to continue working on the go. Platforms: Android. | Fix: Add https://support.microsoft.com/topic/create-edit-and-share-microsoft-365-copilot-pages-from-your-phone-6426dfd5-081c-4a9f-b35e-830685deeda7 to sources and add: 'Microsoft Support now gives creation steps for Android and iOS, although the roadmap record still says In development.'
+- [supported, minor] Risk assessment: Data exposure / behaviour: Sharing follows choices made by the user. | Found: The user can choose to use a company share link or people-specific share link, based on your organizational sharing settings. | Fix: Replace 'Sharing follows the user's own choices' with 'Users choose sharing links and edit or read-only access within the organisation's sharing settings.' Add https://learn.microsoft.com/microsoft-365/loop/cpcn-permission to sources. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-permission
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The audit monitoring control named in the governance checklist is missing from the controls table. | Found: Review the Purview audit log for changes to Cloud Policy configurations ... / The sole controls row is 'Whether users can create and view Copilot Pages and Copilot Notebooks'. | Fix: Remove the After rollout bullet beginning 'Review the Purview audit log': it names a monitoring control with no controls-table row. Do not add a row as part of this correction.
 -->

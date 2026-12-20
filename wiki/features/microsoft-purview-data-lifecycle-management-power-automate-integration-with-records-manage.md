@@ -92,15 +92,17 @@ changes:
     note: "Roadmap target moved to February CY2027, now in line with MC1385583's late February to mid-May 2027 rollout; added the US Government Power Automate plans that carry premium connectors."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-03"
+  date: "2026-12-20"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0

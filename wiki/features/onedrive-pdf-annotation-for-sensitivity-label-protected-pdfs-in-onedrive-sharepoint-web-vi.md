@@ -76,7 +76,7 @@ controls:
     note: "Existing control. Encryption settings are on the label's Access control page (Assign permissions now). The label encryption settings restrict access to the content; the rights required specifically for annotation are not yet documented."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-28"
+updated: "2026-12-20"
 roadmapModified: "2026-10-15T22:47:30"
 changes:
   - date: "2026-11-20"
@@ -101,19 +101,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 52 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-20"
+    note: "Removed the unsupported statement that the PDF sensitivity-label tenant setting defaults to False, from Risk assessment and the Before rollout checklist."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-20"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 51
-  unconfirmed: 1
+  claims: 49
+  confirmed: 49
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "abaa5a60b65c74cdfc3122e5be4e72a6"
+  attempts: 0
+  hash: "6e1a206db0093b8eb24783440b662331"
 ---
 
 ## What's changing
@@ -144,7 +148,7 @@ Microsoft has not stated what happens on arrival, so the advice here rests on no
 - No change: the roadmap describes users annotating in the browser, and no automated or agent action is described.
 
 **Change & support**
-- Learn documents PDF support for sensitivity labels as a tenant setting whose default is False. Whether annotating protected PDFs depends on that setting is not stated, so check its state (controls table, row 1).
+- Learn documents PDF support for sensitivity labels as a tenant setting. Whether annotating protected PDFs depends on that setting is not stated, so check its state (controls table, row 1).
 
 ## Cost and licensing
 
@@ -163,7 +167,7 @@ Prerequisites are not documented for this feature. Learn documents PDF support f
 ## Governance guidance
 
 ### Before rollout
-- Check whether PDF support for sensitivity labels is on in your tenant, using row 1 of the controls table; Learn documents its default as False.
+- Check whether PDF support for sensitivity labels is on in your tenant, using row 1 of the controls table.
 - Review the encryption permissions on the labels users apply to PDFs, using row 2, so you know who holds Edit Content, Edit and Save rights.
 - List the labelled PDFs that use Double Key Encryption or an on-premises key, or that are signed, because Learn documents them as outside normal label processing.
 
@@ -202,10 +206,8 @@ cost: Low. The only cost the sources show is admin time to test it; a licence or
 impact: Low. Only users who open label-protected PDFs in the OneDrive or SharePoint web viewer, and hold usage rights on them, would notice.
 -->
 
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Risk assessment: Change & support; Governance guidance: Before rollout / default: Learn documents the existing PDF sensitivity-label tenant setting's default as False. | Found: Searched: "EnableSensitivityLabelforPDF" "False"; EnableSensitivityLabelforPDF parameter "default" "false" Set-SPOTenant. Read the reference parameter excerpt and sensitivity-labels-sharepoint-onedrive-files; neither states a False tenant default. | Fix: Replace the Change & support bullet with 'Learn documents PDF support for sensitivity labels as a tenant setting. Whether annotating protected PDFs depends on that setting is not stated, so check its state (controls table, row 1).' Remove '; Learn documents its default as False' from the Before rollout bullet.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: row 2 / admin-path: Solutions > Information Protection > Sensitivity labels is the portal route given for managing label encryption permissions. | Found: Sign in to the Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels ... To edit an existing label, select it, and then select the Edit label icon. | Fix: Extend controls[1].ui.path and its matching table path to 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now'. The continuation is documented at the already-cited https://learn.microsoft.com/purview/encryption-sensitivity-labels. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
+- [supported, minor] controls[1].ui; Governance controls table row 2 / admin-path: Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels reaches the page from which label encryption permissions are configured. | Found: Sign in to the Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels ... To edit an existing label, select it, and then select the Edit label icon. | Fix: The path stops on the correct page. Expand the row's note to: 'Select a label and then Edit label. On the Access control page, select Configure access control settings and Assign permissions now; use Assign permissions to add users or groups and choose their permissions.' The route is documented at https://learn.microsoft.com/purview/create-sensitivity-labels and https://learn.microsoft.com/purview/encryption-sensitivity-labels. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
 -->

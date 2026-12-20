@@ -83,18 +83,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 68
+  claims: 67
+  confirmed: 65
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "48e96a6341fa1a716bdf9b8f8f51f1b1"
 ---
 
@@ -196,8 +198,10 @@ cost: Low. The only cost the sources show is admin time to review two Edge polic
 impact: Medium. Users signed in to Edge with a work account who right-click images would notice it; Microsoft has not stated whether it arrives on by default.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: Licensed Microsoft Copilot capabilities require a qualifying prerequisite licence in addition to a Microsoft Copilot licence. | Found: Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: In licensing.notes and Cost and licensing, replace the qualifying-prerequisite sentence with: 'Licensed Microsoft Copilot capabilities require a Microsoft Copilot licence. Microsoft says it can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Keep the existing requirements-page citation. Its fetched current text and the fetched https://learn.microsoft.com/copilot/plan/copilot-license-options agree; older indexed excerpts still show the prerequisite wording. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, DLP bullet / consistency: The checklist asks readers to take stock of DLP protection, but the controls table has no corresponding row. | Found: Identify which pages your DLP policies protect, so a pilot can test whether an image on such a page can be sent to Copilot. The table contains only EdgeEntraCopilotPageContext and Microsoft365CopilotChatIconEnabled. | Fix: Remove the Before rollout bullet 'Identify which pages your DLP policies protect, so a pilot can test whether an image on such a page can be sent to Copilot.' Retain the sourced DLP exclusion and pilot advice in Risk assessment.
+- [contradicted, minor] Governance guidance: Before rollout, DLP bullet / consistency: The checklist asks readers to take stock of DLP protection, but the controls table has no corresponding DLP control row. | Found: Identify which pages your DLP policies protect, so a pilot can test whether an image on such a page can be sent to Copilot. The controls table contains only EdgeEntraCopilotPageContext and Microsoft365CopilotChatIconEnabled. | Fix: Remove the Before rollout bullet 'Identify which pages your DLP policies protect, so a pilot can test whether an image on such a page can be sent to Copilot.' Retain the sourced DLP exclusion and pilot advice in Risk assessment.
 -->
