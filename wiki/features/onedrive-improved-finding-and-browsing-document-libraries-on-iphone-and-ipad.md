@@ -66,15 +66,17 @@ changes:
     note: "Corrected after the independent check: narrowed the Autonomy & actions bullet and the service desk briefing to what the roadmap describes, and removed an unsupported claim from the impact rationale."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 39
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -163,8 +165,8 @@ cost: None. The OneDrive service description lists mobile features in every OneD
 impact: Medium. People who use OneDrive on iPhone or iPad see an updated Libraries view and library search; the roadmap lists only iOS.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Microsoft Intune admin center > Apps > Protection is the starting location for checking whether an existing policy targets OneDrive. | Found: Select Apps > Protection. This selection opens the Protection details, where you create new policies and edit existing policies. | Fix: Expand the parenthetical route to 'Microsoft Intune admin center > Apps > Protection > policy > Properties > Apps > Edit' so the existing-policy check reaches its app targeting settings, as documented at https://learn.microsoft.com/intune/app-management/protection/create-policy. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
+- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Microsoft Intune admin center > Apps > Protection is the starting location for checking whether an existing policy targets OneDrive. | Found: In the Protection pane, select the policy you want to change. In the Intune App Protection pane, select Properties. Next to the section titled Apps, select Edit. | Fix: Replace the parenthetical route with 'Microsoft Intune admin center > Apps > Protection > policy > Properties > Apps > Edit' so the existing-policy check reaches its app targeting settings, as documented at https://learn.microsoft.com/intune/app-management/protection/create-policy. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
 -->

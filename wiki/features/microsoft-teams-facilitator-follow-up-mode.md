@@ -93,16 +93,18 @@ changes:
     note: "Added MC1574663: follow-up mode reaches Copilot-licensed users from mid December 2026 with no action required, so the default is now on and the action is act-now; behaviour described from the notice."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 89 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-20"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
-  unconfirmed: 0
+  claims: 89
+  confirmed: 88
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "6bf65405e417c14aa189c7caf2971fa1"
@@ -210,8 +212,10 @@ cost: Low. Learn says Facilitator is included with a Microsoft Copilot licence, 
 impact: Medium. Copilot-licensed users in meetings where Facilitator is enabled notice the change, and everyone in those meeting chats sees Facilitator's replies.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Why it matters: first paragraph / behaviour: Today a user has to address Facilitator by name before it answers. | Found: Searched: 'Facilitator requires @mention before answering questions meeting chat'. Read Facilitator setup and MC1574663: Learn says users can interact by mentioning it, not that every answer requires a mention; the notice schedules untagged follow-ups from mid December 2026. | Fix: Replace the sentence with 'The Facilitator setup page describes licensed users interacting with the agent by mentioning it in chat.' Cite https://learn.microsoft.com/microsoftteams/facilitator-teams.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: The checklist gives Teams admin center > Teams apps > Built-in Teams agents > Edit availability. | Found: Sign in to the Teams admin center and go to Teams apps > Built-in Teams agents. To change who can use an agent, select one or more agents and choose Edit availability. | Fix: Replace the checklist path with 'Teams admin center > Teams apps > Built-in Teams agents > agent > Edit availability', matching controls[0].ui and https://learn.microsoft.com/microsoftteams/manage-apps. | Source: https://learn.microsoft.com/microsoftteams/manage-apps
+- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: The checklist locates availability at Teams admin center > Teams apps > Built-in Teams agents > Edit availability. | Found: Sign in to the Teams admin center and go to Teams apps > Built-in Teams agents. To change who can use an agent, select one or more agents and choose Edit availability. | Fix: Replace the checklist path with 'Teams admin center > Teams apps > Built-in Teams agents > agent > Edit availability', matching controls[0].ui and https://learn.microsoft.com/microsoftteams/manage-apps. | Source: https://learn.microsoft.com/microsoftteams/manage-apps
 -->

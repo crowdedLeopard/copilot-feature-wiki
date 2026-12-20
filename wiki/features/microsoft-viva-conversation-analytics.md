@@ -66,15 +66,17 @@ changes:
     note: "Corrected: the Manage analytics row now covers only Answers advanced metrics and the top content creator feature, not AI features; summary reworded; removed gap statements on Learn coverage, the Premium boundary and viewer roles."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-01"
+  status: "verified-with-gaps"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -169,4 +171,10 @@ The **Manage analytics** page is managed by holders of Network admin roles. The 
 risk: Low. The metrics are added to the existing conversation analytics view, and Microsoft's notice MC1574673 identifies no compliance considerations; dwell time does measure reading behaviour, so check how it is shown before staff ask.
 cost: Low. The only cost shown is the time to brief communicators. The Viva Engage analytics page lists conversation analytics among what users without Viva Engage Premium can access.
 impact: Medium. Communicators and content creators who use conversation analytics see the new metrics; employees are measured but Microsoft names no change to what they see.
+-->
+
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing: opening paragraph / behaviour: Conversation analytics is a per-post view of engagement with a Viva Engage conversation. | Found: Go to any conversation in Viva Engage, select More, and choose View analytics. You can also select the Seen by count that appears on all threads. | Fix: Add https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895, titled 'Track engagement in Viva Engage with analytics', to sources for the per-conversation view description. | Source: https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895
 -->

@@ -4,7 +4,7 @@ slug: "microsoft-viva-viva-glint-self-service-for-historical-imports"
 roadmapId: 479755
 topic: "modern-work"
 products: ["Microsoft Viva"]
-summary: "Microsoft plans a simpler, self-service way for Viva Glint administrators to import past survey results, as an alternative to Advanced Configuration. Only admins use it; check who holds the Service Admin role before it lands."
+summary: "Microsoft plans a simpler, self-service way for Viva Glint administrators to import past survey results, as an alternative to Advanced Configuration. The roadmap describes an admin performing the import; check who holds the Service Admin role before it lands."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -63,13 +63,13 @@ controls:
     scope: "user"
     ui:
       surface: "Viva Glint"
-      path: "Configuration > Employees > People > user > Service Admin: Advanced Configuration Access"
+      path: "Configuration > Employees > People > user > Service Admin: Advanced Configuration Access > Advanced Configuration access"
       docs: "https://learn.microsoft.com/viva/glint/setup/understand-advanced-configuration"
     api: null
     note: "Select the pencil symbol and turn on Advanced Configuration access. Viva Glint Admins can update their own access. Governs today's route, not confirmed for the new one."
 confidence: "medium"
 created: "2026-11-30"
-updated: "2026-11-30"
+updated: "2026-12-20"
 roadmapModified: "2026-05-12T23:00:33"
 changes:
   - date: "2026-11-30"
@@ -78,19 +78,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 66 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 83 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-20"
+    note: "Corrected the summary and impact rationale so they no longer say only admins use the import, reworded the opening of Why it matters, completed the Advanced Configuration access path and trimmed an after-rollout step."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-20"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 80
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "99b64f0b9729709838a4425b6b2e6bc6"
+  claims: 77
+  confirmed: 77
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "84b494ebd162d33621e179b8fa956b03"
 ---
 
 ## What's changing
@@ -103,7 +107,7 @@ The item is **In development**, targeted for **December CY2026**, for general av
 
 ## Why it matters
 
-This changes how past survey results are loaded, not who can see Viva Glint data, so for most tenants it is an HR analytics convenience rather than a new exposure. The data is sensitive, though: respondent-level scores, comments and employee attributes from a previous survey vendor, which end up in Viva Glint dashboards and reports. Learn describes today's route as one for highly trained users; a simpler route makes it more likely that more admins attempt an import, so the useful work before it lands is checking who holds the Service Admin role and Advanced Configuration access, and agreeing with HR who runs imports.
+The roadmap describes a simpler way to load past survey results; for most tenants, the main benefit is likely to be HR analytics convenience. The data is sensitive, though: respondent-level scores, comments and employee attributes from a previous survey vendor, which end up in Viva Glint dashboards and reports. Learn describes today's route as one for highly trained users; a simpler route makes it more likely that more admins attempt an import, so the useful work before it lands is checking who holds the Service Admin role and Advanced Configuration access, and agreeing with HR who runs imports.
 
 Microsoft has not stated what happens on arrival. No source says existing behaviour changes: the roadmap describes the new route as an alternative to the existing Advanced Configuration feature.
 
@@ -154,7 +158,7 @@ Microsoft has not stated what happens on arrival. No source says existing behavi
 
 ### After rollout
 - Confirm in Dashboard and Reports that hierarchies, question scores, respondent counts and trends display as expected, as Learn's import page asks.
-- Reload current employee data after the import to overwrite historical user information, and add Tenure Groups and Age Groups back if they were disabled.
+- Reload current employee data after the import to overwrite historical user information.
 - Compare the active user count with your Viva Glint licences after historical employees are added.
 
 ## Governance controls
@@ -166,7 +170,7 @@ Microsoft has not stated what happens on arrival. No source says existing behavi
 <tbody>
 <tr><td data-label="Control"><strong>Whether the self-service historical import is available, for the tenant or for particular admins</strong><br><small>Tenant</small><br><small class="controls__note">The roadmap describes the feature as in development; no switch for it is documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who holds the Viva Glint Service Admin role, which today's historical import requires</strong><br><small>User</small><br><small class="controls__note">Assigned by a Microsoft 365 Global Administrator or Viva Glint Tenant Administrator. Whether the new route needs this role is not yet documented.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Viva Glint › Assign Glint service admin › Add users <a href="https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which Viva Glint admins can open Advanced Configuration, where today's External Import sits</strong><br><small>User</small><br><small class="controls__note">Select the pencil symbol and turn on Advanced Configuration access. Viva Glint Admins can update their own access. Governs today's route, not confirmed for the new one.</small></td><td data-label="Admin UI"><strong>Viva Glint</strong><br>Configuration › Employees › People › user › Service Admin: Advanced Configuration Access <a href="https://learn.microsoft.com/viva/glint/setup/understand-advanced-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which Viva Glint admins can open Advanced Configuration, where today's External Import sits</strong><br><small>User</small><br><small class="controls__note">Select the pencil symbol and turn on Advanced Configuration access. Viva Glint Admins can update their own access. Governs today's route, not confirmed for the new one.</small></td><td data-label="Admin UI"><strong>Viva Glint</strong><br>Configuration › Employees › People › user › Service Admin: Advanced Configuration Access › Advanced Configuration access <a href="https://learn.microsoft.com/viva/glint/setup/understand-advanced-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -185,15 +189,11 @@ Viva Feature Access Management (VFAM, the Microsoft 365 policy model for switchi
 <!-- rationale
 risk: Low. The roadmap describes an import that an administrator performs, so nothing reaches employees or reports until a Viva Glint admin runs one; the data is sensitive, so who holds the Service Admin role matters.
 cost: Low. Viva Glint needs a Viva Suite or Viva Glint subscription and no price or meter specific to this feature is published; the known costs are HR and admin time and licence headroom for imported employees.
-impact: Low. Only Viva Glint administrators use the import; managers and leaders notice only when historical trend data appears in their reports.
+impact: Low. The roadmap describes an admin performing the import; managers and leaders notice only when historical trend data appears in their reports.
 -->
 
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] summary; rationale: impact / role: Only Viva Glint administrators use the new self-service historical import. | Found: Searched: "Viva Glint" "self service" "historical" admin roles permissions. Read roadmap, import-historical-response-data and role-definitions; none states an exclusive role restriction for the new route. | Fix: In the summary, replace 'Only admins use it;' with 'The roadmap describes an admin performing the import;'. In the impact rationale, replace 'Only Viva Glint administrators use the import' with 'The roadmap describes an admin performing the import'.
-- [unsupported, major] Why it matters: first sentence / behaviour: The new route changes how historical results are loaded, not who can see Viva Glint data. | Found: Searched: Viva Glint self service historical imports changes reporting data access permissions visibility. Read roadmap, import-historical-response-data, role-definitions and reporting-setup search excerpt; no assurance that the new route leaves data visibility unchanged. | Fix: Replace the first sentence with: 'The roadmap describes a simpler way to load past survey results; for most tenants, the main benefit is likely to be HR analytics convenience.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; rendered controls table; Governance guidance: Before rollout / admin-path: Advanced Configuration access is under Viva Glint > Configuration > Employees > People > user > Service Admin: Advanced Configuration Access. | Found: On the user's detail page, in Service Admin: Advanced Configuration Access, select the pencil symbol to edit. In the dialog, turn on Advanced Configuration access and select Save. | Fix: Set controls[2].ui.path and its rendered path to 'Configuration > Employees > People > user > Service Admin: Advanced Configuration Access > Advanced Configuration access'. The existing note already explains the pencil symbol. | Source: https://learn.microsoft.com/viva/glint/setup/understand-advanced-configuration
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist tells administrators to restore Tenure Groups and Age Groups, but the controls table has no derived-attributes row. | Found: After rollout: 'add Tenure Groups and Age Groups back if they were disabled.' The controls table covers only new-route availability, Service Admin assignment and Advanced Configuration access. | Fix: Remove 'and add Tenure Groups and Age Groups back if they were disabled' from the After rollout checklist bullet. Keep the description of today's derived-attribute prerequisite in Risk assessment; do not add a control row.
+- [supported, minor] controls[2].ui; controls[2].note; Governance controls table / admin-path: Advanced Configuration access is at Viva Glint > Configuration > Employees > People > user > Service Admin: Advanced Configuration Access > Advanced Configuration access. | Found: Select the Configuration symbol, then in Employees, choose People. ... On the user's detail page, in Service Admin: Advanced Configuration Access, select the pencil symbol to edit. ... In the dialog, turn on Advanced Configuration access and select Save. | Fix: Use 'Configuration > Employees > People > user > Service Admin: Advanced Configuration Access > pencil symbol > Advanced Configuration access' in controls[2].ui.path and its rendered table row. The existing note already describes this edit icon. | Source: https://learn.microsoft.com/viva/glint/setup/understand-advanced-configuration
 -->

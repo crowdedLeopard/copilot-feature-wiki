@@ -91,15 +91,17 @@ changes:
     note: "First briefing for this roadmap item: Learn documents the DataStax connector in preview, with its deployment defaults, licensing context and admin controls."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 83
+  claims: 93
+  confirmed: 92
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -214,10 +216,10 @@ cost: Low. Learn says indexing synced connector data incurs no extra cost for te
 impact: Low. Only tenants that use DataStax Astra DB and whose AI administrator creates a connection see a change, and it can be staged to a limited audience.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Why it matters; Governance controls; Open questions; rationale: risk / behaviour: Updating access permissions after connection creation is not currently supported. | Found: Updating access permissions after you create the connection isn't currently supported. | Fix: After the existing restriction, add: 'The DataStax troubleshooting page instead says to change the access permissions in the connector configuration; this conflicts with the manage-access page's delete-and-recreate guidance.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/datastax-troubleshooting. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions
-- [supported, minor] controls[2].governs; Governance controls table / behaviour: Deleting a connection removes its indexed items. | Found: To remove all items that were indexed via a connection, you can delete a connection. | Fix: Add https://learn.microsoft.com/graph/connecting-external-content-manage-connections to sources for the statement that deleting a connection removes its indexed items. | Source: https://learn.microsoft.com/graph/connecting-external-content-manage-connections#connection-settings
-- [contradicted, minor] Governance guidance; Governance controls table / consistency: Every control the governance checklist asks administrators to configure or check is represented in the controls table. | Found: Checklist: 'Read Only User' token scope, 'prepare a mapping rule', and 'Subscribe an admin mailbox to service health email'. Table: access permissions, staged rollout and deletion only. | Fix: The token-role scoping, identity-mapping and service-health email subscription checklist steps have no controls-table rows. Move those steps to contextual prose outside the governance checklist; retain the existing three control rows.
+- [supported, minor] controls[0].note; Why it matters; Governance controls; Open questions; rationale: risk / behaviour: Updating access permissions after creation is not currently supported, so the documented remedy is deletion and recreation. | Found: Updating access permissions after you create the connection isn't currently supported. ... Recreate the connection using the Custom setup flow and explicitly configure access permissions. | Fix: After the restriction, add: 'The DataStax troubleshooting page instead says to change the access permissions setting in the connector configuration; this conflicts with the manage-access page's delete-and-recreate guidance.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/datastax-troubleshooting. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions
+- [supported, minor] controls[2].governs; Governance controls table / behaviour: Deleting the connection removes its indexed items. | Found: To remove all items that were indexed via a connection, you can delete a connection. | Fix: Add https://learn.microsoft.com/graph/connecting-external-content-manage-connections to sources for the existing statement that deleting the connection removes its indexed data. | Source: https://learn.microsoft.com/graph/connecting-external-content-manage-connections
+- [contradicted, minor] Governance guidance; Governance controls table / consistency: Every control the governance checklist asks administrators to configure or check is represented in the controls table. | Found: Checklist: 'Read Only User' token role, 'prepare a mapping rule', 'Preview results', 'Check the connection's Permissions', and service health email subscription. Table: access permissions at creation, staged rollout and deletion only. | Fix: The token-role scoping, identity-mapping, Preview results, existing Permissions review and service-health email subscription checklist steps have no corresponding control rows. Move those steps to contextual prose outside the governance checklist; retain the existing three rows.
 -->

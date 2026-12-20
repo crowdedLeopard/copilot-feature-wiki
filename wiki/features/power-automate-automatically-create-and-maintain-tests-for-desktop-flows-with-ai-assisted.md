@@ -77,15 +77,17 @@ changes:
     note: "New briefing on AI assisted testing for desktop flows, preview targeted for January CY2027."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 44 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 43
+  claims: 47
+  confirmed: 46
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -178,12 +180,12 @@ cost: Low. The existing test case feature lists a Power Automate Premium licence
 impact: Medium. Makers who build desktop flows in Power Automate for desktop notice it; end users of the automations and other admins see no change.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: trade-off / behaviour: An AI service reads each flow's logic as makers edit it. | Found: Searched: '"Power Automate" "AI assisted testing" data model prompts service'; read roadmap, test-desktop-flows and geographical-availability-copilot. The record says AI monitors the flow, not which service reads what flow content. | Fix: Replace 'The trade-off is that an AI service reads each flow's logic as makers edit it' with 'The roadmap says AI monitors flows as makers create or change them'. Keep the discussion of potentially incorrect generated assertions as analysis.
+- [unsupported, major] Why it matters: trade-off; Risk assessment: Data exposure / behaviour: An AI service reads each flow's logic as makers edit it to write tests. | Found: Searched: '"Power Automate" "AI assisted testing" flow logic model service data review approval'; read roadmap record, test-desktop-flows and geographical-availability-copilot. The roadmap says AI monitors the flow, not that a service reads each flow's logic. | Fix: Replace 'The trade-off is that an AI service reads each flow's logic as makers edit it' with 'The roadmap says AI monitors flows as makers create or change them'. Replace 'The feature reads flow logic to write tests' in Data exposure with 'The roadmap says AI monitors flows to create or update tests'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity / behaviour: A locally run test operates with the Windows user's access. | Found: Power Automate for desktop runs with the same user rights as the user who starts it. | Fix: Cite https://learn.microsoft.com/power-automate/desktop-flows/how-to/enable-ui-access for the statement about the running user's rights; the currently cited testing reference states only that the Windows session is shared. | Source: https://learn.microsoft.com/power-automate/desktop-flows/how-to/enable-ui-access
-- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The repair documentation gives Power Platform admin center > Copilot > Settings > Power Automate > Copilot in Power Automate > On. | Found: In Power Platform admin center, go to Copilot > Settings. Under the Power Automate section, select Copilot in Power Automate, and then enable the On check box in the displayed pane. | Fix: The cited repair page supports the printed route, but the Copilot hub documents an additional Edit setting step. Give the full route as 'Copilot > Settings > Power Automate > Copilot in Power Automate > environment > Edit setting > On', and also cite https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub#settings. | Source: https://learn.microsoft.com/power-automate/desktop-flows/ai-assisted-ui-automation-repair#how-to-turn-on-and-use-the-feature
-- [supported, minor] controls[0].scope and governs; Governance guidance: Before rollout / applicability: Copilot hub settings can be configured at environment scope. | Found: You can configure settings at the environment level, with most settings also configurable through environment groups and rules. | Fix: Cite https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub#settings for environment scope. Add: 'Microsoft's Copilot overview separately says environment-level disablement is unavailable and directs US tenants to Support; confirm the effective scope before relying on environment-level enforcement.' Cite https://learn.microsoft.com/power-automate/copilot-overview#enable-or-disable-copilot-in-power-automate for that differing guidance. | Source: https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub#settings
+- [supported, minor] Risk assessment: Security & identity / behaviour: A locally run test has the Windows user rights of the user who starts Power Automate for desktop. | Found: Power Automate for desktop runs with the same user rights as the user who starts it. | Fix: Cite https://learn.microsoft.com/power-automate/desktop-flows/how-to/enable-ui-access for the statement about the running user's rights; the testing reference supports only the shared Windows session. | Source: https://learn.microsoft.com/power-automate/desktop-flows/how-to/enable-ui-access
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The repair documentation gives Power Platform admin center > Copilot > Settings > Power Automate > Copilot in Power Automate > On. | Found: In Power Platform admin center, go to Copilot > Settings. Under the Power Automate section, select Copilot in Power Automate, and then enable the On check box in the displayed pane. | Fix: Use 'Copilot > Settings > Power Automate > Copilot in Power Automate > environment > Edit setting > On' in controls[0].ui and the table. Also cite https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub#settings, which says to select the environment and Edit setting before configuring the control. | Source: https://learn.microsoft.com/power-automate/desktop-flows/ai-assisted-ui-automation-repair#how-to-turn-on-and-use-the-feature
+- [supported, minor] controls[0].scope and governs; Governance controls table; Governance guidance: Before rollout / applicability: Copilot hub settings can be configured at environment scope. | Found: You can configure settings at the environment level, with most settings also configurable through environment groups and rules. | Fix: Cite https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub#settings for environment scope. Retain the existing distinction between this general control and the unconfirmed AI-testing-specific applicability. | Source: https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub#settings
 -->

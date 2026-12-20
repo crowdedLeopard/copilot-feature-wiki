@@ -85,15 +85,17 @@ changes:
     note: "Roadmap status moved from In development to Launched; Learn still documents no source-based condition, so the controls and licensing were re-checked and are unchanged."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 46
+  claims: 51
+  confirmed: 50
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -185,9 +187,9 @@ cost: Low. Microsoft's Purview service description lists Endpoint DLP as include
 impact: Low. Security and compliance administrators are the ones who would notice; no source says users on onboarded devices see a change unless a policy is built to use it.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The printed Microsoft Purview portal path reaches the Devices location scope. | Found: Accept the default Full directory under Admin units. Scope the location to only the Devices location. Select Edit on the Devices location. Accept the default All users, groups, and adaptive scopes | Fix: Complete controls[1].ui.path as 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom policy > Admin units > Full directory > Devices > Edit > All users, groups, and adaptive scopes > Specific devices and device groups'. The current route reaches the correct scope page but stops before its device-group selector. | Source: https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist instructs readers to use simulation mode, but the controls table has no policy-state row. | Found: Test any new rule in simulation mode on a pilot device group before widening scope. / Table rows cover only the source-context condition gap and which users and devices an Endpoint DLP policy covers. | Fix: Remove the At rollout bullet 'Test any new rule in simulation mode on a pilot device group before widening scope.' Simulation mode is a separate policy-state control with no row in the table; the correction should not add a row.
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The printed Microsoft Purview portal route reaches the Devices location's policy-scope page. | Found: Select Edit on the Devices location. Accept the default All users, groups, and adaptive scopes. Select Specific devices and device groups and add the Finance Windows Device that you created. | Fix: Set controls[1].ui.path and the rendered route to 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom policy > Admin units > Full directory > Devices > Edit > All users, groups, and adaptive scopes > Specific devices and device groups'. The cited page at https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping documents this final selector; the current path stops early on the correct scope page. | Source: https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping
+- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist tells readers to configure simulation mode, but the controls table has no corresponding policy-state row. | Found: Test any new rule in simulation mode on a pilot device group before widening scope. / The table covers only the source-context condition gap and which users and devices an Endpoint DLP policy covers. | Fix: Remove the At rollout bullet 'Test any new rule in simulation mode on a pilot device group before widening scope.' It names a separate policy-state control with no controls-table row; do not add a row as part of this correction.
 -->

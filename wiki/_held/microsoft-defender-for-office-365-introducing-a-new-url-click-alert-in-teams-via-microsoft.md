@@ -17,7 +17,7 @@ impact: "low"
 defaultState: "on"
 action: "prepare"
 licensing:
-  model: "included"
+  model: "mixed"
   notes: "Microsoft Learn lists the URL click alert policies as requiring E5/G5 or a Defender for Office 365 Plan 2 add-on subscription. Safe Links for Teams, which the alerts rely on, is a Defender for Office 365 Plan 1 feature."
 audiences: ["security","m365-admin"]
 tags: ["defender-for-office-365","teams","defender-xdr","threat-detection","safe-links","alert-policies"]
@@ -81,7 +81,7 @@ controls:
     note: "The setting under Track user clicks is Let users click through to the original URL. Decides whether users can continue past the warning page, which the clicked-through alert reports."
 confidence: "medium"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-20"
 roadmapModified: "2026-06-12T22:00:47"
 changes:
   - date: "2026-12-01"
@@ -98,19 +98,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 55 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-20"
+    note: "Corrected: licensing model set to mixed (E5/G5 or Defender for Office 365 Plan 2 add-on); removed the analyst-role checklist step that had no control row."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 4
 verification:
   status: "held"
   date: "2026-12-20"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 53
+  claims: 51
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "2d9843f2eadd591448f3f8cdcfa59267"
+  contradicted: 1
+  attempts: 2
+  hash: "23e20f856326fc7f70c765014811afbf"
 ---
 
 ## What's changing
@@ -166,7 +170,6 @@ The alerts are only as complete as Safe Links coverage. Safe Links checks Teams 
 
 ### At rollout
 - Open the two URL click alert policies under **Alert policy** and set notification recipients and a daily notification limit for the security team.
-- Confirm that analysts hold a role that can view Threat management alerts, such as Security Reader or Security Administrator.
 - Write a manual triage step for Teams URL click alerts, since AIR does not run on them.
 
 ### After rollout
@@ -206,9 +209,7 @@ impact: Low. Only the security team notices: new High-severity alerts appear on 
 <!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.model / consistency: The licensing model is included, despite the documented alternative add-on entitlement. | Found: Page: model: "included". Microsoft: E5/G5 or Defender for Office 365 Plan 2 add-on subscription. | Fix: Set licensing.model to "mixed" to represent inclusion through E5/G5 and entitlement through a Defender for Office 365 Plan 2 add-on. Retain the existing licensing notes, which correctly name both routes, and the conditional cost rationale for tenants already holding the licence. | Source: https://learn.microsoft.com/defender-xdr/alert-policies
+- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The low cost rating describes only indirect costs by assuming tenants already hold the required licence. | Found: cost: "low"; "for tenants that hold it, the cost is security operations time". SCHEMA: "low: indirect cost only"; "medium: add-on licences for a subset of users". Learn: "E5/G5 or Defender for Office 365 Plan 2 add-on subscription." | Fix: Set cost to 'medium'. Replace the cost rationale with 'Medium. Tenants without E5/G5 may need a Defender for Office 365 Plan 2 add-on subscription for covered users; tenants already licensed incur security operations time to triage alerts.' This reflects the documented entitlement routes at https://learn.microsoft.com/defender-xdr/alert-policies without assuming licences are already held.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Defender portal Safe Links editing path reaches the Teams protection section. | Found: select Edit protection settings at the bottom of the Protection settings section. In the URL & click protection settings flyout that opens, select the check box in the Teams section | Fix: Set controls[0].ui.path to 'Email & collaboration > Policies & rules > Threat policies > Policies > Safe Links > policy > Protection settings > Edit protection settings > URL & click protection settings > Teams > On: Safe Links checks a list of known, malicious links when users click links in Microsoft Teams. URLs are not rewritten'. Apply the same completion to the rendered table. The already-cited https://learn.microsoft.com/defender-office-365/safe-links-policies-configure confirms the initial navigation; the quick-configuration page confirms the editing route and option. | Source: https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed Safe Links editing route reaches Click protection settings > Track user clicks, under which the click-through option is available. | Found: Track user clicks: Leave this option selected to enable the tracking user clicks on URLs. If you select this option, the following options are available: ... Let users click through to the original URL | Fix: Set controls[2].ui.path to 'Email & collaboration > Policies & rules > Threat policies > Policies > Safe Links > policy > Protection settings > Edit protection settings > URL & click protection settings > Click protection settings > Track user clicks > Let users click through to the original URL'. Apply the same completion to the rendered table. The already-cited https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure confirms the Protection settings > Edit protection settings > URL & click protection settings route. | Source: https://learn.microsoft.com/defender-office-365/safe-links-policies-configure
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist asks administrators to check analyst role assignments, but the controls table has no corresponding permissions control. | Found: Confirm that analysts hold a role that can view Threat management alerts, such as Security Reader or Security Administrator. The three control rows cover Teams Safe Links, built-in alert policies and click-through, not role assignment. | Fix: Remove the At rollout bullet 'Confirm that analysts hold a role that can view Threat management alerts, such as Security Reader or Security Administrator.' Retain the supported role information in Risk assessment and Scope; do not add a control row.
+- [supported, minor] controls[2].ui / admin-path: The click-through option is under the stated Safe Links policy editing route ending at Click protection settings > Track user clicks. | Found: Click protection settings section: ... Track user clicks: ... If you select this option, the following options are available: ... Let users click through to the original URL | Fix: Append ' > Let users click through to the original URL' to controls[2].ui.path and the corresponding rendered table path. The existing route reaches its parent setting; the final option is documented at https://learn.microsoft.com/defender-office-365/safe-links-policies-configure. | Source: https://learn.microsoft.com/defender-office-365/safe-links-policies-configure
 -->

@@ -134,15 +134,17 @@ changes:
     note: "Corrected: the Planner service description lists task hierarchy as view only, not 'not included', with Microsoft 365 suites; updated the licensing notes, Cost and licensing and the first open question."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-01"
+  date: "2026-12-20"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0

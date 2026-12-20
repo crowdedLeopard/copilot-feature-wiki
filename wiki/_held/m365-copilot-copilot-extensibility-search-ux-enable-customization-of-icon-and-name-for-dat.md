@@ -84,18 +84,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 52 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
+  claims: 61
+  confirmed: 59
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "8163c2e60c22d6df69bea4c2fb33a37a"
 ---
 
@@ -190,10 +192,11 @@ cost: Low. No licence or charge specific to this feature is published; the known
 impact: Low. Users of Copilot Search and chat notice only when a data source's name or icon is changed; connector owners and AI administrators do the work.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Several API-built custom connectors share the same default name and icon today. | Found: Searched: 'Copilot connectors API built connections identical same default name icon'; read connectors FAQ. It says 'a default connection name and icon', but does not state that separate connectors have identical names. | Fix: Replace 'Several API-built custom connectors share a default name and icon today, which makes them hard to tell apart.' with 'The connectors FAQ says API-built custom connectors display a default connection name and icon in the data source filter.'
+- [unsupported, major] Why it matters: Several API-built custom connectors / behaviour: Several API-built custom connectors share an identical default name and icon today. | Found: Searched: 'Copilot connectors API default connection name icon identical same multiple connectors'. Read connectors FAQ: it says 'a default connection name and icon', not that different connections have identical names and icons. | Fix: Replace 'Several API-built custom connectors share a default name and icon today, which makes them hard to tell apart.' with 'The connectors FAQ says API-built custom connectors display a default connection name and icon in the data source filter.'
+- [contradicted, blocker] controls[1].ui; Governance controls: row 2 Admin UI / absence: Microsoft has not documented an admin UI for editing an API-built custom connection's name and description. | Found: For each connector type, the Microsoft 365 admin center supports the following operations. | Operation | Connectors by Microsoft | Connectors by partners | | Edit a published connection | ... | ✔️ Name ✔️ Description | | Fix: Replace controls[1].ui null with surface 'Microsoft 365 admin center', path 'Copilot > Connectors > Your Connections > connection', and docs 'https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector'. Add to its note: 'This path opens the connection pane; Microsoft documents editing names and descriptions for published partner connections.' Replace the matching rendered Admin UI cell accordingly; do not invent an editing-button label. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing / licensing: The prerequisites table says any Microsoft 365 plan covers synced connectors in Microsoft Search. | Found: Microsoft 365 (any plan) | ✅ | ❌ | ❌ | Fix: After the prerequisites paragraph add: 'The Copilot Search FAQ separately says connectors are licensed separately and may require Microsoft 365 E5, Microsoft Viva or additional capacity units.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-faq; its licensing answer differs from the prerequisites table. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites
+- [supported, minor] Cost and licensing: any Microsoft 365 plan / licensing: The prerequisites table says any Microsoft 365 plan supports synced connectors in Microsoft Search. | Found: | Microsoft 365 (any plan) | ✅ | ❌ | ❌ | | Fix: After the prerequisites paragraph add: 'The Copilot Search FAQ separately says connectors are licensed separately and may require Microsoft 365 E5, Microsoft Viva or additional capacity units.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-faq, whose licensing answer differs from the prerequisites table. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites
 -->

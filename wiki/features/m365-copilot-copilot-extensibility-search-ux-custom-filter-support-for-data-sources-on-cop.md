@@ -86,15 +86,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 44
+  claims: 51
+  confirmed: 50
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -186,8 +188,8 @@ cost: None. Microsoft states there is no additional cost for Copilot Search, whi
 impact: High. Users with an eligible Microsoft Copilot licence see new filters automatically in the right rail of Copilot Search; unlicensed users keep Microsoft Search.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every control the governance checklist asks administrators to take stock of has a corresponding controls-table row. | Found: List the Copilot connectors deployed in the tenant, because third-party sources such as Jira or Confluence bring their own filters. Controls rows cover only data-source filter customization and eligible-user license assignment. | Fix: Remove the Before rollout bullet 'List the Copilot connectors deployed in the tenant, because third-party sources such as Jira or Confluence bring their own filters.' It asks administrators to inventory a control with no controls-table row.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every control the governance checklist asks administrators to take stock of appears in the controls table. | Found: List the Copilot connectors deployed in the tenant, because third-party sources such as Jira or Confluence bring their own filters. The table contains only data-source filter customization and eligible-user license assignment. | Fix: Remove the Before rollout bullet 'List the Copilot connectors deployed in the tenant, because third-party sources such as Jira or Confluence bring their own filters.' It asks administrators to inventory a control with no corresponding controls-table row.
 -->

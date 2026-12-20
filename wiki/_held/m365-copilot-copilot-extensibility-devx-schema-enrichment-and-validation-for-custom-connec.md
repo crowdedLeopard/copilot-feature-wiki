@@ -105,18 +105,20 @@ changes:
     note: "New briefing: property descriptions, the contentCategory connection property and extra semantic labels are documented in Microsoft Graph; the planned schema validation is not yet described."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 75 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 64
-  unconfirmed: 0
+  claims: 75
+  confirmed: 72
+  unconfirmed: 2
   contradicted: 1
-  attempts: 0
+  attempts: 1
   hash: "3225c5de34c03fbd8132c75bcc15fb43"
 ---
 
@@ -213,9 +215,12 @@ cost: Low. The cost is developer and admin time. Microsoft's connector licensing
 impact: Low. Developers who build custom connectors with Microsoft Graph and the AI administrators who publish them notice; users see only whatever difference in answer quality follows.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] Why it matters: If nobody acts / default: If nobody acts, existing connections keep their current schema. | Found: Searched: custom Copilot connectors "property descriptions" admin enable disable; schema enrichment switch connectors. Read property, externalConnection, manage-schema and release notes. Optional metadata is documented, but no passage guarantees unchanged existing schemas on arrival. | Fix: Replace 'If nobody acts, existing connections keep their current schema.' with 'The sources do not state whether arrival changes existing schemas; no source reviewed says existing schemas change automatically.' Retain the separately documented optional-property statements.
+- [unsupported, blocker] Risk assessment: Change & support; Governance guidance: After rollout / applicability: Copilot Visibility can be used to hide an in-house custom connection whose enriched labels make results worse. | Found: Searched: "Copilot Visibility" "custom" "synced"; Microsoft Graph externalConnection Copilot visibility settings API. Read manage-connector, SDK overview and release notes. The toggle is documented for partners; generic custom visibility enhancements do not establish this admin toggle. | Fix: Replace the final sentence of Change & support with 'Microsoft documents the Copilot Visibility toggle for partner connectors; its availability for in-house custom connections is not established by that guidance.' Replace the first After rollout bullet with 'Compare Copilot answers from each enriched connection with earlier results and ask its developer to correct labels that make results worse.' Keep row 3 explicitly scoped to partner connectors.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Who; controls[2].note; Governance controls / role: The cited connector-management page requires the AI administrator role to access and manage connectors. | Found: To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization. | Fix: Retain the cited AI administrator requirement, but add: 'The Graph connection-management guide instead says a search admin can view and manage all tenant connections.' Cite https://learn.microsoft.com/graph/connecting-external-content-manage-connections, which states that alternative role. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every control the governance checklist asks administrators to inspect is represented in the controls table. | Found: Checklist: 'Open each published custom connection's schema recommendations'. The controls table has property metadata, content category, Copilot Visibility and a tenant-wide switch, but no schema-recommendations row. | Fix: Remove the final After rollout bullet beginning 'Open each published custom connection's schema recommendations'. It names a checklist control without a corresponding table row; do not add a row as part of this correction.
+- [supported, minor] Scope: Who; controls[2].note; Governance controls / role: The cited connector-management page requires the AI administrator role. | Found: To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization. | Fix: Retain the AI administrator requirement, but add 'The Graph connection-management guide instead says a search admin can view and manage all tenant connections.' Cite https://learn.microsoft.com/graph/connecting-external-content-manage-connections, which states 'A search admin can view and manage all the connections in the tenant'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every control the governance checklist asks readers to inspect appears in the controls table. | Found: Checklist: 'Open each published custom connection's schema recommendations'. Table: property descriptions and labels; content category; Copilot Visibility; tenant-wide schema enrichment switch. No schema-recommendations row is present. | Fix: Remove the final After rollout bullet beginning 'Open each published custom connection's schema recommendations'. Do not add a control row as part of this correction.
 -->

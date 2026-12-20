@@ -93,16 +93,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-01"
+  status: "verified-with-gaps"
+  date: "2026-12-20"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
+  claims: 64
   confirmed: 63
-  unconfirmed: 0
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "439d55a0ca3526cf4c6ea0dc46cb780a"
@@ -201,4 +203,13 @@ The Teams admin center page covers the Planner app in Teams, and says settings c
 risk: Low. Microsoft's notice says the view is built entirely from existing Planner task data and creates no new data, so it stays inside existing data boundaries.
 cost: Medium. Microsoft's service description lists Capacity view as available with Planner and Project Plan 3 and not with Planner Plan 1, Microsoft 365 or Microsoft 365 Copilot, so seeing it can mean buying Plan 3 for a subset of users.
 impact: Medium. Microsoft's notice says it appears by default for users with a Planner Plan 3 licence, so team leads and plan owners notice it; users without that licence do not see it.
+-->
+
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] What's changing: documentation gap / absence: Microsoft Learn had no page about Capacity view itself at the time of writing in November 2026. | Found: Searched: Planner Capacity view documentation permissions rows edit tasks sign in; opened Planner feature details (updated December 11, 2026) and Use Capacity View. Current guidance exists; these pages do not establish whether it existed in November. | Fix: Replace the documentation-gap paragraph with: "The Planner service description lists Capacity view as currently available only in unified plans. Microsoft now also describes the feature in Microsoft Planner feature details and Use Capacity View in Microsoft Planner." Cite https://learn.microsoft.com/planner/microsoft-planner-feature-details and https://support.microsoft.com/planner/use-capacity-view-microsoft-planner.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Why it matters; Risk assessment: Change & support / record: The notice says tasks missing assignees or start and finish dates are not represented reliably in the timeline. | Found: Tasks missing either will not be represented reliably in the timeline. | Fix: Keep the attribution to the notice, then add: "Microsoft's newer Capacity View help says tasks without start or finish dates appear in an unscheduled work pane until they are scheduled." Cite https://support.microsoft.com/planner/use-capacity-view-microsoft-planner.
+- [supported, minor] Risk assessment: Autonomy & actions / absence: The notice does not specify whether users can edit tasks from Capacity view. | Found: Searched: "Capacity view" "edit" "Planner". Read MC1474110 and Use Capacity View. The notice does not specify editing, but the help page documents scheduling unscheduled tasks and moving work between weeks inside the view. | Fix: Replace the bullet with: "The notice describes a timeline built from existing Planner task data. Microsoft's Capacity View help now documents scheduling unscheduled tasks and moving tasks between weeks without leaving the view." Cite https://support.microsoft.com/planner/use-capacity-view-microsoft-planner.
 -->

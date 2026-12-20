@@ -91,15 +91,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 81
+  confirmed: 81
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -199,10 +201,10 @@ cost: Low. Cloud update needs one of the subscription plans Microsoft lists (Mic
 impact: Low. Office Apps Administrators see the new Device selection criteria page; users notice when an assignment moves their device to another update channel.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table; Governance guidance / admin-path: Profile assignment is reached in Microsoft 365 Apps admin center through Cloud Update > profile > Settings > Device selection criteria. | Found: On the profile page, select the Settings tab. 4. Select Device selection criteria. 5. Select + Add groups to add Microsoft Entra groups or select + Add channels to add built-in channel groups. | Fix: Extend controls[0].ui.path and its table rendering to 'Cloud Update > profile > Settings > Device selection criteria > + Add groups'; retain the note explaining that '+ Add channels' is the alternative for built-in channel groups. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-profiles-channels
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance / admin-path: Profile assignment is reached in Microsoft 365 Apps admin center through Cloud Update > profile > Settings > Device selection criteria. | Found: On the profile page, select the Settings tab. 4. Select Device selection criteria. 5. Select + Add groups to add Microsoft Entra groups or select + Add channels to add built-in channel groups. | Fix: Extend controls[0].ui.path and its table rendering to 'Cloud Update > profile > Settings > Device selection criteria > + Add groups'; retain the note explaining '+ Add channels' for built-in channel groups. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-profiles-channels
 - [supported, minor] controls[1].ui; Governance controls table; Governance guidance / admin-path: Exclusions are reached in Microsoft 365 Apps admin center through Cloud Update > Settings > Exclude groups > Exclude specific groups of devices and/or users. | Found: In the left navigation, expand Cloud Update, and then select Settings. 3. On the Settings page, select Exclude groups. 4. Select Exclude specific groups of devices and/or users. 5. Select + Add group to list. | Fix: Extend controls[1].ui.path and its table rendering to 'Cloud Update > Settings > Exclude groups > Exclude specific groups of devices and/or users > + Add group to list'. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-exclusions
-- [supported, minor] Open questions: audit / absence: The profile assignment and enhancements pages do not specify whether Device selection criteria changes appear in a searchable audit log. | Found: Searched: cloud update device selection criteria audit log profile configuration audit schema. Read both cited pages, cloud-update-purview, and the Management Activity API profile schema; searchable profile audit records exist, but the schema does not name assignment criteria. | Fix: Replace the audit question with 'Which details of Device selection criteria changes appear in cloud update profile audit records? Microsoft documents searchable profile configuration audit records, but the published profile schema does not name assignment criteria.' Cite https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview and https://learn.microsoft.com/office/office-365-management-api/office-365-management-activity-api-schema#cloud-update-profile-configuration-schema.
+- [supported, minor] Open questions / Audit / absence: Neither the profile assignment page nor the enhancements page specifies whether Device selection criteria changes appear in a searchable audit log. | Found: Searched: cloud update Device selection criteria profile configuration audit log schema. Read profile assignment, enhancements, cloud-update-purview and the Management Activity API profile schema; searchable profile records exist but assignment criteria are not named. | Fix: Replace the audit question with 'Which details of Device selection criteria changes appear in cloud update profile audit records? Microsoft documents searchable profile configuration audit records, but the published profile schema does not name assignment criteria.' Cite https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview and https://learn.microsoft.com/office/office-365-management-api/office-365-management-activity-api-schema#cloud-update-profile-configuration-schema.
 -->
