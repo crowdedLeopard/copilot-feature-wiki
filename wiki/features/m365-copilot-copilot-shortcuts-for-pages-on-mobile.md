@@ -94,15 +94,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-20"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 57
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -196,8 +198,9 @@ cost: Low. Copilot Pages need a OneDrive licence; if a OneDrive site exists and 
 impact: Low. Only Android users who open Copilot Pages on mobile will see the suggested prompts, and the roadmap describes them as something users choose to use.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support; Governance guidance; Governance controls / behaviour: Users with permission can still view and edit existing Pages when creation is disabled. | Found: Users can still view and edit existing items if they have permission. | Fix: After the existing-Pages explanation in Governance controls, add: 'The Graph resource reference adds a qualification: when disabled, Copilot Chat does not provide live access to view or edit shared Loop files.' Cite the already-listed https://learn.microsoft.com/graph/utcm-copilot-resources, which states 'When disabled, Copilot Chat doesn't provide live access to view or edit shared Loop files'. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
+- [supported, minor] Risk assessment: Change & support; Governance guidance; Governance controls / behaviour: Users with permission can still view existing Pages when creation is disabled. | Found: Users can still view and edit existing items if they have permission. | Fix: After the existing-Pages explanation in Governance controls, add: 'The Graph resource reference adds a qualification: when disabled, Copilot Chat does not provide live access to view or edit shared Loop files.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources. Its value description states: 'When disabled, Copilot Chat doesn't provide live access to view or edit shared Loop files'. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
+- [supported, minor] Risk assessment: Change & support; Governance guidance; Governance controls / behaviour: Users with permission can still edit existing Pages when creation is disabled. | Found: Users can still view and edit existing items if they have permission. | Fix: Qualify the existing-Pages explanation with the same single sentence covering viewing and editing: 'The Graph resource reference adds a qualification: when disabled, Copilot Chat does not provide live access to view or edit shared Loop files.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources; do not duplicate the qualification if already added for viewing. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
 -->

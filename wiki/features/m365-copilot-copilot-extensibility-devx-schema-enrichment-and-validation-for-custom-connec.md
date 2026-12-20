@@ -98,7 +98,7 @@ controls:
     note: "The metadata is set per connection by its developer or owning app."
 confidence: "medium"
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-20"
 roadmapModified: "2025-10-16T23:15:52"
 changes:
   - date: "2026-12-02"
@@ -107,19 +107,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 75 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-20"
+    note: "Corrected: no longer says existing schemas stay unchanged on arrival; Copilot Visibility is now described for partner connectors only; removed the schema recommendations checklist step."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-20"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 72
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "3225c5de34c03fbd8132c75bcc15fb43"
+  claims: 74
+  confirmed: 74
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "6eb5f0cf0b43a383683f0e84b21f382a"
 ---
 
 ## What's changing
@@ -140,7 +144,7 @@ The roadmap record lists the item as In development, with a preview target of No
 
 This is a developer feature with a governance edge. A connection's schema decides how Copilot reads external data, so well-written descriptions and accurate labels should improve answers. Wrong ones work against you: Microsoft's guidance warns that incorrect label mappings degrade the experience and that labelling a property holding large content might increase search latency. Expect the quality of Copilot answers from in-house connectors to depend more on the people who write the schema.
 
-If nobody acts, existing connections keep their current schema. The new values are optional, and `contentCategory` defaults to `uncategorized`. The practical choice for a service owner is whether to ask connector developers to adopt the new metadata, and to agree who reviews it.
+Microsoft has not stated whether existing schemas change when the feature arrives, and its schema guidance does not say they change automatically. The new values are optional, and `contentCategory` defaults to `uncategorized`. The practical choice for a service owner is whether to ask connector developers to adopt the new metadata, and to agree who reviews it.
 
 ## Risk assessment
 
@@ -156,7 +160,7 @@ If nobody acts, existing connections keep their current schema. The new values a
 
 **Change & support**
 - After a schema update Microsoft recommends reindexing items; without it, item behaviour might be inconsistent. Adding or removing a search capability requires reingestion.
-- A badly mapped label can make a connection's results worse. If that happens, the **Copilot Visibility** toggle (row 3) takes a connection out of Copilot Search and Copilot Chat while it is fixed.
+- A badly mapped label can make a connection's results worse. Microsoft documents the **Copilot Visibility** toggle (row 3) for partner connectors; its availability for in-house custom connections is not established by that guidance.
 
 ## Cost and licensing
 
@@ -183,8 +187,7 @@ If nobody acts, existing connections keep their current schema. The new values a
 - Ask developers to reindex items after each schema change, as Microsoft recommends, and to check labels against the validation checklist in the schema guidance (row 1).
 
 ### After rollout
-- Compare Copilot answers from each enriched connection with earlier results, and turn off **Copilot Visibility** for a connection whose new labels make results worse until the schema is fixed (row 3).
-- Open each published custom connection's schema recommendations in the Microsoft 365 admin center, which flag missing `title`, `url`, `lastModifiedBy` and `lastModifiedDateTime` labels; see [/features/m365-copilot-copilot-extensibility-schema-recommendations-for-custom-connectors-in-m365-ad/](/features/m365-copilot-copilot-extensibility-schema-recommendations-for-custom-connectors-in-m365-ad/).
+- Compare Copilot answers from each enriched connection with earlier results and ask its developer to correct labels that make results worse.
 
 ## Governance controls
 
@@ -213,14 +216,4 @@ Rows 1 and 2 are developer-side: the metadata is set by the app or developer tha
 risk: Low. The change adds descriptive metadata to a connection and its schema; items still carry the access control list that decides who sees them, and each value is optional.
 cost: Low. The cost is developer and admin time. Microsoft's connector licensing page includes connector grounding with Microsoft 365 Copilot licences and publishes nothing specific to schema enrichment.
 impact: Low. Developers who build custom connectors with Microsoft Graph and the AI administrators who publish them notice; users see only whatever difference in answer quality follows.
--->
-
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters: If nobody acts / default: If nobody acts, existing connections keep their current schema. | Found: Searched: custom Copilot connectors "property descriptions" admin enable disable; schema enrichment switch connectors. Read property, externalConnection, manage-schema and release notes. Optional metadata is documented, but no passage guarantees unchanged existing schemas on arrival. | Fix: Replace 'If nobody acts, existing connections keep their current schema.' with 'The sources do not state whether arrival changes existing schemas; no source reviewed says existing schemas change automatically.' Retain the separately documented optional-property statements.
-- [unsupported, blocker] Risk assessment: Change & support; Governance guidance: After rollout / applicability: Copilot Visibility can be used to hide an in-house custom connection whose enriched labels make results worse. | Found: Searched: "Copilot Visibility" "custom" "synced"; Microsoft Graph externalConnection Copilot visibility settings API. Read manage-connector, SDK overview and release notes. The toggle is documented for partners; generic custom visibility enhancements do not establish this admin toggle. | Fix: Replace the final sentence of Change & support with 'Microsoft documents the Copilot Visibility toggle for partner connectors; its availability for in-house custom connections is not established by that guidance.' Replace the first After rollout bullet with 'Compare Copilot answers from each enriched connection with earlier results and ask its developer to correct labels that make results worse.' Keep row 3 explicitly scoped to partner connectors.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Who; controls[2].note; Governance controls / role: The cited connector-management page requires the AI administrator role. | Found: To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization. | Fix: Retain the AI administrator requirement, but add 'The Graph connection-management guide instead says a search admin can view and manage all tenant connections.' Cite https://learn.microsoft.com/graph/connecting-external-content-manage-connections, which states 'A search admin can view and manage all the connections in the tenant'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every control the governance checklist asks readers to inspect appears in the controls table. | Found: Checklist: 'Open each published custom connection's schema recommendations'. Table: property descriptions and labels; content category; Copilot Visibility; tenant-wide schema enrichment switch. No schema-recommendations row is present. | Fix: Remove the final After rollout bullet beginning 'Open each published custom connection's schema recommendations'. Do not add a control row as part of this correction.
 -->

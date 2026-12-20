@@ -94,15 +94,17 @@ changes:
     note: "Corrected the roles for installing and registering the connector agent, the column-indexing statement and the reach of Copilot Visibility (documented for partner connectors); Service health notices narrowed to permanent crawl failures."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -202,8 +204,9 @@ cost: Low. Microsoft states that connector grounding is included with Microsoft 
 impact: Medium. The records reach the users the connection’s access columns and staged rollout admit, typically the teams who use that database, not the whole organisation by default.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing / behaviour: One agent handles up to three connections with the recommended configuration. | Found: When you use the recommended configuration, the connector agent instance can handle up to three connections. Any connections beyond that might degrade the performance of all connections on the agent. | Fix: Replace 'and one agent handles up to three connections' with 'and an agent using the recommended configuration can handle up to three connections; adding more might degrade performance for all connections on that agent'. This is sizing guidance, not an absolute connection limit. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/connector-agent
+- [supported, minor] Cost and licensing: Indirect costs / behaviour: One connector agent handles up to three connections. | Found: When you use the recommended configuration, the connector agent instance can handle up to three connections. Any connections beyond that might degrade the performance of all connections on the agent. | Fix: Replace 'and one agent handles up to three connections' with 'and an agent using the recommended configuration can handle up to three connections; adding more might degrade performance for all connections on that agent'. This is sizing guidance, not an absolute connection limit. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/connector-agent
+- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: Microsoft 365 admin center > Copilot > Connectors > Gallery > connector reaches connection setup. | Found: In the Microsoft 365 admin center, go to Copilot > Connectors. ... On the Gallery tab, choose the connector that you want to deploy. ... Choose Create to create the connection. | Fix: Change controls[0].ui.path and its rendered row to 'Copilot > Connectors > Gallery > connector > Create'. The current path reaches setup but stops before the button that creates the connection; the cited staged-rollout page documents Create. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout
 -->

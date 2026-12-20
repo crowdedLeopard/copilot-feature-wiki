@@ -79,15 +79,17 @@ changes:
     note: "Corrected: Copilot Workspaces is the new name for Copilot Notebooks, so licensing now cites the Notebooks licence pages and the Cloud Policy note no longer doubts it applies; added Learn's Frontier description."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -184,8 +186,8 @@ cost: Low. The only cost the sources show is the time to brief workspace users; 
 impact: Low. People who use Copilot Workspaces notice it; the roadmap says everyone in a workspace sees the same organisation, so one member's sections change the view for all members.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the desired configuration using applyOnce mode. | Found: POST /admin/configurationManagement/configurationMonitors ... applies a desired-state baseline once in applyOnce mode. ... Use of these APIs in production applications is not supported. | Fix: Append to controls[0].note and its rendered table note: 'Graph automation is preview; Microsoft does not support beta APIs in production applications.' The cited beta reference documents POST /admin/configurationManagement/configurationMonitors and applyOnce. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[0].api; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the policy configuration with applyOnce mode. | Found: applies a desired-state baseline once in applyOnce mode. ... POST /admin/configurationManagement/configurationMonitors ... APIs under the /beta version ... Use of these APIs in production applications is not supported. | Fix: Append to controls[0].note and the matching rendered table note: 'Graph automation is preview; Microsoft does not support beta APIs in production applications.' | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

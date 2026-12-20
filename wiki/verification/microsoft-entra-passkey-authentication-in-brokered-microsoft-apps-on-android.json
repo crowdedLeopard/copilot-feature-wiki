@@ -3,7 +3,7 @@
   "roadmapId": 409529,
   "title": "Microsoft Entra ID: passkey sign-in to Microsoft apps on Android through Authenticator or Company Portal",
   "status": "verified",
-  "date": "2026-12-02",
+  "date": "2026-12-20",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 56,
-    "confirmed": 56,
+    "claims": 57,
+    "confirmed": 57,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: Microsoft documentation supports the Android broker requirements, passkey policy controls, licensing and platform minimums. It accurately reports the stale roadmap status and the differing documentation for third-party identity providers.",
+  "summary": "The briefing passes: the Android broker requirements, licensing, policy controls and API calls are supported by Microsoft documentation. It accurately reports the stale roadmap status and distinguishes Entra-issued passkeys from the separately configured external identity-provider browser experience.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment: Data exposure",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Microsoft Entra ID users can use passkeys to sign in to Microsoft apps on Android with an authentication broker installed.",
+      "claim": "Microsoft Entra ID users can use a passkey to sign in to Microsoft apps on Android with an authentication broker installed.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Entra ID users can now use a passkey to sign into Microsoft apps on Android devices where an authentication broker like Microsoft Authenticator or Microsoft Intune Company Portal is installed.",
@@ -37,31 +37,9 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Scope; Governance guidance",
-      "type": "availability",
-      "claim": "The supported Android brokers are Authenticator, Company Portal and Link to Windows.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/authentication/concept-fido2-compatibility",
-      "quote": "| **Android** | Authenticator, Company Portal, or Link to Windows app |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap description names Microsoft Authenticator and Microsoft Intune Company Portal as example brokers.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "where an authentication broker like Microsoft Authenticator or Microsoft Intune Company Portal is installed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
       "where": "front matter: status; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The roadmap item remains In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -69,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 3,
       "where": "front matter: targetDate; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The general availability target is March CY2025.",
+      "claim": "The roadmap general availability target is March CY2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"March CY2025\"",
@@ -80,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 4,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "The preview target is August CY2024.",
+      "claim": "The roadmap preview target is August CY2024.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"August CY2024\"",
@@ -91,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -102,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Android.",
@@ -113,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 7,
       "where": "front matter: releasePhase",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -124,21 +102,21 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 8,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2024-08-21T23:45:23.",
+      "claim": "The roadmap item was modified on 2024-08-21T23:45:23.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2024-08-21T23:45:23\"",
+      "quote": "\"products\": [\"Microsoft Entra\"], \"modified\": \"2024-08-21T23:45:23\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
+      "n": 9,
       "where": "What's changing",
-      "type": "record",
-      "claim": "Both roadmap targets precede the December 2026 run date.",
+      "type": "date",
+      "claim": "Both roadmap targets have passed by the December 2026 run.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"March CY2025\", \"previewDate\": \"August CY2024\"",
@@ -146,10 +124,21 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 10,
+      "where": "summary; What's changing; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "Authenticator, Company Portal and Link to Windows are supported Android authentication brokers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/authentication/concept-fido2-compatibility",
+      "quote": "| **Android** | Authenticator, Company Portal, or Link to Windows app |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "What's changing; Scope; Open questions",
       "type": "availability",
-      "claim": "Learn documents brokered native passkey sign-in as supported despite the roadmap's In development status.",
+      "claim": "Learn documents native passkey authentication in brokered Microsoft apps as supported despite the roadmap status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/concept-fido2-compatibility",
       "quote": "Microsoft apps provide native support for passkey authentication for all users who have an authentication broker installed for their operating system.",
@@ -157,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: defaultState; Why it matters; Risk assessment: Autonomy & actions",
-      "type": "default",
-      "claim": "Eligible users choose whether to use the brokered passkey sign-in capability, corresponding to user-opt-in.",
+      "n": 12,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "A user with an installed broker can choose passkey sign-in in an app such as Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/concept-fido2-compatibility",
       "quote": "If a user installed an authentication broker, they can choose to sign in with a passkey when they access an app such as Outlook.",
@@ -168,65 +157,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Passkeys are included in every Microsoft Entra ID edition, including Microsoft Entra ID Free.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
-      "quote": "Passkeys (FIDO2) are available in all Microsoft Entra ID editions, including Microsoft Entra ID Free.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Passkeys (FIDO2) require no extra licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
-      "quote": "No extra licenses are required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: licensing.notes; Cost and licensing: Indirect costs",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence requirement specific to this Android broker scenario.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: passkey sign in Android broker licensing price meter Microsoft Entra ID Free no extra licenses. Read the enablement, compatibility and Authenticator overview pages; none names a separate Android broker licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "Cost and licensing: Licence; front matter: cost",
-      "type": "cost",
-      "claim": "Passkeys in Authenticator come at no additional cost.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/authentication/concept-authentication-authenticator-app",
-      "quote": "Passkeys in Authenticator come at no more cost and travel with the user wherever they go.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "No meter is documented for passkey sign-in.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: passkey sign in Android broker licensing price meter Microsoft Entra ID Free no extra licenses. Read the passkey enablement, compatibility and Authenticator overview pages; no passkey sign-in meter is named.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
+      "n": 13,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The broker redirects users to passkey authentication and returns them to the initiating app signed in after success.",
+      "claim": "The user is redirected to passkey sign-in and returned to the originating app signed in after successful authentication.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/concept-fido2-compatibility",
       "quote": "They're redirected to sign in with passkey, and redirected back to Outlook as a signed in user after successful authentication.",
@@ -234,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 14,
       "where": "What's changing",
       "type": "availability",
       "claim": "Third-party apps using the authentication broker also support passkey authentication.",
@@ -245,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 15,
       "where": "What's changing",
       "type": "availability",
-      "claim": "The Android Authenticator sign-in guide explicitly names OneDrive, SharePoint and Outlook as native app examples.",
+      "claim": "Authenticator on Android supports passkey sign-in to Microsoft apps such as OneDrive, SharePoint and Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-sign-in-passkey-authenticator",
       "quote": "You can use Authenticator on your Android device to seamlessly sign in with a passkey to other Microsoft apps, such as OneDrive, SharePoint, and Outlook.",
@@ -256,54 +190,32 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Why it matters; Risk assessment; Open questions",
+      "n": 16,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; Open questions",
       "type": "availability",
-      "claim": "OneDrive for Android does not support passkeys without a broker.",
+      "claim": "OneDrive, Outlook and Teams for Android do not support passkeys without an authentication broker.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/concept-fido2-compatibility",
-      "quote": "The following table lists Microsoft app support for passkey (FIDO2) without an authentication broker.\n| OneDrive | ✅ | ✅ | ❌ |",
+      "quote": "Microsoft app support without authentication broker: | app | macOS | iOS | Android | ... | OneDrive | ✅ | ✅ | ❌ | | Outlook | ✅ | ✅ | ❌ | | Teams | ✅ | ✅ | ❌ |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Why it matters; Risk assessment; Open questions",
-      "type": "availability",
-      "claim": "Outlook for Android does not support passkeys without a broker.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/authentication/concept-fido2-compatibility",
-      "quote": "The following table lists Microsoft app support for passkey (FIDO2) without an authentication broker.\n| Outlook | ✅ | ✅ | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing; Why it matters; Risk assessment; Open questions",
-      "type": "availability",
-      "claim": "Teams for Android does not support passkeys without a broker.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/authentication/concept-fido2-compatibility",
-      "quote": "The following table lists Microsoft app support for passkey (FIDO2) without an authentication broker.\n| Teams | ✅ | ✅ | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
+      "n": 17,
       "where": "What's changing",
       "type": "availability",
-      "claim": "The no-broker matrix supports Word, Excel, PowerPoint, OneNote, Loop and Edge on Android.",
+      "claim": "Word, Excel, PowerPoint, OneNote, Loop and Edge for Android support passkeys without a broker.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/concept-fido2-compatibility",
-      "quote": "| Word | ✅ | ✅ | ✅ |\n| PowerPoint | ✅ | ✅ | ✅ |\n| Excel | ✅ | ✅ | ✅ |\n| OneNote | ✅ | ✅ | ✅ |\n| Loop | N/A | ✅ | ✅ |\n| Edge | ✅ | ✅ | ✅ |",
+      "quote": "| app | macOS | iOS | Android | ... | Word | ✅ | ✅ | ✅ | | PowerPoint | ✅ | ✅ | ✅ | | Excel | ✅ | ✅ | ✅ | | OneNote | ✅ | ✅ | ✅ | | Loop | N/A | ✅ | ✅ | | Edge | ✅ | ✅ | ✅ |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
-      "where": "summary; Why it matters; Scope; Governance controls; rationale: risk and impact",
+      "n": 18,
+      "where": "summary; Why it matters; Scope; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "The Passkey (FIDO2) policy and its targeted profiles determine who can register and authenticate with passkeys.",
+      "claim": "The Passkey (FIDO2) authentication method policy governs users' passkey registration and authentication.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
       "quote": "A passkey profile is a named set of policy rules that governs how users in targeted groups can register and authenticate with passkeys (FIDO2).",
@@ -311,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 19,
       "where": "Risk assessment: Security & identity; rationale: risk",
       "type": "behaviour",
-      "claim": "Passkeys provide phishing-resistant authentication.",
+      "claim": "Passkeys are phishing-resistant credentials.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
       "quote": "Passkeys are FIDO2-based credentials that provide strong, phishing-resistant authentication.",
@@ -322,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 20,
       "where": "Risk assessment: Security & identity; Governance guidance",
       "type": "behaviour",
-      "claim": "Authenticator passkeys are device-bound.",
+      "claim": "A passkey in Microsoft Authenticator is device-bound.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/concept-authentication-authenticator-app",
       "quote": "Passkeys in the Authenticator app are device-bound to ensure that they never leave the device they were created on.",
@@ -333,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 21,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "On Android, Authenticator creates passkeys in the Secure Element when supported.",
+      "claim": "Authenticator creates an Android passkey in the Secure Element on devices that support it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/concept-authentication-authenticator-app",
       "quote": "On Android, we create the passkey in the Secure Element on devices that support it, or fall back to the Trusted Execution Environment (TEE).",
@@ -344,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 22,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Authenticator falls back to the Trusted Execution Environment when the Android device does not support Secure Element creation.",
+      "claim": "Authenticator uses the Trusted Execution Environment when the Android device does not support the Secure Element.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/concept-authentication-authenticator-app",
       "quote": "On Android, we create the passkey in the Secure Element on devices that support it, or fall back to the Trusted Execution Environment (TEE).",
@@ -355,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 23,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Synced passkeys are stored with a cloud passkey provider.",
+      "claim": "Synced passkeys are stored with the cloud passkey provider.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
       "quote": "This encrypted key is then synced and stored in the cloud passkey provider.",
@@ -366,18 +278,18 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 24,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Google Password Manager is an example of a synced passkey provider.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
-      "quote": "Synced passkeys do not support attestation. Examples:\n- Apple iCloud Keychain\n- Google Password Manager",
+      "quote": "Synced passkeys do not support attestation. Examples: ... Google Password Manager",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 25,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Synced passkeys do not support attestation.",
@@ -388,7 +300,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 26,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Microsoft advises treating synced passkeys as having the same security posture as other unattested authenticators.",
@@ -399,10 +311,21 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 27,
+      "where": "Risk assessment; controls[1].governs; Governance guidance",
+      "type": "applicability",
+      "claim": "Passkey profiles control passkey types and providers for targeted groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
+      "quote": "You can define specific requirements such as attestation, passkey type (device-bound or synced), or Authenticator Attestation GUID (AAGUID) restrictions. You can apply requirements in separate passkey profiles for different user groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "Risk assessment: Security & identity; Open questions",
       "type": "availability",
-      "claim": "The compatibility matrix says third-party IdP passkey authentication is not supported in Microsoft apps on Android at this time.",
+      "claim": "The authentication matrix says third-party IdP passkey authentication is not supported in Microsoft apps on Android at this time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/concept-fido2-compatibility",
       "quote": "Passkey authentication with a third-party IdP isn't supported in third-party apps using authentication broker, or Microsoft apps on Android, iOS, or macOS at this time.",
@@ -410,21 +333,21 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 29,
       "where": "Risk assessment: Security & identity; Open questions",
       "type": "availability",
-      "claim": "A separate Learn page documents generally available brokered browser authentication for external IdPs on Android.",
+      "claim": "A separate Learn page documents external IdP browser authentication as generally available for brokered apps on Android.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/concept-passkey-browser-authentication-federated-identity-provider",
-      "quote": "Browser authentication for external IdPs is generally available in the Microsoft Entra public cloud.\nThe generally available experience supports only brokered authentication.",
+      "quote": "Browser authentication for external IdPs is generally available in the Microsoft Entra public cloud. ... The generally available experience supports only brokered authentication.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 30,
       "where": "Risk assessment: Change & support; Scope; Governance guidance",
       "type": "availability",
-      "claim": "Signing in to native apps with a passkey in Authenticator requires Android 14 or later.",
+      "claim": "Passkey sign-in with Authenticator to native apps requires Android 14 or later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/concept-fido2-compatibility",
       "quote": "Sign-in with passkey in Microsoft Authenticator to native apps requires Android 14 or later.",
@@ -432,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 31,
       "where": "Risk assessment: Change & support; Scope; Governance guidance",
       "type": "availability",
-      "claim": "Signing in to native apps with a FIDO2 security key requires Android 13 or later.",
+      "claim": "FIDO2 security-key sign-in to native apps requires Android 13 or later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/concept-fido2-compatibility",
       "quote": "Sign-in with FIDO2 security key to native apps requires Android 13 or later.",
@@ -443,7 +366,73 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 32,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Passkeys (FIDO2) are included in every Microsoft Entra ID edition, including Microsoft Entra ID Free.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
+      "quote": "Passkeys (FIDO2) are available in all Microsoft Entra ID editions, including Microsoft Entra ID Free.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "No extra licenses are required for passkeys (FIDO2).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
+      "quote": "Passkeys (FIDO2) are available in all Microsoft Entra ID editions, including Microsoft Entra ID Free. No extra licenses are required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Passkeys in Authenticator come at no more cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/authentication/concept-authentication-authenticator-app",
+      "quote": "Passkeys in Authenticator come at no more cost and travel with the user wherever they go.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is documented for passkey sign-in.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Entra passkey authentication broker Android licensing pricing meter cost. Read enablement, Authenticator overview and compatibility pages; inspected licensing search results. No passkey sign-in meter was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing: Indirect costs",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licensing requirement for the Android broker scenario.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Entra passkey authentication broker Android licensing pricing meter cost. Read passkey enablement, Authenticator overview and compatibility; reviewed licensing search results. No separate Android-broker passkey license was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The none cost rating reflects passkeys being included without extra licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
+      "quote": "Passkeys (FIDO2) are available in all Microsoft Entra ID editions, including Microsoft Entra ID Free. No extra licenses are required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "Scope: Users",
       "type": "availability",
       "claim": "Internal guest users can register passkey (FIDO2) credentials.",
@@ -454,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 39,
       "where": "Scope: Users",
       "type": "availability",
-      "claim": "External users cannot register passkeys in the resource tenant.",
+      "claim": "External users cannot register passkey credentials in the resource tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
       "quote": "Registration isn't supported for external users in the resource tenant.",
@@ -465,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 40,
       "where": "Scope: Roles; controls[0].note; Governance controls",
       "type": "role",
-      "claim": "Configuring passkey profiles and targets requires at least Authentication Policy Administrator.",
+      "claim": "At least Authentication Policy Administrator is required to configure passkey profiles and targets.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
       "quote": "Sign in to the Microsoft Entra admin center as at least an Authentication Policy Administrator.",
@@ -476,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 41,
       "where": "Scope: Roles; controls[2].note; Governance controls",
       "type": "role",
-      "claim": "Creating a custom authentication strength requires at least Conditional Access Administrator.",
+      "claim": "At least Conditional Access Administrator is required to create a custom authentication strength.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
       "quote": "Sign in to the Microsoft Entra admin center as at least a Conditional Access Administrator.",
@@ -487,24 +476,35 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 42,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The Entra admin center path through Security, Authentication methods, Policies, Passkey (FIDO2), Enable and Target and Add target reaches target passkey profile assignment.",
+      "claim": "The target/profile UI route is Entra ID > Security > Authentication methods > Policies > Passkey (FIDO2) > Enable and Target > Add target > target > passkey profiles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
-      "quote": "Select Enable and Target.\nSelect Add target, and then choose All users or Select targets to choose specific groups.\nSelect the passkey profiles that you want to assign to a specific target.",
+      "quote": "Browse to Entra ID > Security > Authentication methods > Policies. Select Passkey (FIDO2). ... Select Enable and Target. Select Add target, and then choose All users or Select targets ... Select the passkey profiles that you want to assign to a specific target.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /v1.0/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/fido2 updates the tenant passkey authentication policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/fido2authenticationmethodconfiguration-update?view=graph-rest-1.0",
+      "quote": "which represents the passkey (FIDO2) authentication method policy for the Microsoft Entra tenant. ... PATCH https://graph.microsoft.com/v1.0/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/fido2",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "controls[0].api and note; Governance controls table",
+      "where": "controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "PATCH /v1.0/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/fido2 updates state, includeTargets, excludeTargets and passkeyProfiles.",
+      "claim": "The v1.0 FIDO2 update request supports state, includeTargets, excludeTargets and passkeyProfiles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/fido2authenticationmethodconfiguration-update?view=graph-rest-1.0",
-      "quote": "PATCH https://graph.microsoft.com/v1.0/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/fido2\n\"state\": \"disabled\",\n\"includeTargets\": [\n\"excludeTargets\": [],\n\"passkeyProfiles\": [",
+      "quote": "\"state\": \"disabled\", ... \"includeTargets\": [ ... \"allowedPasskeyProfiles\": [\"00000000-0000-0000-0000-000000000001\"] ... ], \"excludeTargets\": [], \"passkeyProfiles\": [",
       "severity": null,
       "fix": null
     },
@@ -512,32 +512,32 @@
       "n": 45,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The Entra admin center path through Security, Authentication methods, Policies, Passkey (FIDO2), Configure and + Add passkey profile reaches Passkey types.",
+      "claim": "The passkey-type UI route is Entra ID > Security > Authentication methods > Policies > Passkey (FIDO2) > Configure > + Add passkey profile > Passkey types.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
-      "quote": "Browse to Entra ID > Security > Authentication methods > Policies.\nSelect Passkey (FIDO2).\nOn the Configure tab, select + Add passkey profile.\nFor Passkey types, select the types of passkeys that you want to allow.",
+      "quote": "Browse to Entra ID > Security > Authentication methods > Policies. Select Passkey (FIDO2). ... For Passkey types, select the types of passkeys that you want to allow. ... On the Configure tab, select + Add passkey profile.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "controls[1].api and note; Governance controls table",
+      "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "PATCH /v1.0/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/fido2 configures passkeyProfiles with passkeyTypes and keyRestrictions.",
+      "claim": "PATCH /v1.0/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/fido2 can set profile passkeyTypes and keyRestrictions within passkeyProfiles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/fido2authenticationmethodconfiguration-update?view=graph-rest-1.0",
-      "quote": "PATCH https://graph.microsoft.com/v1.0/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/fido2\n\"passkeyProfiles\": [\n\"passkeyTypes\": \"deviceBound,synced\",\n\"attestationEnforcement\": \"disabled\",\n\"keyRestrictions\": {",
+      "quote": "PATCH https://graph.microsoft.com/v1.0/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/fido2 ... \"passkeyProfiles\": [{ ... \"passkeyTypes\": \"deviceBound,synced\", \"attestationEnforcement\": \"disabled\", \"keyRestrictions\": {",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "controls[1].governs and note; Risk assessment; Governance guidance",
-      "type": "applicability",
-      "claim": "Passkey profiles provide group-based controls over passkey types, attestation and provider AAGUID restrictions.",
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "A passkey profile contains passkey-type, attestation-enforcement and AAGUID key-restriction settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
-      "quote": "Passkey profiles enable granular group-based configurations for passkey (FIDO2) authentication. Instead of a single tenant-wide setting, you can define specific requirements such as attestation, passkey type (device-bound or synced), or Authenticator Attestation GUID (AAGUID) restrictions.",
+      "quote": "Profiles support advanced controls such as: ... Enforce attestation | Enabled, Disabled ... Passkey types | Device-bound, Synced ... Target specific authenticators | Allow or block specific authenticators by their AAGUID.",
       "severity": null,
       "fix": null
     },
@@ -545,29 +545,29 @@
       "n": 48,
       "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Entra ID > Authentication methods > Authentication strengths > New authentication strength > Passkeys (FIDO2) is the documented custom strength path.",
+      "claim": "The custom strength UI route is Entra ID > Authentication methods > Authentication strengths > New authentication strength > Passkeys (FIDO2).",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
-      "quote": "Browse to Entra ID > Authentication methods > Authentication strengths.\nSelect New authentication strength.\nProvide a Name for your new authentication strength.\nOptionally provide a Description.\nSelect Passkeys (FIDO2).",
+      "quote": "Browse to Entra ID > Authentication methods > Authentication strengths. Select New authentication strength. Provide a Name ... Optionally provide a Description. Select Passkeys (FIDO2).",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "controls[2].api and note; Governance controls table",
+      "where": "controls[2].api; controls[2].note; Governance controls table",
       "type": "command",
-      "claim": "POST /v1.0/policies/authenticationStrengthPolicies creates a custom strength with allowedCombinations set to [\"fido2\"].",
+      "claim": "POST /v1.0/policies/authenticationStrengthPolicies creates a custom strength permitting FIDO2 through allowedCombinations set to [\"fido2\"].",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/authenticationstrengthroot-post-policies?view=graph-rest-1.0",
-      "quote": "POST https://graph.microsoft.com/v1.0/policies/authenticationStrengthPolicies\n\"allowedCombinations\": [\n        \"fido2\"\n    ]",
+      "quote": "Create a new custom authenticationStrengthPolicy object. ... POST https://graph.microsoft.com/v1.0/policies/authenticationStrengthPolicies ... \"allowedCombinations\": [ \"fido2\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "controls[2].note; Governance controls; Why it matters; Governance guidance",
+      "where": "controls[2].note; Governance controls; Governance guidance",
       "type": "applicability",
-      "claim": "A custom authentication strength is enforced for protected resources by applying it in a Conditional Access policy.",
+      "claim": "A custom authentication strength enforces its permitted methods when a Conditional Access policy applies it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/authenticationstrengths-overview?view=graph-rest-1.0",
       "quote": "After defining the authentication strength policy, you apply and enforce it for the protected resource using Microsoft Entra conditional access policies.",
@@ -576,23 +576,23 @@
     },
     {
       "n": 51,
-      "where": "controls[3].ui and api; Governance controls; Open questions",
+      "where": "controls[3]; Governance controls; Open questions",
       "type": "absence",
-      "claim": "No separate UI or API switch is documented for Entra-issued passkey sign-in in brokered Android apps as of December 2026.",
+      "claim": "Microsoft documents no separate UI or API switch specific to Entra-issued passkey sign-in in brokered Android apps.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Entra issued passkey broker Android separate setting enable disable authenticationMethodsPolicy Microsoft Graph. Read compatibility, passkey enablement, Graph FIDO2 update and federated browser pages; the federation switch concerns external IdPs, not Entra-issued passkeys.",
+      "quote": "Searched: Entra issued passkey broker Android authentication separate enable disable setting Microsoft Graph. Read compatibility, passkey enablement and FIDO2 update reference; external-IdP browser page documents systemBrowserEnabledOn for external IdPs, not this Entra-issued-passkey scenario.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Membership in an excluded Passkey (FIDO2) policy group blocks passkey registration and sign-in entirely.",
+      "where": "front matter: defaultState; rationale: impact",
+      "type": "default",
+      "claim": "Brokered passkey sign-in is a user-opt-in capability for Android users with an allowed passkey and installed broker.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
-      "quote": "If a user is a member of an excluded group in the Passkeys (FIDO2) authentication method policy, they're blocked from FIDO2 passkey registration or sign-in entirely",
+      "source": "https://learn.microsoft.com/entra/identity/authentication/concept-fido2-compatibility",
+      "quote": "If a user installed an authentication broker, they can choose to sign in with a passkey when they access an app such as Outlook. Searched: Entra issued passkey broker Android authentication separate enable disable setting Microsoft Graph; no separate switch documented.",
       "severity": null,
       "fix": null
     },
@@ -600,10 +600,10 @@
       "n": 53,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Excluded policy group membership takes precedence over included group membership.",
+      "claim": "Membership in an excluded Passkey (FIDO2) policy group blocks passkey registration and sign-in.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
-      "quote": "this takes precedence over them being in any Included groups.",
+      "quote": "If a user is a member of an excluded group in the Passkeys (FIDO2) authentication method policy, they're blocked from FIDO2 passkey registration or sign-in entirely, and this takes precedence over them being in any Included groups.",
       "severity": null,
       "fix": null
     },
@@ -611,7 +611,7 @@
       "n": 54,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "After opting in to passkey profiles, administrators cannot opt out.",
+      "claim": "Passkey-profile opt-in cannot be undone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
       "quote": "After you opt in to enable passkey profiles, you can't opt out.",
@@ -620,29 +620,40 @@
     },
     {
       "n": 55,
-      "where": "Governance controls; Governance guidance",
-      "type": "behaviour",
-      "claim": "Removing a previously allowed AAGUID prevents users from signing in with that registered provider.",
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Entra.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
-      "quote": "If you change key restrictions and remove an AAGUID that you previously allowed, users who previously registered an allowed method can no longer use it for sign-in.",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Entra\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "Why it matters; Governance guidance; rationale: impact",
-      "type": "availability",
-      "claim": "A supported broker enables passkey authentication in Outlook, Teams and OneDrive on Android for policy-eligible passkey users.",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Excluded Passkey (FIDO2) policy groups take precedence over included groups.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/authentication/concept-fido2-compatibility",
-      "quote": "Microsoft apps provide native support for passkey authentication for all users who have an authentication broker installed for their operating system.",
+      "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
+      "quote": "they're blocked from FIDO2 passkey registration or sign-in entirely, and this takes precedence over them being in any Included groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Removing a previously allowed AAGUID prevents sign-in using that provider's registered passkeys.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
+      "quote": "If you change key restrictions and remove an AAGUID that you previously allowed, users who previously registered an allowed method can no longer use it for sign-in.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-02T04:08:36.908Z",
+    "at": "2026-12-20T08:00:17.569Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -799,6 +810,12 @@
       "date": "2026-12-02",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-02",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

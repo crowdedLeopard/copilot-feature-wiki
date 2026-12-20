@@ -12,7 +12,7 @@ platforms: ["Android","Desktop","iOS","Mac","Web"]
 targetDate: "March CY2026"
 previewDate: "February CY2026"
 risk: "low"
-cost: "low"
+cost: "medium"
 impact: "low"
 defaultState: "on"
 action: "prepare"
@@ -102,19 +102,23 @@ changes:
     note: "Corrected: licensing model set to mixed (E5/G5 or Defender for Office 365 Plan 2 add-on); removed the analyst-role checklist step that had no control row."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-20"
+    note: "Corrected: cost rating raised to medium, since tenants without E5/G5 may need a Defender for Office 365 Plan 2 add-on subscription for covered users."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-20"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 50
+  claims: 54
+  confirmed: 53
   unconfirmed: 0
   contradicted: 1
-  attempts: 2
-  hash: "23e20f856326fc7f70c765014811afbf"
+  attempts: 0
+  hash: "39a5e109d19b0a5301a2e0a602e7a145"
 ---
 
 ## What's changing
@@ -202,14 +206,14 @@ The alerts are only as complete as Safe Links coverage. Safe Links checks Teams 
 
 <!-- rationale
 risk: Low. The change adds detection: the alerts report clicks that Safe Links already checks, and no automated response runs on them, because Microsoft states AIR isn't currently available for the Teams case.
-cost: Low. The URL click alert policies require E5/G5 or a Defender for Office 365 Plan 2 add-on subscription; for tenants that hold it, the cost is security operations time triaging the new alerts.
+cost: Medium. Tenants without E5/G5 may need a Defender for Office 365 Plan 2 add-on subscription for covered users; tenants already licensed incur security operations time to triage alerts.
 impact: Low. Only the security team notices: new High-severity alerts appear on the Defender portal Alerts page and in any notification emails.
 -->
 
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The low cost rating describes only indirect costs by assuming tenants already hold the required licence. | Found: cost: "low"; "for tenants that hold it, the cost is security operations time". SCHEMA: "low: indirect cost only"; "medium: add-on licences for a subset of users". Learn: "E5/G5 or Defender for Office 365 Plan 2 add-on subscription." | Fix: Set cost to 'medium'. Replace the cost rationale with 'Medium. Tenants without E5/G5 may need a Defender for Office 365 Plan 2 add-on subscription for covered users; tenants already licensed incur security operations time to triage alerts.' This reflects the documented entitlement routes at https://learn.microsoft.com/defender-xdr/alert-policies without assuming licences are already held.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui / admin-path: The click-through option is under the stated Safe Links policy editing route ending at Click protection settings > Track user clicks. | Found: Click protection settings section: ... Track user clicks: ... If you select this option, the following options are available: ... Let users click through to the original URL | Fix: Append ' > Let users click through to the original URL' to controls[2].ui.path and the corresponding rendered table path. The existing route reaches its parent setting; the final option is documented at https://learn.microsoft.com/defender-office-365/safe-links-policies-configure. | Source: https://learn.microsoft.com/defender-office-365/safe-links-policies-configure
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Defender portal path through Safe Links, policy, Protection settings and Edit protection settings reaches the Teams section. | Found: select Edit protection settings at the bottom of the Protection settings section. In the URL & click protection settings flyout that opens, select the check box in the Teams section | Fix: Append '> On: Safe Links checks a list of known, malicious links when users click links in Microsoft Teams. URLs are not rewritten' to controls[0].ui.path. The navigation prefix is supported by the already-cited safe-links-policies-configure page; the cited quick-configure page supplies the edit steps. | Source: https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Safe Links edit path reaches Track user clicks in Click protection settings, where click-through is configured. | Found: Click protection settings ... Track user clicks ... If you select this option, the following options are available: Let users click through to the original URL | Fix: Append '> Let users click through to the original URL' to controls[2].ui.path. The already-cited mdo-support-teams-quick-configure page confirms 'Protection settings > Edit protection settings > URL & click protection settings', so the pre-check's missing phrase is not a contradiction. | Source: https://learn.microsoft.com/defender-office-365/safe-links-policies-configure
+- [contradicted, minor] front matter: action / consistency: The prepare action rating fits this launched, on-by-default change with medium cost and configurable controls. | Found: Page: status: "launched"; defaultState: "on"; cost: "medium"; action: "prepare". Standard: act-now applies when the change is launched, reaches users without admin action, has a control or decision, and risk or cost is medium or higher. | Fix: Change front matter action from 'prepare' to 'act-now'; this is a judgement correction and does not hold the page.
 -->

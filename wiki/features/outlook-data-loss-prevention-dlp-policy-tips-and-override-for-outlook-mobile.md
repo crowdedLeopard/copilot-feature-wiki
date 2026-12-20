@@ -75,7 +75,7 @@ controls:
     note: "WithJustification shows justification options; WithoutJustification does not. Set per DLP rule."
 confidence: "medium"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-20"
 roadmapModified: "2026-05-04T23:00:45"
 changes:
   - date: "2026-12-01"
@@ -88,19 +88,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 59 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-20"
+    note: "Corrected: the Cloud Policy setting is now described as keeping the policy-tip UI off until enabled, rather than gating everything new that mobile senders see."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-20"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 58
-  unconfirmed: 1
+  claims: 60
+  confirmed: 60
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "692ee3eba766a288e248627efe9c4ab6"
+  attempts: 0
+  hash: "4497f967e2108b33c0e6bd12102bd69e"
 ---
 
 ## What's changing
@@ -113,7 +117,7 @@ The roadmap record gives status Launched, release phase General Availability and
 
 ## Why it matters
 
-This is a capability to switch on deliberately, not a change that lands on its own: because the tip UI is off by default, mobile senders see nothing new until an administrator enables the Cloud Policy setting for them. Once it is on, a rule that warns, asks for a justification or blocks on Outlook desktop can explain itself on a phone too, which is where many messages are sent.
+This is a capability to switch on deliberately, not a change that lands on its own: because the tip UI is off by default, the policy-tip UI remains off until an administrator enables the Cloud Policy setting for them. Once it is on, a rule that warns, asks for a justification or blocks on Outlook desktop can explain itself on a phone too, which is where many messages are sent.
 
 The decisions sit with the DLP rule owner: whether a rule shows a dialog, and whether senders may override it with or without a justification. Those choices already exist in Purview; this item makes them visible on Android and iOS. The gap to plan around is Wait-to-Send, which mobile does not yet support.
 
@@ -190,17 +194,14 @@ The Cloud Policy setting decides whether the tip UI appears on a user's Outlook 
 - Does Microsoft plan an API or PowerShell route for Cloud Policy configurations such as this setting?
 
 <!-- rationale
-risk: Low. Learn documents the policy tip UI as off by default on Outlook for iOS and Android, so nothing reaches users until an admin enables the Cloud Policy setting, and DLP rules still enforce whatever tips are shown.
+risk: Low. Learn documents the policy tip UI as off by default on Outlook for iOS and Android, so the policy-tip UI remains off until an admin enables the Cloud Policy setting, and DLP rules still enforce whatever tips are shown.
 cost: Low. No separate price or meter is published for mobile tips; the known cost is admin and pilot time. Microsoft lists E5-tier licences per scoped user for advanced policy tips in Outlook for Microsoft 365, and the mobile page names no licence.
 impact: Low. Only the users or groups an admin targets with the setting see tips, and then only when they compose email that matches a DLP rule.
 -->
 
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters; rationale: risk / default: Nothing new reaches mobile senders until an administrator enables the Cloud Policy setting. | Found: Searched: "Outlook" "mobile" "oversharing" "Cloud Policy". Read mobile policy-tip, Cloud Policy overview, oversharing walkthrough and new Outlook reference. They document tip UI enablement and rule-enabled dialogs separately, not that Cloud Policy gates every new mobile prompt. | Fix: In Why it matters replace 'mobile senders see nothing new until an administrator enables the Cloud Policy setting for them' with 'the policy-tip UI remains off until an administrator enables the Cloud Policy setting for them'. In rationale: risk replace 'nothing reaches users until an admin enables the Cloud Policy setting' with 'the policy-tip UI remains off until an admin enables the Cloud Policy setting'. Keep the existing Open questions distinction about whether oversharing dialogs also depend on Cloud Policy; Microsoft does not explicitly establish that dependency at https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; summary; What's changing; Scope / behaviour: Outlook for Android, iOS and macOS supports Purview DLP policy tips. | Found: Outlook for Android, iOS, and macOS now supports data loss prevention (DLP) policy tips with commonly used predicates and exceptions, advanced classifiers, and override capabilities. | Fix: Add after the opening description: "An older Microsoft troubleshooting article still says policy tips are not supported for 'Outlook for Mac iOS clients'; the current mobile reference explicitly documents support." Cite https://learn.microsoft.com/troubleshoot/microsoft-365/purview/data-loss-prevention/data-loss-prevention-policy-tips#client-doesn't-support-mailtips alongside the existing mobile reference. | Source: https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Purview dialog path goes through Data loss prevention > Policies > Create policy > Custom > Custom > Exchange email > Create or customize advanced DLP rules > Create rule > User notifications > Policy tips > Show the policy tip as a dialog for the end user before send. | Found: Select Full directory under Admin units. ... On the Define policy settings page, select Create or customize advanced DLP rules. ... Select Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only). | Fix: Replace the path in front matter and the rendered table with 'Data loss prevention > Policies > Create policy > Custom > Custom > Admin units > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only)'. These additions supply the administrative scope and wizard heading documented at https://learn.microsoft.com/purview/dlp-osp-get-started. | Source: https://learn.microsoft.com/purview/dlp-osp-get-started
-- [supported, minor] controls[2].ui; Governance controls table; Governance guidance / admin-path: The Purview override path goes through Data loss prevention > Policies > Create policy > Custom > Custom > Exchange email > Create or customize advanced DLP rules > Create rule > User notifications > Allow override from M365 services. | Found: Select Full directory under Admin units. ... On the Define policy settings page, select Create or customize advanced DLP rules. ... If already selected, uncheck the Allow override from M365 services option. | Fix: Replace the path in front matter and the rendered table with 'Data loss prevention > Policies > Create policy > Custom > Custom > Admin units > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Allow override from M365 services'. These additions supply the administrative scope and wizard heading documented at https://learn.microsoft.com/purview/dlp-osp-get-started. | Source: https://learn.microsoft.com/purview/dlp-osp-get-started
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Purview policy-creation path reaches Show the policy tip as a dialog for the end user before send. | Found: Select Full directory under Admin units. ... On the Define policy settings page, select Create or customize advanced DLP rules. ... Select Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only). | Fix: Replace controls[1].ui.path and its rendered path with 'Data loss prevention > Policies > Create policy > Categories > Custom > Regulations > Custom > Admin units > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only)', following https://learn.microsoft.com/purview/dlp-osp-get-started. These additions restore headings and the administrative-scope selection; the existing route reaches the correct control. | Source: https://learn.microsoft.com/purview/dlp-osp-get-started
+- [supported, minor] controls[2].ui; Governance controls table; Risk assessment; Governance guidance / admin-path: The printed Purview policy-creation path reaches Allow override from M365 services. | Found: Select Full directory under Admin units. ... On the Define policy settings page, select Create or customize advanced DLP rules. ... Set the User notifications toggle to On. ... If already selected, uncheck the Allow override from M365 services option. | Fix: Replace controls[2].ui.path and its rendered path with 'Data loss prevention > Policies > Create policy > Categories > Custom > Regulations > Custom > Admin units > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Allow override from M365 services', following https://learn.microsoft.com/purview/dlp-osp-get-started. These additions restore headings and the administrative-scope selection; the existing route reaches the correct control. | Source: https://learn.microsoft.com/purview/dlp-osp-get-started
 -->

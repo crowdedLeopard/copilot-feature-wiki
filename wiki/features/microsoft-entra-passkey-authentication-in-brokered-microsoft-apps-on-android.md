@@ -109,15 +109,17 @@ changes:
     note: "Corrected: guest-user registration now matches Learn (internal guests supported, external users not); removed unsupported statements on eligibility, data access and autonomy and the Intune deployment remark; narrowed the separate-switch gap to Entra-issued passkeys; extended the passkey types path."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-02"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0

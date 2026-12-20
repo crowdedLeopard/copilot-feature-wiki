@@ -91,15 +91,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -201,8 +203,8 @@ cost: Low. The documented cost is admin time to enable the tip UI and tune rules
 impact: Low. Mac users in the groups an administrator targets see tips where a DLP rule matches; the roadmap lists the Worldwide cloud and Learn documents the tip UI as off by default.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Purview Custom-policy route reaches the User notifications and Policy tips settings area for configuring override. | Found: Set the **User notifications** toggle to **On**. ... Select **Policy tips** ... *If already selected*, uncheck the **Allow override from M365 services** option. | Fix: Extend controls[1].ui.path and the rendered route to 'Data loss prevention > Policies > + Create policy > Custom > Custom > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Policy tips > Allow override from M365 services'. Select the override option when override is intended, rather than following the walkthrough's no-override example. Source: https://learn.microsoft.com/purview/dlp-osp-get-started. | Source: https://learn.microsoft.com/purview/dlp-osp-get-started
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance / admin-path: The printed Purview Custom-policy route reaches the User notifications and Policy tips settings area for configuring override. | Found: Set the **User notifications** toggle to **On**. ... Select **Policy tips** ... *If already selected*, uncheck the **Allow override from M365 services** option. | Fix: Extend controls[1].ui.path and the rendered route to 'Data loss prevention > Policies > + Create policy > Custom > Custom > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Policy tips > Allow override from M365 services'. Select the override option when override is intended, rather than following the walkthrough's no-override example. Source: https://learn.microsoft.com/purview/dlp-osp-get-started. | Source: https://learn.microsoft.com/purview/dlp-osp-get-started
 -->

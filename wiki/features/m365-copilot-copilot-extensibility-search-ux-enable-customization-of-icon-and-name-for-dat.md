@@ -59,12 +59,15 @@ controls:
     note: "Planned on the roadmap; Microsoft has not said where the setting will live or who sets it."
   - governs: "Display name and description of an API-built custom connection"
     scope: "app"
-    ui: null
+    ui:
+      surface: "Microsoft 365 admin center"
+      path: "Copilot > Connectors > Your Connections > connection"
+      docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector"
     api:
       kind: "graph"
       call: "PATCH /v1.0/external/connections/{connectionsId}"
       docs: "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update?view=graph-rest-1.0"
-    note: "The request body sets name (up to 128 characters) and description. Least privileged permission ExternalConnection.ReadWrite.OwnedBy; higher ExternalConnection.ReadWrite.All. Does not set an icon."
+    note: "This path opens the connection pane; Microsoft documents editing names and descriptions for published partner connections. Graph body sets name (up to 128 characters) and description; permission ExternalConnection.ReadWrite.OwnedBy. No icon"
   - governs: "Whether a connection's data is used in Copilot Search and Copilot Chat results"
     scope: "app"
     ui:
@@ -75,7 +78,7 @@ controls:
     note: "AI administrator role. Described for partner data sources; visible by default; changes take up to 30 minutes to propagate."
 confidence: "medium"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-20"
 roadmapModified: "2026-07-06T23:00:50"
 changes:
   - date: "2026-12-01"
@@ -86,19 +89,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-20"
+    note: "Corrected: row 2 now gives the Microsoft 365 admin center path for editing a connection's name and description; Why it matters no longer says API-built connectors share an identical default name and icon."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-20"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 59
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "8163c2e60c22d6df69bea4c2fb33a37a"
+  claims: 63
+  confirmed: 63
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "3ab154d1625bc7023f83a4b899f279fa"
 ---
 
 ## What's changing
@@ -113,7 +120,7 @@ The roadmap item is **In development**, targeted for **September CY2026** at Gen
 
 ## Why it matters
 
-The name a data source shows is what users pick in the Copilot Search filter and what they see beside references in Copilot answers, so it is how they judge where an answer came from. Several API-built custom connectors share a default name and icon today, which makes them hard to tell apart. A customisation option fixes that, and it also lets whoever holds the setting give a source a name or icon that misleads: one that looks like SharePoint or a well-known system.
+The name a data source shows is what users pick in the Copilot Search filter and what they see beside references in Copilot answers, so it is how they judge where an answer came from. The connectors FAQ says API-built custom connectors display a default connection name and icon in the data source filter. A customisation option fixes that, and it also lets whoever holds the setting give a source a name or icon that misleads: one that looks like SharePoint or a well-known system.
 
 Microsoft has not stated what happens on arrival, and no source says existing names or icons change. Expect the change to reach users when someone sets a new name or icon, which makes data source naming a decision for the AI administrators and connector owners, best taken before the option appears.
 
@@ -171,7 +178,7 @@ The cost the sources show is time: connector owners and AI administrators agreei
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Icon and name shown for a data source in Copilot Search and chat (the planned customisation)</strong><br><small>App</small><br><small class="controls__note">Planned on the roadmap; Microsoft has not said where the setting will live or who sets it.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Display name and description of an API-built custom connection</strong><br><small>App</small><br><small class="controls__note">The request body sets name (up to 128 characters) and description. Least privileged permission ExternalConnection.ReadWrite.OwnedBy; higher ExternalConnection.ReadWrite.All. Does not set an icon.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/external/connections/{connectionsId}</code> <a href="https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Display name and description of an API-built custom connection</strong><br><small>App</small><br><small class="controls__note">This path opens the connection pane; Microsoft documents editing names and descriptions for published partner connections. Graph body sets name (up to 128 characters) and description; permission ExternalConnection.ReadWrite.OwnedBy. No icon</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connection <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/external/connections/{connectionsId}</code> <a href="https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a connection's data is used in Copilot Search and Copilot Chat results</strong><br><small>App</small><br><small class="controls__note">AI administrator role. Described for partner data sources; visible by default; changes take up to 30 minutes to propagate.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connection › Copilot Visibility <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -190,13 +197,4 @@ Microsoft Learn documents no setting for the planned icon and name customisation
 risk: Low. The roadmap describes a change to the icon and name a data source shows, not to what data it holds or who can see it.
 cost: Low. No licence or charge specific to this feature is published; the known cost is time spent agreeing and applying data source names.
 impact: Low. Users of Copilot Search and chat notice only when a data source's name or icon is changed; connector owners and AI administrators do the work.
--->
-
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: Several API-built custom connectors / behaviour: Several API-built custom connectors share an identical default name and icon today. | Found: Searched: 'Copilot connectors API default connection name icon identical same multiple connectors'. Read connectors FAQ: it says 'a default connection name and icon', not that different connections have identical names and icons. | Fix: Replace 'Several API-built custom connectors share a default name and icon today, which makes them hard to tell apart.' with 'The connectors FAQ says API-built custom connectors display a default connection name and icon in the data source filter.'
-- [contradicted, blocker] controls[1].ui; Governance controls: row 2 Admin UI / absence: Microsoft has not documented an admin UI for editing an API-built custom connection's name and description. | Found: For each connector type, the Microsoft 365 admin center supports the following operations. | Operation | Connectors by Microsoft | Connectors by partners | | Edit a published connection | ... | ✔️ Name ✔️ Description | | Fix: Replace controls[1].ui null with surface 'Microsoft 365 admin center', path 'Copilot > Connectors > Your Connections > connection', and docs 'https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector'. Add to its note: 'This path opens the connection pane; Microsoft documents editing names and descriptions for published partner connections.' Replace the matching rendered Admin UI cell accordingly; do not invent an editing-button label. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: any Microsoft 365 plan / licensing: The prerequisites table says any Microsoft 365 plan supports synced connectors in Microsoft Search. | Found: | Microsoft 365 (any plan) | ✅ | ❌ | ❌ | | Fix: After the prerequisites paragraph add: 'The Copilot Search FAQ separately says connectors are licensed separately and may require Microsoft 365 E5, Microsoft Viva or additional capacity units.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-faq, whose licensing answer differs from the prerequisites table. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites
 -->

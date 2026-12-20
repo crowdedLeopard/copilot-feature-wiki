@@ -93,7 +93,7 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (November 2026); the notice says no configuration is required."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-12-01"
+updated: "2026-12-20"
 roadmapModified: "2026-11-11T00:51:09"
 changes:
   - date: "2026-11-22"
@@ -112,19 +112,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 68 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-20"
+    note: "Added that eDiscovery holds need an eligible licence on the organiser whose OneDrive is held, and narrowed the Facilitator blocking note to what the Facilitator setup page states."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-20"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 66
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "9326a601c3c1e1a1b7d5d4eef6010911"
+  claims: 74
+  confirmed: 74
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "dfb57740847a6e3a360634ce4c021bfd"
 ---
 
 ## What's changing
@@ -147,7 +151,7 @@ The change arrives on its own: the default is on and the notice names no setting
 
 **Data exposure**
 
-- New non-channel notes, including text other participants type and Facilitator's AI-generated notes, sit in one person's OneDrive Meetings folder: the organiser's (MC1523076). Anything scoped to the note-starter's OneDrive, such as a retention policy, an eDiscovery custodian list or a hold, will not cover new notes unless it also covers the organiser. Microsoft Learn says retention policies can be scoped to individual OneDrive accounts (https://learn.microsoft.com/purview/retention-settings#locations), that an eDiscovery hold is placed on the OneDrive accounts of the people in a case (https://learn.microsoft.com/purview/edisc-hold-create), and that a search by specific data sources searches only the locations specified in the data source (https://learn.microsoft.com/purview/edisc-data-sources).
+- New non-channel notes, including text other participants type and Facilitator's AI-generated notes, sit in one person's OneDrive Meetings folder: the organiser's (MC1523076). Anything scoped to the note-starter's OneDrive, such as a retention policy, an eDiscovery custodian list or a hold, will not cover new notes unless it also covers the organiser. Microsoft Learn says retention policies can be scoped to individual OneDrive accounts (https://learn.microsoft.com/purview/retention-settings#locations), that an eDiscovery hold is placed on the OneDrive accounts of the people in a case (https://learn.microsoft.com/purview/edisc-hold-create), and that a search by specific data sources searches only the locations specified in the data source (https://learn.microsoft.com/purview/edisc-data-sources). eDiscovery holds require an eligible licence on every user whose content is preserved, so confirm the organiser's assigned subscription includes eDiscovery hold rights before placing their OneDrive on hold (https://learn.microsoft.com/purview/edisc-hold-create).
 - The SharePoint and OneDrive retention page marks Facilitator notes support as preview (https://learn.microsoft.com/purview/retention-policies-sharepoint#what's-included-for-retention-and-deletion), while the Facilitator Purview page lists it as supported (https://learn.microsoft.com/purview/ai-teams-facilitator).
 - Notes created before the change are not moved, so the same meeting series can have notes in more than one OneDrive. Check both locations when searching or placing holds.
 
@@ -220,7 +224,7 @@ No row below chooses where notes are stored: Microsoft Learn documents no settin
 
 Microsoft Learn's admin policies page gives two places for this. IsCollabMeetingNotesFluidEnabled is described there as controlling collaborative meeting notes creation in Teams and applying to the entire tenant, and the Facilitator page names it for AI-generated notes; but that page's creation-path table lists IsLoopEnabled for a Teams private meeting. For notes created in Teams New Calendar, the same page says the SharePoint property does not apply and lists the Cloud Policy settings Create and view Loop files in Microsoft apps that support Loop and Create and view Loop files in Outlook instead (https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration).
 
-Blocking Facilitator stops Facilitator, not Loop notes started by people.
+Blocking Facilitator controls whether the Facilitator app is available.
 
 ## Open questions
 
@@ -233,11 +237,4 @@ Blocking Facilitator stops Facilitator, not Loop notes started by people.
 risk: Medium. Newly created notes move from the note-starter's OneDrive to the organiser's, so retention, hold and leaver handling that assumes the starter's OneDrive no longer matches where new notes are; Microsoft's notice asks administrators to review this.
 cost: Low. Microsoft's notice and the roadmap item name no new licence or charge; the cost is admin time to update guidance, plus where the files count against OneDrive storage. Microsoft Learn says Loop files in OneDrive follow that location's quotas.
 impact: Medium. Anyone who starts notes in a meeting they did not organise stops owning the file, and organisers become owners of files others created. The notes experience in Teams is described as unchanged for participants.
--->
-
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure, hold scoping and recommendation to check both locations / applicability: An eDiscovery hold is placed on the OneDrive accounts of the people in a case. | Found: eDiscovery holds **require an eligible license on every user whose content you preserve**. Frontline subscriptions such as Office 365 F1 and F3 don't include the rights required to be the *target* of an eDiscovery hold. | Fix: Add to the hold-scoping sentence: 'eDiscovery holds require an eligible licence on every user whose content is preserved, so confirm the organiser's assigned subscription includes eDiscovery hold rights before placing their OneDrive on hold.' Cite https://learn.microsoft.com/purview/edisc-hold-create. | Source: https://learn.microsoft.com/purview/edisc-hold-create
-- [unsupported, blocker] Governance controls, closing sentence / applicability: Blocking Facilitator stops Facilitator but does not stop Loop notes started by people. | Found: Searched: "Facilitator" "blocked" "collaborative notes"; "Facilitator" "manual" "notes" "disable"; "Facilitator" "notes" "manually". Read Facilitator setup, Loop admin policies and Update-M365TeamsApp; no statement that blocking the app leaves manually started notes unaffected. | Fix: Replace the sentence with: 'Blocking Facilitator controls whether the Facilitator app is available.' The cited https://learn.microsoft.com/microsoftteams/facilitator-teams supports this narrower statement.
 -->

@@ -111,15 +111,17 @@ changes:
     note: "Corrected: Entra ID OIDC is now qualified as Subscription Edition only (November 2024 build or later, connector agent 3.1.2.0 or later, HTTPS); added the setup page's full-control instruction for the indexing account; connection path now ends at Create."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 100
-  confirmed: 99
+  claims: 104
+  confirmed: 103
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -241,10 +243,10 @@ cost: Low. Microsoft says synced connector indexing costs nothing extra with Mic
 impact: Low. Nobody notices until an administrator deploys a connection; after that, users who can see SharePoint Server content find it in Copilot and Microsoft Search.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: This is a Microsoft-built connector deployed in the Microsoft 365 admin center. | Found: The articles in this section provide information about how to deploy connectors published by Microsoft in the Microsoft 365 admin center. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview to sources to support the Microsoft-published connector classification. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview
-- [supported, minor] Risk assessment: Security & identity; Governance guidance; Open questions / behaviour: The deployment page offers Basic authentication as deprecated and to be removed. | Found: Basic (deprecated) — Enter a username and password. This option is deprecated and will be removed. | Fix: Keep the connector-specific statement, and add: 'Separately, SharePoint Server Subscription Edition documentation says Basic authentication support ended July 14, 2026, with eventual removal for all scenarios.' Cite https://learn.microsoft.com/sharepoint/what-s-new/what-s-deprecated-or-removed-from-sharepoint-server-subscription-edition#basic-authentication. This is the server support deadline, not a published connector removal date. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment
-- [contradicted, minor] Governance guidance versus controls / consistency: Every control the governance checklist asks readers to set or check has a controls-table row. | Found: Confirm Microsoft Entra Connect Sync ... Choose Windows (NTLM), or Entra ID OIDC ... Write a connection description ... Check sample items on the Index browser ... Review the connection's Detail and Error tabs | Fix: The checklist's directory-sync verification, source-permission review, authentication/indexing-account configuration, connection description, Index browser/Check user access and Detail/Error monitoring have no corresponding controls-table rows. Remove these checklist bullets from Governance guidance to make it agree with the existing table; keep the verified explanations in the other sections. Do not add control rows as part of this correction.
+- [supported, minor] What's changing; Governance controls / behaviour: This is a Microsoft-built connector deployed in the Microsoft 365 admin center. | Found: The articles in this section provide information about how to deploy connectors published by Microsoft in the Microsoft 365 admin center. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview to sources for the Microsoft-published connector classification. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview
+- [supported, minor] Risk assessment: Security & identity; Governance guidance; Open questions / behaviour: The connector offers deprecated Basic authentication that will be removed. | Found: Basic (deprecated) — Enter a username and password. This option is deprecated and will be removed. | Fix: Keep the connector-specific statement and add: 'Separately, SharePoint Server Subscription Edition documentation says Basic authentication support ended July 14, 2026, and it will eventually be removed for all scenarios.' Cite https://learn.microsoft.com/sharepoint/what-s-new/what-s-deprecated-or-removed-from-sharepoint-server-subscription-edition#basic-authentication. This is not the connector removal date. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/sharepoint-server-deployment
+- [contradicted, minor] Governance guidance versus Governance controls table / consistency: Every control the governance checklist asks the reader to configure or check has a corresponding table row. | Found: Checklist: Confirm Microsoft Entra Connect Sync; Choose Windows (NTLM), or Entra ID OIDC; Write a connection description; Check sample items on the Index browser; Review ... Detail and Error tabs. Table: creation, access, exclusions, visibility, licences. | Fix: The directory-sync verification, source-permission review, authentication/indexing-account configuration, connection description, Index browser/Check user access and Detail/Error monitoring checklist steps have no corresponding table rows. Remove those checklist bullets from Governance guidance, including the After rollout user-access recheck, while retaining the verified explanations elsewhere. Do not add rows in this correction.
 -->

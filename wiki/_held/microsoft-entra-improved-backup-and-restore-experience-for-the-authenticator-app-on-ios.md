@@ -78,18 +78,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 64
+  confirmed: 63
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "1515a458f00cfec182adff7221d18940"
 ---
 
@@ -180,8 +182,10 @@ cost: Low. The only cost shown is admin and help desk time for users who must si
 impact: Low. Only users who turn on the iCloud backup and then change iPhone notice it, and nothing is documented as changing for anyone else.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Why it matters / absence: Microsoft has not stated whether any existing behaviour changes for users who do nothing. | Found: Users who already have iCloud and iCloud Keychain backup enabled for the Authenticator app—and have device-bound Authenticator passkeys on their old device—will automatically benefit from this improved experience. | Fix: Replace the sentence with: 'Backup requires user enablement. Separately, Microsoft announced an updated iOS restore flow starting August 2026 for users with iCloud and iCloud Keychain backup already enabled and device-bound Authenticator passkeys on their old device; no further admin or user action is required.' Cite https://learn.microsoft.com/entra/fundamentals/whats-new#june-2026. Do not identify that separate announcement as the launch of roadmap item 498158. | Source: https://learn.microsoft.com/entra/fundamentals/whats-new#june-2026
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] What's changing / behaviour: TOTP means time-based one-time passcodes. | Found: time-based one-time passcodes (TOTP) | Fix: Add https://learn.microsoft.com/entra/identity/authentication/concept-authentication-authenticator-app to sources to support the expansion of TOTP. | Source: https://learn.microsoft.com/entra/identity/authentication/concept-authentication-authenticator-app
 -->

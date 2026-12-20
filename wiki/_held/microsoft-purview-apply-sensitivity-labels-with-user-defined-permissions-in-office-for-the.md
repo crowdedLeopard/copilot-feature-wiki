@@ -120,18 +120,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 83 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
+  claims: 83
+  confirmed: 82
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "ce95cc4c1a7c23378ed70bc38d1ff049"
 ---
 
@@ -234,8 +236,10 @@ cost: Low. The Microsoft Purview service description lists manual sensitivity la
 impact: Medium. Only users who are published a label configured for user-defined permissions notice, and only in Word, Excel and PowerPoint for the web.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Why it matters; Risk assessment: Data exposure / behaviour: Relabelling a user-defined permissions file with a label that does not apply encryption removes the original encryption, without a permissions qualification. | Found: In the cases where the new label encryption is applied or the original encryption is removed, this happens only if the user who applies the label has a usage right or role that supports this action: | Fix: Qualify the relabelling sentences in Why it matters and Risk assessment: Data exposure with: 'This happens only if the user applying the label has the Export or Full Control usage right, is the Rights Management issuer or Rights Management owner, or is a super user.' These are the conditions in https://learn.microsoft.com/purview/encryption-sensitivity-labels#what-happens-to-existing-encryption-when-a-labels-applied. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The label-editing path through scope, Files & other data assets and Control access reaches the Access control page for configuring the prompt. | Found: on the Choose protection settings for the types of items you selected page, make sure you select Control access. ... On the Access control page, select one of the following options | Fix: Extend controls[0].ui.path and the matching table path to 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Let users assign permissions when they apply the label > In Word, PowerPoint, and Excel, prompt users to specify permissions'. The existing note already gives these final choices. The entry and editing steps are documented on the already-cited https://learn.microsoft.com/purview/create-sensitivity-labels; the protection choices are documented on https://learn.microsoft.com/purview/encryption-sensitivity-labels. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The label-editing path through scope, Files & other data assets and Control access reaches the Access control page in the Microsoft Purview portal. | Found: On the Choose protection settings for the types of items you selected page, make sure you select Control access. ... On the Access control page, select one of the following options: ... Configure access control settings | Fix: Extend controls[0].ui.path and the matching table path to 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Let users assign permissions when they apply the label > In Word, PowerPoint, and Excel, prompt users to specify permissions'. The entry, editing and scope steps are documented on the already-cited https://learn.microsoft.com/purview/create-sensitivity-labels; the protection settings are documented on https://learn.microsoft.com/purview/encryption-sensitivity-labels. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
 -->

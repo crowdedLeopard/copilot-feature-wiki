@@ -108,15 +108,17 @@ changes:
     note: "Corrected after the independent check: the permanent-deletion path now includes the Tell us what you're looking for page, the audit note says where each role is assigned, the notes record checklist steps without table rows, and target dates match the roadmap records."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 108 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-20"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 84
+  claims: 108
+  confirmed: 107
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -220,9 +222,9 @@ cost: Medium. Microsoft's service description lists Microsoft 365 E5/A5/G5, Micr
 impact: Low. Priority Cleanup admins and approvers work with it. End users see a retention label named after the policy on files it identifies.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui / admin-path: The static route goes through Choose the type of priority cleanup > Static > Policy for SharePoint/OneDrive > Tell us what you're looking for > Choose what to do with the content. | Found: For Choose the type of priority cleanup, select Adaptive or Static then select Next. For Static scope, select Policy for SharePoint/OneDrive For the Tell us what you're looking for page, enter text into the KeyQL editor box | Fix: The intermediate steps are supported by the cited standard-workflow page, and the final page is supported by https://learn.microsoft.com/purview/priority-cleanup-permanent-deletion. Finish controls[2].ui.path at the documented option: 'Solutions > Data Lifecycle Management > Priority cleanup > + Create a priority cleanup > Choose the type of priority cleanup > Static > Policy for SharePoint/OneDrive > Tell us what you're looking for > Choose what to do with the content > Delete data permanently'. The existing note already names this option. | Source: https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint
-- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls / consistency: Four checklist controls have no corresponding controls-table row. | Found: This table does not yet have rows for four checklist steps: reviewing Organization Management membership, turning on auditing, assigning approver roles, and the simulation review before a policy is turned on. | Fix: The checklist steps for Organization Management membership, enabling auditing, assigning approver roles and reviewing simulation before policy activation have no table rows. Retain the existing explicit disclosure of these four gaps; do not add unverified paths or new rows in this correction.
+- [supported, minor] controls[2].ui; Governance controls / admin-path: The static permanent-deletion route passes through Choose the type of priority cleanup > Static > Policy for SharePoint/OneDrive > Tell us what you're looking for > Choose what to do with the content. | Found: For Choose the type of priority cleanup, select Adaptive or Static then select Next. For Static scope, select Policy for SharePoint/OneDrive. For the Tell us what you're looking for page, enter text into the KeyQL editor box | Fix: The intermediate steps are documented on the already-cited standard-workflow page, and the final settings page is documented at https://learn.microsoft.com/purview/priority-cleanup-permanent-deletion. Complete controls[2].ui.path as 'Solutions > Data Lifecycle Management > Priority cleanup > + Create a priority cleanup > Choose the type of priority cleanup > Static > Policy for SharePoint/OneDrive > Tell us what you're looking for > Choose what to do with the content > Delete data permanently'. The existing path reaches the correct page and its note already names the option. | Source: https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint
+- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls / consistency: Four checklist controls have no corresponding controls-table row. | Found: This table does not yet have rows for four checklist steps: reviewing Organization Management membership, turning on auditing, assigning approver roles, and the simulation review before a policy is turned on. | Fix: The checklist steps for Organization Management membership, enabling auditing, assigning approver roles and simulation review before policy activation have no table rows. Retain the existing explicit disclosure of these gaps; do not add unverified paths or new rows in this correction.
 -->
