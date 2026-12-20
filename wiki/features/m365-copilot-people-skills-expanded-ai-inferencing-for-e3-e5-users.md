@@ -50,7 +50,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Settings > Data access > People Skills in Microsoft Copilot > Settings > Manage skill inferencing by AI"
+      path: "Copilot > Settings > Data access > People Skills in Microsoft Copilot > Settings > Manage skill inferencing by AI > E3 and E5 licensed users checkbox"
       docs: "https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library"
     api: null
     note: "Check the box for E3 and E5 licensed users. Needs People Skills set up and at least one Microsoft Copilot licence in the tenant."
@@ -58,7 +58,7 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Settings > Viva > Settings > Feature access management > People Skills > Add policy"
+      path: "Settings > Viva > Settings > Feature access management > People Skills > Add policy > Apps and services > People Skills > Feature > Skills AI Inferencing > Access setting"
       docs: "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls"
     api:
       kind: "powershell"
@@ -69,18 +69,18 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Settings > Viva > Settings > Feature access management > People Skills > Add policy"
+      path: "Settings > Viva > Settings > Feature access management > People Skills > Add policy > Apps and services > People Skills > Feature > Show AI-Inferred skills > Access setting"
       docs: "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls"
     api:
       kind: "powershell"
-      call: "Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId ShowAISkills -Name <policy name> -IsFeatureEnabled $false -Everyone"
+      call: "Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId ShowAISkills -Name <policy name> -IsFeatureEnabled $false -GroupIds <groups>"
       docs: "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls"
     note: "In the policy, select the Show AI-Inferred skills feature. Child of Skills Profile Visibility."
   - governs: "Whether People Skills user experiences are on for selected users (parent of all controls)"
     scope: "group"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Settings > Viva > Settings > Feature access management > People Skills > Add policy"
+      path: "Settings > Viva > Settings > Feature access management > People Skills > Add policy > Apps and services > People Skills > Feature > People Skills user experiences > Access setting"
       docs: "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls"
     api:
       kind: "powershell"
@@ -97,7 +97,7 @@ controls:
     note: "Historical data remains in Viva Insights after sharing is turned off."
 confidence: "high"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-20"
 roadmapModified: "2026-02-12T00:15:53"
 changes:
   - date: "2026-11-29"
@@ -106,19 +106,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-20"
+    note: "Corrected the Show AI-inferred skills PowerShell call to target groups with -GroupIds, completed the admin paths to each control, and removed the AI-restricted skills checklist step."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-20"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 64
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "3354b626d7c4fef4801e7bb8dd3d2400"
+  contradicted: 0
+  attempts: 0
+  hash: "b2fd89a13807f08a4907052c51e7a477"
 ---
 
 ## What's changing
@@ -174,7 +178,6 @@ The gain Microsoft describes is better skills coverage for workforce analytics a
 - Decide with privacy, HR and works council representatives whether AI may infer skills from the email, files, chats and meetings of all Microsoft 365 E3/E5 users.
 - Check which users hold Microsoft 365 E3/E5 rather than Office 365 E3/E5, since only Microsoft 365 licences are eligible.
 - Create Feature access management policies that set Skills AI Inferencing to Off for groups that must be excluded (row 2), and allow up to 72 hours for them to take effect before ticking the checkbox.
-- Mark confidential or sensitive skills as AI-restricted in the skills library.
 
 ### At rollout
 - Tick the E3/E5 checkbox under Manage skill inferencing by AI (row 1).
@@ -193,10 +196,10 @@ The gain Microsoft describes is better skills coverage for workforce analytics a
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether AI skill inferencing is on for all Microsoft 365 E3/E5 licensed users</strong><br><small>Tenant</small><br><small class="controls__note">Check the box for E3 and E5 licensed users. Needs People Skills set up and at least one Microsoft Copilot licence in the tenant.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › Data access › People Skills in Microsoft Copilot › Settings › Manage skill inferencing by AI <a href="https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether AI can infer skills for selected users or groups (Skills AI Inferencing)</strong><br><small>Group</small><br><small class="controls__note">In the policy, select Feature Skills AI Inferencing and an Access setting; Off is a hard disable. Up to 20 users or groups per policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Feature access management › People Skills › Add policy <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId SkillsInferencing -Name &lt;policy name&gt; -IsFeatureEnabled $false -GroupIds &lt;groups&gt;</code> <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether AI-inferred skills are shown to colleagues and shared with other Microsoft 365 apps</strong><br><small>Group</small><br><small class="controls__note">In the policy, select the Show AI-Inferred skills feature. Child of Skills Profile Visibility.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Feature access management › People Skills › Add policy <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId ShowAISkills -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether People Skills user experiences are on for selected users (parent of all controls)</strong><br><small>Group</small><br><small class="controls__note">Turning this off permanently deletes the affected users' skills data.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Feature access management › People Skills › Add policy <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId SkillsUserExperienceControl -Name &lt;policy name&gt; -IsFeatureEnabled $false -GroupIds &lt;groups&gt;</code> <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether AI skill inferencing is on for all Microsoft 365 E3/E5 licensed users</strong><br><small>Tenant</small><br><small class="controls__note">Check the box for E3 and E5 licensed users. Needs People Skills set up and at least one Microsoft Copilot licence in the tenant.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › Data access › People Skills in Microsoft Copilot › Settings › Manage skill inferencing by AI › E3 and E5 licensed users checkbox <a href="https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether AI can infer skills for selected users or groups (Skills AI Inferencing)</strong><br><small>Group</small><br><small class="controls__note">In the policy, select Feature Skills AI Inferencing and an Access setting; Off is a hard disable. Up to 20 users or groups per policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Feature access management › People Skills › Add policy › Apps and services › People Skills › Feature › Skills AI Inferencing › Access setting <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId SkillsInferencing -Name &lt;policy name&gt; -IsFeatureEnabled $false -GroupIds &lt;groups&gt;</code> <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether AI-inferred skills are shown to colleagues and shared with other Microsoft 365 apps</strong><br><small>Group</small><br><small class="controls__note">In the policy, select the Show AI-Inferred skills feature. Child of Skills Profile Visibility.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Feature access management › People Skills › Add policy › Apps and services › People Skills › Feature › Show AI-Inferred skills › Access setting <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId ShowAISkills -Name &lt;policy name&gt; -IsFeatureEnabled $false -GroupIds &lt;groups&gt;</code> <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether People Skills user experiences are on for selected users (parent of all controls)</strong><br><small>Group</small><br><small class="controls__note">Turning this off permanently deletes the affected users' skills data.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Feature access management › People Skills › Add policy › Apps and services › People Skills › Feature › People Skills user experiences › Access setting <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId SkillsUserExperienceControl -Name &lt;policy name&gt; -IsFeatureEnabled $false -GroupIds &lt;groups&gt;</code> <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether People Skills data, including unconfirmed AI-inferred skills, is shared with Viva Insights</strong><br><small>Tenant</small><br><small class="controls__note">Historical data remains in Viva Insights after sharing is turned off.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Data management › People Skills › Settings › People Skills in Viva Insights › Allow skills in Viva Insights <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -221,14 +224,9 @@ cost: Low. Microsoft states People Skills needs no separate licence, and the E3/
 impact: Medium. Nobody notices until an admin opts in; after that every Microsoft 365 E3/E5 user's profile card can gain AI-inferred skills that colleagues see by default.
 -->
 
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].api; controls[2].scope; Governance controls: row 3; Governance guidance: After rollout / command: The -Everyone call shown alongside the group-scoped Show AI-Inferred skills control implements disabling sharing for selected groups. | Found: The Everyone switch specifies that the policy applies to all users in the organization. The GroupIds parameter specifies the email addresses or security group object IDs (GUIDs) of groups that the updated policy applies to. | Fix: Replace controls[2].api.call and its rendered copy with 'Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId ShowAISkills -Name <policy name> -IsFeatureEnabled $false -GroupIds <groups>'. This preserves the documented operation while matching the row's group scope and the checklist's selected-group instruction; -Everyone instead applies tenant-wide. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: row 1 / admin-path: The tenant-wide E3/E5 control is reached through Copilot > Settings > Data access > People Skills in Microsoft Copilot > Settings > Manage skill inferencing by AI. | Found: select Settings > Data access and then People Skills in Microsoft Copilot. On the Manage People Skills for your organization page, Select Settings Select Manage skill inferencing by AI Check the box to enable AI-powered inferencing for E3 and E5 licensed users | Fix: Complete controls[0].ui.path and its rendered copy as 'Copilot > Settings > Data access > People Skills in Microsoft Copilot > Settings > Manage skill inferencing by AI > E3 and E5 licensed users checkbox'. The cited page supports every printed step, but the route stops before the checkbox. | Source: https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library
-- [supported, minor] controls[1].ui; Governance controls: row 2 / admin-path: The Skills AI Inferencing policy is reached through Settings > Viva > Settings > Feature access management > People Skills > Add policy. | Found: Navigate to Settings in the left rail of the Microsoft 365 admin center Select Viva Select Settings and then Select Feature access management Once you're in Feature access management, select People Skills Click on Add policy | Fix: Complete controls[1].ui.path and its rendered copy as 'Settings > Viva > Settings > Feature access management > People Skills > Add policy > Apps and services > People Skills > Feature > Skills AI Inferencing > Access setting'. The existing route reaches policy creation but stops before the feature and access choices. | Source: https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls
-- [supported, minor] controls[2].ui; Governance controls: row 3 / admin-path: The Show AI-Inferred skills policy is reached through Settings > Viva > Settings > Feature access management > People Skills > Add policy. | Found: Click on Add policy Select People Skills in Apps and services Select the Feature you'd like to configure, for example People Skills user experiences Select your Access setting, for example Off | Fix: Complete controls[2].ui.path and its rendered copy as 'Settings > Viva > Settings > Feature access management > People Skills > Add policy > Apps and services > People Skills > Feature > Show AI-Inferred skills > Access setting'. The existing route reaches policy creation but stops before the feature and access choices. | Source: https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls
-- [supported, minor] controls[3].ui; Governance controls: row 4 / admin-path: The People Skills user experiences policy is reached through Settings > Viva > Settings > Feature access management > People Skills > Add policy. | Found: Click on Add policy Select People Skills in Apps and services Select the Feature you'd like to configure, for example People Skills user experiences Select your Access setting, for example Off | Fix: Complete controls[3].ui.path and its rendered copy as 'Settings > Viva > Settings > Feature access management > People Skills > Add policy > Apps and services > People Skills > Feature > People Skills user experiences > Access setting'. The existing route reaches policy creation but stops before the feature and access choices. | Source: https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist instruction to mark sensitive skills AI-restricted has a corresponding controls-table row. | Found: Checklist: 'Mark confidential or sensitive skills as AI-restricted in the skills library.' The controls table covers E3/E5 enablement, Skills AI Inferencing, Show AI-inferred skills, People Skills user experiences and Viva Insights sharing, not AI-restricted skills. | Fix: Remove 'Mark confidential or sensitive skills as AI-restricted in the skills library.' from Governance guidance: Before rollout because this checklist control has no corresponding row. Retain the supported description of AI-restricted skills in Risk assessment.
+- [supported, minor] controls[0].ui / admin-path: The E3/E5 checkbox is under Copilot > Settings > Data access > People Skills in Microsoft Copilot > Settings > Manage skill inferencing by AI. | Found: select Settings > Data access and then People Skills in Microsoft Copilot. On the Manage People Skills for your organization page, Select Settings Select Manage skill inferencing by AI Check the box to enable AI-powered inferencing for E3 and E5 licensed users | Fix: Add to the existing row note: 'The Set up People Skills page gives another route: Copilot > Settings > View all > People Skills in Microsoft Copilot > Go to People Skills to set up and manage (https://learn.microsoft.com/copilot/manage/people-skills-setup).' Keep the existing path: its cited E3/E5 instructions support it, including the descriptive checkbox wording. | Source: https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library
+- [supported, minor] What's changing; Risk assessment; Governance guidance / behaviour: Initial inferred skills for Microsoft 365 E3/E5 users may take up to 15 days to appear. | Found: Once AI-powered inferencing is turned on for Microsoft 365 E3/E5 licensed users, it may take up to 15 days for inferred skills to be added to their profiles. | Fix: After the existing initial-timing sentence in What's changing, add: 'The Set up People Skills page gives a general initial-inference window of 48 hours to five days (https://learn.microsoft.com/copilot/manage/people-skills-setup), rather than the E3/E5 section's up-to-15-day window.' Retain the E3/E5-specific timing. | Source: https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library
 -->

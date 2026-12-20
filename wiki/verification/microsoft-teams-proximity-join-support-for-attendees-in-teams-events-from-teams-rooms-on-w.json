@@ -3,7 +3,7 @@
   "roadmapId": 568781,
   "title": "Microsoft Teams Rooms: proximity join for attendees of Teams events",
   "status": "verified-with-gaps",
-  "date": "2026-11-29",
+  "date": "2026-12-20",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 70,
-    "confirmed": 70,
+    "claims": 67,
+    "confirmed": 67,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The rollout, default availability, licensing context and documented Bluetooth controls are supported. The cited Learn pages opened successfully despite the pre-check's throttling errors. One minor correction should acknowledge that Plan for Teams events lists no Android support for large-audience events, alongside the conflicting comparison table and rollout notice.",
+  "summary": "Pass. The roadmap and supplied Microsoft notice support the rollout and default state, and Microsoft Learn supports the licensing background and both control routes. One minor correction should acknowledge the additional Android event-support conflict on the Plan for Teams events page.",
   "claims": [
     {
       "n": 1,
-      "where": "title; What's changing",
+      "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "Microsoft is adding attendee proximity join for Microsoft Teams events.",
+      "claim": "Microsoft is adding attendee proximity join for Teams Rooms on Windows and Android.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Attendees can take advantage of proximity join with Teams Rooms on Windows and/or Android for fast, effortless connection to nearby room systems during Teams events",
+      "quote": "Attendees can take advantage of proximity join with Teams Rooms on Windows and/or Android",
       "severity": null,
       "fix": null
     },
@@ -39,62 +39,18 @@
       "n": 2,
       "where": "summary; What's changing; Scope",
       "type": "record",
-      "claim": "The rollout includes Teams Rooms on Windows.",
+      "claim": "The roadmap names town halls, webinars and structured meetings as supported event scenarios.",
       "status": "supported",
-      "source": "Message Center post MC1461157",
-      "quote": "We are introducing attendee proximity join for Microsoft Teams Rooms on Windows and Android",
+      "source": "roadmap record",
+      "quote": "during Teams events, such as town halls, webinars, and structured meetings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Scope",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The rollout includes Teams Rooms on Android.",
-      "status": "supported",
-      "source": "Message Center post MC1461157",
-      "quote": "We are introducing attendee proximity join for Microsoft Teams Rooms on Windows and Android",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "The roadmap names town halls among the supported event types.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "during Teams events, such as town halls, webinars, and structured meetings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "The roadmap names webinars among the supported event types.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "during Teams events, such as town halls, webinars, and structured meetings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "The roadmap names structured meetings among the supported event types.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "during Teams events, such as town halls, webinars, and structured meetings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing; Why it matters",
-      "type": "record",
-      "claim": "Attendees can connect to nearby room systems with fewer steps when joining events.",
+      "claim": "The feature simplifies connecting to nearby room systems with fewer steps.",
       "status": "supported",
       "source": "Message Center post MC1461157",
       "quote": "This enhancement simplifies the meeting join experience and helps users connect to the appropriate room device with fewer steps.",
@@ -102,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What's changing; Scope; rationale: impact",
+      "n": 4,
+      "where": "What's changing; Scope: Who",
       "type": "record",
-      "claim": "The affected users are people using Teams Rooms on Windows or Android to join Teams events.",
+      "claim": "The notice identifies users who use Teams Rooms on Windows or Android to join Teams events as affected.",
       "status": "supported",
       "source": "Message Center post MC1461157",
       "quote": "Users who leverage Microsoft Teams Rooms on Windows or Android to join Teams events.",
@@ -113,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 5,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale",
       "type": "default",
-      "claim": "The default state is on: the functionality becomes available automatically during rollout.",
+      "claim": "The feature is on by default and arrives automatically without administrator enablement.",
       "status": "supported",
       "source": "Message Center post MC1461157",
       "quote": "This functionality will be available by default as part of the Microsoft Teams Rooms experience.",
@@ -124,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 6,
       "where": "summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "Microsoft says no administrator action is required to enable this feature.",
+      "claim": "Microsoft says no action is required to enable the feature.",
       "status": "supported",
       "source": "Message Center post MC1461157",
       "quote": "No action is required to enable this feature. It will become available automatically during the rollout.",
@@ -135,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 7,
       "where": "summary; What's changing; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Microsoft recommends informing regular Teams event participants about proximity join with nearby rooms.",
+      "claim": "Microsoft recommends informing regular event participants about proximity join with nearby Teams Rooms.",
       "status": "supported",
       "source": "Message Center post MC1461157",
       "quote": "We recommend informing users who regularly participate in Teams events that they can use proximity join with nearby Microsoft Teams Rooms to simplify the room join experience.",
@@ -146,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 8,
       "where": "What's changing",
       "type": "record",
       "claim": "The supplied notice sets no act-by date.",
@@ -157,7 +113,73 @@
       "fix": null
     },
     {
+      "n": 9,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice was updated on 25 September 2026 to give a later timeline.",
+      "status": "supported",
+      "source": "Message Center post MC1461157",
+      "quote": "Updated September 25, 2026: We have updated the timeline. Thank you for your patience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice schedules Targeted Release to begin in early November 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1461157",
+      "quote": "Targeted Release: Rollout will begin in early November 2026 (previously early October)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice expects Targeted Release to complete by mid-November 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1461157",
+      "quote": "is expected to complete by mid-November 2026 (previously late October).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice schedules General Availability to begin in mid-November 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1461157",
+      "quote": "General Availability (Worldwide, GCC, GCC High): Rollout will begin in mid-November 2026 (previously late October)",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice expects General Availability to complete by early December 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1461157",
+      "quote": "is expected to complete by early December 2026 (previously mid-November).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice's General Availability window covers Worldwide, GCC and GCC High.",
+      "status": "supported",
+      "source": "Message Center post MC1461157",
+      "quote": "General Availability (Worldwide, GCC, GCC High)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -168,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 16,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is November CY2026.",
@@ -179,21 +201,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap publishes no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
+      "n": 17,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap release phases are General Availability and Targeted Release.",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -201,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High.",
@@ -212,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 19,
       "where": "front matter: platforms; Scope",
       "type": "record",
       "claim": "The roadmap platforms are Android, Desktop, iOS, Mac, and Teams and Surface Devices.",
@@ -223,87 +234,21 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on 2026-11-04T00:02:09.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-04T00:02:09\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 20,
       "where": "What's changing",
-      "type": "record",
-      "claim": "The notice was updated on 25 September 2026 with a later rollout timeline.",
+      "type": "absence",
+      "claim": "A Microsoft Learn page specifically documenting attendee proximity join in events has not been found.",
       "status": "supported",
-      "source": "Message Center post MC1461157",
-      "quote": "Updated September 25, 2026: We have updated the timeline. Thank you for your patience.",
+      "source": null,
+      "quote": "Searched: \"attendee proximity join\" Teams Rooms events; Teams events attendee proximity join Teams Rooms Windows Android licensing settings 568781. Read rooms/proximity-join, rooms/rooms-release-note and events comparisons; no feature-specific Learn page found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
       "where": "What's changing",
-      "type": "record",
-      "claim": "The notice gives Targeted Release as beginning in early November 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1461157",
-      "quote": "Targeted Release: Rollout will begin in early November 2026 (previously early October)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice gives expected Targeted Release completion by mid-November 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1461157",
-      "quote": "is expected to complete by mid-November 2026 (previously late October).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice gives General Availability as beginning in mid-November 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1461157",
-      "quote": "General Availability (Worldwide, GCC, GCC High): Rollout will begin in mid-November 2026 (previously late October)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice gives expected General Availability completion by early December 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1461157",
-      "quote": "is expected to complete by early December 2026 (previously mid-November).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "No Learn page dedicated to attendee proximity join in Teams events was found at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"attendee proximity join\" \"Teams Rooms\"; \"Teams events\" \"attendee\" \"proximity join\" licensing settings lobby data. Read rooms/proximity-join, rooms/teams-devices-feature-comparison and plan-events; results describe meeting proximity join, not this event rollout.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing",
       "type": "behaviour",
-      "claim": "General proximity join lets a user in the Teams desktop or mobile app invite or nudge a Teams Room into a meeting.",
+      "claim": "General proximity join lets a user in the desktop or mobile Teams app invite or nudge a Teams Room into a Teams meeting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/proximity-join",
       "quote": "Proximity Join is a feature that lets end users use the Teams app on a desktop or mobile device to invite or nudge a Microsoft Teams Room into a Teams meeting.",
@@ -311,21 +256,21 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; rationale: risk",
+      "n": 22,
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "General proximity join uses Bluetooth.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/proximity-join",
-      "quote": "This feature uses wireless technologies that can be individually turned on or off based on the requirements of the environment:\n- Bluetooth\n- Ultrasound (Ultrasonic)",
+      "quote": "This feature uses wireless technologies that can be individually turned on or off based on the requirements of the environment: Bluetooth; Ultrasound (Ultrasonic)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 23,
       "where": "What's changing; Scope",
       "type": "availability",
-      "claim": "Ultrasound proximity join is available on compatible Teams Rooms on Windows consoles.",
+      "claim": "Ultrasound proximity signaling is available on Teams Rooms on Windows with compatible consoles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/proximity-join",
       "quote": "Ultrasound signaling is available on Microsoft Teams Rooms on Windows (from compatible consoles)",
@@ -333,21 +278,32 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing; Scope",
+      "n": 24,
+      "where": "What's changing; Scope: Prerequisites",
       "type": "absence",
-      "claim": "Microsoft has not said every detail of its general meeting proximity join documentation applies unchanged to events.",
+      "claim": "Microsoft has not stated that every detail of the general proximity-join documentation applies unchanged to events.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"attendee proximity join\" \"Teams Rooms\"; \"Teams events\" \"proximity join\" \"tenant\" \"policy\". Read rooms/proximity-join and plan-events; neither states all meeting proximity details apply unchanged to the attendee event rollout.",
+      "quote": "Searched: \"Teams events\" \"proximity join\" admin settings tenant lobby external attendees. Read rooms/proximity-join, plan-events, meetings-events-feature-comparison and the supplied notice; no statement carrying all general meeting details unchanged into events found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 25,
+      "where": "Why it matters; Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "General Bluetooth proximity requires Bluetooth enabled on both the room device and the desktop or mobile client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/proximity-join",
+      "quote": "Bluetooth must be enabled on both the Teams Rooms device and on the client desktop/mobile endpoint in order for proximity to function.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "General proximity join does not require a direct network connection between the personal device and the room.",
+      "claim": "General proximity join does not require a direct network connection between personal devices and the room device.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/proximity-join",
       "quote": "Proximity join doesn't require a direct network connection between a user personal devices and the Teams Rooms device",
@@ -355,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 27,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "General proximity join communication takes place through Microsoft Teams.",
+      "claim": "Proximity-join communication takes place through Microsoft Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/proximity-join",
       "quote": "all communication takes place through Microsoft Teams.",
@@ -366,21 +322,21 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 28,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not described extra attendee or room data shared specifically by proximity join in events.",
+      "claim": "Microsoft has not described extra attendee or room data sent specifically by proximity join in events, including event roster or report treatment.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams events\" \"proximity join\" \"data\" \"roster\". Read rooms/proximity-join and search excerpts for Room Audio participant doesn't group with Teams Rooms roster and Teams events usage report; none describes extra event-specific room data.",
+      "quote": "Searched: \"Teams events\" \"proximity join\" attendee information roster reports data. Read the supplied notice, rooms/proximity-join, rooms/rooms-release-note and plan-events; meeting roster grouping is documented, but event-specific extra data or roster/report behavior was not found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 29,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Bluetooth-discovered rooms are listed by descending signal strength.",
+      "claim": "Rooms discovered by Bluetooth are listed by signal strength.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/proximity-join",
       "quote": "Rooms discovered through Bluetooth are sorted by signal strength in descending order",
@@ -388,21 +344,21 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Bluetooth discovery includes rooms both in use and not in use.",
+      "claim": "Bluetooth discovery includes rooms that are in use and rooms that are not in use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/proximity-join",
-      "quote": "it includes all Teams Rooms both in use and not in use. This is because the Bluetooth signal isn't paused when Microsoft Teams Room has joined a meeting.",
+      "quote": "it includes all Teams Rooms both in use and not in use.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 31,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Bluetooth signals can pass through walls.",
+      "claim": "The Bluetooth discovery signal can pass through walls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/proximity-join",
       "quote": "However, this signal can penetrate through walls.",
@@ -410,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 32,
       "where": "Risk assessment: Security & identity; Scope",
       "type": "behaviour",
-      "claim": "General proximity join nudges must originate from a user in the same tenant or a trusted external organisation.",
+      "claim": "General proximity-join nudges must come from a user in the same tenant or a trusted external organization.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/proximity-join",
       "quote": "Proximity Join nudges from a desktop or mobile client must come from a user within the same tenant or from a trusted external organization.",
@@ -421,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 33,
       "where": "Risk assessment: Security & identity; Scope",
       "type": "behaviour",
-      "claim": "General proximity join fails when its initiating participant cannot bypass the meeting lobby.",
+      "claim": "General proximity join fails when the participant cannot bypass the Teams meeting lobby.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/proximity-join",
       "quote": "if the meeting participant using proximity join from their device is unable to bypass the Teams Meeting lobby, the proximity join will fail",
@@ -432,21 +388,21 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 34,
       "where": "Risk assessment: Security & identity; Open questions",
       "type": "absence",
-      "claim": "The application of those proximity nudge rules to external or anonymous event attendees is not specifically stated.",
+      "claim": "Application of those proximity-join tenant and lobby rules to external or anonymous event attendees is not explicitly stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams events\" \"attendee\" \"proximity join\" licensing settings lobby data; \"Teams events\" \"proximity join\" \"tenant\" \"policy\". Read rooms/proximity-join and lobby search excerpts; they do not specify the new event nudge rules.",
+      "quote": "Searched: \"Teams events\" \"proximity join\" admin settings tenant lobby external attendees. Read rooms/proximity-join, plan-events, the Learn lobby search excerpt and MC1461157; no event-attendee proximity statement resolving those rules found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 35,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Teams Rooms on Android uses Bluetooth advertising beacons and prompted proximal connections only.",
+      "claim": "Teams Rooms on Android Bluetooth use is limited to advertising beacons and prompted proximal connections.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/security",
       "quote": "Bluetooth technology use on Teams Rooms on Android devices is currently limited to advertising beacons and prompted proximal connections.",
@@ -454,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 36,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Android proximity join does not involve Bluetooth device pairing.",
+      "claim": "These Android proximity features do not use Bluetooth device pairing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/security",
       "quote": "There's no Bluetooth device pairing as part of these features.",
@@ -465,40 +421,29 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 37,
       "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "No autonomous or AI action is described for this event proximity join feature.",
+      "claim": "No autonomous or AI action is described for attendee proximity join in events.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"attendee proximity join\" \"Teams Rooms\"; \"Teams events\" \"proximity join\" \"data\" \"roster\". Read rooms/proximity-join, roadmap record and supplied MC1461157; none describes an AI or autonomous action for this feature.",
+      "quote": "Searched: \"Teams Rooms\" \"proximity join\" events automatic join AI. Read roadmap record, MC1461157, rooms/proximity-join and proximity passages in rooms/rooms-release-note; no autonomous or AI event-join action described.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The attendee initiates bringing a nearby room into the event.",
-      "status": "supported",
-      "source": "Message Center post MC1461157",
-      "quote": "Users will be able to use proximity join to connect to nearby Microsoft Teams Rooms when joining Teams events.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
+      "n": 38,
       "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "Microsoft does not describe rooms joining events on their own without an attendee's proximity join.",
+      "claim": "Microsoft does not say that rooms join events on their own.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"attendee proximity join\" \"Teams Rooms\". Read rooms/proximity-join, roadmap record and MC1461157; documented automatic acceptance responds to proximity invitations, not independent room-initiated event joins.",
+      "quote": "Searched: \"Teams Rooms\" \"proximity join\" events automatic join AI. Read roadmap record, MC1461157 and rooms/proximity-join; users invite or nudge the room, and no unsolicited room event join is stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 39,
       "where": "Risk assessment: Change & support; Scope; Governance controls",
       "type": "availability",
       "claim": "Ultrasound proximity join is not available on Teams Rooms on Android.",
@@ -509,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 40,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Learn cautions that people or animals with sensitive hearing may hear Windows console ultrasound tones.",
+      "claim": "People or animals with sensitive hearing may hear the ultrasound tones.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/proximity-join",
       "quote": "People or animals with sensitive hearing may be able to hear the ultrasound tones.",
@@ -520,10 +465,21 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 41,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included within the existing Teams Rooms licensed product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "A device used as a shared meeting device requires a Teams Rooms license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Teams Rooms Basic includes joining Teams meetings with 1-touch, proximity and meeting ID.",
+      "claim": "The licensing page lists joining Teams meetings with 1-touch, proximity and meeting ID under both Teams Rooms Basic and Teams Rooms Pro.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
       "quote": "| - | Microsoft Teams Rooms Basic | Microsoft Teams Rooms Pro |\n| **Join Teams meetings with 1-touch, proximity, and meeting ID** | ✔ | ✔ |",
@@ -531,21 +487,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Teams Rooms Pro includes joining Teams meetings with 1-touch, proximity and meeting ID.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "| - | Microsoft Teams Rooms Basic | Microsoft Teams Rooms Pro |\n| **Join Teams meetings with 1-touch, proximity, and meeting ID** | ✔ | ✔ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
+      "n": 43,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "A shared meeting device requires a Teams Rooms licence.",
+      "claim": "A shared meeting device requires a Teams Rooms license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
       "quote": "A device used as a shared meeting device requires a Teams Rooms license whether it participates by signing in to a Microsoft Teams client, by anonymous join, or by authenticating a Microsoft 365 identity",
@@ -553,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 44,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Enterprise per-user Microsoft 365 suite licences are not authorised for shared meeting devices.",
+      "claim": "Enterprise per-user Microsoft 365 suite licenses are not authorized for shared meeting devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
       "quote": "Enterprise per user Microsoft 365 suite licenses aren't authorized for use on shared meeting devices in any of these configurations.",
@@ -564,43 +509,21 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The included model describes a new proximity join option inside the already licensed Teams Rooms product, with the event-support qualification in the body.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "Teams Rooms devices should only be assigned Teams Rooms Basic or Teams Rooms Pro licenses (Teams Rooms legacy licenses are also valid).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "No separate licence specific to attendee proximity join in events is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams events\" \"proximity\" \"license\". Read rooms/rooms-licensing, events-licensing, meetings-events-feature-comparison, rooms/proximity-join and MC1461157; no separate proximity-event licence found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
+      "n": 45,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No meter or separate charge specific to attendee proximity join in events is published.",
+      "claim": "No separate license, meter or charge specific to attendee proximity join in events is published in the examined Microsoft sources.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams Rooms\" \"proximity join\" \"events\" price meter tenant control; \"Teams events\" \"proximity\" \"license\". Read rooms/rooms-licensing, events-licensing, rooms/proximity-join, roadmap and MC1461157; no feature-specific meter or charge found.",
+      "quote": "Searched: \"Teams events\" \"proximity join\" \"license\"; \"Teams Rooms\" \"proximity join\" events pricing meter. Read roadmap, MC1461157, rooms/proximity-join, rooms/rooms-licensing and event comparisons; no separate event-proximity license, meter or charge found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
+      "n": 46,
       "where": "Cost and licensing; Open questions",
       "type": "licensing",
-      "claim": "The comparison footnote says only Teams Rooms on Windows with Pro are officially supported to join meetings and events as presenter or attendee.",
+      "claim": "The meetings and events comparison footnote says only Teams Rooms on Windows with Pro are officially supported to join meetings and events as a presenter or attendee.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison",
       "quote": "Only Microsoft Teams Rooms on Windows with a Pro license are officially supported to join meetings and events as a presenter or as an attendee.",
@@ -608,7 +531,7 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 47,
       "where": "Cost and licensing; Open questions",
       "type": "availability",
       "claim": "The same comparison table lists Teams Rooms on Android as able to join as an attendee or presenter, conflicting with its footnote.",
@@ -619,7 +542,7 @@
       "fix": "After the existing conflict sentence, add: 'The Plan for Teams events page also lists Teams Rooms on Android as having \"No support\" for joining large-audience events as a presenter or attendee (https://learn.microsoft.com/microsoftteams/plan-events#reference).' Cite that page."
     },
     {
-      "n": 55,
+      "n": 48,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Remote configuration in the Pro Management portal is listed for Teams Rooms Pro, not Basic.",
@@ -630,29 +553,40 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 49,
       "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "The Windows Bluetooth control is in Teams Rooms Pro Management portal at Rooms/ Phones > device > Settings > Device > Allow Bluetooth beaconing.",
+      "claim": "The Windows Bluetooth control is at Teams Rooms Pro Management portal > Rooms/ Phones > device > Settings > Device > Allow Bluetooth beaconing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available?tabs=WindowsSettings",
-      "quote": "### Device\n| Allow Bluetooth beaconing | Toggle | Enabled by default. | When checked, proximity-based meeting invitations using Bluetooth are automatically accepted. Available for Individual or bulk changes. |",
+      "quote": "### Device\n| Allow Bluetooth beaconing | Toggle | Enabled by default.\nGo to Rooms/ Phones in the left navigation and click the device you want to configure.\nSelect the Settings tab in the device panel.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
+      "n": 50,
       "where": "controls[0].api",
       "type": "command",
-      "claim": "SkypeSettings.xml element <BluetoothAdvertisementEnabled> configures Windows room Bluetooth beaconing.",
+      "claim": "SkypeSettings.xml supports the BluetoothAdvertisementEnabled element for configuring Windows room Bluetooth advertising.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
-      "quote": "<BluetoothAdvertisementEnabled>true</BluetoothAdvertisementEnabled>\n| `<BluetoothAdvertisementEnabled>` | Boolean ❷ | First ❶ | Enabled by default. |",
+      "quote": "The XML Elements table explains the elements shown in this sample SkypeSettings.xml (required file name) configuration file.\n<BluetoothAdvertisementEnabled>true</BluetoothAdvertisementEnabled>",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
+      "n": 51,
+      "where": "controls[0].note; Governance controls",
+      "type": "admin-path",
+      "claim": "Allow Bluetooth beaconing is a toggle in the Windows Device category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available?tabs=WindowsSettings",
+      "quote": "### Device\n| Allow Bluetooth beaconing | Toggle | Enabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
       "where": "controls[0].note; Governance controls",
       "type": "default",
       "claim": "The Windows Allow Bluetooth beaconing setting is enabled by default.",
@@ -663,98 +597,21 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[0].scope; Governance controls",
-      "type": "applicability",
-      "claim": "The documented beaconing controls configure individual room devices rather than a tenant-wide setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
-      "quote": "You can change settings on a single device, or for many devices at once using Device setting jobs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Governance guidance: Before rollout; Governance controls",
-      "type": "admin-path",
-      "claim": "Android Bluetooth beaconing is managed in Teams admin center under Teams Rooms on Android configuration profiles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/proximity-join",
-      "quote": "Management of proximity features for Teams Rooms on Android is available in Teams Admin Center, Teams Rooms on Android Configuration Profiles:\n- Bluetooth beaconing",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The general Proximity Join page lists Bluetooth beaconing management in the Pro Management portal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/proximity-join",
-      "quote": "Management of proximity features is available in the Teams Rooms Pro Management portal:\n- Allow Bluetooth beaconing",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The general Proximity Join page lists Bluetooth beaconing management in local device settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/proximity-join",
-      "quote": "Management of proximity features is available in settings on the device:\n- Allow Bluetooth beaconing",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "The Pro Management portal lists Ultrasound beaconing for Windows rooms.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available?tabs=WindowsSettings",
-      "quote": "| Ultrasound beaconing | Toggle | Enabled by default. | Enables ultrasound-based proximity detection. Available for individual or bulk changes. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "The Windows portal settings include Automatically accept proximity-based meeting invitations with ultrasound beaconing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available?tabs=WindowsSettings",
-      "quote": "| Automatically accept proximity-based meeting invitations | Checkbox | Enabled by default. | When selected, supported proximity-based meeting invitations are automatically accepted. This setting appears when Ultrasound beaconing is enabled. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Governance controls: Roles",
-      "type": "role",
-      "claim": "Pro Management portal device settings require the necessary Rooms Management RBAC permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
-      "quote": "provided you have the necessary role-based access control permissions for Rooms Management.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
+      "n": 53,
       "where": "controls[0].note",
       "type": "applicability",
       "claim": "The documented SkypeSettings.xml configuration route applies to Teams Rooms on Windows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
-      "quote": "At startup, if a Microsoft Teams Rooms console finds an XML file named SkypeSettings.xml located at `C:\\Users\\Skype\\AppData\\Local\\Packages\\Microsoft.SkypeRoomSystem_8wekyb3d8bbwe\\LocalState`, it applies the configuration settings indicated by the XML file then deletes the XML file.",
+      "quote": "At startup, if a Microsoft Teams Rooms console finds an XML file named SkypeSettings.xml located at C:\\Users\\Skype\\AppData\\Local\\Packages\\Microsoft.SkypeRoomSystem_8wekyb3d8bbwe\\LocalState, it applies the configuration settings indicated by the XML file then deletes the XML file.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
+      "n": 54,
       "where": "controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "Learn recommends the portal's individual and bulk configuration options instead of XML.",
+      "claim": "Learn recommends individual and bulk Pro Management portal configuration instead of XML configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
       "quote": "We recommend using the individual and bulk settings configuration options within the Teams Rooms Pro Management Portal instead of the XML configuration.",
@@ -762,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 55,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Microsoft no longer publishes new XML settings.",
+      "claim": "Microsoft says it no longer publishes new XML settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
       "quote": "We no longer publish new XML settings but all settings are managable within the Portal.",
@@ -773,33 +630,143 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Why it matters; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No tenant-wide or event-specific attendee proximity join switch is documented in the checked sources.",
+      "n": 56,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The documented room beaconing controls configure individual devices rather than a tenant-wide event setting.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams events\" \"proximity join\" \"tenant\" \"policy\". Read rooms/proximity-join, rooms/device-settings-available, rooms/pro-portal-settings, plan-events and MC1461157; no such switch found.",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "You can change settings on a single device, or for many devices at once using Device setting jobs.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
-      "where": "Why it matters; Scope",
-      "type": "behaviour",
-      "claim": "General proximity join requires Bluetooth enabled on both the Teams Rooms device and the desktop or mobile client.",
+      "n": 57,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No tenant-wide or event-specific attendee proximity-join switch is documented in the examined sources.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams Rooms\" \"proximity join\" events tenant-wide switch; \"Teams events\" \"proximity join\" admin settings tenant lobby external attendees. Read rooms/proximity-join, rooms/pro-portal-settings, device-settings-available, plan-events and MC1461157; no specific switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "The Proximity Join page locates Android Bluetooth beaconing management in Teams admin center, Teams Rooms on Android configuration profiles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/proximity-join",
-      "quote": "Bluetooth must be enabled on both the Teams Rooms device and on the client desktop/mobile endpoint in order for proximity to function.",
+      "quote": "Management of proximity features for Teams Rooms on Android is available in Teams Admin Center, Teams Rooms on Android Configuration Profiles: Bluetooth beaconing",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls: Teams Rooms on Android",
+      "type": "availability",
+      "claim": "The Proximity Join page also lists Bluetooth beaconing management in the Teams Rooms Pro Management portal for Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/proximity-join",
+      "quote": "The settings for ultrasound don't apply to Teams Room on Android but the Bluetooth settings are available for those devices. Management of proximity features is available in the Teams Rooms Pro Management portal: Allow Bluetooth beaconing",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls: Teams Rooms on Android",
+      "type": "availability",
+      "claim": "The Proximity Join page lists Bluetooth beaconing management in local device settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/proximity-join",
+      "quote": "Management of proximity features is available in settings on the device: Allow Bluetooth beaconing",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls: Teams Rooms on Windows",
+      "type": "availability",
+      "claim": "The Windows Pro Management portal settings include Ultrasound beaconing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+      "quote": "| Ultrasound beaconing | Toggle | Enabled by default. | Enables ultrasound-based proximity detection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls: Teams Rooms on Windows",
+      "type": "behaviour",
+      "claim": "The Windows portal has Automatically accept proximity-based meeting invitations associated with ultrasound beaconing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+      "quote": "Automatically accept proximity-based meeting invitations | Checkbox | Enabled by default. | When selected, supported proximity-based meeting invitations are automatically accepted. This setting appears when Ultrasound beaconing is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "Configuring device settings in the Pro Management portal requires the relevant Rooms Management role-based access control permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "you can configure settings for Microsoft Teams devices (Teams Rooms on Windows, Teams Rooms on Android, Teams Panels and Teams Phones), provided you have the necessary role-based access control permissions for Rooms Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[0].governs; Why it matters; rationale: risk",
+      "type": "applicability",
+      "claim": "Bluetooth beaconing is the documented general room-discovery control for proximity join.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/proximity-join",
+      "quote": "Rooms discovered through Bluetooth are sorted by signal strength in descending order; Management of proximity features is available in the Teams Rooms Pro Management portal: Allow Bluetooth beaconing",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The recorded roadmap modification timestamp is 2026-11-04T00:02:09.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-11-04T00:02:09\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap lists Microsoft Teams as the product.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-29T09:25:39.225Z",
+    "at": "2026-12-20T02:45:21.302Z",
     "summary": {
       "links": 11,
-      "unreachable": 9,
+      "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
@@ -819,48 +786,48 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/proximity-join",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/teams-devices-feature-comparison",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/security",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available?tabs=WindowsSettings",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -869,7 +836,7 @@
         "side": "ui",
         "governs": "Bluetooth beaconing on a Teams Rooms device, which proximity join uses to find the room",
         "docs": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available?tabs=WindowsSettings",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Rooms/ Phones",
           "device",
@@ -878,11 +845,7 @@
           "Allow Bluetooth beaconing"
         ],
         "missing": [
-          "Rooms/ Phones",
-          "device",
-          "Settings",
-          "Device",
-          "Allow Bluetooth beaconing"
+          "Rooms/ Phones"
         ]
       },
       {
@@ -890,7 +853,7 @@
         "side": "api",
         "governs": "Bluetooth beaconing on a Teams Rooms device, which proximity join uses to find the room",
         "docs": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
-        "reachable": false,
+        "reachable": true,
         "token": "SkypeSettings.xml element",
         "found": false
       }
@@ -912,6 +875,12 @@
     },
     {
       "date": "2026-11-22",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-29",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

@@ -85,15 +85,17 @@ changes:
     note: "Corrected: removed the claim that Learn gives no step-by-step path to notification customisation, reworded the last open question, added the antimalware client version to the consolidated-toast note, and narrowed the impact rationale and two checklist steps."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-29"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
   contradicted: 0
   attempts: 0

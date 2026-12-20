@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
-  notes: "Microsoft's requirements page says users of Microsoft Copilot need a Microsoft Copilot licence and a qualifying prerequisite licence. A licence rule specific to voice styles is not yet published."
+  notes: "Microsoft's requirements page says users of Microsoft Copilot need a Microsoft Copilot licence; Copilot can be purchased without a qualifying Microsoft 365 subscription, and users need licences for the Microsoft 365 apps and services where they plan to use it. A licence rule specific to voice styles is not yet published."
 audiences: ["m365-admin","change-adoption","end-user"]
 tags: ["m365-copilot","copilot-chat","speech","user-experience","mobile"]
 sources:
@@ -34,6 +34,9 @@ sources:
   - title: "Configure Microsoft Copilot settings in the Microsoft 365 admin center"
     url: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
     kind: "learn"
+  - title: "Microsoft Copilot overview"
+    url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
+    kind: "learn"
 videos: []
 related: []
 controls:
@@ -44,7 +47,7 @@ controls:
     note: "Microsoft Learn states there is no feature-specific toggle for admins to disable voice chat. Screen and camera sharing does not turn off voice."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-20"
 roadmapModified: "2026-11-06T23:04:41"
 changes:
   - date: "2026-11-22"
@@ -59,19 +62,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 47 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-20"
+    note: "Corrected the Microsoft Copilot licence statement to the requirements page's wording (no qualifying Microsoft 365 subscription needed) and attributed the Copilot Chat (Basic) entitlement to the Copilot overview."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-20"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 46
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "d6f78da0f5aa8b182b2057d59a728c86"
+  contradicted: 0
+  attempts: 0
+  hash: "3b1c3e843803efd05164311cf985f216"
 ---
 
 ## What's changing
@@ -112,7 +119,7 @@ Microsoft has not stated what happens on arrival, including whether the choice i
 
 No price, meter or Copilot Credits rate for voice styles is yet published, and the roadmap item names no licence.
 
-The product's licence rules apply to the surrounding experience. Microsoft's Copilot requirements page says Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription, and that users of Microsoft Copilot need a Microsoft Copilot licence and a qualifying prerequisite licence. Which of the two groups gets voice styles is not yet published.
+The product's licence rules apply to the surrounding experience. Microsoft's Copilot overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licences. Microsoft's requirements page says users of Microsoft Copilot need a Microsoft Copilot licence; Copilot can be purchased without a qualifying Microsoft 365 subscription, and users need licences for the Microsoft 365 apps and services where they plan to use it. Which of the two groups gets voice styles is not yet published.
 
 The indirect cost is admin and help-desk time to tell users about the new choice.
 
@@ -168,11 +175,8 @@ cost: Low. Plan for indirect admin and help-desk time for communication. No sepa
 impact: Low. Only users who start voice chats will notice a new choice of voice, and the roadmap lists no change to what voice chat can reach or do.
 -->
 
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: The requirements page says Microsoft Copilot users need a qualifying prerequisite licence. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Replace the product-licensing sentence in licensing.notes and Cost and licensing with: 'Microsoft's requirements page says users need a Microsoft Copilot licence; Copilot can be purchased without a qualifying Microsoft 365 subscription, and users need licences for the Microsoft 365 apps and services where they plan to use it.' Keep the existing requirements-page citation. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure; rationale: risk / behaviour: The Windows page says no user or Copilot audio is stored. | Found: No user or Copilot audio is stored. | Fix: Qualify the Data exposure sentence and risk rationale: 'The Windows page says no user or Copilot audio is stored; Microsoft's voice FAQ says that, if feedback is turned on, conversation audio is temporarily stored and deleted after 48 hours.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64, which states: 'If feedback is turned on, conversation audio is temporarily stored for users to provide feedback to Microsoft' and 'After 48 hours, this audio data is deleted.' | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
-- [supported, minor] Cost and licensing / licensing: Microsoft Copilot Chat is available with an eligible Microsoft 365 subscription. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Replace the attribution 'Microsoft's Copilot requirements page says Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription' with 'Microsoft's Copilot overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licences.' Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] Risk assessment: Data exposure; rationale: risk / behaviour: Microsoft's Windows page says no user or Copilot audio is stored. | Found: No user or Copilot audio is stored. | Fix: Keep the attribution to the Windows page, then add: 'Microsoft's voice FAQ qualifies this: if feedback is turned on, conversation audio is temporarily stored for feedback and deleted after 48 hours.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64. Qualify the rationale's 'store no audio' wording with 'apart from temporary feedback audio storage described in the voice FAQ'. The cited page supports the claim, but the second Microsoft page gives this exception. | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
 -->

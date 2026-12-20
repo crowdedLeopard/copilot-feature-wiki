@@ -124,15 +124,17 @@ changes:
     note: "Corrected: removed the claims that this is Purview's first Fabric view, that credential or membership changes break the connection, and that turning off either tenant setting closes access; narrowed two checklist items and the impact rationale."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 79
+  claims: 88
+  confirmed: 87
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -241,8 +243,8 @@ cost: Low. The known cost is admin time across Purview, Entra and Fabric. Micros
 impact: Low. The impact is concentrated on staff who create or view assessments. Fabric users notice only if remediation changes labels or access.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] rationale: impact / behaviour: Fabric users notice only if remediation changes labels or access. | Found: If you enable user notification in the policy, Fabric marks the item with an icon that indicates a DLP policy detected an issue with the item. When you hover over the icon, a hover card appears that provides an option to see the full details in a side panel. | Fix: Replace 'Fabric users notice only if remediation changes labels or access.' with 'Fabric users may notice remediation through DLP policy tips or changes to labels or access.' The Fabric assessment page also explicitly recommends policy tips as a possible DLP action; keep the Low impact judgement. | Source: https://learn.microsoft.com/purview/dlp-powerbi-get-started
+- [contradicted, minor] rationale: impact / behaviour: Fabric users notice only if remediation changes labels or access. | Found: If you enable user notification in the policy, Fabric marks the item with an icon that indicates a DLP policy detected an issue with the item. When you hover over the icon, a hover card appears that provides an option to see the full details in a side panel. | Fix: Replace 'Fabric users notice only if remediation changes labels or access.' with 'Fabric users may notice remediation through DLP policy tips or changes to labels or access.' Keep the Low impact rating. The cited DLP page documents notifications independently of label or access changes. | Source: https://learn.microsoft.com/purview/dlp-powerbi-get-started
 -->

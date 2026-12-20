@@ -18,13 +18,16 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "Requires Security Copilot in the tenant. Microsoft 365 E5 and E7 tenants get it with an included monthly SCU allowance; other tenants buy provisioned SCUs through Azure. No SCU rate specific to this feature is published."
+  notes: "Requires Security Copilot in the tenant, and premium eDiscovery entitlement: an Office 365 E5 or Microsoft 365 E5 subscription, or related E5 add-on subscription. Microsoft 365 E5 and E7 tenants get Security Copilot with an included monthly SCU allowance; other tenants buy provisioned SCUs through Azure. No SCU rate specific to this feature is published."
 audiences: ["compliance","security","finops"]
 tags: ["ediscovery","security-copilot","security-compute-units","purview","role-groups","gcc"]
 sources:
   - title: "Microsoft 365 Roadmap 505444"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=505444"
     kind: "roadmap"
+  - title: "Learn about eDiscovery"
+    url: "https://learn.microsoft.com/purview/edisc"
+    kind: "learn"
   - title: "Create a search for a case in eDiscovery"
     url: "https://learn.microsoft.com/purview/edisc-search-query"
     kind: "learn"
@@ -91,7 +94,7 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft Security Copilot"
-      path: "Home menu > Role assignment > Add members > Copilot owner or Copilot contributor"
+      path: "Home menu > Role assignment > Add members > person or group > Copilot owner or Copilot contributor"
       docs: "https://learn.microsoft.com/copilot/security/authentication"
     api:
       kind: "graph"
@@ -119,7 +122,7 @@ controls:
     note: "Copilot owners only. Up to 90 days of data, exportable to Excel."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-20"
 roadmapModified: "2026-02-24T00:15:57"
 changes:
   - date: "2026-11-29"
@@ -132,19 +135,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 83 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-20"
+    note: "Corrected: added that Security Copilot in eDiscovery needs premium eDiscovery entitlement (Office 365 E5, Microsoft 365 E5 or a related E5 add-on) to licensing and scope, and completed the Copilot role assignment path."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-20"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 83
-  confirmed: 82
+  confirmed: 83
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "c7386ebdf0feff8e798bf5ee0bca30e3"
+  contradicted: 0
+  attempts: 0
+  hash: "266d209a706c98717c8fdf1b1cd4c50e"
 ---
 
 ## What's changing
@@ -178,7 +185,7 @@ The builder is an option each user chooses, and the Purview source in Security C
 
 ## Cost and licensing
 
-**Licence.** The builder uses Security Copilot, and the Purview overview page says Security Copilot in Purview must be enabled for the embedded experiences to work. Microsoft 365 E5 and E7 customers are eligible for Security Copilot at no additional cost, with **400 SCUs each month for every 1,000 paid user licenses, up to 10,000 SCUs each month**; the allocation resets monthly and does not roll over (Security Copilot inclusion page). Customers without those licences use the existing pricing model, which needs an Azure subscription to purchase SCUs.
+**Licence.** The builder uses Security Copilot, and the Purview overview page says Security Copilot in Purview must be enabled for the embedded experiences to work. Security Copilot capabilities in eDiscovery require premium eDiscovery entitlement: an Office 365 E5 or Microsoft 365 E5 subscription, or related E5 add-on subscription ([Learn about eDiscovery](https://learn.microsoft.com/purview/edisc)). Microsoft 365 E5 and E7 customers are eligible for Security Copilot at no additional cost, with **400 SCUs each month for every 1,000 paid user licenses, up to 10,000 SCUs each month**; the allocation resets monthly and does not roll over (Security Copilot inclusion page). Customers without those licences use the existing pricing model, which needs an Azure subscription to purchase SCUs.
 
 **Meter.** Security Compute Units. The manage-usage page states that capabilities in public preview are charged, so the preview label does not make this builder free. Microsoft publishes no SCU rate for a single KeyQL generation at the time of writing (November 2026).
 
@@ -186,11 +193,11 @@ The builder is an option each user chooses, and the Purview source in Security C
 
 ## Scope
 
-- **Users:** people assigned eDiscovery permissions who create searches in cases, who also hold a Security Copilot role (Copilot owner or Copilot contributor).
+- **Users:** people assigned eDiscovery permissions who work with premium eDiscovery features and create searches in cases, who also hold a Security Copilot role (Copilot owner or Copilot contributor).
 - **Configuring roles:** Security Copilot owners manage plugins, owner settings and usage monitoring; Organization Management or the Role Management role is needed to assign eDiscovery permissions.
 - **Clouds:** the roadmap lists GCC; the Security Copilot FAQ says Security Copilot currently isn't designed for US government clouds, including GCC. Confirm with Microsoft before planning a GCC rollout.
 - **Platform:** Web, in the Microsoft Purview portal.
-- **Prerequisites:** Security Copilot provisioned in the same tenant as Microsoft Purview, with the Purview source enabled, and Security Copilot access to Microsoft 365 service data left on.
+- **Prerequisites:** premium eDiscovery entitlement (an Office 365 E5 or Microsoft 365 E5 subscription, or related E5 add-on subscription); Security Copilot provisioned in the same tenant as Microsoft Purview, with the Purview source enabled, and Security Copilot access to Microsoft 365 service data left on.
 
 ## Governance guidance
 
@@ -216,7 +223,7 @@ The builder is an option each user chooses, and the Purview source in Security C
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether Security Copilot experiences in Microsoft Purview, including this builder, work</strong><br><small>Tenant</small><br><small class="controls__note">Enabled by default; covers all embedded and standalone Purview experiences. Microsoft.Graph.Beta.Security cmdlet that changes a workspace plugin; Graph beta APIs are subject to change and not supported for production use.</small></td><td data-label="Admin UI"><strong>Microsoft Security Copilot</strong><br>Prompt bar › Sources › Manage plugins › Purview <a href="https://learn.microsoft.com/purview/copilot-in-purview-overview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-MgBetaSecurityCopilotWorkspacePlugin -WorkspaceId &lt;workspace ID&gt; -PluginName &lt;plugin name&gt; -IsEnabled:$false</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.graph.beta.security/update-mgbetasecuritycopilotworkspaceplugin?view=graph-powershell-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Who can use Security Copilot (Copilot owner or Copilot contributor role)</strong><br><small>User</small><br><small class="controls__note">Adds a member to a role-assignable group already assigned a Copilot role; does not assign the role. Body sets @odata.id. Needs RoleManagement.ReadWrite.Directory; delegated callers need Privileged Role Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft Security Copilot</strong><br>Home menu › Role assignment › Add members › Copilot owner or Copilot contributor <a href="https://learn.microsoft.com/copilot/security/authentication" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/groups/{group-id}/members/$ref</code> <a href="https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who can use Security Copilot (Copilot owner or Copilot contributor role)</strong><br><small>User</small><br><small class="controls__note">Adds a member to a role-assignable group already assigned a Copilot role; does not assign the role. Body sets @odata.id. Needs RoleManagement.ReadWrite.Directory; delegated callers need Privileged Role Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft Security Copilot</strong><br>Home menu › Role assignment › Add members › person or group › Copilot owner or Copilot contributor <a href="https://learn.microsoft.com/copilot/security/authentication" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/groups/{group-id}/members/$ref</code> <a href="https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Who can search content and work in eDiscovery cases (eDiscovery Manager role group)</strong><br><small>User</small><br><small class="controls__note">Security &amp; Compliance PowerShell; the group must be mail-enabled security. Requires Organization Management or the Role Management role.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Role groups › Role groups for Microsoft Purview solutions › eDiscovery Manager › Edit › Manage eDiscovery Manager › Choose users <a href="https://learn.microsoft.com/purview/edisc-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember &quot;eDiscoveryManager&quot; -Member &lt;name of security group&gt;</code> <a href="https://learn.microsoft.com/purview/edisc-permissions" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Security Compute Unit consumption by user, plugin and Copilot experience</strong><br><small>Tenant</small><br><small class="controls__note">Copilot owners only. Up to 90 days of data, exportable to Excel.</small></td><td data-label="Admin UI"><strong>Microsoft Security Copilot</strong><br>Home menu › Owner settings › Usage monitoring <a href="https://learn.microsoft.com/copilot/security/manage-usage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -239,12 +246,4 @@ The Graph beta plugin resource page lists only List, but the Microsoft.Graph.Bet
 risk: Medium. Case details typed into the prompt are processed by Security Copilot, which by default lets some documented Microsoft Purview roles use it; the query only runs when a person pastes it and selects Run query.
 cost: Variable. Each use consumes Security Compute Units (SCUs): from the monthly allowance included with Microsoft 365 E5 and E7, or from provisioned and overage capacity billed through Azure for other tenants.
 impact: Low. The documented workflow is for building searches in eDiscovery cases.
--->
-
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: Prerequisites; Scope: Users; Cost and licensing: Licence; front matter: licensing.notes / licensing: The builder's stated prerequisites cover Security Copilot provisioning, roles and enabled data access without qualifying that premium eDiscovery entitlement is also required. | Found: Capability | eDiscovery feature support | Premium eDiscovery feature support ... Security Copilot | [blank] | Supported. ... If your organization has an Office 365 E5 or Microsoft 365 E5 subscription (or related E5 add-on subscriptions) | Fix: Add 'Security Copilot capabilities in eDiscovery require premium eDiscovery entitlement: an Office 365 E5 or Microsoft 365 E5 subscription, or related E5 add-on subscription' to the licensing notes, Licence paragraph and Scope prerequisites. Qualify Scope Users as users working with premium eDiscovery features. Cite https://learn.microsoft.com/purview/edisc. | Source: https://learn.microsoft.com/purview/edisc
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Copilot role assignment is at Microsoft Security Copilot > Home menu > Role assignment > Add members > Copilot owner or Copilot contributor. | Found: Select Role assignment > Add members. ... Select the person or group. ... Select the Security Copilot role to assign (Copilot owner or Copilot contributor). | Fix: Replace the path with 'Home menu > Role assignment > Add members > person or group > Copilot owner or Copilot contributor', following https://learn.microsoft.com/copilot/security/authentication. | Source: https://learn.microsoft.com/copilot/security/authentication
 -->

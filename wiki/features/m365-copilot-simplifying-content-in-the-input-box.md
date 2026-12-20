@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "Microsoft's requirements page says Microsoft Copilot needs a Microsoft Copilot licence and a qualifying prerequisite licence, and Copilot Chat is available to users with an eligible Microsoft 365 subscription. Nothing specific to this input box change is published."
+  notes: "Microsoft's requirements page says users need a Microsoft Copilot licence and licences for the Microsoft 365 apps and services where they plan to use Copilot; a qualifying Microsoft 365 subscription is not required to purchase Copilot. Copilot Chat is available to users with an eligible Microsoft 365 subscription. Nothing specific to this input box change is published."
 audiences: ["m365-admin","change-adoption","end-user"]
 tags: ["copilot-chat","m365-copilot","user-experience"]
 sources:
@@ -44,7 +44,7 @@ controls:
     note: "Microsoft Learn documents no setting or API for the input box layout at the time of writing (November 2026); the change is presentational."
 confidence: "low"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-20"
 roadmapModified: "2026-10-09T22:04:35"
 changes:
   - date: "2026-11-29"
@@ -57,19 +57,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 39 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 40 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-20"
+    note: "Corrected the licensing statement: Microsoft Copilot no longer needs a qualifying prerequisite licence; users need a Copilot licence and licences for the Microsoft 365 apps and services where they use it."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-20"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 39
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "daca94a9be087ac1ead62b198aebbadc"
+  claims: 45
+  confirmed: 44
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "84db369d906918cd89eb96b9f58cc5fc"
 ---
 
 ## What's changing
@@ -103,7 +107,7 @@ Microsoft has not stated whether the change arrives for everyone when it relaunc
 
 ## Cost and licensing
 
-This change belongs to Microsoft Copilot and takes that product's licensing. The [Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements) page says users need a Microsoft Copilot licence and a qualifying prerequisite licence for Microsoft Copilot, and that Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.
+This change belongs to Microsoft Copilot and takes that product's licensing. The [Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements) page says users need a Microsoft Copilot licence and licences for the Microsoft 365 apps and services where they plan to use Copilot, and that a qualifying Microsoft 365 subscription is not required to purchase Copilot. It also says that Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.
 
 Microsoft publishes no licence, meter or charge specific to this input box change at the time of writing (November 2026). The indirect cost is the time to update training material and brief the helpdesk.
 
@@ -157,8 +161,8 @@ cost: Low. The only cost the sources show is the time to update training materia
 impact: Medium. Copilot users who add files through 'Add Work Content' will see added content as a pill rather than repeated in their prompt; administrators see nothing new.
 -->
 
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: Microsoft Copilot requires a qualifying prerequisite licence. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: In licensing.notes and Cost and licensing, replace the mandatory qualifying-prerequisite wording with: 'Users need a Microsoft Copilot licence and licences for the Microsoft 365 apps and services where they plan to use Copilot. A qualifying Microsoft 365 subscription is not required to purchase Copilot.' Keep the requirements-page citation. Its fetched text and https://learn.microsoft.com/copilot/plan/copilot-license-options both state this; some indexed search excerpts still show the older prerequisite wording. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [unsupported, minor] rationale: impact / behaviour: Administrators see nothing new. | Found: Searched: Microsoft Copilot simplifying content input box administrator experience changes. Opened: roadmap record, Configure Microsoft Copilot settings and current release notes. No source establishes that administrators see nothing new. | Fix: Remove '; administrators see nothing new' from the impact rationale. The sources support the planned user-facing display change and the absence of a documented layout control, not an assurance about everything administrators see.
 -->

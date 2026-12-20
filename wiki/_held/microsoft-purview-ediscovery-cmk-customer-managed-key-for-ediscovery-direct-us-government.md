@@ -77,18 +77,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 59 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-29"
+  status: "held"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 59
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "1992d54221f0da5bc6235c1aa5e496f9"
 ---
 
@@ -195,10 +197,11 @@ cost: Low. Learn names no charge specific to CMK on direct export; the cost is C
 impact: Low. Only administrators who set up Customer Key and the eDiscovery users who run direct exports are involved; Learn describes no change to the export steps.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: final paragraph / absence: The Export search results in eDiscovery page does not name the US Government clouds. | Found: GCC: gccm.proxyservice.ediscovery.gcc.svc.cloud.microsoft; GCCH: gcch.proxyservice.ediscovery.svc.usgovcloud.microsoft; DOD: dod.proxyservice.ediscovery.svc.usgovcloud.microsoft | Fix: Replace 'The page does not name the US Government clouds, so whether and when it applies to GCC, GCC High and DoD rests on the roadmap item.' with 'The CMK section does not specify availability for GCC, GCC High or DoD; this briefing takes their planned availability and timing from the roadmap item.' | Source: https://learn.microsoft.com/purview/edisc-search-export
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance controls; Governance guidance: Before rollout; Open questions / applicability: The documented multi-workload assignment control is qualified as requiring confirmation because the export page does not explicitly name its DEP type. | Found: | -Scenario | Workload: MDEP (Multiple Workloads) or EXO (Exchange) | MDEP or EXO | | Fix: Keep the command. Replace the DEP-type caveat in controls[1].note and Governance controls with 'The export page requires a DEP assigned through MDEP; Customer Key setup identifies MDEP as Multiple Workloads.' Remove the first Open questions bullet. Replace the last Before rollout bullet with 'Ask your Microsoft contact whether GCC, GCC High or DoD changes the request route, because the CMK section does not specify a cloud-specific route.' The existing cited https://learn.microsoft.com/purview/customer-key-set-up documents the mapping. | Source: https://learn.microsoft.com/purview/customer-key-set-up
-- [supported, minor] What's changing; Governance guidance: Before rollout / absence: The export documentation does not specify government-cloud availability or a cloud-specific enablement route for CMK direct exports. | Found: Searched: eDiscovery direct exports CMK not enabled export encryption status GCC MDEP; read edisc-search-export. Its CMK section has no cloud qualification; later download guidance explicitly names GCC, GCCH and DOD. | Fix: Replace 'The page does not name the US Government clouds' with 'The CMK section does not specify availability or an enablement route for GCC, GCC High or DoD.' In the checklist, refer to the CMK section rather than the whole export page.
-- [supported, minor] Open questions: final bullet / date: The final question refers to general availability in January CY2027 without saying it is a target. | Found: "status": "In development", "targetDate": "January CY2027", "releasePhase": ["General Availability"] | Fix: Replace the final question with 'Will the feature stay request-only at general availability, currently targeted for January CY2027, or become available without a support request? Watch the roadmap item and Message center.'
+- [supported, minor] controls[1].note; Governance controls; Governance guidance: Before rollout; Open questions: DEP type / applicability: The correctly documented multi-workload assignment control is qualified as unconfirmed because the export page does not explicitly name its DEP type. | Found: | -Scenario | Workload: MDEP (Multiple Workloads) or EXO (Exchange) | MDEP or EXO | | Fix: Keep the command. Replace 'Multi-workload DEP assignment; the eDiscovery page does not name the DEP type.' in controls[1].note with 'Multi-workload DEP assignment; the export page requires MDEP, which Customer Key setup identifies as Multiple Workloads.' Replace the DEP-type caveat in Governance controls with the same statement. Remove the first Open questions bullet. Replace the last Before rollout bullet with 'Ask your Microsoft contact whether GCC, GCC High or DoD changes the request route, because the CMK section does not specify a cloud-specific route.' The existing cited https://learn.microsoft.com/purview/customer-key-set-up supplies the mapping. | Source: https://learn.microsoft.com/purview/customer-key-set-up
+- [supported, minor] Open questions: final bullet / date: The final question describes general availability in January CY2027 without identifying that date as a target. | Found: "status": "In development"; "targetDate": "January CY2027"; "releasePhase": ["General Availability"] | Fix: Replace the final question with 'Will the feature stay request-only at general availability, currently targeted for January CY2027, or become available without a support request? Watch the roadmap item and Message center.'
 -->

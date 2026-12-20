@@ -111,15 +111,17 @@ changes:
     note: "Corrected the transcript condition: the app's signed-in user must have joined the meeting or call and be in it while the app receives the transcript; being invited is not enough."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 81 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-11-29"
+  date: "2026-12-20"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 81
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
   contradicted: 0
   attempts: 0

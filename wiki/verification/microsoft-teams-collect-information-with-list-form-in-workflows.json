@@ -2,33 +2,39 @@
   "slug": "microsoft-teams-collect-information-with-list-form-in-workflows",
   "roadmapId": 568932,
   "title": "Microsoft Teams: Workflows trigger \"A form is submitted\" collects answers in a SharePoint list",
-  "status": "verified-with-gaps",
-  "date": "2026-11-29",
+  "status": "held",
+  "date": "2026-12-20",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-20",
+    "reasons": [
+      "2 blocking findings (claims 27, 79)"
+    ]
+  },
   "counts": {
-    "claims": 77,
-    "confirmed": 77,
+    "claims": 80,
+    "confirmed": 78,
     "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
+    "contradicted": 2,
+    "blocker": 2,
     "major": 0,
     "minor": 3
   },
-  "summary": "The briefing passes: Microsoft's notice supports automatic enablement, the rollout windows and the SharePoint governance statements, and Learn supports the licensing and existing controls. Minor corrections should distinguish classic from advanced connector policies, include an omitted navigation heading and report the differing role instructions.",
+  "summary": "The rollout, automatic enablement, response storage and standard-connector licensing are supported. Hold the briefing because its organisation-wide app-control guidance omits Microsoft's requirement to synchronise both admin centres before unified app management migration, and its cited connector reference no longer labels the list-form trigger as preview.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products",
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "This roadmap item concerns Microsoft Teams.",
+      "claim": "The roadmap item is a Microsoft Teams feature.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Teams\"]",
@@ -37,116 +43,17 @@
     },
     {
       "n": 2,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes starting a workflow with a form to collect information needed for the rest of the workflow.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Starts a workflow with a form to collect the information you need to run the rest of your workflow.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "Teams Workflows gains the trigger A form is submitted for responses to forms built on SharePoint lists.",
-      "status": "supported",
-      "source": "Message Center post MC1466757",
-      "quote": "We are introducing a new trigger in the Microsoft Teams Workflows app: A form is submitted. This trigger enables organizations to automate actions when users submit responses to forms built on SharePoint lists.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Individual answers become workflow variables usable in workflow actions.",
-      "status": "supported",
-      "source": "Message Center post MC1466757",
-      "quote": "Individual answers from form responses are available as workflow variables and can be used in workflow actions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "Creators can post one response value as a parent Teams channel message.",
-      "status": "supported",
-      "source": "Message Center post MC1466757",
-      "quote": "Creators can post one response value as a parent Teams channel message and publish the remainder of the response as threaded replies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "Creators can publish the rest of a response as threaded replies.",
-      "status": "supported",
-      "source": "Message Center post MC1466757",
-      "quote": "Creators can post one response value as a parent Teams channel message and publish the remainder of the response as threaded replies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing; Why it matters; Risk assessment; Cost and licensing; rationale: risk",
-      "type": "record",
-      "claim": "Each submitted response is stored as a SharePoint list item in a SharePoint site.",
-      "status": "supported",
-      "source": "Message Center post MC1466757",
-      "quote": "Forms are built on SharePoint lists, and each submitted response is stored as a SharePoint list item.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The backing list can be pinned as a Teams channel tab for tracking and export.",
-      "status": "supported",
-      "source": "Message Center post MC1466757",
-      "quote": "The backing SharePoint list can be pinned as a tab in a Teams channel for visibility, tracking, and data export.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing; Risk assessment: Change & support; rationale: impact",
-      "type": "record",
-      "claim": "Users see the new trigger when creating a workflow from scratch in the Workflows app.",
-      "status": "supported",
-      "source": "Message Center post MC1466757",
-      "quote": "Users will see a new trigger, A form is submitted, when creating workflows from scratch in the Teams Workflows app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Existing Power Automate workflows using the equivalent trigger are unaffected.",
-      "status": "supported",
-      "source": "Message Center post MC1466757",
-      "quote": "Existing workflows that use the equivalent trigger in Power Automate are not affected and will continue to operate as they do today.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is September CY2026.",
@@ -157,10 +64,21 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap states no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -168,7 +86,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The listed platforms are Android, Desktop, iOS, Mac and Web.",
@@ -179,10 +97,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 7,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap phases are General Availability and Targeted Release.",
+      "claim": "The release phases are General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -190,29 +108,183 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "front matter: previewDate",
+      "n": 8,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap describes starting a workflow with a form to collect information needed for the rest of the workflow.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "Starts a workflow with a form to collect the information you need to run the rest of your workflow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "The feature is on automatically without administrator enablement.",
+      "status": "supported",
+      "source": "Message Center post MC1466757",
+      "quote": "The feature is enabled automatically and follows existing administrative controls and restrictions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; Why it matters",
+      "type": "record",
+      "claim": "Microsoft says no admin action is required.",
+      "status": "supported",
+      "source": "Message Center post MC1466757",
+      "quote": "No admin action is required. The feature will roll out automatically according to the schedule above.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; Governance controls",
+      "type": "applicability",
+      "claim": "Existing SharePoint governance and Power Automate DLP policies continue to apply.",
+      "status": "supported",
+      "source": "Message Center post MC1466757",
+      "quote": "Existing SharePoint governance controls, Teams Workflows permissions, and Power Automate DLP policies continue to apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "title; summary; What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "A form is submitted is a new Teams Workflows trigger that starts automation when a SharePoint-list form is submitted.",
+      "status": "supported",
+      "source": "Message Center post MC1466757",
+      "quote": "We are introducing a new trigger in the Microsoft Teams Workflows app: A form is submitted. This trigger enables organizations to automate actions when users submit responses to forms built on SharePoint lists.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Individual answers become workflow variables.",
+      "status": "supported",
+      "source": "Message Center post MC1466757",
+      "quote": "Individual answers from form responses are available as workflow variables and can be used in workflow actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Creators can post one response value as a parent Teams channel message.",
+      "status": "supported",
+      "source": "Message Center post MC1466757",
+      "quote": "Creators can post one response value as a parent Teams channel message and publish the remainder of the response as threaded replies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Creators can publish the remainder of the response as threaded replies.",
+      "status": "supported",
+      "source": "Message Center post MC1466757",
+      "quote": "Creators can post one response value as a parent Teams channel message and publish the remainder of the response as threaded replies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment; Cost and licensing; rationale: risk",
+      "type": "record",
+      "claim": "Each submitted response is stored as a SharePoint list item.",
+      "status": "supported",
+      "source": "Message Center post MC1466757",
+      "quote": "Forms are built on SharePoint lists, and each submitted response is stored as a SharePoint list item.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "front matter: roadmapModified",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-10-27T23:05:02.",
+      "claim": "The backing list can be pinned as a Teams channel tab.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-27T23:05:02\"",
+      "source": "Message Center post MC1466757",
+      "quote": "The backing SharePoint list can be pinned as a tab in a Teams channel for visibility, tracking, and data export.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The backing-list channel tab supports tracking.",
+      "status": "supported",
+      "source": "Message Center post MC1466757",
+      "quote": "The backing SharePoint list can be pinned as a tab in a Teams channel for visibility, tracking, and data export.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The backing-list channel tab supports data export.",
+      "status": "supported",
+      "source": "Message Center post MC1466757",
+      "quote": "The backing SharePoint list can be pinned as a tab in a Teams channel for visibility, tracking, and data export.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "Users who can create workflows see the new trigger when creating a workflow from scratch in Teams Workflows.",
+      "status": "supported",
+      "source": "Message Center post MC1466757",
+      "quote": "Users will see a new trigger, A form is submitted, when creating workflows from scratch in the Teams Workflows app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Existing workflows using the equivalent Power Automate trigger are unaffected.",
+      "status": "supported",
+      "source": "Message Center post MC1466757",
+      "quote": "Existing workflows that use the equivalent trigger in Power Automate are not affected and will continue to operate as they do today.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The notice gave a Worldwide Targeted Release rollout beginning early September and expected to complete late September 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1466757",
+      "quote": "Targeted Release (Worldwide): Rollout begins in early September 2026 and is expected to complete by late September 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The notice gave a Worldwide General Availability rollout beginning late September and expected to complete late October 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1466757",
+      "quote": "General Availability (Worldwide): Rollout begins in late September 2026 and is expected to complete by late October 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1466757 was published on 3 September 2026.",
@@ -223,32 +295,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "Targeted Release rollout was scheduled from early September to expected completion by late September 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1466757",
-      "quote": "Targeted Release (Worldwide): Rollout begins in early September 2026 and is expected to complete by late September 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "General Availability rollout was scheduled from late September to expected completion by late October 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1466757",
-      "quote": "General Availability (Worldwide): Rollout begins in late September 2026 and is expected to complete by late October 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
+      "n": 25,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice sets no act-by date.",
+      "claim": "The supplied notice sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1466757",
       "quote": "Act by: none",
@@ -256,54 +306,32 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "front matter: defaultState; summary; Why it matters",
-      "type": "default",
-      "claim": "The feature is on automatically, without administrator enablement.",
-      "status": "supported",
-      "source": "Message Center post MC1466757",
-      "quote": "The feature is enabled automatically and follows existing administrative controls and restrictions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "summary; Why it matters; Governance controls",
-      "type": "record",
-      "claim": "Microsoft says no administrator action is required.",
-      "status": "supported",
-      "source": "Message Center post MC1466757",
-      "quote": "No admin action is required. The feature will roll out automatically according to the schedule above.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
+      "n": 26,
       "where": "What's changing",
       "type": "absence",
-      "claim": "The Learn pages on creating flows in Teams do not describe this trigger at the time of writing.",
+      "claim": "The Teams flow-creation Learn page does not describe this new trigger.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"A form is submitted\" \"Teams\" trigger. Opened learn.microsoft.com/power-automate/teams/teams-app-create; it describes template, message-menu and scratch flows, but not this list-form trigger.",
+      "quote": "Searched: Teams Workflows \"A form is submitted\" trigger create; opened learn.microsoft.com/power-automate/teams/teams-app-create in full. It covers templates, message actions and the designer, not this list-form trigger.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 27,
       "where": "What's changing; Cost and licensing; Governance controls",
       "type": "behaviour",
-      "claim": "The SharePoint connector reference labels the equivalent operation When a form is submitted (preview), with operation ID GetOnNewItemsFromForm.",
-      "status": "supported",
+      "claim": "The equivalent SharePoint connector operation is still labelled When a form is submitted (preview) in its cited reference.",
+      "status": "contradicted",
       "source": "https://learn.microsoft.com/connectors/sharepointonline/",
-      "quote": "When a form is submitted (preview)\nOperation ID: GetOnNewItemsFromForm\nThis operation triggers a flow when a list, document generation, or file upload form is submitted.",
-      "severity": null,
-      "fix": null
+      "quote": "### When a form is submitted\n- Operation ID:\n    - GetOnNewItemsFromForm\nThis operation triggers a flow when a list, document generation, or file upload form is submitted.",
+      "severity": "blocker",
+      "fix": "Replace the preview-status comparison in What's changing with 'The SharePoint connector reference documents the equivalent When a form is submitted operation, GetOnNewItemsFromForm.' Remove '(preview)' from the operation name in Cost and licensing and Governance controls. The current connector reference reserves the preview qualification for document generation forms; the SDK reference still uses the older preview name."
     },
     {
-      "n": 26,
-      "where": "Why it matters; Risk assessment: Data exposure; Governance controls; rationale: risk",
+      "n": 28,
+      "where": "Why it matters; Risk assessment; Governance controls",
       "type": "record",
-      "claim": "Access to responses follows existing SharePoint site and list permissions.",
+      "claim": "Access to form responses follows existing SharePoint site and list permissions.",
       "status": "supported",
       "source": "Message Center post MC1466757",
       "quote": "Access to form responses follows existing SharePoint site and list permissions.",
@@ -311,32 +339,32 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Risk assessment: Data exposure; Governance controls; rationale: risk",
-      "type": "record",
-      "claim": "Existing SharePoint retention policies govern responses.",
-      "status": "supported",
-      "source": "Message Center post MC1466757",
-      "quote": "Form responses are governed by existing SharePoint retention, compliance, and information governance policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Data exposure; Governance controls; rationale: risk",
-      "type": "record",
-      "claim": "Existing SharePoint compliance and information governance policies govern responses.",
-      "status": "supported",
-      "source": "Message Center post MC1466757",
-      "quote": "Form responses are governed by existing SharePoint retention, compliance, and information governance policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 29,
+      "where": "Risk assessment: Data exposure; Governance controls; rationale: risk",
+      "type": "record",
+      "claim": "Existing SharePoint retention policies govern form responses.",
+      "status": "supported",
+      "source": "Message Center post MC1466757",
+      "quote": "Form responses are governed by existing SharePoint retention, compliance, and information governance policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure; Governance controls; rationale: risk",
+      "type": "record",
+      "claim": "Existing SharePoint compliance and information governance policies govern form responses.",
+      "status": "supported",
+      "source": "Message Center post MC1466757",
+      "quote": "Form responses are governed by existing SharePoint retention, compliance, and information governance policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "Workflow executions use the creator's connections and permissions.",
+      "claim": "Workflow executions use the workflow creator's connections.",
       "status": "supported",
       "source": "Message Center post MC1466757",
       "quote": "Workflow executions use the connections and permissions of the workflow creator.",
@@ -344,10 +372,32 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 32,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "Workflow executions use the workflow creator's permissions.",
+      "status": "supported",
+      "source": "Message Center post MC1466757",
+      "quote": "Workflow executions use the connections and permissions of the workflow creator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "A flow can depend on the creator's identity when that creator leaves or loses access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/power-platform/power-automate/flow-management/manage-orphan-flow-when-owner-leaves-org",
+      "quote": "An orphaned flow is a flow that no longer has a valid owner. These flows can fail if they use connections tied to that user account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "Risk assessment: Security & identity; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "Flows created in the Teams Workflows app are created in the organisation's default environment.",
+      "claim": "Flows created within Teams Workflows are located in the organisation's default environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
       "quote": "When you create flows from within the Workflows app in Microsoft Teams, they're always created in your organization's default environment.",
@@ -355,21 +405,21 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 35,
       "where": "Risk assessment: Security & identity; Governance guidance",
       "type": "applicability",
-      "claim": "Data policies covering the default environment apply to these Power Automate flows.",
+      "claim": "Power Automate data policies covering that default environment apply to its flows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
-      "quote": "After this policy is saved, any Power Apps or Power Automate maker, who is part of the data policy's environment, can create an app or a flow that shares data between SharePoint or Salesforce.",
+      "quote": "The data policy settings are applied to all the remaining (Available) environments.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 36,
       "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "Submitting a response starts the workflow without requiring a separate approval to start each run.",
+      "type": "behaviour",
+      "claim": "Form submission starts the workflow without a separate person approving each start.",
       "status": "supported",
       "source": "Message Center post MC1466757",
       "quote": "This trigger enables organizations to automate actions when users submit responses to forms built on SharePoint lists.",
@@ -377,18 +427,7 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The creator determines subsequent workflow actions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
-      "quote": "If you want full control over the flow that you create, select Create a flow ... This opens the full Power Automate designer experience within Microsoft Teams where you can create a fully customized flow.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
+      "n": 37,
       "where": "Risk assessment: Change & support; Governance controls; Open questions",
       "type": "record",
       "claim": "Existing restrictions on SharePoint site creation continue to apply.",
@@ -399,7 +438,7 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 38,
       "where": "Risk assessment: Change & support; Governance controls; Open questions",
       "type": "record",
       "claim": "Existing restrictions on SharePoint list creation continue to apply.",
@@ -410,8 +449,8 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "summary; Risk assessment: Change & support; Governance controls",
+      "n": 39,
+      "where": "Risk assessment: Change & support; Governance controls",
       "type": "record",
       "claim": "Existing restrictions on access to the Workflows app continue to apply.",
       "status": "supported",
@@ -421,10 +460,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "summary; Risk assessment: Change & support; Governance controls; Open questions",
+      "n": 40,
+      "where": "Risk assessment: Change & support; Governance controls; Open questions",
       "type": "record",
-      "claim": "MC1466757 says existing Power Automate DLP policies that block the trigger continue to apply.",
+      "claim": "MC1466757 says existing DLP policies that block the trigger continue to apply.",
       "status": "supported",
       "source": "Message Center post MC1466757",
       "quote": "If your organization restricts SharePoint site or list creation, limits access to the Workflows app, or uses Power Automate Data Loss Prevention (DLP) policies that block the trigger, those controls will continue to apply.",
@@ -432,21 +471,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Cost and licensing",
+      "n": 41,
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The Teams flows Learn page lists an account with Teams access as the Workflows prerequisite and names no licence in that prerequisite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
-      "quote": "Prerequisites\nTo use the Workflows app, you need an account with access to Microsoft Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 seeded licences entitle users to create and run cloud flows with standard connectors.",
+      "claim": "The standard-connector capability is included in existing Microsoft 365 licensing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license",
       "quote": "Microsoft 365 (formerly Office 365) / Dynamics 365 Enterprise / Dynamics 365 Professional / Dynamics 365 Team Member ... Those licenses entitle the user to create and run cloud flows with standard connectors.",
@@ -454,10 +482,21 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 licences carry seeded rights to create and run cloud flows with standard connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license",
+      "quote": "Those licenses entitle the user to create and run cloud flows with standard connectors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "front matter: licensing.notes; Cost and licensing; Governance controls",
       "type": "licensing",
-      "claim": "The SharePoint connector is classified as Standard for Power Automate.",
+      "claim": "The SharePoint connector is Standard in Power Automate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/connectors/sharepointonline/",
       "quote": "| Power Automate | Standard | All Power Automate regions |",
@@ -465,76 +504,65 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The trigger's licensing model is included in the named Microsoft 365 standard-connector entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license",
-      "quote": "Those licenses entitle the user to create and run cloud flows with standard connectors.\nStandard connectors: Microsoft 365: Included.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No licence specific to this trigger is published in the checked sources, including the Teams flows page and MC1466757.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Workflows list form pricing license storage; GetOnNewItemsFromForm licensing pricing meter. Read MC1466757, Teams flows prerequisites, Power Automate specific-license page and SharePoint connector reference; none names a trigger-specific licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter specific to this trigger is published in the checked sources.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Workflows \"A form is submitted\" trigger licensing pricing storage audit event; GetOnNewItemsFromForm licensing pricing meter. Read MC1466757, teams-app-create, deep-dive-on-specific-license and sharepointonline reference; no trigger-specific meter is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 44,
-      "where": "Cost and licensing",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The sources read publish no storage figure for these form responses.",
+      "claim": "No licence specific to this trigger is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams Workflows\" \"list form\" \"storage\". Read MC1466757 and Teams flows page; searched the SharePoint connector reference for storage and the form operation. No response-specific storage figure was stated.",
+      "quote": "Searched: Teams Workflows \"list form\" licensing; \"GetOnNewItemsFromForm\" licensing pricing. Opened Teams flow creation, SharePoint connector and Power Automate specific-license pages; read MC1466757. General standard-connector rights are published, not a separate trigger licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "Why it matters; Scope; rationale: impact",
-      "type": "record",
-      "claim": "Affected users are those who can create workflows in Teams.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to this trigger is published.",
       "status": "supported",
-      "source": "Message Center post MC1466757",
-      "quote": "Who is affected:\nUsers who can create workflows in Teams.",
+      "source": null,
+      "quote": "Searched: Teams Workflows \"A form is submitted\" license pricing meter storage; \"GetOnNewItemsFromForm\" licensing pricing. Read returned Power Platform meter excerpts and opened Teams flow creation, licensing and SharePoint connector pages; none names a meter specific to this trigger.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Scope",
-      "type": "record",
-      "claim": "The notice names Microsoft Teams, Teams Workflows and SharePoint Lists as affected platforms and services.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Teams flow-creation page lists an account with access to Microsoft Teams as its Workflows prerequisite.",
       "status": "supported",
-      "source": "Message Center post MC1466757",
-      "quote": "Platforms and services: Microsoft Teams, Teams Workflows, SharePoint Lists.",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "To use the Workflows app, you need an account with access to Microsoft Teams.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
+      "where": "Cost and licensing; front matter: licensing.notes",
+      "type": "absence",
+      "claim": "Neither that prerequisite section nor MC1466757 names a licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Workflows \"list form\" licensing. Read teams-app-create Prerequisites in full and supplied MC1466757 in full; the prerequisite names Teams account access and the notice names permissions, not a licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The cited sources give no storage figure for these form responses.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Workflows \"A form is submitted\" license pricing meter storage. Read MC1466757, Teams flow creation, licensing passages and SharePoint connector form-trigger section; no response-storage figure is specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
       "where": "Scope",
       "type": "record",
-      "claim": "Users must already have permission to create workflows to build and run these workflows.",
+      "claim": "Users can build and run workflows only if they already have permission to create workflows.",
       "status": "supported",
       "source": "Message Center post MC1466757",
       "quote": "Users can only build and run workflows if they already have permission to create workflows and access the underlying SharePoint resources.",
@@ -542,7 +570,7 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 50,
       "where": "Scope",
       "type": "record",
       "claim": "Users must already have access to the underlying SharePoint resources to build and run these workflows.",
@@ -553,10 +581,10 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[0].note; Scope; Governance guidance",
+      "n": 51,
+      "where": "controls[0].note; Scope; Governance controls",
       "type": "applicability",
-      "claim": "The Workflows app must be enabled in the Teams admin center for the functionality to work.",
+      "claim": "The Workflows app must be enabled in the Teams admin center for this functionality to work.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
       "quote": "The Workflows app must be enabled in the Microsoft Teams admin center in order for this functionality to work.",
@@ -564,29 +592,40 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "controls[0].ui; Governance controls: first table row",
-      "type": "admin-path",
-      "claim": "Teams admin center > Teams apps > Manage apps > app > Allow or Block controls app availability.",
+      "n": 52,
+      "where": "controls[0].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "The Teams admin center requires the Teams Administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. Select the app on the Manage apps page and select Allow or Block option.",
+      "quote": "To use Teams admin center, you must have a Teams Administrator role. Some admins with a higher privilege role can accomplish agent and app governance tasks but we recommend using the lower privilege role where possible.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 53,
+      "where": "controls[0].ui; Governance controls: first table row",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams apps > Manage apps > app > Allow or Block reaches the app-state control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. ... Select the app on the Manage apps page and select Allow or Block option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
       "where": "controls[0].api; Governance controls: first table row",
       "type": "command",
-      "claim": "MicrosoftTeams PowerShell Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> changes the app's tenant state.",
+      "claim": "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> changes the Microsoft Teams app's tenant state.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Module: MicrosoftTeams PowerShell module\nUpdate-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true\n-Id: Application ID of Microsoft Teams app.\n-IsBlocked: The state of the app in the tenant. Type: Boolean.",
+      "quote": "This cmdlet updates app state and app available values for the Microsoft Teams app. ... -Id: Application ID of Microsoft Teams app. ... -IsBlocked: The state of the app in the tenant. ... Type: Boolean",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 55,
       "where": "controls[1].ui; Governance controls: second table row",
       "type": "admin-path",
       "claim": "The printed Power Platform admin center path reaches the connector-action Allow or Deny control.",
@@ -594,13 +633,13 @@
       "source": "https://learn.microsoft.com/power-platform/admin/connector-action-control",
       "quote": "On the Data protection and privacy page, select Data policy. ... Select Configure connectors and then Connector actions. ... Use the side panel to allow or deny specific actions.",
       "severity": "minor",
-      "fix": "Set controls[1].ui.path and its rendered table cell to 'Security > Data and privacy > Data protection and privacy > Data policy > policy > Edit policy > Prebuilt connectors > blockable connector > More actions > Configure connectors > Connector actions > Allow or Deny'. The cited page names the omitted Data protection and privacy heading."
+      "fix": "Set controls[1].ui.path and the rendered path to 'Security > Data and privacy > Data protection and privacy > Data policy > policy > Edit policy > Prebuilt connectors > blockable connector > More actions > Configure connectors > Connector actions > Allow or Deny'. The omitted Data protection and privacy step is a page heading, not an additional selection."
     },
     {
-      "n": 53,
+      "n": 56,
       "where": "controls[1].api; Governance controls: second table row",
       "type": "command",
-      "claim": "New-PowerAppDlpPolicyConnectorConfigurations with the printed TenantId, PolicyName and NewDlpPolicyConnectorConfigurations parameters creates connector action rules.",
+      "claim": "New-PowerAppDlpPolicyConnectorConfigurations with the printed TenantId, PolicyName and NewDlpPolicyConnectorConfigurations parameters creates connector-action configurations for a data policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/connector-action-control",
       "quote": "New-PowerAppDlpPolicyConnectorConfigurations -TenantId $TenantId -PolicyName $PolicyName -NewDlpPolicyConnectorConfigurations $ConnectorConfigurations",
@@ -608,8 +647,8 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[1].note; Governance controls: second table row",
+      "n": 57,
+      "where": "controls[1].note; Governance controls",
       "type": "command",
       "claim": "Set-PowerAppDlpPolicyConnectorConfigurations updates existing connector configurations.",
       "status": "supported",
@@ -619,10 +658,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 58,
       "where": "controls[1].note; Governance controls",
       "type": "applicability",
-      "claim": "Connector action control applies to blockable connectors, not unblockable or custom connectors.",
+      "claim": "Connector action control applies to blockable connectors, not unblockable connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/connector-action-control",
       "quote": "You can configure connector actions for all blockable connectors, but not for unblockable connectors and custom connectors.",
@@ -630,10 +669,21 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[1].note; Governance controls: second table row",
+      "n": 59,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Connector action control does not configure custom connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/connector-action-control",
+      "quote": "You can configure connector actions for all blockable connectors, but not for unblockable connectors and custom connectors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "The connector action control article supports allowing or blocking triggers only through PowerShell.",
+      "claim": "Allowing or blocking individual triggers through connector action control is supported only via PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/connector-action-control",
       "quote": "Support for allowing and blocking individual triggers is currently available only via PowerShell. Support is planned for the Power Platform admin center in the future.",
@@ -641,65 +691,54 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 61,
       "where": "Governance controls; rationale: risk",
       "type": "record",
-      "claim": "Microsoft's notice says no new administrative controls are introduced.",
+      "claim": "Microsoft's notice introduces no new administrative controls for this feature.",
       "status": "supported",
       "source": "Message Center post MC1466757",
-      "quote": "No new administrative controls are introduced. Existing SharePoint governance controls, Teams Workflows permissions, and Power Automate DLP policies continue to apply.",
+      "quote": "No new administrative controls are introduced.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Governance controls",
-      "type": "record",
-      "claim": "Existing SharePoint governance, Teams Workflows permissions and Power Automate DLP remain applicable.",
-      "status": "supported",
-      "source": "Message Center post MC1466757",
-      "quote": "Existing SharePoint governance controls, Teams Workflows permissions, and Power Automate DLP policies continue to apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
+      "n": 62,
       "where": "Governance controls; Open questions",
       "type": "applicability",
       "claim": "The connector classification page lists SharePoint among connectors that cannot be blocked.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/dlp-connector-classification",
-      "quote": "Use advanced connector policies (ACP) to limit or block these connectors. ACP uses a strict allowlist model and can restrict any certified connector, including the nonblockable connectors listed in this article.",
+      "quote": "The following connectors can't be blocked by using data policies. ... SharePoint ... Use advanced connector policies (ACP) to limit or block these connectors.",
       "severity": "minor",
       "fix": "Replace the classification clause with 'The data policy connector classification page lists SharePoint among connectors that cannot be blocked using classic data policies; it also says advanced connector policies (ACP) can limit or block those connectors.' In the first open question, replace 'while the SharePoint connector is documented as unblockable' with 'while classic data policies document SharePoint as unblockable'. Cite https://learn.microsoft.com/power-platform/admin/dlp-connector-classification."
     },
     {
-      "n": 60,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The notice and checked connector-control documentation do not identify which policy mechanism blocks this particular trigger.",
+      "n": 63,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The SharePoint connector's equivalent form-submission trigger has operation ID GetOnNewItemsFromForm.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint GetOnNewItemsFromForm trigger connector action control DLP blocking Teams list forms. Read MC1466757, connector-action-control and dlp-connector-classification; ACP search excerpt explains general blocking but does not map this Teams trigger to the notice's policy.",
+      "source": "https://learn.microsoft.com/connectors/sharepointonline/",
+      "quote": "### When a form is submitted\n- Operation ID:\n    - GetOnNewItemsFromForm",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
+      "n": 64,
       "where": "Governance controls",
       "type": "role",
-      "claim": "The Manage data policies article specifies the Power Platform Administrator role for tenant-level policies.",
+      "claim": "Manage data policies specifies Power Platform Administrator for tenant-level policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
       "quote": "To follow the steps described in this article for tenant-level policies, sign in as a user with the Power Platform Administrator role.",
       "severity": "minor",
-      "fix": "Keep the tenant-level role statement and add 'The connector action control article separately instructs administrators to sign in as a System Administrator.' Cite https://learn.microsoft.com/power-platform/admin/connector-action-control, which says 'Sign in to the Power Platform admin center as a System Administrator.'"
+      "fix": "Keep the tenant-level role sentence and add 'The connector action control article separately instructs administrators to sign in as a System Administrator and requires Power Apps maker access and completion of its user consent process to retrieve connector actions.' Cite https://learn.microsoft.com/power-platform/admin/connector-action-control."
     },
     {
-      "n": 62,
+      "n": 65,
       "where": "Governance controls",
       "type": "role",
-      "claim": "Environment-level policy administration requires Power Apps Environment Admin permissions, subject to the stated Dataverse exception.",
+      "claim": "Environment-level data policy administration requires Power Apps Environment Admin permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
       "quote": "To follow the steps for environment-level policies, you need to have Power Apps Environment Admin permissions.",
@@ -707,10 +746,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 66,
       "where": "Governance controls",
       "type": "role",
-      "claim": "An environment with a Dataverse database requires the System Administrator role instead for environment-level policies.",
+      "claim": "For environments with a Dataverse database, System Administrator is required instead.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
       "quote": "For environments with a Dataverse database, you need to be assigned the System Administrator role instead.",
@@ -718,18 +757,18 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 67,
       "where": "Open questions",
       "type": "absence",
       "claim": "No audit event specific to this Teams list-form trigger was found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Workflows \"A form is submitted\" trigger licensing pricing storage audit event; \"SharePoint\" \"list form\" \"audit\" \"trigger\". Opened audit-log-activities and searched for A form is submitted, GetOnNewItemsFromForm, list form and Workflows; no trigger-specific event.",
+      "quote": "Searched: Teams Workflows SharePoint list form trigger audit event GetOnNewItemsFromForm; \"A form is submitted\" \"audit\"; Power Automate audit logging activities cloud flow Purview. Opened Power Automate activity-logs article and read Purview Forms excerpts; neither names this trigger's event.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
+      "n": 68,
       "where": "Open questions",
       "type": "behaviour",
       "claim": "General cloud-flow run history lists executions.",
@@ -740,7 +779,7 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 69,
       "where": "Open questions",
       "type": "behaviour",
       "claim": "Run history includes run status.",
@@ -751,7 +790,7 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 70,
       "where": "Open questions",
       "type": "behaviour",
       "claim": "Run history includes start time.",
@@ -762,7 +801,7 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 71,
       "where": "Open questions",
       "type": "behaviour",
       "claim": "Run history includes duration.",
@@ -773,7 +812,7 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 72,
       "where": "Open questions",
       "type": "behaviour",
       "claim": "Run history includes inputs.",
@@ -784,7 +823,7 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 73,
       "where": "Open questions",
       "type": "behaviour",
       "claim": "Run history includes outputs.",
@@ -795,32 +834,21 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 74,
       "where": "Open questions",
       "type": "behaviour",
-      "claim": "Cloud-flow run history can be downloaded as CSV.",
+      "claim": "General run history can be downloaded as CSV.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/privacy-dsr-export",
-      "quote": "At the top of the page, select Download CSV. The run history is downloaded as a .csv file.",
+      "quote": "At the top of the page, select Download CSV. ... The run history is downloaded as a .csv file",
       "severity": null,
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Why it matters; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "Microsoft recommends guidance on where makers should create forms and backing lists so responses land in governed locations.",
-      "status": "supported",
-      "source": "Message Center post MC1466757",
-      "quote": "Provide guidance on where users should create forms and backing SharePoint lists so that responses are stored in locations already governed by organizational policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
+      "n": 75,
       "where": "Governance guidance: At rollout",
       "type": "record",
-      "claim": "Microsoft recommends notifying users about the new trigger.",
+      "claim": "Microsoft recommends notifying users about the new workflow trigger.",
       "status": "supported",
       "source": "Message Center post MC1466757",
       "quote": "Notify users about the new workflow trigger and associated capabilities.",
@@ -828,10 +856,10 @@
       "fix": null
     },
     {
-      "n": 74,
-      "where": "Governance guidance: At rollout",
+      "n": 76,
+      "where": "Governance guidance: At rollout; Cost and licensing",
       "type": "record",
-      "claim": "Microsoft recommends reviewing and updating internal Teams Workflows and form-process documentation.",
+      "claim": "Microsoft recommends updating internal Teams Workflows and form-process documentation.",
       "status": "supported",
       "source": "Message Center post MC1466757",
       "quote": "Review and update internal documentation related to Teams Workflows and form-based business processes.",
@@ -839,41 +867,52 @@
       "fix": null
     },
     {
-      "n": 75,
-      "where": "controls[0].note; Scope; Governance controls",
-      "type": "role",
-      "claim": "Teams admin center administration uses the Teams Administrator role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "To use Teams admin center, you must have a Teams Administrator role. Some admins with a higher privilege role can accomplish agent and app governance tasks but we recommend using the lower privilege role where possible.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "A workflow using the creator's connections can be affected when that identity leaves or loses access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/power-platform/power-automate/flow-management/manage-orphan-flow-when-owner-leaves-org",
-      "quote": "An orphaned flow is a flow that no longer has a valid owner. These flows can fail if they use connections tied to that user account.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 77,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Licensing for additional workflow actions depends on their connector requirements rather than the standard SharePoint trigger alone.",
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "Microsoft recommends guiding users to create forms and backing lists in locations already governed by organisational policies.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license",
-      "quote": "Standard connectors: Microsoft 365: Included.\nPremium connectors: Microsoft 365: Not included.\nCustom connectors: Microsoft 365: Not included.",
+      "source": "Message Center post MC1466757",
+      "quote": "Provide guidance on where users should create forms and backing SharePoint lists so that responses are stored in locations already governed by organizational policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Cost and licensing; Governance guidance",
+      "type": "record",
+      "claim": "Microsoft recommends reviewing SharePoint permissions, site provisioning and Power Automate DLP policies.",
+      "status": "supported",
+      "source": "Message Center post MC1466757",
+      "quote": "Review existing SharePoint permissions, site provisioning processes, and Power Automate DLP policies to ensure they align with organizational governance requirements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "controls[0].governs; controls[0].note; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "The Teams admin center app-state control is sufficient on its own to decide Workflows availability for the organisation.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "If your organization isn't migrated to unified app management, allow or block the agent or app in Teams admin center and under the Integrated apps page in Microsoft 365 admin center.",
+      "severity": "blocker",
+      "fix": "Add to controls[0].note, its rendered note and the Workflows availability checklist item: 'Before migration to unified app management, allow or block the app in both the Teams admin center and Microsoft 365 admin center > Integrated apps, keeping the settings synchronised. After migration, either admin centre can manage the app.' Cite https://learn.microsoft.com/microsoftteams/manage-apps. Keep the documented Teams path and PowerShell call unchanged."
+    },
+    {
+      "n": 80,
+      "where": "Scope",
+      "type": "record",
+      "claim": "The notice names Microsoft Teams, Teams Workflows and SharePoint Lists as affected platforms and services.",
+      "status": "supported",
+      "source": "Message Center post MC1466757",
+      "quote": "Platforms and services: Microsoft Teams, Teams Workflows, SharePoint Lists.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-29T07:02:28.095Z",
+    "at": "2026-12-20T02:45:20.223Z",
     "summary": {
       "links": 12,
       "unreachable": 0,
@@ -1009,6 +1048,12 @@
     },
     {
       "date": "2026-11-22",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-29",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

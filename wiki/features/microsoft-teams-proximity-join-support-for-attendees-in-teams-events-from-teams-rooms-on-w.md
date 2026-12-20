@@ -88,15 +88,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -210,7 +212,7 @@ cost: Low. The roadmap record, Microsoft's notice MC1461157 and the Learn pages 
 impact: Medium. It is on by default for people who join Teams events and use Teams Rooms on Windows or Android, so event attendees and room owners will notice it, but other users will not.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Cost and licensing; Open questions / availability: The same comparison table lists Teams Rooms on Android as able to join as an attendee or presenter, conflicting with its footnote. | Found: Microsoft Teams Rooms (Android) can join as an attendee or presenter | Fix: After the existing conflict sentence, add: 'The Plan for Teams events page also lists Teams Rooms on Android as having "No support" for joining large-audience events as a presenter or attendee (https://learn.microsoft.com/microsoftteams/plan-events#reference).' Cite that page. | Source: https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison

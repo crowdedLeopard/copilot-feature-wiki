@@ -116,15 +116,17 @@ changes:
     note: "New briefing for the Worldwide roadmap item: item-level scanning and remediation in DSPM custom data risk assessments, its Entra app prerequisite, limits, roles and licensing."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 81
+  confirmed: 81
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -229,10 +231,11 @@ cost: Low. DSPM needs Microsoft 365 E5 or Microsoft Purview Suite; Microsoft pub
 impact: Low. Compliance administrators use it; owners of the up to 10 scanned sites may get a notification email, and people relying on a removed sharing link lose that route to the item.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope: Clouds and platform / record: The same capability is listed for GCC, GCC High and DoD under roadmap item 557557. | Found: 557557: "title": "Microsoft Purview: DSPM data risk assessments: item-level investigation & remediation"; "clouds": ["GCC", "GCC High", "DoD"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=557557 to sources as a roadmap source for the government-cloud statement and its April CY2026 target.
-- [supported, minor] Governance guidance: Before rollout, Register the Entra app / role: The setup instruction associates those three roles with configuring the six permissions and granting admin consent. | Found: You must have one of the following Entra roles to create and configure the required registered app ... Cloud Application Administrator ... Application Administrator ... Privileged Role Administrator ... Grant admin consent for your tenant | Fix: Retain the app-registration role list, but add: 'The DSPM prerequisite page lists those three roles for setup; Entra's consent guidance separately excludes Microsoft Graph application permissions from Cloud Application Administrator and Application Administrator consent powers. Use Privileged Role Administrator for granting these permissions.' Cite https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent, which states that exclusion and the Privileged Role Administrator requirement. | Source: https://learn.microsoft.com/purview/dspm-for-ai-considerations
-- [supported, minor] Scope: Limits / behaviour: The maximum is 200,000 items per location. | Found: A maximum of 200,000 items per location, which applies to both a custom data risk assessment and a default data risk assessment. The count of files reported might not be accurate when there are more than 100,000 files per location. | Fix: Add to the 200,000-item limit sentence: 'The count of files reported might not be accurate when there are more than 100,000 files per location.' The qualification is on https://learn.microsoft.com/purview/data-security-posture-management-oversharing. | Source: https://learn.microsoft.com/purview/data-security-posture-management-oversharing
+- [supported, minor] Scope: Limits / behaviour: The assessment limit is 200,000 items per location. | Found: A maximum of 200,000 items per location, which applies to both a custom data risk assessment and a default data risk assessment. The count of files reported might not be accurate when there are more than 100,000 files per location. | Fix: Add after the 200,000-item limit: 'The count of files reported might not be accurate when there are more than 100,000 files per location.' This qualification is on https://learn.microsoft.com/purview/data-security-posture-management-oversharing. | Source: https://learn.microsoft.com/purview/data-security-posture-management-oversharing
+- [supported, minor] Governance guidance: Before rollout; Scope: Prerequisite / role: The DSPM setup instructions associate the three app-registration roles with configuring the permissions and granting admin consent. | Found: You must have one of the following Entra roles to create and configure the required registered app: Cloud Application Administrator; Application Administrator; Privileged Role Administrator ... Grant admin consent for your tenant | Fix: Retain the registration-role list, but add: 'The DSPM prerequisite page lists those three roles for setup; Entra's consent guidance excludes Microsoft Graph application permissions from Cloud Application Administrator and Application Administrator consent powers. Use Privileged Role Administrator to grant these permissions.' Cite https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent, which states this exception. | Source: https://learn.microsoft.com/purview/dspm-for-ai-considerations
+- [supported, minor] What's changing; Scope: Clouds and platform / record: Microsoft lists the same capability for GCC, GCC High and DoD under roadmap item 557557. | Found: 557557: "title": "Microsoft Purview: DSPM data risk assessments: item-level investigation & remediation"; "clouds": ["GCC", "GCC High", "DoD"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=557557 to sources for the government-cloud statement.
+- [supported, minor] What's changing: government-cloud roadmap target / record: Roadmap item 557557 has a target of April CY2026. | Found: 557557: "targetDate": "April CY2026" | Fix: Cite https://www.microsoft.com/microsoft-365/roadmap?id=557557 for its April CY2026 target; adding that roadmap URL to sources also supplies the citation for the government-cloud statement.
 -->

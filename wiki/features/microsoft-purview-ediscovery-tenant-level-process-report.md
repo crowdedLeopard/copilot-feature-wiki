@@ -98,15 +98,17 @@ changes:
     note: "Corrected held statements: removed read-only and no-admin-step claims, default state now Not stated, cost rated low, action set to review, and checklist steps without a control row removed."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -200,9 +202,9 @@ cost: Low. The known cost is administrator time to review report access; Microso
 impact: Low. Only members of the eDiscovery Manager role group (managers and administrators) see the report; end users notice nothing.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing / licensing: The process-report view is included within the licensing of eDiscovery. | Found: Both admins and users working with eDiscovery cases require a Microsoft 365 Enterprise E3 or E5 license. | Fix: Append to the licensing notes: "Learn's capability table also lists 'Full reporting for all processes' under premium eDiscovery feature support, without distinguishing the tenant-level dashboard from individual process reports." The table is at https://learn.microsoft.com/purview/edisc#features-and-capabilities, already cited by the briefing. | Source: https://learn.microsoft.com/purview/edisc-features-components
-- [supported, minor] Cost and licensing: Meters / cost: Learn's process-report guidance says data is not exported or added to a review set without an active pay-as-you-go subscription. | Found: If you don't have an active pay-as-you-go subscription, data isn't exported or added to a review set. | Fix: Replace the second sentence under Meters with: "The process-report article says data isn't exported or added to a review set without an active pay-as-you-go subscription; the billing article scopes portal export and review-set storage billing to non-Microsoft 365 AI data, and also requires pay-as-you-go for E3 Graph API use." Add https://learn.microsoft.com/purview/edisc-billing to sources; it says Microsoft 365 data storage is included and isn't subject to pay-as-you-go billing. | Source: https://learn.microsoft.com/purview/edisc-process-report
+- [supported, minor] front matter: licensing.model and notes; Cost and licensing: Licence / licensing: The process-report view is included within eDiscovery licensing, rather than documented as a separately licensed product. | Found: Both admins and users working with eDiscovery cases require a Microsoft 365 Enterprise E3 or E5 license. | Fix: Append to licensing.notes and the Licence paragraph: "Learn's capability table lists 'Full reporting for all processes' under premium eDiscovery feature support, without distinguishing the tenant-level dashboard from individual process reports." The table is at https://learn.microsoft.com/purview/edisc#features-and-capabilities, already cited. | Source: https://learn.microsoft.com/purview/edisc-features-components
+- [supported, minor] Cost and licensing: Meters / cost: The process-report article says data is not exported or added to a review set without an active pay-as-you-go subscription. | Found: If you don't have an active pay-as-you-go subscription, data isn't exported or added to a review set. | Fix: Replace the second sentence under Meters with: "The process-report article says data isn't exported or added to a review set without an active pay-as-you-go subscription; the billing article scopes portal export and review-set storage billing to non-Microsoft 365 AI data, and also requires pay-as-you-go for E3 Graph API use." Add https://learn.microsoft.com/purview/edisc-billing to sources. | Source: https://learn.microsoft.com/purview/edisc-process-report
 -->

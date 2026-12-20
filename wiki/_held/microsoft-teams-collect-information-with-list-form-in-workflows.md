@@ -98,18 +98,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 80 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-29"
+  status: "held"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 80
+  confirmed: 78
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "44a6ef79ecb02dd4d83c1c6dc5f9b001"
 ---
 
@@ -211,10 +213,13 @@ cost: Low. The only cost the sources show is admin time to communicate and revie
 impact: Medium. Users who can create workflows in Teams see a new trigger and can start collecting form responses in SharePoint lists, which may create new lists and sites.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing; Cost and licensing; Governance controls / behaviour: The equivalent SharePoint connector operation is still labelled When a form is submitted (preview) in its cited reference. | Found: ### When a form is submitted - Operation ID: - GetOnNewItemsFromForm This operation triggers a flow when a list, document generation, or file upload form is submitted. | Fix: Replace the preview-status comparison in What's changing with 'The SharePoint connector reference documents the equivalent When a form is submitted operation, GetOnNewItemsFromForm.' Remove '(preview)' from the operation name in Cost and licensing and Governance controls. The current connector reference reserves the preview qualification for document generation forms; the SDK reference still uses the older preview name. | Source: https://learn.microsoft.com/connectors/sharepointonline/
+- [contradicted, blocker] controls[0].governs; controls[0].note; Governance guidance: Before rollout / applicability: The Teams admin center app-state control is sufficient on its own to decide Workflows availability for the organisation. | Found: If your organization isn't migrated to unified app management, allow or block the agent or app in Teams admin center and under the Integrated apps page in Microsoft 365 admin center. | Fix: Add to controls[0].note, its rendered note and the Workflows availability checklist item: 'Before migration to unified app management, allow or block the app in both the Teams admin center and Microsoft 365 admin center > Integrated apps, keeping the settings synchronised. After migration, either admin centre can manage the app.' Cite https://learn.microsoft.com/microsoftteams/manage-apps. Keep the documented Teams path and PowerShell call unchanged. | Source: https://learn.microsoft.com/microsoftteams/manage-apps
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: second table row / admin-path: The printed Power Platform admin center path reaches the connector-action Allow or Deny control. | Found: On the Data protection and privacy page, select Data policy. ... Select Configure connectors and then Connector actions. ... Use the side panel to allow or deny specific actions. | Fix: Set controls[1].ui.path and its rendered table cell to 'Security > Data and privacy > Data protection and privacy > Data policy > policy > Edit policy > Prebuilt connectors > blockable connector > More actions > Configure connectors > Connector actions > Allow or Deny'. The cited page names the omitted Data protection and privacy heading. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
-- [supported, minor] Governance controls; Open questions / applicability: The connector classification page lists SharePoint among connectors that cannot be blocked. | Found: Use advanced connector policies (ACP) to limit or block these connectors. ACP uses a strict allowlist model and can restrict any certified connector, including the nonblockable connectors listed in this article. | Fix: Replace the classification clause with 'The data policy connector classification page lists SharePoint among connectors that cannot be blocked using classic data policies; it also says advanced connector policies (ACP) can limit or block those connectors.' In the first open question, replace 'while the SharePoint connector is documented as unblockable' with 'while classic data policies document SharePoint as unblockable'. Cite https://learn.microsoft.com/power-platform/admin/dlp-connector-classification. | Source: https://learn.microsoft.com/power-platform/admin/dlp-connector-classification
-- [supported, minor] Governance controls / role: The Manage data policies article specifies the Power Platform Administrator role for tenant-level policies. | Found: To follow the steps described in this article for tenant-level policies, sign in as a user with the Power Platform Administrator role. | Fix: Keep the tenant-level role statement and add 'The connector action control article separately instructs administrators to sign in as a System Administrator.' Cite https://learn.microsoft.com/power-platform/admin/connector-action-control, which says 'Sign in to the Power Platform admin center as a System Administrator.' | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
+- [supported, minor] controls[1].ui; Governance controls: second table row / admin-path: The printed Power Platform admin center path reaches the connector-action Allow or Deny control. | Found: On the Data protection and privacy page, select Data policy. ... Select Configure connectors and then Connector actions. ... Use the side panel to allow or deny specific actions. | Fix: Set controls[1].ui.path and the rendered path to 'Security > Data and privacy > Data protection and privacy > Data policy > policy > Edit policy > Prebuilt connectors > blockable connector > More actions > Configure connectors > Connector actions > Allow or Deny'. The omitted Data protection and privacy step is a page heading, not an additional selection. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
+- [supported, minor] Governance controls; Open questions / applicability: The connector classification page lists SharePoint among connectors that cannot be blocked. | Found: The following connectors can't be blocked by using data policies. ... SharePoint ... Use advanced connector policies (ACP) to limit or block these connectors. | Fix: Replace the classification clause with 'The data policy connector classification page lists SharePoint among connectors that cannot be blocked using classic data policies; it also says advanced connector policies (ACP) can limit or block those connectors.' In the first open question, replace 'while the SharePoint connector is documented as unblockable' with 'while classic data policies document SharePoint as unblockable'. Cite https://learn.microsoft.com/power-platform/admin/dlp-connector-classification. | Source: https://learn.microsoft.com/power-platform/admin/dlp-connector-classification
+- [supported, minor] Governance controls / role: Manage data policies specifies Power Platform Administrator for tenant-level policies. | Found: To follow the steps described in this article for tenant-level policies, sign in as a user with the Power Platform Administrator role. | Fix: Keep the tenant-level role sentence and add 'The connector action control article separately instructs administrators to sign in as a System Administrator and requires Power Apps maker access and completion of its user consent process to retrieve connector actions.' Cite https://learn.microsoft.com/power-platform/admin/connector-action-control. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
 -->

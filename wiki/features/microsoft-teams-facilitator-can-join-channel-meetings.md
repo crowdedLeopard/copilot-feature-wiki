@@ -102,15 +102,17 @@ changes:
     note: "Corrected after the independent check: default state is now user-opt-in, per MC1461165 (users can add Facilitator to channel meetings; no preparation required); the default-state caveat and open question were removed."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-20"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 91
+  claims: 99
+  confirmed: 98
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -212,10 +214,10 @@ cost: Low. The Facilitator page says Facilitator is included with a Microsoft Co
 impact: Medium. Licensed users in organisations that have enabled Facilitator can add it to channel meetings; everyone in those meetings sees its responses and notes.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table row 1 / admin-path: Teams admin center > Teams apps > Manage apps > Facilitator > Allow or Block reaches the organisation-wide app control. | Found: In the left rail navigation, select **Teams apps** > **Manage apps**. Select **Facilitator** from the app list. In the actions menu, select **Allow** or **Block**. | Fix: Include the omitted menu heading: set controls[0].ui.path and the rendered row to 'Teams apps > Manage apps > Facilitator > actions menu > Allow or Block', as described at https://learn.microsoft.com/microsoftteams/facilitator-teams. | Source: https://learn.microsoft.com/microsoftteams/facilitator-teams
-- [contradicted, minor] Governance guidance: Before rollout, first bullet / consistency: The checklist points to row 1 for deciding availability to everyone or a group, but row 1 supplies only the organisation-wide Allow or Block control. | Found: decide whether it should be available to everyone or a group (controls table, row 1). Row 1 gives the organisation-wide Allow or Block action. The Facilitator page separately describes group availability through app policies and app-centric management. | Fix: Replace the first Before rollout bullet with 'Check whether Facilitator is allowed or blocked in the Teams admin center and decide whether it should be allowed for the organisation (controls table, row 1).' This removes the group-availability instruction that has no matching table row; do not add a row.
-- [supported, minor] Why it matters / behaviour: Private scheduled meetings have specific named invitees, unlike channel meetings visible to the channel. | Found: Private meetings - Meetings that individual users schedule with specific people. Channel meetings - Meetings that are visible to everyone in a channel. | Fix: Add 'Plan for Teams meetings' at https://learn.microsoft.com/microsoftteams/plan-meetings to sources to support the comparison with scheduled meetings with named invitees. | Source: https://learn.microsoft.com/microsoftteams/plan-meetings
+- [supported, minor] Why it matters / behaviour: Private scheduled meetings have specific named invitees, unlike channel meetings visible to the channel. | Found: Private meetings - Meetings that individual users schedule with specific people. Channel meetings - Meetings that are visible to everyone in a channel. | Fix: Add 'Plan for Teams meetings' at https://learn.microsoft.com/microsoftteams/plan-meetings to sources for the comparison with scheduled meetings with named invitees. | Source: https://learn.microsoft.com/microsoftteams/plan-meetings
+- [supported, minor] controls[0].ui; Governance controls table row 1 / admin-path: Teams admin center > Teams apps > Manage apps > Facilitator > Allow or Block reaches the organisation-wide app control. | Found: In the left rail navigation, select Teams apps > Manage apps. Select Facilitator from the app list. In the actions menu, select Allow or Block. | Fix: Set controls[0].ui.path and the rendered row to 'Teams apps > Manage apps > Facilitator > actions menu > Allow or Block', as described at https://learn.microsoft.com/microsoftteams/facilitator-teams. | Source: https://learn.microsoft.com/microsoftteams/facilitator-teams
+- [contradicted, minor] Governance guidance: Before rollout, first bullet / consistency: The checklist points to row 1 for deciding group availability, but that row supplies only the organisation-wide Allow or Block control. | Found: decide whether it should be available to everyone or a group (controls table, row 1). Row 1 gives the organisation-wide Allow or Block action. | Fix: Replace the first Before rollout bullet with 'Check whether Facilitator is allowed or blocked in the Teams admin center and decide whether it should be allowed for the organisation (controls table, row 1).' Do not add a row.
 -->

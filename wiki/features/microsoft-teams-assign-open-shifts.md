@@ -91,15 +91,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -200,10 +202,11 @@ cost: Low. The only cost the sources show is admin and manager time; Learn says 
 impact: Medium. Frontline managers with scheduling permissions see a new button and build schedules differently; their teams see the published result. Admins and other users are not affected.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary / default: Nothing is switched on for the reader. | Found: A new “Assign open shifts” button appears for users with scheduling permissions. ... Using the feature is optional. | Fix: Replace 'Nothing is switched on for you' with 'Managers choose whether to use it': the button appears without administrator enablement, although running assignment is optional.
-- [supported, minor] controls[1].api; Governance controls table; Governance guidance: Before rollout / command: The frontline article documents PATCH /beta/teams/{team-id}/schedule/shiftsRoleDefinition/teamowner to update manager permissions. | Found: PATCH https://graph.microsoft.com/beta/teams/fb963991-69a8-4d2c-8465-cd8e374891c4/schedule/shiftsRoleDefinition/teamowner ... "allowedResourceActions": [ "CanModifyShiftRequestsCapabilities" | Fix: Append to controls[1].note: 'The frontline article sets allowedResourceActions; CanModifyShiftRequestsCapabilities controls permission to change Open shifts, Swap shifts and Offer shift settings.' Keep the existing warning about the conflicting Graph reference. | Source: https://learn.microsoft.com/microsoft-365/frontline/manage-shifts-permissions-frontline-managers
-- [supported, minor] What's changing; Scope: Rollout; Risk assessment: Change & support / record: The notice gives Worldwide general availability rollout beginning mid-June 2026 and expected completion by end of October 2026. | Found: General Availability (Worldwide): Rollout begins in mid-June 2026 and is expected to complete by end of October 2026 (previously mid-September). | Fix: In Scope replace 'General Availability in Worldwide began in mid-June 2026' with 'Microsoft's notice gives General Availability rollout in Worldwide beginning mid-June 2026'. In Risk assessment replace 'The rollout window in MC1324280 ran to end of October 2026' with 'MC1324280 expected rollout to complete by end of October 2026'.
+- [supported, minor] summary / default: Nothing is switched on for the reader. | Found: A new “Assign open shifts” button appears for users with scheduling permissions. ... Using the feature is optional. | Fix: Replace 'Nothing is switched on for you' with 'Managers choose whether to use it': the button appears without administrator enablement, but running assignment is optional.
+- [supported, minor] What's changing; Scope: Rollout / record: The notice gives Worldwide General Availability rollout beginning mid-June 2026. | Found: General Availability (Worldwide): Rollout begins in mid-June 2026 | Fix: In Scope replace 'General Availability in Worldwide began in mid-June 2026' with 'Microsoft's notice gives General Availability rollout in Worldwide beginning mid-June 2026'. The notice supplies a rollout plan, not confirmation of the actual start.
+- [supported, minor] What's changing; Risk assessment: Change & support; Scope: Rollout / record: The notice expected rollout to complete by end of October 2026. | Found: is expected to complete by end of October 2026 (previously mid-September). | Fix: In Risk assessment replace 'The rollout window in MC1324280 ran to end of October 2026' with 'MC1324280 expected rollout to complete by end of October 2026'. Keep the expected-completion wording elsewhere.
+- [supported, minor] controls[1].api; Governance controls table; Governance guidance: Before rollout / command: The frontline article documents PATCH /beta/teams/{team-id}/schedule/shiftsRoleDefinition/teamowner to change manager permissions. | Found: PATCH https://graph.microsoft.com/beta/teams/fb963991-69a8-4d2c-8465-cd8e374891c4/schedule/shiftsRoleDefinition/teamowner ... "allowedResourceActions": [ "CanModifyShiftRequestsCapabilities" | Fix: Append to controls[1].note: 'The frontline article sets allowedResourceActions; CanModifyShiftRequestsCapabilities controls permission to change Open shifts, Swap shifts and Offer shift settings.' Retain the existing warning about the conflicting Graph reference. | Source: https://learn.microsoft.com/microsoft-365/frontline/manage-shifts-permissions-frontline-managers
 -->

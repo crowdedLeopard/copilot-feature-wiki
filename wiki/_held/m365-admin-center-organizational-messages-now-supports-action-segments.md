@@ -79,18 +79,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 47 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-30"
+  status: "held"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 47
+  confirmed: 46
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "107d765b32fe5bfefa7b79485a5be1c3"
 ---
 
@@ -196,8 +198,10 @@ cost: Low. The Learn page ties advanced targeting, including Usage, to Microsoft
 impact: Low. Admins and message authors choose it; end users notice only a message an author aims at them, which for these segments means Copilot-licensed users who have not used Copilot recently.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; Scope; controls[0].note; Before rollout; rationale: cost / licensing: Usage advanced targeting requires a tenant with Microsoft 365 E3/E5, Office 365 E3/E5 or Windows Enterprise E3/E5, and is offered only to tenants with a qualifying E3 or E5 licence. | Found: Microsoft 365 E3, E5, or E7 license Office 365 E3, Office 365 E5, or Office 365 E7 license Windows Enterprise E3, E5, or E7 license | Fix: Replace the qualifying-licence requirement wherever repeated with: 'Usage is an advanced feature available when the tenant has at least one Microsoft 365 E3, E5, or E7 licence, Office 365 E3, E5, or E7 licence, or Windows Enterprise E3, E5, or E7 licence.' Replace 'qualifying E3 or E5 licence' in controls[0].note and the rendered table with 'qualifying E3, E5, or E7 licence'; include E7 in the before-rollout requirement and cost rationale. | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope; controls[0].note / licensing: Advanced targeting requires a tenant with at least one Microsoft 365 E3/E5, Office 365 E3/E5 or Windows Enterprise E3/E5 licence. | Found: Microsoft 365 E3, or E5 license. Office 365 E3 or Office 365 E5 license. Windows Enterprise E3 or E5 license. | Fix: Append to controls[0].note: 'The main Learn page includes Office 365 E3/E5 in its general advanced-features requirement, but the FAQ says Windows custom messages require Windows E3/E5 or Microsoft 365 E3/E5; check this distinction when following the Windows Spotlight > Create your own route.' Cite https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq, which states: 'Windows custom messages require Windows E3 or E5, or Microsoft 365 E3, or E5.' | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365
+- [supported, minor] front matter: licensing.model; Cost and licensing; controls[0].note / licensing: The included licensing model reflects access to Usage as an advanced feature under a qualifying existing product licence. | Found: Admins and users can access these advanced features for organizational messages when the tenant has at least one of the following licenses: | Fix: Keep licensing.model as 'included'. Append to controls[0].note and its rendered note: 'The main Learn page includes Office 365 in its general advanced-features requirement, but the FAQ says Windows custom messages require Windows Enterprise E3, E5, or E7, or Microsoft 365 E3, E5, or E7; check this distinction for the Windows Spotlight > Create your own route.' Cite https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq. | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365
 -->

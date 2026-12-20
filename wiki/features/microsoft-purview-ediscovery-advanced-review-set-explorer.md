@@ -66,15 +66,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 55
+  claims: 58
+  confirmed: 57
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -165,9 +167,9 @@ cost: Low. No explorer-specific price or meter is published; the incremental cos
 impact: Low. Only users with eDiscovery permissions who open a case's review sets will see the explorer tab, so mostly legal, compliance and investigation teams notice it.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Assign eDiscovery Manager access through Microsoft Purview portal > Settings > Role groups > eDiscovery Manager > Edit > Manage eDiscovery Manager > Choose users or Choose groups. | Found: Go to **Settings** > **Role groups**. 3. On **Role groups for Microsoft Purview solutions**, select **eDiscovery Manager**. Select **Edit**. On **Manage eDiscovery Manager**, select **Choose users** or **Choose groups**. | Fix: Set controls[0].ui.path and the rendered table path to 'Settings > Role groups > Role groups for Microsoft Purview solutions > eDiscovery Manager > Edit > Manage eDiscovery Manager > Choose users or Choose groups'. The omitted text is a heading, not a selectable intermediate step. | Source: https://learn.microsoft.com/purview/edisc-permissions
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Assign eDiscovery Manager access through Microsoft Purview portal > Settings > Role groups > eDiscovery Manager > Edit > Manage eDiscovery Manager > Choose users or Choose groups. | Found: Go to **Settings** > **Role groups**. ... On **Role groups for Microsoft Purview solutions**, select **eDiscovery Manager**. ... Select **Edit**. ... On **Manage eDiscovery Manager**, select **Choose users** or **Choose groups**. | Fix: Set controls[0].ui.path and the rendered table path to 'Settings > Role groups > Role groups for Microsoft Purview solutions > eDiscovery Manager > Edit > Manage eDiscovery Manager > Choose users or Choose groups'. The omitted label is a heading, not a selectable intermediate step. | Source: https://learn.microsoft.com/purview/edisc-permissions
 - [contradicted, minor] Governance guidance: Before rollout, case membership / consistency: The checklist asks readers to check case membership, but the controls table covers only role-group membership. | Found: Confirm which cases your reviewers work in and who is a member, because the explorer opens from a case's review sets. / Who can access review sets, and so the explorer, through eDiscovery roles | Fix: Remove the Before rollout bullet 'Confirm which cases your reviewers work in and who is a member, because the explorer opens from a case's review sets.' It asks readers to check a control absent from the table; do not add a new row.
 -->

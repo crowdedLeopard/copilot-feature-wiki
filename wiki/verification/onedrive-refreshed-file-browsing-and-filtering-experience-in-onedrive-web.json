@@ -3,7 +3,7 @@
   "roadmapId": 566316,
   "title": "OneDrive web: refreshed file browsing and filtering on the SharePoint library layout",
   "status": "verified-with-gaps",
-  "date": "2026-11-29",
+  "date": "2026-12-20",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 48,
-    "confirmed": 47,
+    "claims": 61,
+    "confirmed": 60,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: its rollout dates, default state and PowerShell control are supported. Two minor corrections remain: distinguish published OneDrive licensing from unpublished feature-specific requirements, and remove the instruction to use sharing and access controls that are not in the table.",
+  "summary": "The briefing passes: its rollout dates, enabled-by-default behaviour and PowerShell command are supported. Two minor corrections remain: acknowledge OneDrive's published product licensing and remove the direction to sharing and access settings that are not in the controls table.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; changes",
+      "where": "title; summary; What's changing; controls introduction",
       "type": "record",
-      "claim": "OneDrive web adopts the modern SharePoint document library experience for file browsing and management.",
+      "claim": "OneDrive web adopts the modern SharePoint document library experience for browsing and managing files.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We're also bringing the modern SharePoint document library experience to OneDrive Web",
@@ -39,18 +39,51 @@
       "n": 2,
       "where": "What's changing; Why it matters; Risk assessment: Change & support",
       "type": "record",
-      "claim": "The refresh brings an updated layout, improved navigation and familiar file management capabilities.",
+      "claim": "The refresh changes the OneDrive web layout.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "with an updated layout, improved navigation, and familiar file management capabilities.",
+      "quote": "with an updated layout",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Governance guidance: Before rollout",
+      "where": "What's changing; Why it matters; Governance guidance",
       "type": "record",
-      "claim": "Existing filters in Home, Shared, People, Meetings and Favorites support multiple filters at once.",
+      "claim": "The refresh improves OneDrive web navigation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "improved navigation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The refresh brings familiar file management capabilities.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "and familiar file management capabilities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The update more closely aligns the OneDrive and SharePoint experiences.",
+      "status": "supported",
+      "source": "Message Center post MC1457226",
+      "quote": "Navigation, filtering, and file management behaviors will be more closely aligned between OneDrive and SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "The Home view supports multiple filters at once.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "updating existing filters in views like Home, Shared, People, Meetings, and Favorites to support multiple filters at once",
@@ -58,21 +91,76 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 7,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "The same filtering capabilities extend to My files and shared folders.",
+      "claim": "The Shared view supports multiple filters at once.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "bringing those same filtering capabilities to folder-based experiences such as My files and shared folders.",
+      "quote": "updating existing filters in views like Home, Shared, People, Meetings, and Favorites to support multiple filters at once",
       "severity": null,
       "fix": null
     },
     {
-      "n": 5,
-      "where": "summary; What's changing; Risk assessment: Change & support; Governance guidance",
+      "n": 8,
+      "where": "What's changing; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Users can filter content by file type through filter pills and the filter pane.",
+      "claim": "The People view supports multiple filters at once.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "updating existing filters in views like Home, Shared, People, Meetings, and Favorites to support multiple filters at once",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "The Meetings view supports multiple filters at once.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "updating existing filters in views like Home, Shared, People, Meetings, and Favorites to support multiple filters at once",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "The Favorites view supports multiple filters at once.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "updating existing filters in views like Home, Shared, People, Meetings, and Favorites to support multiple filters at once",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "The filtering capabilities extend to the My files folder-based experience.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "bringing those same filtering capabilities to folder-based experiences such as My files and shared folders",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "The filtering capabilities extend to shared folders.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "bringing those same filtering capabilities to folder-based experiences such as My files and shared folders",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "Users can filter content by file type.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can also filter content by file type using both filter pills and the filter pane.",
@@ -80,7 +168,29 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 14,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "type": "record",
+      "claim": "File-type filtering is available through filter pills.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can also filter content by file type using both filter pills and the filter pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "type": "record",
+      "claim": "File-type filtering is available through the filter pane.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can also filter content by file type using both filter pills and the filter pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -91,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 17,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is August CY2026.",
@@ -102,21 +212,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap gives no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
+      "n": 18,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -124,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 19,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -135,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 20,
       "where": "front matter: releasePhase; Scope",
       "type": "record",
-      "claim": "The release phases are General Availability and Targeted Release.",
+      "claim": "General Availability is a listed release phase.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -146,18 +245,29 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: products",
+      "n": 21,
+      "where": "front matter: releasePhase; Scope",
       "type": "record",
-      "claim": "The record identifies OneDrive as the product.",
+      "claim": "Targeted Release is a listed release phase.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"OneDrive\"]",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 22,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap record was modified at 2026-10-23T21:59:27.",
@@ -168,18 +278,7 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "sources; What's changing",
-      "type": "record",
-      "claim": "Microsoft notice MC1457226 concerns this OneDrive refresh and roadmap item 566316.",
-      "status": "supported",
-      "source": "Message Center post MC1457226",
-      "quote": "This message is associated with Microsoft 365 Roadmap ID 566316.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
+      "n": 24,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1457226 was last updated on 20 October 2026.",
@@ -190,21 +289,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 25,
       "where": "What's changing",
       "type": "record",
       "claim": "The notice gives a Targeted Release rollout beginning in mid-August 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1457226",
-      "quote": "Targeted Release: Beginning in mid-August 2026",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Targeted Release was expected to complete by late August 2026.",
       "status": "supported",
       "source": "Message Center post MC1457226",
       "quote": "Targeted Release: Beginning in mid-August 2026 and expected to complete by late August 2026",
@@ -212,32 +300,43 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 26,
       "where": "What's changing",
       "type": "record",
-      "claim": "The General Availability (Worldwide) rollout was to begin in late August 2026.",
+      "claim": "The notice gives an expected Targeted Release completion by late August 2026.",
       "status": "supported",
       "source": "Message Center post MC1457226",
-      "quote": "General Availability (Worldwide): Beginning in late August 2026",
+      "quote": "Targeted Release: Beginning in mid-August 2026 and expected to complete by late August 2026",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Why it matters; Governance guidance: Before rollout; Open questions",
+      "n": 27,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The notice expected General Availability rollout to complete by late October 2026.",
+      "claim": "The notice gives a General Availability Worldwide rollout beginning in late August 2026.",
       "status": "supported",
       "source": "Message Center post MC1457226",
-      "quote": "General Availability (Worldwide): Beginning in late August 2026 and expected to complete by late October 2026",
+      "quote": "General Availability (Worldwide): Beginning in late August 2026 and expected to complete by late October 2026 (previously mid-September)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 28,
+      "where": "What's changing; Why it matters; Governance guidance; Open questions",
+      "type": "record",
+      "claim": "The notice gives expected General Availability completion by late October 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1457226",
+      "quote": "General Availability (Worldwide): Beginning in late August 2026 and expected to complete by late October 2026 (previously mid-September)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice says the previous General Availability completion target was mid-September.",
+      "claim": "The previously expected General Availability completion was mid-September.",
       "status": "supported",
       "source": "Message Center post MC1457226",
       "quote": "expected to complete by late October 2026 (previously mid-September)",
@@ -245,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; controls; rationale: impact",
+      "n": 30,
+      "where": "front matter: defaultState; summary; What's changing; controls[0].note; rationale: impact",
       "type": "default",
-      "claim": "The refreshed OneDrive web experience is enabled by default.",
+      "claim": "The feature is enabled by default, corresponding to defaultState on.",
       "status": "supported",
       "source": "Message Center post MC1457226",
       "quote": "The feature will be enabled by default.",
@@ -256,18 +355,18 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 31,
       "where": "summary; What's changing; Why it matters; controls[0].note; Governance controls",
       "type": "record",
-      "claim": "Microsoft says no action is required for the change.",
+      "claim": "Microsoft says no administrator action is required for this change.",
       "status": "supported",
       "source": "Message Center post MC1457226",
-      "quote": "No action is required.",
+      "quote": "[Action required and recommendations]\n\nNo action is required.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 32,
       "where": "What's changing; Risk assessment: Data exposure; Governance controls; rationale: risk",
       "type": "record",
       "claim": "Existing permissions are unchanged.",
@@ -278,8 +377,8 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance; Governance controls; rationale: risk",
+      "n": 33,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance; Governance controls",
       "type": "record",
       "claim": "Existing sharing settings are unchanged.",
       "status": "supported",
@@ -289,8 +388,8 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance; Governance controls; rationale: risk",
+      "n": 34,
+      "where": "What's changing; Risk assessment: Data exposure; Governance controls; rationale: risk",
       "type": "record",
       "claim": "Existing policies are unchanged.",
       "status": "supported",
@@ -300,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 35,
       "where": "Why it matters; Scope; rationale: impact",
       "type": "record",
-      "claim": "All users of OneDrive web are affected.",
+      "claim": "All users of OneDrive web are affected by the refreshed experience.",
       "status": "supported",
       "source": "Message Center post MC1457226",
       "quote": "Who is affected\n\n- All users of OneDrive Web",
@@ -311,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 36,
       "where": "Scope",
       "type": "record",
-      "claim": "The notice lists OneDrive for the web and SharePoint Online under platforms and services.",
+      "claim": "The notice lists OneDrive for the web among the platforms and services.",
       "status": "supported",
       "source": "Message Center post MC1457226",
       "quote": "Platforms and services\n\n- OneDrive for the web- SharePoint Online",
@@ -322,7 +421,18 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 37,
+      "where": "Scope",
+      "type": "record",
+      "claim": "The notice lists SharePoint Online among the platforms and services.",
+      "status": "supported",
+      "source": "Message Center post MC1457226",
+      "quote": "Platforms and services\n\n- OneDrive for the web- SharePoint Online",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "Scope",
       "type": "record",
       "claim": "Microsoft's end date for the post is 30 November 2026.",
@@ -333,7 +443,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 39,
       "where": "Why it matters; Risk assessment: Change & support; Cost and licensing; Governance guidance",
       "type": "record",
       "claim": "Microsoft recommends reviewing and updating internal training materials that reference the current OneDrive experience.",
@@ -344,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Why it matters; Cost and licensing; rationale: cost",
+      "n": 40,
+      "where": "Why it matters; Cost and licensing; Governance guidance",
       "type": "record",
-      "claim": "Microsoft recommends informing help desk and support teams about the updated navigation and filtering.",
+      "claim": "Microsoft recommends informing help desk and support teams about the updated navigation and filtering experience.",
       "status": "supported",
       "source": "Message Center post MC1457226",
       "quote": "Inform help desk and support teams about the updated navigation and filtering experience.",
@@ -355,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Why it matters; Cost and licensing",
+      "n": 41,
+      "where": "Why it matters; Cost and licensing; Governance guidance",
       "type": "record",
-      "claim": "Microsoft recommends communicating the change to regular users of OneDrive for the web.",
+      "claim": "Microsoft recommends communicating the change to users who regularly use OneDrive for the web.",
       "status": "supported",
       "source": "Message Center post MC1457226",
       "quote": "Communicate the upcoming changes to users who regularly use OneDrive for the web.",
@@ -366,54 +476,109 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 42,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this specific OneDrive web refresh at the time of writing.",
+      "claim": "Microsoft Learn does not describe this specific layout and filtering refresh.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"OneDrive\" \"refreshed file browsing\"; OneDrive web refreshed browsing filtering 566316 license meter pricing default setting. Read OneDrive overview, service description and Set-SPOTenant; results describe other features, not this refresh.",
+      "quote": "Searched: \"OneDrive\" \"refreshed file browsing\"; OneDrive refreshed file browsing filtering experience 566316 disable defer admin setting licensing. Opened OneDrive overview and Set-SPOTenant; results described other features, not this refresh.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 43,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "No new data access is described for this refresh.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneDrive\" \"refreshed file browsing\". Read the full roadmap record and MC1457226; opened OneDrive overview. They describe browsing and filtering; the notice says existing permissions, sharing settings and policies are unchanged.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Neither the roadmap record nor MC1457226 describes a change to sign-in or identity.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneDrive\" \"refreshed file browsing\". Read the complete roadmap record and MC1457226, including What will happen and Compliance considerations; neither describes changed sign-in or identity. Opened OneDrive overview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "No autonomous behaviour is described; the described changes are to user-operated layout, navigation and filtering.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneDrive\" \"refreshed file browsing\". Read the complete roadmap record and MC1457226; they describe layout, navigation and filters users apply, with no autonomous behaviour. Opened OneDrive overview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The refresh changes file discovery rather than who can open existing files.",
+      "status": "supported",
+      "source": "Message Center post MC1457226",
+      "quote": "Existing permissions, sharing settings, and policies are unchanged.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licensing requirement specific to this refresh is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneDrive\" \"refreshed\" \"filtering\" \"license\"; OneDrive service description licensed users included Microsoft 365 Office 365 SharePoint plans. Opened OneDrive service description, overview and Set-SPOTenant; read MC1457226 and roadmap.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No price specific to this refresh is published in the named sources.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive refreshed file browsing filtering experience 566316 disable defer admin setting licensing; \"OneDrive\" \"refreshed\" \"filtering\" \"license\". Opened OneDrive service description, overview and Set-SPOTenant; read MC1457226 and roadmap.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to this refresh is published in the named sources.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive refreshed file browsing filtering experience 566316 disable defer admin setting licensing; \"OneDrive\" \"refreshed\" \"filtering\" \"license\". Opened OneDrive service description, overview and Set-SPOTenant; read MC1457226 and roadmap.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "front matter: licensing.model and notes; Cost and licensing; Scope; Open questions; rationale: cost",
       "type": "licensing",
-      "claim": "The licensing model is unknown because Microsoft publishes no licensing specific to this layout and filtering refresh.",
+      "claim": "The licensing model is unknown because no licence specific to this refresh is published.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
       "quote": "OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan.",
       "severity": "minor",
-      "fix": "Set licensing.model to 'included' and add https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description to sources. Replace the licensing notes and the licensing conclusion in Cost and licensing with: 'OneDrive is provided for individual licensed users and is included in Microsoft 365 and Office 365 plans and SharePoint plans, or purchased as a standalone plan. No separate licensing requirement specific to this layout and filtering refresh is published.' Replace 'licensing is not yet published' in the cost rationale with 'no separate feature-specific licensing requirement is published'. In Scope replace 'No role, licence or prerequisite for using the new layout is stated in the sources.' with 'No role or prerequisite specific to the new layout is stated in the sources.' Replace the licensing open question with 'Will Microsoft publish a licensing requirement specific to this refresh?'"
+      "fix": "Set licensing.model to 'included' and cite https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description. Replace the licensing notes and Cost and licensing conclusion with: 'OneDrive is provided for individual licensed users and is included in Microsoft 365 and Office 365 plans and SharePoint plans, or purchased as a standalone plan. No separate licensing requirement specific to this refresh is published.' In Scope replace 'No role, licence or prerequisite for using the new layout is stated in the sources.' with 'No role or prerequisite specific to the new layout is stated in the sources.' In the cost rationale replace 'licensing is not yet published' with 'no separate feature-specific licensing requirement is published'. Replace the licensing open question with 'Will Microsoft publish a licensing requirement specific to this refresh?'"
     },
     {
-      "n": 34,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft has not published a price specific to this refresh in the roadmap, notice or cited Learn pages.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OneDrive web refreshed browsing filtering 566316 license meter pricing default setting. Read roadmap, MC1457226, OneDrive overview, service description and Set-SPOTenant; no refresh-specific price is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not documented a meter specific to this layout and filtering refresh.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OneDrive web refreshed browsing filtering 566316 license meter pricing default setting. Read roadmap, MC1457226, OneDrive overview, service description and Set-SPOTenant; no meter for this refresh is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
+      "n": 51,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The OneDrive overview says most advanced enterprise-focused OneDrive features are available for every subscription type.",
+      "claim": "The OneDrive overview says most advanced enterprise-focused features are available for every subscription type.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/onedrive-overview",
       "quote": "most of the advanced enterprise-focused features in OneDrive are available for every subscription type",
@@ -421,84 +586,73 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 52,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "The OneDrive overview does not specifically list the refreshed web layout and filtering feature.",
+      "claim": "The OneDrive overview does not name this specific refresh.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"OneDrive\" \"refreshed file browsing\"; read the complete OneDrive overview. Its named features are Files On-Demand, modern attachments, Files Restore, recycle bin, Known Folder Move and syncing files; it does not name this refresh.",
+      "quote": "Searched: \"OneDrive\" \"refreshed file browsing\". Opened and read the complete OneDrive overview, including Key OneDrive features and Manage OneDrive; neither section names this refresh.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 53,
       "where": "Scope",
       "type": "absence",
-      "claim": "The sources state no role or prerequisite specific to using the new layout.",
+      "claim": "No role specific to using the refreshed layout is stated in the sources.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"OneDrive\" \"refreshed\" \"filtering\" prerequisites license role. Read roadmap, MC1457226, OneDrive overview and service description; no refresh-specific role or prerequisite found. General product licensing is addressed separately.",
+      "quote": "Searched: OneDrive refreshed file browsing filtering experience 566316 disable defer admin setting licensing; \"OneDrive\" \"refreshed file browsing\". Read roadmap and MC1457226; opened OneDrive overview, service description and Set-SPOTenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "Neither the roadmap description nor MC1457226 describes a change to sign-in or identity.",
-      "status": "supported",
-      "source": "Message Center post MC1457226",
-      "quote": "Searched: read the complete roadmap description and MC1457226 for sign-in and identity changes. Neither describes one; the notice says existing permissions, sharing settings, and policies are unchanged.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The described changes are user-operated layout, navigation and filtering, with no autonomous behaviour described.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can also filter content by file type using both filter pills and the filter pane.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[0].ui and api; Governance controls; Open questions",
+      "n": 54,
+      "where": "Scope",
       "type": "absence",
-      "claim": "No tenant UI or automation setting is documented to keep or defer this refreshed OneDrive web layout.",
+      "claim": "No prerequisite specific to the refreshed layout is stated in the sources.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: OneDrive refreshed file browsing filtering experience disable defer Set-SPOTenant Microsoft Graph. Read OneDrive overview, Set-SPOTenant, Change the default list and library experience, and Configure the Microsoft OneDrive modern user experience (SharePoint Server 2016 only).",
+      "quote": "Searched: OneDrive refreshed file browsing filtering experience 566316 disable defer admin setting licensing; \"OneDrive\" \"refreshed file browsing\". Read roadmap and MC1457226; opened OneDrive overview, service description and Set-SPOTenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[1].ui; Governance controls table",
+      "n": 55,
+      "where": "controls[0].ui and api; controls[0].note; Governance controls; Open questions",
       "type": "absence",
-      "claim": "No tenant admin UI is documented for the DisableBackToClassic control over the Return to classic SharePoint link.",
+      "claim": "No tenant UI or automation setting to keep or defer this refreshed OneDrive web layout is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"DisableBackToClassic\" \"admin\"; DisableBackToClassic SharePoint admin center UI return to classic OneDrive modern library. Read Set-SPOTenant and Change the default list and library experience; no UI for this link setting found.",
+      "quote": "Searched: OneDrive refreshed file browsing filtering experience 566316 disable defer admin setting licensing; OneDrive web refreshed layout filtering Set-SPOTenant disable opt out filter pane. Opened OneDrive overview and searched Set-SPOTenant; read MC1457226.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 56,
+      "where": "controls[1].ui",
+      "type": "absence",
+      "claim": "No administrator UI setting for the Return to classic SharePoint link is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint DisableBackToClassic Return to classic SharePoint admin center settings UI; \"Return to classic SharePoint\" \"link\" \"admin center\". Read Set-SPOTenant and Change the default list and library experience excerpts; no equivalent UI was given.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
       "where": "controls[1].api; Governance controls; Open questions",
       "type": "command",
       "claim": "Set-SPOTenant -DisableBackToClassic <Boolean> controls the Return to classic SharePoint link on modern SharePoint list and library pages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-      "quote": "### -DisableBackToClassic\n\nEnables or disables the link \"Return to classic SharePoint\" on modern SharePoint list and library pages.\n\n| Type: | System.Boolean |",
+      "quote": "Enables or disables the link \"Return to classic SharePoint\" on modern SharePoint list and library pages.\nType: System.Boolean",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 58,
       "where": "controls[1].note; Governance controls",
       "type": "role",
       "claim": "Running Set-SPOTenant requires a SharePoint Online administrator.",
@@ -509,59 +663,48 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 59,
       "where": "controls[1].note; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Learn does not establish that DisableBackToClassic controls the new OneDrive web layout, rather than the classic-link setting on SharePoint lists and libraries.",
+      "claim": "Learn does not confirm that DisableBackToClassic applies to the refreshed OneDrive web layout.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"DisableBackToClassic\" \"OneDrive\"; OneDrive refreshed file browsing filtering experience disable defer Set-SPOTenant Microsoft Graph. Read Set-SPOTenant and Change the default list and library experience; neither ties the classic-link setting to this refresh.",
+      "quote": "Searched: \"DisableBackToClassic\" \"OneDrive\"; OneDrive web refreshed layout filtering Set-SPOTenant disable opt out filter pane. Opened Set-SPOTenant: its DisableBackToClassic description names modern SharePoint list and library pages, not the OneDrive web app.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Governance controls: final paragraph",
+      "n": 60,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The OneDrive overview lists sharing, sync, storage limit, retention, access control, compliance and notifications as existing management settings, directing admins to the SharePoint admin center.",
+      "claim": "The OneDrive overview lists sharing, sync, storage limit, retention, access control, compliance and notifications under managing OneDrive through the SharePoint admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/onedrive-overview",
-      "quote": "To change these settings, use the SharePoint admin center. ... **Sharing.** ... **Sync.** ... **Storage limit.** ... **Retention.** ... **Access control.** ... **Compliance.** ... **Notifications.**",
+      "quote": "To change these settings, use the SharePoint admin center.\nSharing.\nSync.\nStorage limit.\nRetention.\nAccess control.\nCompliance.\nNotifications.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "The layout and filtering refresh does not change which people can access the files, because it preserves existing permissions, sharing settings and policies.",
-      "status": "supported",
-      "source": "Message Center post MC1457226",
-      "quote": "Existing permissions, sharing settings, and policies are unchanged.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
+      "n": 61,
       "where": "Risk assessment: Security & identity; Governance guidance: After rollout",
       "type": "consistency",
-      "claim": "The briefing directs readers to sharing and access settings in its controls table, but neither setting has a row.",
+      "claim": "The briefing directs readers to sharing and access settings in its controls table, but neither has a row.",
       "status": "contradicted",
       "source": "page",
       "quote": "using the settings listed in the controls table. / Table rows: Setting to keep or defer the refreshed OneDrive web layout; \"Return to classic SharePoint\" link on modern list and library pages.",
       "severity": "minor",
-      "fix": "Delete ', using the settings listed in the controls table' from Risk assessment: Security & identity. Replace the After rollout bullet 'Confirm that sharing and access behave as before, since MC1457226 says permissions, sharing settings and policies are unchanged.' with 'Ask the pilot group to confirm that the same files remain accessible, since MC1457226 says permissions, sharing settings and policies are unchanged.' Do not add a control row."
+      "fix": "Delete ', using the settings listed in the controls table' from Risk assessment: Security & identity. Replace the After rollout bullet about sharing and access with: 'Ask the pilot group to confirm that the same files remain accessible, since MC1457226 says permissions, sharing settings and policies are unchanged.' Do not add a control row."
     }
   ],
   "precheck": {
-    "at": "2026-11-29T09:25:40.014Z",
+    "at": "2026-12-20T02:45:22.616Z",
     "summary": {
       "links": 4,
-      "unreachable": 2,
+      "unreachable": 0,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -577,13 +720,13 @@
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/onedrive-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -592,9 +735,9 @@
         "side": "api",
         "governs": "\"Return to classic SharePoint\" link on modern list and library pages (existing SharePoint setting)",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-SPOTenant",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -602,6 +745,12 @@
   "history": [
     {
       "date": "2026-11-22",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-29",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

@@ -131,15 +131,17 @@ changes:
     note: "Corrected: the DLP triage agent's default now covers eligible alerts from the past 30 days from policies in scope for triage, excluding policies in simulation mode."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 107 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-20"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 93
+  claims: 107
+  confirmed: 106
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -244,8 +246,8 @@ cost: Variable. Purview agents run on Security Compute Units (SCUs); for the DLP
 impact: Medium. Data security and insider risk analysts and admins in the affected role groups gain a new ability.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout, first bullet / consistency: The checklist instruction to add analysts to the custom role group has no matching membership control row. | Found: Create a custom role group ... and add the analysts who should not deploy agents. Row 2 governs: Which roles a new custom role group holds. Row 3 governs: Who is in the Purview Agent Management role group. | Fix: Remove ', and add the analysts who should not deploy agents' from the first At rollout bullet; retain the instruction to create a custom group without Purview Agent Deployment.
+- [contradicted, minor] Governance guidance: At rollout, first bullet / consistency: The checklist instruction to add analysts to a custom role group has a matching membership control row. | Found: Create a custom role group ... and add the analysts who should not deploy agents. Row 2 governs: Which roles a new custom role group holds. Row 3 governs: Who is in the Purview Agent Management role group. | Fix: Remove ', and add the analysts who should not deploy agents' from the first At rollout bullet, leaving: 'Create a custom role group with the analyst roles people need but without Purview Agent Deployment (row 2).'
 -->

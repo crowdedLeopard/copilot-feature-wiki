@@ -125,15 +125,17 @@ changes:
     note: "Corrected: Microsoft's pricing FAQ says pay-as-you-go features cannot be used until billing is enabled; narrowed the Endpoint DLP scope, extended the subscription-linking path, noted the FAQ's consent roles and cited the pricing page."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-29"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
   contradicted: 0
   attempts: 0
