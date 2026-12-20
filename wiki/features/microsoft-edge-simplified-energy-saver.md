@@ -91,15 +91,17 @@ changes:
     note: "Corrected after verification: BatterySaverModeAvailability is now documented (Edge 160), with its Group Policy path and registry value; legacy policies marked deprecated with precedence rules; outdated open questions removed."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 87 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-04"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 87
+  confirmed: 87
   unconfirmed: 0
   contradicted: 0
   attempts: 0

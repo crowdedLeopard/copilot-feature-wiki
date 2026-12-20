@@ -83,18 +83,20 @@ changes:
     note: "First briefing for this roadmap item: the feature, its licence and the mailbox policy setting for signatures."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 47 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
-  unconfirmed: 0
+  claims: 47
+  confirmed: 45
+  unconfirmed: 2
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "a775c40b03c0c0147f0cd75ca5546cdc"
 ---
 
@@ -186,9 +188,12 @@ cost: Low. The only cost the sources show is the time to tell users. Outlook's o
 impact: Low. Nothing changes until a user chooses to insert a signature into an event; users moving from classic Outlook, where they already did this, are the ones likely to look for it.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] summary; Why it matters; Risk assessment: Autonomy & actions; rationale: impact / default: Nothing is inserted into an event unless a user chooses to insert a signature. | Found: Searched: Outlook calendar event signature automatically added default insert signature meeting 422817 administrator; opened Outlook signature help, policy-management, Set-MailboxMessageConfiguration and new Outlook release notes. None states manual insertion is the only mechanism for this feature. | Fix: Replace the summary's 'nothing is inserted unless a user chooses to' with 'the roadmap describes manual insertion'. Replace Why it matters' 'a signature appears in an event only when a user chooses to insert one' with 'users can choose to insert a signature manually'. Remove 'with nothing inserted on the user's behalf' from Autonomy & actions. Replace the impact rationale's first sentence with 'Low. The roadmap describes a capability users can choose to use manually.' Keep defaultState user-opt-in for that capability; do not claim that the roadmap rules out automatic insertion.
+- [unsupported, major] Scope: Classic Outlook / behaviour: The change does not alter classic Outlook. | Found: Searched: Outlook 422817 insert signature calendar events classic Outlook unchanged. Read the roadmap, new Outlook release notes, signature help and classic-policy mapping; they establish the comparison with classic Outlook, not an explicit guarantee that classic Outlook is unchanged. | Fix: Replace 'the roadmap compares the feature with classic Outlook but does not change it' with 'the roadmap compares the feature with classic Outlook, where users can already insert a signature into a calendar event'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Signatures contain user-supplied contact information and can include text or images. | Found: Your signature can include text, links, pictures, and images (such as your handwritten signature or a logo). | Fix: Add https://support.microsoft.com/en-us/office/create-and-add-an-email-signature-in-outlook-8ee5d4f4-68fd-464a-a1c1-0e1c80bb27f2 to sources for the explanation of signature content. | Source: https://support.microsoft.com/en-us/office/create-and-add-an-email-signature-in-outlook-8ee5d4f4-68fd-464a-a1c1-0e1c80bb27f2
-- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Content inserted into an event accompanies the event invitation sent to its attendees. | Found: When you create an event that includes attendees, the server sends invitations to all attendees. This ensures consistency between the organizer's and attendees' views of the event and can't be configured. | Fix: Add https://learn.microsoft.com/graph/api/user-post-events?view=graph-rest-1.0 to sources for the explanation that event content is sent in invitations to attendees. | Source: https://learn.microsoft.com/graph/api/user-post-events?view=graph-rest-1.0
+- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Email signatures can contain contact information, text and images. | Found: Email signatures create professional consistency across your business communications and ensure recipients have your contact information in every message. Your signature can include text, links, pictures, and images (such as your handwritten signature or a logo). | Fix: Add https://support.microsoft.com/en-us/office/create-and-add-an-email-signature-in-outlook-8ee5d4f4-68fd-464a-a1c1-0e1c80bb27f2 to sources for the explanation of signature content. | Source: https://support.microsoft.com/en-us/office/create-and-add-an-email-signature-in-outlook-8ee5d4f4-68fd-464a-a1c1-0e1c80bb27f2
+- [supported, minor] Why it matters; Risk assessment: Data exposure; Governance guidance / behaviour: Content inserted into an event accompanies invitations sent to its attendees. | Found: When you create an event that includes attendees, the server sends invitations to all attendees. This ensures consistency between the organizer's and attendees' views of the event and can't be configured. | Fix: Add https://learn.microsoft.com/graph/api/user-post-events?view=graph-rest-1.0 to sources for the statement that event content accompanies invitations to attendees. | Source: https://learn.microsoft.com/graph/api/user-post-events?view=graph-rest-1.0
 -->

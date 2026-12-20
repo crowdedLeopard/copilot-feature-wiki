@@ -98,7 +98,7 @@ controls:
     note: "Run in Exchange Online PowerShell. Requires the Audit Logs role in Exchange Online."
 confidence: "high"
 created: "2026-11-20"
-updated: "2026-12-03"
+updated: "2026-12-20"
 roadmapModified: "2026-10-05T23:03:05"
 changes:
   - date: "2026-11-20"
@@ -127,19 +127,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 93 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 89 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-20"
+    note: "Corrected the status of the GCC, GCC High and DoD roadmap item 575283 from In development to Rolling out, as its current record gives it."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 93 statements confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-20"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 88
+  claims: 93
+  confirmed: 93
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "5bdeb4bbba76bfb33d69ab4fad811aaa"
+  contradicted: 0
+  attempts: 0
+  hash: "b09ca94c443ac468aa21bba636b4c59c"
 ---
 
 ## What's changing
@@ -148,7 +152,7 @@ Microsoft Purview has added an auto-labeling policy type that applies a SharePoi
 
 The notice says labelling runs as a background service process and is not immediate. Files with no label receive the library's default label, and files with a lower-priority label may be upgraded to it, depending on the policy setting. Microsoft Learn lists the limits: one policy of this type per tenant, up to 10 SharePoint sites per policy, specific sites rather than **All**, and no administrative-unit scoping. Files that are open, checked out, locked, unsupported or encrypted in an unsupported way might not be labelled.
 
-The roadmap record gives status Launched, a target of October CY2026 and a preview date of September CY2026, with release phases General Availability and Preview, for Worldwide (Standard Multi-Tenant) on the Web platform. MC1477181 gives the Worldwide general availability rollout as beginning in early October 2026 and expected to complete by mid-October 2026, and sets no act-by date. Microsoft lists the feature under a second roadmap item, 575283, for GCC, GCC High and DoD (In development, target December CY2026), covered in [its own briefing](/features/microsoft-purview-information-protection-apply-default-sharepoint-library-labels-to-data-a/). This page covers item 559105 only.
+The roadmap record gives status Launched, a target of October CY2026 and a preview date of September CY2026, with release phases General Availability and Preview, for Worldwide (Standard Multi-Tenant) on the Web platform. MC1477181 gives the Worldwide general availability rollout as beginning in early October 2026 and expected to complete by mid-October 2026, and sets no act-by date. Microsoft lists the feature under a second roadmap item, 575283, for GCC, GCC High and DoD (Rolling out, target December CY2026), covered in [its own briefing](/features/microsoft-purview-information-protection-apply-default-sharepoint-library-labels-to-data-a/). This page covers item 559105 only.
 
 Two Learn pages differ. The auto-labeling article describes the policy that applies library default labels to existing files, while the library default label article still lists "Doesn't apply to existing files at rest in SharePoint" under Limitations.
 
@@ -241,10 +245,4 @@ There is no separate switch for the feature itself: the policy does not exist un
 risk: Low. Microsoft's notice says the feature is opt-in and needs administrator configuration, so nothing is relabelled until a policy is created; once enabled it labels existing files at scale, which simulation lets you review first.
 cost: Low. For service-side auto-labeling, Learn points to the Client and service-side automatic sensitivity labeling entry in Microsoft's licensing matrix; no price or meter specific to this policy type is published. The known cost is admin time.
 impact: Low. Microsoft's notice says users are affected only if administrators enable and configure the policy; the people who notice are Purview and SharePoint administrators, then owners of the labelled libraries.
--->
-
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: separate government-cloud roadmap item / record: Roadmap item 575283 is In development. | Found: "id": 575283; "status": "Rolling out"; "statusKey": "rolling-out"; "modified": "2026-12-11T23:02:19" | Fix: In What's changing, replace '(In development, target December CY2026)' with '(Rolling out, target December CY2026)' for roadmap item 575283. Its current record at raw/roadmap/items/575283.json gives Rolling out; retain the existing roadmap citation.
 -->

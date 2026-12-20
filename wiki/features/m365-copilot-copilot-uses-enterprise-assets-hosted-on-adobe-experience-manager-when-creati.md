@@ -100,15 +100,17 @@ changes:
     note: "Corrected: the connection row now gives the Microsoft Graph delete operation and the full deployment path, and staged rollout is stated to apply to all Search and Copilot experiences."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 67
+  claims: 79
+  confirmed: 77
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -211,9 +213,9 @@ cost: Low. The connectors licensing table puts Copilot grounding on synced conne
 impact: Medium. Presentation authors using Copilot in PowerPoint for desktop in organisations that keep their brand images in Adobe Experience Manager Assets notice it; other tenants see no change.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; controls / consistency: The checklist's connection-state monitoring instruction has a corresponding controls-table row. | Found: Watch the connection state on the Your Connections tab for failed or paused crawls. The four control rows cover connection existence, ingestion filters, staged rollout and Copilot Visibility, not connection-state monitoring. | Fix: Remove the checklist bullet 'Watch the connection state on the Your Connections tab for failed or paused crawls.': this monitoring step has no corresponding control row.
-- [contradicted, minor] Governance controls; controls / consistency: The explicitly absent PowerPoint-specific AEM switch is represented by a both-null control row. | Found: Microsoft Learn documents no PowerPoint-specific setting that turns AEM images on or off ... The controls table has no row for this explicitly absent control. | Fix: Remove the sentence 'All the controls are on the connection, not on PowerPoint: Microsoft Learn documents no PowerPoint-specific setting that turns AEM images on or off at the time of writing (December 2026).' The explicit absence has no corresponding both-null control row; retain the open question.
+- [contradicted, minor] Governance guidance: After rollout; controls / consistency: The checklist's connection-state monitoring instruction is represented in the controls table. | Found: Watch the connection state on the Your Connections tab for failed or paused crawls. The table's four rows cover connection existence, ingestion filters, staged rollout and Copilot Visibility, not monitoring. | Fix: Remove the checklist bullet 'Watch the connection state on the Your Connections tab for failed or paused crawls.': this monitoring instruction has no corresponding controls-table row.
+- [contradicted, minor] Governance controls: notes; controls / consistency: The explicitly absent PowerPoint-specific AEM switch is represented by a both-null control row. | Found: Microsoft Learn documents no PowerPoint-specific setting that turns AEM images on or off ... The table contains no both-null row for this absent control. | Fix: Remove the sentence 'All the controls are on the connection, not on PowerPoint: Microsoft Learn documents no PowerPoint-specific setting that turns AEM images on or off at the time of writing (December 2026).' Retain the open question about a PowerPoint-side switch.
 -->

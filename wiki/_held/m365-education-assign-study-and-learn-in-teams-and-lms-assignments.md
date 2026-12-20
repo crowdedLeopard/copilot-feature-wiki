@@ -98,18 +98,20 @@ changes:
     note: "Corrected four held statements: educator visibility of conversations, who can assign Study and Learn, what attachments expose, and the cause of K-12 access problems; completed the agent block path."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 56 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 69 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 55
+  claims: 69
+  confirmed: 66
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "0562c477d045ef63ccda751b81f966f5"
 ---
 
@@ -203,10 +205,13 @@ cost: Low. Microsoft ties student access to an eligible Microsoft 365 Education 
 impact: Medium. Educators who build assignments and the students aged 13 or over who receive them notice the change; other staff do not.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Study and Learn does not mark the assignment. | Found: Searched: Study Learn agent grading proctoring marking assessment; "Study and Learn". Read application card sections 3, 4 and 7: they state intended-use limits, not an assurance that the agent cannot or never does mark work. | Fix: Remove 'It does not mark the assignment.' The preceding sentence already gives the supported qualification that Study and Learn is not designed for grading, proctoring or assessment.
+- [contradicted, blocker] What's changing; Open questions: Student AI Guidelines / absence: Microsoft Learn does not describe Student AI Guidelines as of December 2026. | Found: Student AI Guidelines in Microsoft Teams Assignments lets educators define AI use expectations for each assignment. ... If the selected guideline is No AI use allowed, the Copilot launch option isn't shown. | Fix: Replace the absence with 'Microsoft Learn describes Student AI Guidelines as educator-defined expectations for each assignment; selecting No AI use allowed hides the Copilot launch option.' Cite https://learn.microsoft.com/training/modules/guide-assessment-copilot-microsoft-teams/set-ai-guidelines-learners-teams-assignments. Replace 'What are Student AI Guidelines, and can an institution set them centrally or only per assignment?' with 'Can an institution enforce Student AI Guidelines centrally?' The page documents assignment guidelines and Class Team defaults, not central enforcement. | Source: https://learn.microsoft.com/training/modules/guide-assessment-copilot-microsoft-teams/set-ai-guidelines-learners-teams-assignments
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / absence: Nothing is published about licensing on the educator side. | Found: Generative AI in Teams for Education is available to users with the following SKUs: Microsoft 365 A1/A3/A5 for Faculty/Staff; Office 365 A1/A1 Plus/A3/A5 for Faculty/Staff | Fix: Remove 'or to the educator side' from licensing.notes. Replace 'Microsoft has not published which educator licence the assign option needs' with 'Microsoft lists Microsoft 365 A1/A3/A5 for Faculty/Staff and Office 365 A1/A1 Plus/A3/A5 for Faculty/Staff for generative AI in Teams for Education; no separate licence specific to assigning Study and Learn is published.' Cite the existing Manage Microsoft 365 for Education AI Features source. This states the product-level entitlement without inventing an assignment-specific requirement. | Source: https://learn.microsoft.com/microsoft-365/education/guide/1-reference/manage-microsoft-365-education-ai-features
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Study and Learn does not mark the assignment. | Found: Searched: "Study and Learn" grading proctoring assessment assignment mark. Read application card sections 3, 4 and 7 and Use the Study and Learn Agent. They describe intended-use boundaries and ungraded practice quizzes, not a guarantee that it never marks an assignment. | Fix: Remove 'It does not mark the assignment.' Keep the preceding documented intended-use limitation.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: An individual age group is at Microsoft Entra admin center > Users > user > Properties > Parental Controls > Age group. | Found: Select Users and search for the user. ... Select the Properties tab. ... Find the Parental Controls section and select the edit icon. ... Adjust the Age group value from the dropdown menu, as needed. | Fix: Include the unlabelled edit-icon step: Microsoft Entra admin center > Users > user > Properties > Parental Controls > edit icon > Age group, in controls[2].ui.path and the rendered table. | Source: https://learn.microsoft.com/microsoft-365/education/guide/2-baseline/setup/baseline-setup-set-student-age-group
+- [supported, minor] Scope: Roles; Governance controls: Both setup pages / role: Setup guidance asks for a Global Administrator when configuring student age groups. | Found: Before you begin ... Sign in as a Global Administrator. ... Step 2: Set student age groups in a K-12 tenant | Fix: Replace 'Both setup pages ask for a Global Administrator' with 'Enable Copilot Chat for learners asks administrators to sign in as a Global Administrator before configuring the tenant identifier and student age groups.' Use the same attribution in Scope: Roles; the separate Set student age group page does not itself state that role. | Source: https://learn.microsoft.com/microsoft-365/education/guide/1-reference/enable-copilot-chat-for-learners
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: An individual age group is at Microsoft Entra admin center > Users > user > Properties > Parental Controls > Age group. | Found: Select Users and search for the user. ... Select the Properties tab. ... Find the Parental Controls section and select the edit icon. ... Adjust the Age group value from the dropdown menu | Fix: Replace controls[2].ui.path and the rendered path with 'Users > user > Properties > Parental Controls > edit icon > Age group'. The omitted unlabelled edit icon is a minor, not an incorrect navigation label. | Source: https://learn.microsoft.com/microsoft-365/education/guide/2-baseline/setup/baseline-setup-set-student-age-group
 -->

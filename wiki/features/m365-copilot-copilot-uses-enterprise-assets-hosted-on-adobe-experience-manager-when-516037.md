@@ -104,15 +104,17 @@ changes:
     note: "New briefing for the PowerPoint for Mac roadmap item: AEM Assets connector controls, connector licensing, and the absence of a Mac entry in the release notes."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
 version: 1
 verification:
   status: "verified"
-  date: "2026-12-04"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
   contradicted: 0
   attempts: 0

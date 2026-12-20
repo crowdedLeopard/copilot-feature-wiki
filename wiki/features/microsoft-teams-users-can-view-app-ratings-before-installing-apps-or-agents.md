@@ -104,17 +104,19 @@ changes:
     note: "Corrected: the opening no longer says the card draws on two named services; the availability checklist step now points to the full route in the controls table; added the Policy configurations step to the Cloud Policy path."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "verified-with-gaps"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 62
+  confirmed: 61
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "682639361ec9dfe09c21a161c95ab738"
 ---
@@ -210,4 +212,10 @@ Microsoft has not stated what happens on arrival. No source says existing app av
 risk: Low. The card adds no new route around app governance: Microsoft's Teams privacy page says tenant admin and user settings for apps are honoured by app link previews, so Add works within existing app availability.
 cost: Low. Teams is part of many Microsoft 365 licences and no card-specific licence or charge is published; the cost is admin time and user communication. Agents installed from a card may need a Microsoft 365 Copilot licence.
 impact: Medium. Teams users on Desktop and Mac who share or receive app and agent links in chats see the new card and its Add action; admins see more install activity and app requests.
+-->
+
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks administrators to review and decide app requests, but the controls table has no request-management row. | Found: Review requests users send for apps that are not available to them, and decide each in the Teams admin center. Controls rows cover app allow/block, app availability, and optional connected experiences, not reviewing requests. | Fix: Remove the After rollout bullet 'Review requests users send for apps that are not available to them, and decide each in the Teams admin center.' The requested request-review workflow has no corresponding row; do not add a new row as part of this correction.
 -->

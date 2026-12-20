@@ -85,15 +85,17 @@ changes:
     note: "New briefing: launched person and source filter suggestions in the Search box, with Copilot Search licensing and the related controls."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 44 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 43
+  claims: 48
+  confirmed: 47
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -190,10 +192,10 @@ cost: None. Microsoft states there is no additional cost for Copilot Search itse
 impact: Medium. People who use the Search box in the Microsoft Copilot app see filter suggestions when they type "person" or "source"; administrators have nothing new to manage.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Cost and licensing: Indirect costs / behaviour: The suggestions themselves add no connector. | Found: Searched: 'Copilot Search person source filter suggestions licensing price meter' and 'Copilot Search person source suggestions filters search box'; opened Search overview, FAQ and admin experience. None states whether this feature adds a connector. | Fix: Remove 'The suggestions themselves add no connector.' The roadmap describes filter suggestions but does not state connector provisioning behaviour.
+- [unsupported, major] Cost and licensing: Indirect costs / behaviour: The suggestions themselves add no connector. | Found: Searched: 'Copilot Search person source filter suggestions licensing price meter connector provisioning'; opened Search overview, FAQ and admin experience and read connector search results. Neither these pages nor the roadmap states connector provisioning behaviour for the suggestions. | Fix: Remove 'The suggestions themselves add no connector.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].governs; Risk assessment: Data exposure; Governance guidance / applicability: Restricted Content Discovery limits individual SharePoint sites from surfacing in organisation-wide search and Copilot. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses | Fix: After the Restricted Content Discovery explanation, add: 'Microsoft's Restricted Content Discovery page says this includes recently interacted files, while the Copilot Search FAQ describes an exception for recent interaction; the two pages disagree.' Cite https://learn.microsoft.com/sharepoint/restricted-content-discovery and https://learn.microsoft.com/copilot/manage/copilot-search-faq. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] controls[1].governs; Risk assessment: Data exposure; Governance guidance: Before rollout / applicability: Restricted Content Discovery limits a SharePoint site's appearance in organisation-wide search and Copilot. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses | Fix: Add to the Restricted Content Discovery explanation: 'Microsoft's Restricted Content Discovery page includes recently interacted files, while the Copilot Search FAQ states an exception for recent interaction; the pages disagree.' Cite https://learn.microsoft.com/sharepoint/restricted-content-discovery and https://learn.microsoft.com/copilot/manage/copilot-search-faq. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->

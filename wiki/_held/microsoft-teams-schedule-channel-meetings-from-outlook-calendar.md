@@ -71,18 +71,20 @@ changes:
     note: "New briefing: channel meetings from Outlook Calendar, the Channel meeting scheduling and Outlook add-in policy settings, and the conflicting Learn guidance."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 38 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 44 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 38
+  claims: 44
+  confirmed: 42
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "d2708f4252bd6cdfca44fcdd0931f8e4"
 ---
 
@@ -173,4 +175,13 @@ Both settings are per-user meeting policy settings, set in the same Meeting sche
 risk: Low. Channel meetings already exist and the Channel meeting scheduling setting in Teams meeting policies decides who can create them; the change adds another place to start one.
 cost: Low. Teams comes with qualifying Microsoft 365 offerings or a standalone licence; no separate licence or meter for this feature is published, so the cost is communication and support time.
 impact: Medium. Meeting organisers who schedule from Outlook and work in Teams channels notice a new option; channel members see more channel meetings appear.
+-->
+
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn does not describe this feature yet, so its behaviour is known only from the roadmap. | Found: December 16, 2026 ... Schedule Teams channel meetings from classic Outlook: Users can now schedule Teams channel meetings from classic Outlook for Windows. | Fix: Replace the opening sentence with: 'Microsoft's December 16, 2026 Teams admin release notes say users can now schedule Teams channel meetings from classic Outlook for Windows.' Add https://learn.microsoft.com/officeupdates/teams-admin to sources. Retain the separately attributed older add-in guidance and explain that it conflicts with the release notes as well as the roadmap. | Source: https://learn.microsoft.com/officeupdates/teams-admin
+- [contradicted, blocker] Risk assessment: Change & support; Open questions: Outlook clients / absence: Which Outlook clients get the option, including classic Outlook, is not documented. | Found: Schedule Teams channel meetings from classic Outlook: Users can now schedule Teams channel meetings from classic Outlook for Windows. | Fix: Replace the risk bullet with: 'Microsoft's December 16, 2026 Teams admin release notes document classic Outlook for Windows; the roadmap lists Desktop and Mac, but those release notes do not specify new Outlook for Windows or Outlook for Mac.' Replace the client open question with: 'When will Microsoft document availability in new Outlook for Windows and Outlook for Mac? Watch the Teams admin release notes.' Cite https://learn.microsoft.com/officeupdates/teams-admin. | Source: https://learn.microsoft.com/officeupdates/teams-admin
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Scope: Users / applicability: Channel meeting scheduling applies within channels that the scheduling users belong to. | Found: Channel meeting scheduling | On | When On, meeting organizers allow users to schedule channel meetings within channels that the users belong to. | Fix: Add https://learn.microsoft.com/microsoftteams/settings-policies-reference to sources for the channel-membership qualification. | Source: https://learn.microsoft.com/microsoftteams/settings-policies-reference#meetings
 -->

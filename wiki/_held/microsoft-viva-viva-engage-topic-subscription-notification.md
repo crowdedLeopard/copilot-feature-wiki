@@ -80,18 +80,20 @@ changes:
     note: "New briefing: per-user topic subscriptions in Viva Engage, how they differ from following, and the absence of an admin setting."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 53 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 39
-  unconfirmed: 0
+  claims: 53
+  confirmed: 51
+  unconfirmed: 2
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "bdcf0c0d8c41ce46f62f54c599aeb4ef"
 ---
 
@@ -185,8 +187,11 @@ cost: Low. Topics and Hashtags are listed for Small Business, Enterprise and Edu
 impact: Low. The notifications go to users who choose to subscribe to a topic; following a topic, by contrast, sends none.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Why it matters / behaviour: Topic subscription notifications do not change data access. | Found: Searched: 'Viva Engage topic subscription notifications private communities permissions identity content actions'; '"Viva Engage" "topic subscription" "private"'. Read roadmap, Answers guide and FAQ; privacy excerpts do not state this feature's data-access behaviour. | Fix: Replace the opening sentence with: 'For a service owner, this is a change in how people learn about posts.' Keep the existing open question about notifications from private communities.
+- [unsupported, blocker] Why it matters / cost: Topic subscription notifications do not change spend. | Found: Searched: 'Viva Engage topic subscriptions licensing price notifications Answers Knowledge service plan'; '"Viva Engage" "topic" "subscription" "price"'. Read service description, setup and Answers FAQ; none states that this feature leaves spend unchanged. | Fix: Replace the opening sentence with: 'For a service owner, this is a change in how people learn about posts.' Retain the narrower Cost and licensing statement that the service description publishes no meter or charge for topic notifications.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model, licensing.notes; Cost and licensing / licensing: The included licensing model rests on the setup page placing Engage core and Answers core experiences under the Microsoft 365 Viva Engage Core service plan. | Found: Viva Engage Core or Yammer enterprise | Engage core experiences and the Answers in Viva core experiences Examples: Communities, storyline | Microsoft 365 | Fix: Keep the cited setup-page statement, but add to the licensing notes and paragraph: 'The Answers FAQ separately says that using Answers requires the Viva Engage Knowledge service plan, available in Viva Suite and Employee Communications and Communities, and describes topic subscriptions for licensed Answers users.' Cite https://learn.microsoft.com/viva/engage/eac-answers-faq. Preserve the open question about topic subscriptions outside Answers rather than resolving the difference by inference. | Source: https://learn.microsoft.com/viva/engage/setup
+- [supported, minor] front matter: licensing.model, licensing.notes; Cost and licensing; rationale: cost / licensing: The included licensing model relies on the setup page placing Engage and Answers core experiences under the Microsoft 365 Viva Engage Core service plan. | Found: Viva Engage Core or Yammer enterprise | Engage core experiences and the Answers in Viva core experiences Examples: Communities, storyline | Microsoft 365 | Fix: Keep the cited setup-page statement, but add to the licensing notes and licensing paragraph: 'The Answers FAQ separately says that using Answers requires the Viva Engage Knowledge service plan, available in Viva Suite and Employee Communications and Communities, and describes topic subscriptions for licensed Answers users.' Cite https://learn.microsoft.com/viva/engage/eac-answers-faq. Preserve the open question about subscriptions outside Answers; do not infer which licence covers that case. | Source: https://learn.microsoft.com/viva/engage/setup
 -->

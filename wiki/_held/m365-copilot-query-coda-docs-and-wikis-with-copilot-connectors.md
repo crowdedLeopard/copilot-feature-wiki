@@ -96,18 +96,20 @@ changes:
     note: "New briefing: Coda Enterprise connector, now documented on Learn as Superhuman Docs Enterprise, with its deployment, access, visibility and staged rollout controls."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 81 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 81
+  confirmed: 79
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "445b8641eea87b38e893c3aecead1079"
 ---
 
@@ -215,10 +217,12 @@ cost: Low. Microsoft says synced connector indexing incurs no extra cost for ten
 impact: Medium. Once a connection is created, people who use Coda see its documents in Copilot and Microsoft Search answers; nobody notices before an administrator deploys it.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].api; Governance controls table and concluding paragraph / absence: No API or automation is documented for governing whether a Coda Enterprise connection exists in the tenant. | Found: Deletes an externalConnection object. ... DELETE /external/connections/{connectionsId} ... Higher privileged permissions ... ExternalConnection.ReadWrite.All | Fix: Narrow controls[0].governs and its rendered table wording to 'Deployment of a Coda (Superhuman Docs) Enterprise connection from the gallery', retaining api: null for that narrower operation. Replace the concluding absence sentence with 'Microsoft Learn documents no Microsoft Graph operation for deploying this gallery connector or changing its Access permissions, Copilot Visibility or staged rollout settings at the time of writing (December 2026).' Graph documents deletion of an existing externalConnection, not deployment of this gallery connector: https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing / behaviour: This is a Microsoft-built connector. | Found: | Coda Enterprise | Microsoft | Enables integration with Coda enterprise for improved workflow management and team collaboration. | [Coda Enterprise connector](coda-enterprise-overview) | | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft to sources, titled 'Microsoft-built connectors gallery'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft
-- [supported, minor] controls[0].ui; What's changing; Governance controls table / admin-path: The connection-creation route is Microsoft 365 admin center > Copilot > Connectors > Gallery > Superhuman Docs Enterprise. | Found: Choose the Gallery tab. From the list of available connectors, choose Superhuman Docs Enterprise. ... Choose Create to deploy the connection. | Fix: Complete controls[0].ui.path and the corresponding rendered table path as 'Copilot > Connectors > Gallery > Superhuman Docs Enterprise > Create'. The existing route reaches the correct setup page but stops before its creation control. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment
-- [contradicted, minor] Governance guidance versus controls / consistency: Every control the governance checklist asks the administrator to configure or monitor is represented in the controls table. | Found: prepare a custom mapping formula where they differ ... Set the content filter time range under Custom setup ... Watch the Connection state on Your Connections and Service health Issues | Fix: The checklist instructions to prepare identity mapping, set the content filter, and monitor Connection state and Service health Issues have no corresponding control rows. Reconcile those checklist instructions with the existing table; this correction does not require adding rows.
+- [supported, minor] summary; What's changing / behaviour: This is a Microsoft-built connector. | Found: | Coda Enterprise | Microsoft | Enables integration with Coda enterprise for improved workflow management and team collaboration. | [Coda Enterprise connector](coda-enterprise-overview) | | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft to sources with the title 'Microsoft-built connectors gallery'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft
+- [supported, minor] controls[0].ui; What's changing; Governance controls table / admin-path: The connection-creation route is Microsoft 365 admin center > Copilot > Connectors > Gallery > Superhuman Docs Enterprise. | Found: choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Superhuman Docs Enterprise. ... Choose Create to deploy the connection. | Fix: Set controls[0].ui.path and its rendered table path to 'Copilot > Connectors > Gallery > Superhuman Docs Enterprise > Create'. The current path stops on the correct setup page before the creation control. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/coda-enterprise-deployment
+- [contradicted, minor] Governance guidance versus Governance controls / consistency: Every control the governance checklist asks the reader to configure or monitor is represented in the controls table. | Found: prepare a custom mapping formula where they differ ... Set the content filter time range under Custom setup ... Watch the Connection state on Your Connections and Service health Issues | Fix: The checklist instructions to prepare identity mapping, set the content filter, and monitor Connection state and Service health Issues have no corresponding control rows. Remove those checklist bullets to reconcile the checklist with the existing table; do not add rows.
 -->

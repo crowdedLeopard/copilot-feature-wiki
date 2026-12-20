@@ -78,18 +78,20 @@ changes:
     note: "Corrected: default state is now Not stated (was on) and the summary no longer says the redesign arrives without admin action; removed unsupported statements on autonomous actions and storage; added the OneDrive exception to the Not configured value."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
+  claims: 54
   confirmed: 53
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "819df2a038cbb1c83b9f6cd86cd80f47"
 ---
 
@@ -189,9 +191,11 @@ cost: Low. The only cost the sources show is help-desk and training time; Copilo
 impact: Medium. Users who open Copilot Notebooks on the web see the new navigation, but Notebooks needs a Copilot licence, so it is the licensed Notebooks users who notice.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Change & support / absence: The Cloud Policy setting that turns Notebooks on or off as a whole is the only tenant lever. | Found: Because Copilot Pages and Copilot Notebooks are features of the Microsoft Copilot app, Conditional Access applies to the entire app at m365.cloud.microsoft. | Fix: Replace the sentence with: 'Microsoft documents no setting to keep the previous interface. The Cloud Policy setting controls whether users can create and view Notebooks; it does not choose the interface (first row of the controls table).' This removes the unsupported exclusivity without adding another control. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Risk assessment: Data exposure; Cost and licensing: Storage / behaviour: The requirements page describes Notebooks content as stored in a user-owned SharePoint Embedded container. | Found: Copilot Pages create `.page` files and Copilot Notebooks create `.pod` files, both stored in the same user-owned SharePoint Embedded container used by Loop My workspace. | Fix: After the storage statement add: 'Microsoft's storage page gives different guidance: current Pages and Notebooks are stored in OneDrive for Business; only those created before November 2025 remain in the user-owned SharePoint Embedded container.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
-- [supported, minor] Cost and licensing: Storage / cost: Microsoft's cited pages say Notebooks storage counts against the organisation's SharePoint quota. | Found: Storage counts against your organization's SharePoint quota. | Fix: Add: 'The storage page instead says current Pages and Notebooks count against the user's OneDrive storage limit, while legacy content created before November 2025 counts against the organisation's SharePoint storage quota.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
+- [supported, minor] Cost and licensing: Storage / cost: Microsoft's cited requirements page says Notebooks storage counts against the organisation's SharePoint quota. | Found: Storage counts against your organization's SharePoint quota. | Fix: Add: 'The storage page instead says current Pages and Notebooks count against the user's OneDrive storage limit, while legacy content created before November 2025 counts against the organisation's SharePoint storage quota.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
 -->

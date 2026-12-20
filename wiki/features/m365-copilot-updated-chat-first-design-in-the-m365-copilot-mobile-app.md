@@ -63,16 +63,18 @@ changes:
     note: "New briefing on the chat-first redesign of the Copilot mobile app for iOS and Android, rolling out against a May CY2026 target."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 36 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 36 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 36
-  confirmed: 36
-  unconfirmed: 0
+  confirmed: 35
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "f4470955471452899bf3b1272ae536c1"
@@ -165,9 +167,10 @@ cost: Low. Copilot Chat in the app comes with an eligible Microsoft 365 subscrip
 impact: Medium. Everyone who uses the Microsoft Copilot mobile app on iOS or Android sees a new layout; desktop and web users are not covered by this roadmap item.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls; controls[0].note / applicability: Manage Copilot Chat says Integrated Apps blocking blocks Copilot in the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: After this quotation add: 'Microsoft's Apps for Microsoft 365 that work across application hosts guidance says Integrated Apps blocking affects the Microsoft Copilot application and Outlook, while Teams continues to honour Teams admin center settings; the two pages disagree about Teams coverage.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
-- [supported, minor] Scope: Platforms / availability: The web and desktop redesign is a separate roadmap item. | Found: Simplified design for the Microsoft 365 Copilot app [Windows, Mac, Web] ... Roadmap ID: 561488 | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/release-notes#august-25,-2026 to sources, titled 'Microsoft 365 Copilot release notes', to support the separate web and desktop roadmap item. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes#august-25,-2026
+- [supported, minor] Governance controls / applicability: Manage Copilot Chat says Integrated Apps blocking blocks Copilot in the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web for all users. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: After the quotation add: 'Microsoft's Apps for Microsoft 365 that work across application hosts guidance says the app is blocked only in the Microsoft Copilot application and Outlook, while Teams continues to honour Teams admin center settings; the two pages disagree about Teams coverage.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
+- [supported, minor] Scope: Platforms / availability: The web and desktop redesign is a separate roadmap item. | Found: Simplified design for the Microsoft 365 Copilot app [Windows, Mac, Web] ... Roadmap ID: 561488 | Fix: Add https://learn.microsoft.com/copilot/improve/release-notes#august-25,-2026 to sources, titled 'Microsoft 365 Copilot release notes', to support the separate web and desktop roadmap item. | Source: https://learn.microsoft.com/copilot/improve/release-notes#august-25,-2026
+- [unsupported, minor] rationale: impact / availability: Everyone who uses the Microsoft Copilot mobile app on iOS or Android sees a new layout. | Found: Searched: Microsoft 365 Copilot updated chat first mobile design automatically rollout eligible users; "559310" "mobile" chat first design rollout default license. Read roadmap, app overview and mobile release-note excerpts; no source establishes receipt by every mobile user. | Fix: Replace the impact rationale with: 'Medium. The roadmap describes a layout change for the mobile app on iOS and Android; desktop and web users are not covered by this roadmap item.' This preserves the scope without claiming universal receipt.
 -->

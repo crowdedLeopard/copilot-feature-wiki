@@ -73,18 +73,20 @@ changes:
     note: "New briefing: tools-menu entry to Copilot Pages in Copilot Chat, with the Cloud Policy settings for Pages and AI-generated code previews."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 56 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 64 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 54
+  claims: 64
+  confirmed: 61
   unconfirmed: 1
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "55f011ca7bd27f766d40c7e83c373782"
 ---
 
@@ -180,11 +182,13 @@ cost: Low. Copilot Pages needs a OneDrive licence and an active OneDrive site, a
 impact: Medium. Copilot Chat users on the web who open the tools menu see the new way into Pages; it changes nothing for users who do not choose it.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first sentence / behaviour: Pages and code previews are one menu away from every Copilot Chat conversation on the web. | Found: Searched: "Copilot Pages" "tools menu"; Copilot Chat Pages tools menu write code create Page entry point. Read cpcn-admin-configuration and roadmap description; neither states that this entry is present in every conversation. | Fix: Replace the sentence with: 'The roadmap describes a tools-menu entry in Copilot Chat for co-creating content or code with Copilot in a Page.'
+- [contradicted, blocker] Governance controls: closing paragraph; Open questions: Cloud Policy API / absence: Microsoft Learn documents no API or PowerShell for setting Cloud Policy configurations. | Found: The 20 Copilot resources are Office Cloud Policy Service (OCPS) settings. TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center. | Fix: Replace the blanket absence sentence with: 'Microsoft Graph beta Tenant Configuration Management supports setting the Pages and Notebooks policy in tenant-level policies only; it fails if the target setting is configured in any group-level policy.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Narrow the final open question to: 'Will Microsoft publish automation for group-scoped Pages policies and the code-previews policy?' | Source: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources
+- [unsupported, major] Why it matters: first sentence / behaviour: Pages and code previews are one menu away from every Copilot Chat conversation on the web. | Found: Searched: Copilot Pages tools menu Copilot Chat start writing coding creating Page; "Copilot Pages" "tools menu". Read roadmap description and cpcn-admin-configuration; neither states that the entry is present in every conversation. | Fix: Replace the sentence with: 'The roadmap describes a tools-menu entry in Copilot Chat for co-creating content or code with Copilot in a Page.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: closing paragraph / admin-path: Sensitivity labels are configured in Microsoft Purview. | Found: All Microsoft Purview Information Protection solutions are implemented by using sensitivity labels. To create and publish these labels, use the Microsoft Purview portal. | Fix: Add https://learn.microsoft.com/purview/create-sensitivity-labels to sources for the statement that sensitivity labels are configured in Microsoft Purview. | Source: https://learn.microsoft.com/en-us/purview/create-sensitivity-labels
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The audit-search control used in the governance checklist is missing from the controls table. | Found: After rollout: Search Microsoft Purview audit for Page activity by filtering on the page source file extension. Controls table: Pages creation; code previews; Information Barriers only. | Fix: The 'Search Microsoft Purview audit for Page activity' checklist step has no corresponding controls-table row. Remove that checklist bullet to align the checklist with the existing table without adding controls.
+- [supported, minor] controls[0].api; Governance controls: first table row / absence: No automation is documented for the group-scoped Pages creation policy shown in this row. | Found: Searched: Cloud Policy configurations Microsoft 365 Apps API Graph PowerShell create update Enable code previews Create and view Copilot Pages. Read utcm-copilot-resources: TCM supports tenant-level policies only and fails when the target is in any group-level policy. | Fix: Keep the group-scoped API side null, but add to this row's note: 'Microsoft Graph beta TCM supports this setting only in tenant-level policies, not when configured in any group-level policy.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources.
+- [supported, minor] Governance controls: closing paragraph / admin-path: Sensitivity labels are configured in Microsoft Purview. | Found: All Microsoft Purview Information Protection solutions are implemented by using sensitivity labels. To create and publish these labels, use the Microsoft Purview portal. | Fix: Add https://learn.microsoft.com/purview/create-sensitivity-labels to sources for this existing statement. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist's audit-search control has no corresponding controls-table row. | Found: Checklist: 'Search Microsoft Purview audit for Page activity by filtering on the page source file extension.' Table rows: Pages creation; code previews; Information Barriers. | Fix: Remove the 'Search Microsoft Purview audit for Page activity' checklist bullet to align the checklist with the existing table without adding a row.
 -->

@@ -67,18 +67,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 60
-  confirmed: 60
+  confirmed: 59
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "ffdec5eaa4c659ed79e1ab5d28805436"
 ---
 
@@ -165,4 +167,10 @@ The notice says no existing Copilot licensing requirements or admin settings are
 risk: Low. Microsoft's notice describes a relocated entry point with contextual suggestions and says no existing Copilot licensing requirements or admin settings are changing; Microsoft Learn describes no new data access.
 cost: Low. The notice says no Copilot licensing requirements are changing, so the cost known today is admin time to update training material and brief the help desk.
 impact: High. The notice says all users with a Copilot licence, and enterprise-licence users with or without one, will see the new entry point, and the Copilot button moves in a daily-use app.
+-->
+
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] licensing.notes; Cost and licensing / licensing: Microsoft Learn's requirements page says users need a qualifying prerequisite licence in addition to the Microsoft Copilot licence. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: In licensing.notes and Cost and licensing, replace the qualifying-prerequisite claim with: 'Microsoft Learn says users need a Microsoft Copilot licence for licensed Copilot capabilities and licences for the Microsoft 365 apps and services where they plan to use it; Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription.' Retain the requirements-page citation: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
 -->

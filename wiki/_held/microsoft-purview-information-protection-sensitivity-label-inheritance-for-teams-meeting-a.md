@@ -86,18 +86,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  claims: 60
+  confirmed: 58
+  unconfirmed: 1
+  contradicted: 1
+  attempts: 1
   hash: "c8c19fd29bd360742a2e9e57470b6434"
 ---
 
@@ -190,8 +192,11 @@ cost: Low. The only cost the sources show is admin time and licences organisatio
 impact: Medium. Meeting organisers and participants who record or transcribe meetings notice it: a labelled recording that is encrypted cannot be downloaded, and an unencrypted download loses its label.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] What's changing; controls[0].note; Open questions / behaviour: Learn marks Apply meeting label to artifacts as in preview. | Found: Searched: Teams meeting artifact sensitivity label inheritance preview default enabled license. Opened sensitivity-labels-meetings and sensitivity-labels-sharepoint-onedrive-files; neither marks the artifact setting as preview. | Fix: Remove 'Learn marks the setting as in preview', 'it is in preview there', and 'does it change when it moves out of preview'. The current meetings page documents the setting without a preview qualification.
+- [contradicted, blocker] controls[1].ui; Governance controls: second row / absence: No admin UI is documented for enabling sensitivity label support for MP4 recordings. | Found: Option 1: Microsoft Purview portal ... Sign in to the Microsoft Purview portal. ... Go to Settings > Information Protection > MP4 video file support. ... Enable MP4 video file support. | Fix: Set controls[1].ui to surface 'Microsoft Purview portal', path 'Settings > Information Protection > MP4 video file support', docs 'https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files', and replace the second rendered row's UI absence with that route. This documents enabling support; disabling it remains PowerShell-only. | Source: https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: first table row / admin-path: The Purview route is Solutions > Information Protection > Publishing policies > Publish label > Apply meeting label to artifacts. | Found: Solutions > Information Protection > Publishing policies. ... select Publish label ... On the Choose sensitivity labels to publish page, select the Choose sensitivity labels to publish link. | Fix: Include the omitted label-selection step: 'Solutions > Information Protection > Publishing policies > Publish label > Choose sensitivity labels to publish > Apply meeting label to artifacts'. The navigation is documented at https://learn.microsoft.com/purview/create-sensitivity-labels#publish-sensitivity-labels-by-creating-a-label-policy; the existing meetings-page docs link correctly documents the final control. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
+- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: The Purview route is Solutions > Information Protection > Publishing policies > Publish label > Apply meeting label to artifacts. | Found: Solutions > Information Protection > Publishing policies. ... select Publish label ... On the Choose sensitivity labels to publish page, select the Choose sensitivity labels to publish link. | Fix: Replace the path in front matter and the rendered table with 'Solutions > Information Protection > Publishing policies > Publish label > Choose sensitivity labels to publish > Apply meeting label to artifacts'. The existing meetings-page docs link supports the final control; the already-cited create-sensitivity-labels page supports the navigation. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
 -->
