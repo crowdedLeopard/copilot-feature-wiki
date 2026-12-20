@@ -3,7 +3,7 @@
   "roadmapId": 560396,
   "title": "Microsoft Purview Endpoint DLP: protect Recall snapshots on Copilot+ PCs",
   "status": "verified-with-gaps",
-  "date": "2026-11-30",
+  "date": "2026-12-20",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 72,
-    "confirmed": 71,
+    "claims": 69,
+    "confirmed": 68,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
-    "minor": 2
+    "minor": 3
   },
-  "summary": "The documented controls, prerequisites, licensing and roadmap facts support this briefing. Two minor corrections remain: distinguish the Recall restriction's preview documentation from the roadmap's General Availability status, and remove device-scoping checklist instructions that have no corresponding control row.",
+  "summary": "The briefing passes: the configuration paths, device policies, licensing and roadmap facts are supported. Minor corrections should acknowledge that the DLP policy reference still labels the Recall restriction as preview, cite the audit-and-allow explanation, and remove device-scoping instructions that have no controls-table row.",
   "claims": [
     {
       "n": 1,
@@ -53,7 +53,7 @@
       "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
       "severity": null,
       "fix": null
     },
@@ -64,7 +64,7 @@
       "claim": "The roadmap lists GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "quote": "\"clouds\": [ \"GCC\", \"GCC High\", \"DoD\" ]",
       "severity": null,
       "fix": null
     },
@@ -75,7 +75,7 @@
       "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "quote": "\"platforms\": [ \"Web\" ]",
       "severity": null,
       "fix": null
     },
@@ -83,7 +83,7 @@
       "n": 6,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -94,7 +94,7 @@
       "n": 7,
       "where": "title; front matter: products",
       "type": "record",
-      "claim": "This roadmap change belongs to Microsoft Purview Endpoint Data Loss Prevention.",
+      "claim": "The feature belongs to Microsoft Purview Endpoint Data Loss Prevention.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Purview: Endpoint Data Loss Prevention - Expand protection to Copilot + PC devices for Recall snapshots through custom policies",
@@ -103,9 +103,9 @@
     },
     {
       "n": 8,
-      "where": "What's changing; Scope",
+      "where": "What's changing; Scope: Devices",
       "type": "record",
-      "claim": "The roadmap describes this integration as exclusive to Copilot+ PC devices.",
+      "claim": "The roadmap specifies Copilot+ PC devices exclusively.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "for Copilot + PC devices exclusively.",
@@ -116,40 +116,18 @@
       "n": 9,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "The roadmap assigns authoring Endpoint DLP custom policies to Purview administrators.",
+      "claim": "The roadmap assigns Endpoint DLP custom policy authoring to Purview admins and Recall setup to Intune admins.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Purview admins will author Endpoint DLP custom policies",
+      "quote": "Purview admins will author Endpoint DLP custom policies to integrate with Windows Copilot + PC Recall setup by Intune admins",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "record",
-      "claim": "The roadmap assigns Recall setup to Intune administrators.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "to integrate with Windows Copilot + PC Recall setup by Intune admins",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes checking for policies to prevent capture of windows containing restricted sensitivity labels.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "determining whether policies exist to prevent capture of windows containing restricted sensitivity labels",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes checking for policies to prevent capture of windows containing sensitive information types.",
+      "claim": "The roadmap describes determining whether policies prevent capture of windows containing restricted sensitivity labels and SITs.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "determining whether policies exist to prevent capture of windows containing restricted sensitivity labels and Sensitive information types (SITs).",
@@ -157,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 11,
       "where": "summary; What's changing; Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "Endpoint DLP can now audit or block sensitive content in Recall snapshots on Copilot+ PCs.",
+      "claim": "Endpoint DLP can audit or block sensitive content in Recall snapshots on Copilot+ PCs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
       "quote": "Restrictions in Windows Recall in Copilot+ PCs > Restrict content in Windows Recall. You can select Audit only or Block.",
@@ -168,10 +146,10 @@
       "fix": "Add after the first sentence of What's changing: 'The roadmap records this change as Launched with release phase General Availability, while Microsoft's DLP policy reference still marks the Recall restriction as in preview.' Cite https://learn.microsoft.com/purview/dlp-policy-reference#rules. Keep the roadmap fields unchanged."
     },
     {
-      "n": 14,
+      "n": 12,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Manage Recall describes Recall itself as preview.",
+      "claim": "Recall itself is described as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-recall",
       "quote": "Recall (preview) allows users to search locally saved and locally analyzed snapshots of their screen using natural language.",
@@ -179,76 +157,32 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 13,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Recall lets users search a locally saved history of screen snapshots.",
+      "claim": "Recall lets users search a locally stored and analyzed history of screen snapshots.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-recall",
-      "quote": "Snapshots are locally stored and locally analyzed on your PC. Recall's analysis allows you to search for content, including both images and text, using natural language.",
+      "quote": "The snapshots of your screen are organized into a timeline. Snapshots are locally stored and locally analyzed on your PC.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
-      "where": "front matter: defaultState; summary; Why it matters; Governance controls",
-      "type": "default",
-      "claim": "Recall DLP protection requires administrators to configure both the DLP restriction and the device integration, rather than enforcing automatically on arrival.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
-      "quote": "Set the following Group Policy settings on the Copilot+ PC to enable DLP protections for Recall using either Microsoft Intune or Local Group Policy Editor.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[0].ui; Governance controls: first row",
+      "n": 14,
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "The Recall restriction is reached in the Microsoft Purview portal through Data loss prevention > policies > policy > Edit policy > Customize advanced DLP rules > rule > Actions > Audit or restrict activities on devices > Restrictions in Windows Recall in Copilot+ PCs > Restrict content in Windows Recall.",
+      "claim": "The Recall restriction is available when creating or editing Enterprise applications & devices DLP policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
-      "quote": "Actions > Audit or restrict activities on devices > Restrictions in Windows Recall in Copilot+ PCs > Restrict content in Windows Recall",
+      "quote": "The setting to enable DLP protections for Recall is available when you create or edit a DLP policy in Enterprise Applications & devices policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
-      "where": "controls[0].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no automation operation or PowerShell parameter specifically setting the Recall restriction in a DLP rule as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Recall Set-DlpComplianceRule Graph; Recall ScreenCapture EndpointDlpRestrictions PowerShell restriction. Read dlp-recall-get-started and searched the full Set-DlpComplianceRule reference for Recall and CaptureInRecall; inspected EndpointDlpRestrictions, with no Recall mapping.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[0].note; What's changing; Governance guidance",
-      "type": "behaviour",
-      "claim": "Audit only is a choice for Restrict content in Windows Recall.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
-      "quote": "You can select Audit only or Block.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[0].note; What's changing; Governance guidance",
-      "type": "behaviour",
-      "claim": "Block is a choice for Restrict content in Windows Recall.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
-      "quote": "You can select Audit only or Block.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Audit only shows no notification to the user when a snapshot contains sensitive information.",
+      "claim": "Audit only gives the user no notification when a snapshot contains sensitive information.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
       "quote": "If you select Audit only, then the user doesn't see any notification when a snapshot is taken that contains sensitive information.",
@@ -256,21 +190,21 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 16,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Audit only logs the event in DLP reports without blocking the snapshot content.",
+      "claim": "Audit only logs the event in DLP reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
-      "quote": "If you select Audit only, then the user doesn't see any notification when a snapshot is taken that contains sensitive information. However, the event is logged in the DLP reports.",
+      "quote": "However, the event is logged in the DLP reports.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 17,
       "where": "What's changing; Risk assessment: Data exposure; rationale: impact",
       "type": "behaviour",
-      "claim": "Block excludes the sensitive content from the snapshot.",
+      "claim": "Block excludes the matched sensitive content from the snapshot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
       "quote": "If you select Block, then when a snapshot is taken that contains sensitive information, then the sensitive content isn't included in the snapshot.",
@@ -278,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; rationale: impact",
+      "n": 18,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "DLP enforcement removes the specific windows identified as containing blocked sensitive data.",
+      "claim": "DLP enforcement removes the specific windows the provider identifies as containing sensitive data blocked by policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-recall",
       "quote": "DLP enforcement is applied at the window level—Recall removes only the specific window(s) identified by the DLP provider as containing sensitive data blocked by policy",
@@ -289,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 19,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Window-level DLP enforcement retains the rest of the snapshot.",
+      "claim": "Recall retains the rest of the snapshot when it removes a blocked window.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-recall",
       "quote": "while retaining the rest of the snapshot.",
@@ -300,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 20,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Recall DLP protection covers sensitivity-labelled Teams channels.",
+      "claim": "Recall DLP protections cover sensitivity-labelled Teams channels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
       "quote": "DLP protections for Recall are supported for sensitive information types and sensitivity labeled items in: Sensitivity labeled Teams channels",
@@ -311,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 21,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Recall DLP protection covers sensitivity-labelled Teams meeting chats.",
+      "claim": "Recall DLP protections cover sensitivity-labelled Teams meeting chats.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
       "quote": "Sensitivity labeled Teams meeting chats",
@@ -322,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 22,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Recall DLP protection covers labelled Outlook emails.",
+      "claim": "Recall DLP protections cover labelled Outlook emails.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
       "quote": "Labeled emails Outlook",
@@ -333,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 23,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Recall DLP protection covers locally stored files with sensitivity labels or SITs.",
+      "claim": "Recall DLP protections cover locally stored files with sensitivity labels or SITs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
       "quote": "Locally stored files with sensitivity labels or SITs",
@@ -344,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 24,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Recall DLP protection covers labelled or SIT-matching files opened in Word, Excel or PowerPoint on the device.",
+      "claim": "Recall DLP protections cover labelled or SIT-matching files opened in Word, Excel or PowerPoint on the device.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
       "quote": "Files stored in the cloud that with sensitivity labels or SITS that get opened in Office apps (Word, Excel, PowerPoint) on the device",
@@ -355,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 25,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Recall DLP protection covers labelled or SIT-matching files opened with Microsoft 365 Copilot app web apps in Microsoft Edge for Business.",
+      "claim": "Recall DLP protections cover labelled or SIT-matching files opened in Microsoft 365 Copilot app web apps using Microsoft Edge for Business.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
       "quote": "SIT or sensitivity labeled files that are opened with Microsoft 365 Copilot App (Word, Excel PowerPoint web apps) using Microsoft Edge for Business",
@@ -366,18 +300,18 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "The Recall DLP documentation does not establish coverage beyond its listed content types.",
+      "n": 26,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The Recall DLP control requires administrator configuration before it protects snapshots, so its default state is admin-opt-in.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Recall DLP protections coverage unsupported content types. Read dlp-recall-get-started in full and Manage Recall; results on provider metadata and general Endpoint DLP file types did not establish additional Purview Recall content coverage.",
+      "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
+      "quote": "Set the following Group Policy settings on the Copilot+ PC to enable DLP protections for Recall using either Microsoft Intune or Local Group Policy Editor.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 27,
       "where": "controls[3].note; Why it matters; Governance controls",
       "type": "default",
       "claim": "Recall is disabled and removed by default on managed devices.",
@@ -388,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Why it matters; Scope: Users; rationale: impact",
-      "type": "behaviour",
-      "claim": "Users must opt in to saving Recall snapshots after Recall is made available to them.",
+      "n": 28,
+      "where": "Why it matters; Scope: Users; controls[2].note",
+      "type": "default",
+      "claim": "Saving Recall snapshots requires individual user opt-in.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-recall",
       "quote": "Recall is an opt-in experience that requires end user consent to save snapshots.",
@@ -399,18 +333,29 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 29,
+      "where": "Scope: Users; rationale: impact",
+      "type": "applicability",
+      "claim": "The snapshot restriction affects users who opt in after an administrator makes Recall available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
+      "quote": "When you configure a Copilot+ PC so that the user can opt in to Recall, and the user does opt in, you can create new DLP policies or edit existing policies to include protections for Recall.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "controls[2].note; Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Administrators cannot enable saving Recall snapshots on behalf of users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-recall",
-      "quote": "Administrators can't enable saving snapshots on behalf of their users.",
+      "quote": "Administrators can't enable saving snapshots on behalf of their users. The choice to enable saving snapshots requires individual user opt-in consent.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 31,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "default",
       "claim": "Recall's Sensitive information filtering setting is enabled by default.",
@@ -421,40 +366,73 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 32,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "Microsoft's pages do not describe how Recall's Sensitive information filtering combines with a Purview policy for the same content.",
+      "claim": "Microsoft's pages do not explain how Recall's Sensitive information filtering combines with a Purview policy.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Recall sensitive information filtering Purview DLP policy interaction. Read Manage Recall and dlp-recall-get-started; inspected the sensitive-information-filtering reference search excerpt. These describe the controls separately, not their combined precedence.",
+      "quote": "Searched: Recall Sensitive information filtering DLP interaction. Opened Manage Recall, Reference for sensitive information filtering in Recall, the Recall DLP guide and DLP policy reference; no combined-enforcement explanation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "The documented coverage is the content list in the Recall DLP guide; coverage outside that list is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Recall DLP supported content coverage. Opened the Recall DLP guide, Manage Recall and DLP policy reference; found the listed content classes but no additional Purview Recall content-coverage list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Audit only permits capture while logging it rather than excluding the sensitive window.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/apps/develop/windows-integration/recall/dlp-provider-api#query-processing-flow",
+      "quote": "AuditAndAllow: Captures and logs the action",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/windows/apps/develop/windows-integration/recall/dlp-provider-api to sources for the existing statement that Audit only leaves content in the snapshot while logging the action."
+    },
+    {
+      "n": 35,
+      "where": "controls[1].governs; Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "Set Data Loss Prevention Provider connects Recall to its DLP provider.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-recall",
+      "quote": "To enable DLP integration, set the Set Data Loss Prevention Provider policy on managed devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "behaviour",
+      "claim": "Removing or clearing the provider policy stops Recall invoking a DLP provider.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-recall",
+      "quote": "Removing or clearing this policy stops Recall from invoking a DLP provider",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Previously stored snapshots remain unaffected when the provider policy is removed or cleared.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-recall",
+      "quote": "previously stored snapshots remain unaffected.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "controls[1].ui; Governance controls: second row",
-      "type": "admin-path",
-      "claim": "The DLP provider policy is in Local Group Policy Editor at Computer Configuration > Administrative Templates > Windows Components > Windows AI > Set Data Loss Prevention Provider.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows/client-management/manage-recall",
-      "quote": "Computer Configuration > Administrative Templates > Windows Components > Windows AI > Set Data Loss Prevention Provider",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[1].api; Governance controls: second row",
-      "type": "command",
-      "claim": "The provider policy has CSP URI ./Device/Vendor/MSFT/Policy/Config/WindowsAI/SetDataLossPreventionProvider.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows/client-management/mdm/policy-csp-windowsai#setdatalosspreventionprovider",
-      "quote": "./Device/Vendor/MSFT/Policy/Config/WindowsAI/SetDataLossPreventionProvider",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
       "where": "controls[1].note",
       "type": "applicability",
       "claim": "SetDataLossPreventionProvider is a device-scoped policy.",
@@ -465,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 39,
       "where": "controls[1].note; Risk assessment: Security & identity; Scope",
-      "type": "applicability",
-      "claim": "The provider policy applies to Enterprise and Education client SKUs only.",
+      "type": "availability",
+      "claim": "The provider policy applies to Enterprise and Education client SKUs only, not Pro.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/mdm/policy-csp-windowsai#setdatalosspreventionprovider",
       "quote": "This setting applies to Enterprise and Education client SKUs only.",
@@ -476,10 +454,21 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The device policies can be configured using Microsoft Intune or Local Group Policy Editor.",
+      "n": 40,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "Purview is currently the only supported DLP provider for Recall.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-recall",
+      "quote": "Purview is currently the only supported DLP provider for Recall.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance controls",
+      "type": "admin-path",
+      "claim": "The required device Group Policy settings can be configured through Microsoft Intune or Local Group Policy Editor.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
       "quote": "Set the following Group Policy settings on the Copilot+ PC to enable DLP protections for Recall using either Microsoft Intune or Local Group Policy Editor.",
@@ -487,43 +476,65 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[1].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The cited Recall pages give no Intune navigation path for the device policies.",
+      "n": 42,
+      "where": "summary; Why it matters; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "DLP protections require the device provider configuration and a DLP policy with the Recall restriction.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Set Data Loss Prevention Provider Intune settings catalog; Intune manage Recall SetDataLossPreventionProvider settings catalog configuration profiles. Read Manage Recall and dlp-recall-get-started; their instructions give Group Policy labels and CSP URIs, not an Intune route.",
+      "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
+      "quote": "Set the following Group Policy settings on the Copilot+ PC to enable DLP protections for Recall ... The setting to enable DLP protections for Recall is available when you create or edit a DLP policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].ui; Governance controls: row 1",
+      "type": "admin-path",
+      "claim": "The Purview path is Data loss prevention > policies > policy > Edit policy > Customize advanced DLP rules > rule > Actions > Audit or restrict activities on devices > Restrictions in Windows Recall in Copilot+ PCs > Restrict content in Windows Recall.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
+      "quote": "Actions > Audit or restrict activities on devices > Restrictions in Windows Recall in Copilot+ PCs > Restrict content in Windows Recall",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "behaviour",
-      "claim": "Removing or clearing Set Data Loss Prevention Provider stops Recall from invoking a DLP provider.",
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No documented automation operation or PowerShell parameter specifically sets the Recall restriction in a DLP rule.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/windows/client-management/manage-recall",
-      "quote": "Removing or clearing this policy stops Recall from invoking a DLP provider",
+      "source": null,
+      "quote": "Searched: Recall EndpointDlpRestrictions; Purview Recall Restrict content Windows Recall PowerShell Set-DlpComplianceRule Graph API; Recall Graph DLP restriction. Opened Set-DlpComplianceRule and Recall DLP guide; no Recall setting key or rule-setting endpoint documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Clearing the DLP provider policy leaves previously stored snapshots unaffected.",
+      "where": "controls[1].ui; Governance controls: row 2",
+      "type": "admin-path",
+      "claim": "The Local Group Policy Editor route is Computer Configuration > Administrative Templates > Windows Components > Windows AI > Set Data Loss Prevention Provider.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-recall",
-      "quote": "previously stored snapshots remain unaffected.",
+      "quote": "Computer Configuration > Administrative Templates > Windows Components > Windows AI > Set Data Loss Prevention Provider",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "controls[2].ui; Governance controls: third row",
+      "where": "controls[1].api; Governance controls: row 2",
+      "type": "command",
+      "claim": "The provider policy CSP URI is ./Device/Vendor/MSFT/Policy/Config/WindowsAI/SetDataLossPreventionProvider.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/mdm/policy-csp-windowsai",
+      "quote": "./Device/Vendor/MSFT/Policy/Config/WindowsAI/SetDataLossPreventionProvider",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].ui; Governance controls: row 3",
       "type": "admin-path",
-      "claim": "The snapshot-choice policy is in Local Group Policy Editor at Computer Configuration > Administrative Templates > Windows Components > Windows AI > Turn off saving snapshots for Recall.",
+      "claim": "The Local Group Policy Editor route is Computer Configuration > Administrative Templates > Windows Components > Windows AI > Turn off saving snapshots for Recall.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-recall",
       "quote": "Computer Configuration > Administrative Templates > Windows Components > Windows AI > Turn off saving snapshots for Recall",
@@ -531,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "controls[2].api; Governance controls: third row",
+      "n": 48,
+      "where": "controls[2].api; Governance controls: row 3",
       "type": "command",
-      "claim": "The snapshot-choice policy has device CSP URI ./Device/Vendor/MSFT/Policy/Config/WindowsAI/DisableAIDataAnalysis.",
+      "claim": "The snapshot-choice policy CSP URI is ./Device/Vendor/MSFT/Policy/Config/WindowsAI/DisableAIDataAnalysis.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-recall",
       "quote": "./Device/Vendor/MSFT/Policy/Config/WindowsAI/DisableAIDataAnalysis",
@@ -542,21 +553,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[2].note; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "The Recall DLP instructions set the turn-off-saving-snapshots policy to Disable so users can opt in.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
-      "quote": "WindowsAI > Turn off saving snapshots for use with Recall | Disable | Yes | This policy makes the Recall feature available to users to opt in.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 49,
-      "where": "controls[3].ui; Governance controls: fourth row",
+      "where": "controls[3].ui; Governance controls: row 4",
       "type": "admin-path",
-      "claim": "The Recall availability policy is in Local Group Policy Editor at Computer Configuration > Administrative Templates > Windows Components > Windows AI > Allow Recall to be enabled.",
+      "claim": "The Local Group Policy Editor route is Computer Configuration > Administrative Templates > Windows Components > Windows AI > Allow Recall to be enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-recall",
       "quote": "Computer Configuration > Administrative Templates > Windows Components > Windows AI > Allow Recall to be enabled",
@@ -565,9 +565,9 @@
     },
     {
       "n": 50,
-      "where": "controls[3].api; Governance controls: fourth row",
+      "where": "controls[3].api; Governance controls: row 4",
       "type": "command",
-      "claim": "The Recall availability policy has CSP URI ./Device/Vendor/MSFT/Policy/Config/WindowsAI/AllowRecallEnablement.",
+      "claim": "The Recall-availability policy CSP URI is ./Device/Vendor/MSFT/Policy/Config/WindowsAI/AllowRecallEnablement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-recall",
       "quote": "./Device/Vendor/MSFT/Policy/Config/WindowsAI/AllowRecallEnablement",
@@ -576,6 +576,17 @@
     },
     {
       "n": 51,
+      "where": "controls[2].note; Governance guidance: Before rollout",
+      "type": "default",
+      "claim": "The Recall DLP guide sets the snapshot-saving prohibition policy to Disable to give users the choice to opt in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
+      "quote": "WindowsAI > Turn off saving snapshots for use with Recall | Disable | Yes | This policy makes the Recall feature available to users to opt in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
       "where": "controls[3].note",
       "type": "behaviour",
       "claim": "Disabling Allow Recall to be enabled deletes previously saved snapshots.",
@@ -586,32 +597,21 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Purview is currently the only supported DLP provider for Recall.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows/client-management/manage-recall",
-      "quote": "Purview is currently the only supported DLP provider for Recall.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 53,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Endpoint DLP is included with Microsoft 365 E5/A5/G5.",
+      "where": "controls[1].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The cited Recall device-policy pages give no Intune navigation path for these settings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance | Endpoint Data Loss Prevention (DLP) | Included",
+      "source": null,
+      "quote": "Searched: Recall Set Data Loss Prevention Provider Intune Configuration; Recall Set Data Loss Prevention Provider Intune settings catalog path. Opened Manage Recall, Policy CSP - WindowsAI and Recall DLP guide; these pages give Group Policy paths and CSP URIs, not an Intune route.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "where": "front matter: licensing.model and notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Endpoint DLP is included with Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW.",
+      "claim": "Endpoint DLP is included with Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Information Protection & Governance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance | Endpoint Data Loss Prevention (DLP) | Included",
@@ -620,42 +620,20 @@
     },
     {
       "n": 55,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Endpoint DLP is included with Microsoft 365 E5/A5/F5/G5 Information Protection & Governance.",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No additional Recall-specific licence requirement is published beyond Endpoint DLP licensing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance | Endpoint Data Loss Prevention (DLP) | Included",
+      "source": null,
+      "quote": "Searched: Recall licensing DLP. Opened Recall DLP guide Licensing, Microsoft Purview service description and Microsoft 365 Security licensing guidance; found Endpoint DLP entitlement and general licensing links, not an additional Recall-specific licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included within the named Endpoint DLP entitlements.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Endpoint Data Loss Prevention (DLP) | Included",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "No additional Recall-specific licence requirement is published as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Recall licensing additional Purview; Purview Recall licensing Endpoint DLP additional license requirement. Read Recall DLP Licensing and the Purview service-description Endpoint DLP table. The feature points to general licensing guidance without naming an additional Recall entitlement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Recall DLP Licensing section links to Microsoft 365 Enterprise Plans and Microsoft 365 service-description licensing guidance.",
+      "claim": "The Recall DLP guide's Licensing section links to Microsoft 365 Enterprise Plans and Microsoft 365 security and compliance licensing guidance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
       "quote": "For information on licensing, see Microsoft 365 Enterprise Plans; Microsoft 365 Service Descriptions",
@@ -663,21 +641,21 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 57,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The Recall DLP Learn page names no meter, credit or usage charge for the restriction.",
+      "claim": "The Recall DLP guide names no meter, credit or usage charge for the restriction.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Recall licensing additional Purview; Purview Recall licensing Endpoint DLP additional license requirement. Read dlp-recall-get-started in full, including Licensing and Prerequisites; it names no meter, credit or usage charge.",
+      "quote": "Searched: Recall DLP meter price. Read the Recall DLP guide in full, its Licensing section and Endpoint DLP's Purview service-description table; the guide names no meter, credit rate or usage charge for this restriction.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 58,
       "where": "Cost and licensing; Scope: Devices; Governance guidance: Before rollout",
       "type": "applicability",
-      "claim": "The Copilot+ PC must be onboarded to Endpoint DLP in a tenant where Endpoint DLP is enabled.",
+      "claim": "Endpoint DLP must be enabled for the tenant to which the Copilot+ PC is onboarded.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
       "quote": "Microsoft Purview endpoint DLP is enabled for the tenant the Copilot+ PC is onboarded to endpoint data loss prevention.",
@@ -685,10 +663,10 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 59,
       "where": "Cost and licensing",
       "type": "applicability",
-      "claim": "The Recall DLP prerequisites include Microsoft Intune running on the tenant to create Windows tenant policies.",
+      "claim": "The Recall DLP guide lists Microsoft Intune running on the tenant to create Windows tenant policies as a prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
       "quote": "Microsoft Intune is running on the tenant to create Windows tenant policies.",
@@ -696,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 60,
       "where": "Cost and licensing; Scope: Devices; Governance guidance: Before rollout",
       "type": "applicability",
-      "claim": "Devices must meet the Recall prerequisites documented in Manage Recall.",
+      "claim": "Copilot+ PCs must meet the Recall device prerequisites in Manage Recall.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
       "quote": "meet all device prerequisites for Recall as described in Manage Recall.",
@@ -707,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 61,
       "where": "Scope: Prerequisites; Risk assessment: Change & support; Governance guidance",
-      "type": "applicability",
-      "claim": "The required Teams version is 25290.205.4069.4 or higher.",
+      "type": "availability",
+      "claim": "The Recall DLP prerequisite is Teams version 25290.205.4069.4 or higher.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
       "quote": "Teams version 25290.205.4069.4 or higher",
@@ -718,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 62,
       "where": "Scope: Prerequisites; Risk assessment: Change & support; Governance guidance",
-      "type": "applicability",
-      "claim": "The required Word, Excel and PowerPoint desktop app version is 19127 or higher.",
+      "type": "availability",
+      "claim": "Word, Excel and PowerPoint desktop apps require version 19127 or higher.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
       "quote": "Office desktop apps (Word, Excel, PowerPoint) version 19127 or higher",
@@ -729,10 +707,10 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 63,
       "where": "Scope: Prerequisites; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "The Recall DLP Learn page specifies a minimum Windows build.",
+      "type": "availability",
+      "claim": "The Recall DLP guide lists a minimum Windows build prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
       "quote": "Windows build greater than 262100.67225",
@@ -740,10 +718,10 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 64,
       "where": "Scope: Prerequisites; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "The Recall DLP Learn page specifies a minimum anti-malware client version.",
+      "type": "availability",
+      "claim": "The Recall DLP guide lists a minimum anti-malware client version prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
       "quote": "Anti-malware Client version greater than 4.18.2508.5 or higher",
@@ -751,62 +729,40 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 65,
       "where": "Scope: Prerequisites; Risk assessment: Change & support",
       "type": "applicability",
-      "claim": "The Recall DLP prerequisites include Microsoft Edge for Business.",
+      "claim": "Microsoft Edge for Business is a listed Recall DLP prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
-      "quote": "Copilot+ PC must be running ... Microsoft Edge for Business.",
+      "quote": "Microsoft Edge for Business. For more information, see Automatic activation of your Microsoft Purview DLP policy in Microsoft Edge",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
+      "n": 66,
       "where": "Scope: Roles; Governance guidance: Before rollout",
       "type": "role",
-      "claim": "The DLP deployment account must belong to Compliance administrator, Compliance data administrator, Information Protection, Information Protection Admin or Security administrator.",
+      "claim": "The account creating and deploying DLP policies must belong to Compliance administrator, Compliance data administrator, Information Protection, Information Protection Admin or Security administrator.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
+      "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy#permissions",
       "quote": "The account you use to create and deploy policies must be a member of one of these role groups: Compliance administrator; Compliance data administrator; Information Protection; Information Protection Admin; Security administrator",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Scope: Roles; Risk assessment: Change & support; Governance guidance",
-      "type": "role",
-      "claim": "An administrator with Intune or Group Policy access configures the device policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-recall-get-started",
-      "quote": "IT admins can set policies that give Copilot+ PC users the option to enable saving snapshots. ... using either Microsoft Intune or Local Group Policy Editor.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Scope: Clouds and platform; Open questions",
-      "type": "absence",
-      "claim": "The Recall DLP Learn page does not mention cloud availability.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Recall DLP protections coverage unsupported content types. Read dlp-recall-get-started in full: no GCC, GCC High, DoD or cloud-availability statement appears. The roadmap cloud list was checked separately.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
+      "n": 67,
       "where": "Governance guidance: At rollout; After rollout",
       "type": "applicability",
-      "claim": "An Endpoint DLP policy can be scoped to pilot devices and later expanded.",
+      "claim": "Endpoint DLP policies can be scoped to particular devices and device groups for a pilot and subsequently expanded.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping",
-      "quote": "This scenario shows how to scope a Microsoft Purview Endpoint DLP policy to specific device groups.",
+      "quote": "This scenario shows how to scope a Microsoft Purview Endpoint DLP policy to specific device groups. ... Select Specific devices and device groups and add the Finance Windows Device that you created.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 72,
+      "n": 68,
       "where": "Governance guidance: At rollout; After rollout; controls",
       "type": "consistency",
       "claim": "The checklist's device-scoping instructions are represented in the controls table.",
@@ -815,17 +771,28 @@
       "quote": "At rollout: 'scoped to the pilot devices'. After rollout: 'then widen the device scope'. The four rows cover Recall restriction, provider, snapshot choice and Recall availability; none covers device scoping.",
       "severity": "minor",
       "fix": "Remove ', scoped to the pilot devices' from the At rollout DLP-policy instruction and ', then widen the device scope' from the After rollout instruction. Do not add a control row."
+    },
+    {
+      "n": 69,
+      "where": "Scope: Clouds and platform; Open questions",
+      "type": "absence",
+      "claim": "The Recall DLP Learn guide does not mention cloud availability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Recall DLP GCC GCC High DoD. Read Get started with data loss prevention protections for Recall in full; it does not state cloud availability. The supplied roadmap separately lists GCC, GCC High and DoD.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-30T06:52:39.019Z",
+    "at": "2026-12-20T04:53:34.054Z",
     "summary": {
       "links": 9,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 4,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 3,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -836,18 +803,18 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-recall-get-started",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/windows/client-management/manage-recall",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/windows/client-management/mdm/policy-csp-windowsai",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
@@ -856,13 +823,13 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-detect-pii-data-exposure",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
@@ -881,7 +848,7 @@
         "side": "ui",
         "governs": "Whether DLP audits or blocks sensitive content in Recall snapshots",
         "docs": "https://learn.microsoft.com/purview/dlp-recall-get-started",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Data loss prevention",
           "policies",
@@ -893,14 +860,8 @@
           "Restrict content in Windows Recall"
         ],
         "missing": [
-          "Data loss prevention",
-          "policies",
           "Edit policy",
-          "Customize advanced DLP rules",
-          "Actions",
-          "Audit or restrict activities on devices",
-          "Restrictions in Windows Recall in Copilot+ PCs",
-          "Restrict content in Windows Recall"
+          "Customize advanced DLP rules"
         ]
       },
       {
@@ -908,7 +869,7 @@
         "side": "ui",
         "governs": "Which DLP provider Recall asks about sensitive windows",
         "docs": "https://learn.microsoft.com/windows/client-management/manage-recall",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Computer Configuration",
           "Administrative Templates",
@@ -916,29 +877,23 @@
           "Windows AI",
           "Set Data Loss Prevention Provider"
         ],
-        "missing": [
-          "Computer Configuration",
-          "Administrative Templates",
-          "Windows Components",
-          "Windows AI",
-          "Set Data Loss Prevention Provider"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which DLP provider Recall asks about sensitive windows",
         "docs": "https://learn.microsoft.com/windows/client-management/mdm/policy-csp-windowsai",
-        "reachable": false,
+        "reachable": true,
         "token": "./Device/Vendor/MSFT/Policy/Config/WindowsAI/SetDataLossPreventionProvider",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether users may choose to save Recall snapshots",
         "docs": "https://learn.microsoft.com/windows/client-management/manage-recall",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Computer Configuration",
           "Administrative Templates",
@@ -946,29 +901,23 @@
           "Windows AI",
           "Turn off saving snapshots for Recall"
         ],
-        "missing": [
-          "Computer Configuration",
-          "Administrative Templates",
-          "Windows Components",
-          "Windows AI",
-          "Turn off saving snapshots for Recall"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether users may choose to save Recall snapshots",
         "docs": "https://learn.microsoft.com/windows/client-management/manage-recall",
-        "reachable": false,
+        "reachable": true,
         "token": "./Device/Vendor/MSFT/Policy/Config/WindowsAI/DisableAIDataAnalysis",
-        "found": false
+        "found": true
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Whether Recall is available on a managed device",
         "docs": "https://learn.microsoft.com/windows/client-management/manage-recall",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Computer Configuration",
           "Administrative Templates",
@@ -976,22 +925,16 @@
           "Windows AI",
           "Allow Recall to be enabled"
         ],
-        "missing": [
-          "Computer Configuration",
-          "Administrative Templates",
-          "Windows Components",
-          "Windows AI",
-          "Allow Recall to be enabled"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Whether Recall is available on a managed device",
         "docs": "https://learn.microsoft.com/windows/client-management/manage-recall",
-        "reachable": false,
+        "reachable": true,
         "token": "./Device/Vendor/MSFT/Policy/Config/WindowsAI/AllowRecallEnablement",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1005,6 +948,12 @@
     },
     {
       "date": "2026-11-23",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-30",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

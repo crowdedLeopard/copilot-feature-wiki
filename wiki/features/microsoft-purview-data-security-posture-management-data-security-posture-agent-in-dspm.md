@@ -97,15 +97,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 102 statements not yet confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 125 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 111 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 125
-  confirmed: 124
+  claims: 111
+  confirmed: 110
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -210,8 +212,9 @@ cost: Variable. The agent consumes security compute units (SCUs) every time it r
 impact: Low. It is aimed at data security admins and is run from the Microsoft Purview portal; the roadmap lists the Web platform only.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance; Governance controls / consistency: Every control that the governance checklist asks readers to check or configure appears in the controls table. | Found: Checklist: 'Check SCU capacity'; 'Deploy ... record which identity option was chosen'; 'Start with prompts restricted'; 'Hold off scheduling prompts'. Table: agent deactivation, consumption monitoring, audit search. | Fix: Remove the Before rollout capacity-check bullet and the At rollout deployment/identity, prompt-scope and scheduling bullets from the governance checklist, or recast those four bullets as planning advice outside the checklist. Do not add control rows.
+- [supported, minor] front matter: licensing.model, licensing.notes; Cost and licensing / Licence / licensing: Learn's agent page requires both standard per-seat licensing and pay-as-you-go billing, supporting the mixed model. | Found: This agent requires both the standard per seat licensing model and the pay-as-you-go billing model. | Fix: Keep the attributed agent-page requirement and mixed model, but append to licensing.notes and the Licence paragraph: 'The Security Copilot inclusion page separately says eligible Microsoft 365 E5 and E7 customers receive included capacity automatically and do not need to manually provision SCUs.' The cited https://learn.microsoft.com/copilot/security/security-copilot-inclusion states: 'No. Eligible customers don't need to manually provision SCUs.' | Source: https://learn.microsoft.com/purview/copilot-in-purview-posture-agent-get-started
+- [contradicted, minor] Governance guidance; Governance controls / consistency: Every control the governance checklist asks readers to check or configure appears in the controls table. | Found: Checklist: 'Check SCU capacity'; 'Deploy ... record which identity option was chosen'; 'Start with prompts restricted'; 'Hold off scheduling prompts'. Table: agent deactivation, consumption monitoring, audit search. | Fix: Move the Before rollout capacity-check bullet and all three At rollout bullets into planning advice outside the governance checklist, or remove those four bullets. Keep the After rollout checklist's tabled monitoring, audit and deactivation steps; do not add control rows.
 -->

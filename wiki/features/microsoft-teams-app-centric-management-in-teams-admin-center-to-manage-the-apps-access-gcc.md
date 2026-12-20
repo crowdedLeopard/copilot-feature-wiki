@@ -82,17 +82,19 @@ changes:
     note: "First briefing for the GCC roadmap item: per-app availability replaces app permission policies, with GCC's third-party default and the auto-migration conflict case."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 70
+  claims: 77
+  confirmed: 75
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 2
   attempts: 0
   hash: "5da5268ca80753bbf0825a7e57029dea"
 ---
@@ -196,11 +198,12 @@ cost: Low. Learn names a Teams Administrator role and a Microsoft 365 Government
 impact: Low. Teams administrators get new screens and rules; users notice only where an app's availability changes, such as the conflict case Learn describes.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: other clouds / record: GCC High app centric management is tracked in roadmap item 569433. | Found: "id": 569433; "title": "Microsoft Teams: App centric management in Teams Admin Center to manage the Apps access for tenants, end-users, and groups in GCC High" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=569433 to sources for the GCC High item facts.
-- [supported, minor] What's changing: other clouds / record: DoD app centric management is tracked in roadmap item 569434. | Found: "id": 569434; "title": "Microsoft Teams: App centric management in Teams Admin Center to manage the Apps access for tenants, end-users, and groups in DoD" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=569434 to sources for the DoD item facts.
-- [supported, minor] controls[0].note; Risk assessment: Change & support / behaviour: Availability changes take up to 24 hours. | Found: It takes up to 24 hours for the availability changes to take effect. In rare cases, it might take up to six days for the changes to reflect in the client. | Fix: Replace 'Changes take up to 24 hours.' in controls[0].note with 'Changes take up to 24 hours; in rare cases, up to six days to reflect in the client.' The prose already includes this qualification. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist's user-access inspection instruction has a corresponding controls-table row. | Found: Use the Apps tab on a user's details page under Manage users to confirm what a user can reach when tickets arrive. The table contains only per-app availability, org-wide defaults, and app allow/block rows. | Fix: Remove the After rollout bullet 'Use the Apps tab on a user's details page under Manage users to confirm what a user can reach when tickets arrive.' It has no corresponding controls-table row; do not add a row in this correction.
+- [supported, minor] What's changing: other clouds / record: GCC High app centric management is tracked by roadmap item 569433. | Found: "id": 569433; "title": "Microsoft Teams: App centric management in Teams Admin Center to manage the Apps access for tenants, end-users, and groups in GCC High" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=569433 to sources for the GCC High item identity, status and target.
+- [supported, minor] What's changing: other clouds / record: DoD app centric management is tracked by roadmap item 569434. | Found: "id": 569434; "title": "Microsoft Teams: App centric management in Teams Admin Center to manage the Apps access for tenants, end-users, and groups in DoD" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=569434 to sources for the DoD item identity, status and target.
+- [supported, minor] controls[0].note; Risk assessment: Change & support / behaviour: Availability changes take up to 24 hours. | Found: It takes up to 24 hours for the availability changes to take effect. In rare cases, it might take up to six days for the changes to reflect in the client. | Fix: Replace 'Changes take up to 24 hours.' in controls[0].note and the rendered note with 'Changes take up to 24 hours; in rare cases, up to six days to reflect in the client.' The prose already gives the qualification. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist's per-user app-access inspection has a corresponding controls-table row. | Found: Use the Apps tab on a user's details page under Manage users to confirm what a user can reach when tickets arrive. The controls table covers per-app availability, org-wide defaults and app allow/block, not per-user inspection. | Fix: Remove the After rollout bullet 'Use the Apps tab on a user's details page under Manage users to confirm what a user can reach when tickets arrive.' It has no corresponding controls-table row; do not add a row.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's inspection of legacy permission-policy settings has a corresponding controls-table row. | Found: Check whether the Permission policies page still shows policies; if it does, inventory which apps each policy allows or blocks. Find apps that the global policy allows and a custom policy blocks. The table contains no permission-policy inspection row. | Fix: Remove the first two Before rollout bullets, which instruct readers to inspect legacy permission-policy controls absent from the table. Keep the documented migration and conflict explanations in What's changing; do not add a controls row.
 -->

@@ -25,6 +25,9 @@ sources:
   - title: "Windows Backup for Organizations in Microsoft Intune"
     url: "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore"
     kind: "learn"
+  - title: "Use the Intune settings catalog to configure settings"
+    url: "https://learn.microsoft.com/intune/device-configuration/settings-catalog/"
+    kind: "learn"
   - title: "Windows settings backup and restore overview"
     url: "https://learn.microsoft.com/windows/configuration/windows-backup/"
     kind: "learn"
@@ -67,7 +70,7 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Devices > Managed devices > Configuration > Create > Windows 10 and later > Settings Catalog > Sync your settings > Enable Windows backup"
+      path: "Devices > Managed devices > Configuration > Create > New policy > Windows 10 and later > Settings Catalog > Create > Configuration settings > Add settings > Sync your settings > Enable Windows backup"
       docs: "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore"
     api:
       kind: "graph"
@@ -84,7 +87,7 @@ controls:
     note: "Caller needs the Microsoft 365 Backup Administrator Microsoft Entra role and UserWindowsSettings.ReadWrite.All (delegated only)."
 confidence: "medium"
 created: "2026-11-30"
-updated: "2026-11-30"
+updated: "2026-12-20"
 roadmapModified: "2025-10-24T22:00:49"
 changes:
   - date: "2026-11-30"
@@ -97,19 +100,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 80 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-20"
+    note: "Corrected the backup policy's admin path to include New policy, Create and Add settings from the settings catalog wizard, and removed three checklist steps that had no matching control."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 87 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-20"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 78
+  claims: 87
+  confirmed: 87
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "e003eaeb6b83b282e8e2285d4154389e"
+  contradicted: 0
+  attempts: 0
+  hash: "a1449a86ba1c9d809d1c650384170829"
 ---
 
 ## What's changing
@@ -166,8 +173,6 @@ Where it is available, the feature copies user settings and a Store app list int
 ### Before rollout
 - Confirm in your own Intune admin centre and on the feature's Learn page whether Windows Backup and Restore is offered in your government cloud before planning around it.
 - Decide whether the tenant wants restore at all, since **Show restore page** is tenant-wide and applies to every device enrolled in the tenant.
-- Review Conditional Access policies with the security team for the restore-flow exception Microsoft describes for app ID d32c68ad-72d2-4acb-a0c7-46bb2cf93873.
-- Check that your Autopilot profiles use user-driven mode and that the enrollment status page profile has **Install Windows quality updates** configured.
 
 ### At rollout
 - Create the settings catalog policy with **Enable Windows backup** and assign it to a pilot group of users or devices first.
@@ -175,7 +180,6 @@ Where it is available, the feature copies user settings and a Store app list int
 - Tell users what the restore page offers and that **Remember my preferences** and **Remember my apps** control what is backed up.
 
 ### After rollout
-- Check restore results per device under **Devices > Windows** > device **> Enrollment**, in the **Windows Backup and Restore profile** row (statuses include Succeeded, Failed and No Backup Profiles).
 - Delete a leaver's backup data through the Microsoft Graph beta delete operation, run by a holder of the Microsoft 365 Backup Administrator role.
 - Set **Enable Windows Backup** to Disabled for groups that should not be backed up; the scheduled backup then stops running.
 
@@ -187,7 +191,7 @@ Where it is available, the feature copies user settings and a Store app list int
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether users see the restore page during Windows device enrollment (tenant-wide)</strong><br><small>Tenant</small><br><small class="controls__note">Requires Intune Service Administrator. The request body sets state (notConfigured, enabled or disabled) on the windowsRestoreDeviceEnrollmentConfiguration.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Enrollment › Windows › Enrollment options › Windows Backup and Restore › Show restore page <a href="https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/deviceManagement/deviceEnrollmentConfigurations/{deviceEnrollmentConfigurationId}</code> <a href="https://learn.microsoft.com/graph/api/intune-onboarding-windowsrestoredeviceenrollmentconfiguration-update?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether devices back up users' Windows settings and Store app list</strong><br><small>Group</small><br><small class="controls__note">Creates a setting in an existing settings catalog policy; the request body sets settingInstance for Enable Windows backup. Set it to Disabled to stop scheduled backups.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Managed devices › Configuration › Create › Windows 10 and later › Settings Catalog › Sync your settings › Enable Windows backup <a href="https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings</code> <a href="https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-create?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether devices back up users' Windows settings and Store app list</strong><br><small>Group</small><br><small class="controls__note">Creates a setting in an existing settings catalog policy; the request body sets settingInstance for Enable Windows backup. Set it to Disabled to stop scheduled backups.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Managed devices › Configuration › Create › New policy › Windows 10 and later › Settings Catalog › Create › Configuration settings › Add settings › Sync your settings › Enable Windows backup <a href="https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings</code> <a href="https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-create?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Deleting a user's backed-up Windows settings data</strong><br><small>User</small><br><small class="controls__note">Caller needs the Microsoft 365 Backup Administrator Microsoft Entra role and UserWindowsSettings.ReadWrite.All (delegated only).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>DELETE /beta/users/{user-id}@{tenant-id}/settings/windows</code> <a href="https://learn.microsoft.com/graph/api/windowssetting-delete?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -208,12 +212,4 @@ Where it is available, the feature copies user settings and a Store app list int
 risk: Low. Microsoft documents restore as off until an administrator turns it on (default Not configured), describes the feature as opt-in, and excludes sovereign or restricted cloud environments from the Windows 11, version 26H2 default-on backup.
 cost: Low. It sits inside Intune, which needs an Intune licence for each user or device that benefits; Microsoft publishes no separate charge for this feature. The known cost is admin time and testing.
 impact: Low. Microsoft documents restore as off until an administrator turns it on. Once the tenant-wide restore page is on, every user who sets up a qualifying new or reset PC is offered a restore.
--->
-
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: Devices > Managed devices > Configuration > Create > Windows 10 and later > Settings Catalog > Sync your settings > Enable Windows backup is the complete route to the backup setting. | Found: Select Devices > Manage devices > Configuration > Create > New policy. ... Select Create. ... In Configuration settings, select Add settings. In the settings picker, select a category to see all the available settings. | Fix: Insert the missing New policy choice and Add settings step. Use 'Devices > Managed devices > Configuration > Create > New policy > Windows 10 and later > Settings Catalog > Create > Configuration settings > Add settings > Sync your settings > Enable Windows backup' in controls[1].ui and its rendered table row. Cite https://learn.microsoft.com/intune/device-configuration/settings-catalog/ alongside the existing feature page for the wizard steps; that general page calls the navigation heading 'Manage devices', whereas the cited feature page calls it 'Managed devices'. | Source: https://learn.microsoft.com/intune/device-configuration/settings-catalog/
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; After rollout; Governance controls table / consistency: Every control that the governance checklist tells administrators to review, check or monitor has a controls-table row. | Found: Review Conditional Access policies ... Check that your Autopilot profiles use user-driven mode ... Install Windows quality updates configured. ... Check restore results per device ... Table: restore page, backup policy, deleting backup data. | Fix: The Conditional Access review, Autopilot user-driven mode, enrollment status page quality updates and per-device restore reporting checklist steps have no controls-table rows. Remove the two corresponding Before rollout bullets and the per-device reporting After rollout bullet; retain their documented explanations elsewhere. Do not add rows.
 -->

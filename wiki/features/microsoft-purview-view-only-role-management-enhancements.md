@@ -96,10 +96,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-20"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -197,8 +199,9 @@ cost: Low. The only cost the sources show is admin time to review who holds Glob
 impact: Low. Only administrators who hold Global Reader or Security Reader, and the admins who manage those assignments, notice the change; end users do not.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope / role: The Purview permissions page maps Entra Global Reader to the Global Reader Purview role group. | Found: For more information, see [Global Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#global-reader). | Global Reader | | Fix: After the mapping sentence add: 'The Entra Global Reader reference also says "Microsoft Purview doesn't support the Global Reader role", which conflicts with the Purview page's mapping.' Cite https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#global-reader. | Source: https://learn.microsoft.com/purview/purview-permissions
+- [supported, minor] Scope / role: The Purview permissions page maps Entra Global Reader to the Global Reader Purview role group. | Found: | Global Reader | The read-only version of the Global administrator role. View all settings and administrative information across Microsoft 365. ... | Global Reader | | Fix: After the mapping sentence add: 'The Entra Global Reader reference also says "Microsoft Purview doesn't support the Global Reader role", which conflicts with the Purview page's mapping.' The conflicting passage is at https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#global-reader, already listed in sources. | Source: https://learn.microsoft.com/purview/purview-permissions
+- [supported, minor] Governance guidance: At rollout / admin-path: Settings > Roles and scopes > Role groups is the Purview portal location for checking role-group membership visibility. | Found: Go to Settings > Roles and scopes ... Select Role groups. ... On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group | Fix: Replace the first At rollout bullet with: 'Confirm in the Purview portal under Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions whether Global Reader and Security Reader members can now see member assignments, and record what you observe.' This supplies the omitted page heading documented at https://learn.microsoft.com/purview/purview-permissions. | Source: https://learn.microsoft.com/purview/purview-permissions
 -->

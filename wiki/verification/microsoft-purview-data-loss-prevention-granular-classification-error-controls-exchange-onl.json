@@ -3,7 +3,7 @@
   "roadmapId": 561916,
   "title": "Microsoft Purview DLP: act on classification failures in Exchange Online (Worldwide)",
   "status": "verified-with-gaps",
-  "date": "2026-11-30",
+  "date": "2026-12-20",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -12,28 +12,28 @@
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "pass",
   "notes": [
-    "claim 50: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+    "claim 57: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
   ],
   "hold": null,
   "counts": {
-    "claims": 51,
-    "confirmed": 49,
+    "claims": 60,
+    "confirmed": 58,
     "unconfirmed": 1,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: the roadmap facts, detection switch, PowerShell command and underlying Exchange DLP licensing are supported. The claim that senders notice changes only when messages are blocked or flagged is not established, and several rule-management checklist steps have no corresponding controls-table row.",
+  "summary": "The briefing passes: the roadmap facts, detection controls, default state and product-level licensing are supported. Microsoft does not establish blocking or flagging as the only sender-visible outcomes, and several checklist controls have no corresponding table row.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title",
+      "where": "title; front matter: products",
       "type": "record",
-      "claim": "The roadmap item belongs to Microsoft Purview.",
+      "claim": "This is a Microsoft Purview Data Loss Prevention feature.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Purview\"]",
+      "quote": "\"title\": \"Microsoft Purview: Data Loss Prevention - Granular classification error controls (Exchange online)\"",
       "severity": null,
       "fix": null
     },
@@ -74,7 +74,7 @@
       "n": 5,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "claim": "The roadmap release phases are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -116,17 +116,6 @@
     },
     {
       "n": 9,
-      "where": "What's changing; Why it matters",
-      "type": "record",
-      "claim": "The roadmap describes fine-grained failure-type policies rather than one blanket policy for all failures.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "fine-grained control to create DLP policies based on specific classification or text extraction failure types — such as timeout, throttling and other scan errors — rather than one blanket policy for all failure conditions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
       "where": "summary; What's changing; changes",
       "type": "behaviour",
       "claim": "Exchange Online DLP policies can detect and act on classification failures where the classification service cannot fully scan a document.",
@@ -137,10 +126,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; controls[0].note; Scope; Open questions",
+      "n": 10,
+      "where": "sources; What's changing; Scope; controls[0].note; Open questions",
       "type": "availability",
-      "claim": "The feature's Learn page is titled Configure default protection for classification failures in Data loss prevention for Exchange (preview), and describes a preview.",
+      "claim": "The cited feature documentation is titled Configure default protection for classification failures in Data loss prevention for Exchange (preview).",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
       "quote": "Configure default protection for classification failures in Data loss prevention for Exchange (preview)",
@@ -148,10 +137,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "n": 11,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters",
       "type": "default",
-      "claim": "Classification failure detection is admin-opt-in: the scan conditions do not detect classification failures by default and are expanded after an administrator enables detection.",
+      "claim": "Classification failure detection is admin-opt-in.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
       "quote": "By default, these conditions detect only text extraction failures. After you enable classification failure detection, they also detect classification failures such as timeouts, throttling, and other errors.",
@@ -159,32 +148,65 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "n": 12,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Document couldn't be scanned detects text extraction failures by default, including files that cannot be opened, unsupported formats and password-protected files.",
+      "claim": "Document couldn't be scanned detects text extraction failures only before classification failure detection is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
-      "quote": "Document couldn't be scanned | Text extraction failures (for example, the file couldn't be opened, the format is unsupported, or the file is password protected).",
+      "quote": "By default, these conditions detect only text extraction failures.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Document didn't complete scanning detects text extraction failures only before classification failure detection is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
+      "quote": "| Document didn't complete scanning | Partial text extraction (for example, content exceeded extraction limits). |",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Document didn't complete scanning detects partial text extraction failures rather than classification failures by default.",
+      "claim": "A file that could not be opened is an example of a text extraction failure.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
-      "quote": "Document didn't complete scanning | Partial text extraction (for example, content exceeded extraction limits).",
+      "quote": "Text extraction failures (for example, the file couldn't be opened, the format is unsupported, or the file is password protected).",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; Scope: Rules; rationale: risk",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Enabling detection expands the two scan conditions to classification failures such as timeouts, throttling and other errors.",
+      "claim": "An unsupported file format is an example of a text extraction failure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
+      "quote": "Text extraction failures (for example, the file couldn't be opened, the format is unsupported, or the file is password protected).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A password-protected file is an example of a text extraction failure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
+      "quote": "Text extraction failures (for example, the file couldn't be opened, the format is unsupported, or the file is password protected).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Enabling detection extends the scan conditions to classification timeouts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
       "quote": "After you enable classification failure detection, they also detect classification failures such as timeouts, throttling, and other errors.",
@@ -192,10 +214,32 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "summary; What's changing; Governance guidance: Before rollout",
+      "n": 18,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "DocumentScanFailures permits different actions for Timeout, Throttled and Other classification failures.",
+      "claim": "Enabling detection extends the scan conditions to classification throttling failures.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
+      "quote": "After you enable classification failure detection, they also detect classification failures such as timeouts, throttling, and other errors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "Enabling detection extends the scan conditions to other classification errors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
+      "quote": "After you enable classification failure detection, they also detect classification failures such as timeouts, throttling, and other errors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Why it matters; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "DocumentScanFailures enables different rule actions for Timeout, Throttled and Other classification failure types.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
       "quote": "To take different actions for specific classification failure types—Timeout, Throttled, or Other—use the DocumentScanFailures condition.",
@@ -203,10 +247,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Scope: Rules; Governance guidance: At rollout",
+      "n": 21,
+      "where": "What's changing; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "DocumentScanFailures must be combined with either Document couldn't be scanned or Document didn't complete scanning using AND.",
+      "claim": "DocumentScanFailures must be combined with Document couldn't be scanned or Document didn't complete scanning using AND.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
       "quote": "Combine it with either Document couldn't be scanned or Document didn't complete scanning using AND; DocumentScanFailures can't be used on its own.",
@@ -214,7 +258,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "DocumentScanFailures cannot be used on its own.",
@@ -225,21 +269,21 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Risk assessment: Data exposure; Scope; controls[0].note",
+      "n": 23,
+      "where": "controls[0].note; What's changing; Risk assessment; Scope; Governance controls",
       "type": "applicability",
-      "claim": "The detection setting applies to Exchange Online only, and the improved conditions concern file attachments.",
+      "claim": "The classification failure detection setting applies only to Exchange Online.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
-      "quote": "This setting applies to Exchange Online only. ... Improved conditions for file attachments",
+      "quote": "This setting applies to Exchange Online only.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Scope: Workload",
+      "n": 24,
+      "where": "What's changing; Scope",
       "type": "applicability",
-      "claim": "This setting does not affect SharePoint, OneDrive, Teams or Endpoint DLP policies.",
+      "claim": "The setting does not affect SharePoint DLP policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
       "quote": "It doesn't affect SharePoint, OneDrive, Teams, or Endpoint DLP policies.",
@@ -247,10 +291,43 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "controls[0].ui",
+      "n": 25,
+      "where": "What's changing; Scope",
+      "type": "applicability",
+      "claim": "The setting does not affect OneDrive DLP policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
+      "quote": "It doesn't affect SharePoint, OneDrive, Teams, or Endpoint DLP policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Scope",
+      "type": "applicability",
+      "claim": "The setting does not affect Teams DLP policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
+      "quote": "It doesn't affect SharePoint, OneDrive, Teams, or Endpoint DLP policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Scope",
+      "type": "applicability",
+      "claim": "The setting does not affect Endpoint DLP policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
+      "quote": "It doesn't affect SharePoint, OneDrive, Teams, or Endpoint DLP policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].ui; Scope; Governance guidance; Governance controls",
       "type": "admin-path",
-      "claim": "The detection toggle is at Microsoft Purview portal > Settings > Data loss prevention > Scan failure settings for Exchange > toggle.",
+      "claim": "Detection is enabled in Microsoft Purview portal > Settings > Data loss prevention > Scan failure settings for Exchange > toggle.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
       "quote": "from the Microsoft Purview portal, go to Settings on the left navigation menu > Data loss prevention > Scan failure settings for Exchange. In Scan failure settings for Exchange turn on the toggle.",
@@ -258,32 +335,21 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "controls[0].api; Scope: Rollout; Governance guidance: At rollout",
+      "n": 29,
+      "where": "controls[0].api; Scope; Governance guidance; Governance controls",
       "type": "command",
-      "claim": "Security & Compliance PowerShell can set classification failure detection with Set-PolicyConfig -DlpErrorHandlingConfig $json.",
+      "claim": "Set-PolicyConfig -DlpErrorHandlingConfig $json configures detection through Security & Compliance PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
-      "quote": "Connect to Security & Compliance PowerShell and run the following commands. ... Set-PolicyConfig -DlpErrorHandlingConfig $json",
+      "quote": "Connect to Security & Compliance PowerShell and run the following commands.\nConnect-IPPSSession\n$json = '{\"Classification\":{\"State\":1}}'  # To disable, set State to 0\nSet-PolicyConfig -DlpErrorHandlingConfig $json",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 30,
       "where": "controls[0].note; Governance controls",
       "type": "command",
       "claim": "The enabling request value is the JSON string {\"Classification\":{\"State\":1}}.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
-      "quote": "$json = '{\"Classification\":{\"State\":1}}'",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[0].note; Governance controls",
-      "type": "command",
-      "claim": "Setting State to 0 in the same PowerShell request disables detection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
       "quote": "$json = '{\"Classification\":{\"State\":1}}'  # To disable, set State to 0",
@@ -291,10 +357,21 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[0].note; Risk assessment: Change & support; Scope; Governance guidance: At rollout",
+      "n": 31,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "Setting State to 0 in the same request disables detection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
+      "quote": "$json = '{\"Classification\":{\"State\":1}}'  # To disable, set State to 0\nSet-PolicyConfig -DlpErrorHandlingConfig $json",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].note; Risk assessment; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "Microsoft says to allow up to one hour for the setting to synchronise across the service before validating policy behaviour.",
+      "claim": "Learn says to allow up to one hour for the setting to synchronise before validating policy behaviour.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
       "quote": "Allow up to one hour for the setting change to synchronize across the service before validating policy behavior.",
@@ -302,21 +379,21 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "controls[0].scope; Risk assessment: Security & identity; Governance controls",
+      "n": 33,
+      "where": "controls[0].scope; Risk assessment; Governance controls",
       "type": "applicability",
-      "claim": "Detection is configured through a single tenant Exchange Online DLP setting, rather than through the individual scan-failure rules.",
+      "claim": "Detection is configured as an organisation-level Exchange Online setting.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
-      "quote": "To enable classification failure detection, you can update the setting in the Purview portal or use PowerShell. ... If your tenant already has rules that use these conditions, you might see an increase in DLP rule matches after you enable detection.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig",
+      "quote": "Use the Set-PolicyConfig cmdlet to modify the endpoint restrictions that are configured in the organization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Why it matters; Risk assessment: Change & support; Governance guidance; rationale: risk",
+      "n": 34,
+      "where": "Why it matters; Risk assessment; Cost and licensing; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "Existing tenant rules using the two scan conditions might produce more DLP rule matches after detection is enabled.",
+      "claim": "Existing rules using the scan conditions may produce more DLP rule matches after detection is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
       "quote": "If your tenant already has rules that use these conditions, you might see an increase in DLP rule matches after you enable detection.",
@@ -324,8 +401,8 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Risk assessment: Data exposure",
+      "n": 35,
+      "where": "Risk assessment: Data exposure; Governance controls",
       "type": "behaviour",
       "claim": "Scan-failure rules detect failures only from classifiers DLP has already evaluated.",
       "status": "supported",
@@ -335,8 +412,8 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Risk assessment: Data exposure; Governance controls",
+      "n": 36,
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "A classifier failure in a content-detection rule placed after a scan-failure rule will not be detected by that scan-failure rule.",
       "status": "supported",
@@ -346,10 +423,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 37,
       "where": "Governance guidance: Before rollout; Governance controls",
       "type": "behaviour",
-      "claim": "Microsoft advises giving content-detection rules higher priority than scan-failure rules to avoid missed detections.",
+      "claim": "Learn advises giving content-detection rules higher priority than scan-failure rules.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
       "quote": "To avoid missed detections, order your rules so that content-detection rules (sensitive information types, exact data matches, and trainable classifiers) have higher priority than scan-failure rules (Timeout, Throttled, Other)",
@@ -357,109 +434,65 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 38,
       "where": "Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "The Learn example places content rules at priorities 1-3 and scan-failure rules at priorities 4-6.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
-      "quote": "Content rules at priorities 1–3. Scan-failure rules at priorities 4–6.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The Learn example uses Block for its content-detection rules.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
-      "quote": "1 | Detect credit cards | Content contains Credit Card Number | Block ... 2 | Detect account numbers | Content contains Account Number | Block ... 3 | Detect EDM match | Content contains EDM SIT | Block",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "The Learn example uses Audit for timeout, throttling and other scan errors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
-      "quote": "4 | Full scan timeout | DocumentIsUnsupported AND DocumentScanFailures = Timeout | Audit ... 5 | Partial scan throttling | ProcessingLimitExceeded AND DocumentScanFailures = Throttled | Audit ... 6 | Other scan errors | DocumentIsUnsupported AND DocumentScanFailures = Other | Audit",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Why it matters; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Administrators can specify the actions their DLP rules take for different classification failure types.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
-      "quote": "To take different actions for specific classification failure types—Timeout, Throttled, or Other—use the DocumentScanFailures condition.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The briefing treats this new Exchange Online DLP option as included under the licences that already provide Exchange Online DLP rights.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Which licenses provide the rights for a user to benefit from the service? ... Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 E5/A5/G5/E3/A3/G3 provide rights to DLP for Exchange Online, SharePoint Online and OneDrive for Business.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Which licenses provide the rights for a user to benefit from the service? ... Microsoft 365 E5/A5/G5/E3/A3/G3",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 Business Premium is in the service description's eligible DLP licence list.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "SharePoint Online Plan 2 is in the service description's eligible DLP licence list.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
+      "quote": "Content rules at priorities 1–3.\nScan-failure rules at priorities 4–6.\nThe following table shows an example that follows this pattern.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "OneDrive for Business (Plan 2) is in the service description's eligible DLP licence list.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The Learn example uses Block actions for content rules.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
+      "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
+      "quote": "| 1 | Detect credit cards | Content contains Credit Card Number | Block |\n| 2 | Detect account numbers | Content contains Account Number | Block |\n| 3 | Detect EDM match | Content contains EDM SIT | Block |",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Cost and licensing",
+      "where": "Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Learn example uses Audit actions for timeout, throttling and other scan errors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection",
+      "quote": "| 4 | Full scan timeout | DocumentIsUnsupported AND DocumentScanFailures = Timeout | Audit |\n| 5 | Partial scan throttling | ProcessingLimitExceeded AND DocumentScanFailures = Throttled | Audit |\n| 6 | Other scan errors | DocumentIsUnsupported AND DocumentScanFailures = Other | Audit |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Exchange Online Plan 2 is in the service description's eligible DLP licence list.",
+      "claim": "The feature is treated as included within the existing entitlement to DLP for Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Users benefit from DLP for Exchange Online, SharePoint Online, and OneDrive for Business when their emails and files are being inspected for sensitive information, as configured in the organization's DLP policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 E5/A5/G5/E3/A3/G3 provide rights to DLP for Exchange Online, SharePoint Online and OneDrive for Business.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Which licenses provide the rights for a user to benefit from the service?\nMicrosoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Business Premium provides rights to DLP for Exchange Online, SharePoint Online and OneDrive for Business.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
@@ -467,10 +500,43 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 44,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Office 365 E5/A5/G5/E3/A3/G3 are in the service description's eligible DLP licence list.",
+      "claim": "SharePoint Online Plan 2 is listed among licences providing rights to this DLP service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "OneDrive for Business (Plan 2) is listed among licences providing rights to this DLP service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Exchange Online Plan 2 is listed among licences providing rights to this DLP service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 E5/A5/G5/E3/A3/G3 are listed among licences providing rights to this DLP service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "Office 365 E5/A5/G5/E3/A3/G3",
@@ -478,10 +544,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 48,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft Purview Suite is in the service description's eligible DLP licence list.",
+      "claim": "Microsoft Purview Suite is listed among licences providing rights to this DLP service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW",
@@ -489,95 +555,106 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost; Open questions",
-      "type": "absence",
-      "claim": "The feature page names no separate licence, and no licence statement specific to this option is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Exchange classification failure price license; Purview Exchange Online granular classification scan failure protection pricing billing meter license. Opened the feature page and Purview service description; read billing search excerpts. No option-specific licence found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost; Open questions",
-      "type": "absence",
-      "claim": "No price or meter specific to this classification failure option is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview Exchange Online granular classification scan failure protection pricing billing meter license; purview-billing-models Exchange Online DLP classification failures. Read feature, service description and billing-model excerpts; no meter for this option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The feature page describes no new identity or permission model.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview Exchange classification failure protection DlpErrorHandlingConfig role permissions; DlpErrorHandlingConfig role per-policy. Read the complete feature page and permissions search excerpts; the feature page gives no new identity or permission model.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Learn names no per-user or per-policy scope for the detection setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: DlpErrorHandlingConfig role per-policy. Read the complete feature page, Set-PolicyConfig reference and search excerpts; no per-user or per-policy detection-setting scope found. Individual rules configure the resulting actions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The Set-PolicyConfig reference does not list -DlpErrorHandlingConfig at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: DlpErrorHandlingConfig role per-policy. Opened https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig and searched its full fetched text for DlpErrorHandlingConfig and its parameter headings; the parameter is absent, but appears on the feature page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "The Exchange conditions reference lists DocumentScanFailures as a Security & Compliance PowerShell condition parameter.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-exchange-conditions-and-actions",
-      "quote": "Condition/Exception parameters in Security & Compliance PowerShell ... Document scan failures | Condition: DocumentScanFailures | N/A | Recommend using with Document could not be scanned or Document didn't complete scanning conditions",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 49,
-      "where": "Open questions",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "The feature page does not describe the message outcome when a scan fails and detection is off.",
+      "claim": "The feature page names no separate licence specific to this feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Exchange DLP classification failure detection sender impact notifications detection disabled message outcome. Read the complete feature page and Exchange conditions/actions reference. The feature page explains default condition matching, not a universal off-state message outcome.",
+      "quote": "Searched: Exchange DLP classification failure detection granular controls licensing price meter DlpErrorHandlingConfig role permissions. Read the complete classification-failure protection page and the Purview service description's DLP licensing section; no separate feature licence is named.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "A price specific to this feature is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"classification failures\" \"Exchange\" \"price\" \"meter\" licensing; Exchange DLP classification failure detection granular controls licensing price meter DlpErrorHandlingConfig role permissions. Read feature page and Purview service description DLP section; no feature-specific price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "A meter specific to this feature is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"classification failures\" \"Exchange\" \"price\" \"meter\" licensing; Exchange DLP classification failure detection granular controls licensing price meter DlpErrorHandlingConfig role permissions. Read feature page and Purview service description DLP section; no feature-specific meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The feature page describes no new identity or permission model.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Exchange DLP classification failure detection granular controls licensing price meter DlpErrorHandlingConfig role permissions. Read full feature page and returned permissions excerpts; the feature page describes no new identity or permission model.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The feature documentation names no per-user or per-policy scope for the detection setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"DlpErrorHandlingConfig\" \"State\" \"tenant\" \"role\". Read the complete classification-failure protection page and Set-PolicyConfig introduction; neither names a per-user or per-policy scope for this detection setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The Set-PolicyConfig reference does not list a -DlpErrorHandlingConfig parameter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: DlpErrorHandlingConfig and Classification in the fetched Set-PolicyConfig reference. ClassificationScheme appears, but DlpErrorHandlingConfig does not. The full feature page separately prints Set-PolicyConfig -DlpErrorHandlingConfig $json.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The Exchange conditions reference lists DocumentScanFailures as a Security & Compliance PowerShell condition parameter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-exchange-conditions-and-actions",
+      "quote": "Condition/Exception parameters in Security & Compliance PowerShell\n| Document scan failures | Condition: DocumentScanFailures |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "The feature page does not describe the message outcome when classification failure detection is off.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Exchange DLP classification failure detection disabled message outcome sender notification scan failures. Read full feature page and Exchange conditions/actions and policy-tip excerpts; the feature page does not describe the disabled-state message outcome.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
       "where": "rationale: impact",
       "type": "behaviour",
       "claim": "Senders notice the change only if a rule they trigger blocks or flags a message whose attachment failed to scan.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Exchange DLP classification failure detection sender impact notifications detection disabled message outcome. Read the feature page, Exchange conditions/actions reference and DLP policy search excerpts; none establishes blocking or flagging as the only sender-visible outcomes.",
+      "quote": "Searched: Exchange DLP classification failure detection disabled message outcome sender notification scan failures. Read feature page, Exchange conditions/actions introduction and returned policy-tip excerpts; none establishes blocking or flagging as the only sender-visible outcomes.",
       "severity": "minor",
-      "fix": "Remove the exclusivity claim: replace the sentence with 'Senders may notice the change if a rule they trigger blocks or flags a message whose attachment failed to scan.'"
+      "fix": "Remove the sentence 'Senders notice only if a rule they trigger blocks or flags a message whose attachment failed to scan.' from the impact rationale."
     },
     {
-      "n": 51,
+      "n": 58,
       "where": "Governance guidance: Before rollout and At rollout; Governance controls",
       "type": "consistency",
       "claim": "Every control the governance checklist asks readers to review or configure appears in the controls table.",
@@ -585,11 +662,33 @@
       "source": "page",
       "quote": "Checklist: 'Plan rule priority so content-detection rules sit above scan-failure rules' and 'Add rules that combine DocumentScanFailures with one of the two scan conditions using AND.' Table: 'Whether Exchange Online DLP detects classification failures' only.",
       "severity": "minor",
-      "fix": "The checklist steps that list existing scan-condition rules, choose failure-type actions, plan rule priority and add DocumentScanFailures rules have no corresponding controls-table row. Do not add rows as part of this correction."
+      "fix": "The checklist steps to list existing scan-condition rules, choose failure-type actions, plan rule priority and add DocumentScanFailures rules have no corresponding controls-table row. Do not add rows as part of this correction."
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The actions taken are those specified in the DLP rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-exchange-conditions-and-actions",
+      "quote": "Conditions in Microsoft Purview Data Loss Prevention (DLP) policies identify sensitive items that the policy is applied to. Actions define what happens as a consequence of a condition being met.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-08-13T22:42:07.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-08-13T22:42:07\"",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-30T05:20:13.399Z",
+    "at": "2026-12-20T04:53:23.743Z",
     "summary": {
       "links": 5,
       "unreachable": 0,
@@ -656,6 +755,12 @@
   "history": [
     {
       "date": "2026-11-23",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-30",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

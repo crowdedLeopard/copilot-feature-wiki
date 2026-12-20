@@ -77,18 +77,20 @@ changes:
     note: "Corrected the admin roles: Teams Administrator can access all Teams admin center reports and Teams Reader cannot access the collaboration insights dashboard; removed a GCC caveat and an external access checklist item."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-30"
+  status: "held"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 58
+  confirmed: 55
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "9984d44c0e469a2c15856e112d8cecf0"
 ---
 
@@ -180,4 +182,13 @@ The Collaboration activity reports are a view, not a policy: Learn describes lic
 risk: Low. The feature is a set of admin reports; Learn says user names in the report cards are hidden by default, so exposure rests on an org-wide report setting.
 cost: Medium. Learn's page for the existing feature requires a Teams Premium licence for each user you want insights about; a GCC-specific licence statement is not yet published.
 impact: Low. Teams admins who read the reports notice it; the roadmap describes insights for admins, not a change for end users.
+-->
+
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing; licensing.notes; controls[0].note; Scope / licensing: The documented licensing requirement is presented as Teams Premium for each user whose collaboration is covered, without the access prerequisite for admins or the base Teams licence. | Found: Users must have both a Teams license and a Teams Premium license for Teams and Teams Premium features to work properly. ... These features are only accessible to Teams admins with a Teams Premium license. | Fix: Keep the covered-user requirement, but append to the first Cost and licensing paragraph: 'The Teams Premium licensing page also requires the underlying Teams licence and says admin-based features, including Advanced collaboration analytics, are only accessible to Teams admins with a Teams Premium licence.' Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist asks readers to decide who may archive teams from the Action column, but the controls table has no row for that control. | Found: Agree who may archive inactive teams from the report before anyone uses the Action column. ... Controls: Where admins view collaboration activity reports; Whether reports conceal user, group and site names | Fix: Remove the At rollout checklist bullet 'Agree who may archive inactive teams from the report before anyone uses the Action column.' The existing Risk assessment already carries this advice; do not add a control row.
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks readers to take stock of the external access allowlist, but that control has no table row. | Found: Review inactive external domains against your allowlist and decide whether to keep each one. ... Controls: Where admins view collaboration activity reports; Whether reports conceal user, group and site names | Fix: Replace that After rollout bullet with 'Review the Inactive external domains activity card for domains with no activity.' This keeps the checklist within the documented dashboard row without adding a control.
 -->

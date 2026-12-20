@@ -107,18 +107,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 103 statements confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 103 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 106 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-30"
+  status: "held"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 103
-  confirmed: 103
+  claims: 106
+  confirmed: 105
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "c067f952616f5cb5c4040cbdca6edff6"
 ---
 
@@ -215,4 +217,10 @@ The usage dashboard is visible only to Data Security Investigations Admins. Glob
 risk: Medium. Copies of files that matched endpoint DLP policies are pulled into investigations where AI analysis runs, but nothing happens until an admin sets up billing, evidence collection and roles.
 cost: Variable. Data Security Investigations bills a pay-as-you-go storage meter (per GB per month) and compute units for AI analysis, with no dedicated plan or licence.
 impact: Low. Investigation data is accessible to Data Security Investigations Administrators, Investigators and Reviewers; only Admins and Investigators can create searches and add items.
+-->
+
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[2].note; Governance guidance: After rollout; Governance controls / role: The usage dashboard is visible only to members of Data Security Investigations Admins. | Found: Members of these role groups have Data Security Investigations access without needing explicit assignment to a Data Security Investigations-specific role group. Compliance Administrator | Data Security Investigation Admin | Full administrative access | Fix: Replace the Admins-only wording in controls[2].note, the rendered row and both prose occurrences with: "The usage dashboard requires the Data Security Investigation Admin role, which is also included in the Compliance Administrator and Organization Management role groups." Cite https://learn.microsoft.com/purview/data-security-investigations-permissions alongside the billing page. | Source: https://learn.microsoft.com/purview/data-security-investigations-permissions
 -->

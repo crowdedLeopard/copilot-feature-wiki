@@ -109,16 +109,18 @@ changes:
     note: "Removed two unsupported statements about what happens on arrival: the summary no longer says no admin action is required, and Why it matters no longer says nothing changes if nobody acts."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 85 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-30"
+  status: "verified-with-gaps"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
+  claims: 85
   confirmed: 84
-  unconfirmed: 0
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "1e4a39445b5dc5e2bba3c108add98d7e"
@@ -219,4 +221,10 @@ The tools are there for people who already have Data Security Investigations per
 risk: Low. The usage dashboard requires the Data Security Investigations Admin role, and the estimator calculates potential costs from fields the user completes.
 cost: Low. The billing page publishes no separate charge for the estimator or dashboard; the cost they report is Data Security Investigations' own pay-as-you-go storage meter and compute units, billed to a linked Azure subscription.
 impact: Low. Only Data Security Investigations users notice: analysts with investigation permissions see the estimator, and Data Security Investigations Admins see the dashboard.
+-->
+
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Data exposure; Governance guidance: Before rollout / behaviour: The dashboard itself lists investigation names alongside spend. | Found: Searched: "Pay-as-you-go usage dashboard" "investigation names". Read /purview/data-security-investigations-billing and search excerpts. InvestigationName is explicitly an export field; the dashboard description only states per-investigation usage. | Fix: Replace 'The dashboard and its export list investigation names alongside spend' with 'The dashboard export lists investigation names alongside spend'. In Before rollout, replace 'since all three see the usage dashboard and its investigation names' with 'since all three can access the usage dashboard and its export'.
 -->

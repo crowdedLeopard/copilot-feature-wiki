@@ -2,8 +2,8 @@
   "slug": "microsoft-purview-data-security-investigations-introduction-of-both-in-product-cost-estima",
   "roadmapId": 518225,
   "title": "Microsoft Purview Data Security Investigations: cost estimator and pay-as-you-go usage dashboard",
-  "status": "verified",
-  "date": "2026-11-30",
+  "status": "verified-with-gaps",
+  "date": "2026-12-20",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 84,
+    "claims": 85,
     "confirmed": 84,
-    "unconfirmed": 0,
+    "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
-    "major": 0,
+    "major": 1,
     "minor": 0
   },
-  "summary": "The briefing passes: Microsoft documentation supports the cost tools, dashboard permissions, billing prerequisites and governance controls. Roadmap dates and availability match the record, and independent searches found no documented automation for the estimator or dashboard.",
+  "summary": "The briefing passes: the release facts, controls and billing guidance are supported. One descriptive statement should be narrowed: Microsoft explicitly documents investigation names in the dashboard export, but the text checked does not establish that names also appear on the dashboard itself.",
   "claims": [
     {
       "n": 1,
+      "where": "What's changing: opening definition",
+      "type": "behaviour",
+      "claim": "Data Security Investigations supports searching, AI analysis and action on content involved in data security incidents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations",
+      "quote": "Quickly and efficiently search, discover, and identify impacted data. Use deep content AI analysis to discover exact data risks hidden in data. Take action to reduce the impact of data security incidents and quickly mitigate ongoing risks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The change introduces an in-product cost estimator for storage and compute unit costs.",
+      "claim": "The roadmap change introduces an in-product estimator for storage and compute unit costs.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Introducing a Data Security Investigations (DSI) lightweight cost estimator designed to help analysts model and forecast both storage and compute unit costs based on specific use cases",
@@ -36,21 +47,21 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 3,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap introduces a report with granular breakdowns of billed storage and compute unit usage.",
+      "claim": "The roadmap change introduces a report with granular breakdowns of billed storage and compute unit usage.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "In addition to the estimator, a new report provides granular breakdowns of billed storage and compute unit usage",
+      "quote": "a new report provides granular breakdowns of billed storage and compute unit usage",
       "severity": null,
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap item is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -58,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The general availability target is February CY2026.",
+      "claim": "The roadmap target date is February CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"February CY2026\"",
@@ -69,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "The preview date is November CY2025.",
+      "claim": "The roadmap preview date is November CY2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"November CY2025\"",
@@ -80,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -91,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -102,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: releasePhase; Scope; Open questions",
       "type": "record",
-      "claim": "The record lists both General Availability and Preview.",
+      "claim": "The roadmap release phases include General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -113,46 +124,35 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: products; title",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Purview.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Purview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 10,
-      "where": "front matter: roadmapModified",
+      "where": "front matter: releasePhase; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-02-03T00:15:51.",
+      "claim": "The roadmap release phases also include Preview.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-02-03T00:15:51\"",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: defaultState",
+      "where": "front matter: defaultState; Why it matters",
       "type": "default",
-      "claim": "The estimator and usage dashboard are user-opt-in capabilities that permitted users choose to use.",
+      "claim": "The cost tools are capabilities that permitted users choose to use, represented as user-opt-in.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "On the Estimate storage and AI usage costs card, select Estimate costs. Select Usage dashboard in the left-navigation. Searched: Data Security Investigations cost estimator enable disable; billing and permissions pages document use, not a separate admin switch.",
+      "quote": "On the Estimate storage and AI usage costs card, select Estimate costs. Select Calculate. Select Usage dashboard in the left-navigation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "where": "front matter: licensing.model; Cost and licensing",
       "type": "licensing",
-      "claim": "Data Security Investigations uses consumption-based pay-as-you-go billing.",
+      "claim": "Data Security Investigations has a consumption-based billing model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "The storage meter for Data Security Investigations uses the pay-as-you-go billing model. Data Security Investigations uses the pay-as-you-go billing model for AI capacity.",
+      "quote": "Billing in Data Security Investigations is based solely on the combination of the amount of stored data and the associated computing capacity needed for AI analysis.",
       "severity": null,
       "fix": null
     },
@@ -160,10 +160,10 @@
       "n": 13,
       "where": "front matter: licensing.notes; Why it matters; Cost and licensing",
       "type": "licensing",
-      "claim": "Data Security Investigations does not require a dedicated enterprise plan or licence.",
+      "claim": "Data Security Investigations billing is not based on a dedicated enterprise plan or licence.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations",
-      "quote": "However, you don't need a dedicated enterprise plan or license to use Data Security Investigations.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "It isn't based on a dedicated enterprise plan or license.",
       "severity": null,
       "fix": null
     },
@@ -171,43 +171,43 @@
       "n": 14,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft publishes no separate charge for the estimator or usage dashboard.",
+      "claim": "Microsoft publishes no separate charge for the estimator.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Data Security Investigations estimator usage dashboard pricing separate charge license. Opened DSI billing and overview; read billing-models search excerpt. Published charges cover stored data and AI compute, not estimator or dashboard use.",
+      "quote": "Searched: \"Data Security Investigations\" \"estimator\" \"dashboard\" pricing charge. Read /purview/data-security-investigations-billing and /purview/data-security-investigations; they describe storage and AI meters, not an estimator charge.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Membership is configured in Microsoft Purview portal > Settings > Roles and groups > Role groups > Data Security Investigations Admins > Edit > Choose users.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate charge for the usage dashboard.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "Select Settings ... select Roles and groups, then select Role groups in the left navigation. Select the Data Security Investigations Admins role group, then select Edit. Select Choose users",
+      "source": null,
+      "quote": "Searched: \"Data Security Investigations\" \"estimator\" \"dashboard\" pricing charge. Read /purview/data-security-investigations-billing and /purview/data-security-investigations; neither names a separate dashboard charge.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to the role group.",
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Purview membership path is Settings > Roles and groups > Role groups > Data Security Investigations Admins > Edit > Choose users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. The Identity parameter specifies the role group to add a member to. ... User ID or user principal name (UPN)",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
+      "quote": "Select Settings in the upper-right corner of the page, select Roles and groups, then select Role groups in the left navigation. Select the Data Security Investigations Admins role group, then select Edit. Select Choose users",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "summary; controls[1].note; Risk assessment; Scope; Governance controls; rationale: risk and impact",
-      "type": "role",
-      "claim": "Only holders of the Data Security Investigations Admin role can access the Pay-as-you-go usage dashboard.",
+      "where": "controls[0].api; Governance controls table and notes",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds membership to the identified role group.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Only users assigned the Data Security Investigations Admin role can access the Pay-as-you-go usage dashboard.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. The Identity parameter specifies the role group to add a member to. User ID or user principal name (UPN)",
       "severity": null,
       "fix": null
     },
@@ -235,7 +235,7 @@
     },
     {
       "n": 20,
-      "where": "controls[0].note; Governance controls",
+      "where": "controls[0].note; Governance controls notes",
       "type": "behaviour",
       "claim": "Role group permission changes can take up to 30 minutes to apply.",
       "status": "supported",
@@ -248,7 +248,7 @@
       "n": 21,
       "where": "controls[1].ui; What's changing; Governance controls table",
       "type": "admin-path",
-      "claim": "The dashboard is reached in Microsoft Purview portal > Data Security Investigations > Usage dashboard.",
+      "claim": "The dashboard is reached in the Microsoft Purview portal through Data Security Investigations > Usage dashboard.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
       "quote": "Go to Data Security Investigations in the Microsoft Purview portal ... Select Usage dashboard in the left-navigation.",
@@ -257,394 +257,31 @@
     },
     {
       "n": 22,
-      "where": "controls[1].api; Governance controls; Open questions",
+      "where": "controls[1].api; Governance controls table and notes; Open questions",
       "type": "absence",
-      "claim": "Microsoft Learn documents no PowerShell or Microsoft Graph operation for the usage dashboard at November 2026.",
+      "claim": "A PowerShell or Microsoft Graph operation for the Data Security Investigations usage dashboard is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Data Security Investigations cost estimator usage dashboard PowerShell Microsoft Graph API; site:learn.microsoft.com/powershell/module/exchangepowershell DSI usage; site:learn.microsoft.com/graph DSI dashboard estimate. Opened billing and read search results; no matching operation.",
+      "quote": "Searched: \"Data Security Investigations\" \"usage dashboard\" \"PowerShell\" \"Graph\" API. Read DSI billing and permissions, Graph security API search excerpts and its beta overview; found no DSI usage-dashboard operation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "controls[2].ui; What's changing; Governance controls table",
-      "type": "admin-path",
-      "claim": "The estimator path is Microsoft Purview portal > Data Security Investigations > Estimate storage and AI usage costs > Estimate costs > Calculate.",
+      "where": "controls[1].note; summary; Risk assessment; Scope; Governance controls; rationale",
+      "type": "role",
+      "claim": "Only users assigned the Data Security Investigations Admin role can access the Pay-as-you-go usage dashboard.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Go to Data Security Investigations ... On the Estimate storage and AI usage costs card, select Estimate costs. Complete the required and optional fields ... Select Calculate.",
+      "quote": "Only users assigned the Data Security Investigations Admin role can access the Pay-as-you-go usage dashboard.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "controls[2].api; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no PowerShell or Microsoft Graph operation for the estimator at November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Data Security Investigations cost estimator usage dashboard PowerShell Microsoft Graph API; site:learn.microsoft.com/powershell/module/exchangepowershell DSI usage; site:learn.microsoft.com/graph DSI dashboard estimate. Opened billing and read search results; no matching operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[3].ui; Governance guidance; Governance controls table",
-      "type": "admin-path",
-      "claim": "The resource group budget path is Azure portal > Cost Management + Billing > Subscriptions > subscription > Resource groups > resource group > Budgets > Add.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets",
-      "quote": "navigate to Cost Management + Billing > Subscriptions > select a subscription > Resource groups > select a resource group > Budgets > and then Add a budget.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[3].api; Governance controls table",
-      "type": "command",
-      "claim": "PUT https://management.azure.com/{scope}/providers/Microsoft.Consumption/budgets/{budgetName}?api-version=2026-06-01 creates or updates the budget.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/rest/api/consumption/budgets/create-or-update",
-      "quote": "The operation to create or update a budget. PUT https://management.azure.com/{scope}/providers/Microsoft.Consumption/budgets/{budgetName}?api-version=2026-06-01",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[3].note; Governance controls table",
-      "type": "command",
-      "claim": "The budget request body sets notification thresholds through properties.notifications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/rest/api/consumption/budgets/create-or-update",
-      "quote": "| properties.notifications | ... Dictionary of notifications associated with the budget. ... \"notifications\": { \"Actual_GreaterThan_80_Percent\": { ... \"threshold\": 80, \"thresholdType\": \"Actual\" } }",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[4].ui and api; Why it matters; Cost and licensing; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "There is no documented UI or API control to pause Data Security Investigations billing in the Usage center.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Data Security Investigations pause billing Usage center PowerShell API. Opened purview-billing-usage (DSI Pausable: No) and DSI billing (Stop billing deletes investigations); read search results. No pause operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "front matter: licensing.notes; Why it matters; Cost and licensing",
-      "type": "cost",
-      "claim": "Storage is charged per GB per month for stored data associated with all investigations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "You pay for storage on a gigabyte (GB) per month basis for stored data associated with all investigations in your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Why it matters",
-      "type": "cost",
-      "claim": "Storage charges start when data items are added to an investigation scope.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Data storage charges start when you add items to the scope of an investigation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Why it matters; Scope; rationale: cost",
-      "type": "cost",
-      "claim": "Data Security Investigations pay-as-you-go billing is linked to an Azure subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Storage meter billing requires a link to an Azure subscription for pay-as-you-go billing. The Azure subscription you configure for Data Security Investigations manages all pay-as-you-go capabilities across Microsoft Purview solutions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Storage charges are prorated to the number of days stored.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "The charges are prorated to the number of days the data was stored in the billing cycle.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Deleting an investigation stops its associated storage charge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "When you delete an investigation, you stop paying for the associated data storage amount.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "AI analysis capacity is measured in Data Security Investigations Compute Units.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Data Security Investigations Compute Units (compute unit) measure the computational capacity needed to run the AI analysis within Data Security Investigations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Why it matters; Cost and licensing",
-      "type": "cost",
-      "claim": "Compute units are paid for as used.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "You pay only for the compute units you use.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Failed compute unit operations are not billed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "You aren't billed for failed compute unit operations but are billed for partial completions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Partial compute unit operation completions are billed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "You aren't billed for failed compute unit operations but are billed for partial completions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Compute units consumed before cancellation of a job remain billable.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "If you cancel an in-progress job (such as Add to scope, Categorization, or Examination), you still pay for any compute units consumed before the cancellation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "The billing page links to Microsoft Purview pricing for storage rates.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "For more data storage rates and pricing, see Data Security Investigations storage meter pricing. https://azure.microsoft.com/pricing/details/purview/",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[2].note; What's changing; Scope",
-      "type": "behaviour",
-      "claim": "The cost estimator can be used before billing is configured.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Before configuring billing, use the estimate costs tool to calculate an estimate of potential monthly data storage and AI costs for investigations in Data Security Investigations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The estimator can estimate an individual investigation to obtain an average investigation cost.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Use the tool to estimate individual investigation costs to create an average investigation cost",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The estimator can estimate costs for all anticipated investigations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "or use the tool to estimate the costs of all anticipated investigations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[2].note; What's changing; Risk assessment",
-      "type": "behaviour",
-      "claim": "Estimates use current storage and AI usage billing meters for a 30-day period.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "This estimate is based on current storage and AI usage billing meters for a 30-day period.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment; rationale: risk",
-      "type": "behaviour",
-      "claim": "The estimator calculates potential costs from fields completed by the user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Complete the required and optional fields for a single investigation to calculate an estimated average cost or for the total number of investigations in your organization. Select Calculate. Review the estimated costs",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Scope; Why it matters; rationale: impact",
-      "type": "role",
-      "claim": "The estimator procedure requires a user account assigned Data Security Investigations permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Go to Data Security Investigations in the Microsoft Purview portal and sign in with the credentials for a user account assigned Data Security Investigations permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "title; summary; controls[1].governs; What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "The Pay-as-you-go usage dashboard shows storage usage per investigation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "The data storage usage for each investigation and the total for each process.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "summary; controls[1].governs; What's changing; Why it matters; Governance guidance",
-      "type": "behaviour",
-      "claim": "The Pay-as-you-go usage dashboard shows compute unit usage per investigation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "The compute unit usage for each investigation and the total for each process.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "The dashboard shows storage totals for each process.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "The data storage usage for each investigation and the total for each process.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "The dashboard shows compute unit totals for each process.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "The compute unit usage for each investigation and the total for each process.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The dashboard's process breakdown includes Add to scope, Categorization, Examination and Interactive AI.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Each investigation has the total data storage for each of the following processes: Add to scope ... Categorization ... Examination ... Interactive AI",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The dashboard shows compute units per day over 7, 14 or 30 days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "The compute units per day, for the last 7, 14, or 30 day timescale.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "What's changing; Risk assessment; Governance guidance; Governance controls",
-      "type": "behaviour",
-      "claim": "The dashboard has an Export operation for data storage and compute information for all investigations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "To export the data storage and compute information for all investigations, select Export.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "What's changing; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "The export includes investigation names.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "InvestigationName: The friendly name of the investigation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The export includes the job type.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "JobType: The type of process associated with the data storage or compute usage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "What's changing; Governance guidance",
-      "type": "behaviour",
-      "claim": "The export includes ConsumedUnits for the compute units used by a process.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "ConsumedUnits: The amount of compute units used for the process.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[1].note; What's changing",
-      "type": "behaviour",
-      "claim": "The export identifies individual jobs rather than only investigation-level totals.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "JobID: The ID for the process. ConsumedUnits: The amount of compute units used for the process.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
       "where": "controls[1].note; What's changing; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "Latest billing data can take up to 48 hours to appear in the dashboard.",
+      "claim": "Dashboard billing data can take up to 48 hours to appear.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
       "quote": "It might take up to 48 hours for the latest billing data to show up on the Pay-as-you-go usage dashboard for your organization.",
@@ -652,10 +289,164 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Risk assessment; Governance controls",
+      "n": 25,
+      "where": "controls[1].note; What's changing",
+      "type": "behaviour",
+      "claim": "The dashboard export provides process/job-level information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "JobType: The type of process associated with the data storage or compute usage. JobID: The ID for the process. ConsumedUnits: The amount of compute units used for the process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].ui; What's changing; Governance controls table",
+      "type": "admin-path",
+      "claim": "The estimator path is Microsoft Purview portal > Data Security Investigations > Estimate storage and AI usage costs > Estimate costs > Calculate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Go to Data Security Investigations in the Microsoft Purview portal ... On the Estimate storage and AI usage costs card, select Estimate costs. ... Select Calculate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].api; Governance controls table and notes",
+      "type": "absence",
+      "claim": "A PowerShell or Microsoft Graph operation for the Data Security Investigations cost estimator is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Data Security Investigations\" \"cost estimator\" API PowerShell Graph; \"data-security-investigations\" \"estimator\" \"api\" \"powershell/module/exchangepowershell\". Read DSI billing and Graph beta overview; results describe eDiscovery statistics, not this estimator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].note; What's changing; Risk assessment",
+      "type": "cost",
+      "claim": "The estimator uses current storage and AI usage billing meters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "This estimate is based on current storage and AI usage billing meters for a 30-day period.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].note; What's changing",
+      "type": "cost",
+      "claim": "The estimator models a 30-day period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "This estimate is based on current storage and AI usage billing meters for a 30-day period.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].note; What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The estimator can be used before billing is configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Before configuring billing, use the estimate costs tool to calculate an estimate of potential monthly data storage and AI costs for investigations in Data Security Investigations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[3].ui; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Azure resource-group budget path is Cost Management + Billing > Subscriptions > subscription > Resource groups > resource group > Budgets > Add.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets",
+      "quote": "navigate to Cost Management + Billing > Subscriptions > select a subscription > Resource groups > select a resource group > Budgets > and then Add a budget.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "PUT https://management.azure.com/{scope}/providers/Microsoft.Consumption/budgets/{budgetName}?api-version=2026-06-01 creates or updates a budget.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/consumption/budgets/create-or-update",
+      "quote": "The operation to create or update a budget. PUT https://management.azure.com/{scope}/providers/Microsoft.Consumption/budgets/{budgetName}?api-version=2026-06-01",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[3].note; Cost and licensing; Governance controls notes",
+      "type": "behaviour",
+      "claim": "Azure budgets trigger notifications without themselves stopping consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets",
+      "quote": "Notifications are triggered when the budget thresholds are exceeded. Resources aren't affected, and your consumption isn't stopped.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[3].note",
+      "type": "command",
+      "claim": "Budget alert thresholds are configured through properties.notifications in the request body.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/consumption/budgets/create-or-update",
+      "quote": "properties.notifications ... Dictionary of notifications associated with the budget. ... \"notifications\": { \"Actual_GreaterThan_80_Percent\": { ... \"threshold\": 80, \"thresholdType\": \"Actual\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[4].ui and controls[4].api; Governance controls table; Open questions",
+      "type": "absence",
+      "claim": "A control for pausing Data Security Investigations pay-as-you-go billing in the Usage center is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Data Security Investigations\" pause billing Usage center. Read /purview/purview-billing-usage and /purview/data-security-investigations-billing; DSI is marked not pausable and the billing page describes deleting investigations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[4].note; Why it matters; Cost and licensing; Governance controls",
+      "type": "behaviour",
+      "claim": "The Usage center explicitly lists Data Security Investigations as not pausable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-usage",
+      "quote": "| Feature name | Pausable | Detailed report available | ... | Data Security Investigations | No | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The Microsoft Purview Usage center feature is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-usage",
+      "quote": "The Microsoft Purview Usage center feature is in preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; Open questions",
+      "type": "behaviour",
+      "claim": "The Usage center does not offer a detailed Data Security Investigations report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-usage",
+      "quote": "| Feature name | Pausable | Detailed report available | ... | Data Security Investigations | No | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity; Governance controls notes",
       "type": "role",
-      "claim": "The Data Security Investigation Contributor role does not include dashboard access.",
+      "claim": "The Data Security Investigation Contributor role does not provide dashboard access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
       "quote": "This role doesn't include access to data storage, AI job execution, or the Pay-as-you-go usage dashboard.",
@@ -663,8 +454,8 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Governance controls",
+      "n": 40,
+      "where": "Governance controls notes",
       "type": "role",
       "claim": "The Data Security Management role group carries the Data Security Investigation Contributor role.",
       "status": "supported",
@@ -674,8 +465,8 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Governance controls",
+      "n": 41,
+      "where": "Governance controls notes",
       "type": "role",
       "claim": "The Insider Risk Management role group carries the Data Security Investigation Contributor role.",
       "status": "supported",
@@ -685,30 +476,118 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 42,
+      "where": "front matter: licensing.notes; Why it matters; Cost and licensing",
+      "type": "cost",
+      "claim": "Data Security Investigations storage is billed pay-as-you-go per GB per month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "The storage meter for Data Security Investigations uses the pay-as-you-go billing model. You pay for storage on a gigabyte (GB) per month basis",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Meters",
+      "type": "cost",
+      "claim": "Storage billing includes stored data associated with all investigations in the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "for stored data associated with all investigations in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
       "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "The Purview Usage center is in preview.",
+      "type": "cost",
+      "claim": "Storage charges start when data is added to an investigation scope.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-billing-usage",
-      "quote": "The Microsoft Purview Usage center feature is in preview.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Data storage charges start when you add items to the scope of an investigation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Why it matters; Open questions",
-      "type": "behaviour",
-      "claim": "The Usage center lists no detailed report for Data Security Investigations.",
+      "n": 45,
+      "where": "Cost and licensing: Meters",
+      "type": "cost",
+      "claim": "Storage charges are prorated to the days the data was stored.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-billing-usage",
-      "quote": "| Feature name | Pausable | Detailed report available | ... | Data Security Investigations | No | No |",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "The charges are prorated to the number of days the data was stored in the billing cycle.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Cost and licensing; controls[3].governs; Governance guidance",
+      "n": 46,
+      "where": "Cost and licensing: Meters",
+      "type": "cost",
+      "claim": "Deleting an investigation stops paying for its associated data storage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "When you delete an investigation, you stop paying for the associated data storage amount.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.notes; Why it matters; Cost and licensing",
+      "type": "cost",
+      "claim": "AI analysis uses Data Security Investigations Compute Units billed as used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Data Security Investigations Compute Units (compute unit) measure the computational capacity needed to run the AI analysis within Data Security Investigations. ... You pay only for the compute units you use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Meters",
+      "type": "cost",
+      "claim": "Failed compute unit operations are not billed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "You aren't billed for failed compute unit operations but are billed for partial completions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: Meters",
+      "type": "cost",
+      "claim": "Partial compute unit operation completions are billed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "You aren't billed for failed compute unit operations but are billed for partial completions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: Meters",
+      "type": "cost",
+      "claim": "Cancelling a job does not remove charges for compute units already consumed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "If you cancel an in-progress job (such as Add to scope, Categorization, or Examination), you still pay for any compute units consumed before the cancellation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing: Meters",
+      "type": "behaviour",
+      "claim": "The billing page links to the Microsoft Purview pricing page for storage rates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "For more data storage rates and pricing, see Data Security Investigations storage meter pricing (https://azure.microsoft.com/pricing/details/purview/).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[3].governs; Cost and licensing: Spend controls; Governance guidance",
       "type": "applicability",
       "claim": "Microsoft recommends Azure budgets for the Data Security Investigations resource group.",
       "status": "supported",
@@ -718,8 +597,8 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Cost and licensing",
+      "n": 53,
+      "where": "Cost and licensing: Spend controls",
       "type": "cost",
       "claim": "Microsoft gives 50%, 75% and 90% as example alert thresholds.",
       "status": "supported",
@@ -729,21 +608,274 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[3].note; Cost and licensing; Governance controls",
-      "type": "cost",
-      "claim": "Azure budgets notify but do not themselves stop resources, consumption or Data Security Investigations billing.",
+      "n": 54,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Proactive AI insights from DSPM are documented as preview.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets",
-      "quote": "Notifications are triggered when the budget thresholds are exceeded. Resources aren't affected, and your consumption isn't stopped.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations",
+      "quote": "When you enable proactive AI insights from Data Security Posture Management (preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Proactive AI insights from DSPM automatically create an investigation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations",
+      "quote": "enable proactive AI insights that automatically create and refresh an investigation for your tenant every 24 hours.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "The proactive DSPM investigation refreshes every 24 hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations",
+      "quote": "the auto-created investigation refreshes every 24 hours.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "cost",
+      "claim": "Proactive AI insights incur ongoing storage charges while enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Investigations auto-created by proactive AI insights from DSPM consume storage continuously while the toggle is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "cost",
+      "claim": "Proactive AI insights incur ongoing compute unit charges while enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations",
+      "quote": "If you enable proactive AI insights from DSPM, storage and AI capacity costs are incurred continuously while the toggle remains enabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Scope: Prerequisites for billing",
+      "type": "cost",
+      "claim": "Billing configuration requires an Azure subscription in the same tenant as Microsoft Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "To configure the storage meter and capacity for Data Security Investigations, you must have: An Azure subscription in the same tenant as Microsoft Purview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope: Prerequisites for billing",
+      "type": "cost",
+      "claim": "Billing configuration requires a resource group in that Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "An Azure resource group in that subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Scope: Prerequisites for billing",
+      "type": "role",
+      "claim": "Billing configuration requires the Global Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "To configure the storage meter and capacity for Data Security Investigations, you must have: ... The Global Administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Scope: Prerequisites for billing",
+      "type": "role",
+      "claim": "Billing configuration also requires the resource group Owner or Contributor role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "The resource group Owner or Contributor role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Scope: Prerequisites for billing",
+      "type": "role",
+      "claim": "Configuring AI capacity requires membership in Data Security Investigations Admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "To configure the AI capacity for Data Security Investigations, you must be a member of the Data Security Investigations Admins role group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Scope: Who sees it; Why it matters; rationale: impact",
+      "type": "role",
+      "claim": "The estimator procedure uses an account assigned Data Security Investigations permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Go to Data Security Investigations in the Microsoft Purview portal and sign in with the credentials for a user account assigned Data Security Investigations permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "summary; controls[1].governs; What's changing",
+      "type": "behaviour",
+      "claim": "The dashboard shows storage usage per investigation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "The data storage usage for each investigation and the total for each process.",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
-      "where": "controls[4].note; Cost and licensing; Governance controls",
+      "where": "What's changing: usage report",
       "type": "behaviour",
-      "claim": "The documented stop-billing procedure deletes all investigations.",
+      "claim": "The dashboard shows storage totals per process.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "The data storage usage for each investigation and the total for each process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "summary; controls[1].governs; What's changing",
+      "type": "behaviour",
+      "claim": "The dashboard shows compute unit usage per investigation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "The compute unit usage for each investigation and the total for each process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "What's changing: usage report",
+      "type": "behaviour",
+      "claim": "The dashboard shows compute unit totals per process.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "The total amount of compute units used by Data Security Investigations processes. ... The compute unit usage for each investigation and the total for each process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "What's changing: usage report",
+      "type": "behaviour",
+      "claim": "Daily compute unit usage can be viewed over 7, 14 or 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "The compute units per day, for the last 7, 14, or 30 day timescale.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "What's changing: usage report",
+      "type": "behaviour",
+      "claim": "The reported processes include Add to scope, Categorization, Examination and Interactive AI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Each investigation has the total data storage for each of the following processes: Add to scope ... Categorization ... Examination ... Interactive AI",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "The export includes investigation names alongside usage data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Storage: The total data storage for each process in the investigation. InvestigationName: The friendly name of the investigation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "What's changing: usage report",
+      "type": "behaviour",
+      "claim": "The export includes job type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "JobType: The type of process associated with the data storage or compute usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The export includes consumed compute units in ConsumedUnits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "ConsumedUnits: The amount of compute units used for the process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "What's changing; Governance controls notes; Governance guidance",
+      "type": "admin-path",
+      "claim": "Selecting Export on the Pay-as-you-go usage dashboard exports storage and compute information for all investigations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "To export the data storage and compute information for all investigations, select Export.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "What's changing: estimator",
+      "type": "behaviour",
+      "claim": "The estimator can model an individual investigation to establish an average investigation cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Use the tool to estimate individual investigation costs to create an average investigation cost",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "What's changing: estimator",
+      "type": "behaviour",
+      "claim": "The estimator can model all investigations the organisation anticipates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "or use the tool to estimate the costs of all anticipated investigations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Microsoft says determining exact compute unit usage and billing estimates is challenging.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Each investigation might have a different combination of these cost influencers, so determining the exact compute unit billing estimation is challenging.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "controls[4].note; Cost and licensing; Governance controls notes",
+      "type": "cost",
+      "claim": "The documented stop-billing procedure deletes all Data Security Investigations investigations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
       "quote": "To stop billing for Data Security Investigations, disable both storage meter and AI capacity support. This action deletes all investigations in Data Security Investigations",
@@ -751,19 +883,19 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Stopping billing also entails deletion of the compute unit resource group.",
+      "n": 79,
+      "where": "Governance controls notes",
+      "type": "cost",
+      "claim": "Stopping billing also deletes compute units for the resource group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "This action ... deletes compute units for your resource group. Deleting investigations and your compute unit resource group is irreversible.",
+      "quote": "This action deletes all investigations in Data Security Investigations and deletes compute units for your resource group.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Governance controls",
+      "n": 80,
+      "where": "Governance controls notes",
       "type": "behaviour",
       "claim": "Deleting investigations and the compute unit resource group is irreversible.",
       "status": "supported",
@@ -773,228 +905,107 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Proactive AI insights from DSPM are described as preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations",
-      "quote": "When you enable proactive AI insights from Data Security Posture Management (preview)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Enabling proactive AI insights from DSPM automatically creates an investigation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations",
-      "quote": "enable proactive AI insights that automatically create and refresh an investigation for your tenant every 24 hours.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "The proactive AI investigation refreshes every 24 hours.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations",
-      "quote": "the auto-created investigation refreshes every 24 hours.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Proactive AI insights incur ongoing storage charges while enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations",
-      "quote": "storage and AI capacity costs are incurred continuously while the toggle remains enabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Proactive AI insights incur ongoing AI compute charges while enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations",
-      "quote": "storage and AI capacity costs are incurred continuously while the toggle remains enabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "DSPM stands for Data Security Posture Management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations",
-      "quote": "Microsoft Purview Data Security Posture Management (DSPM)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "Scope",
-      "type": "licensing",
-      "claim": "Configuring billing requires an Azure subscription in the same tenant as Microsoft Purview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "To configure the storage meter and capacity for Data Security Investigations, you must have: An Azure subscription in the same tenant as Microsoft Purview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "Configuring billing requires an Azure resource group in that subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "An Azure resource group in that subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "Scope",
-      "type": "role",
-      "claim": "The billing prerequisites include the Global Administrator role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "To configure the storage meter and capacity for Data Security Investigations, you must have: ... The Global Administrator role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "Scope",
-      "type": "role",
-      "claim": "The billing prerequisites include the resource group Owner or Contributor role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "The resource group Owner or Contributor role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Configuring AI capacity additionally requires Data Security Investigations Admins role group membership.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "To configure the AI capacity for Data Security Investigations, you must be a member of the Data Security Investigations Admins role group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Data Security Investigations helps analysts search for content involved in data security incidents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations",
-      "quote": "Analysts in your organization can use Data Security Investigations features to: Quickly and efficiently search, discover, and identify impacted data.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 81,
-      "where": "What's changing",
+      "where": "What's changing: usage report",
       "type": "behaviour",
-      "claim": "Data Security Investigations uses AI to analyse incident-related content.",
+      "claim": "Learn describes the dashboard using the roadmap's cost-saving and resource-allocation wording.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations",
-      "quote": "Data Security Investigations uses generative AI to conduct deep content analysis and uncover key security and sensitive data risks for data included in investigations.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Use the usage dashboard to track storage and compute unit spending within Data Security Investigations in real time. This granular visibility helps identify cost-saving opportunities and optimize resource allocation across investigations.",
       "severity": null,
       "fix": null
     },
     {
       "n": 82,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Data Security Investigations enables actions to mitigate data security incidents.",
+      "where": "Governance controls notes",
+      "type": "command",
+      "claim": "Add-RoleGroupMember is an Exchange PowerShell cmdlet whose Identity and Member parameters apply in Security & Compliance PowerShell.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations",
-      "quote": "Take action to reduce the impact of data security incidents and quickly mitigate ongoing risks.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Module: Exchange PowerShell. -Identity ... Applicable: ... Security & Compliance ... -Member ... Applicable: ... Security & Compliance",
       "severity": null,
       "fix": null
     },
     {
       "n": 83,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft's billing guidance uses the roadmap's cost-saving and resource-allocation wording for the usage dashboard.",
+      "where": "Why it matters; rationale: cost",
+      "type": "cost",
+      "claim": "Data Security Investigations pay-as-you-go billing is linked to an Azure subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Monitor usage with the usage dashboard ... This granular visibility helps identify cost-saving opportunities and optimize resource allocation across investigations.",
+      "quote": "Storage meter billing requires a link to an Azure subscription for pay-as-you-go billing. ... The Azure subscription you configure for Data Security Investigations manages all pay-as-you-go capabilities across Microsoft Purview solutions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 84,
-      "where": "Risk assessment",
+      "where": "rationale: risk; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Microsoft warns that exact investigation compute unit usage is challenging to estimate.",
+      "claim": "The estimator calculates potential costs from fields the user completes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Each investigation might have a different combination of these cost influencers, so determining the exact compute unit billing estimation is challenging.",
+      "quote": "Complete the required and optional fields for a single investigation to calculate an estimated average cost or for the total number of investigations in your organization. Select Calculate.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The dashboard itself lists investigation names alongside spend.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Pay-as-you-go usage dashboard\" \"investigation names\". Read /purview/data-security-investigations-billing and search excerpts. InvestigationName is explicitly an export field; the dashboard description only states per-investigation usage.",
+      "severity": "major",
+      "fix": "Replace 'The dashboard and its export list investigation names alongside spend' with 'The dashboard export lists investigation names alongside spend'. In Before rollout, replace 'since all three see the usage dashboard and its investigation names' with 'since all three can access the usage dashboard and its export'."
     }
   ],
   "precheck": {
-    "at": "2026-11-30T10:32:05.237Z",
+    "at": "2026-12-20T04:53:29.866Z",
     "summary": {
       "links": 9,
-      "unreachable": 7,
+      "unreachable": 0,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 4,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/data-security-investigations",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/purview-billing-usage",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/rest/api/consumption/budgets/create-or-update",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=518225",
@@ -1013,7 +1024,7 @@
         "side": "ui",
         "governs": "Who can open the Pay-as-you-go usage dashboard (Data Security Investigations Admins role group membership)",
         "docs": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Roles and groups",
@@ -1022,64 +1033,49 @@
           "Edit",
           "Choose users"
         ],
-        "missing": [
-          "Settings",
-          "Roles and groups",
-          "Role groups",
-          "Data Security Investigations Admins",
-          "Edit",
-          "Choose users"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Who can open the Pay-as-you-go usage dashboard (Data Security Investigations Admins role group membership)",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "reachable": false,
+        "reachable": true,
         "token": "Add-RoleGroupMember",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Storage and compute unit spend per investigation",
         "docs": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Data Security Investigations",
           "Usage dashboard"
         ],
-        "missing": [
-          "Data Security Investigations",
-          "Usage dashboard"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Estimate of monthly storage and AI costs before an investigation",
         "docs": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Data Security Investigations",
           "Estimate storage and AI usage costs",
           "Estimate costs",
           "Calculate"
         ],
-        "missing": [
-          "Data Security Investigations",
-          "Estimate storage and AI usage costs",
-          "Estimate costs",
-          "Calculate"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Spending alerts on the resource group that Data Security Investigations bills to",
         "docs": "https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Cost Management + Billing",
           "Subscriptions",
@@ -1088,23 +1084,16 @@
           "Budgets",
           "Add"
         ],
-        "missing": [
-          "Cost Management + Billing",
-          "Subscriptions",
-          "Resource groups",
-          "resource group",
-          "Budgets",
-          "Add"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Spending alerts on the resource group that Data Security Investigations bills to",
         "docs": "https://learn.microsoft.com/rest/api/consumption/budgets/create-or-update",
-        "reachable": false,
+        "reachable": true,
         "token": "management.azure.com/{scope}/providers/Microsoft.Consumption/budgets/{budgetName}",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1120,6 +1109,12 @@
       "date": "2026-11-30",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-30",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

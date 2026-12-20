@@ -111,18 +111,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 101 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-11-30"
+  status: "held"
+  date: "2026-12-20"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 91
+  claims: 101
+  confirmed: 100
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "e1035dff81141f5e0b2fd05e36c485d2"
 ---
 
@@ -217,4 +219,10 @@ Learn says there is no admin policy for **Record and transcribe automatically** 
 risk: Low. The change narrows the automatic choices organisers see to those their meeting policies allow; the only new choice, Record only, appears only where recording is permitted by policy.
 cost: Low. The only cost the sources show is admin and communication time; Microsoft has not published a licence requirement or meter for this change at the time of writing (November 2026).
 impact: Medium. Meeting organisers see a changed Record and transcribe automatically menu, and the setting disappears where both policies block it. It arrives without admin action.
+-->
+
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: final paragraph / absence: Microsoft Learn does not yet describe the new behaviour. | Found: Meeting organizers see only the automatic recording and transcription options allowed by their organization's meeting policies. A new Record only option lets organizers automatically start recording without starting transcription. | Fix: Replace 'Microsoft Learn does not yet describe the new behaviour' with 'Microsoft Learn now describes the policy-aligned choices and Record only in the Teams admin release notes dated 16 December 2026.' Cite and add https://learn.microsoft.com/officeupdates/teams-admin#december-16-2026 to sources. Retain the narrower observation about the auto recording page. | Source: https://learn.microsoft.com/officeupdates/teams-admin
 -->

@@ -64,15 +64,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 50 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 52 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 49
+  claims: 52
+  confirmed: 51
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -174,8 +176,8 @@ cost: Low. PowerPoint comes with Microsoft 365 Apps in many Microsoft 365 plans;
 impact: Medium. People who change slide size, such as communications, marketing and design staff, will notice a different screen; other users are unlikely to.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] summary: 'It changes an editing screen, not data.' / behaviour: The feature changes an editing screen, not data. | Found: Searched: "PowerPoint" "slide size" "pane" "data" security. Read roadmap, both release notes and returned Panes, Open XML SlideSize and PageSetup excerpts. None establishes that this feature leaves data unaffected. | Fix: Replace 'It changes an editing screen, not data.' with 'The roadmap describes an editing change and mentions no new data access.'
+- [unsupported, major] summary; Why it matters / behaviour: The feature changes an editing screen, not data. | Found: Searched: "PowerPoint" "slide size" "pane" data security. Read roadmap, Current Channel (Preview), Beta Channel and returned Panes, PPTX settings and PageSetupUpdateData excerpts. None states that this pane leaves data unaffected. | Fix: Replace 'It changes an editing screen, not data.' with 'The roadmap describes an editing change and mentions no new data access.' In Why it matters, replace 'rather than on data or spend' with 'based on the editing change the roadmap describes'.
 -->
