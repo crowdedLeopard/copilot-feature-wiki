@@ -77,15 +77,17 @@ changes:
     note: "Corrected: Why it matters no longer says the updates reach every tenant where Channel Agent runs, as Microsoft has not stated that; removed the team-owner app setting from the checklist; added the app centric management page to sources."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-02"
+  status: "verified-with-gaps"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -182,4 +184,10 @@ At team level, the team owner setting **Allow members to add and remove apps** d
 risk: Medium. The roadmap item expands what the agent may do with channel membership, and Microsoft Learn does not yet describe those permissions; availability and auto-creation controls already exist.
 cost: Low. Channel Agent already needs a Microsoft Copilot licence per user; Microsoft publishes no separate charge for these updates, so the known cost is admin and change-communication time.
 impact: Medium. Channel owners and members in teams where Channel Agent is used, and anyone who creates channels, notice the new welcome messages and channel-creation choice.
+-->
+
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] summary; What's changing / behaviour: Channel Agent is a Copilot-licensed Microsoft 365 collaboration agent in Teams channels. | Found: With a Microsoft Copilot license, users can access the following agents in Teams: Channel Agent: Channel Agent is a collaboration agent in channels that helps users manage and keep track of channel conversations. | Fix: Add https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview to sources, titled 'Overview of AI in Microsoft Teams', to support the introductory description of Channel Agent as a Copilot agent. | Source: https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview
 -->

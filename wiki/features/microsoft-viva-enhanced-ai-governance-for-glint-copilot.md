@@ -104,17 +104,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-02"
+  status: "verified-with-gaps"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 60
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 2
   attempts: 0
   hash: "ee3fc33c3e393e2aa34ebe205131a160"
 ---
@@ -211,4 +213,11 @@ Policies combine by precedence: a custom Off policy wins over a custom On policy
 risk: Medium. Copilot in Viva Glint summarises employee survey comments, and Microsoft documents the VFAM default as on for all Viva Glint users, so any earlier choice made in the Glint admin UI needs checking in VFAM.
 cost: Low. Microsoft states that a Viva Glint, Viva Suite or Viva Workplace Analytics and Employee Feedback licence covers Copilot in Viva Glint and no Microsoft Copilot licence is needed; the cost is admin time to set VFAM policies.
 impact: Medium. Glint administrators lose their in-product toggles, and HR users, leaders and managers whose Glint roles allow comments or dashboards see Copilot unless a VFAM policy turns it off for them.
+-->
+
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist asks administrators to create or identify Entra groups and revisit dynamic membership rules, but the controls table has no group-management row. | Found: Create or identify Entra groups, dynamic where possible ... Revisit the rules of dynamic groups used in policies ... Controls rows cover only the org-wide setting, custom policies and the Service Admin Copilot setting. | Fix: Remove the checklist bullets 'Create or identify Entra groups, dynamic where possible, for cohorts that need different access from the org-wide setting' and 'Revisit the rules of dynamic groups used in policies when HR attributes change'; neither has a controls-table row.
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks administrators to check effective enablement with Get-VivaModuleFeatureEnablement, but the controls table has no effective-state checking row. | Found: Check a sample user's effective state with Get-VivaModuleFeatureEnablement ... The controls table contains Add-VivaModuleFeaturePolicy calls and the Service Admin setting, but no effective-state check. | Fix: Remove the After rollout checklist bullet 'Check a sample user's effective state with Get-VivaModuleFeatureEnablement before telling a works council or HR team that Copilot is off for them'; the check has no controls-table row.
 -->

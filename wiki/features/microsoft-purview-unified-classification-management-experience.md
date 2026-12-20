@@ -105,15 +105,17 @@ changes:
     note: "Action is now Prepare, as this redesign arrives and needs admin communication; dates updated to the roadmap target of January CY2027 and MC1481315's DSPM classic retirement by end of January 2027."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-02"
+  date: "2026-12-20"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0

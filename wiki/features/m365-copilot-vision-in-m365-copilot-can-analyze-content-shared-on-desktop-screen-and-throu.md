@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "act-now"
 licensing:
   model: "included"
-  notes: "Microsoft's Get started page says vision is available with a Microsoft Copilot license and a work account. Microsoft Copilot needs that licence and a qualifying prerequisite licence. Microsoft's vision pages publish no separate charge for vision."
+  notes: "Microsoft's Get started page says vision is available with a Microsoft Copilot license and a work account. Users need a Microsoft Copilot licence; Microsoft allows purchase without a qualifying Microsoft 365 subscription, and users need licences for the apps where they use Copilot. Microsoft's vision pages publish no separate charge for vision."
 audiences: ["m365-admin","security","compliance","change-adoption"]
 tags: ["m365-copilot","copilot-vision","admin-controls","speech","mobile","privacy","licensing","microsoft-graph"]
 sources:
@@ -88,7 +88,7 @@ controls:
     note: "Decides who has Microsoft Copilot at all, and so who can use vision; not a vision-specific switch."
 confidence: "high"
 created: "2026-11-30"
-updated: "2026-11-30"
+updated: "2026-12-20"
 roadmapModified: "2026-08-10T22:43:02"
 changes:
   - date: "2026-11-30"
@@ -103,19 +103,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-20"
+    note: "Corrected the licensing statement: Microsoft Copilot can be bought without a qualifying Microsoft 365 subscription, and users need licences for the apps where they use Copilot."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-20"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 73
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "150d6d7f3908c89192f04d9c9c7d4140"
+  contradicted: 0
+  attempts: 0
+  hash: "12827bc91d9ed69183dc5c5535206bf8"
 ---
 
 ## What's changing
@@ -152,7 +156,7 @@ Microsoft's Get started page lists a Microsoft Copilot licence, microphone acces
 
 ## Cost and licensing
 
-**Licence.** Microsoft's *Get started with vision in Microsoft Copilot* page says vision is available with a Microsoft Copilot license and a work account (or with a Microsoft 365 Personal, Family or Premium subscription on a personal account). The *Microsoft Copilot requirements* page says users need a Microsoft Copilot license and a qualifying prerequisite license.
+**Licence.** Microsoft's *Get started with vision in Microsoft Copilot* page says vision is available with a Microsoft Copilot license and a work account (or with a Microsoft 365 Personal, Family or Premium subscription on a personal account). The *Microsoft Copilot requirements* page says users need a Microsoft Copilot licence. Microsoft allows purchase without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.
 
 **Meter.** Microsoft's vision pages describe a daily allowance, not a charge: daily use is based on available capacity and counts toward daily voice usage. They name no meter or per-use charge for vision.
 
@@ -214,12 +218,4 @@ Microsoft's Get started page lists a Microsoft Copilot licence, microphone acces
 risk: Medium. Whatever a licensed user shows on screen or to the camera can reach Copilot during a user-initiated sharing session, but one tenant setting turns screen and camera sharing off and audio and video are deleted after 48 hours.
 cost: Low. Vision comes with the Microsoft Copilot licence; Microsoft's vision pages describe a daily allowance shared with voice and name no meter, so the cost is admin and communication time.
 impact: Medium. Only users with a Microsoft Copilot licence who start a voice chat with Copilot see it; help desks may get questions about usage limits and wrong-screen answers.
--->
-
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / Licence / licensing: Microsoft Copilot requires a qualifying prerequisite licence in addition to its own licence. | Found: Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Replace the prerequisite-licence statement in licensing.notes and Cost and licensing with: 'Users need a Microsoft Copilot licence. Microsoft allows purchase without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Keep the existing requirements-page citation. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; controls[0].note; Governance controls / table / command: POST /beta/admin/configurationManagement/configurationMonitors applies a sharing baseline using mode applyOnce. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. | Fix: Append to controls[0].note and its rendered counterpart: 'Each baseline resource sets properties.value as a string, "0" or "1", as documented at https://learn.microsoft.com/graph/utcm-copilot-resources.' Keep the existing warning about the block-setting polarity. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

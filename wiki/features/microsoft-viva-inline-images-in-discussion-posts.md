@@ -92,16 +92,18 @@ changes:
     note: "Corrected: added the Edit step to both conversation settings paths, qualified where attachments are stored (multi-network exception, Yammer folder name), and removed an unsupported claim about who sees inline images."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 62 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-02"
+  status: "verified-with-gaps"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
-  unconfirmed: 0
+  claims: 62
+  confirmed: 61
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "a1301d9c6f0c7d293ddacbf2473842d7"
@@ -194,4 +196,12 @@ The **File uploads** and **Report conversations** settings are tenant-wide and r
 risk: Low. Users can already attach images to Engage posts; the roadmap describes a change to image placement within a post.
 cost: Low. Discussions are part of Viva Engage, which Microsoft lists as available to Microsoft 365 and Office 365 enterprise and frontline plan users; the known cost is admin time and user communication.
 impact: Medium. People who write and read discussion posts in Viva Engage on the web will see images within post text; community managers and moderators notice first.
+-->
+
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts on its own in the inline-image feature. | Found: Searched: Viva Engage inline images discussion posts automatically autonomous actions changes existing posts attachments; "Viva Engage" "inline images". Read roadmap, conversation settings and file storage. The roadmap describes user insertion, not an assurance excluding all autonomous processing. | Fix: Remove '; nothing acts on its own'. Replace this bullet with: 'The roadmap describes users inserting images within the body of a post.'
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Data exposure; Open questions / behaviour: Community post attachments are normally stored in the community's SharePoint document library. | Found: Community posts store attachment files in the document library that backs up the community. | Fix: Keep the storage statement and append: 'Microsoft's Microsoft 365 Groups FAQ also says message attachments are stored in Viva Engage cloud storage, although its note says uploads are stored in SharePoint; the documentation is inconsistent.' Cite https://learn.microsoft.com/viva/engage/engage-microsoft-365-groups#faq---general. The data-residency page also describes cloud storage and only some files in SharePoint: https://learn.microsoft.com/viva/engage/manage-security-and-compliance/data-residency. | Source: https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/file-storage
 -->

@@ -93,18 +93,20 @@ changes:
     note: "Removed the unsupported claim that non-encrypting labels protect the stored recording and the manual relabelling checklist step; clouds and platforms now match the updated roadmap record (GCC, GCC High, DoD; Web added)."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 57
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  claims: 51
+  confirmed: 49
+  unconfirmed: 1
+  contradicted: 1
+  attempts: 1
   hash: "ab0662bfca98c23cffaa5a3c2c2496c5"
 ---
 
@@ -195,4 +197,11 @@ The artifact setting is a label policy setting, so it is scoped like the rest of
 risk: Medium. Left at its default, this setting does not automatically carry the meeting label to recordings and Loop notes; once enabled, encrypting labels stop recordings being downloaded, which changes how people share them.
 cost: Low. The cost is admin time to configure label policies and MP4 support; labelling Teams online meetings is licensed with Microsoft 365 E5-level suites plus Teams Premium, and nothing specific to inheritance is published.
 impact: Medium. Meeting organisers and anyone who downloads or shares recordings of labelled meetings notice; meetings without a label are not affected.
+-->
+
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] What's changing; controls[0].note; Governance controls; Open questions / behaviour: Learn marks Apply meeting label to artifacts as preview in December 2026. | Found: Searched: "Apply meeting label to artifacts" "preview" and "generally available"; opened sensitivity-labels-meetings with Learn fetch and web fetch. The current page documents the setting without a preview designation. | Fix: Remove the preview designation from What's changing, controls[0].note, Governance controls and the final Open questions bullet. Say 'Learn already documents the setting' while retaining the roadmap's In development status; do not infer General Availability from the missing preview designation.
+- [contradicted, blocker] controls[1].ui; Governance controls: second row / absence: No admin UI is documented for enabling MP4 sensitivity label support. | Found: Option 1: Microsoft Purview portal ... Go to Settings > Information Protection > MP4 video file support. ... Enable MP4 video file support. | Fix: Set controls[1].ui to surface 'Microsoft Purview portal', path 'Settings > Information Protection > MP4 video file support', docs 'https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files', and render that path instead of 'Not yet documented' in the existing table row. Keep the PowerShell call. | Source: https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files
 -->

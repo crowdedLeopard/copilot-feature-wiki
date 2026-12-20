@@ -110,15 +110,17 @@ changes:
     note: "New briefing: OneNote section labelling is launched and stays off until a SharePoint administrator opts in with Set-SPOTenant."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -225,8 +227,8 @@ cost: Low. Manual sensitivity labelling is listed as included in Microsoft 365 E
 impact: Low. Only administrators notice until the tenant opts in; after that, users covered by a label policy can label OneNote sections.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui / admin-path: Microsoft Purview portal > Solutions > Information Protection > Publishing policies > Publish label is the route to label publishing. | Found: On the Label policies page, select Publish label to start the Create policy configuration. ... On the Choose sensitivity labels to publish page, select the Choose sensitivity labels to publish link. | Fix: The route correctly reaches the wizard but stops before label selection. Extend controls[2].ui.path to 'Solutions > Information Protection > Publishing policies > Publish label > Choose sensitivity labels to publish > Choose sensitivity labels to publish > labels > Add'. The cited page gives these steps. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
+- [supported, minor] controls[2].ui / admin-path: Microsoft Purview portal > Solutions > Information Protection > Publishing policies > Publish label is the route for selecting which labels to publish. | Found: On the Label policies page, select Publish label to start the Create policy configuration. ... On the Choose sensitivity labels to publish page, select the Choose sensitivity labels to publish link. Select the labels ... and then select Add. | Fix: Extend controls[2].ui.path, and the matching rendered table path, to 'Solutions > Information Protection > Publishing policies > Publish label > Choose sensitivity labels to publish > Choose sensitivity labels to publish > labels > Add'. The current route correctly reaches the wizard but stops before label selection, as documented at https://learn.microsoft.com/purview/create-sensitivity-labels. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
 -->

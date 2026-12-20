@@ -65,7 +65,7 @@ controls:
       path: "Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks"
       docs: "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration"
     api: null
-    note: "Default Enabled. Governs Pages as a whole; existing Pages stay editable when disabled. Office Apps Administrator recommended."
+    note: "Default Enabled. Existing items stay editable with permission (admin policy page); the preview TCM reference says disabling removes Copilot Chat live access to view or edit shared Loop files. Office Apps Administrator recommended."
   - governs: "Separate switch for editing Pages with Copilot Chat on mobile"
     scope: "tenant"
     ui: null
@@ -73,7 +73,7 @@ controls:
     note: "No setting specific to this capability is documented; the Pages Cloud Policy setting is the nearest control."
 confidence: "medium"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-20"
 roadmapModified: "2025-12-05T23:45:06"
 changes:
   - date: "2026-12-01"
@@ -88,19 +88,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-20"
+    note: "Corrected: the autonomy risk now gives the preview TCM reference's statement that disabling the Pages setting removes Copilot Chat live access to edit shared Loop files; impact rationale now notes collaborators see edits."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-20"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 64
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "85c7c6244d06fe24d02613b189c03ed0"
+  contradicted: 0
+  attempts: 0
+  hash: "0bca6d6bc12ed1ea77e7478c1f86dde7"
 ---
 
 ## What's changing
@@ -127,7 +131,7 @@ The practical consequence is for shared Pages: a single prompt on a phone can re
 - No change documented. For Pages stored in the shared SharePoint Embedded container, investigate the container under the Loop application name. The storage page describes this as legacy storage; current Pages are documented there as OneDrive for Business files.
 
 **Autonomy & actions**
-- Copilot changes page content in response to the user's prompt; the release notes' guidance is to "Review and edit the generated page content as needed". On a shared Page, a careless rewrite reaches every collaborator. No admin control over this editing step is documented.
+- Copilot changes page content in response to the user's prompt; the release notes' guidance is to "Review and edit the generated page content as needed". On a shared Page, a careless rewrite reaches every collaborator. No separate mobile-steering control is documented. The preview [Tenant Configuration Management reference](https://learn.microsoft.com/graph/utcm-copilot-resources) says that when the Pages and Notebooks setting is disabled, Copilot Chat doesn't provide live access to view or edit shared Loop files; the admin policies page says users can still view and edit existing items if they have permission.
 
 **Change & support**
 - Expect questions where the roadmap status (In development) and the release notes (released) disagree, and where Android users see the capability that this roadmap item lists only for iOS.
@@ -168,7 +172,7 @@ The practical consequence is for shared Pages: a single prompt on a phone can re
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can create and view Copilot Pages and Copilot Notebooks</strong><br><small>Group</small><br><small class="controls__note">Default Enabled. Governs Pages as a whole; existing Pages stay editable when disabled. Office Apps Administrator recommended.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create and view Copilot Pages and Copilot Notebooks</strong><br><small>Group</small><br><small class="controls__note">Default Enabled. Existing items stay editable with permission (admin policy page); the preview TCM reference says disabling removes Copilot Chat live access to view or edit shared Loop files. Office Apps Administrator recommended.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for editing Pages with Copilot Chat on mobile</strong><br><small>Tenant</small><br><small class="controls__note">No setting specific to this capability is documented; the Pages Cloud Policy setting is the nearest control.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -185,14 +189,5 @@ The Cloud Policy setting governs creation of and integration with Copilot Pages 
 <!-- rationale
 risk: Low. Copilot respects existing SharePoint and OneDrive permissions, and no new storage location, data path or admin surface is documented for editing Pages with Copilot on mobile.
 cost: Low. Copilot Pages need a OneDrive licence and Copilot Chat needs an eligible Microsoft 365 subscription; no separate licence or meter is published for this capability, so the cost is communication and support time.
-impact: Low. Only iPhone users who open a Copilot Page and ask Copilot to change it notice; nothing changes for anyone else.
--->
-
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Autonomy & actions / absence: No admin control over the Copilot editing step is documented. | Found: When disabled, Copilot Chat doesn't provide live access to view or edit shared Loop files, and Copilot Actions email and Teams notifications are disabled. | Fix: Replace 'No admin control over this editing step is documented' with 'No separate mobile-steering control is documented. The preview TCM reference says disabling the Pages/Notebooks setting removes Copilot Chat live access to view or edit shared Loop files; the admin policy page says permitted existing items remain editable.' Keep the iOS-specific outcome as an open question, rather than asserting that no control covers editing. | Source: https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type
-- [contradicted, blocker] rationale: impact; Why it matters; Risk assessment: Autonomy & actions / consistency: The impact rationale says nothing changes for anyone other than prompting iPhone users, although the body says their rewrites reach shared-page collaborators. | Found: Only iPhone users who open a Copilot Page and ask Copilot to change it notice; nothing changes for anyone else. / On a shared Page, a careless rewrite reaches every collaborator. | Fix: Replace the impact rationale with 'Low. Direct use is limited to iPhone users who choose to ask Copilot to edit a Page; collaborators on shared Pages also see the edits.' This corrects the factual exclusivity without requiring a change to the judgement.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance controls / behaviour: Existing Pages remain viewable and editable with permission when creation is disabled. | Found: Existing Copilot Pages and Notebooks aren't deleted. Users can still view and edit existing items if they have permission. | Fix: Qualify the note: 'Existing items remain editable with permission according to the admin policy page; the preview TCM reference says disabling this setting removes Copilot Chat live access to view or edit shared Loop files.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type for that qualification. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
+impact: Low. Direct use is limited to iPhone users who choose to ask Copilot to edit a Page; collaborators on shared Pages also see the edits.
 -->

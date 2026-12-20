@@ -107,7 +107,7 @@ controls:
     note: "Labels applied in Office for the web are recorded as FileSensitivityLabelApplied; changes as FileSensitivityLabelChanged."
 confidence: "high"
 created: "2026-11-27"
-updated: "2026-11-27"
+updated: "2026-12-20"
 roadmapModified: "2026-06-22T23:00:47"
 changes:
   - date: "2026-11-27"
@@ -122,19 +122,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 83 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-20"
+    note: "Qualified the relabelling statements: encryption is removed only if the user has the Export or Full Control usage right, is the Rights Management issuer or owner, or is a super user."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-20"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 82
+  claims: 104
+  confirmed: 104
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "ce95cc4c1a7c23378ed70bc38d1ff049"
+  contradicted: 0
+  attempts: 0
+  hash: "5931bd59b6bb7b19a15d93bcbc26d10a"
 ---
 
 ## What's changing
@@ -147,7 +151,7 @@ The roadmap item is **Launched** (General Availability), with a target of April 
 
 ## Why it matters
 
-This puts the choice of who can read an encrypted document in the hands of whoever applies the label, in Word, Excel and PowerPoint for the web. The domain option is wider than many users will expect: Learn states that entering a domain grants access to all users in every domain the organisation owns in Microsoft Entra ID, so **@sales.contoso.com** is not limited to the sales subdomain. Relabelling also behaves differently: when a file labelled with user-defined permissions is relabelled with a label that doesn't apply encryption, the original encryption is removed rather than preserved.
+This puts the choice of who can read an encrypted document in the hands of whoever applies the label, in Word, Excel and PowerPoint for the web. The domain option is wider than many users will expect: Learn states that entering a domain grants access to all users in every domain the organisation owns in Microsoft Entra ID, so **@sales.contoso.com** is not limited to the sales subdomain. Relabelling also behaves differently: when a file labelled with user-defined permissions is relabelled with a label that doesn't apply encryption, the original encryption is removed rather than preserved. This happens only if the user applying the label has the Export or Full Control usage right, is the Rights Management issuer or Rights Management owner, or is a super user.
 
 Nothing becomes available in the web apps until an administrator has enabled sensitivity labels for SharePoint and OneDrive and published a label with this configuration. In a tenant that has already done both, Learn states that labels with this configuration are displayed in Office for the web, so the decision to review is which of those labels users should reach from the browser, and whether the co-authoring prerequisite is in place.
 
@@ -155,7 +159,7 @@ Nothing becomes available in the web apps until an administrator has enabled sen
 
 **Data exposure**
 - A domain entered in the permissions prompt grants access to all users in every domain the organisation owns in Microsoft Entra ID, and the @ entry selects everybody in the organisation. The control is which labels carry the user-defined permissions setting (first row of the table) and which users are published them.
-- Relabelling a user-defined permissions file with a label that applies no encryption removes the original encryption. Plan the label order and tooltips so users do not downgrade by accident.
+- Relabelling a user-defined permissions file with a label that applies no encryption removes the original encryption. This happens only if the user applying the label has the Export or Full Control usage right, is the Rights Management issuer or Rights Management owner, or is a super user. Plan the label order and tooltips so users do not downgrade by accident.
 - In Office for the web, screen captures of encrypted documents aren't prevented; copying to the clipboard is blocked when the **Copy** usage right isn't granted.
 
 **Security & identity**
@@ -236,10 +240,8 @@ cost: Low. The Microsoft Purview service description lists manual sensitivity la
 impact: Medium. Only users who are published a label configured for user-defined permissions notice, and only in Word, Excel and PowerPoint for the web.
 -->
 
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Risk assessment: Data exposure / behaviour: Relabelling a user-defined permissions file with a label that does not apply encryption removes the original encryption, without a permissions qualification. | Found: In the cases where the new label encryption is applied or the original encryption is removed, this happens only if the user who applies the label has a usage right or role that supports this action: | Fix: Qualify the relabelling sentences in Why it matters and Risk assessment: Data exposure with: 'This happens only if the user applying the label has the Export or Full Control usage right, is the Rights Management issuer or Rights Management owner, or is a super user.' These are the conditions in https://learn.microsoft.com/purview/encryption-sensitivity-labels#what-happens-to-existing-encryption-when-a-labels-applied. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The label-editing path through scope, Files & other data assets and Control access reaches the Access control page in the Microsoft Purview portal. | Found: On the Choose protection settings for the types of items you selected page, make sure you select Control access. ... On the Access control page, select one of the following options: ... Configure access control settings | Fix: Extend controls[0].ui.path and the matching table path to 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Let users assign permissions when they apply the label > In Word, PowerPoint, and Excel, prompt users to specify permissions'. The entry, editing and scope steps are documented on the already-cited https://learn.microsoft.com/purview/create-sensitivity-labels; the protection settings are documented on https://learn.microsoft.com/purview/encryption-sensitivity-labels. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The label-editing path runs from Solutions through Information Protection and Sensitivity labels to the selected label, Edit label, its scope and protection settings, and Access control. | Found: Make sure the Files & other data assets option is selected for the label's scope ... on the Choose protection settings for the types of items you selected page, make sure you select Control access. ... On the Access control page | Fix: Extend controls[0].ui.path, using the settings already in its note, to 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Let users assign permissions when they apply the label > In Word, PowerPoint, and Excel, prompt users to specify permissions'. The starting navigation and Edit label are documented at https://learn.microsoft.com/purview/create-sensitivity-labels, already cited; the remaining settings are at https://learn.microsoft.com/purview/encryption-sensitivity-labels. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
 -->

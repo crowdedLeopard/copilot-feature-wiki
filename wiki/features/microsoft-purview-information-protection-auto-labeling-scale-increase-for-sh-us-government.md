@@ -85,17 +85,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-02"
+  status: "verified-with-gaps"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 70
+  confirmed: 69
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "0ea9a4b638ac353f5905f9ea374751f4"
 ---
@@ -198,4 +200,11 @@ The increase applies to the aggregate across policies, so narrowing one policy's
 risk: Medium. Auto-labeling policies already turned on can label, and where the label encrypts, protect, up to five times as many files a day, so access and support effects arrive faster than before.
 cost: Low. The Learn page ties service-side auto-labeling to E5-tier licences and lists no meter for the ceiling; the cost is admin time to review policies. A price for the increase is not yet published.
 impact: Low. Administrators and compliance teams running auto-labeling policies notice it first; users notice only where newly labelled files carry encryption.
+-->
+
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing: Licence, Government-cloud guidance / licensing: For Government-cloud per-SKU entitlements, the auto-labeling page points to Microsoft's security and compliance licensing guidance. | Found: For the authoritative, per-SKU feature matrix and applicable prerequisite licenses, see Microsoft Purview sensitivity labeling licensing requirements. | Fix: Replace the final Licence sentence with: 'For per-SKU entitlements, the auto-labeling page points to the Microsoft Purview service description.' Use the already cited https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
+- [contradicted, minor] rationale: impact / behaviour: Users notice newly labeled files only when the files carry encryption. | Found: For performance reasons, when you upload or save a document to SharePoint and the file's label doesn't apply encryption, the Sensitivity column in the document library can take a while to display the label name. | Fix: Replace 'users notice only where newly labelled files carry encryption' with 'users may notice newly applied label names, and encryption can change access'. Microsoft documents visible labels without encryption at https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files. | Source: https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files
 -->

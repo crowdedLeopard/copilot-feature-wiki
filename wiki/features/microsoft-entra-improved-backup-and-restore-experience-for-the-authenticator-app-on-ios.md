@@ -37,6 +37,12 @@ sources:
   - title: "Apple device restriction settings in Microsoft Intune"
     url: "https://learn.microsoft.com/intune/device-configuration/templates/ref-device-restrictions-apple"
     kind: "learn"
+  - title: "Microsoft Entra releases and announcements"
+    url: "https://learn.microsoft.com/entra/fundamentals/whats-new#june-2026"
+    kind: "learn"
+  - title: "Authentication methods in Microsoft Entra ID - Microsoft Authenticator app"
+    url: "https://learn.microsoft.com/entra/identity/authentication/concept-authentication-authenticator-app"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 498158"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=498158"
     kind: "roadmap"
@@ -61,7 +67,7 @@ controls:
     note: "Authentication Policy Administrator or higher. Governs passkey registration, not the backup. The body property is isSelfServiceRegistrationAllowed. The page shows the Configure tab steps after opting in to passkey profiles."
 confidence: "medium"
 created: "2026-11-25"
-updated: "2026-11-25"
+updated: "2026-12-20"
 roadmapModified: "2025-07-09T23:00:43"
 changes:
   - date: "2026-11-25"
@@ -80,19 +86,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-20"
+    note: "Corrected: Why it matters now says backup requires user enablement and cites Microsoft's separate announcement of an updated iOS restore flow from August 2026; added the Authenticator app page as a source for TOTP."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-20"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
+  claims: 68
+  confirmed: 67
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "1515a458f00cfec182adff7221d18940"
+  attempts: 0
+  hash: "78361724241f8ceab3a260e770a12793"
 ---
 
 ## What's changing
@@ -107,7 +117,7 @@ The roadmap record gives the status as In development, with a General Availabili
 
 This mainly changes what users and the help desk see when someone gets a new iPhone. Learn's page says the account name is what comes back for a work or school account, so the user must still sign in again to finish setup; plan the help desk script around that red prompt rather than expecting a silent restore.
 
-Microsoft has not published an administrator control for the backup, so the decision is how to brief users and whether your device management settings for iCloud already allow or block it. Microsoft has not stated whether any existing behaviour changes for users who do nothing; on Learn's description, nothing is backed up until the user turns on the iCloud toggles.
+Microsoft has not published an administrator control for the backup, so the decision is how to brief users and whether your device management settings for iCloud already allow or block it. Backup requires user enablement. Separately, Microsoft [announced](https://learn.microsoft.com/entra/fundamentals/whats-new#june-2026) an updated iOS restore flow starting August 2026 for users with iCloud and iCloud Keychain backup already enabled and device-bound Authenticator passkeys on their old device; no further admin or user action is required.
 
 ## Risk assessment
 
@@ -182,10 +192,8 @@ cost: Low. The only cost shown is admin and help desk time for users who must si
 impact: Low. Only users who turn on the iCloud backup and then change iPhone notice it, and nothing is documented as changing for anyone else.
 -->
 
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters / absence: Microsoft has not stated whether any existing behaviour changes for users who do nothing. | Found: Users who already have iCloud and iCloud Keychain backup enabled for the Authenticator app—and have device-bound Authenticator passkeys on their old device—will automatically benefit from this improved experience. | Fix: Replace the sentence with: 'Backup requires user enablement. Separately, Microsoft announced an updated iOS restore flow starting August 2026 for users with iCloud and iCloud Keychain backup already enabled and device-bound Authenticator passkeys on their old device; no further admin or user action is required.' Cite https://learn.microsoft.com/entra/fundamentals/whats-new#june-2026. Do not identify that separate announcement as the launch of roadmap item 498158. | Source: https://learn.microsoft.com/entra/fundamentals/whats-new#june-2026
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: TOTP means time-based one-time passcodes. | Found: time-based one-time passcodes (TOTP) | Fix: Add https://learn.microsoft.com/entra/identity/authentication/concept-authentication-authenticator-app to sources to support the expansion of TOTP. | Source: https://learn.microsoft.com/entra/identity/authentication/concept-authentication-authenticator-app
+- [contradicted, minor] front matter: action / consistency: Review is the appropriate action rating for the change described on the page. | Found: action: "review"; Why it matters: "an updated iOS restore flow starting August 2026 ... no further admin or user action is required." | Fix: Change action from review to prepare. The standard assigns prepare to a redesign that reaches existing eligible users without another choice and needs communication; retain the user-opt-in default for enabling backup.
 -->

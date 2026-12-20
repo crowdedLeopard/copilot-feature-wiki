@@ -98,17 +98,19 @@ changes:
     note: "Corrected: added the GCC High and DoD Apps admin center addresses, noted that Microsoft Graph Data Connect export is not supported in these clouds, set licensing to included with OneDrive, changed 'error history' to 'error status' and removed the role-review checklist step."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-02"
+  status: "verified-with-gaps"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 85
+  confirmed: 84
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "e1e793f7cbfa0b274bde19212a4f5395"
 ---
@@ -204,4 +206,10 @@ Each row sets the same device value, EnableSyncAdminReports, by a different rout
 risk: Low. Devices send no sync health data until an administrator enables the EnableSyncAdminReports setting on them; once enabled, the dashboard shows user names, email addresses and device names to admin roles.
 cost: Low. The sync reports page names no licence for the dashboard; the known cost is admin time to deploy the device policy.
 impact: Low. Only administrators see the dashboard; Microsoft's setup steps say the setting does not affect users.
+-->
+
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The dashboard-monitoring checklist steps have no corresponding controls-table row. | Found: After rollout: Open the Microsoft 365 Apps admin center at Health > OneDrive Sync ... Use the Issues tab ... Known folders card. Controls table: only domain-joined Windows, Intune-managed Windows and Mac device reporting settings. | Fix: Remove the first two After rollout checklist bullets, which name dashboard monitoring without a corresponding table row. Keep the supported dashboard path and reporting descriptions in What's changing; do not add a new control row as part of this correction.
 -->

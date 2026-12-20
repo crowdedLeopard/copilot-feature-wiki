@@ -116,17 +116,19 @@ changes:
     note: "Corrected from Microsoft Support: parent folders get Folder visible (existing permissions kept) in new Outlook and Outlook on the web, removing a share leaves those grants, and removal has an Outlook UI path."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 62
-  confirmed: 62
+  confirmed: 61
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "7d08c806e53299bc8313d0b1c6d08b83"
 ---
@@ -234,8 +236,10 @@ cost: Low. The only cost the sources show is admin time to brief users and revie
 impact: Medium. Users who share mail folders with colleagues, and the colleagues they share with, meet a changed sharing flow.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Cloud Policy route is Customization > Policy Management > Create > Choose the scope > Configure Settings. | Found: Under Customization, select Policy Management. ... select Create. ... On the Choose the scope page ... On the Configure Settings page, select the policies that you want to include in the policy configuration. | Fix: The route correctly reaches the settings page but stops before the policies named in the note. Use 'Customization > Policy Management > Create > Choose the scope > Configure Settings > Turn off sharing recommendation / Do not allow users to change permissions on folders / Control Calendar Sharing', enabling each policy. The final policy names are documented at https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Microsoft 365 Apps admin center route is Customization > Policy Management > Create > Choose the scope > Configure Settings. | Found: Under Customization, select Policy Management. ... select Create. ... On the Choose the scope page ... On the Configure Settings page, select the policies that you want to include in the policy configuration. | Fix: The path reaches the correct settings page but stops before the controls. Replace it with 'Customization > Policy Management > Create > Choose the scope > Configure Settings > Turn off sharing recommendation / Do not allow users to change permissions on folders / Control Calendar Sharing', enabling each policy. The final labels are given at https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions. Keep the existing note. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] controls[0].note; Governance controls table / applicability: The correctly documented general folder-permission restriction is described as not documented to cover the one-step flow. | Found: In Microsoft Outlook or Outlook on the web, users who have owner permissions on a mailbox folder can change those permissions to grant access to other users. As an administrator, you might want to restrict this ability | Fix: Replace 'Not documented as covering the one-step flow' in controls[0].note with 'Restricts users from changing folder permissions in classic Outlook, new Outlook and Outlook on the web.' The cited page states that general reach; retain the separate prose question about whether the one-step UI is hidden. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist tells readers to inspect folder and mailbox-root permissions, but the controls table has no permission-inspection row. | Found: Before rollout: 'right-click Inbox > Properties > Permissions, and right-click the mailbox root > Folder Permissions, to inspect the grants.' Table rows cover permission restrictions, permission removal and the missing tenant switch, not inspection. | Fix: Replace that checklist bullet with 'Test the one-step flow on a pilot mailbox: share a subfolder of the Inbox.' This removes the unmatched control-inspection instruction without adding a row.
 -->
