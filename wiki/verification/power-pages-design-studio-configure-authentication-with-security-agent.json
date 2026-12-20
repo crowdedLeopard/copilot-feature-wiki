@@ -3,7 +3,7 @@
   "roadmapId": 577809,
   "title": "Power Pages: security agent in design studio configures authentication and authorisation",
   "status": "verified-with-gaps",
-  "date": "2026-11-30",
+  "date": "2026-12-20",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,65 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 65,
-    "confirmed": 64,
+    "claims": 69,
+    "confirmed": 68,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 1,
-    "minor": 4
+    "minor": 5
   },
-  "summary": "The authentication capabilities, approval requirement, rollout facts and scan API are supported. The licensing model understates the published Power Pages subscription requirement, and two control paths stop before the setting or button; these are minor corrections rather than reasons to withhold publication.",
+  "summary": "Pass with one unsupported descriptive statement and minor corrections. Microsoft documents anonymous access, but not how frequently sites use it; the licensing label and two shortened control paths also need correction. The automatic default, roadmap details and security scan endpoint are supported.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status",
+      "where": "front matter: roadmapId",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The briefing describes roadmap item 577809.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "\"id\": 577809",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: previewDate; What's changing",
+      "where": "front matter: products; title; summary",
       "type": "record",
-      "claim": "The roadmap preview date is April CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"April CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "General availability is targeted for November CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"November CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The release phases are General Availability and Preview.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "title; front matter: products",
-      "type": "record",
-      "claim": "The feature belongs to Power Pages.",
+      "claim": "The product is Power Pages.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Power Pages\"]",
@@ -80,10 +47,54 @@
       "fix": null
     },
     {
+      "n": 3,
+      "where": "front matter: status",
+      "type": "record",
+      "claim": "The roadmap status is in development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap targets general availability for November CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists April CY2026 for preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 6,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed on the roadmap.",
+      "claim": "The roadmap lists only Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -91,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: platforms; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -102,24 +113,13 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: defaultState; Scope",
-      "type": "default",
-      "claim": "The roadmap describes the feature as enabled automatically, supporting defaultState on.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enabled for admins/makers/marketers automatically",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 9,
-      "where": "Scope; rationale: impact",
+      "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap targets admins, makers and marketers.",
+      "claim": "The roadmap record was modified at 2026-10-22T23:45:34.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Enabled for admins/makers/marketers automatically",
+      "quote": "\"modified\": \"2026-10-22T23:45:34\"",
       "severity": null,
       "fix": null
     },
@@ -127,7 +127,7 @@
       "n": 10,
       "where": "title; summary; What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "The security agent is an AI assistant built into the Security workspace of Power Pages design studio.",
+      "claim": "The security agent is an AI assistant embedded in the Power Pages design studio Security workspace.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/security-agent",
       "quote": "Security agent is an AI-powered assistant built into the Power Pages Security workspace that helps makers review, configure, and strengthen the security of their Power Pages sites by using natural language.",
@@ -136,9 +136,9 @@
     },
     {
       "n": 11,
-      "where": "What's changing",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "Makers open the Security agent tab to access an embedded chat panel.",
+      "claim": "Makers can open the Security agent tab to access an embedded chat panel.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Makers can open the security agent tab to access the embedded chat panel and security tools.",
@@ -149,60 +149,60 @@
       "n": 12,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Makers can ask the agent to review security risks using natural language.",
+      "claim": "Makers describe what they want using natural language.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/security-agent",
-      "quote": "After launching the Security agent chat panel, describe what you want to accomplish using natural language. Example prompts include: Review my site's security.",
+      "quote": "After launching the Security agent chat panel, describe what you want to accomplish using natural language.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
       "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The agent helps makers understand their security configuration.",
+      "type": "record",
+      "claim": "Makers can use the agent to review risks.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/security-agent",
-      "quote": "It explains existing authorization settings and recommends least-privilege access based on your site's configuration.",
+      "source": "roadmap record",
+      "quote": "From there, they can interact using natural language to review risks, understand configurations, and take guided actions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
       "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The agent offers guided security actions.",
+      "type": "record",
+      "claim": "Makers can use the agent to understand configurations.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/security-agent",
-      "quote": "From there, you can review the alert details, take recommended actions directly, or open the Security agent to understand the issue and receive guided remediation.",
+      "source": "roadmap record",
+      "quote": "From there, they can interact using natural language to review risks, understand configurations, and take guided actions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
       "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The preview documentation describes four primary security scenarios.",
+      "type": "record",
+      "claim": "Makers can take guided actions through the agent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/security-agent",
-      "quote": "Security agent supports four primary security scenarios that cover the core areas of Power Pages site protection.",
+      "source": "roadmap record",
+      "quote": "From there, they can interact using natural language to review risks, understand configurations, and take guided actions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing",
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "The agent reviews the site's overall security posture.",
+      "claim": "The agent can configure authentication providers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/security-agent",
-      "quote": "Review your site's overall security in a single conversation.",
+      "quote": "Configure authentication providers, validate authentication settings, and diagnose common sign-in problems.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "summary; What's changing; rationale: risk",
+      "where": "summary; What's changing",
       "type": "behaviour",
       "claim": "The agent helps create and update web roles.",
       "status": "supported",
@@ -213,7 +213,7 @@
     },
     {
       "n": 18,
-      "where": "What's changing; rationale: risk",
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "The agent helps create and update page permissions.",
       "status": "supported",
@@ -235,9 +235,31 @@
     },
     {
       "n": 20,
-      "where": "title; summary; What's changing; Risk assessment: Security & identity",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The agent configures authentication providers.",
+      "claim": "The preview documentation describes four primary security scenarios.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/security-agent",
+      "quote": "Security agent supports four primary security scenarios that cover the core areas of Power Pages site protection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The agent provides site security posture reviews.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/security-agent",
+      "quote": "Review your site's overall security in a single conversation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The agent troubleshoots authentication and sign-in problems.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/security-agent",
       "quote": "Configure authentication providers, validate authentication settings, and diagnose common sign-in problems.",
@@ -245,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The agent supports Microsoft Entra ID authentication.",
@@ -256,29 +278,29 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The agent supports OpenID Connect authentication.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/security-agent",
-      "quote": "The agent supports Microsoft Entra ID, OpenID Connect, and SAML 2.0, and recommends configuration updates to resolve authentication problems.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The agent supports SAML 2.0 authentication.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/security-agent",
-      "quote": "The agent supports Microsoft Entra ID, OpenID Connect, and SAML 2.0, and recommends configuration updates to resolve authentication problems.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 24,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The agent supports OpenID Connect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/security-agent",
+      "quote": "The agent supports Microsoft Entra ID, OpenID Connect, and SAML 2.0, and recommends configuration updates to resolve authentication problems.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The agent supports SAML 2.0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/security-agent",
+      "quote": "The agent supports Microsoft Entra ID, OpenID Connect, and SAML 2.0, and recommends configuration updates to resolve authentication problems.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The agent reviews and configures Content Security Policy.",
@@ -289,21 +311,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 27,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The agent reviews and configures HTTP security headers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/security-agent",
-      "quote": "Review and strengthen my HTTP security headers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The agent reviews and configures CORS settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/security-agent",
       "quote": "Review and configure application-level security settings including Content Security Policy (CSP), HTTP security headers, CORS, cookie settings, session management, and WAF-related configurations.",
@@ -311,7 +322,18 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 28,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The agent reviews and configures CORS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/security-agent",
+      "quote": "Review and configure application-level security settings including Content Security Policy (CSP), HTTP security headers, CORS, cookie settings, session management, and WAF-related configurations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The agent reviews and configures cookie settings.",
@@ -322,21 +344,21 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; Risk assessment: Security & identity",
+      "n": 30,
+      "where": "What's changing; Risk assessment / Security & identity",
       "type": "behaviour",
-      "claim": "The agent configures session management settings.",
+      "claim": "The agent reviews and configures session management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/security-agent",
-      "quote": "Update the session timeout for inactive users.",
+      "quote": "Review and configure application-level security settings including Content Security Policy (CSP), HTTP security headers, CORS, cookie settings, session management, and WAF-related configurations.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "availability",
-      "claim": "The Learn article still labels this feature as preview and prerelease.",
+      "n": 31,
+      "where": "What's changing; Risk assessment / Change & support",
+      "type": "behaviour",
+      "claim": "The Learn article still describes the feature as preview and prerelease.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/security-agent",
       "quote": "[This article is prerelease documentation and is subject to change.] ... This is a preview feature.",
@@ -344,74 +366,19 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Power Pages sites are frequently exposed to anonymous or external users.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Power Pages security agent disable enable switch tenant environment site permissions roles audit approval logs chat start scan. Read security/security-agent, faq-security-agent and search excerpts from security/power-pages-security; no passage establishes frequency.",
-      "severity": "major",
-      "fix": "Replace the sentence's opening clause with 'Power Pages sites can be exposed to anonymous or external users'. Cite https://learn.microsoft.com/power-pages/security/power-pages-security, which says public sites are accessible over the Internet anonymously or through identity providers."
-    },
-    {
-      "n": 31,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Overly permissive table permissions can expose site data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/security-agent",
-      "quote": "Check whether sensitive Dataverse tables are exposed through overly permissive permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 32,
-      "where": "Risk assessment: Data exposure",
+      "where": "Risk assessment / Change & support",
       "type": "behaviour",
-      "claim": "Recommendations draw on the site's security configuration and permissions.",
+      "claim": "Microsoft says preview features are not meant for production use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/security-agent",
-      "quote": "The agent analyzes authentication settings, authorization configuration, security settings, vulnerability scan findings, and site configuration",
+      "quote": "Preview features aren't meant for production use and might have restricted functionality.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The agent uses the site's data schema to suggest access levels.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Using the site's data schema and usage patterns, it suggests appropriate access levels, such as read-only, owner-only, or full administrative control aligned with least privilege best practices.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The agent recommends least-privilege access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/security-agent",
-      "quote": "It explains existing authorization settings and recommends least-privilege access based on your site's configuration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "AI recommendations are not a guarantee of appropriate security configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/faq-security-agent",
-      "quote": "AI-generated suggestions may occasionally be overly conservative or not applicable to complex edge cases.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "summary; Risk assessment: Autonomy & actions; Governance guidance; rationale: risk",
+      "where": "summary; Risk assessment / Autonomy & actions; rationale: risk",
       "type": "behaviour",
       "claim": "The agent always requests maker approval before applying configuration changes.",
       "status": "supported",
@@ -421,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 34,
+      "where": "Risk assessment / Autonomy & actions",
       "type": "behaviour",
-      "claim": "The agent confirms what was updated after applying a change.",
+      "claim": "The agent confirms what changed after applying an approved change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/security-agent",
       "quote": "Before applying any change, it requests your approval and, once complete, confirms exactly what was updated.",
@@ -432,40 +399,106 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Change & support",
-      "type": "availability",
-      "claim": "The preview is not meant for production use.",
+      "n": 35,
+      "where": "Risk assessment / Data exposure",
+      "type": "behaviour",
+      "claim": "Recommendations are based on the site's configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/security-agent",
-      "quote": "Preview features aren't meant for production use and might have restricted functionality.",
+      "quote": "Recommendations are based on your site's configuration, so you can make informed decisions based on your environment rather than generic guidance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment / Data exposure",
+      "type": "record",
+      "claim": "The agent uses the site's data schema and permissions context to recommend access levels.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Using the site's data schema and usage patterns, it suggests appropriate access levels, such as read-only, owner-only, or full administrative control aligned with least privilege best practices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment / Security & identity",
+      "type": "behaviour",
+      "claim": "The agent recommends least-privilege access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/security-agent",
+      "quote": "It explains existing authorization settings and recommends least-privilege access based on your site's configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment / Security & identity",
+      "type": "behaviour",
+      "claim": "AI suggestions are advice rather than a guarantee of a correct configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/faq-security-agent",
+      "quote": "AI-generated suggestions may occasionally be overly conservative or not applicable to complex edge cases.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Governance guidance: Before rollout; rationale: risk",
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft advises using Security agent in development or test before promoting changes to production.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/security-agent",
-      "quote": "Use Security agent in development or test environments before promoting changes to production.",
-      "severity": null,
-      "fix": null
+      "claim": "Power Pages sites are frequently exposed to anonymous or external users.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Power Pages frequently anonymous external users table permissions data exposure. Read security-agent, faq-security-agent and search excerpts from power-pages-security and assign-table-permissions; none establishes frequency.",
+      "severity": "major",
+      "fix": "Replace the opening clause with 'Power Pages sites can be exposed to anonymous or external users'. Cite https://learn.microsoft.com/power-pages/security/power-pages-security, which describes public sites as accessible over the Internet anonymously or through identity providers."
     },
     {
       "n": 40,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft recommends validating and deploying approved changes using the organisation's standard ALM process.",
+      "claim": "Misconfigured table permissions can expose site data.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/security-agent",
-      "quote": "Validate and deploy approved changes using your organization's standard ALM process.",
+      "source": "https://learn.microsoft.com/power-pages/security/assign-table-permissions",
+      "quote": "When the Anonymous users web role is granted access to a table, any user who visits the site can access the data in the table.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/power-pages/security/assign-table-permissions to sources for the existing statement about data exposure through table permissions."
+    },
+    {
+      "n": 41,
+      "where": "Why it matters",
+      "type": "record",
+      "claim": "The agent lowers the security expertise needed to configure access.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Security agent empowers makers to set up secure access controls without needing deep security expertise.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 42,
+      "where": "front matter: defaultState; Scope",
+      "type": "default",
+      "claim": "The feature is on by default, with the roadmap stating automatic enablement for admins, makers and marketers.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Enabled for admins/makers/marketers automatically",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope",
+      "type": "record",
+      "claim": "Sovereign clouds are not listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
       "where": "front matter: licensing.model",
       "type": "licensing",
       "claim": "The licensing model is unknown.",
@@ -473,46 +506,35 @@
       "source": "https://learn.microsoft.com/power-pages/go-live/assign-licensing",
       "quote": "As you work on projects and need to establish permanent sites that don't expire, you can apply Power Pages subscriptions and convert websites from trial to production.",
       "severity": "minor",
-      "fix": "Set licensing.model to included and licensing.notes to 'This design-studio capability sits within Power Pages. The Power Pages licensing page describes a free trial and Power Pages subscriptions for permanent sites. No separate security-agent licence is published as of November 2026.' Retain https://learn.microsoft.com/power-pages/go-live/assign-licensing as the source."
-    },
-    {
-      "n": 42,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The roadmap and preview documentation do not state a separate security-agent licence.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages security agent licensing pricing Copilot Credits consumption meter general availability; \"Power Pages\" \"security agent\" \"licensing\". Read roadmap, security/security-agent, faq-security-agent, go-live/assign-licensing and Power Platform licensing FAQs.",
-      "severity": "minor",
-      "fix": "Replace 'The roadmap and Learn pages state no separate licence or meter' in the cost rationale with 'The roadmap and preview documentation do not specify a separate security-agent licence or meter as of November 2026'."
-    },
-    {
-      "n": 43,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The roadmap and preview Learn article do not specify a security-agent meter or credit charge.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages security agent licensing pricing Copilot Credits consumption meter general availability; \"Power Pages\" \"security agent\" \"licensing\". Read roadmap, security/security-agent, faq-security-agent and product licensing guidance; no security-agent meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Security-agent pricing and a consumption model for general availability are not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages security agent licensing pricing Copilot Credits consumption meter general availability; \"Power Pages\" \"security agent\" \"licensing\". Read security/security-agent, faq-security-agent, go-live/assign-licensing and product licensing FAQs; no feature-specific GA pricing found.",
-      "severity": null,
-      "fix": null
+      "fix": "Set licensing.model to 'included' and licensing.notes to 'This design-studio capability sits within Power Pages. The Power Pages licensing page describes a free trial and Power Pages subscriptions for permanent sites. No separate security-agent licence is published as of December 2026.' Retain https://learn.microsoft.com/power-pages/go-live/assign-licensing."
     },
     {
       "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The roadmap and preview documentation do not specify a separate security-agent licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages security agent licensing pricing Copilot Credits consumption meter general availability; \"Power Pages\" \"security agent\" licensing. Read roadmap, security-agent, faq-security-agent, assign-licensing and Power Platform licensing FAQ search excerpts.",
+      "severity": "minor",
+      "fix": "Replace 'The roadmap and Learn pages state no separate licence or meter' in the cost rationale with 'The roadmap and preview documentation do not specify a separate security-agent licence or meter as of December 2026'."
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate security-agent meter or credit charge is documented on the roadmap or preview Learn article.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages security agent licensing pricing Copilot Credits consumption meter general availability. Read roadmap, security-agent, faq-security-agent, assign-licensing and licensing FAQ excerpts; Copilot Studio meter results did not identify this maker assistant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Power Pages licensing page describes subscriptions for permanent underlying sites.",
+      "claim": "The Power Pages licensing page describes subscriptions for permanent sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/go-live/assign-licensing",
       "quote": "As you work on projects and need to establish permanent sites that don't expire, you can apply Power Pages subscriptions and convert websites from trial to production.",
@@ -520,10 +542,54 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 48,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "General-availability pricing and any security-agent-specific consumption model are not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages security agent licensing pricing Copilot Credits consumption meter general availability; \"Power Pages\" \"security agent\" licensing. Read security-agent, faq-security-agent, assign-licensing, roadmap and Power Platform licensing FAQ excerpts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance / Before rollout; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft advises using the agent in development or test environments before production.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/security-agent",
+      "quote": "Use Security agent in development or test environments before promoting changes to production.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance guidance / At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends reviewing proposed changes before approving write actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/security-agent",
+      "quote": "Review all proposed configuration changes before approving write actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment / Change & support; Governance guidance / At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends validating and deploying approved changes through the organization's standard ALM process.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/security-agent",
+      "quote": "Validate and deploy approved changes using your organization's standard ALM process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The tenant publishing setting is at Power Platform admin center > Manage > Tenant settings > Publish Copilots with AI features.",
+      "claim": "Publish Copilots with AI features is at Power Platform admin center > Manage > Tenant settings > Publish Copilots with AI features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/tenant-settings",
       "quote": "In the navigation pane, select Manage. ... In the Manage pane, select Tenant settings. ... Publish Copilots with AI features ... Allows Copilot authors to publish from Copilot Studio when AI features are enabled.",
@@ -531,21 +597,21 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 53,
       "where": "controls[0].api; Governance controls table",
       "type": "absence",
-      "claim": "No automation operation is documented for the Publish Copilots with AI features setting.",
+      "claim": "An automation operation setting Publish Copilots with AI features is not yet documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Publish Copilots with AI features tenant setting PowerShell Set-TenantSettings power platform API publish bots generative AI; Power Platform update tenant settings enableOpenAiBotPublishing API. Read list-tenantsettings: enableOpenAiBotPublishing is documented as unused.",
+      "quote": "Searched: \"Publish Copilots with AI features\" PowerShell API tenant settings; \"Publish Copilots with AI features\" \"Set-TenantSettings\". Read tenant-settings, list-tenantsettings and security-and-governance; enableOpenAiBotPublishing is documented as unused.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 54,
       "where": "controls[0].note; Governance controls table",
       "type": "applicability",
-      "claim": "The tenant publishing control governs site chatbot configuration rather than being a documented Security agent control.",
+      "claim": "The tenant publishing setting governs publishing AI-enabled site chatbots.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/copilot-hub",
       "quote": "Chat agent (site Copilot) specific setting: If the setting for \"Publish bots with AI\" is disabled at the tenant level, admins are unable to configure site Copilot at the environment level.",
@@ -553,65 +619,76 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 55,
       "where": "controls[0].note; Governance controls table",
       "type": "absence",
-      "claim": "Microsoft has not confirmed that the tenant chatbot publishing setting applies to Security agent.",
+      "claim": "Microsoft has not confirmed that the tenant chatbot publishing setting applies to the design-studio security agent.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Publish Copilots with AI features tenant setting PowerShell Set-TenantSettings power platform API publish bots generative AI; \"Power Pages\" \"security agent\" \"disable\". Read tenant-settings, copilot-hub, copilot-governance and security/security-agent; no such applicability stated.",
+      "quote": "Searched: Power Pages security agent disable enable switch tenant environment site access roles privileges approval audit logs chat start scan. Read security-agent, faq-security-agent, tenant-settings, copilot-hub and security-and-governance; publishing reach names Copilot Studio agents.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 56,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Power Pages environment AI settings are reached at Power Platform admin center > Copilot Hub > Power Pages > Settings.",
+      "claim": "Power Pages AI settings are reached at Power Platform admin center > Copilot Hub > Power Pages > Settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/copilot-hub#admin-experience",
       "quote": "To view or update these settings, navigate to Copilot hub > Power Pages > Settings in the Power Platform admin center.",
       "severity": "minor",
-      "fix": "The path stops on the correct settings page. Extend it to 'Copilot Hub > Power Pages > Settings > Power Pages > feature > environment > Set up/Edit > Set up > option', following https://learn.microsoft.com/power-pages/admin/copilot-hub#admin-experience; the second Power Pages is the product filter and option is the desired choice on the Set up page."
+      "fix": "Extend the path to 'Copilot Hub > Power Pages > Settings > Power Pages > feature > environment > Set up/Edit > Set up > option', following https://learn.microsoft.com/power-pages/admin/copilot-hub#admin-experience. The second Power Pages is the product filter; option is the desired setting on the Set up page."
     },
     {
-      "n": 51,
+      "n": 57,
       "where": "controls[1].api; Governance controls table",
       "type": "absence",
-      "claim": "No automation operation is documented for the Copilot hub Power Pages environment maker-AI control.",
+      "claim": "An API or command for the Copilot hub's Power Pages per-environment AI configuration is not yet documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages Copilot hub maker AI features environment settings API PowerShell pac admin enable disable; Power Pages maker Copilot enable disable environment API pac pages security agent site setting table. Read copilot-hub and CLI, Set-TenantSettings and generative-AI cmdlet excerpts.",
+      "quote": "Searched: Power Pages Copilot hub AI features environment settings PowerShell Power Platform API pac admin; \"Power Pages\" \"Copilot\" \"environment\" \"API\" governance settings. Read copilot-hub, copilot-governance, list-tenantsettings and admin-api/CLI search excerpts.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[1].note; Governance controls table; Governance controls prose",
+      "n": 58,
+      "where": "controls[1].note; Governance controls table and prose",
       "type": "applicability",
-      "claim": "Copilot hub can enable or disable AI features for makers in specific environments.",
+      "claim": "Copilot hub controls whether makers in specific environments can use AI features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/copilot-hub",
-      "quote": "Enable or disable AI features for makers: Control whether makers in specific environments can use AI features.",
+      "quote": "Enable or disable AI features for makers Control whether makers in specific environments can use AI features.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
+      "n": 59,
+      "where": "controls[3].ui and .api; controls[1].note; Governance controls table and prose",
+      "type": "absence",
+      "claim": "A separate switch specific to the security agent is not documented on the admin UI or API surfaces.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages security agent disable enable switch tenant environment site; \"Power Pages\" \"security agent\" \"disable\". Read security-agent, faq-security-agent, copilot-hub, copilot-governance, tenant-settings and Power Pages admin API search excerpts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
       "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Site security scanning is reached in Power Pages design studio at Security workspace > Run scan.",
+      "claim": "Site scanning is reached in Power Pages design studio at Security workspace > Run scan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/security-scan",
       "quote": "Use the Security workspace to run the scan. ... Select the Run Deep Scan button. ... returning to the Run scan section of the Security workspace.",
       "severity": "minor",
-      "fix": "Replace the path with 'Security workspace > Run scan > Run Deep Scan'. Add https://learn.microsoft.com/power-pages/getting-started/use-security-workspace to sources for navigation into Security; keep https://learn.microsoft.com/power-pages/security/security-scan as the control reference."
+      "fix": "Replace the path with 'Security workspace > Run scan > Run Deep Scan'. Add https://learn.microsoft.com/power-pages/getting-started/use-security-workspace to sources, which says to open design studio and select Security in the left pane; retain https://learn.microsoft.com/power-pages/security/security-scan as the control reference."
     },
     {
-      "n": 54,
-      "where": "controls[2].api; Governance controls table; Governance controls prose",
+      "n": 61,
+      "where": "controls[2].api; Governance controls table and prose",
       "type": "command",
-      "claim": "The printed Power Platform API POST endpoint with api-version=2024-10-01 starts a website deep scan.",
+      "claim": "The Power Platform API starts a website deep scan with POST https://api.powerplatform.com/powerpages/environments/{environmentId}/websites/{id}/scan/deep/start?api-version=2024-10-01.",
       "status": "supported",
       "source": "https://learn.microsoft.com/rest/api/power-platform/powerpages/websites/start-deep-scan",
       "quote": "Start deep scan for a Power Pages website. POST https://api.powerplatform.com/powerpages/environments/{environmentId}/websites/{id}/scan/deep/start?api-version=2024-10-01",
@@ -619,109 +696,43 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[3].ui/api; controls[1].note; Governance controls prose; Open questions",
-      "type": "absence",
-      "claim": "A switch specific to the Security agent is not documented on either the UI or automation surface.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Power Pages\" \"security agent\" \"disable\"; Power Pages maker Copilot enable disable environment API pac pages security agent site setting table. Read security/security-agent, faq-security-agent, copilot-hub, copilot-governance and admin API/CLI excerpts; no specific switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
+      "n": 62,
       "where": "controls[3].note; Governance controls table",
       "type": "absence",
-      "claim": "The feature documentation does not specify the roles or privileges required to use the Security agent.",
+      "claim": "The feature documentation does not specify the roles or privileges required to use the security agent.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Power Pages\" \"security agent\" \"roles\" \"privileges\". Read security/security-agent and faq-security-agent in full and admin-roles/RBAC search excerpts; the feature documentation names makers but gives no required security role or privilege.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Copilot hub manages governance settings for Copilot features in Power Pages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/admin/copilot-hub",
-      "quote": "Going forward, all governance settings for Copilot features must be managed through the Copilot hub.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The older tenant-level generative-AI governance configuration is deprecated.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/admin/copilot-hub",
-      "quote": "The tenant-level governance configuration feature is now deprecated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The older generative-AI governance control covers AI experiences for site users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/admin/copilot-governance",
-      "quote": "As an administrator, you can choose to disable Generative AI features for your website users. ... The following AI-powered experiences are governed separately and are not covered by this control: ... Maker experiences",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The FAQ describes a wider security-agent system that includes scheduled vulnerability scanning.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/faq-security-agent",
-      "quote": "It combines scheduled vulnerability scanning, real-time traffic anomaly detection, and guided remediation to assist non-security-expert makers in maintaining a secure posture.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "A Security agent chat command that starts a scan is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Power Pages\" \"security agent\" \"scan\" \"prompt\". Read security/security-agent, faq-security-agent and security/security-scan; chat prompts summarize or analyze findings, while scan initiation is documented as Run Deep Scan or the admin API.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Admins can initiate scans from the admin center security pages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/admin/admin-center-security",
-      "quote": "Site-specific details, including the scan status, scan score (number of passed/failed checks), if the scan is completed, a view of the scan results, and an option to initiate the scan.",
+      "quote": "Searched: \"Power Pages\" \"security agent\" \"roles\"; Power Pages security agent access roles privileges. Read security-agent and faq-security-agent in full and workspace/RBAC search excerpts; the feature articles specify no access role or privilege.",
       "severity": null,
       "fix": null
     },
     {
       "n": 63,
-      "where": "Governance controls",
+      "where": "Governance controls prose",
       "type": "behaviour",
-      "claim": "The chat assistant's security posture review analyzes scan findings.",
+      "claim": "The older tenant-level governance configuration is deprecated in favor of Copilot hub.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/security-agent",
-      "quote": "The agent analyzes authentication settings, authorization configuration, security settings, vulnerability scan findings, and site configuration",
+      "source": "https://learn.microsoft.com/power-pages/admin/copilot-hub#admin-experience",
+      "quote": "The tenant-level governance configuration feature is now deprecated. ... Going forward, all governance settings for Copilot features must be managed through the Copilot hub.",
       "severity": null,
       "fix": null
     },
     {
       "n": 64,
-      "where": "Governance controls",
+      "where": "Governance controls prose",
       "type": "applicability",
-      "claim": "The older generative-AI governance control does not cover maker experiences.",
+      "claim": "The older governance control covers AI-powered experiences for website users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/admin/copilot-governance",
+      "quote": "As an administrator, you can choose to disable Generative AI features for your website users. This setting allows you to control which websites can have AI powered experiences for their users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls prose",
+      "type": "applicability",
+      "claim": "Maker experiences are not covered by the older tenant-level user governance control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/copilot-governance",
       "quote": "The following AI-powered experiences are governed separately and are not covered by this control: ... Maker experiences",
@@ -729,33 +740,66 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "What's changing",
+      "n": 66,
+      "where": "Governance controls prose",
       "type": "behaviour",
-      "claim": "The agent troubleshoots authentication and sign-in problems.",
+      "claim": "The FAQ describes a wider security agent system that includes scheduled vulnerability scanning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/faq-security-agent",
+      "quote": "It combines scheduled vulnerability scanning, real-time traffic anomaly detection, and guided remediation to assist non-security-expert makers in maintaining a secure posture.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "The chat assistant's security posture review analyzes vulnerability scan findings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/security-agent",
-      "quote": "Configure authentication providers, validate authentication settings, and diagnose common sign-in problems.",
+      "quote": "The agent analyzes authentication settings, authorization configuration, security settings, vulnerability scan findings, and site configuration",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls prose",
+      "type": "absence",
+      "claim": "A chat command that starts a security scan is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Power Pages\" \"security agent\" \"start\" \"scan\"; Power Pages security agent chat start scan. Read security-agent, faq-security-agent, security-scan and CLI/API excerpts; scheduled scanning and API/CLI initiation are documented, not a chat scan-start command.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls prose",
+      "type": "admin-path",
+      "claim": "Administrators can initiate site scans from the security pages of the Power Platform admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/admin/admin-center-security",
+      "quote": "On the left pane, select Security. ... Under Products, select Power Pages. ... Site-specific details, including the scan status, scan score ... a view of the scan results, and an option to initiate the scan.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-30T10:32:08.202Z",
+    "at": "2026-12-20T05:56:50.650Z",
     "summary": {
       "links": 11,
-      "unreachable": 10,
+      "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/power-pages/security/security-agent",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=577809",
@@ -764,48 +808,48 @@
       },
       {
         "url": "https://learn.microsoft.com/power-pages/faq-security-agent",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-pages/go-live/assign-licensing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-pages/admin/copilot-hub",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-pages/admin/copilot-governance",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/tenant-settings",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-pages/security/security-scan",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/rest/api/power-platform/powerpages/websites/start-deep-scan",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-pages/admin/copilot-hub#admin-experience",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-pages/admin/admin-center-security",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -814,58 +858,47 @@
         "side": "ui",
         "governs": "Publish Copilots with AI features (tenant setting)",
         "docs": "https://learn.microsoft.com/power-platform/admin/tenant-settings",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Tenant settings",
           "Publish Copilots with AI features"
         ],
-        "missing": [
-          "Manage",
-          "Tenant settings",
-          "Publish Copilots with AI features"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "AI features for Power Pages per environment",
         "docs": "https://learn.microsoft.com/power-pages/admin/copilot-hub#admin-experience",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Copilot Hub",
           "Power Pages",
           "Settings"
         ],
-        "missing": [
-          "Copilot Hub",
-          "Power Pages",
-          "Settings"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Security scan of a site",
         "docs": "https://learn.microsoft.com/power-pages/security/security-scan",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Security workspace",
           "Run scan"
         ],
-        "missing": [
-          "Security workspace",
-          "Run scan"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Security scan of a site",
         "docs": "https://learn.microsoft.com/rest/api/power-platform/powerpages/websites/start-deep-scan",
-        "reachable": false,
+        "reachable": true,
         "token": "api.powerplatform.com/powerpages/environments/{environmentId}/websites/{id}/scan/deep/start",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -891,6 +924,12 @@
     },
     {
       "date": "2026-11-23",
+      "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-30",
       "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"

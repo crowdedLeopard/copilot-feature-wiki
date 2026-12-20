@@ -96,10 +96,12 @@ changes:
     note: "Corrected the admin path for connection access permissions to the details pane's Permissions section, and noted that permissions cannot be updated after a connection is created."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-01"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

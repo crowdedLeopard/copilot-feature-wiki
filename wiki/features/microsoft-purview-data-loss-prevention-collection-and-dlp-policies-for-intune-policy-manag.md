@@ -123,15 +123,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-01"
+  status: "verified-with-gaps"
+  date: "2026-12-20"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -231,4 +233,10 @@ The third row states a gap: at the time of writing (November 2026), Learn docume
 risk: Medium. Microsoft has not stated the new control's default; this assessment assumes today's mobile data protection behaviour continues, rather than asserting what happens on arrival. The roadmap plans content-aware evaluation of clipboard actions against Purview DLP policies.
 cost: Low. The only cost the sources show is admin time; the licence and any meter for this mobile capability are not yet published, so budget requests should wait for Microsoft's licensing page.
 impact: Medium. People who use Intune MAM-protected apps on mobile devices would notice clipboard actions being evaluated; admins in Purview and Intune configure it. Roughly who is affected depends on policy scope.
+-->
+
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The Purview service description says there are no licensing requirements to apply collection policies. | Found: There are no licensing requirements to apply collection policies. | Fix: Keep the attributed service-description statement, but add to the licensing notes and Cost and licensing: 'However, the collection-policy reference says collection policies require Purview E5 (or equivalent) per-seat licenses and are unavailable in the Purview portal without them; Microsoft's pages differ on this requirement.' Cite https://learn.microsoft.com/purview/collection-policies-policy-reference. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
 -->

@@ -92,15 +92,17 @@ changes:
     note: "Corrected the PowerShell step: Get-VivaModuleFeature needs the module ID and returns the feature ID. Narrowed the admin-role gap to the feature-level delegated role, and removed the change-log checklist step."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 71 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 71
+  confirmed: 70
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -202,10 +204,10 @@ cost: Low. The control sits inside the Glint and Insights integration, which nee
 impact: Low. Viva Glint and Viva Insights administrators notice the change. The control excludes selected people and groups from data shared with Glint; whether it removes previously imported data is not stated.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The exclusion policy starts no action of its own. | Found: Searched: "Allow data sharing from Viva Insights" actions policy processing. Read roadmap record, export page, Glint setup page and VFAM policy documentation; they describe exclusions, not an absolute absence of policy-triggered actions. | Fix: Remove 'No change: the exclusion policy starts no action of its own.' Retain the following sentence about the attributes and programmes a Glint admin selects.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The exclusion policy starts no action of its own. | Found: Searched: "Allow data sharing from Viva Insights" "actions". Read roadmap, export, Glint setup, VFAM and policy PowerShell pages; they describe exclusion and policy processing, not an absolute absence of policy-triggered actions. | Fix: Remove 'No change: the exclusion policy starts no action of its own.' Retain the following sentence about Glint importing the attributes and programmes an admin selects.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Configuration > Microsoft Viva Integrations > Viva Insights > Import Viva Insights data > Manage Integration reaches the Glint integration management page. | Found: select the Configuration symbol and then Viva Insights from the Microsoft Viva Integrations section. ... Select Manage Integration. The Import Viva Insights data page opens. | Fix: Retain the route and add to controls[2].note: 'In Manage Integration, use + Add attributes to add attributes; use the ellipses beside an imported attribute to edit, customize or delete it. For programmes, select Enabled Programs, then + Add Programs, or the ellipses beside a programme > Remove program.' These final controls are documented at https://learn.microsoft.com/viva/glint/setup/insights-to-glint. | Source: https://learn.microsoft.com/viva/glint/setup/insights-to-glint
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Configuration > Microsoft Viva Integrations > Viva Insights > Import Viva Insights data > Manage Integration reaches Glint's integration management, where attributes and programmes are managed. | Found: select the Configuration symbol and then Viva Insights from the Microsoft Viva Integrations section. ... the Set up integration button now reads Manage Integration. Select Manage Integration. The Import Viva Insights data page opens. | Fix: Keep the route and append to controls[2].note: 'In Manage Integration, use + Add attributes to add attributes or the ellipses beside an attribute to edit, customize or delete it. For programmes, select Enabled Programs, then + Add Programs, or the ellipses beside a programme > Remove program.' These controls are documented at https://learn.microsoft.com/viva/glint/setup/insights-to-glint. | Source: https://learn.microsoft.com/viva/glint/setup/insights-to-glint
 -->

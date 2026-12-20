@@ -118,15 +118,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-20"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -233,8 +235,8 @@ cost: Variable. In pay-as-you-go environments, the preview Power Automate flow-r
 impact: Low. Admins, security teams and makers who run desktop flows would notice; end users would not, and the roadmap item describes an additional credential provider, not a change to existing flows.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: The Azure Key Vault guide documents Get credential use in a desktop flow with a sensitive produced variable. | Found: Define the name of the variable you create. This variable is marked as "sensitive" and can't be changed. This means the value of this variable isn't stored in the logs. | Fix: Add after the existing-credentials discussion: "The Azure Key Vault guide also retains a limitation saying 'Currently, this feature is available only for desktop flow connections', despite documenting Get credential use in desktop flows." The conflicting passages are at https://learn.microsoft.com/power-automate/desktop-flows/create-azurekeyvault-credential; Secure your data also documents use in desktop flows. | Source: https://learn.microsoft.com/power-automate/desktop-flows/create-azurekeyvault-credential
+- [supported, minor] Risk assessment: Data exposure / behaviour: The Azure Key Vault guide documents Get credential use inside desktop flows with a sensitive produced variable. | Found: Define the name of the variable you create. This variable is marked as "sensitive" and can't be changed. ... Limitations: Currently, this feature is available only for desktop flow connections. | Fix: Add: "The Azure Key Vault guide also retains a limitation saying 'Currently, this feature is available only for desktop flow connections', despite documenting Get credential use in desktop flows." Cite https://learn.microsoft.com/power-automate/desktop-flows/create-azurekeyvault-credential. | Source: https://learn.microsoft.com/power-automate/desktop-flows/create-azurekeyvault-credential
 -->

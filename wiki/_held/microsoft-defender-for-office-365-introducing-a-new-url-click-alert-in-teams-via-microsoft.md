@@ -96,18 +96,20 @@ changes:
     note: "Corrected: Safe Links permissions now limited to the Email & collaboration and Exchange Online RBAC model they are documented for."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 55 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-01"
+  status: "held"
+  date: "2026-12-20"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 49
+  claims: 55
+  confirmed: 53
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "2d9843f2eadd591448f3f8cdcfa59267"
 ---
 
@@ -201,10 +203,12 @@ cost: Low. The URL click alert policies require E5/G5 or a Defender for Office 3
 impact: Low. Only the security team notices: new High-severity alerts appear on the Defender portal Alerts page and in any notification emails.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.model / consistency: The licensing model is included, despite the documented alternative add-on entitlement. | Found: Page: model: "included". Microsoft: E5/G5 or Defender for Office 365 Plan 2 add-on subscription. | Fix: Set licensing.model to "mixed" to represent inclusion through E5/G5 and entitlement through a Defender for Office 365 Plan 2 add-on. Retain the existing licensing notes, which correctly name both routes, and the conditional cost rationale for tenants already holding the licence. | Source: https://learn.microsoft.com/defender-xdr/alert-policies
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Teams control is reached through the printed Defender portal Safe Links policy and Edit protection settings route. | Found: select Edit protection settings at the bottom of the Protection settings section. In the URL & click protection settings flyout that opens, select the check box in the Teams section | Fix: Finish controls[0].ui.path with the documented option: 'Email & collaboration > Policies & rules > Threat policies > Policies > Safe Links > policy > Protection settings > Edit protection settings > URL & click protection settings > Teams > On: Safe Links checks a list of known, malicious links when users click links in Microsoft Teams. URLs are not rewritten'. The existing safe-links-policies-configure source supplies the initial navigation; the cited quick-configuration page supplies the remaining steps. | Source: https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The click-through setting is reached through the printed Safe Links editing route to Click protection settings > Track user clicks. | Found: Track user clicks: Leave this option selected to enable the tracking user clicks on URLs. If you select this option, the following options are available: ... Let users click through to the original URL | Fix: Append ' > Let users click through to the original URL' to controls[2].ui.path. The existing mdo-support-teams-quick-configure source confirms the 'Protection settings > Edit protection settings > URL & click protection settings' portion that the deterministic pre-check did not find on this row's cited page. | Source: https://learn.microsoft.com/defender-office-365/safe-links-policies-configure
-- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The checklist asks administrators to check analyst role assignments, but the controls table has no corresponding permissions control. | Found: Confirm that analysts hold a role that can view Threat management alerts, such as Security Reader or Security Administrator. ... Controls cover Teams Safe Links, built-in alert policies and click-through. | Fix: Remove the checklist bullet 'Confirm that analysts hold a role that can view Threat management alerts, such as Security Reader or Security Administrator.' Keep the verified role information in Risk assessment and Scope; do not add a control row.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Defender portal Safe Links editing path reaches the Teams protection section. | Found: select Edit protection settings at the bottom of the Protection settings section. In the URL & click protection settings flyout that opens, select the check box in the Teams section | Fix: Set controls[0].ui.path to 'Email & collaboration > Policies & rules > Threat policies > Policies > Safe Links > policy > Protection settings > Edit protection settings > URL & click protection settings > Teams > On: Safe Links checks a list of known, malicious links when users click links in Microsoft Teams. URLs are not rewritten'. Apply the same completion to the rendered table. The already-cited https://learn.microsoft.com/defender-office-365/safe-links-policies-configure confirms the initial navigation; the quick-configuration page confirms the editing route and option. | Source: https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed Safe Links editing route reaches Click protection settings > Track user clicks, under which the click-through option is available. | Found: Track user clicks: Leave this option selected to enable the tracking user clicks on URLs. If you select this option, the following options are available: ... Let users click through to the original URL | Fix: Set controls[2].ui.path to 'Email & collaboration > Policies & rules > Threat policies > Policies > Safe Links > policy > Protection settings > Edit protection settings > URL & click protection settings > Click protection settings > Track user clicks > Let users click through to the original URL'. Apply the same completion to the rendered table. The already-cited https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure confirms the Protection settings > Edit protection settings > URL & click protection settings route. | Source: https://learn.microsoft.com/defender-office-365/safe-links-policies-configure
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist asks administrators to check analyst role assignments, but the controls table has no corresponding permissions control. | Found: Confirm that analysts hold a role that can view Threat management alerts, such as Security Reader or Security Administrator. The three control rows cover Teams Safe Links, built-in alert policies and click-through, not role assignment. | Fix: Remove the At rollout bullet 'Confirm that analysts hold a role that can view Threat management alerts, such as Security Reader or Security Administrator.' Retain the supported role information in Risk assessment and Scope; do not add a control row.
 -->

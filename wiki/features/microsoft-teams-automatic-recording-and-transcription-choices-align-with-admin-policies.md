@@ -28,6 +28,9 @@ sources:
   - title: "MC1508234: (Updated) Microsoft Teams: Automatic recording and transcription options align with admin policies"
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1508234"
     kind: "message-center"
+  - title: "Release notes for Microsoft Teams admin features"
+    url: "https://learn.microsoft.com/officeupdates/teams-admin#december-16-2026"
+    kind: "learn"
   - title: "Manage Teams meeting auto recording"
     url: "https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording"
     kind: "learn"
@@ -92,7 +95,7 @@ controls:
     note: "None documented at the time of writing (November 2026); Microsoft's notice says the feature is enabled automatically."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-11-23"
+updated: "2026-12-20"
 roadmapModified: "2026-11-12T01:50:56"
 changes:
   - date: "2026-11-16"
@@ -113,19 +116,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 101 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-20"
+    note: "Correction: What's changing no longer says Learn does not describe the change; it now cites the Teams admin release notes of 16 December 2026, which describe the policy-aligned choices and Record only."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 100 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-20"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 101
+  claims: 100
   confirmed: 100
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "e1035dff81141f5e0b2fd05e36c485d2"
+  contradicted: 0
+  attempts: 0
+  hash: "664b008c7b49b0d349957b05cf636acc"
 ---
 
 ## What's changing
@@ -136,7 +143,7 @@ Microsoft's notice MC1508234 gives the combinations. Recording allowed and trans
 
 The roadmap item is Rolling out, with a target of November CY2026, in Targeted Release and General Availability, on Android, Desktop, iOS and Mac. The notice (last updated 10 November 2026) gives the schedule Microsoft sent tenants: Targeted Release from mid-November 2026, expected to complete by end of November 2026, and General Availability (Worldwide) from early December 2026, expected to complete by mid-December 2026. It sets no act-by date; its end date is 2027-01-15. It lists Teams desktop, web and mobile clients that support Meeting options.
 
-Microsoft Learn does not yet describe the new behaviour. At the time of writing (November 2026) the auto recording page does not mention Record only or Transcribe only, and it states that its setting "doesn't apply to transcripts". What follows about the new behaviour is the roadmap's and the notice's description.
+Microsoft Learn now describes the policy-aligned choices and Record only in the [Teams admin release notes](https://learn.microsoft.com/officeupdates/teams-admin#december-16-2026) dated 16 December 2026. At the time of writing (November 2026) the auto recording page does not mention Record only or Transcribe only, and it states that its setting "doesn't apply to transcripts". What follows about the new behaviour is the roadmap's and the notice's description.
 
 ## Why it matters
 
@@ -219,10 +226,4 @@ Learn says there is no admin policy for **Record and transcribe automatically** 
 risk: Low. The change narrows the automatic choices organisers see to those their meeting policies allow; the only new choice, Record only, appears only where recording is permitted by policy.
 cost: Low. The only cost the sources show is admin and communication time; Microsoft has not published a licence requirement or meter for this change at the time of writing (November 2026).
 impact: Medium. Meeting organisers see a changed Record and transcribe automatically menu, and the setting disappears where both policies block it. It arrives without admin action.
--->
-
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: final paragraph / absence: Microsoft Learn does not yet describe the new behaviour. | Found: Meeting organizers see only the automatic recording and transcription options allowed by their organization's meeting policies. A new Record only option lets organizers automatically start recording without starting transcription. | Fix: Replace 'Microsoft Learn does not yet describe the new behaviour' with 'Microsoft Learn now describes the policy-aligned choices and Record only in the Teams admin release notes dated 16 December 2026.' Cite and add https://learn.microsoft.com/officeupdates/teams-admin#december-16-2026 to sources. Retain the narrower observation about the auto recording page. | Source: https://learn.microsoft.com/officeupdates/teams-admin
 -->

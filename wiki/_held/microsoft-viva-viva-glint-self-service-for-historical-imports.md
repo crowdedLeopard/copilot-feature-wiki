@@ -76,18 +76,20 @@ changes:
     note: "New briefing: planned self-service historical import for Viva Glint, with today's Advanced Configuration route, roles and licensing."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 66 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 83 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-30"
+  status: "held"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 64
-  unconfirmed: 1
+  claims: 83
+  confirmed: 80
+  unconfirmed: 2
   contradicted: 1
-  attempts: 0
+  attempts: 1
   hash: "99b64f0b9729709838a4425b6b2e6bc6"
 ---
 
@@ -186,11 +188,12 @@ cost: Low. Viva Glint needs a Viva Suite or Viva Glint subscription and no price
 impact: Low. Only Viva Glint administrators use the import; managers and leaders notice only when historical trend data appears in their reports.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first sentence / behaviour: The new route does not change who can see Viva Glint data. | Found: Searched: Viva Glint self service historical imports changes reporting data access permissions visibility. Read roadmap, import-historical-response-data and role-definitions; none states that the new route leaves data visibility unchanged. | Fix: Replace the first sentence with: 'The roadmap describes a simpler way to load past survey results; for most tenants, the main benefit is likely to be HR analytics convenience.'
+- [unsupported, blocker] summary; rationale: impact / role: Only Viva Glint administrators use the new self-service historical import. | Found: Searched: "Viva Glint" "self service" "historical" admin roles permissions. Read roadmap, import-historical-response-data and role-definitions; none states an exclusive role restriction for the new route. | Fix: In the summary, replace 'Only admins use it;' with 'The roadmap describes an admin performing the import;'. In the impact rationale, replace 'Only Viva Glint administrators use the import' with 'The roadmap describes an admin performing the import'.
+- [unsupported, major] Why it matters: first sentence / behaviour: The new route changes how historical results are loaded, not who can see Viva Glint data. | Found: Searched: Viva Glint self service historical imports changes reporting data access permissions visibility. Read roadmap, import-historical-response-data, role-definitions and reporting-setup search excerpt; no assurance that the new route leaves data visibility unchanged. | Fix: Replace the first sentence with: 'The roadmap describes a simpler way to load past survey results; for most tenants, the main benefit is likely to be HR analytics convenience.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; rendered controls table; Governance guidance: Before rollout / admin-path: Advanced Configuration access is reached through Viva Glint > Configuration > Employees > People > user > Service Admin: Advanced Configuration Access. | Found: On the user's detail page, in Service Admin: Advanced Configuration Access, select the pencil symbol to edit. ... In the dialog, turn on Advanced Configuration access and select Save. | Fix: Extend controls[2].ui.path to 'Configuration > Employees > People > user > Service Admin: Advanced Configuration Access > Advanced Configuration access'. The current path reaches the correct section but stops before the dialog's control; the existing note already explains the pencil icon. | Source: https://learn.microsoft.com/viva/glint/setup/understand-advanced-configuration
-- [contradicted, minor] Governance guidance: After rollout; controls / consistency: The checklist instructs readers to restore Tenure Groups and Age Groups, but the controls table has no derived-attributes row. | Found: After rollout: 'add Tenure Groups and Age Groups back if they were disabled.' Controls cover only new-route availability, Service Admin assignment and Advanced Configuration access. | Fix: Remove 'and add Tenure Groups and Age Groups back if they were disabled' from the After rollout checklist bullet. Keep the existing description of today's derived-attribute prerequisite in Risk assessment; do not add a control row as part of this correction.
+- [supported, minor] controls[2].ui; rendered controls table; Governance guidance: Before rollout / admin-path: Advanced Configuration access is under Viva Glint > Configuration > Employees > People > user > Service Admin: Advanced Configuration Access. | Found: On the user's detail page, in Service Admin: Advanced Configuration Access, select the pencil symbol to edit. In the dialog, turn on Advanced Configuration access and select Save. | Fix: Set controls[2].ui.path and its rendered path to 'Configuration > Employees > People > user > Service Admin: Advanced Configuration Access > Advanced Configuration access'. The existing note already explains the pencil symbol. | Source: https://learn.microsoft.com/viva/glint/setup/understand-advanced-configuration
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist tells administrators to restore Tenure Groups and Age Groups, but the controls table has no derived-attributes row. | Found: After rollout: 'add Tenure Groups and Age Groups back if they were disabled.' The controls table covers only new-route availability, Service Admin assignment and Advanced Configuration access. | Fix: Remove 'and add Tenure Groups and Age Groups back if they were disabled' from the After rollout checklist bullet. Keep the description of today's derived-attribute prerequisite in Risk assessment; do not add a control row.
 -->

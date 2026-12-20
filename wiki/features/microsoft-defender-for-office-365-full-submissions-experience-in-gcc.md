@@ -81,15 +81,17 @@ changes:
     note: "Corrected the PowerShell command for mailbox-only reporting in the controls table, and set the licensing model to included from the published GCC licence requirement for Defender for Office 365."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 52 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 51
+  claims: 53
+  confirmed: 52
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -179,8 +181,8 @@ cost: Low. Microsoft published no licence or meter for this item; the only cost 
 impact: Low. Only security administrators in GCC tenants who were waiting for this item notice.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing / behaviour: Microsoft never published a description of what the full experience would include. | Found: Searched: Defender Office 365 "full submissions experience" "GCC"; "488097" "Full Submissions" GCC licensing default rollout. Read the current record, submissions-admin and mdo-gov; none establishes what Microsoft published historically. | Fix: Replace 'Microsoft never published a description of what the full experience would include' with 'the current roadmap description does not say what the full experience would include'.
+- [unsupported, major] What's changing / behaviour: Microsoft never published a description of what the full experience would include. | Found: Searched: Microsoft Defender Office 365 full submissions experience GCC roadmap 488097. Read the current record, submissions-admin, mdo-gov and Learn's returned What's new excerpts; none establishes what Microsoft published historically. | Fix: Replace 'Microsoft never published a description of what the full experience would include' with 'the current roadmap description does not say what the full experience would include'.
 -->

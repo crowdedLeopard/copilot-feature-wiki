@@ -52,15 +52,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 52 statements not yet confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 52 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 65 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-20"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 50
+  claims: 65
+  confirmed: 63
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -161,11 +163,11 @@ cost: Low. The only cost the sources show is admin and helpdesk time to communic
 impact: High. MC1269864 says all Teams users are affected and that muted chats move out of the main list into a separate section by default, which changes what every user sees.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Chats are moved in these sections by the user's own drag and drop. | Found: Searched: "Muted chats" "Meeting chats" sections drag drop notifications autonomous actions. Read MC1269864, roadmap and teamworkSection. The notice documents dragging sections to reorder them, not dragging chats in these system sections. | Fix: Replace the Autonomy & actions bullet with: 'No change: chats are grouped automatically according to the muted-chat and meeting-chat rules described above; users can drag and drop the sections to reorder them.' MC1269864 states both behaviours.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts on a user's behalf. | Found: Searched: "Muted chats" "Meeting chats" sections drag drop notifications autonomous actions. Read MC1269864, roadmap and teamworkSection; no passage supports this categorical statement. | Fix: Remove 'Nothing acts on a user's behalf.' Keep the bullet confined to the documented automatic grouping and user-controlled section reordering.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Chats are moved in these sections by the user's own drag and drop. | Found: Searched: "Muted chats" "Meeting chats" sections drag drop notifications autonomous actions. Read MC1269864, roadmap and teamworkSection; the notice documents dragging sections to reorder them, not dragging chats in these system sections. | Fix: Replace the Autonomy & actions bullet with: 'No change: chats are grouped automatically according to the muted-chat and meeting-chat rules described above; users can drag and drop the sections to reorder them.' MC1269864 documents automatic grouping and section reordering.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts on a user's behalf. | Found: Searched: "Muted chats" "Meeting chats" sections drag drop notifications autonomous actions. Read MC1269864, roadmap and teamworkSection; none states this categorical absence of actions on a user's behalf. | Fix: Remove 'Nothing acts on a user's behalf.' Keep the bullet confined to the documented automatic grouping and user-controlled section reordering.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; Cost and licensing; Open questions; rationale: cost / licensing: The licensing model is unknown and licensing for the new sections is not yet published. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to 'included'. Use: 'Users need a Microsoft Teams licence to use Teams, except when joining meetings anonymously, as stated in Manage Teams licenses. No licence or meter specific to these sections is published at the time of writing (November 2026).' Apply this to licensing.notes and the Cost and licensing opening paragraph; cite https://learn.microsoft.com/microsoftteams/user-access. In the cost rationale replace 'licensing is not yet published' with 'feature-specific licensing is not yet published'. Replace the licensing open question with: 'Will Microsoft publish a licence or meter specific to these sections? Watch the roadmap item and Learn.' This is the standard's minor understatement for unknown licensing beside a documented product-level licence. | Source: https://learn.microsoft.com/microsoftteams/user-access
+- [supported, minor] front matter: licensing.model; Cost and licensing; Open questions; rationale: cost / licensing: The licensing model is unknown and licensing for the sections is not yet published. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to 'included'. Replace licensing.notes and the Cost and licensing opening paragraph with: 'Users need a Microsoft Teams licence to use Teams, except when joining meetings anonymously, as stated in Manage Teams licenses. No licence or meter specific to these sections is published at the time of writing (November 2026).' Cite https://learn.microsoft.com/microsoftteams/user-access. In the cost rationale replace 'licensing is not yet published' with 'feature-specific licensing is not yet published'. Replace the licensing open question with: 'Will Microsoft publish a licence or meter specific to these sections? Watch the roadmap item and Learn.' This is the standard's minor understatement beside a documented product-level licence, not evidence of a feature-specific charge. | Source: https://learn.microsoft.com/microsoftteams/user-access
 -->

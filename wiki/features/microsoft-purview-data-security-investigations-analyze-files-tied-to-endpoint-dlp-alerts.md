@@ -87,10 +87,10 @@ controls:
       path: "Data Security Investigations > Usage dashboard"
       docs: "https://learn.microsoft.com/purview/data-security-investigations-billing"
     api: null
-    note: "Visible only to Data Security Investigations Admins. Reports spend; it does not cap it."
+    note: "The usage dashboard requires the Data Security Investigation Admin role, which is also included in the Compliance Administrator and Organization Management role groups. Reports spend; it does not cap it."
 confidence: "high"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-20"
 roadmapModified: "2026-09-24T22:58:55"
 changes:
   - date: "2026-11-23"
@@ -109,19 +109,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 103 statements confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 106 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-20"
+    note: "Corrected who can see the usage dashboard: it requires the Data Security Investigation Admin role, which the Compliance Administrator and Organization Management role groups also include."
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 103 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-20"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 106
-  confirmed: 105
+  claims: 103
+  confirmed: 103
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "c067f952616f5cb5c4040cbdca6edff6"
+  contradicted: 0
+  attempts: 0
+  hash: "c2cdd61b1c88d07aad39704888ea59b9"
 ---
 
 ## What's changing
@@ -188,7 +192,7 @@ Clouds and platforms: the roadmap lists Worldwide (Standard Multi-Tenant) and We
 - Run a narrow first search by date range and one or more users, to stay below approximately 3,000 items.
 
 ### After rollout
-- Review the Pay-as-you-go usage dashboard for storage and compute units per investigation (Data Security Investigations Admins only).
+- Review the Pay-as-you-go usage dashboard for storage and compute units per investigation. The usage dashboard requires the Data Security Investigation Admin role, which is also included in the Compliance Administrator and Organization Management role groups.
 
 ## Governance controls
 
@@ -199,13 +203,13 @@ Clouds and platforms: the roadmap lists Worldwide (Standard Multi-Tenant) and We
 <tbody>
 <tr><td data-label="Control"><strong>Whether endpoint DLP evidence files are collected and available to query</strong><br><small>Tenant</small><br><small class="controls__note">Toggle must be On with Microsoft-managed storage. Each DLP rule also needs Collect original file as evidence selected.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Data Loss Prevention › Endpoint DLP settings › Setup evidence collection for file activities on devices › On › Select storage type › Microsoft managed storage <a href="https://learn.microsoft.com/purview/dlp-copy-matched-items-get-started" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who can create investigations and add endpoint DLP evidence to scope</strong><br><small>Group</small><br><small class="controls__note">Endpoint queries also need the Insider Risk Management role group and View-Only DLP Compliance Management role. The cmdlet page does not name DSI role groups.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and groups › Role groups › Data Security Investigations Admins › Edit › Choose users <a href="https://learn.microsoft.com/purview/data-security-investigations-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;&lt;role-group&gt;&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Tracking storage and compute unit spend per investigation</strong><br><small>Tenant</small><br><small class="controls__note">Visible only to Data Security Investigations Admins. Reports spend; it does not cap it.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Security Investigations › Usage dashboard <a href="https://learn.microsoft.com/purview/data-security-investigations-billing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Tracking storage and compute unit spend per investigation</strong><br><small>Tenant</small><br><small class="controls__note">The usage dashboard requires the Data Security Investigation Admin role, which is also included in the Compliance Administrator and Organization Management role groups. Reports spend; it does not cap it.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Security Investigations › Usage dashboard <a href="https://learn.microsoft.com/purview/data-security-investigations-billing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 Evidence collection has two parts: a tenant setting under Endpoint DLP settings and a per-rule option, **Collect original file as evidence for all selected file activities on Endpoint**, in the DLP rule's Incident reports section. Both must be in place for data to be queryable.
 
-The usage dashboard is visible only to Data Security Investigations Admins. Global admins must be assigned to a DSI role group to create and access investigations. The Add-RoleGroupMember cmdlet adds members to management role groups in general; the DSI permissions page shows the portal route for DSI role groups. The general Purview permissions page labels the same navigation Settings > Roles and scopes > Role groups.
+The usage dashboard requires the Data Security Investigation Admin role, which is also included in the Compliance Administrator and Organization Management role groups. Global admins must be assigned to a DSI role group to create and access investigations. The Add-RoleGroupMember cmdlet adds members to management role groups in general; the DSI permissions page shows the portal route for DSI role groups. The general Purview permissions page labels the same navigation Settings > Roles and scopes > Role groups.
 
 ## Open questions
 
@@ -217,10 +221,4 @@ The usage dashboard is visible only to Data Security Investigations Admins. Glob
 risk: Medium. Copies of files that matched endpoint DLP policies are pulled into investigations where AI analysis runs, but nothing happens until an admin sets up billing, evidence collection and roles.
 cost: Variable. Data Security Investigations bills a pay-as-you-go storage meter (per GB per month) and compute units for AI analysis, with no dedicated plan or licence.
 impact: Low. Investigation data is accessible to Data Security Investigations Administrators, Investigators and Reviewers; only Admins and Investigators can create searches and add items.
--->
-
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].note; Governance guidance: After rollout; Governance controls / role: The usage dashboard is visible only to members of Data Security Investigations Admins. | Found: Members of these role groups have Data Security Investigations access without needing explicit assignment to a Data Security Investigations-specific role group. Compliance Administrator | Data Security Investigation Admin | Full administrative access | Fix: Replace the Admins-only wording in controls[2].note, the rendered row and both prose occurrences with: "The usage dashboard requires the Data Security Investigation Admin role, which is also included in the Compliance Administrator and Organization Management role groups." Cite https://learn.microsoft.com/purview/data-security-investigations-permissions alongside the billing page. | Source: https://learn.microsoft.com/purview/data-security-investigations-permissions
 -->

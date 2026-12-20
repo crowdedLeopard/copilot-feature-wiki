@@ -51,18 +51,20 @@ changes:
     note: "First briefing: roadmap-only feature; citations are copied by default per the roadmap, and no admin setting or licence specific to it is documented."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 31 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 35 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-01"
+  status: "held"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 31
-  confirmed: 30
+  claims: 35
+  confirmed: 32
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "9ba0a06861df098f2bdf470c9ba87b11"
 ---
 
@@ -151,8 +153,10 @@ cost: Low. No licence or meter specific to this option is published; it sits ins
 impact: Low. Users who copy Copilot responses on the web see a new option; the roadmap says citations are included unless a user turns it off.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The option does not change what Copilot reads and reads no new data. | Found: Searched: 'Microsoft Copilot "Copy with sources" "data" permissions'. Read privacy and security search excerpts and the roadmap; these describe general access boundaries or copied output, not whether this option reads additional data. | Fix: Replace 'The option changes what is copied, not what Copilot reads.' with 'The roadmap describes a choice about whether copied content includes citations.' Remove 'it reads no new data, and' from the risk rationale. The remaining risk assessment can stand as analysis.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: Users also need a qualifying prerequisite licence for Microsoft Copilot. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: In licensing.notes and Cost and licensing, replace the mandatory qualifying-prerequisite claim with: 'Users need a Microsoft Copilot licence. Microsoft says it can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Cite https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements. A search excerpt retains the older prerequisite wording, but the fetched requirements page and https://learn.microsoft.com/copilot/plan/copilot-license-options both explicitly permit purchase without that subscription. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
+- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The option does not change what Copilot reads and reads no new data. | Found: Searched: 'Copilot "copy citations" "reads" data'; 'Microsoft Copilot "Copy with sources" citations copy admin policy licensing data'. Read privacy and enterprise-data-protection excerpts and the roadmap. None states what data this option reads. | Fix: Replace 'The option changes what is copied, not what Copilot reads.' with 'The roadmap describes a choice about whether copied content includes citations.' Remove 'it reads no new data, and' from the risk rationale.
+- [contradicted, blocker] Why it matters; Risk assessment: Change & support; Governance controls / applicability: User guidance is the only lever or control available for this feature today. | Found: Blocking Copilot through Integrated Apps is a tenant-wide control that you can scope to specific users or groups, including licensed users. This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: Replace 'so the only lever is guidance' with 'so use guidance to communicate whether users should keep sources'. Replace 'so any rule about keeping sources has to be carried by user guidance' with 'so communicate your rule about keeping sources in user guidance'. Replace 'so user guidance is the only control available today' with 'so use user guidance for source attribution'. These changes preserve the confirmed absence of a setting for the citation-copy choice without claiming that no broader access controls exist. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
 -->

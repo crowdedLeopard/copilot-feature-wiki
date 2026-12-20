@@ -86,18 +86,20 @@ changes:
     note: "New briefing: bulk removal of participants from closed Viva Glint survey cycles, with the documented 25-at-a-time limit and admin path."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 55 statements not yet confirmed"
+  - date: "2026-12-20"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 52 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-30"
+  status: "held"
+  date: "2026-12-20"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 52
+  claims: 52
+  confirmed: 47
   unconfirmed: 2
-  contradicted: 1
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "ad2b7a10d6cdba87f72a30f5998a74c2"
 ---
 
@@ -191,12 +193,15 @@ cost: Low. Viva Glint already requires a Viva Suite or Viva Glint subscription p
 impact: Low. Viva Glint admins use it; managers and leaders notice when a closed cycle's reports are recalculated after a removal.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The action reads no new data. | Found: Searched: 'Viva Glint remove participants from results data read shared exports Viva Insights'; read Delete user data and returned integration excerpts. They describe removal effects, not all data read by the action. | Fix: Remove 'No new data is read' from the Data exposure bullet; retain the documented effects on the selected cycle and profile data.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The action shares no new data. | Found: Searched: 'Viva Glint remove participants from results data read shared exports Viva Insights'; read Delete user data and returned integration excerpts. None states that the action shares no new data. | Fix: Remove 'or shared' together with the opening unsupported sentence 'No new data is read or shared.'
+- [contradicted, blocker] controls[0].note; What's changing; Risk assessment; Scope; Governance controls; changes / behaviour: Participant removal is limited to up to 25 participants at a time. | Found: | Select participants manually | A small number of specific participants | Up to 25 participants per removal | ... | Upload a file | Large removals | No limit on the number of participants. See Prepare your file. | | Fix: Qualify every present-tense 25-participant limit as applying to manual selection: 'Manual selection allows up to 25 participants per removal; file upload has no limit on the number of participants.' Change the control note to 'Closed cycles only; manual selection up to 25 participants per removal; irreversible.' | Source: https://learn.microsoft.com/viva/glint/setup/delete-user-data
+- [contradicted, blocker] controls[0].ui; What's changing; Governance controls / admin-path: The removal path is Viva Glint admin dashboard > Configuration > Survey programs > program > closed cycle > Actions > Exclude participants from results. | Found: Go to Configuration. ... Select Survey programs. ... Choose the relevant program. ... Open the closed cycle ... From the Actions menu or the overflow menu, select [Remove participants from results]. | Fix: Replace the control path in front matter and the table with 'Configuration > Survey programs > program > closed cycle > Actions > Remove participants from results'. Replace the prose menu label 'Exclude participants from results' with 'Remove participants from results' wherever it appears. | Source: https://learn.microsoft.com/viva/glint/setup/delete-user-data
+- [unsupported, major] Risk assessment: Data exposure / behaviour: The action reads no new data. | Found: Searched: 'Viva Glint remove participants from results reads shares data Viva Insights exports'; read Delete user data and returned Insights integration excerpts. They describe removal and integration effects, not a guarantee that this action reads no new data. | Fix: Remove 'No new data is read' from the Data exposure bullet; retain the documented effects on the selected cycle and profile data.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: The action shares no new data. | Found: Searched: 'Viva Glint remove participants from results reads shares data Viva Insights exports'; read Delete user data and returned Insights integration excerpts. None states that participant removal shares no new data. | Fix: Remove 'or shared', so the entire unsupported opening sentence 'No new data is read or shared.' is deleted.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] controls[1].note; Risk assessment; Scope; Governance controls / role: Service Admin membership can be changed only by a Microsoft 365 Global Administrator or Viva Glint Tenant Administrator in the Microsoft 365 admin center. | Found: Users can only be added/removed to this role by a Microsoft 365 Global Administrator or a Viva Glint Tenant Administrator from the Microsoft 365 Admin Center. | Fix: After the membership-management statement in Governance controls, add: 'The tenant-provisioning page instead says default service administrators can be updated or added within the product; this conflicts with the post-provisioning page's admin-center-only guidance.' Cite https://learn.microsoft.com/viva/glint/setup/viva-glint-tenant-provision. | Source: https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist instructs readers to use Delete User and the platform data deletion setting, but neither control has a row in the controls table. | Found: Use Delete User, with the platform's data deletion setting ... Table rows: participant removal; Service Admin assignment; Activity Audit Log; tenant-wide removal switch. | Fix: Replace that checklist bullet with 'Do not treat participant removal as deletion of all of a person's data: this action keeps the user's profile data.' This removes instructions to operate Delete User and the platform data deletion setting, which have no table rows.
+- [supported, minor] controls[2].note; Why it matters; Risk assessment; Governance guidance; Governance controls / absence: The cited Activity Audit Log page's event list names no participant-removal event. | Found: Searched: '"Viva Glint" "Activity Audit Log" "API"'; read Activity Audit Log and Delete user data. The event list omits removal; Delete user data documents a participant removal event and a summary containing each email address. | Fix: Replace the audit-event caveat wherever it is used to suggest removals may not be logged with: 'Microsoft documents every removal in the Activity Audit Log, with a downloadable summary identifying who ran it, the cycle and each email address included with its result.' Cite https://learn.microsoft.com/viva/glint/setup/delete-user-data. Replace 'check whether removals appear in it' with 'review participant removal events and their downloadable summaries'.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist instructs readers to operate Delete User and the platform data deletion setting, but neither has a controls-table row. | Found: Use Delete User, with the platform's data deletion setting ... Table rows: participant removal; Service Admin assignment; Activity Audit Log; tenant-wide removal switch. | Fix: Replace that checklist bullet with 'Do not treat participant removal as deletion of all of a person's data: this action keeps the user's profile data.' This removes instructions to operate controls with no table rows.
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 567304,
   "title": "Microsoft Teams: explicit recording and transcription consent for PSTN participants in GCC High and DoD",
   "status": "verified",
-  "date": "2026-11-30",
+  "date": "2026-12-20",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 62,
-    "confirmed": 62,
+    "claims": 60,
+    "confirmed": 60,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: the roadmap facts, consent controls, dial-pad behaviour and general Teams licensing requirement are supported. The cited pages were accessible despite the pre-check fetch failures, and the briefing preserves the documentation's differing statements about Audio Conferencing configuration and one-to-one PSTN consent.",
+  "summary": "The briefing's roadmap facts, consent behaviour, control paths and commands are supported. It accurately distinguishes Learn's default-off meeting policy from the roadmap's rollout wording and flags the unresolved application in GCC High and DoD.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap extends explicit recording and transcription consent to PSTN participants joining Teams meetings in GCC High and DoD.",
+      "claim": "The change extends explicit recording and transcription consent support to PSTN participants joining Microsoft Teams meetings.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We are introducing explicit recording and transcription consent support for PSTN participants joining Microsoft Teams meetings in GCC High and DoD environments.",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap says the feature is already available in Public and GCC.",
+      "claim": "The roadmap says this feature is already available in Public and GCC clouds.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature is already available in Public and GCC clouds and is now being extended to sovereign environments.",
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "What's changing; Why it matters; Scope",
       "type": "record",
-      "claim": "The roadmap says PSTN participants in recorded or transcribed meetings are prompted for consent before they can unmute and participate.",
+      "claim": "The roadmap says PSTN participants in recorded or transcribed meetings are prompted for explicit consent before they can unmute and participate.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "After this rollout, when a meeting is being recorded or transcribed, PSTN participants will be prompted to provide explicit consent before they can unmute and participate.",
@@ -59,7 +59,7 @@
     },
     {
       "n": 4,
-      "where": "What's changing; Why it matters; Risk assessment",
+      "where": "What's changing; Why it matters; Risk assessment: Change & support",
       "type": "record",
       "claim": "The roadmap says participants who do not provide consent remain muted for the duration of the meeting.",
       "status": "supported",
@@ -70,20 +70,9 @@
     },
     {
       "n": 5,
-      "where": "Why it matters; rationale: impact",
+      "where": "Why it matters; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Teams clients already have a consent experience.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This update aligns PSTN behavior with the existing consent experience in Teams clients",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "Why it matters; Governance guidance",
-      "type": "record",
-      "claim": "Microsoft recommends informing users so that they are prepared to provide consent when prompted.",
+      "claim": "The roadmap recommends informing users so they are prepared to provide consent when prompted.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We recommend informing users about this change so they are prepared to provide consent when prompted.",
@@ -91,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -102,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap target is August CY2026.",
+      "claim": "The roadmap target date is August CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"August CY2026\"",
@@ -113,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap has no preview date.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -124,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 9,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -135,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: clouds; Scope",
+      "n": 10,
+      "where": "front matter: clouds; title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The record's cloud list is GCC High and DoD.",
+      "claim": "The roadmap lists GCC High and DoD as the clouds for this extension.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [ \"GCC High\", \"DoD\" ]",
@@ -146,10 +135,21 @@
       "fix": null
     },
     {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Android is a platform listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 12,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists Android, Desktop, iOS, Mac and Web.",
+      "claim": "Desktop is a platform listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [ \"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\" ]",
@@ -158,9 +158,42 @@
     },
     {
       "n": 13,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "iOS is a platform listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Mac is a platform listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Web is a platform listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
-      "claim": "The roadmap record was last modified on 17 September 2026.",
+      "claim": "The record was last modified on 17 September 2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-09-17T23:00:45\"",
@@ -168,21 +201,32 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "Teams admin center > Meetings > Meeting policies > policy > Recording & Transcription > Require participant agreement for recording and transcription reaches the consent control.",
+      "n": 17,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; controls[0].note; rationale: risk",
+      "type": "default",
+      "claim": "The consent control is admin-opt-in: Learn documents Off (Disabled) as its default, with participants not asked for consent and included in recordings and transcripts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-      "quote": "Under Meetings, select Meeting Policies. Either select an existing policy or create a new one. Within your chosen policy, navigate to the Recording & Transcription section. Toggle the Require participant agreement for recording and transcription setting On or Off.",
+      "quote": "Off | Disabled | This setting is the default value. For organizers with this policy, participants aren't asked for consent to be recorded and transcribed. All participants are included in recordings and transcripts from these organizers' meetings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
-      "where": "controls[0].api",
+      "n": 18,
+      "where": "controls[0].ui; Governance controls: first row; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The consent UI path is Teams admin center > Meetings > Meeting policies > policy > Recording & Transcription > Require participant agreement for recording and transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+      "quote": "Expand Meetings from the navigation pane. ... select Meeting Policies. ... select an existing policy or create a new one. ... navigate to the Recording & Transcription section. Toggle the Require participant agreement for recording and transcription setting On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].api; Governance controls: first row; Governance guidance: At rollout",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -ExplicitRecordingConsent Enabled requires recording or transcription consent in meetings created by organisers assigned that policy.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -ExplicitRecordingConsent Enabled requires explicit consent in meetings created by organizers assigned that policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
       "quote": "To require participants to give their explicit consent to be recorded or transcribed in any meeting that organizers with this policy create, run the following command: Set-CsTeamsMeetingPolicy -Identity <policy name> -ExplicitRecordingConsent Enabled",
@@ -190,208 +234,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "Teams admin center > Meetings > Meeting policies > policy > Meeting recording reaches the existing recording permission control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select an existing policy or create a new one. Turn the Meeting recording toggle On or Off.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity Global -AllowCloudRecording $true allows recording for users covered by the Global meeting policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-      "quote": "To allow everyone in your organization to record, except users with an assigned custom meeting policy, run the following command: Set-CsTeamsMeetingPolicy -Identity Global -AllowCloudRecording $true",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: defaultState; summary; What's changing; rationale: risk and impact",
-      "type": "default",
-      "claim": "The consent control is admin-opt-in: Learn documents Off (Disabled) as its default and administrators can turn it On.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-      "quote": "Off | Disabled | This setting is the default value. For organizers with this policy, participants aren't asked for consent to be recorded and transcribed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The licensing model is included as an option inside licensed Teams, with the general Teams licence requirement stated separately from the unreported feature-specific licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "You manage access to Teams at the user level by assigning or removing a Microsoft Teams product license. Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 20,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Except for joining Teams meetings anonymously, each organisational user must have a Teams licence to use Teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "No licence specific to this consent extension is published as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams explicit recording transcription consent PSTN license pricing meter Audio Conferencing GCC High DoD; \"explicit recording consent\" \"license\". Opened participant agreement, conferencing consent, meeting recording, user-access and Teams add-on licensing; none names a consent-extension SKU.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "No meter specific to this consent extension is published as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams explicit recording transcription consent PSTN license pricing meter Audio Conferencing GCC High DoD; \"explicit recording\" \"meter\" \"price\". Opened participant agreement, conferencing consent, meeting recording, user-access and Teams add-on licensing; no consent-extension meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[0].note; Governance controls",
+      "where": "controls[0].scope; What's changing; Scope; Governance controls",
       "type": "applicability",
-      "claim": "The Audio Conferencing consent page says PowerShell must be used to configure that consent policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent",
-      "quote": "You must use PowerShell to configure explicit recording and transcription consent for users or groups in your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap description does not name a consent policy and describes the prompt as occurring after rollout.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "After this rollout, when a meeting is being recorded or transcribed, PSTN participants will be prompted to provide explicit consent before they can unmute and participate.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "The cited Learn documentation for explicit consent does not mention GCC High or DoD.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams PSTN recording consent separate prompt admin switch authentication access GCC High DoD. Read participant agreement, conferencing consent, meeting recording and call recording pages; none mentions GCC High or DoD. Government Channel results concern the neighbouring 1:1 calls feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Governance guidance; Cost and licensing",
-      "type": "behaviour",
-      "claim": "Audio Conferencing callers press 1 to consent to recording and transcription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent",
-      "quote": "1 - Give consent to being recorded and transcribed in a call and un-mute their microphone.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing; Governance guidance; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Pressing 1 to consent unmutes the caller.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent",
-      "quote": "The user becomes muted and can press 1 to consent to being recorded or transcribed and become unmuted",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Audio Conferencing callers press 2 to decline recording and transcription consent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent",
-      "quote": "2 - Deny recording and transcription, and remain muted.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing; Why it matters; Risk assessment",
-      "type": "behaviour",
-      "claim": "A caller who presses 2 remains muted.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent",
-      "quote": "press 2 to decline consent and remain in the meeting while muted.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "A caller who previously declined can later press *6 to attempt to unmute and speak.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent",
-      "quote": "If the user previously declined consent but later wants to unmute and speak, they can press *6 to unmute.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "After using *6 following a decline, callers are prompted for consent before they can speak.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent",
-      "quote": "They are prompted to provide consent before they can speak.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "What's changing; Scope; controls[0].governs",
-      "type": "applicability",
-      "claim": "Learn lists Audio Conferencing dial-in participants and PSTN endpoints in meetings as supported for explicit consent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-      "quote": "Explicit consent is supported on the following endpoints: Meeting participants dialing in using Audio Conferencing; PSTN endpoints in meetings and group calls",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "What's changing; Scope",
-      "type": "applicability",
-      "claim": "PSTN endpoints in group calls are supported for explicit consent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-      "quote": "Explicit consent is supported on the following endpoints: PSTN endpoints in meetings and group calls",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Scope; controls[0].scope; Governance controls",
-      "type": "applicability",
-      "claim": "The consent meeting policy applies to meetings created by organisers assigned that policy.",
+      "claim": "The meeting consent policy applies to meetings created by organizers who have that policy assigned.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
       "quote": "You can use the Teams admin center or PowerShell to manage whether meetings created by organizers with this assigned policy can require participants to provide explicit consent to be recorded and transcribed.",
@@ -399,8 +245,8 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Scope",
+      "n": 21,
+      "where": "Scope: Who is affected",
       "type": "applicability",
       "claim": "The consent policy also applies to channel meetings.",
       "status": "supported",
@@ -410,29 +256,260 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "default",
-      "claim": "With the consent setting Off, participants are not asked for recording and transcription consent.",
+      "n": 22,
+      "where": "controls[0].note; Governance controls: first row",
+      "type": "behaviour",
+      "claim": "The participant agreement page documents management through the Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-      "quote": "For organizers with this policy, participants aren't asked for consent to be recorded and transcribed.",
+      "quote": "To manage recording consent for your organization in the Teams admin center, follow these steps:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Governance controls: first row",
+      "type": "command",
+      "claim": "The Audio Conferencing consent page says PowerShell must be used to configure this consent policy for users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent",
+      "quote": "You must use PowerShell to configure explicit recording and transcription consent for users or groups in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].governs; What's changing; Governance controls",
+      "type": "applicability",
+      "claim": "The meeting policy's ExplicitRecordingConsent parameter also manages recording consent for Audio Conferencing dial-in participants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+      "quote": "You can use the Teams admin center or the -ExplicitRecordingConsent parameter in the CsTeamsMeetingPolicy cmdlet to manage recording consent. This parameter also manages recording consent for Audio Conferencing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].ui; Governance controls: second row",
+      "type": "admin-path",
+      "claim": "The recording permission UI path is Teams admin center > Meetings > Meeting policies > policy > Meeting recording.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select an existing policy or create a new one. Turn the Meeting recording toggle On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].api; Governance controls: second row",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity Global -AllowCloudRecording $true enables meeting recording for users covered by the Global meeting policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+      "quote": "To allow everyone in your organization to record, except users with an assigned custom meeting policy, run the following command: Set-CsTeamsMeetingPolicy -Identity Global -AllowCloudRecording $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].governs, scope and note; Governance controls",
+      "type": "applicability",
+      "claim": "Meeting recording is the existing user recording-permission control, not the explicit-consent prompt control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+      "quote": "-AllowCloudRecording controls whether users can record meetings; it doesn't configure or validate recording storage. The -ExplicitRecordingConsent parameter also controls recording consent for Audio Conferencing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Except for joining Teams meetings anonymously, each organizational user must have a Teams license to use Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included for this consent option inside licensed Microsoft Teams, with the product-level Teams license requirement named.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "You manage access to Teams at the user level by assigning or removing a Microsoft Teams product license. Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No license specific to this consent extension is published in the cited consent documentation or roadmap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams explicit recording transcription consent Audio Conferencing licensing additional license price meter. Read participant-agreement-recording-transcription, conferencing-recording-consent, user-access, roadmap and Audio Conferencing licensing results; no extension-specific license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to this consent extension is published in the cited consent documentation or roadmap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams explicit recording transcription consent Audio Conferencing licensing additional license price meter. Read participant-agreement-recording-transcription, conferencing-recording-consent, user-access, roadmap and Audio Conferencing licensing results; no extension-specific meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Audio Conferencing participants press 1 to consent to being recorded and transcribed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent",
+      "quote": "1 - Give consent to being recorded and transcribed in a call and un-mute their microphone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Pressing 1 also unmutes the Audio Conferencing participant's microphone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent",
+      "quote": "1 - Give consent to being recorded and transcribed in a call and un-mute their microphone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Audio Conferencing participants press 2 to decline recording and transcription consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent",
+      "quote": "2 – Deny recording and transcription, and remain muted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Audio Conferencing participants who decline consent remain muted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent",
+      "quote": "The user becomes muted and can press 1 to consent to being recorded or transcribed and become unmuted, or press 2 to decline consent and remain in the meeting while muted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "A participant who previously declined consent can later press *6 to unmute.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent",
+      "quote": "If the user previously declined consent but later wants to unmute and speak, they can press *6 to unmute.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "default",
-      "claim": "With the consent setting Off, all participants are included in the organisers' recordings and transcripts.",
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "After using *6 following a declined consent request, the participant is prompted for consent before speaking.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-      "quote": "All participants are included in recordings and transcripts from these organizers' meetings.",
+      "source": "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent",
+      "quote": "If the user previously declined consent but later wants to unmute and speak, they can press *6 to unmute. They are prompted to provide consent before they can speak.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "If a policy mutes all participants on joining, participants must press *5 to raise a hand before providing consent again.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent",
+      "quote": "If you use a policy to mute all participants upon joining a meeting, participants must press *5 to raise hand before providing consent again.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing; Scope: Platforms",
+      "type": "availability",
+      "claim": "Learn lists meeting participants dialing in using Audio Conferencing as supported for explicit consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+      "quote": "Explicit consent is supported on the following endpoints: ... Meeting participants dialing in using Audio Conferencing",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing; Scope: Platforms",
+      "type": "availability",
+      "claim": "Learn lists PSTN endpoints in meetings and group calls as supported for explicit consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+      "quote": "Explicit consent is supported on the following endpoints: ... PSTN endpoints in meetings and group calls",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Platforms; Why it matters; rationale: impact",
+      "type": "availability",
+      "claim": "Learn lists Mobile Teams on Android and iOS as supported for explicit consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+      "quote": "Explicit consent is supported on the following endpoints: ... Mobile Teams (Android and iOS)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Platforms; Why it matters; rationale: impact",
+      "type": "availability",
+      "claim": "Learn lists native Teams on Mac and Windows as supported for explicit consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+      "quote": "Explicit consent is supported on the following endpoints: ... Teams native Mac ... Teams native Windows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Platforms; Why it matters; rationale: impact",
+      "type": "availability",
+      "claim": "Learn lists Teams Web as supported for explicit consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+      "quote": "Explicit consent is supported on the following endpoints: ... Teams Web",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Platforms",
+      "type": "behaviour",
+      "claim": "Users on unsupported endpoints, including CarPlay, old native clients and Teams Displays, have a view-only experience in meetings requiring explicit consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+      "quote": "In meetings requiring explicit consent, users joining from unsupported endpoints have the view-only experience. Explicit consent isn't supported on the following endpoints ... CarPlay ... Old version native clients ... Teams Displays",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Why it matters; Risk assessment: Data exposure; Governance controls",
       "type": "behaviour",
       "claim": "Learn says each participant's consent choice is included in the attendance report.",
@@ -443,10 +520,32 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 46,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Organizers and co-organizers do not see consent data when the attendance report is disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+      "quote": "When the attendance report is disabled or participants aren't in the attendance report, organizers and co-organizers don't see consent data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Organizers and co-organizers do not see consent data for participants excluded from the attendance report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+      "quote": "When the attendance report is disabled or participants aren't in the attendance report, organizers and co-organizers don't see consent data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
       "where": "Why it matters; Risk assessment: Data exposure; Governance controls",
       "type": "behaviour",
-      "claim": "Administrators can view consent data in Teams meeting audit logs in Purview.",
+      "claim": "Admins can see consent data in Teams meeting audit logs in Purview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
       "quote": "The second is with the Added information about meeting participants filter in the Teams meeting audit logs in Purview.",
@@ -454,32 +553,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 49,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "When the attendance report is disabled, organisers and co-organisers do not see consent data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-      "quote": "When the attendance report is disabled or participants aren't in the attendance report, organizers and co-organizers don't see consent data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Why it matters; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "When participants are excluded from the attendance report, organisers and co-organisers do not see their consent data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-      "quote": "When the attendance report is disabled or participants aren't in the attendance report, organizers and co-organizers don't see consent data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Why it matters; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Administrators can still view audit-log consent data irrespective of attendance-report policy or users' attendance-tracking choice.",
+      "claim": "Consent data remains available in audit logs regardless of attendance-report policy or participants' attendance-tracking choice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
       "quote": "Consent data is in the audit logs regardless of your policy that manages the attendance and engagement report or your users' option for tracking attendance.",
@@ -487,21 +564,21 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 50,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "The participant agreement page lists PSTN endpoints in 1:1 calls as auto-consented.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-      "quote": "The following user types are auto consented for recording and transcription without any participant interaction. They get a consent notification, and their consent data is logged as 'not applicable' or 'auto consent': PSTN endpoints in 1:1 calls",
+      "quote": "The following user types are auto consented for recording and transcription without any participant interaction. ... PSTN endpoints in 1:1 calls",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 51,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "applicability",
-      "claim": "The call recording page documents explicit consent for Teams 1:1 VoIP calls under Teams Calling policy.",
+      "claim": "The call recording page documents a separate Teams Calling policy ExplicitRecordingConsent parameter for Teams 1:1 VoIP and PSTN calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
       "quote": "Use the Teams admin center or the -ExplicitRecordingConsent parameter in the New-CsTeamsCallingPolicy cmdlet to manage recording consent for Teams calls. This parameter manages recording consent for Teams 1:1 VoIP and PSTN calls.",
@@ -509,32 +586,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "The call recording page documents Teams Calling policy's separate ExplicitRecordingConsent parameter for Teams 1:1 PSTN calls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "This parameter manages recording consent for Teams 1:1 VoIP and PSTN calls. Audio conferencing and group calls are managed by Teams Meeting Policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "No change to authentication or access is described for this consent extension.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams PSTN recording consent separate prompt admin switch authentication access GCC High DoD. Read the roadmap record, participant agreement, conferencing consent and call recording pages; no authentication or meeting-access change is described for this extension.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
+      "n": 52,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "A participant who declines explicit consent has a view-only meeting experience in the Teams client.",
+      "claim": "A Teams client participant who declines consent has a view-only meeting experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
       "quote": "If a participant responds 'No' to the question, they have a view-only meeting experience.",
@@ -542,131 +597,65 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "View-only participants cannot start recording in meetings requiring explicit consent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-      "quote": "View-only participants can't start recording or transcription for any meetings that require explicit consent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "View-only participants cannot start transcription in meetings requiring explicit consent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-      "quote": "View-only participants can't start recording or transcription for any meetings that require explicit consent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Where a policy mutes all participants on joining, callers must press *5 to raise their hand before providing consent again.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent",
-      "quote": "If you use a policy to mute all participants upon joining a meeting, participants must press *5 to raise hand before providing consent again.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "Mobile Teams on Android and iOS supports explicit consent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-      "quote": "Explicit consent is supported on the following endpoints: Mobile Teams (Android and iOS)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "Teams native Mac supports explicit consent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-      "quote": "Explicit consent is supported on the following endpoints: Teams native Mac",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 53,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "Teams native Windows supports explicit consent.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "View-only participants cannot start recording or transcription in meetings requiring explicit consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-      "quote": "Explicit consent is supported on the following endpoints: Teams native Windows",
+      "quote": "View-only participants can't start recording or transcription for any meetings that require explicit consent.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "Teams Web supports explicit consent.",
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No change to authentication or access is described for this consent extension.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-      "quote": "Explicit consent is supported on the following endpoints: Teams Web",
+      "source": null,
+      "quote": "Searched: Teams PSTN recording transcription consent separate admin setting ExplicitRecordingConsent authentication automatic actions. Read participant-agreement-recording-transcription, conferencing-recording-consent and roadmap; no authentication or access change described.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "CarPlay is unsupported and has the view-only experience in meetings requiring explicit consent.",
+      "where": "What's changing; Governance guidance: At rollout; Open questions",
+      "type": "absence",
+      "claim": "The cited Learn consent pages do not mention GCC High or DoD or expressly resolve the policy dependency for this sovereign-cloud rollout.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-      "quote": "In meetings requiring explicit consent, users joining from unsupported endpoints have the view-only experience. Explicit consent isn't supported on the following endpoints, along with any endpoints not listed under supported endpoints: CarPlay",
+      "source": null,
+      "quote": "Searched: Teams explicit recording transcription consent PSTN GCC High DoD Require participant agreement default policy. Read participant-agreement-recording-transcription and conferencing-recording-consent; neither names those clouds. Government Channel results address 1:1 calls.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "Old native client versions are unsupported and have the view-only experience in meetings requiring explicit consent.",
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap description says participants will be prompted after rollout without naming the meeting consent policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-      "quote": "In meetings requiring explicit consent, users joining from unsupported endpoints have the view-only experience. Explicit consent isn't supported on the following endpoints, along with any endpoints not listed under supported endpoints: Old version native clients",
+      "source": "roadmap record",
+      "quote": "After this rollout, when a meeting is being recorded or transcribed, PSTN participants will be prompted to provide explicit consent before they can unmute and participate.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "Teams Displays are unsupported and have the view-only experience in meetings requiring explicit consent.",
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The cited pages give no separate admin switch specifically for the PSTN meeting prompt beyond the documented meeting consent policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-      "quote": "In meetings requiring explicit consent, users joining from unsupported endpoints have the view-only experience. Explicit consent isn't supported on the following endpoints, along with any endpoints not listed under supported endpoints: Teams Displays",
+      "source": null,
+      "quote": "Searched: Teams PSTN recording transcription consent separate admin setting ExplicitRecordingConsent authentication automatic actions. Read participant-agreement-recording-transcription, conferencing-recording-consent and meeting-recording; only the shared consent control is described.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "Cost and licensing; Governance guidance: At rollout",
+      "where": "Governance guidance: Before rollout; controls[0].ui",
       "type": "applicability",
-      "claim": "Meeting policies can be assigned to specific users or groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-      "quote": "To assign the policy: To specific users: Select your policy > select Manage users > Assign users. To groups: Select Group policy assignment > select Add > enter the group's name and enter the policy's name > select Apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "Administrators can use the Global meeting policy or a custom meeting policy for the organisers selected to require consent.",
+      "claim": "Admins can use the Global meeting policy or an assigned custom meeting policy for consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
       "quote": "To apply changes to all users in your organization who don't have an existing policy assignment, use the Global policy. To exclude certain users from the global policy, create and assign a custom meeting policy.",
@@ -674,70 +663,59 @@
       "fix": null
     },
     {
+      "n": 59,
+      "where": "Governance guidance: At rollout; Cost and licensing",
+      "type": "applicability",
+      "claim": "The consent meeting policy can be assigned to specific users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+      "quote": "To specific users: Select your policy > select Manage users > Assign users > enter in the search bar the names of specific users and select Add > select Apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 60,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The pages read document no separate administrator switch for the PSTN consent prompt as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams PSTN recording consent separate prompt admin switch authentication access GCC High DoD; Teams AllowCloudRecording ExplicitRecordingConsent recording permission consent prompt separate PSTN policy. Opened participant agreement, conferencing consent, meeting recording and cmdlet reference.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[1].note; controls[1].scope; Governance controls",
+      "where": "Governance guidance: At rollout; Cost and licensing",
       "type": "applicability",
-      "claim": "Meeting recording and AllowCloudRecording control users' permission to record, rather than requiring participant consent.",
+      "claim": "The consent meeting policy can be assigned to groups.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-      "quote": "-AllowCloudRecording controls whether users can record meetings; it doesn't configure or validate recording storage. The -ExplicitRecordingConsent parameter also controls recording consent for Audio Conferencing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The same Teams Meeting Policy ExplicitRecordingConsent parameter also manages recording consent for Audio Conferencing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-      "quote": "The -ExplicitRecordingConsent parameter also controls recording consent for Audio Conferencing.",
+      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+      "quote": "To groups: Select Group policy assignment > select Add > enter the group's name and enter the policy's name > select Apply.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-30T06:52:41.434Z",
+    "at": "2026-12-20T05:56:45.049Z",
     "summary": {
       "links": 6,
-      "unreachable": 4,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/user-access",
@@ -756,54 +734,45 @@
         "side": "ui",
         "governs": "Whether meetings require participants, including PSTN dial-in callers, to consent to recording and transcription",
         "docs": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Meetings",
           "Meeting policies",
           "Recording & Transcription",
           "Require participant agreement for recording and transcription"
         ],
-        "missing": [
-          "Meetings",
-          "Meeting policies",
-          "Recording & Transcription",
-          "Require participant agreement for recording and transcription"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether meetings require participants, including PSTN dial-in callers, to consent to recording and transcription",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether users can record meetings (existing control; does not ask for consent)",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Meetings",
           "Meeting policies",
           "Meeting recording"
         ],
-        "missing": [
-          "Meetings",
-          "Meeting policies",
-          "Meeting recording"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether users can record meetings (existing control; does not ask for consent)",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -817,6 +786,12 @@
     },
     {
       "date": "2026-11-23",
+      "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-30",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"
