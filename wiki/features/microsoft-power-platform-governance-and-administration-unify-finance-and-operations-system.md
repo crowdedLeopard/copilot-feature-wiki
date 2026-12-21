@@ -107,15 +107,17 @@ changes:
     note: "Corrected after the independent check: the solution-update path in Scope is Manage > Environments > environment > Resources > Dynamics 365 apps, and the team-role path now includes the three-dots menu."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -231,8 +233,8 @@ cost: Low. The preview page names no licence or meter for this feature, so the k
 impact: Low. Only administrators who hold System Administrator or Environment Admin access in finance and operations environments notice the change; end users see nothing documented.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The unified admin experience requires a licence for the applicable finance and operations app. | Found: A license is required to create or install any finance and operations app in the Power Platform admin center. | Fix: Narrow the first sentence in licensing.notes and the Licence paragraph to: 'The tenant needs a related finance and operations app licence, such as Dynamics 365 Finance or Dynamics 365 Supply Chain Management; this is not a requirement for every administrator to hold an app licence.' Cite https://learn.microsoft.com/power-platform/admin/unified-experience/tutorial-install-finance-operations-provisioning-app, which distinguishes tenant purchase from individual admin assignment, and https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement, which exempts System Administrators from licensing requirements to configure and administer Dynamics 365 applications. Keep licensing.model as included. | Source: https://learn.microsoft.com/power-platform/admin/unified-experience/finance-operations-apps-overview
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence; rationale: cost / licensing: The unified admin experience requires an applicable finance and operations app licence, such as Dynamics 365 Finance or Dynamics 365 Supply Chain Management. | Found: When you purchase a license for any finance and operations app, such as Dynamics 365 Finance or Dynamics 365 Supply Chain Management, your tenant is granted various entitlements. | Fix: Replace the first sentence of licensing.notes and the Licence paragraph with: 'The tenant needs a related finance and operations app licence, such as Dynamics 365 Finance or Dynamics 365 Supply Chain Management; this is not a requirement for every administrator to hold an app licence.' Cite https://learn.microsoft.com/power-platform/admin/unified-experience/tutorial-install-finance-operations-provisioning-app for the tenant purchase requirement and administrator exemption, and https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement for the System Administrator licensing exemption. Keep licensing.model as included. | Source: https://learn.microsoft.com/power-platform/admin/unified-experience/finance-operations-apps-overview
 -->

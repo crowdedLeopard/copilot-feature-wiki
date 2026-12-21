@@ -76,15 +76,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 63
+  confirmed: 62
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -180,8 +182,9 @@ cost: Variable. The meter is the Defender for Cloud plan: Foundational CSPM is f
 impact: Low. Compliance and security administrators who build assessments and improvement actions notice it; Learn does not describe a change for end users.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The checklist instructs the reader to select assessment services and subscription scope, but the controls table has no corresponding row. | Found: Create the assessment in Compliance Manager, choose the service and the subscriptions in scope ... Controls: Automatic testing of improvement actions (does not cover actions for services Defender for Cloud supports). | Fix: Replace the At rollout bullet with: 'Allow up to 24 hours for data from connected AWS or GCP accounts before comparing results.' This removes the unmatched configuration instruction without adding a control row.
+- [supported, minor] Scope / date: The December CY2025 roadmap target is already in the past, described relative to 25 November 2026. | Found: "targetDate": "December CY2025" | Fix: Replace 'That target date is earlier than today's date (25 November 2026), so confirm the current status on the roadmap item.' with 'That target date is in the past, so confirm the current status on the roadmap item.'
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist instructs configuring assessment services and subscription scope, but the controls table has no corresponding row. | Found: Create the assessment in Compliance Manager, choose the service and the subscriptions in scope ... The one row is today's Compliance Manager setting for automatic testing. | Fix: Replace the At rollout bullet with 'Allow up to 24 hours for data from connected AWS or GCP accounts before comparing results.' This removes the unmatched configuration instruction without adding a control row.
 -->

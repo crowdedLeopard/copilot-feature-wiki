@@ -96,15 +96,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -204,9 +206,9 @@ cost: Low. DLP itself is licensed through plans such as Microsoft 365 E3/E5 and 
 impact: Low. Only DLP administrators and the analysts who search alerts and audit records by policy or rule name notice the change.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] What's changing; Risk assessment: Data exposure; Autonomy & actions; rationale: risk / behaviour: Renaming a DLP policy changes its display name. | Found: In preview You can change the display name of DLP policies and rules. | Fix: After the preview description, add: "Microsoft's SharePoint and OneDrive policy-creation article still says 'You can't rename policies', so the Learn guidance is inconsistent." Cite and add https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external to sources; that article states "You can't rename policies." | Source: https://learn.microsoft.com/purview/dlp-create-deploy-policy
-- [supported, minor] controls[0].governs; Risk assessment: Security & identity; Governance controls / applicability: DLP policy-management permissions granted through roles and role groups govern who can edit and rename policies and their rules. | Found: Unrestricted policies are created and managed by users in these role groups: ... Unrestricted administrator ... edit all DLP policies | Fix: Add https://learn.microsoft.com/purview/dlp-policy-reference#policy-scoping to sources and cite it after the statement that DLP editing permissions govern renaming. It documents policy management and editing permissions for unrestricted and administrative-unit-restricted administrators. | Source: https://learn.microsoft.com/purview/dlp-policy-reference#policy-scoping
+- [supported, minor] controls[0].governs; Risk assessment: Security & identity; Governance controls / applicability: DLP policy-management permissions granted through roles and role groups govern who can edit and rename policies and their rules. | Found: Unrestricted policies are created and managed by users in these role groups: ... Unrestricted administrator ... edit all DLP policies | Fix: Add https://learn.microsoft.com/purview/dlp-policy-reference#policy-scoping to sources and cite it after the statement that DLP editing permissions govern renaming. It documents unrestricted policy management and editing of policies associated with an administrator's administrative unit. | Source: https://learn.microsoft.com/purview/dlp-policy-reference#policy-scoping
 -->

@@ -77,18 +77,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-08"
+  status: "held"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 50
-  confirmed: 50
+  confirmed: 46
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 4
+  attempts: 1
   hash: "923fcce228e9a88ff212bdb8a295346a"
 ---
 
@@ -179,4 +181,16 @@ The RBAC row is empty because Microsoft Learn documents no RBAC role or API for 
 risk: Low. The roadmap describes an optional way to authorise uploads of EDM source data; it does not describe new data access, and Learn documents no RBAC detail yet. Rated on today's group-based method continuing.
 cost: Low. The only cost the sources show is admin time to change who may upload; a licence statement specific to this change is not yet published.
 impact: Low. Only the administrators and data stewards who hash and upload EDM source tables would notice; end users do not.
+-->
+
+<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1] (ui/api); What's changing; Governance controls; rationale: risk / absence: Microsoft Learn documents neither a UI nor automation for RBAC-based EDM upload authorisation, so the RBAC row is empty. | Found: | Exact Data Match Upload Admins | Upload data for Exact Data Match. | Exact Data Match Upload Admin | | Exact Data Match Upload Admin | Lets users upload data for Exact Data Match. | Exact Data Match Upload Admins | | Fix: Replace the existing RBAC row's absence with the documented role-group control. UI surface: Microsoft Purview portal; path: Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > Exact Data Match Upload Admins > Edit > Edit members of the role group > Choose users; docs: https://learn.microsoft.com/purview/purview-permissions. Automation kind: powershell; call: Add-RoleGroupMember -Identity "Exact Data Match Upload Admins" -Member <user-UPN>; docs: https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember?view=exchange-ps. Use Security & Compliance PowerShell, as documented at https://learn.microsoft.com/entra/identity/role-based-access-control/m365-workload-docs. Replace repeated blanket statements that Learn has no RBAC documentation with: 'The roadmap still says In development, but Microsoft's roles reference documents Exact Data Match Upload Admin in the Exact Data Match Upload Admins role group. The hash-and-upload instructions still require EDM_DataUploaders membership; the relationship between these authorisation methods is not stated.' Cite the roles reference and retain the group-based instructions as separatel… | Source: https://learn.microsoft.com/defender-office-365/scc-permissions
+- [contradicted, blocker] Risk assessment: Security & identity; Scope; Governance controls; Open questions / absence: The names of the roles or role groups authorising EDM uploads are not documented. | Found: | Exact Data Match Upload Admin | Lets users upload data for Exact Data Match. | Exact Data Match Upload Admins | | Fix: Replace the role-name absence, including the first open question's role-name clause, with: 'Microsoft documents the Exact Data Match Upload Admin role, assigned by default to the Exact Data Match Upload Admins role group, as allowing EDM uploads.' Cite https://learn.microsoft.com/defender-office-365/scc-permissions. Keep the roadmap's In development status separately attributed. | Source: https://learn.microsoft.com/defender-office-365/scc-permissions
+- [contradicted, blocker] Risk assessment: Security & identity; Scope: RBAC prerequisites; Open questions / absence: Microsoft has not documented who can assign the RBAC upload permissions. | Found: Sign in to the Microsoft Purview portal by using credentials for an admin account assigned the Role management role. Go to Settings > Roles and scopes to view and manage compliance and governance roles in your organization. | Fix: Replace the assigner absence and narrow the blanket prerequisites absence to: 'An admin account assigned the Role management role can manage membership of Microsoft Purview role groups. Additional upload-agent prerequisites specific to RBAC are not stated.' Cite https://learn.microsoft.com/purview/purview-permissions. Remove the open question asking which role can assign the documented role-group membership. | Source: https://learn.microsoft.com/purview/purview-permissions
+- [contradicted, blocker] Risk assessment: Security & identity / absence: How the RBAC roles appear in audit is entirely undocumented. | Found: list audit events where recordType == SecurityComplianceRBAC and Operation is one of Add-RoleGroupMember, Remove-RoleGroupMember, Update-RoleGroupMember, New-RoleGroup, Remove-RoleGroup | Fix: Narrow the audit absence to: 'Purview documents role-group membership changes under SecurityComplianceRBAC, including Add-RoleGroupMember, Remove-RoleGroupMember and Update-RoleGroupMember. RBAC attribution on the EDM upload event itself is not stated.' Cite https://learn.microsoft.com/entra/identity/role-based-access-control/m365-workload-docs. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/m365-workload-docs
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] summary; What's changing; Why it matters; Risk assessment; controls[0]; Governance controls / applicability: The hash-and-upload documentation requires the upload account to belong to EDM_DataUploaders. | Found: A work or school account for Microsoft 365. This account must be added to the EDM_DataUploaders security group. | Fix: Keep this as an attributed requirement of the hash-and-upload page, not an exhaustive statement of all documented upload permissions. Add: 'The roles reference also documents Exact Data Match Upload Admin in Exact Data Match Upload Admins as permitting EDM uploads; Microsoft does not explain its relationship to the group requirement here.' Cite https://learn.microsoft.com/defender-office-365/scc-permissions. | Source: https://learn.microsoft.com/purview/sit-get-started-exact-data-match-hash-upload
+- [supported, minor] Why it matters / behaviour: EDM source information can include patient, customer and employee records. | Found: So, as employees, patients, and clients come and go, and as records change, your custom sensitive information types remain current and applicable. | Fix: Add https://learn.microsoft.com/purview/sit-learn-about-exact-data-match-based-sits to sources to support the employee, patient and customer examples. | Source: https://learn.microsoft.com/purview/sit-learn-about-exact-data-match-based-sits
 -->

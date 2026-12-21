@@ -18,7 +18,7 @@ defaultState: "admin-opt-in"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "The Learn page says specific licensing requirements apply and points to the Dynamics 365 Licensing Guide. Copilot credits are consumed when a playbook is published, under a consumption-based billing set-up. The credit rate is not stated on those pages."
+  notes: "The Learn page says specific licensing requirements apply and points to the Dynamics 365 Licensing Guide. Copilot credits are consumed when a playbook is published, except qualifying one-branch, wait-time-only playbooks without context variables, under a consumption-based billing set-up. The configuration page does not state a fixed per-publish credit rate."
 audiences: ["service-owner","finops","change-adoption"]
 tags: ["dynamics-365","contact-center","conversation-orchestration","unified-routing","copilot-credits","pay-as-you-go","ai","admin-controls"]
 sources:
@@ -53,10 +53,10 @@ controls:
       path: "Customer support > Conversation Orchestration > Prompt gallery > scenario category > playbook template > Queues > Edit"
       docs: "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration"
     api: null
-    note: "Needs System administrator or Omnichannel administrator. The Learn page names the CC User Prompt table for solution migration only; it does not describe the Web API as a way to publish."
+    note: "Needs System administrator or Omnichannel administrator. In Queues > Edit, select Channel and Apply to. In the playbook editor, Save keeps a draft and Publish activates the playbook."
 confidence: "high"
 created: "2026-11-17"
-updated: "2026-11-17"
+updated: "2026-12-21"
 roadmapModified: "2026-11-06T23:04:41"
 changes:
   - date: "2026-11-17"
@@ -75,19 +75,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 95 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-21"
+    note: "Corrected the overflow credit exemption to the overflow page's present-tense conditions, qualified the publish charge, replaced the unpublished-rate note with the Copilot Credits Estimator steps, and added the queue and publish steps to the control note."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 89 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-12-21"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 93
+  claims: 89
+  confirmed: 86
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "efc172284f668edb22a718dfb5b902a5"
+  contradicted: 3
+  attempts: 2
+  hash: "c5999aa376471d5816c4849f137a03c6"
 ---
 
 ## What's changing
@@ -102,7 +106,7 @@ The roadmap item is Launched, with a target of October CY2026 and a preview date
 
 This moves routing decisions that were fixed rules into text that administrators write and a model interprets. The decision for a service owner is who may publish playbooks, how each one is tested before it goes live, and who watches the result. Learn tells administrators to test and monitor runtime behaviour and to revise a playbook that does not work as intended.
 
-Microsoft's notice describes enabling the feature as a step for new customers and says existing customers need no action, so the briefing treats it as opt-in. Nothing in the notice or on the Learn page says routing changes for queues without an active playbook. The cost to plan for is Copilot credits at publication, not per conversation.
+Microsoft's notice describes enabling the feature as a step for new customers and says existing customers need no action, so the briefing treats it as opt-in. Nothing in the notice or on the Learn page says routing changes for queues without an active playbook. The cost to plan for is Copilot credits at publication, not per conversation, except qualifying one-branch, wait-time-only playbooks without context variables, which the overflow documentation says do not use credits.
 
 ## Risk assessment
 
@@ -128,13 +132,13 @@ Microsoft's notice describes enabling the feature as a step for new customers an
 
 **Licence.** The Learn page's prerequisites say that specific licensing requirements apply to configure and use conversation orchestration in Dynamics 365 Contact Center and point to the Dynamics 365 Licensing Guide. The licence itself is not named on the page.
 
-**Meter.** The Learn page says conversation orchestration consumes Copilot credits only when a playbook is published. After that, the playbook can process any number of customer conversations without consuming extra Copilot credits. Saving a draft or enabling conversation orchestration does not consume credits. Microsoft's notice MC1536059 says the same. Re-publishing an active playbook after an edit (**Save & publish**) is a publish, so expect credits to be consumed again. Learn does not state this, so confirm it.
+**Meter.** The Learn page says conversation orchestration consumes Copilot credits only when a playbook is published. After that, the playbook can process any number of customer conversations without consuming extra Copilot credits. Saving a draft or enabling conversation orchestration does not consume credits. Microsoft's notice MC1536059 says the same. The overflow documentation makes an exception for qualifying one-branch, wait-time-only playbooks without context variables (see **Credit exemption** below). Re-publishing an active playbook after an edit (**Save & publish**) is a publish, so expect credits to be consumed again. Learn does not state this, so confirm it.
 
-**Planned exemption.** The overflow documentation describes a planned credit exemption: upgrading a single queue or multiple queues from legacy in-queue overflow does not use Copilot credits, and upgraded and newly created playbooks do not use credits when they have only one branch, that branch contains only the wait time in queue exceeds condition, and they use no context variables. The same page says playbooks with other conditions, multiple branches or any context variables use credits, and that publishing fails if the required credits are not available. See [Manage overflow of work items in queues](https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow#upgrade-legacy-in-queue-overflow-to-a-conversation-orchestration-playbook).
+**Credit exemption.** The overflow documentation says upgraded and newly created playbooks do not use Copilot credits when they have only one branch, that branch contains only the waiting time in queue exceeds condition, and they use no context variables. The same page says playbooks with other conditions, multiple branches or any context variables use credits, and that publishing fails if the required credits are not available. See [Manage overflow of work items in queues](https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow#understand-copilot-credit-usage).
 
 **Billing set-up.** The prerequisites require consumption-based billing. If you use the Power Platform pay-as-you-go plan, you need an Azure subscription. For pay-as-you-go, Dynamics 365 documents Microsoft Cost Management in the Azure portal for viewing usage and adjusting budgets. See [Copilot Credits](/concepts/copilot-credits/) for the shared meter.
 
-**Not yet published.** The number of Copilot credits per publish is not stated on the pages read at the time of writing (November 2026).
+**Estimating credits.** The configuration page does not state a fixed per-publish credit rate. It directs administrators to Copilot Credits Estimator: select Contact Center Intelligence, Service Operations Agent, then Orchestration to estimate usage. See [Estimate Copilot Credits usage](https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration#estimate-copilot-credits-usage).
 
 ## Scope
 
@@ -172,7 +176,7 @@ Per MC1536059, General Availability began in late October 2026 and is expected t
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which queues and channels a playbook applies to, and whether it is published</strong><br><small>Environment</small><br><small class="controls__note">Needs System administrator or Omnichannel administrator. The Learn page names the CC User Prompt table for solution migration only; it does not describe the Web API as a way to publish.</small></td><td data-label="Admin UI"><strong>Copilot Service admin center</strong><br>Customer support › Conversation Orchestration › Prompt gallery › scenario category › playbook template › Queues › Edit <a href="https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which queues and channels a playbook applies to, and whether it is published</strong><br><small>Environment</small><br><small class="controls__note">Needs System administrator or Omnichannel administrator. In Queues &gt; Edit, select Channel and Apply to. In the playbook editor, Save keeps a draft and Publish activates the playbook.</small></td><td data-label="Admin UI"><strong>Copilot Service admin center</strong><br>Customer support › Conversation Orchestration › Prompt gallery › scenario category › playbook template › Queues › Edit <a href="https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -182,27 +186,27 @@ The Learn page tells administrators to add the CC User Prompt table to a solutio
 
 Credit spend is governed outside this page: the Dynamics 365 billing page documents Microsoft Cost Management in the Azure portal for pay-as-you-go budgets.
 
+The table above does not yet have rows for the other steps the checklist asks for: setting up consumption-based billing, restricting the System administrator and Omnichannel administrator roles, listing queues with custom prioritisation rules, and monitoring with the diagnostics custom query.
+
 ## Open questions
 
 - Which Dynamics 365 Contact Center licence is required, and does it include any credits? Watch the Dynamics 365 Licensing Guide that the Learn page links.
-- How many Copilot credits does one publish consume, and does Save & publish on an active playbook consume them again? Watch the Learn page and the Copilot Credits documentation.
+- Does Save & publish on an active playbook consume Copilot credits again? Until Microsoft says, estimate usage with Copilot Credits Estimator (Contact Center Intelligence, Service Operations Agent, then Orchestration), as the configuration page directs, and watch the Learn page.
 - What data does the language model receive when it converts a playbook, and where is it processed? Watch the Conversation orchestration Responsible AI FAQ linked from the Learn page.
 - Where is the feature toggle that the Responsible AI FAQ says administrators can disable, and what does it cover (tenant, environment or queue)? Is there a documented automation for publishing or deactivating playbooks? Watch the Learn page and the Dataverse table reference.
 
 <!-- rationale
 risk: Medium. A language model converts each playbook into runtime logic that can transfer or end conversations, and Microsoft says deviations from the intended logic may show only at runtime.
-cost: Variable. Publishing a playbook consumes Copilot credits (the Dynamics 365 consumption meter); drafts and enabling the feature do not. The rate and the Contact Center licence terms are not stated on the feature page.
+cost: Variable. Publishing a playbook consumes Copilot credits (the Dynamics 365 consumption meter), except qualifying one-branch, wait-time-only playbooks without context variables; drafts and enabling the feature do not. The configuration page states no fixed per-publish rate, and the Contact Center licence is not named on the feature page.
 impact: Medium. Contact centre administrators configure it, but customers in queues and the representatives who receive their conversations feel the routing changes.
 -->
 
 <!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Planned exemption / cost: Upgrading a single queue or multiple queues from legacy in-queue overflow does not use Copilot credits. | Found: An upgraded or newly created playbook doesn't use Copilot credits if it meets all of these conditions: ... Playbooks use Copilot credits if they include other conditions, multiple branches, or any context variables. | Fix: Remove the unqualified clause 'upgrading a single queue or multiple queues from legacy in-queue overflow does not use Copilot credits, and'. Replace the opening sentence with 'The overflow documentation says upgraded and newly created playbooks do not use Copilot credits when they have only one branch, that branch contains only the waiting time in queue exceeds condition, and they use no context variables.' Cite https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow#understand-copilot-credit-usage. | Source: https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow
+- [contradicted, blocker] controls[0].api; Governance controls: table / absence: No API is documented for the control's channel, queue-scope or publication settings. | Found: Update ... PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid) ... Writable columns/attributes ... msdyn_channel ... Description: Channel type for the policy (Voice or Messaging) | Fix: Replace controls[0].api with kind 'rest', call 'PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid)', and docs 'https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt'. Add to its note: 'The request body property msdyn_channel sets the policy channel (Voice or Messaging). This reference does not establish a publication operation or how to encode queue selections.' Do not equate updating a stage/status column with publishing. | Source: https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt
+- [contradicted, blocker] summary / cost: Publishing a playbook uses Copilot Credits, without qualification. | Found: An upgraded or newly created playbook doesn't use Copilot credits if it meets all of these conditions: ... It has one branch only. ... The branch contains the waiting time in queue exceeds condition only. ... The playbook doesn't use context variables. | Fix: Replace the summary's 'Publishing a playbook uses Copilot credits.' with 'Publishing can use Copilot credits.' The existing body already gives the exemption conditions. | Source: https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; licensing.notes; Why it matters; Cost and licensing: Meter; rationale: cost / cost: Publishing a playbook is the Copilot-credit-consuming event. | Found: Conversation orchestration consumes Copilot credits only when you publish a playbook, which makes the configured orchestration logic active for use. | Fix: Qualify the publication-charge wording in the summary, licensing notes, Why it matters, Meter paragraph and cost rationale with 'except qualifying one-branch, wait-time-only playbooks without context variables'. The cited overflow page documents that exception at https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow#understand-copilot-credit-usage. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration
-- [supported, minor] licensing.notes; Cost and licensing: Not yet published; Open questions; rationale: cost / absence: The cited pages do not state a fixed number of Copilot credits per publish. | Found: Searched: "conversation orchestration" "credits per publish"; "conversation orchestration" "Copilot credits" "publish" rate Save publish. Read configuration, consumption-billing and overflow pages; configuration points to Copilot Credits Estimator, not a fixed rate. | Fix: Replace the Not yet published paragraph with 'The configuration page does not state a fixed per-publish credit rate. It directs administrators to Copilot Credits Estimator: select Contact Center Intelligence, Service Operations Agent, then Orchestration to estimate usage.' Link https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration#estimate-copilot-credits-usage. Replace the Open questions request to watch for a per-publish rate with that guidance; retain the separate republish question.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Copilot Service admin center > Customer support > Conversation Orchestration > Prompt gallery > scenario category > playbook template > Queues > Edit reaches the queue and channel configuration pane. | Found: In Copilot Service admin center, go to Customer support > Conversation Orchestration. ... select Prompt gallery. ... select a scenario category, and then select a playbook template. ... Select Queues > Edit to open the queues pane. | Fix: Keep the printed path and add to controls[0].note: 'In Queues > Edit, select Channel: Voice or Messaging and Apply to: All queues, List of queues, or All queues except, then select Save. In the playbook editor, select Save to save a draft and Publish to activate the playbook.' The path reaches the correct pane but stops before the row's publication control. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration
-- [supported, minor] Cost and licensing: Planned exemption / cost: The overflow page documents a credit exemption, described by the briefing as planned. | Found: An upgraded or newly created playbook doesn't use Copilot credits if it meets all of these conditions: | Fix: Replace '**Planned exemption.**' with '**Credit exemption.**' and describe the exemption in the present tense. The current page does not call it planned: https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow#understand-copilot-credit-usage. | Source: https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow
-- [contradicted, minor] Governance guidance; Governance controls table / consistency: Every control the governance checklist asks the reader to configure, restrict or monitor is represented in the controls table. | Found: Checklist: 'Set up consumption-based billing'; 'Limit the System administrator and Omnichannel administrator roles'; 'Monitor playbook behaviour with the diagnostics custom query'. Table: 'Which queues and channels a playbook applies to, and whether it is published'. | Fix: Record the checklist/table coverage gap for consumption-based billing setup, administrator-role restriction, custom-prioritisation-rule inventory and diagnostics monitoring. Do not add rows or unverified control paths or calls as part of this correction.
+- [supported, minor] controls[0].ui; Governance controls: table / admin-path: The control is reached through Customer support > Conversation Orchestration > Prompt gallery > scenario category > playbook template > Queues > Edit in Copilot Service admin center. | Found: In Copilot Service admin center, go to Customer support > Conversation Orchestration. ... select Prompt gallery. ... select a scenario category, and then select a playbook template. ... Select Queues > Edit to open the queues pane. | Fix: The path reaches the queues pane but stops before its controls, and publication is a separate editor action. Set the path to 'Customer support > Conversation Orchestration > Prompt gallery > scenario category > playbook template > Queues > Edit > Channel > Apply to'; retain the note explaining Save and Publish in the editor. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration
+- [contradicted, minor] Governance guidance; Governance controls: final paragraph / consistency: The governance checklist directs readers to configure or review controls that have no corresponding table row. | Found: Set up consumption-based billing ... Limit the System administrator and Omnichannel administrator roles ... Monitor playbook behaviour with the diagnostics custom query ... The table above does not yet have rows for the other steps | Fix: The Before rollout steps for billing set-up, role restriction and queues with custom prioritisation rules, and the After rollout diagnostics-query step have no controls rows. For this correction, remove those checklist steps; the explanatory prose can remain. Do not add unverified rows.
 -->

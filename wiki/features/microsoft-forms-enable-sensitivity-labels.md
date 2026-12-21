@@ -100,15 +100,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -205,9 +207,9 @@ cost: Low. The only cost the sources show is admin and communication time; Micro
 impact: Medium. Form authors, co-authors and anyone who opens a labelled form's design or response pages would notice; the roadmap says only users with appropriate permissions can access those pages.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes / licensing: The licensing model is included for a new option within the existing Forms product, with feature-specific entitlement unconfirmed. | Found: Microsoft 365 Business Premium ... Microsoft 365 Enterprise E1, E3, and E5 plans | Fix: Keep model included, but add to licensing.notes: 'Learn lists Microsoft 365 Business Premium and Microsoft 365 Enterprise E1, E3, and E5 plans among the plans whose customers can use Forms. No licence or price specific to labels in Forms is published.' Cite https://learn.microsoft.com/microsoft-forms/set-up-microsoft-forms for this product-level entitlement, not the Purview table. | Source: https://learn.microsoft.com/microsoft-forms/set-up-microsoft-forms
-- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The Purview table lists manual sensitivity labelling as included for the Microsoft 365, OneDrive, EMS, Office 365 and AIP plans named in the briefing. | Found: | Manual Sensitivity Labeling | Included | Included | Included | Included | Included | | Fix: After the table-based entitlement sentence, add: 'The same section also says sensitivity labeling, including automatic or policy-based labeling, requires Microsoft 365 E5 or Microsoft 365 Information Protection and Governance (IPG), which conflicts with the broader manual-labeling table. For Information Protection for Office 365 and AIP, it also says a standard/Plan 1 licence must be assigned alongside a premium/Plan 2 licence for sensitivity labeling to be available.' Retain the Forms-specific entitlement caveat. Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+- [supported, minor] front matter: licensing.model; licensing.notes / licensing: Included is the licensing model for a new option within the licensed Forms product, with feature-specific entitlement unconfirmed. | Found: Microsoft 365 Business Premium ... Microsoft 365 Apps for enterprise ... Microsoft 365 Enterprise E1, E3, and E5 plans | Fix: Keep model included, but ground licensing.notes in the cited Forms setup page: 'Learn lists Microsoft 365 Business Premium and Microsoft 365 Enterprise E1, E3, and E5 plans among the plans whose customers can use Forms. No licence or price specific to labels in Forms is published.' Source: https://learn.microsoft.com/microsoft-forms/set-up-microsoft-forms. | Source: https://learn.microsoft.com/microsoft-forms/set-up-microsoft-forms
+- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: Purview's manual sensitivity labelling table lists Included for the Microsoft 365, OneDrive, EMS, Office 365 and AIP plans named in the briefing. | Found: | Manual Sensitivity Labeling | Included | Included | Included | Included | Included | | Fix: Replace the detailed manual-labelling entitlement list in Cost and licensing with: 'The Purview service description provides general Information Protection licensing requirements but does not mention Forms.' Remove the Purview table-based entitlement wording from licensing.notes and rationale: cost. The same section also says sensitivity labeling requires Microsoft 365 E5 or IPG and requires standard/Plan 1 assignment alongside premium/Plan 2 for Office 365 Information Protection and AIP; omitting the detailed list avoids presenting its broader table without these conflicting or qualifying statements. Retain the Forms-specific entitlement caveat. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
 -->

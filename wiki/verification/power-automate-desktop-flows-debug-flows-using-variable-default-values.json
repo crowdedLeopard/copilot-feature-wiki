@@ -2,69 +2,41 @@
   "slug": "power-automate-desktop-flows-debug-flows-using-variable-default-values",
   "roadmapId": 576784,
   "title": "Power Automate: debug desktop flows using variable default values",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-21",
-  "version": 3,
+  "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-21",
-    "reasons": [
-      "1 blocking finding (claim 33)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 45,
-    "confirmed": 44,
+    "claims": 46,
+    "confirmed": 46,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing is held because it repeatedly reports the required desktop version as undocumented. Microsoft's Build 2606 release notes identify the installer and Microsoft Store versions that introduce variable defaults in the designer; the controls, licensing and roadmap details otherwise check out.",
+  "summary": "The briefing is supported by the roadmap and Microsoft Learn, including the Build 2606 introduction and both version numbers. The licensing, maker controls and warning about stored sensitive defaults are accurate; targeted searches found no documented feature-specific administrator switch or automation for setting debugging defaults.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope",
-      "type": "behaviour",
-      "claim": "Makers can assign a default value to a flow variable in the Power Automate for desktop designer.",
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "This Power Automate feature concerns debugging desktop flows using variable default values.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/manage-variables",
-      "quote": "The flow designer lets you inspect and control the values of flow variables directly from the Variables pane, both while you build a flow and while it runs.\nDefine a default value and default data type used when starting a run with defaults.",
+      "source": "roadmap record",
+      "quote": "Power Automate: Desktop flows - Debug flows using variable default values",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "A maker can start execution at a chosen action using the variables' configured default values.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/manage-variables",
-      "quote": "You can start execution from a specific action and use each variable's default value instead of recomputing it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "summary; Why it matters",
-      "type": "record",
-      "claim": "No feature-specific administrator enablement is needed to use the capability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The feature is enabled automatically. To use it, edit a variable in the designer and define a default value for debugging.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -75,40 +47,7 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record, without implying exclusion elsewhere.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: platforms; What's changing; Scope; Open questions",
-      "type": "record",
-      "claim": "The roadmap platform label is Web, although the documented feature is in the desktop designer.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
+      "n": 3,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target date is June CY2026.",
@@ -119,7 +58,40 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap platform label is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap record supplies no preview date.",
@@ -130,161 +102,29 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The feature is user-opt-in: applying debug defaults requires the maker to choose to use them.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/manage-variables",
-      "quote": "Right-click the action you want to start from.\nSelect Run from here with default values (Alt+F5).\nThe flow runs from that action using the configured defaults.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The licensing model is included for the described local authoring and attended execution under Power Automate Free.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
-      "quote": "The Power Automate Free license includes creating and running cloud flows (without sharing), as well as authoring and running desktop flows locally (attended).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Power Automate Free includes authoring desktop flows locally.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
-      "quote": "The Power Automate Free license includes creating and running cloud flows (without sharing), as well as authoring and running desktop flows locally (attended).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Power Automate Free includes running desktop flows locally in attended mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
-      "quote": "The Power Automate Free license includes creating and running cloud flows (without sharing), as well as authoring and running desktop flows locally (attended).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Power Automate Free connector usage is limited to standard connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
-      "quote": "Connector usage is limited to standard connectors only.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Users cannot share flows using the Free license.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license",
-      "quote": "You can't share flows when you use the Free license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The Manage variables and the variables pane page names no separate license for this feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Automate desktop variable default values debugging license pricing meter charge. Read Manage variables and the variables pane in full and the cited licensing sections; the feature page names no separate license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The Manage variables and the variables pane page names no separate meter for variable defaults.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Automate desktop variable default values debugging license pricing meter charge. Read Manage variables and the variables pane in full; it names no meter for variable defaults.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The feature's Learn page publishes no separate charge for variable defaults.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Automate desktop variable default values debugging license pricing meter charge. Read Manage variables and the variables pane in full; it publishes no separate charge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The supplied roadmap item specifies no commercial terms for this feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Read the supplied roadmap record in full for license, meter, price and charge statements; none appears.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[0].ui; What's changing; Governance controls",
-      "type": "admin-path",
-      "claim": "The default-value control is in Power Automate for desktop: Variables pane > flow variable > Edit flow variable > Default value.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/manage-variables",
-      "quote": "Double-click a flow variable (or use its menu) to open Edit flow variable.\nDefault value: The value applied when running the flow with default values.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "No API or automation operation for configuring a flow variable's debug default value is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Automate desktop flow variable default value API Dataverse workflow PowerShell pac admin; Power Platform API desktop variable default. Read manage-variables, schema and the Process table reference; no operation/property for debug defaults was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[1]; summary; Why it matters; Governance guidance; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft documents no dedicated tenant or environment UI switch or API for variable-default debugging.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Automate desktop flow variable default values debugging tenant environment disable setting minimum version. Read manage-variables and searched governance for variable, debug and default value; API/Dataverse/PowerShell/pac searches found no dedicated switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[0].note; What's changing; Governance controls; Governance guidance: After rollout",
+      "n": 8,
+      "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "Clearing a variable's default value disables the behavior for that variable and restores standard variable handling.",
+      "claim": "The roadmap modification timestamp is 2026-10-16T19:09:02.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "You can disable the behavior at any time by clearing the default value, restoring standard variable handling.",
+      "quote": "\"modified\": \"2026-10-16T19:09:02\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
+      "n": 9,
+      "where": "summary; What's changing; controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "A maker can assign a default value to a flow variable in the desktop flow designer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/manage-variables",
+      "quote": "Define a default value and default data type used when starting a run with defaults.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The Edit flow variable dialog lets the maker set a default data type.",
@@ -295,21 +135,21 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing",
+      "n": 11,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Learn describes testing scenarios with variable defaults without modifying actions.",
+      "claim": "Run from here with default values starts execution at a chosen action using the configured variable defaults.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/manage-variables",
-      "quote": "These capabilities help you test different scenarios without modifying actions or restarting the flow from the beginning.",
+      "quote": "You can start execution from a specific action and use each variable’s default value instead of recomputing it.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 12,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Variable defaults allow testing without restarting the flow from its beginning.",
+      "claim": "Learn describes the capabilities as helping test different scenarios without modifying actions or restarting the flow from the beginning.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/manage-variables",
       "quote": "These capabilities help you test different scenarios without modifying actions or restarting the flow from the beginning.",
@@ -317,21 +157,32 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Governance guidance: At rollout",
+      "n": 13,
+      "where": "controls[0].ui; What's changing; Governance controls table",
       "type": "admin-path",
-      "claim": "To run with defaults, right-click an action and select Run from here with default values.",
+      "claim": "The maker path is Power Automate for desktop: Variables pane > flow variable > Edit flow variable > Default value.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/manage-variables",
-      "quote": "Right-click the action you want to start from.\nSelect Run from here with default values (Alt+F5).",
+      "quote": "Double-click a flow variable (or use its menu) to open Edit flow variable. This dialog contains: ... Default value: The value applied when running the flow with default values.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 14,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "A maker invokes Run from here with default values by right-clicking the action and selecting that command.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/manage-variables",
+      "quote": "Right-click the action you want to start from. Select Run from here with default values (Alt+F5).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Alt+F5 is the keyboard shortcut for Run from here with default values.",
+      "claim": "Alt+F5 is the shortcut for Run from here with default values.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/manage-variables",
       "quote": "Select Run from here with default values (Alt+F5).",
@@ -339,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The separate Run from here command starts at the selected action and ignores previous actions.",
@@ -350,19 +201,19 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing; Scope",
+      "n": 17,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says the feature is enabled automatically for admins, makers and marketers.",
+      "claim": "The roadmap says the feature is enabled automatically.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Enabled for admins/makers/marketers automatically",
+      "quote": "The feature is enabled automatically.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance: Before rollout",
+      "n": 18,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
       "type": "record",
       "claim": "The roadmap says the default value is applied only during debug runs.",
       "status": "supported",
@@ -372,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 19,
       "where": "What's changing; rationale: impact",
       "type": "record",
       "claim": "The roadmap says production executions are unaffected.",
@@ -383,29 +234,128 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "What's changing; Scope; Governance guidance: At rollout; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn names no minimum Power Automate for desktop version for variable-default debugging.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/power-platform/released-versions/power-automate-desktop/2606",
-      "quote": "Installer version 2.69.213.26156 - Microsoft Store version 11.2606.213.0 updates\nDefault values for variables have now been introduced in the flow designer, allowing users to assign a fallback value to a variable that is used when no other value is set.",
-      "severity": "blocker",
-      "fix": "Replace the version-absence sentences in What's changing and Scope with: 'Microsoft Learn's Build 2606 release notes introduce variable default values in installer version 2.69.213.26156 and Microsoft Store version 11.2606.213.0.' Cite https://learn.microsoft.com/power-platform/released-versions/power-automate-desktop/2606 and add it to sources. Replace the At rollout pilot bullet with: 'Confirm with a pilot maker that their installation includes variable defaults, introduced in Build 2606 (installer 2.69.213.26156; Microsoft Store 11.2606.213.0).' Remove the minimum-version open question rather than claiming that no version information is published."
+      "n": 20,
+      "where": "What's changing; controls[0].note; Governance controls",
+      "type": "record",
+      "claim": "Clearing a variable's default value disables the behaviour and restores standard variable handling, according to the roadmap.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can disable the behavior at any time by clearing the default value, restoring standard variable handling.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 34,
+      "n": 21,
+      "where": "Scope: Who",
+      "type": "record",
+      "claim": "The roadmap lists automatic enablement for admins, makers and marketers.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Enabled for admins/makers/marketers automatically",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Scope; Open questions; rationale: impact",
+      "type": "behaviour",
+      "claim": "Learn places the capability in the Power Automate for desktop flow designer, rather than describing a Web designer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/manage-variables",
+      "quote": "In the design console, Power Automate for desktop supports editing variable values while running the flow in the debugger. Editing is performed through the Edit flow variable dialog instead of type-specific editors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Scope: Rollout and prerequisites; Governance guidance: At rollout",
+      "type": "availability",
+      "claim": "Build 2606 release notes introduce default values for variables in the flow designer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/released-versions/power-automate-desktop/2606",
+      "quote": "Default values for variables have now been introduced in the flow designer, allowing users to assign a fallback value to a variable that is used when no other value is set.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Scope: Rollout and prerequisites; Governance guidance: At rollout",
+      "type": "availability",
+      "claim": "The Build 2606 installer version introducing the feature is 2.69.213.26156.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/released-versions/power-automate-desktop/2606",
+      "quote": "Installer version 2.69.213.26156 - Microsoft Store version 11.2606.213.0 updates",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Scope: Rollout and prerequisites; Governance guidance: At rollout",
+      "type": "availability",
+      "claim": "The corresponding Microsoft Store version is 11.2606.213.0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/released-versions/power-automate-desktop/2606",
+      "quote": "Installer version 2.69.213.26156 - Microsoft Store version 11.2606.213.0 updates",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The feature is user-opt-in: using debugging defaults requires a maker's choice, rather than changing executions without that choice.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "To use it, edit a variable in the designer and define a default value for debugging. The value is applied only during debug runs and does not affect production executions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "summary; Why it matters",
+      "type": "default",
+      "claim": "No administrator action is needed to enable the capability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The feature is enabled automatically. To use it, edit a variable in the designer and define a default value for debugging.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft documents no API or automation operation for setting a flow variable's debugging default value.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: desktop flows default values API variable; desktop flows variable default workflow Web API. Opened Manage variables, Work with desktop flows using code and Process (Workflow) table reference; no documented operation or property sets this debugging default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1]; summary; Why it matters; Governance guidance; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No dedicated tenant or environment administrator setting or API for variable debugging defaults is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Automate default values debug tenant disable; desktop flow variable default values debugging tenant environment disable setting API. Opened Manage variables, Governance in Power Automate for desktop and List tenant settings; no feature-specific switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "Why it matters; Risk assessment: Data exposure; Open questions",
       "type": "behaviour",
       "claim": "Default values of sensitive input variables are not protected in action modals.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/manage-variables",
-      "quote": "The default values aren't protected in the action modals and the flow definition in Dataverse.",
+      "quote": "The default value of an input variable is visible in the creating or editing dialog when sensitivity is enabled. ... The default values aren't protected in the action modals and the flow definition in Dataverse.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 31,
       "where": "Why it matters; Risk assessment: Data exposure; Governance controls; Open questions",
       "type": "behaviour",
       "claim": "Default values of sensitive input variables are not protected in the flow definition in Dataverse.",
@@ -416,7 +366,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 32,
       "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
       "claim": "For desktop flows saved in Dataverse using v2 schema, variable default values contribute to the stored flow definition.",
@@ -427,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 33,
       "where": "Risk assessment: Data exposure; Governance controls",
       "type": "behaviour",
-      "claim": "Marking a flow variable as sensitive masks its value in the designer UI.",
+      "claim": "Marking a variable as sensitive masks its value in the designer UI.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/manage-variables",
       "quote": "Mark as sensitive: Masks the variable value in the UI.",
@@ -438,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 34,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Learn describes sensitive-variable masking during debugging as basic protection against someone looking at the screen.",
+      "claim": "Learn describes sensitive-variable masking during debugging as basic protection against people looking at the developer's screen.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/manage-variables",
       "quote": "Masking sensitive variables during debugging provides only a basic form of protection to developers from third parties looking at their screens.",
@@ -449,21 +399,21 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 35,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "Existing desktop-flow sharing controls other makers' ability to open and edit a flow.",
+      "claim": "Existing desktop flow access and sharing govern collaboration on and editing of the flow.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/guidance/desktop-flow-coding-guidelines/secure-your-data",
-      "quote": "To enable other makers to manage your flow and collaborate on it, share it with them with Co-owner access.",
+      "quote": "Any user with access to a desktop flow can have owner, co-owner, or user access. To enable other makers to manage your flow and collaborate on it, share it with them with Co-owner access.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 36,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "A Learn debugging walkthrough tells makers to delete default values before leaving the authoring experience.",
+      "claim": "A separate Learn walkthrough tells makers to delete default values before leaving the authoring experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/guidance/rpa-sap-playbook/getting-ready-to-debug",
       "quote": "Delete all default values before you leave the desktop flow authoring experience in Power Automate Desktop.",
@@ -471,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 37,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The feature page lists a known issue that flows built or edited with version 2.14 or later cannot be opened or run in older versions.",
+      "claim": "The variables page lists a known issue that flows built or edited with version 2.14 or above cannot be opened or run with older versions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/manage-variables",
       "quote": "Flows built or edited with Power Automate for desktop version 2.14 or above are incompatible with older versions of Power Automate for desktop. You can't use older versions of Power Automate for desktop to open or run these flows.",
@@ -482,10 +432,54 @@
       "fix": null
     },
     {
+      "n": 38,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included for this designer option within the documented local desktop flow entitlements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "The Power Automate Free license includes creating and running cloud flows (without sharing), as well as authoring and running desktop flows locally (attended). Connector usage is limited to standard connectors only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Power Automate Free includes authoring and running desktop flows locally in attended execution.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "The Power Automate Free license includes creating and running cloud flows (without sharing), as well as authoring and running desktop flows locally (attended).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Power Automate Free connector usage is limited to standard connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "Connector usage is limited to standard connectors only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Free users cannot share flows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license",
+      "quote": "You can't share flows when you use the Free license.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 42,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "A Power Automate Free user lacks entitlement to create a desktop flow in a non-default environment.",
+      "claim": "A Power Automate Free user does not have entitlement to create a desktop flow in a non-default environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license",
       "quote": "when a Power Automate Free user tries to create a desktop flow in a non-default environment (which operation they don't have entitlement for)",
@@ -496,7 +490,7 @@
       "n": 43,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "A Free user attempting that operation is prompted to start a Trial.",
+      "claim": "Learn says a Free user trying to create a desktop flow in a non-default environment is prompted to start a Trial.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license",
       "quote": "when a Power Automate Free user tries to create a desktop flow in a non-default environment (which operation they don't have entitlement for), the user is prompted to start a Trial",
@@ -505,31 +499,42 @@
     },
     {
       "n": 44,
-      "where": "Scope: Rollout and prerequisites",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The feature documentation names no other prerequisite specific to variable-default debugging.",
+      "claim": "The Manage variables feature page names no separate licence, meter or charge for this feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Automate desktop flow variable default values debugging tenant environment disable setting minimum version. Read manage-variables, debugging-flow and Build 2606; no additional feature-specific prerequisite was stated.",
+      "quote": "Searched: read the complete Manage variables and the variables pane page, including default-value editing, debugging, sensitive variables and limitations; no separate licence, meter or charge is named. Also read the Free entitlements in Types of Power Automate licenses.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "record",
+      "claim": "The roadmap item names no licence, meter or charge for the feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Searched: read the complete roadmap record and its description, including Business Value and Enabled for; no licence, meter or charge is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
       "where": "rationale: risk",
       "type": "absence",
-      "claim": "Microsoft Learn documents no new data-access mechanism introduced by variable defaults.",
+      "claim": "Microsoft Learn documents no new data access introduced by this variable-default debugging capability.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Automate desktop debugging variable defaults new data access permissions security tenant switch. Read manage-variables, schema, secure-your-data and Build 2606; none describes a new data-access mechanism for variable defaults.",
+      "quote": "Searched: Power Automate variable default values data access. Read Manage variables, Secure your data and Build 2606; they describe designer defaults, existing flow access and stored values, not a new data-access grant for this feature.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-21T09:07:48.023Z",
+    "at": "2026-12-21T11:45:58.090Z",
     "summary": {
-      "links": 8,
+      "links": 9,
       "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
@@ -575,6 +580,11 @@
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license#power-automate-free-license",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/released-versions/power-automate-desktop/2606",
         "ok": true,
         "status": 200
       }
@@ -625,6 +635,12 @@
     {
       "date": "2026-12-07",
       "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-21",
+      "status": "held",
       "version": 3,
       "model": "gpt-6.1-sol"
     }

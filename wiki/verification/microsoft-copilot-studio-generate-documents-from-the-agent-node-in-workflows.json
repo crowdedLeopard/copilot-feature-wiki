@@ -3,7 +3,7 @@
   "roadmapId": 580865,
   "title": "Microsoft Copilot Studio: workflow agent node can return generated files",
   "status": "verified-with-gaps",
-  "date": "2026-12-08",
+  "date": "2026-12-21",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,131 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 75,
-    "confirmed": 75,
+    "claims": 77,
+    "confirmed": 77,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing's roadmap facts, file-output configuration, billing qualifications and credit controls are supported. The conversation-file retention reference should specify that its 28-day period starts after the conversation's last activity; the briefing correctly leaves its applicability to workflow outputs open.",
+  "summary": "The briefing's roadmap facts, file-output configuration, billing qualifications and credit controls are supported. The allocation API is documented despite the automatic pre-check warning. One minor correction should clarify that conversation-file retention runs for 28 days after the conversation's last activity.",
   "claims": [
     {
       "n": 1,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "This roadmap change belongs to Microsoft Copilot Studio.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot Studio\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "The roadmap plans for the workflow Agent node to return agent-generated files as workflow outputs.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The Agent node can now return files that the agent generates, such as PDF, Word, Excel, PowerPoint, and CSV, as workflow outputs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap names PDF, Word, Excel, PowerPoint and CSV as generated file formats.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "such as PDF, Word, Excel, PowerPoint, and CSV",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says file output works with inline agents and existing published agents.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Works with both inline agents and existing (published) agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes generated files as an ordered files output.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Generated files appear as an ordered files output",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap's files output contains name, content type and content.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "ordered files output (name, content type, content)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The generated files are available to downstream workflow steps.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "that's available to downstream steps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "Downstream connectors can email the generated files.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Pass files to connectors to email",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "Downstream connectors can save the generated files to SharePoint or OneDrive.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "save to SharePoint/OneDrive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "Downstream connectors can attach the generated files to records.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "or attach to records.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap item is In development.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\"",
@@ -36,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 12,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
-      "claim": "November CY2026 is the roadmap target, not a commitment.",
+      "claim": "The roadmap target, rather than a committed availability date, is November CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"November CY2026\"",
@@ -47,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 13,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -58,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 14,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -69,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 15,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -80,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 16,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -91,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 17,
       "where": "Scope",
       "type": "record",
-      "claim": "The roadmap does not list GCC, GCC High or DoD.",
+      "claim": "The roadmap item does not list GCC, GCC High or DoD.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -102,120 +212,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "The roadmap plans Agent node outputs for generated PDF, Word, Excel, PowerPoint and CSV files.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The Agent node can now return files that the agent generates, such as PDF, Word, Excel, PowerPoint, and CSV, as workflow outputs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap says file output works with inline agents.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Works with both inline agents and existing (published) agents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap says file output works with existing published agents.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Works with both inline agents and existing (published) agents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes an ordered files output.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Generated files appear as an ordered files output (name, content type, content) that's available to downstream steps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes name, content type and content in the files output.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Generated files appear as an ordered files output (name, content type, content) that's available to downstream steps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Why it matters",
-      "type": "record",
-      "claim": "The roadmap makes generated files available to downstream workflow steps.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Generated files appear as an ordered files output (name, content type, content) that's available to downstream steps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "summary; What's changing; Why it matters; rationale: risk",
-      "type": "record",
-      "claim": "Downstream connectors can email the files.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Pass files to connectors to email, save to SharePoint/OneDrive, or attach to records.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Why it matters; rationale: risk",
-      "type": "record",
-      "claim": "Downstream connectors can save the files to SharePoint.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Pass files to connectors to email, save to SharePoint/OneDrive, or attach to records.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Why it matters; rationale: risk",
-      "type": "record",
-      "claim": "Downstream connectors can save the files to OneDrive.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Pass files to connectors to email, save to SharePoint/OneDrive, or attach to records.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing; Why it matters",
-      "type": "record",
-      "claim": "Downstream connectors can attach the files to records.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Pass files to connectors to email, save to SharePoint/OneDrive, or attach to records.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 18,
-      "where": "What's changing; Scope",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn documents selecting an existing published agent or building a new inline agent.",
+      "claim": "Learn documents choosing an existing published agent or building a new inline agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow",
       "quote": "You can either pick an existing published agent or build a brand-new agent directly inside the node without leaving the workflow designer.",
@@ -226,7 +226,7 @@
       "n": 19,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Output dropdown controls the shape of the agent's return value.",
+      "claim": "The Output dropdown controls the shape of the agent's returned result.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow",
       "quote": "Use the Output dropdown to control the shape of what the agent returns.",
@@ -236,8 +236,8 @@
     {
       "n": 20,
       "where": "summary; What's changing; Why it matters; Governance controls",
-      "type": "behaviour",
-      "claim": "Makers return files by selecting Structured output and adding a named property of type File.",
+      "type": "admin-path",
+      "claim": "Makers return files by selecting Structured output, naming a property and selecting File as its type.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow",
       "quote": "In the Output section, select Structured output.\n2. Enter a Property name that describes the file, such as StatusReport.\n3. In the type list next to the property name, select File.",
@@ -248,7 +248,7 @@
       "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn documents Word (.docx), Excel (.xlsx), PowerPoint (.pptx), PDF (.pdf) and CSV (.csv) output choices.",
+      "claim": "The File property format choices are Word (.docx), Excel (.xlsx), PowerPoint (.pptx), PDF (.pdf) and CSV (.csv).",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow",
       "quote": "An agent node can return Word (.docx), Excel (.xlsx), PowerPoint (.pptx), PDF (.pdf), and CSV (.csv) files.",
@@ -273,7 +273,7 @@
       "claim": "Each File property supplies a File Content token to downstream actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow",
-      "quote": "File properties: Two variables per file, property name File Name and property name File Content. Map them to the file name and file content fields of the downstream action.",
+      "quote": "File properties: Two variables per file, property name File Name and property name File Content.",
       "severity": null,
       "fix": null
     },
@@ -281,7 +281,7 @@
       "n": 24,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn describes named File properties rather than the roadmap's ordered files output, while the roadmap remains In development.",
+      "claim": "Learn describes named File properties and tokens rather than the roadmap's ordered files output.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow",
       "quote": "You can add more than one file property to return several files, and you can mix file properties with text, number, and other property types in the same output.",
@@ -292,7 +292,18 @@
       "n": 25,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Microsoft Copilot harness natively creates and edits Word, Excel, PowerPoint and PDF files.",
+      "claim": "Learn already documents Agent node file output despite the roadmap's In development status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow",
+      "quote": "An agent can create files while it runs, such as a report, a spreadsheet, or a slide deck, and hand them back to the workflow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Microsoft Copilot harness natively creates Word, Excel, PowerPoint and PDF files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview",
       "quote": "It natively creates and edits Word, Excel, PowerPoint, and PDF files",
@@ -300,10 +311,21 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 27,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Microsoft Copilot harness natively edits Word, Excel, PowerPoint and PDF files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview",
+      "quote": "It natively creates and edits Word, Excel, PowerPoint, and PDF files",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "The created-files page is preview documentation about files created during conversations.",
+      "claim": "The created-files page is preview documentation about files agents create in conversations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/created-files-overview",
       "quote": "Files the agent creates (Microsoft Copilot) (preview)\n\n[This article is prerelease documentation and is subject to change.]",
@@ -311,21 +333,21 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 29,
       "where": "What's changing",
       "type": "absence",
-      "claim": "The harness overview and conversation-created-files page do not specify the Agent node files-output design.",
+      "claim": "Neither the harness overview nor the conversation-created-files page specifies the design of the Agent node's files output.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio workflow Agent node file output; read harnesses-overview and agents-experience/created-files-overview in full. They describe harness capabilities and conversation file cards, not the workflow output schema.",
+      "quote": "Searched: Read harnesses-overview and agents-experience/created-files-overview in full for Agent node, workflow output and ordered files. Neither describes the node output contract; agent-node-workflow documents it separately.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "An agent in a workflow can be given SharePoint knowledge.",
+      "claim": "An agent in a workflow can be grounded in SharePoint knowledge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow",
       "quote": "SharePoint: Connect to a SharePoint site, library, or specific document so the agent can answer from internal content.",
@@ -333,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 31,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Work IQ lets the agent use the running user's recent mail, Teams, calendar, OneDrive and SharePoint context.",
+      "claim": "Work IQ lets the agent ground responses in the running user's recent mail, Teams, calendar, OneDrive and SharePoint context.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow",
       "quote": "Turn on Work IQ to let the agent use the running user's recent work activity, including mail, Teams, calendar, OneDrive, and SharePoint context, to ground its responses.",
@@ -344,7 +366,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 32,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The agent decides at run time which attached tools to call, their order and their arguments.",
@@ -355,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 33,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The expense example includes an approvals action that waits for a reviewer.",
+      "claim": "The expense-report example includes an approvals action that waits for a finance reviewer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow",
       "quote": "Later steps either autoapprove and post the journal entry to the AP system or start an approvals action with the agent's reasoning attached and wait for a finance reviewer.",
@@ -366,7 +388,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 34,
       "where": "Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Workflow results can vary when actions use AI.",
@@ -377,20 +399,20 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 35,
       "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The node's Test tab can run the node and display its output.",
+      "type": "admin-path",
+      "claim": "The node's Test tab can be used to test the agent and inspect its output.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow",
-      "quote": "Select the Test tab.\n3. Enter inputs manually, or use inputs from a previous workflow run.\n4. Select Run test.",
+      "quote": "Select the agent node to open its property side panel.\n2. Select the Test tab.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 36,
       "where": "Risk assessment: Change & support",
-      "type": "behaviour",
+      "type": "availability",
       "claim": "Evaluations are available only for new agents created in workflows, not existing published agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow",
@@ -399,7 +421,7 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 37,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "New workflow runs are blocked when the environment has no Copilot Credits available, until credits become available.",
@@ -410,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 38,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The workflow capacity block includes test runs.",
+      "claim": "The no-credits block also applies to new workflow test runs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
       "quote": "new workflow runs, including test runs, are blocked until credits are available.",
@@ -421,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 39,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Already running workflows complete normally when credits are unavailable.",
+      "claim": "Workflows already running complete normally when credits are unavailable.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
       "quote": "Running workflows complete normally.",
@@ -432,30 +454,8 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Change & support; Cost and licensing: Caps",
-      "type": "cost",
-      "claim": "Exhausting an environment's prepaid allocation is not a spending boundary if tenant draw or pay-as-you-go remains available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
-      "quote": "An allocation isn't a boundary if the environment can continue drawing from tenant capacity or pay-as-you-go billing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The agent-node note says using, building, testing and evaluating agents might consume Copilot Credits under usage-based billing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow",
-      "quote": "The harness used to build this agent uses usage-based billing. Using, building, testing, and evaluating agents might consume Copilot Credits.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 40,
-      "where": "licensing.notes; Cost and licensing: Licence",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "cost",
       "claim": "The workflows overview says workflows consume Copilot Studio capacity for each action executed.",
       "status": "supported",
@@ -466,20 +466,20 @@
     },
     {
       "n": 41,
-      "where": "licensing.notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The cost-management page lists workflows as covered by a Microsoft 365 Copilot license when run inside a standard harness agent by a licensed user.",
+      "where": "Cost and licensing: Licence",
+      "type": "cost",
+      "claim": "The agent-node page warns that using, building, testing and evaluating agents might consume Copilot Credits.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
-      "quote": "| Workflows | Yes, when run inside a standard harness agent by a licensed user | Billed in all other cases. |",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow",
+      "quote": "The harness used to build this agent uses usage-based billing. Using, building, testing, and evaluating agents might consume Copilot Credits.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "licensing.notes; Cost and licensing: Licence",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The same cost-management table says workflows are billed in all other cases.",
+      "claim": "The cost-management page says a Microsoft 365 Copilot license covers workflows run inside a standard harness agent by a licensed user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
       "quote": "| Workflows | Yes, when run inside a standard harness agent by a licensed user | Billed in all other cases. |",
@@ -488,6 +488,17 @@
     },
     {
       "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The cost-management page says workflows are billed in all other cases.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
+      "quote": "| Workflows | Yes, when run inside a standard harness agent by a licensed user | Billed in all other cases. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
       "where": "Cost and licensing: Licence",
       "type": "cost",
       "claim": "Microsoft Copilot harness charges cover LLM tokens.",
@@ -498,7 +509,7 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 45,
       "where": "Cost and licensing: Licence",
       "type": "cost",
       "claim": "Microsoft Copilot harness charges cover tools.",
@@ -509,7 +520,7 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 46,
       "where": "Cost and licensing: Licence",
       "type": "cost",
       "claim": "Microsoft Copilot harness charges cover the harness itself.",
@@ -520,21 +531,32 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 47,
       "where": "Cost and licensing: Licence",
       "type": "cost",
-      "claim": "Credits are charged to the environment where the agent runs using prepaid capacity or its pay-as-you-go billing plan.",
+      "claim": "Copilot Credits are charged to the environment where the agent runs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
-      "quote": "Copilot Credits are charged to the environment where the agent runs, from prepaid capacity or through the environment's pay-as-you-go billing plan",
+      "quote": "Copilot Credits are charged to the environment where the agent runs",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 48,
       "where": "Cost and licensing: Licence",
       "type": "cost",
-      "claim": "Credits are not charged to individual makers or users.",
+      "claim": "Charges draw from prepaid capacity or the environment's pay-as-you-go billing plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
+      "quote": "from prepaid capacity or through the environment's pay-as-you-go billing plan",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: Licence",
+      "type": "cost",
+      "claim": "Copilot Credits are not charged to individual makers or users who run agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
       "quote": "and not to the individual makers or users who run agents.",
@@ -542,43 +564,98 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "summary; Cost and licensing: Meter; rationale: cost",
-      "type": "cost",
-      "claim": "Copilot Credits are the usage meter for workflows on the Microsoft Copilot harness.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-      "quote": "Copilot Credits measure usage across agents, workflows, apps, and customer conversations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "licensing.notes; Cost and licensing: Meter; Open questions; rationale: cost",
+      "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "A credit rate specific to generating files in the workflow Agent node is not published.",
+      "claim": "A credit rate specific to generating files in the Agent node is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Agent node\" \"file\" \"credits\" rate. Read agent-node-workflow, billing-credit-overview, manage-usage-microsoft-copilot-harness and the requirements-messages-management billing-rate search excerpts; no Agent-node file-output-specific rate was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Cost and licensing: Caps; Governance guidance: Before rollout",
-      "type": "cost",
-      "claim": "Clearing Draw from the available capacity in my tenant limits prepaid consumption to the environment allocation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
-      "quote": "Clear this option to cap prepaid consumption at the environment's allocation.",
+      "quote": "Searched: 'Copilot Studio file generation credits rate'; read billing-credit-overview, agent-node-workflow and manage-usage-microsoft-copilot-harness, plus requirements-messages-management billing-rate search excerpts. No Agent node file-generation rate found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "controls[0].note; Cost and licensing: Caps",
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "File output is a maker-selected capability, classified as user-opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow",
+      "quote": "To return a file from the agent node:\n\n1. In the Output section, select Structured output.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: licensing.model; summary; rationale: cost",
+      "type": "licensing",
+      "claim": "The feature's licensing model is consumption, with the workflow license exception stated separately.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
+      "quote": "Usage-based billing measures consumption in Copilot Credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "front matter: cost; Cost and licensing: Meter; rationale: cost",
       "type": "cost",
-      "claim": "Disabling tenant-capacity draw does not prevent continued billing through a linked pay-as-you-go plan.",
+      "claim": "Cost is variable and the meter is Copilot Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
+      "quote": "The number of credits you consume depends on the work you perform and the rate of consumption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The environment tenant-capacity draw control is at Licensing > Products > Copilot Studio > Summary > Copilot Studio > Manage Copilot Credits > environment > Capacity overages > Draw from the available capacity in my tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity",
+      "quote": "Under the Copilot Studio heading, select Manage Copilot Credits or Manage sessions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "PUT https://api.powerplatform.com/licensing/allocationsV2?api-version=2024-10-01 writes the environment allocation and enforcement rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations",
+      "quote": "$apiBaseUrl    = \"https://api.powerplatform.com\"\n$apiVersion    = \"2024-10-01\"\n\nInvoke-RestMethod -Method Put `\n    -Uri \"$apiBaseUrl/licensing/allocationsV2?api-version=$apiVersion\" `",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "The request body disables tenant draw using allocatedEntitlements[].enforcementRules with ruleType TenantPool and enabled false.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations",
+      "quote": "enforcementRules = @(\n                # Disable TenantPool so the environment is capped at its allocation.\n                # Set enabled = $true to let the environment draw from tenant capacity.\n                @{ ruleType = \"TenantPool\"; enabled = $false }",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing: Caps; Governance guidance: Before rollout",
+      "type": "cost",
+      "claim": "Clearing tenant-capacity draw contains prepaid consumption at the environment's allocation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
+      "quote": "When you clear this option, the environment doesn't draw from unallocated prepaid capacity in the tenant after it consumes its allocation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[0].note; Risk assessment: Change & support; Cost and licensing: Caps",
+      "type": "cost",
+      "claim": "Exhausting prepaid allocation or disabling tenant draw does not prevent continued usage through a linked pay-as-you-go billing plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
       "quote": "If the environment is linked to a pay-as-you-go billing plan, usage can continue through the linked Azure subscription.",
@@ -586,21 +663,21 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 59,
       "where": "controls[0].note; Cost and licensing: Caps",
       "type": "behaviour",
       "claim": "A published environment-group rule makes the environment's tenant-draw setting read-only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
-      "quote": "When you publish a rule, it governs every environment in the group. The environment-level setting becomes read-only in the Power Platform admin center",
+      "quote": "When you publish a rule, it governs every environment in the group. The environment-level setting becomes read-only in the Power Platform admin center, and programmatic requests can't override it.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
+      "n": 60,
       "where": "controls[0].note; Cost and licensing: Caps",
       "type": "behaviour",
-      "claim": "Programmatic attempts to override a published group tenant-draw rule fail with TenantPoolLockedByPolicy.",
+      "claim": "API attempts to override a published environment-group tenant-draw rule fail with TenantPoolLockedByPolicy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations",
       "quote": "Updates through the Power Platform admin center, Power Platform API, or administration SDKs are rejected with the TenantPoolLockedByPolicy error.",
@@ -608,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 61,
       "where": "Cost and licensing: Caps",
       "type": "behaviour",
-      "claim": "Changing and republishing the group rule or removing the environment from the group permits managing the intended tenant-draw setting.",
+      "claim": "To change a group-governed tenant-draw setting, change and republish the group rule or remove the environment from the group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations",
       "quote": "Change and republish the rule for the environment group, or remove the environment from the group to manage the setting independently.",
@@ -619,10 +696,32 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 62,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "An agent's monthly credit limit is configured at Licensing > Products > Copilot Studio > Summary > Manage Agents > agent > Set limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
+      "quote": "Select Manage Agents.\n3. Select the agent, and then select Set limit.\n4. Enter the monthly Copilot Credit limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "Automation for setting an individual agent's monthly Copilot Credit limit is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Studio monthly agent credit limit Set limit Stop usage API Power Platform Dataverse'; 'agent monthly limit API licensing power-platform'; 'Copilot Studio agent limit Dataverse PowerShell'. Read capacity, cost-management and allocation tutorials; no setting operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
       "where": "controls[1].note; Cost and licensing: Caps; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "An agent monthly limit with Stop usage turns the agent off when it reaches the limit.",
+      "claim": "Turning on Stop usage makes an agent turn off when its monthly limit is reached, subject to enforcement delay.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
       "quote": "Turn on Stop usage if the agent should be turned off when it reaches the limit.",
@@ -630,10 +729,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 65,
       "where": "controls[1].note; Cost and licensing: Caps; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Agent limits are not instantaneous and an agent can continue responding after reaching its limit.",
+      "claim": "Agent monthly limits are not applied instantly and an agent can continue responding for some time after reaching its limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity",
       "quote": "Limits aren't applied instantly. An agent can continue to respond for some time after it reaches its limit, so set limits and notification thresholds with some margin.",
@@ -641,10 +740,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[1].note",
-      "type": "behaviour",
-      "claim": "The monthly-limit configuration also lets administrators set a notification threshold.",
+      "n": 66,
+      "where": "controls[1].note; Governance controls",
+      "type": "admin-path",
+      "claim": "The agent-limit configuration also provides the notification threshold.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
       "quote": "Enter the monthly Copilot Credit limit.\n5. Configure the notification threshold.\n6. Turn on Stop usage if the agent should be turned off when it reaches the limit.",
@@ -652,7 +751,7 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 67,
       "where": "Cost and licensing: Caps",
       "type": "cost",
       "claim": "Azure budgets and alerts notify administrators but do not stop Copilot Studio consumption.",
@@ -663,131 +762,21 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Scope",
-      "type": "admin-path",
-      "claim": "Makers start adding an Agent node from Workflows in Copilot Studio.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow",
-      "quote": "In Copilot Studio, go to Workflows and open an existing workflow, or create a new one.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Scope; Governance controls; Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "Capacity management requires Power Platform Administrator, Global Administrator or an equivalent role that manages licensing and capacity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
-      "quote": "To manage Copilot Studio capacity, you need the Power Platform Administrator or Global Administrator role, or an equivalent role that can manage licensing and capacity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Microsoft has not published separate prerequisites specific to Agent node file output.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Agent node\" \"file\" prerequisites. Read agent-node-workflow and flows-overview in full and matching search results; the file-output procedure names configuration steps but no separate file-output prerequisites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[0].ui; Governance controls: first row",
-      "type": "admin-path",
-      "claim": "The environment tenant-draw control is at Power Platform admin center > Licensing > Products > Copilot Studio > Summary > Copilot Studio > Manage Copilot Credits > environment > Capacity overages > Draw from the available capacity in my tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity",
-      "quote": "Under the Copilot Studio heading, select Manage Copilot Credits or Manage sessions.\n\nIn the allocation panel, select an environment",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "controls[0].api; controls[0].note; Governance controls: first row",
-      "type": "command",
-      "claim": "PUT https://api.powerplatform.com/licensing/allocationsV2?api-version=2024-10-01 sets the allocation and tenant-draw rule using allocatedEntitlements[].enforcementRules with ruleType TenantPool and enabled false.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations",
-      "quote": "Invoke-RestMethod -Method Put `\n    -Uri \"$apiBaseUrl/licensing/allocationsV2?api-version=$apiVersion\" `\n    -Headers $headers -ContentType \"application/json\" -Body $allocationBody",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[1].ui; Governance controls: second row",
-      "type": "admin-path",
-      "claim": "The individual-agent monthly limit is at Power Platform admin center > Licensing > Products > Copilot Studio > Summary > Manage Agents > agent > Set limit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
-      "quote": "In the Power Platform admin center, go to Licensing > Copilot Studio.\n2. Select Manage Agents.\n3. Select the agent, and then select Set limit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[1].api; Governance controls: second row",
-      "type": "absence",
-      "claim": "No API for setting an individual agent's monthly Copilot Credit limit is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio agent monthly credit limit API licensing resource consumption limit Dataverse table; site:learn.microsoft.com/rest/api/power-platform \"agent\" \"limit\". Read capacity, cost-management and allocation pages; results documented UI limits, not a limit-setting API.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
+      "n": 68,
       "where": "controls[2].ui; controls[2].api; Governance controls; rationale: risk",
       "type": "absence",
-      "claim": "No dedicated administrator UI or API switch to disable Agent node file output is documented as of December 2026.",
+      "claim": "No dedicated administrator switch or API to disable Agent node file output is documented as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio workflow Agent node file output disable admin setting API; Copilot Studio workflow generated files admin disable setting Power Platform API pac Dataverse. Read agent-node-workflow, flows-overview, capacity management and data-policy pages; no dedicated switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "front matter: defaultState; summary; Why it matters",
-      "type": "default",
-      "claim": "User-opt-in describes file output because a maker chooses File properties in Structured output and no dedicated admin switch was found.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow",
-      "quote": "To return a file from the agent node:\n1. In the Output section, select Structured output.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "front matter: licensing.model; licensing.notes",
-      "type": "licensing",
-      "claim": "Consumption is the licensing model for the Microsoft Copilot harness capability, with the separately documented standard-harness workflow license exception disclosed in the notes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-      "quote": "Microsoft Copilot | Creating and using agents, workflows, and apps consumes credits.",
+      "quote": "Searched: 'agent node file disable administrator Copilot Studio'; 'Copilot Studio agent node workflow file output disable administrator setting prerequisites file generation credit rate'. Read agent-node-workflow, harnesses-overview, created-files-overview and cost-management; no dedicated switch found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 69,
-      "where": "Governance controls; controls[0].scope; controls[1].scope",
-      "type": "applicability",
-      "claim": "Capacity controls apply across Copilot Studio, with environment allocations and individual-agent limits, and shared-capacity changes can affect other workloads in the environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
-      "quote": "Changes to shared capacity can affect other Copilot Studio agents, workflows, and features in the same environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
       "where": "controls[2].note; Governance controls",
       "type": "applicability",
-      "claim": "Credit allocations and agent limits govern consumption rather than the files selected for generation or their connector destinations.",
+      "claim": "Credit allocations and agent limits govern consumption rather than file formats or downstream destinations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
       "quote": "Credit allocations and agent limits control consumption.",
@@ -795,10 +784,65 @@
       "fix": null
     },
     {
+      "n": 70,
+      "where": "Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Capacity controls apply across Copilot Studio and shared-capacity changes can affect other agents, workflows and features in the environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
+      "quote": "Changes to shared capacity can affect other Copilot Studio agents, workflows, and features in the same environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 71,
-      "where": "Open questions: conversation-file limits",
+      "where": "Scope; Governance guidance: Before rollout; Governance controls",
+      "type": "role",
+      "claim": "Capacity management requires Power Platform Administrator, Global Administrator or an equivalent role that can manage licensing and capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
+      "quote": "To manage Copilot Studio capacity, you need the Power Platform Administrator or Global Administrator role, or an equivalent role that can manage licensing and capacity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Microsoft has not published prerequisites specific to Agent node file output.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Studio file output prerequisites'; 'Copilot Studio agent node workflow file output disable administrator setting prerequisites file generation credit rate'. Read agent-node-workflow and its Return files as output section; no additional file-output prerequisites found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Scope",
+      "type": "admin-path",
+      "claim": "Makers start from Workflows in Copilot Studio to add an Agent node and choose an existing agent or a new workflow agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow",
+      "quote": "In Copilot Studio, go to Workflows and open an existing workflow, or create a new one.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The conversation-created-files preview page documents a 10 MB per-file limit, without the briefing applying it to workflow outputs.",
+      "claim": "Text response returns a single string.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow",
+      "quote": "| Text response | A single string. | The downstream step just inserts the agent's answer. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Open questions: conversation-file size limit",
+      "type": "behaviour",
+      "claim": "The conversation-created-files preview page documents a 10 MB per-file limit, whose application to workflow output is left open.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/created-files-overview",
       "quote": "| Size per created file | 10 MB |",
@@ -806,52 +850,30 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 76,
       "where": "Open questions: conversation-file retention",
       "type": "behaviour",
-      "claim": "The conversation-created-files preview page documents 28-day retention, whose application to workflow outputs is left open.",
+      "claim": "The conversation-created-files preview page documents 28-day retention, whose application to workflow output is left open.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/created-files-overview",
       "quote": "| Retention (per conversation) | 28 days after the last activity in the conversation |",
       "severity": "minor",
-      "fix": "Replace '28-day retention' with 'retention of 28 days after the last activity in the conversation', preserving the question about applicability to workflow file outputs."
+      "fix": "In Open questions, replace '28-day retention' with 'retention of 28 days after the last activity in the conversation', preserving the question about applicability to workflow file outputs."
     },
     {
-      "n": 73,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Text response returns a single string.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow",
-      "quote": "| Text response | A single string. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "Variable cost reflects the published Copilot Credit usage meter.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-      "quote": "Usage-based billing measures consumption in Copilot Credits. The number of credits you consume depends on the work you perform and the rate of consumption.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
+      "n": 77,
       "where": "rationale: risk",
       "type": "applicability",
-      "claim": "Existing connector controls provide governance over Copilot Studio agents' access to data and services.",
+      "claim": "Connector controls exist for Copilot Studio agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
-      "quote": "These data policies apply to Copilot Studio agents in the environments included in the policy's scope.",
+      "quote": "To prevent agent makers from using Power Platform connectors as tools in Copilot Studio agents, configure a data policy with the connectors you want to block.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-08T05:52:38.025Z",
+    "at": "2026-12-21T11:46:02.449Z",
     "summary": {
       "links": 10,
       "unreachable": 0,
@@ -999,6 +1021,12 @@
     },
     {
       "date": "2026-12-06",
+      "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-08",
       "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"

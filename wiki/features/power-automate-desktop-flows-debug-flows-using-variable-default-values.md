@@ -46,6 +46,9 @@ sources:
   - title: "Deep dive on specific licenses"
     url: "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license#power-automate-free-license"
     kind: "learn"
+  - title: "Power Automate for desktop - Build 2606"
+    url: "https://learn.microsoft.com/power-platform/released-versions/power-automate-desktop/2606"
+    kind: "learn"
 videos: []
 related: ["power-automate-ai-assisted-ui-automation-repair"]
 controls:
@@ -64,7 +67,7 @@ controls:
     note: "Microsoft Learn documents no admin setting or API for this at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-17"
+updated: "2026-12-21"
 roadmapModified: "2026-10-16T19:09:02"
 changes:
   - date: "2026-11-17"
@@ -85,19 +88,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 45 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-21"
+    note: "Correction: replaced the statements that Microsoft Learn names no minimum version with the Build 2606 release (installer 2.69.213.26156; Microsoft Store 11.2606.213.0) and removed the minimum-version open question."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-21"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 44
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "44806ba5d181a120411d856aed9492b6"
+  contradicted: 0
+  attempts: 0
+  hash: "427e73b6b7c54ade39b2110f3dd8f8f5"
 ---
 
 ## What's changing
@@ -108,7 +115,7 @@ On the **Variables** pane, a maker opens the **Edit flow variable** dialog and s
 
 The roadmap item states that the feature is enabled automatically, that the value is applied only during debug runs and does not affect production executions, and that clearing the default value restores standard variable handling. Those three points come from the roadmap description; the Learn page describes the defaults as used when starting a run with defaults.
 
-The roadmap record shows status Launched, target date June CY2026, release phase General Availability, cloud Worldwide (Standard Multi-Tenant) and platform Web. The Learn page describes the desktop flow designer in Power Automate for desktop, so the roadmap's platform label does not match where the feature is used. Microsoft Learn does not state a minimum Power Automate for desktop version for this feature.
+The roadmap record shows status Launched, target date June CY2026, release phase General Availability, cloud Worldwide (Standard Multi-Tenant) and platform Web. The Learn page describes the desktop flow designer in Power Automate for desktop, so the roadmap's platform label does not match where the feature is used. [Microsoft Learn's Build 2606 release notes](https://learn.microsoft.com/power-platform/released-versions/power-automate-desktop/2606) introduce variable default values in installer version 2.69.213.26156 and Microsoft Store version 11.2606.213.0.
 
 ## Why it matters
 
@@ -146,7 +153,7 @@ The indirect cost is maker time to learn the commands and, where makers use sens
 
 **Clouds and platform:** the roadmap lists Worldwide (Standard Multi-Tenant) and the platform Web. No other cloud is listed on the item, which is a record fact and not a statement that it is unavailable elsewhere.
 
-**Rollout and prerequisites:** the roadmap shows status Launched with a June CY2026 target. Microsoft Learn names no minimum Power Automate for desktop version or other prerequisite for this feature.
+**Rollout and prerequisites:** the roadmap shows status Launched with a June CY2026 target. Microsoft Learn's Build 2606 release notes introduce variable default values in installer version 2.69.213.26156 and Microsoft Store version 11.2606.213.0.
 
 ## Governance guidance
 
@@ -155,7 +162,7 @@ The indirect cost is maker time to learn the commands and, where makers use sens
 
 ### At rollout
 - Share the **Run from here with default values** command (Alt+F5) with makers who maintain complex desktop flows.
-- Confirm with a pilot maker which Power Automate for desktop version they need, since Microsoft Learn names none for this feature.
+- Confirm with a pilot maker that their installation includes variable defaults, introduced in Build 2606 (installer 2.69.213.26156; Microsoft Store 11.2606.213.0).
 
 ### After rollout
 - Ask makers to clear default values they no longer need, and sample shared flows for defaults that contain real values.
@@ -180,7 +187,6 @@ Sensitive-variable masking is a separate maker setting on the same page and does
 ## Open questions
 
 - Are default values set on flow variables protected when the variable is marked as sensitive? Learn says default values of sensitive input variables are not protected in the action modals and the flow definition in Dataverse. Watch the Manage variables page.
-- Which minimum Power Automate for desktop version includes **Run from here with default values**? Microsoft Learn names none.
 - Will Microsoft add an environment or tenant setting to turn the feature off? None is documented at the time of writing (November 2026).
 - Does the roadmap's platform label Web mean anything for the designer, which Learn describes in Power Automate for desktop?
 
@@ -188,10 +194,4 @@ Sensitive-variable masking is a separate maker setting on the same page and does
 risk: Low. It is a designer-side debugging aid for makers, and Microsoft Learn documents no new data access; the one exposure to watch is default values kept in the flow definition.
 cost: Low. The only cost the sources show is maker time and training; the Learn page for this feature names no licence or meter, and the roadmap item states none.
 impact: Low. Only makers who build and debug desktop flows in the designer notice it; production runs are described by the roadmap as unaffected.
--->
-
-<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Scope; Governance guidance: At rollout; Open questions / absence: Microsoft Learn names no minimum Power Automate for desktop version for variable-default debugging. | Found: Installer version 2.69.213.26156 - Microsoft Store version 11.2606.213.0 updates Default values for variables have now been introduced in the flow designer, allowing users to assign a fallback value to a variable that is used when no other value is set. | Fix: Replace the version-absence sentences in What's changing and Scope with: 'Microsoft Learn's Build 2606 release notes introduce variable default values in installer version 2.69.213.26156 and Microsoft Store version 11.2606.213.0.' Cite https://learn.microsoft.com/power-platform/released-versions/power-automate-desktop/2606 and add it to sources. Replace the At rollout pilot bullet with: 'Confirm with a pilot maker that their installation includes variable defaults, introduced in Build 2606 (installer 2.69.213.26156; Microsoft Store 11.2606.213.0).' Remove the minimum-version open question rather than claiming that no version information is published. | Source: https://learn.microsoft.com/power-platform/released-versions/power-automate-desktop/2606
 -->

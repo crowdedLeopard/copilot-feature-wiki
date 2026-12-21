@@ -94,15 +94,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -200,7 +202,7 @@ cost: Medium. Learn says premium AI regulation templates need a purchased licenc
 impact: Low. Compliance Manager administrators and the Foundry account owners who hold the required roles notice it.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] controls[1].ui; Governance controls table; Governance guidance / admin-path: Azure portal > Foundry resource > Access control (IAM) reaches the page for managing the required Foundry role. | Found: In the Azure portal, open your Foundry resource and go to Access control (IAM). Create a role assignment for Foundry User, set Members to User, group, or service principal, select your user principal, and then select Review + assign. | Fix: Extend controls[1].ui.path and the corresponding table path to 'Foundry resource > Access control (IAM) > Role assignments > Add > Add role assignment > Role > Job function roles > Foundry User > Members > User, group, or service principal > Select members > user > Review + assign'. Add https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal to sources for the wizard steps; the cited Foundry RBAC page supplies the resource and role. | Source: https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry

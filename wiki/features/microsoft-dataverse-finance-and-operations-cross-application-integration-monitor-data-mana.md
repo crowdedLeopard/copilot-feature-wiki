@@ -93,16 +93,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 73 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 72 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 72 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 72
-  confirmed: 70
-  unconfirmed: 1
+  confirmed: 69
+  unconfirmed: 2
   contradicted: 1
   attempts: 0
   hash: "3bcb04ea55a7c35e0a12fd9a5ee8c16c"
@@ -206,12 +208,13 @@ cost: Variable. Learn says sending telemetry to Azure Application Insights incur
 impact: Low. Administrators, integration owners and support teams who watch data management import and export jobs notice it; end users see no change.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The signals are read-only reporting of job start, end and status. | Found: Searched: "DMF telemetry" "read-only"; read Available telemetry and Monitoring and telemetry overview. They describe logging start, end and status, but do not state a read-only guarantee. | Fix: Replace 'The signals are read-only reporting of job start, end and status.' with 'The signals report job start, end and status.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The signals are read-only reporting of job start, end and status. | Found: Searched: DMF telemetry read-only fields price; DMF telemetry disable Configure admin switch read only job modification. Read Available telemetry and Monitoring and telemetry overview; they describe logging but do not state a read-only guarantee. | Fix: Replace 'The signals are read-only reporting of job start, end and status.' with 'The signals report job start, end and status.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; summary / cost: The emitted telemetry spend appears on the customer's Azure bill rather than as Dynamics 365 telemetry billing. | Found: This article describes the different ways that Azure Monitor charges for usage and how to evaluate charges on your Azure bill. | Fix: Add https://learn.microsoft.com/azure/azure-monitor/fundamentals/cost-usage to sources to support the Azure-bill attribution. | Source: https://learn.microsoft.com/azure/azure-monitor/fundamentals/cost-usage
-- [supported, minor] controls[2].api; Governance controls table / command: The printed PUT workspace operation at api-version=2026-03-01 supports location and properties.workspaceCapping.dailyQuotaGb. | Found: PUT https://management.azure.com/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}?api-version=2026-03-01 ... location ... properties.workspaceCapping ... dailyQuotaGb | Fix: Replace controls[2].api.call and the rendered call with 'PUT https://management.azure.com/subscriptions/<sub>/resourceGroups/<rg>/providers/Microsoft.OperationalInsights/workspaces/<ws>?api-version=2026-03-01'. Append to controls[2].note: 'The request body sets properties.workspaceCapping.dailyQuotaGb.' | Source: https://learn.microsoft.com/rest/api/loganalytics/workspaces/createorupdate
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist tells readers to enable Monitoring and Telemetry, but that control has no row in the controls table. | Found: Checklist: Enable the Monitoring and Telemetry feature in the Feature management workspace. Table: Application Insights resource registry, telemetry types, and workspace daily ingestion cap. | Fix: Remove the At rollout bullet 'Enable the **Monitoring and Telemetry** feature in the **Feature management** workspace.' Retain the documented prerequisite in Scope; do not add a control row.
+- [supported, minor] summary; Why it matters / cost: Telemetry ingestion charges appear on the customer's Azure bill rather than as Dynamics 365 telemetry billing. | Found: This article describes the different ways that Azure Monitor charges for usage and how to evaluate charges on your Azure bill. | Fix: Add https://learn.microsoft.com/azure/azure-monitor/fundamentals/cost-usage to sources for the Azure-bill attribution. | Source: https://learn.microsoft.com/azure/azure-monitor/fundamentals/cost-usage
+- [supported, minor] controls[2].api; Governance controls table / command: The printed PUT workspace operation at api-version=2026-03-01 accepts location and properties.workspaceCapping.dailyQuotaGb to set the cap. | Found: PUT https://management.azure.com/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}?api-version=2026-03-01. properties.workspaceCapping; dailyQuotaGb: The workspace daily quota for ingestion. | Fix: Replace the call, including its rendered copy, with 'PUT https://management.azure.com/subscriptions/<sub>/resourceGroups/<rg>/providers/Microsoft.OperationalInsights/workspaces/<ws>?api-version=2026-03-01'. Append to controls[2].note: 'The request body sets properties.workspaceCapping.dailyQuotaGb.' | Source: https://learn.microsoft.com/rest/api/loganalytics/workspaces/createorupdate
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist's Monitoring and Telemetry feature-enablement instruction has no corresponding controls-table row. | Found: Checklist: Enable the Monitoring and Telemetry feature in the Feature management workspace. Table: destination registry, telemetry types and workspace daily ingestion cap; no feature-enablement row. | Fix: Remove the At rollout bullet 'Enable the **Monitoring and Telemetry** feature in the **Feature management** workspace.' Retain the documented prerequisite in Scope; do not add a row.
+- [unsupported, minor] rationale: impact / behaviour: End users see no change. | Found: Searched: DMF telemetry disable Configure admin switch read only job modification. Read roadmap, Available telemetry and Monitoring and telemetry overview; none explicitly states that end users see no change. | Fix: Remove '; end users see no change' from the impact rationale. Retain the judgement about administrators, integration owners and support teams.
 -->

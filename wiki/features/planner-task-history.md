@@ -22,6 +22,9 @@ licensing:
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["planner","licensing","license-requests","m365-copilot","microsoft-graph"]
 sources:
+  - title: "Microsoft Planner feature details"
+    url: "https://learn.microsoft.com/planner/microsoft-planner-feature-details"
+    kind: "learn"
   - title: "Microsoft Planner service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description"
     kind: "learn"
@@ -116,7 +119,7 @@ controls:
     note: "The Teams block covers Planner in Teams. The PowerShell switch covers basic plans in Teams and on the web and other Planner endpoints; premium plans have a separate page."
 confidence: "medium"
 created: "2026-12-07"
-updated: "2026-12-07"
+updated: "2026-12-21"
 roadmapModified: "2026-10-26T23:15:50"
 changes:
   - date: "2026-12-07"
@@ -129,24 +132,28 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-21"
+    note: "Corrected What's changing: Microsoft Learn now describes task history as recording edits, assignments and status updates, with who made each change and when."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-21"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 60
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "3a7636ccae15a6ae24f696338cea75f3"
+  contradicted: 0
+  attempts: 0
+  hash: "e04fd5cd85b150d4841b7db161b36045"
 ---
 
 ## What's changing
 
-Planner is adding Task History, which, in the roadmap item's words, helps keep teams up to date on changes made to a task: people can view recent activity to see what changed, when it changed, and track progress over time. Microsoft Learn does not yet describe the Task History screens, so what follows about what users see is the roadmap's description.
+Planner is adding Task History, which, in the roadmap item's words, helps keep teams up to date on changes made to a task: people can view recent activity to see what changed, when it changed, and track progress over time. [Microsoft Learn](https://learn.microsoft.com/planner/microsoft-planner-feature-details) describes task history as recording edits, assignments and status updates, showing who made each change and when it occurred.
 
 Microsoft's [Planner service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description) lists task history under monitoring, tracking and insights as included with Planner and Project Plan 3 and with Microsoft 365 Copilot, and not with the Planner capabilities included in Microsoft 365 suites or with Planner Plan 1. Existing Planner and Project Plan 5 subscriptions include all Plan 3 capabilities. The [Planner for admins](https://learn.microsoft.com/planner/planner-for-admins) page gives task history as an example of what users with Microsoft Copilot can use in unified plans, where the capabilities available to each member depend on their own licence. Microsoft has not stated whether Task History is on by default for licensed users when it reaches a tenant.
 
@@ -237,10 +244,4 @@ The self-service setting is per product and covers both trials and purchases; [M
 risk: Low. Task History records and shows changes to tasks inside plans users already work in and takes no actions. The roadmap describes viewing task changes, and the beta Graph history resources expose earlier task values and actor identities.
 cost: Medium. The Planner service description includes task history with Planner and Project Plan 3 and Microsoft 365 Copilot, not with the Planner included in Microsoft 365 suites or Planner Plan 1, so extending it to users on those means buying one of those licences.
 impact: Medium. Task history is included with Planner and Project Plan 3 and Microsoft 365 Copilot. Existing Planner and Project Plan 5 subscriptions include all Plan 3 capabilities; Microsoft 365 suites alone and Planner Plan 1 do not include task history. Mixed-licence plans will notice.
--->
-
-<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: first paragraph / absence: Microsoft Learn does not yet describe what users see in Task History, so its behaviour is described only by the roadmap. | Found: Task history records changes made to a task, such as edits, assignments, and status updates, showing who made each change and when it occurred. | Fix: Replace the second sentence of What's changing with: 'Microsoft Learn describes task history as recording edits, assignments and status updates, showing who made each change and when it occurred.' Cite https://learn.microsoft.com/planner/microsoft-planner-feature-details. Do not infer the unified-plan screen layout from the linked premium-plan article. | Source: https://learn.microsoft.com/planner/microsoft-planner-feature-details
 -->

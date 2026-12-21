@@ -3,7 +3,7 @@
   "roadmapId": 167331,
   "title": "Microsoft Purview Compliance Manager: assess Azure, AWS and Google Cloud through Microsoft Defender for Cloud",
   "status": "verified-with-gaps",
-  "date": "2026-12-08",
+  "date": "2026-12-21",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 60,
-    "confirmed": 59,
+    "claims": 63,
+    "confirmed": 62,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 2
   },
-  "summary": "The briefing accurately separates the government-cloud roadmap target from the integration already described on Microsoft Learn. Its licensing, setup paths and testing limitations are supported; the rollout checklist has a minor mismatch with the controls table.",
+  "summary": "The briefing's roadmap facts, setup requirements, licensing statements and automatic-testing control are supported. Minor corrections should remove a checklist instruction for a control missing from the table and replace the dated reference to today's date.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; title; summary",
+      "where": "summary; What's changing; title",
       "type": "record",
-      "claim": "The roadmap describes a Compliance Manager integration with Defender for Cloud for assessing Microsoft 365, Azure, GCP and AWS with resource-level testing and cloud-specific guidance.",
+      "claim": "The roadmap describes Compliance Manager integration with Defender for Cloud to assess Microsoft 365, Azure, GCP and AWS with resource-level testing and cloud-specific guidance.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Compliance Manager now integrates with Microsoft Defender for Cloud, allowing customers to assess their compliance posture across Microsoft 365, Azure, Google Cloud Platform, and Amazon Web Services with resource-level testing and cloud-specific guidance.",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "front matter: clouds; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists GCC, GCC High and DoD.",
+      "claim": "The roadmap item lists GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists the General Availability release phase.",
+      "claim": "The roadmap lists General Availability as the release phase.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -83,7 +83,7 @@
       "n": 6,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap target is December CY2025, a date already past when this briefing was written.",
+      "claim": "The roadmap target is December CY2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"December CY2025\"",
@@ -94,7 +94,7 @@
       "n": 7,
       "where": "front matter: previewDate; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap provides no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -103,9 +103,20 @@
     },
     {
       "n": 8,
-      "where": "What's changing, second paragraph",
-      "type": "availability",
-      "claim": "Microsoft Learn already describes the integration as available, unlike the roadmap status.",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 30 July 2025 at 23:15:18.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-07-30T23:15:18\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn already describes the integration as available, unlike the roadmap's In development status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-multicloud",
       "quote": "Compliance Manager now integrates with Microsoft Defender for Cloud",
@@ -113,43 +124,32 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing, second paragraph",
+      "n": 10,
+      "where": "What's changing",
       "type": "absence",
       "claim": "The multicloud support and cloud settings pages do not specify integration coverage in GCC, GCC High or DoD.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Compliance Manager\" \"Defender for Cloud\" \"GCC\" \"default\"; opened learn.microsoft.com/purview/compliance-manager-multicloud and /purview/compliance-manager-cloud-settings in full; neither specifies government-cloud integration coverage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: defaultState; Why it matters; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "The integration's arrival behaviour in the government clouds is not stated, so defaultState is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Compliance Manager\" \"Defender for Cloud\" \"GCC\" \"default\". Read roadmap, multicloud, cloud-settings, setup and improvement-actions; general testing defaults are stated, but no government-cloud integration arrival behaviour is specified.",
+      "quote": "Searched: Compliance Manager Defender for Cloud integration GCC GCC High DoD default automatically enabled pricing integration charge. Opened learn.microsoft.com/purview/compliance-manager-multicloud and /purview/compliance-manager-cloud-settings; neither specifies those clouds.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing, third paragraph",
-      "type": "behaviour",
-      "claim": "Creating an assessment involves selecting a supported regulation.",
+      "where": "What's changing; Cost and licensing",
+      "type": "availability",
+      "claim": "Compliance Manager itself is available to GCC Moderate, GCC High and DoD customers.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/compliance-manager-multicloud",
-      "quote": "When you create an assessment in Compliance Manager, you'll select a supported regulation and then choose one or more services to assess.",
+      "source": "https://learn.microsoft.com/purview/compliance-manager-setup",
+      "quote": "Compliance Manager is available to organizations with Office 365 and Microsoft 365 licenses, and to US Government Community Cloud (GCC) Moderate, GCC High, and Department of Defense (DoD) customers.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing, third paragraph; Governance guidance: At rollout",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "An assessment can include one or more selected services.",
+      "claim": "Assessment creation involves selecting a supported regulation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-multicloud",
       "quote": "When you create an assessment in Compliance Manager, you'll select a supported regulation and then choose one or more services to assess.",
@@ -158,9 +158,20 @@
     },
     {
       "n": 13,
-      "where": "What's changing, third paragraph",
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Compliance Manager automatically monitors configurations in the selected services.",
+      "claim": "After selecting a regulation, assessment creation allows choosing one or more services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/compliance-manager-multicloud",
+      "quote": "then choose one or more services to assess.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Compliance Manager automatically monitors configurations in the selected services to evaluate controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-multicloud",
       "quote": "Compliance Manger then provides automatic monitoring of configurations in your selected services to determine whether controls are passing or failing.",
@@ -168,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing, third paragraph",
+      "n": 15,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Defender for Cloud signals supply the test status and test result of automatically tested Azure and non-Microsoft-service improvement actions.",
+      "claim": "Defender for Cloud signals determine the test status and result of automatically tested Azure and non-Microsoft-service improvement actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-multicloud",
       "quote": "Using signals from Defender for Cloud, Compliance Manager automatically detects the test status and test result of improvement actions that pertain to Azure and to your non-Microsoft services.",
@@ -179,8 +190,8 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing, third paragraph",
+      "n": 16,
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "A non-Microsoft service outside the listed supported services can be added as a new service when creating an assessment.",
       "status": "supported",
@@ -190,8 +201,8 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing, third paragraph",
+      "n": 17,
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "Adding such a service uses the universal version of the regulation.",
       "status": "supported",
@@ -201,21 +212,21 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing, third paragraph",
+      "n": 18,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Implementation and testing for the newly added unsupported service are manual.",
+      "claim": "Implementation and testing for that added service are manual.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-multicloud",
-      "quote": "When you add a new service, the universal version of the underlying regulation is used, and you perform manual implementation and testing work.",
+      "quote": "you perform manual implementation and testing work.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing, fourth paragraph; Risk assessment: Data exposure",
+      "n": 19,
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Adding a standard in Defender for Cloud automatically surfaces resource-level compliance data for that standard in Compliance Manager, including AWS and GCP standards.",
+      "claim": "Adding a standard to Defender for Cloud automatically surfaces resource-level compliance data in Compliance Manager for that standard, including AWS and GCP standards.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/defender-for-cloud/regulatory-compliance-dashboard",
       "quote": "When you add any standard to your compliance dashboard (including compliance standards monitoring other clouds like AWS and GCP), the resource-level compliance data is automatically surfaced in Compliance Manager for the same standard.",
@@ -223,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing, fourth paragraph",
+      "n": 20,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Defender for Cloud calls them standards while Compliance Manager calls them regulations.",
+      "claim": "Defender for Cloud calls these standards while Compliance Manager calls them regulations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-cloud-settings",
       "quote": "Defender for Cloud refers to \"standards,\" while Compliance Manager uses \"regulations\" to refer to the same thing.",
@@ -234,21 +245,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "Why it matters, first paragraph",
-      "type": "behaviour",
-      "claim": "The integration provides a single Compliance Manager interface for managing compliance across the organisation's digital estate.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/compliance-manager-multicloud",
-      "quote": "This new integration provides customers with a single interface in Compliance Manager to help make it easier to manage compliance across the organization's digital estate.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 21,
       "where": "Why it matters; controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "The Compliance Manager testing-source control cannot change testing source for actions on services supported by Defender for Cloud.",
+      "claim": "The Compliance Manager testing-source setting cannot change testing source for actions on services supported by Defender for Cloud.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-improvement-actions",
       "quote": "Testing source can't be changed on actions for services supported by Defender for Cloud.",
@@ -259,7 +259,7 @@
       "n": 22,
       "where": "Why it matters; controls[0].note",
       "type": "behaviour",
-      "claim": "Disputed automated results can be addressed by altering testing logic and scope in the related Defender for Cloud assessment.",
+      "claim": "For disputed automatic results, the related Defender for Cloud assessment is where testing logic and scope can be altered.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-improvement-actions",
       "quote": "If you don't agree with an automated testing result, you can go to the related assessment in Defender for Cloud to alter the testing logic and scope.",
@@ -268,6 +268,28 @@
     },
     {
       "n": 23,
+      "where": "front matter: defaultState; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "What happens on arrival for this integration in the US Government clouds is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Compliance Manager Defender for Cloud integration GCC GCC High DoD default automatically enabled pricing integration charge. Opened multicloud, cloud-settings, setup and improvement-actions pages; no government-integration arrival default is specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that this government-cloud roadmap change alters existing Compliance Manager behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Compliance Manager Defender for Cloud integration GCC GCC High DoD default automatically enabled pricing integration charge. Read roadmap, multicloud, cloud-settings and setup pages; none describes a government rollout changing existing assessments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "Risk assessment: Data exposure",
       "type": "role",
       "claim": "Access to Compliance Manager requires at least Compliance Manager Reader or Microsoft Entra Global Reader.",
@@ -278,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 26,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Connecting AWS or GCP accounts requires administrative permissions in those accounts.",
+      "claim": "Connecting AWS or GCP accounts requires admin permissions in those accounts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-cloud-settings",
       "quote": "Connecting to the accounts requires admin permissions in the AWS or GCP accounts being used",
@@ -289,19 +311,19 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 27,
       "where": "Risk assessment: Security & identity; Cost and licensing",
       "type": "behaviour",
-      "claim": "Connecting the accounts involves configuration within AWS or GCP.",
+      "claim": "Connecting AWS or GCP accounts involves configuration within AWS or GCP.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-cloud-settings",
-      "quote": "Connecting to the accounts requires admin permissions in the AWS or GCP accounts being used, and some configuration steps within AWS or GCP. These steps are detailed in the wizard.",
+      "quote": "and some configuration steps within AWS or GCP. These steps are detailed in the wizard.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Risk assessment: Security & identity; Scope: Roles",
+      "n": 28,
+      "where": "Risk assessment: Security & identity; Scope",
       "type": "role",
       "claim": "Most Defender for Cloud setup functions require Azure Owner.",
       "status": "supported",
@@ -311,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 29,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "GCC High and DoD customers can set Compliance Manager permissions and roles only in Microsoft Entra ID.",
+      "claim": "GCC High and DoD customers can set Compliance Manager user permissions and roles only in Microsoft Entra ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-setup",
       "quote": "Customers in US Government Community (GCC) High and Department of Defense (DoD) environments can only set user permissions and roles for Compliance Manager in Microsoft Entra ID.",
@@ -322,18 +344,18 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 30,
       "where": "Risk assessment: Autonomy & actions; What's changing",
       "type": "behaviour",
-      "claim": "Technical actions implemented through Defender for Cloud are automatically tested and monitored.",
+      "claim": "Technical improvement actions implemented through Defender for Cloud are automatically tested and monitored.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-improvement-actions",
-      "quote": "Actions that you implement in Defender for Cloud ... Technical actions are automatically tested and monitored.",
+      "quote": "Technical actions are automatically tested and monitored.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
+      "n": 31,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Non-technical actions implemented through Defender for Cloud must be manually tested.",
@@ -344,7 +366,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 32,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Manual-action statuses do not synchronise between Compliance Manager and Defender for Cloud.",
@@ -355,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 33,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "An improvement action's overall score aggregates the scores of individual subscriptions within its service.",
+      "claim": "The improvement action's overall score aggregates individual subscription scores within the service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-improvement-actions",
       "quote": "The overall score you receive for the improvement action is an aggregate of the individual scores of each subscription within that service.",
@@ -366,10 +388,32 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 34,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "Defender for Cloud is the management surface for the integration's standards and Defender plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/compliance-manager-cloud-settings",
+      "quote": "You arrive at the Defender plans page. ... Assign at least one of the supported standards listed below to your subscription by selecting Enable on the standard's row.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Compliance Manager assessments are managed in the Microsoft Purview portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/compliance-manager-setup",
+      "quote": "Sign in to the Microsoft Purview portal ... The Assessments page lists all the assessments you set up for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Change & support; Scope",
       "type": "availability",
-      "claim": "The integration's supported list gives FedRAMP High for Azure only among Azure, AWS and GCP.",
+      "claim": "The supported integration list gives FedRAMP High for Azure only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-cloud-settings",
       "quote": "FedRAMP High (Azure)",
@@ -377,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risk assessment: Change & support",
+      "n": 37,
+      "where": "Risk assessment: Change & support; Scope",
       "type": "availability",
-      "claim": "The integration's supported list gives FedRAMP Moderate for Azure only among Azure, AWS and GCP.",
+      "claim": "The supported integration list gives FedRAMP Moderate for Azure only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-cloud-settings",
       "quote": "FedRAMP Moderate (Azure)",
@@ -388,7 +432,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 38,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Compliance Manager is available to organisations with Office 365 and Microsoft 365 licences.",
@@ -399,18 +443,7 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What's changing; Cost and licensing",
-      "type": "availability",
-      "claim": "The setup page confirms Compliance Manager product availability for GCC Moderate, GCC High and DoD customers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/compliance-manager-setup",
-      "quote": "and to US Government Community Cloud (GCC) Moderate, GCC High, and Department of Defense (DoD) customers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
+      "n": 39,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "Assessment availability and management capabilities depend on the licensing agreement.",
@@ -421,21 +454,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "front matter: licensing.model",
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: risk",
       "type": "licensing",
-      "claim": "The licensing model is mixed, combining Compliance Manager licence entitlement with a separately enabled Defender for Cloud plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/compliance-manager-cloud-settings",
-      "quote": "If you don't see the dashboard above and instead see a notice about insufficient licensing, follow the prompts to activate an applicable Defender for Cloud plan.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "The integration requires at least one Azure subscription.",
+      "claim": "At least one Azure subscription is required for cloud signals.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-cloud-settings",
       "quote": "Organizations must have at least one subscription within Microsoft Azure",
@@ -443,8 +465,8 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: risk",
       "type": "behaviour",
       "claim": "Defender for Cloud must be enabled for Compliance Manager to receive cloud-service monitoring signals.",
       "status": "supported",
@@ -454,21 +476,21 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Scope: Prerequisites; rationale: risk",
+      "n": 42,
+      "where": "Scope; Governance controls; rationale: risk",
       "type": "behaviour",
-      "claim": "At least one supported standard must be assigned to the subscription.",
+      "claim": "A supported standard must be assigned to the subscription for this integration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-cloud-settings",
-      "quote": "Assign at least one of the supported standards listed below to your subscription by selecting Enable on the standard's row.",
+      "quote": "Once you have Defender for Cloud, you need to assign the relevant industry and regulatory standards to your subscriptions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 43,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The cloud settings page recommends enabling Foundational CSPM or Defender CSPM.",
+      "claim": "The cloud settings page recommends Foundational CSPM or Defender CSPM.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-cloud-settings",
       "quote": "We recommend enabling one of the two plans: Foundational CSPM or Defender CSPM",
@@ -476,8 +498,8 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "front matter: licensing.notes; Cost and licensing; Before rollout; rationale: cost",
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
       "type": "cost",
       "claim": "Foundational CSPM is free.",
       "status": "supported",
@@ -487,8 +509,8 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "front matter: licensing.notes; summary; Cost and licensing",
+      "n": 45,
+      "where": "summary; front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
       "claim": "Defender CSPM is a paid plan.",
       "status": "supported",
@@ -498,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Cost and licensing; Governance guidance: Before rollout; rationale: cost",
+      "n": 46,
+      "where": "Cost and licensing; Governance guidance; front matter: cost; rationale: cost",
       "type": "cost",
-      "claim": "Defender CSPM billing is based on the specific resources enabled in subscriptions or connectors.",
+      "claim": "Defender CSPM billing is resource-based, supporting the variable cost rating.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/defender-for-cloud/concept-cloud-security-posture-management",
       "quote": "Defender CSPM billing is based on specific resources enabled in your subscriptions or connectors.",
@@ -509,7 +531,7 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 47,
       "where": "Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "The regulatory compliance dashboard page says non-default standards can be added when at least one paid Defender for Cloud plan is enabled.",
@@ -520,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 48,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The standards-assignment page requires onboarding a Defender for Cloud plan other than Defender for Servers Plan 1 or Defender for API Plan 1.",
+      "claim": "The standards-assignment page requires a Defender for Cloud plan other than Defender for Servers Plan 1 or Defender for API Plan 1.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/defender-for-cloud/assign-regulatory-compliance-standards",
       "quote": "To access compliance standards in Defender for Cloud, onboard any Defender for Cloud plan, except Defender for Servers Plan 1 or Defender for API Plan 1.",
@@ -531,21 +553,21 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 49,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "A charge or meter specifically for the Compliance Manager integration is not published.",
+      "claim": "A charge or meter specific to the Compliance Manager integration is not published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Compliance Manager\" \"Defender for Cloud\" \"integration\" \"pricing\". Read multicloud, cloud-settings, setup, CSPM plan pricing and regulatory-compliance-dashboard; found Defender plan charges but no integration-specific charge or meter.",
+      "quote": "Searched: Microsoft Purview Compliance Manager Defender Cloud integration separate price meter licensing charge. Opened multicloud, cloud-settings, CSPM, Purview service description and purview-billing-models; no separate integration charge or meter stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The variable cost rating reflects resource-based Defender CSPM billing.",
+      "n": 50,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed model reflects Compliance Manager product licensing alongside resource-billed Defender CSPM where that plan is used.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/defender-for-cloud/concept-cloud-security-posture-management",
       "quote": "Defender CSPM billing is based on specific resources enabled in your subscriptions or connectors.",
@@ -553,10 +575,21 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Scope: Prerequisites",
+      "n": 51,
+      "where": "Scope",
+      "type": "date",
+      "claim": "The December CY2025 roadmap target is already in the past, described relative to 25 November 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2025\"",
+      "severity": "minor",
+      "fix": "Replace 'That target date is earlier than today's date (25 November 2026), so confirm the current status on the roadmap item.' with 'That target date is in the past, so confirm the current status on the roadmap item.'"
+    },
+    {
+      "n": 52,
+      "where": "Scope",
       "type": "behaviour",
-      "claim": "Standards can begin to be assigned to newly connected AWS or GCP subscriptions within about an hour.",
+      "claim": "After connecting AWS or GCP accounts, assigning standards can begin within about an hour.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-cloud-settings",
       "quote": "When you complete this process, you can begin assigning standards to your connected AWS or GCP subscriptions within about an hour",
@@ -564,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Scope: Prerequisites; Governance guidance: At rollout",
+      "n": 53,
+      "where": "Scope; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Full data from connected AWS or GCP accounts can take up to 24 hours to appear.",
+      "claim": "Full data for connected AWS or GCP accounts can take up to 24 hours to appear.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-cloud-settings",
       "quote": "though full data can take up to 24 hours to appear.",
@@ -575,10 +608,21 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Scope: Roles; Governance controls",
+      "n": 54,
+      "where": "Scope; controls[0].note; Governance controls",
       "type": "role",
-      "claim": "Adding a standard requires Owner or Policy Contributor permissions.",
+      "claim": "Compliance Manager settings require Compliance Manager Administrator or Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/compliance-manager-setup",
+      "quote": "Compliance Manager settings are accessible by users who hold a Compliance Manager Administrator role or Global Administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Scope; Governance controls",
+      "type": "role",
+      "claim": "Owner or Policy Contributor permissions are required to add a standard.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/defender-for-cloud/assign-regulatory-compliance-standards",
       "quote": "You need Owner or Policy Contributor permissions to add a standard.",
@@ -586,10 +630,10 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[0].ui; Governance controls table",
+      "n": 56,
+      "where": "controls[0].ui; Governance controls",
       "type": "admin-path",
-      "claim": "Microsoft Purview portal > Settings > Compliance Manager > Testing source > Turn off automatic testing for all actions reaches the documented control.",
+      "claim": "The automatic-testing control is at Microsoft Purview portal > Settings > Compliance Manager > Testing source > Turn off automatic testing for all actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-setup",
       "quote": "select the Settings icon at the top of the page, then select Compliance Manager. ... Select Testing source from the left navigation. ... Turn off automatic testing for all actions.",
@@ -597,32 +641,54 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[0].api; Governance controls table",
+      "n": 57,
+      "where": "controls[0].api",
       "type": "absence",
-      "claim": "An API or PowerShell operation for the Compliance Manager automatic-testing-source setting is not documented.",
+      "claim": "No API or automation equivalent for the Compliance Manager automatic-testing setting is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Compliance Manager automatic testing Testing source PowerShell Graph API disable automatic testing; site:learn.microsoft.com/powershell/module/exchangepowershell \"Compliance Manager\" \"testing\". Read setup and improvement-actions; no relevant operation returned.",
+      "quote": "Searched: site:learn.microsoft.com/powershell \"Compliance Manager\" \"automatic testing\"; site:learn.microsoft.com/graph \"Compliance Manager\" \"testing\" settings. Opened Compliance Manager setup and improvement-actions pages; no equivalent operation found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[0].note; Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "Compliance Manager Administrator or Global Administrator is required to change the automatic-testing setting.",
+      "n": 58,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "The cloud settings page documents Defender for Cloud > Environment settings > subscription > Edit settings > Policy settings > Security policy > Industry & regulatory standards > standard > Enable.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/compliance-manager-setup",
-      "quote": "The Compliance Manager Administrator and the Global Administrator for your organization can change the settings for automated testing at any time.",
+      "source": "https://learn.microsoft.com/purview/compliance-manager-cloud-settings",
+      "quote": "select Environment settings ... Find the subscription ... select Edit settings. ... under Policy settings, select Security policy. ... under Industry & regulatory standards ... selecting Enable on the standard's row.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Governance controls, final paragraph",
+      "n": 59,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "The assignment page documents Azure portal > Microsoft Defender for Cloud > Regulatory compliance > Manage compliance policies > account > Security policies > standard > On.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/defender-for-cloud/assign-regulatory-compliance-standards",
+      "quote": "Navigate to Microsoft Defender for Cloud > Regulatory compliance. ... Select Manage compliance policies. ... Select an account or management account ... Select Security policies. ... Locate the standard you want to enable and toggle the status to On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance guidance: At rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist instructs configuring assessment services and subscription scope, but the controls table has no corresponding row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Create the assessment in Compliance Manager, choose the service and the subscriptions in scope ... The one row is today's Compliance Manager setting for automatic testing.",
+      "severity": "minor",
+      "fix": "Replace the At rollout bullet with 'Allow up to 24 hours for data from connected AWS or GCP accounts before comparing results.' This removes the unmatched configuration instruction without adding a control row."
+    },
+    {
+      "n": 61,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Changes to automated-testing settings are reflected in the audit log.",
+      "claim": "Changes to the automatic-testing setting are reflected in the audit log.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-setup",
       "quote": "When you change a setting, it will be reflected in the audit log.",
@@ -630,32 +696,10 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Governance controls, standards-assignment paragraph",
-      "type": "admin-path",
-      "claim": "The cloud settings page documents Defender for Cloud > Environment settings > subscription > Edit settings > Policy settings > Security policy > Industry & regulatory standards > standard > Enable.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/compliance-manager-cloud-settings",
-      "quote": "select Environment settings ... select Edit settings. ... under Policy settings, select Security policy. ... under Industry & regulatory standards. ... selecting Enable on the standard's row.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Governance controls, standards-assignment paragraph",
-      "type": "admin-path",
-      "claim": "The alternative Azure portal route is Microsoft Defender for Cloud > Regulatory compliance > Manage compliance policies > account > Security policies > standard > On.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/defender-for-cloud/assign-regulatory-compliance-standards",
-      "quote": "Navigate to Microsoft Defender for Cloud > Regulatory compliance. ... Select Manage compliance policies. ... Select an account or management account ... Select Security policies. ... toggle the status to On.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "n": 62,
+      "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Assessments are managed in Compliance Manager in the Microsoft Purview portal, with subscription selection available for services monitored by Defender for Cloud.",
+      "claim": "Assessment creation allows selecting subscription scope for services monitored by Defender for Cloud.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/compliance-manager-multicloud",
       "quote": "When creating assessments, you can select a subscription if the service you choose for the assessment is monitored by Defender for Cloud. Your choice of subscription will affect the evaluation of improvement actions for that service.",
@@ -663,30 +707,19 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Risk assessment: Change & support; rationale: risk",
+      "n": 63,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Defender for Cloud plan and standard configuration is performed on the Azure side before building cloud-service assessments.",
+      "claim": "The integration appears in assessments and improvement actions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/compliance-manager-cloud-settings",
-      "quote": "Organizations must have at least one subscription within Microsoft Azure and then enable Defender for Cloud so that Compliance Manager can receive the necessary signals to monitor your cloud services.",
+      "source": "https://learn.microsoft.com/purview/compliance-manager-multicloud",
+      "quote": "The integration with Defender for Cloud surfaces in two contexts within Compliance Manager: ... Assessments ... Improvement actions",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Governance guidance: At rollout; controls",
-      "type": "consistency",
-      "claim": "The checklist instructs the reader to select assessment services and subscription scope, but the controls table has no corresponding row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Create the assessment in Compliance Manager, choose the service and the subscriptions in scope ... Controls: Automatic testing of improvement actions (does not cover actions for services Defender for Cloud supports).",
-      "severity": "minor",
-      "fix": "Replace the At rollout bullet with: 'Allow up to 24 hours for data from connected AWS or GCP accounts before comparing results.' This removes the unmatched configuration instruction without adding a control row."
     }
   ],
   "precheck": {
-    "at": "2026-12-08T14:21:50.471Z",
+    "at": "2026-12-21T11:46:08.791Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -772,6 +805,12 @@
     {
       "date": "2026-11-25",
       "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-08",
+      "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"
     }

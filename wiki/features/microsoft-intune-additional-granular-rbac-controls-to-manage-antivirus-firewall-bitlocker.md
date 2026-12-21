@@ -89,15 +89,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
+  claims: 71
+  confirmed: 70
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -201,9 +203,9 @@ cost: Low. The only cost the sources show is admin time to review roles; the Int
 impact: Low. Only administrators who author or hold Intune roles notice the change.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Administrators can manage Intune without an assigned Intune licence when unlicensed admin access is enabled. | Found: Administrators can sign in to and manage Microsoft Intune without an assigned Intune license. ... Unlicensed admin access grants sign-in and management access to the Microsoft Intune admin center. | Fix: After the unlicensed-admin explanation, add: 'Microsoft's RBAC overview instead describes unlicensed eligibility by administrator account creation after June 2021, while its endpoint security overview says accounts managing that node must be assigned an Intune licence.' Cite https://learn.microsoft.com/intune/fundamentals/role-based-access-control/overview and https://learn.microsoft.com/intune/device-security/endpoint-security-policies. These pages disagree with the cited licensing page; do not present either qualification as a resolved rule. | Source: https://learn.microsoft.com/intune/fundamentals/licensing
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to review Device configurations report access without a corresponding control row for that permission. | Found: Re-check report access, since the View Reports right for Device configurations also opens endpoint security policy reports. Table rows: Which endpoint security permissions a custom Intune role grants; Which administrators hold a role and which users or devices they manage. | Fix: Remove the After rollout bullet 'Re-check report access, since the View Reports right for Device configurations also opens endpoint security policy reports.' Retain the supported report-access explanation in Risk assessment.
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Administrators can manage Intune without an assigned Intune licence when unlicensed admin access is enabled. | Found: Administrators can sign in to and manage Microsoft Intune without an assigned Intune license. | Fix: Qualify licensing.notes and the unlicensed-admin explanation in Cost and licensing with: 'Microsoft's RBAC overview instead describes unlicensed eligibility by administrator account creation after June 2021, while its endpoint security overview says accounts managing that node must be assigned an Intune licence. These pages disagree with the licensing page.' Cite https://learn.microsoft.com/intune/fundamentals/role-based-access-control/overview and https://learn.microsoft.com/intune/device-security/endpoint-security-policies; do not present either conflicting rule as resolved. | Source: https://learn.microsoft.com/intune/fundamentals/licensing
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to review Device configurations report access without a corresponding control row. | Found: Re-check report access, since the View Reports right for Device configurations also opens endpoint security policy reports. Table rows: Which endpoint security permissions a custom Intune role grants; Which administrators hold a role and which users or devices they manage. | Fix: Remove the After rollout bullet 'Re-check report access, since the View Reports right for Device configurations also opens endpoint security policy reports.' Retain the supported report-access explanation in Risk assessment.
 -->

@@ -4,7 +4,7 @@ slug: "microsoft-teams-facilitator-follow-up-mode"
 roadmapId: 566523
 topic: "m365-copilot"
 products: ["Microsoft Teams","Microsoft Copilot (Microsoft 365)"]
-summary: "Facilitator will treat untagged messages in Teams meeting chat as follow-ups when it judges they are meant for it. Rolling out from mid December 2026 to Copilot-licensed users; no separate switch is documented. Brief users and support."
+summary: "Facilitator will treat untagged messages in Teams meeting chat as follow-ups when it judges they are meant for it. Rolling out from early April 2027 to Copilot-licensed users; no separate switch is documented. Brief users and support."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -15,14 +15,14 @@ risk: "medium"
 cost: "low"
 impact: "medium"
 defaultState: "on"
-action: "act-now"
+action: "prepare"
 licensing:
   model: "included"
   notes: "Learn says Facilitator is included with a Microsoft Copilot licence, subject to available capacity, and also requires an eligible Microsoft 365 base licence and Teams licence. MC1574663 says follow-up mode is for Copilot-licensed users."
 audiences: ["m365-admin","service-owner","compliance","end-user"]
 tags: ["facilitator","teams","m365-copilot","agents","ai","app-management"]
 sources:
-  - title: "MC1574663: Facilitator followup mode"
+  - title: "MC1574663: (Updated) Microsoft Teams: Facilitator follow-up mode"
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1574663"
     kind: "message-center"
   - title: "Microsoft 365 Roadmap 566523"
@@ -72,7 +72,7 @@ controls:
     note: "Microsoft Learn documents no such control at the time of writing (December 2026); MC1574663 says no action is required."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-12-01"
+updated: "2026-12-21"
 roadmapModified: "2026-11-20T23:20:27"
 changes:
   - date: "2026-11-22"
@@ -95,19 +95,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 89 statements not yet confirmed"
-version: 4
+  - date: "2026-12-21"
+    note: "Corrected after the independent check: replaced the claim that users must @mention Facilitator before it answers with what the setup page says, and fixed the checklist path; rollout updated to MC1574663's revised dates (Public Preview from early April 2027), so the action is now prepare."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
+version: 5
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-20"
-  version: 4
+  status: "verified"
+  date: "2026-12-21"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 88
-  unconfirmed: 1
+  claims: 79
+  confirmed: 79
+  unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "6bf65405e417c14aa189c7caf2971fa1"
+  hash: "d32879afe3eb22111fa6046b316f9104"
 ---
 
 ## What's changing
@@ -116,11 +120,11 @@ Facilitator, the AI meeting agent in Microsoft Teams, will answer follow-up mess
 
 The notice says the experience will be available to Copilot-licensed users in meetings where Facilitator is enabled, and that no action is required. Microsoft Learn does not yet describe follow-up mode; the [Facilitator setup page](https://learn.microsoft.com/microsoftteams/facilitator-teams) still says licensed users interact with the agent by mentioning it in the chat. What follows about follow-up behaviour comes from the notice and the roadmap item.
 
-MC1574663 gives the rollout as: Targeted Release (Worldwide) begins mid December 2026 and is expected to complete by late January 2027; General Availability (Worldwide) begins late January 2027 and is expected to complete by late January 2027. The notice sets no act-by date. The roadmap record gives the status In development, a preview date of December CY2026 and a target date of January CY2027, with release phases General Availability and Preview, the Worldwide (Standard Multi-Tenant) cloud, and Android, Desktop, iOS, Mac and Web.
+MC1574663, updated on 21 December 2026, gives the rollout as: Public Preview (Worldwide) begins early April 2027 (previously mid-December 2026) and is expected to complete by mid-April 2027; General Availability (Worldwide) begins mid-April 2027 (previously late January) and is expected to complete by late April 2027. The notice sets no act-by date. The roadmap record gives the status In development, a preview date of December CY2026 and a target date of January CY2027, with release phases General Availability and Preview, the Worldwide (Standard Multi-Tenant) cloud, and Android, Desktop, iOS, Mac and Web. The notice's dates are later than the record's.
 
 ## Why it matters
 
-Today a user has to address Facilitator by name before it answers. With follow-up mode, Facilitator itself judges which messages are for it, and Learn says its responses appear in the meeting's conversation for everyone to see. Expect some replies that participants did not ask for, and some questions it stays silent on, and expect users to ask the help desk why.
+The Facilitator setup page describes licensed users interacting with the agent by mentioning it in chat. With follow-up mode, Facilitator itself judges which messages are for it, and Learn says its responses appear in the meeting's conversation for everyone to see. Expect some replies that participants did not ask for, and some questions it stays silent on, and expect users to ask the help desk why.
 
 The notice describes the mode as arriving for Copilot-licensed users in meetings where Facilitator is enabled, with no action required, and Learn says Facilitator is allowed by default. If nobody acts, follow-up mode reaches those users during the rollout. The only documented way to keep it out of meetings is to restrict Facilitator itself.
 
@@ -161,25 +165,25 @@ Microsoft publishes no separate price, meter or licence for follow-up mode. The 
 
 **Clouds and platforms:** the record lists Worldwide (Standard Multi-Tenant) and Android, Desktop, iOS, Mac and Web.
 
-**Rollout:** Targeted Release from mid December 2026, General Availability from late January 2027 (MC1574663).
+**Rollout:** Public Preview from early April 2027, General Availability from mid-April 2027 (MC1574663).
 
 ## Governance guidance
 
 ### Before rollout
 
-- Check who can use Facilitator in Teams admin center > Teams apps > Built-in Teams agents > Edit availability (first controls row), and confirm the assignment is everyone, specific users or groups, or no one as intended.
+- Check who can use Facilitator in Teams admin center > Teams apps > Built-in Teams agents > agent > Edit availability (first controls row), and confirm the assignment is everyone, specific users or groups, or no one as intended.
 - Brief the help desk, using MC1574663, that Facilitator may answer untagged follow-up messages in meeting chat and stays silent when unsure.
 - Tell meeting organisers and users that Facilitator's replies are visible to everyone in the meeting chat, and that an @mention still addresses it directly.
 
 ### At rollout
 
-- Watch Message center for updates to MC1574663 as Targeted Release users receive the mode from mid December 2026.
+- Watch Message center for updates to MC1574663 as Public Preview users receive the mode from early April 2027.
 - Restrict Facilitator to specific users or groups through Edit availability if follow-up replies cause problems in sensitive meetings, since no follow-up-specific switch is documented.
 
 ### After rollout
 
 - Collect user reports of unwanted or missing Facilitator replies and raise them with Microsoft support.
-- Recheck the Facilitator setup page on Learn for a follow-up mode setting after General Availability in late January 2027.
+- Recheck the Facilitator setup page on Learn for a follow-up mode setting after General Availability in late April 2027.
 
 ## Governance controls
 
@@ -210,12 +214,4 @@ The Facilitator setup page's section on managing Facilitator skills documents on
 risk: Medium. Facilitator will decide for itself whether an untagged message is meant for it and reply for everyone in the chat to see, and Purview marks data loss prevention and sensitivity labels as not supported for Facilitator AI interactions.
 cost: Low. Learn says Facilitator is included with a Microsoft Copilot licence, so the known cost is admin and support time; nothing specific to follow-up mode is priced or metered.
 impact: Medium. Copilot-licensed users in meetings where Facilitator is enabled notice the change, and everyone in those meeting chats sees Facilitator's replies.
--->
-
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first paragraph / behaviour: Today a user has to address Facilitator by name before it answers. | Found: Searched: 'Facilitator requires @mention before answering questions meeting chat'. Read Facilitator setup and MC1574663: Learn says users can interact by mentioning it, not that every answer requires a mention; the notice schedules untagged follow-ups from mid December 2026. | Fix: Replace the sentence with 'The Facilitator setup page describes licensed users interacting with the agent by mentioning it in chat.' Cite https://learn.microsoft.com/microsoftteams/facilitator-teams.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: The checklist locates availability at Teams admin center > Teams apps > Built-in Teams agents > Edit availability. | Found: Sign in to the Teams admin center and go to Teams apps > Built-in Teams agents. To change who can use an agent, select one or more agents and choose Edit availability. | Fix: Replace the checklist path with 'Teams admin center > Teams apps > Built-in Teams agents > agent > Edit availability', matching controls[0].ui and https://learn.microsoft.com/microsoftteams/manage-apps. | Source: https://learn.microsoft.com/microsoftteams/manage-apps
 -->

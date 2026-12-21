@@ -108,15 +108,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -217,8 +219,8 @@ cost: Variable. Workflows on the Microsoft Copilot harness are billed in Copilot
 impact: Medium. Makers who build workflows notice first; recipients of emailed or saved documents and capacity owners are affected if workflows start producing files at volume.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Open questions: conversation-file retention / behaviour: The conversation-created-files preview page documents 28-day retention, whose application to workflow outputs is left open. | Found: | Retention (per conversation) | 28 days after the last activity in the conversation | | Fix: Replace '28-day retention' with 'retention of 28 days after the last activity in the conversation', preserving the question about applicability to workflow file outputs. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/created-files-overview
+- [supported, minor] Open questions: conversation-file retention / behaviour: The conversation-created-files preview page documents 28-day retention, whose application to workflow output is left open. | Found: | Retention (per conversation) | 28 days after the last activity in the conversation | | Fix: In Open questions, replace '28-day retention' with 'retention of 28 days after the last activity in the conversation', preserving the question about applicability to workflow file outputs. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/created-files-overview
 -->

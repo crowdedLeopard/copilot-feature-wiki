@@ -4,7 +4,7 @@ slug: "planner-conditional-coloring"
 roadmapId: 569476
 topic: "modern-work"
 products: ["Planner"]
-summary: "Planner users can highlight tasks by criteria they select. Planner Plan 1 and Planner and Project Plan 3 holders get full use; Planner included in Microsoft 365 and Microsoft 365 Copilot are view only. No admin action is required; expect licence requests."
+summary: "Planner users can highlight tasks by criteria they select. Planner Plan 1 and Planner and Project Plan 3 holders with plan edit rights get full use; Microsoft 365 and Microsoft 365 Copilot are view only. No admin action is required; expect licence requests."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -25,6 +25,12 @@ sources:
   - title: "Microsoft Planner service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description"
     kind: "learn"
+  - title: "Microsoft Planner feature details"
+    url: "https://learn.microsoft.com/planner/microsoft-planner-feature-details"
+    kind: "learn"
+  - title: "Use conditional coloring in Unified Plans"
+    url: "https://support.microsoft.com/planner/use-conditional-colors-unified-plans"
+    kind: "docs"
   - title: "Microsoft Planner for admins"
     url: "https://learn.microsoft.com/planner/planner-for-admins"
     kind: "learn"
@@ -59,7 +65,7 @@ controls:
     scope: "tenant"
     ui: null
     api: null
-    note: "Microsoft Learn documents no admin setting for this feature at the time of writing (December 2026). Licence assignment decides who gets full use."
+    note: "Microsoft Learn documents no admin setting for this feature at the time of writing (December 2026). Licence assignment decides who gets full use; creating, editing or deleting rules also requires edit rights in the plan."
   - governs: "Which users hold a licence that allows full use of conditional coloring"
     scope: "user"
     ui:
@@ -70,7 +76,7 @@ controls:
       kind: "powershell"
       call: "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()"
       docs: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
-    note: "The service description lists full use for Planner Plan 1 and Planner and Project Plan 3; Microsoft 365 and Microsoft 365 Copilot users are view only, per the service description."
+    note: "Service description: full use for Planner Plan 1 and Planner and Project Plan 3; view only for Microsoft 365 and Microsoft 365 Copilot. Creating, editing or deleting coloring rules also requires edit rights in the plan."
   - governs: "Whether users can start trials or buy a product themselves, per product"
     scope: "tenant"
     ui:
@@ -95,7 +101,7 @@ controls:
     note: "Removes Planner, not this feature. The cmdlet page applies to basic plans in Teams and web; the Teams block covers the Planner app in Teams."
 confidence: "medium"
 created: "2026-12-07"
-updated: "2026-12-07"
+updated: "2026-12-21"
 roadmapModified: "2026-10-26T23:15:50"
 changes:
   - date: "2026-12-07"
@@ -108,24 +114,28 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 46 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-21"
+    note: "Corrected three held statements: Learn's description of conditional coloring replaces the documentation-gap sentence, the gap is narrowed to a tenant-wide switch beside plan-level rules, and full use is qualified by plan edit rights."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-21"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 43
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "ff8863b149d63dc36010f6c5f3162e91"
+  contradicted: 0
+  attempts: 0
+  hash: "1bd9caf6a2eb06316eeaf49d032d03d4"
 ---
 
 ## What's changing
 
-Planner gains conditional coloring. According to the roadmap item, it highlights tasks based on criteria a user selects, so that priorities, status and other important task details are easier to spot. Microsoft Learn does not yet have a page that describes how the feature works, so what follows about its behaviour is the roadmap's description.
+Planner gains conditional coloring. According to the roadmap item, it highlights tasks based on criteria a user selects, so that priorities, status and other important task details are easier to spot. [Microsoft Learn](https://learn.microsoft.com/planner/microsoft-planner-feature-details) describes conditional coloring as applying colors automatically based on rules such as status, priority or dates.
 
 The [Microsoft Planner service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description) lists **Conditional coloring** under Customization: **Yes** for Planner Plan 1 and Planner and Project Plan 3, and **View only** for Planner included in Microsoft 365 and for Microsoft 365 Copilot. The same table lists **Colored buckets** with the same entitlements. Microsoft notes that the table may change without notice.
 
@@ -135,7 +145,7 @@ The roadmap item lists the feature as Launched, with a target date of September 
 
 ## Why it matters
 
-For most tenants this is a change in how plans look, not in what Planner can reach. The administrator's part is licensing. Users who hold Planner Plan 1 or Planner and Project Plan 3 get the full feature; colleagues in the same plan who have only Microsoft 365 or Microsoft 365 Copilot are listed as view only. Expect the colouring to prompt requests for premium licences, and 30-day Planner and Project Plan 3 trials started from prompts in Planner.
+For most tenants this is a change in how plans look, not in what Planner can reach. The administrator's part is licensing. Users who hold Planner Plan 1 or Planner and Project Plan 3 get the full feature; colleagues in the same plan who have only Microsoft 365 or Microsoft 365 Copilot are listed as view only. Creating, editing or deleting coloring rules also requires edit rights in the plan, according to [Use conditional coloring in Unified Plans](https://support.microsoft.com/planner/use-conditional-colors-unified-plans). Expect the colouring to prompt requests for premium licences, and 30-day Planner and Project Plan 3 trials started from prompts in Planner.
 
 If nobody acts, licensed users can use the feature as it reaches them, since Microsoft documents no admin switch for it. The decisions worth taking are whether to approve licence requests that cite features like this one, and whether users may start trials themselves.
 
@@ -164,7 +174,7 @@ If nobody acts, licensed users can use the feature as it reaches them, since Mic
 
 ## Scope
 
-- **Users:** full use for Planner Plan 1 and Planner and Project Plan 3 holders; view only for Planner included in Microsoft 365 and for Microsoft 365 Copilot, per the service description.
+- **Users:** full use for Planner Plan 1 and Planner and Project Plan 3 holders; view only for Planner included in Microsoft 365 and for Microsoft 365 Copilot, per the service description. Creating, editing or deleting coloring rules also requires edit rights in the plan, according to [Use conditional coloring in Unified Plans](https://support.microsoft.com/planner/use-conditional-colors-unified-plans).
 - **Teams:** the service description says Teams integration requires a Microsoft Teams licence.
 - **Platforms:** Teams and Surface Devices, and Web, as the roadmap item lists them.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap item lists it.
@@ -179,7 +189,7 @@ If nobody acts, licensed users can use the feature as it reaches them, since Mic
 - Agree who approves Planner licence requests and on what grounds.
 
 ### At rollout
-- Tell plan owners that conditional coloring is available to premium Planner licence holders and view only for Microsoft 365 and Microsoft 365 Copilot users.
+- Tell plan owners that conditional coloring is available to premium Planner licence holders with edit rights in the plan, and view only for Microsoft 365 and Microsoft 365 Copilot users.
 - Suggest colour conventions for plans shared across teams.
 
 ### After rollout
@@ -193,20 +203,20 @@ If nobody acts, licensed users can use the feature as it reaches them, since Mic
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Tenant-wide switch for Planner conditional coloring</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no admin setting for this feature at the time of writing (December 2026). Licence assignment decides who gets full use.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users hold a licence that allows full use of conditional coloring</strong><br><small>User</small><br><small class="controls__note">The service description lists full use for Planner Plan 1 and Planner and Project Plan 3; Microsoft 365 and Microsoft 365 Copilot users are view only, per the service description.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › Requests › request › Select a product <a href="https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Tenant-wide switch for Planner conditional coloring</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no admin setting for this feature at the time of writing (December 2026). Licence assignment decides who gets full use; creating, editing or deleting rules also requires edit rights in the plan.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users hold a licence that allows full use of conditional coloring</strong><br><small>User</small><br><small class="controls__note">Service description: full use for Planner Plan 1 and Planner and Project Plan 3; view only for Microsoft 365 and Microsoft 365 Copilot. Creating, editing or deleting coloring rules also requires edit rights in the plan.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › Requests › request › Select a product <a href="https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can start trials or buy a product themselves, per product</strong><br><small>Tenant</small><br><small class="controls__note">Global Administrator. Microsoft's Project trials page points to this control. Can take up to 72 hours to apply.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org settings › Services › Self-service trials and purchases › product › Do not allow <a href="https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId &lt;ProductId&gt; -Enabled $False</code> <a href="https://learn.microsoft.com/microsoft-copilot-studio/admin-block-viral-signups" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Planner is available at all (coarse alternative, not specific to conditional coloring)</strong><br><small>Tenant</small><br><small class="controls__note">Removes Planner, not this feature. The cmdlet page applies to basic plans in Teams and web; the Teams block covers the Planner app in Teams.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Planner › Block <a href="https://learn.microsoft.com/microsoftteams/manage-planner-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PlannerConfiguration -IsPlannerAllowed $false</code> <a href="https://learn.microsoft.com/planner/disable-planner" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no tenant or plan-level setting for conditional coloring at the time of writing (December 2026); licence assignment is the closest documented lever on who gets the full feature. The Planner availability row is a coarse alternative that removes Planner, not this feature. The Set-PlannerConfiguration page says it applies to basic plans in Teams and web, and points to a separate Project for the web page for premium plans. The self-service setting can take up to 72 hours to take effect, according to its page.
+Microsoft documents no feature-specific tenant-wide switch; users with edit rights and the required premium entitlement can create, edit or delete shared plan-level coloring rules ([Use conditional coloring in Unified Plans](https://support.microsoft.com/planner/use-conditional-colors-unified-plans)). The Planner availability row is a coarse alternative that removes Planner, not this feature. The Set-PlannerConfiguration page says it applies to basic plans in Teams and web, and points to a separate Project for the web page for premium plans. The self-service setting can take up to 72 hours to take effect, according to its page.
 
 ## Open questions
 
 - Does conditional coloring work in unified plans, premium plans or both? The service description row carries no plan-type note. Watch the [service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description).
 - Which task fields can a colouring rule use: priority, status, due date, labels, custom fields?
-- Will Microsoft add a tenant or plan-level setting to turn conditional coloring off? Watch Message center.
+- Will Microsoft add a tenant-wide setting to turn conditional coloring off? Watch Message center.
 - Does colouring appear in the Planner mobile apps and the SharePoint Planner web part? The roadmap lists Teams and Surface Devices and Web only.
 - Will colouring rules be readable or settable through the Planner API in Microsoft Graph?
 
@@ -214,12 +224,4 @@ Microsoft Learn documents no tenant or plan-level setting for conditional colori
 risk: Low. The roadmap describes a visual highlight of existing task details inside a plan, and Microsoft documents no new data access, permission or automated action for it.
 cost: Medium. The service description gives full use of Conditional coloring to Planner Plan 1 and Planner and Project Plan 3; Microsoft 365 and Microsoft 365 Copilot users are view only, so wider use means buying those per-user subscriptions.
 impact: Medium. Plan members notice it where a colleague with a premium Planner licence sets up colouring; admins may see it as licence requests and trials.
--->
-
-<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing, first paragraph / absence: Microsoft Learn does not yet have a page describing how conditional coloring works. | Found: Conditional coloring applies colors to tasks automatically based on rules, such as status, priority, or dates, so important or at-risk work stands out visually. | Fix: Replace the documentation-gap sentence with 'Microsoft Learn describes conditional coloring as applying colors automatically based on rules such as status, priority or dates.' Cite https://learn.microsoft.com/planner/microsoft-planner-feature-details. | Source: https://learn.microsoft.com/planner/microsoft-planner-feature-details
-- [contradicted, blocker] Governance controls, closing paragraph; Open questions / absence: Microsoft documents no plan-level setting for conditional coloring. | Found: Rules are stored at the plan level, not per user. Everyone in the plan sees the same conditional coloring results. Update the rule details, or select Delete rule to remove it. | Fix: Replace the closing paragraph's first sentence with 'Microsoft documents no feature-specific tenant-wide switch; users with edit rights and the required premium entitlement can create, edit or delete shared plan-level coloring rules.' Cite https://support.microsoft.com/planner/use-conditional-colors-unified-plans. Narrow the related open question to a tenant-wide switch. | Source: https://support.microsoft.com/planner/use-conditional-colors-unified-plans
-- [contradicted, blocker] summary; controls[0].note; controls[1].note; Why it matters; Scope; Governance guidance: At rollout / applicability: Holding the listed premium licence is sufficient for full use of conditional coloring. | Found: Users with edit rights and the required premium entitlement can create, edit, and delete conditional coloring rules. | Fix: Qualify statements that licence assignment alone determines full use with 'Creating, editing or deleting coloring rules also requires edit rights in the plan.' Add https://support.microsoft.com/planner/use-conditional-colors-unified-plans to sources and cite it for this qualification. Leave the service description's quoted entitlement values unchanged. | Source: https://support.microsoft.com/planner/use-conditional-colors-unified-plans
 -->
