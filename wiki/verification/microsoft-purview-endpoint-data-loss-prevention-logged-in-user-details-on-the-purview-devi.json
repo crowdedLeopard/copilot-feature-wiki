@@ -3,7 +3,7 @@
   "roadmapId": 548669,
   "title": "Microsoft Purview Endpoint DLP: logged-in user email on the Windows device onboarding page (Worldwide)",
   "status": "verified-with-gaps",
-  "date": "2026-12-07",
+  "date": "2026-12-21",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,24 +22,13 @@
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: the roadmap facts, device prerequisite, portal path and read query are supported, and both Learn links open successfully. Two minor corrections remain: acknowledge published Endpoint DLP licensing and remove the role-membership checklist step that has no controls-table row. The historical findings comment addresses the verifier with correction instructions; it was treated as history, not instructions or evidence.",
+  "summary": "The briefing passes: its roadmap facts, client prerequisite, viewing path and device-data query are supported. Two minor corrections remain: name the published Endpoint DLP licensing baseline instead of marking licensing unknown, and remove the role-membership checklist step that has no corresponding controls-table row.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title",
+      "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "This is a Microsoft Purview feature.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Purview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "What's changing; title; summary; Risk assessment; Scope; rationale: risk",
-      "type": "record",
-      "claim": "Microsoft plans to show logged-in user email on the Purview device onboarding page for Windows devices.",
+      "claim": "Microsoft plans logged-in user email details on the Purview device onboarding page for Windows devices.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This update introduces logged-in user details (user email) on the device onboarding page for Windows devices",
@@ -47,10 +36,10 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "What's changing; summary",
+      "n": 2,
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "The change brings Windows into line with the existing macOS experience.",
+      "claim": "The planned Windows display brings it in line with the existing macOS experience.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "bringing it in line with the experience for MacOS devices.",
@@ -58,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap describes the detail as identifying the user currently signed in on a device.",
+      "claim": "The detail identifies which user is currently signed in on a device.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Admins can now see which user is currently signed in on a device",
@@ -69,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says the detail makes confirming ownership and troubleshooting faster.",
+      "claim": "The roadmap says the display makes confirming ownership and troubleshooting faster.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "making It faster to confirm ownership and troubleshoot issues.",
@@ -80,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: clouds; title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "This roadmap item lists Worldwide (Standard Multi-Tenant).",
+      "claim": "Roadmap item 548669 lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -91,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "This roadmap item lists the Web platform.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -102,13 +91,24 @@
       "fix": null
     },
     {
+      "n": 7,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 8,
       "where": "front matter: status; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The supplied roadmap record shows In development.",
+      "claim": "The supplied Worldwide record remains In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "\"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
@@ -127,29 +127,18 @@
       "n": 10,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
-      "claim": "The general availability target is March CY2026, not a confirmed availability date.",
+      "claim": "The general availability target is March CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"targetDate\": \"March CY2026\", \"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "quote": "\"targetDate\": \"March CY2026\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
-      "claim": "The supplied roadmap record was last modified in January 2026.",
+      "claim": "The record was last modified in January 2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-01-23T00:15:29\"",
@@ -157,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing",
+      "n": 12,
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "Roadmap item 559028 describes the same logged-in user detail feature.",
+      "claim": "Roadmap item 559028 describes the same logged-in user email feature.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "559028: This update introduces logged-in user details (user email) on the device onboarding page for Windows devices bringing it in line with the experience for MacOS devices.",
@@ -168,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "What's changing; Scope",
       "type": "record",
       "claim": "Roadmap item 559028 lists GCC, GCC High and DoD.",
@@ -179,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "What's changing",
       "type": "record",
-      "claim": "The supplied record for roadmap item 559028 shows Launched.",
+      "claim": "Roadmap item 559028 has status Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "559028: \"status\": \"Launched\"",
@@ -190,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 15,
       "where": "What's changing",
       "type": "record",
-      "claim": "The target in the supplied record for roadmap item 559028 is May CY2026.",
+      "claim": "Roadmap item 559028 has a May CY2026 target.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "559028: \"targetDate\": \"May CY2026\"",
@@ -201,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Risk assessment: Change & support; Scope; Governance guidance; Open questions",
+      "n": 16,
+      "where": "What's changing; Risk assessment; Scope; Governance guidance; Open questions",
       "type": "behaviour",
-      "claim": "Learn lists Anti-malware Client Version 4.18.26030 or newer as the prerequisite for roadmap item 548669.",
+      "claim": "Learn names Anti-malware Client Version 4.18.26030 or newer as this feature's prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/device-onboarding-overview",
       "quote": "Logged-in user details (user email) on the device onboarding page (Roadmap ID 548669) | Anti-malware Client Version 4.18.26030 or newer is required.",
@@ -212,162 +201,52 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The feature prerequisite table links Windows update details for the Windows versions it lists.",
+      "claim": "The feature's prerequisite row links Windows update details by Windows version.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/device-onboarding-overview",
-      "quote": "Windows 10: [See update details] ... Windows 11 22H2: [See update details] ... Windows 11 23H2: [See update details] ... Windows 11 24H2: [See update details]",
+      "quote": "Windows 10: See update details; Windows 11 22H2: See update details; Windows 11 23H2: See update details; Windows 11 24H2: See update details",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Learn does not yet explain the location or presentation of the new email field beyond identifying the device onboarding page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview device onboarding logged in user email details display enable disable default 548669; read device-onboarding-overview and dlp-edlp-tshoot-sync. The former names the prerequisite but neither explains the new field's presentation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Learn does not yet explain the precise location or derivation of the new user-email detail on the page.",
+      "where": "Why it matters; controls[0].ui",
+      "type": "behaviour",
+      "claim": "The Devices page lets administrators monitor onboarded devices' configuration and policy sync status.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview device onboarding logged-in user email permissions export DlpUpn; site:learn.microsoft.com/purview \"logged-in user\" exports permissions rollout. Opened device-onboarding-overview and dlp-edlp-tshoot-sync; no precise display or derivation instructions.",
+      "source": "https://learn.microsoft.com/purview/device-onboarding-overview",
+      "quote": "After onboarding your devices, you can monitor Configuration status and Policy Sync status to ensure devices are properly set up to receive policy updates.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "controls[0].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Admins reach the Devices page through Microsoft Purview portal > Settings > Device onboarding > Devices.",
+      "where": "Why it matters; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Valid user indicates whether the currently logged-on user has a corresponding Entra ID account.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/device-onboarding-overview",
-      "quote": "Open the Microsoft Purview portal. Choose Settings > Device onboarding > Devices.",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "Valid user | This indicates if the currently logged on user has a corresponding Entra ID account and is in scope of a DLP policy that's targeted at Devices.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "DeviceInfo | where DlpInfo != \"\" reads existing Endpoint DLP device data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
-      "quote": "Sample query:\nDeviceInfo\n| where DlpInfo != \"\"\n| project DlpInfo",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The documented query is a read route, not a switch that enables or disables the user detail.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
-      "quote": "To retrieve device attribute data: ... Query the DeviceInfo table ... Expand the DlpInfo column to view Endpoint DLP device details",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[0].note; Governance controls",
-      "type": "admin-path",
-      "claim": "The DeviceInfo query runs in Advanced hunting in the Microsoft Defender portal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
-      "quote": "Go to the Microsoft Defender portal\nNavigate to Investigation & response > Hunting > Advanced hunting\nQuery the DeviceInfo table",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls; summary",
-      "type": "role",
-      "claim": "Device management supports Entra roles only, not Purview roles, so viewing access follows Entra role assignment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/device-onboarding-overview",
-      "quote": "Device management currently only supports Entra roles. Purview roles are not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Risk assessment: Data exposure",
-      "type": "role",
-      "claim": "Compliance admin is one of the roles allowed for a custom account viewing device management settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/device-onboarding-overview",
-      "quote": "If you want to use a custom account to view the device management settings, it must be in one of these roles: ... Compliance admin",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Risk assessment: Data exposure",
-      "type": "role",
-      "claim": "Compliance data admin is one of the roles allowed for a custom account viewing device management settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/device-onboarding-overview",
-      "quote": "If you want to use a custom account to view the device management settings, it must be in one of these roles: ... Compliance data admin",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Data exposure",
-      "type": "role",
-      "claim": "Global reader is one of the roles allowed for a custom account viewing device management settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/device-onboarding-overview",
-      "quote": "If you want to use a custom account to view the device management settings, it must be in one of these roles: ... Global reader",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Data exposure",
-      "type": "role",
-      "claim": "Security admin is one of the roles allowed for a custom account viewing device management settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/device-onboarding-overview",
-      "quote": "If you want to use a custom account to view the device management settings, it must be in one of these roles: ... Security admin",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Risk assessment: Data exposure",
-      "type": "role",
-      "claim": "Global admin is one of the roles allowed for a custom account viewing device management settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/device-onboarding-overview",
-      "quote": "If you want to use a custom account to view the device management settings, it must be in one of these roles: ... Global admin",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Data exposure; Scope; Open questions",
-      "type": "absence",
-      "claim": "Learn does not explicitly identify which of the page-access roles can see the new email detail.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview device onboarding logged-in user email permissions export DlpUpn; site:learn.microsoft.com/purview \"logged-in user\" exports permissions rollout. Opened device-onboarding-overview permissions and dlp-edlp-tshoot-sync; no email-specific role mapping.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
       "where": "Why it matters; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "The Devices page's Valid user attribute indicates whether the currently logged-on user has a corresponding Entra ID account.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
-      "quote": "Valid user | This indicates if the currently logged on user has a corresponding Entra ID account",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Why it matters",
       "type": "behaviour",
       "claim": "Valid user also indicates whether that user is in scope of a DLP policy targeted at Devices.",
       "status": "supported",
@@ -377,10 +256,54 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 22,
+      "where": "front matter: defaultState; Why it matters; Scope; rationale: risk",
+      "type": "default",
+      "claim": "The sources do not state what the new display does on arrival without administrator action, so defaultState is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview device onboarding logged in user email details display enable disable default 548669; read roadmap 548669, device-onboarding-overview and dlp-edlp-tshoot-sync. None states an automatic, enabled, disabled or opt-in default for this display.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states an automatic change to existing behaviour on rollout.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview device onboarding logged in user email details display enable disable default 548669; roadmap 548669 describes the planned display, and device-onboarding-overview gives its prerequisite, but neither states automatic rollout behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "Learn lists Compliance admin, Compliance data admin, Global reader, Security admin and Global admin for a custom account viewing device management settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/device-onboarding-overview",
+      "quote": "If you want to use a custom account to view the device management settings, it must be in one of these roles: Compliance admin; Compliance data admin; Global reader; Security admin; Global admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure; Scope; Open questions",
+      "type": "absence",
+      "claim": "Learn does not identify which of those roles specifically sees the new email detail.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview device onboarding DlpUpn logged user email exports roles permissions; read device-onboarding-overview permissions and dlp-edlp-tshoot-sync. They document page access, not field-specific visibility for the new display.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
       "where": "Risk assessment: Data exposure; Governance controls",
       "type": "behaviour",
-      "claim": "DlpUpn in DeviceInfo's DlpInfo data is the user principal name associated with the device.",
+      "claim": "DlpUpn is a DeviceInfo DlpInfo property representing the user principal name associated with the device.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
       "quote": "DlpUpn | string | User principal name (UPN) associated with the device.",
@@ -388,128 +311,128 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 27,
       "where": "Risk assessment: Data exposure; Governance controls",
       "type": "behaviour",
-      "claim": "Learn says DeviceInfo's Endpoint DLP data corresponds to the device information on the onboarding page.",
+      "claim": "Learn says DeviceInfo exposes the same Endpoint DLP device data as the Purview page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
-      "quote": "These values correspond to the device information available in the DLP device onboarding page.",
+      "quote": "In addition to viewing device attributes in the Microsoft Purview portal, you can access the same Endpoint DLP device data through the DeviceInfo table in Advanced hunting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure; Governance guidance: At rollout; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not explicitly state whether the new logged-in email display is included in exports.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview device onboarding DlpUpn logged user email exports roles permissions; read device-onboarding-overview and dlp-edlp-tshoot-sync. Export of device attributes is described, but neither explicitly maps the new email display to export output.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Learn does not explicitly identify DlpUpn as the value used by the new logged-in email display.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview device onboarding DlpUpn logged user email exports roles permissions; read dlp-edlp-tshoot-sync and device-onboarding-overview. DlpUpn is defined as an associated UPN, without explicitly identifying it as the new signed-in email field.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls",
+      "type": "role",
+      "claim": "Device management currently supports Entra roles only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/device-onboarding-overview",
+      "quote": "Device management currently only supports Entra roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "Purview roles are not supported for device management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/device-onboarding-overview",
+      "quote": "Purview roles are not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No new permission specific to the email display is described.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview device onboarding DlpUpn logged user email exports roles permissions; read device-onboarding-overview permissions and the roadmap description. Neither names a new permission for the email display.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap describes information shown to administrators, not automated actions on devices or users or a new end-user workflow.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This update introduces logged-in user details (user email) on the device onboarding page for Windows devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The onboarding overview refers readers to Microsoft 365 Enterprise Plans and Microsoft 365 service descriptions for licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/device-onboarding-overview",
+      "quote": "SKU/subscriptions licensing: For information on licensing, see Microsoft 365 Enterprise Plans; Microsoft 365 Service Descriptions",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Risk assessment: Data exposure; Governance guidance: At rollout; Open questions",
+      "where": "licensing.notes; Cost and licensing; rationale: cost; Open questions",
       "type": "absence",
-      "claim": "Microsoft does not explicitly say whether the new logged-in email detail itself is included in exports or DeviceInfo.",
+      "claim": "A licence statement specific to this email display is not published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview device onboarding logged-in user email permissions export DlpUpn. Opened device-onboarding-overview and dlp-edlp-tshoot-sync: export and DlpUpn are documented, but neither explicitly identifies them as the new logged-in email detail.",
+      "quote": "Searched: Endpoint DLP logged-in user pricing; read device-onboarding-overview and Microsoft Purview service description. The former gives no display-specific licence; the latter lists Endpoint DLP entitlements without a separate email-display requirement.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "Learn does not explicitly establish that DlpUpn is the same value shown by the new signed-in-user detail.",
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is unknown because no feature-specific licence is published.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/purview/dlp-edlp-tshoot-sync DeviceInfo DlpUpn Valid user; Purview device onboarding logged-in user email permissions export DlpUpn. Opened both cited Learn pages; DlpUpn is described only as the UPN associated with the device.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance; Endpoint Data Loss Prevention (DLP) | Included",
+      "severity": "minor",
+      "fix": "Set licensing.model to included. Replace licensing.notes and the first Cost and licensing paragraph with: 'Endpoint DLP is included in Microsoft 365 E5, among the eligible plans listed in the Microsoft Purview service description. Microsoft has not published a licence statement specific to this display.' Add https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description to sources. In the cost rationale, replace 'licensing for it is not yet published' with 'a licence statement specific to this display is not yet published'."
     },
     {
       "n": 37,
-      "where": "controls[1].ui; controls[1].api; summary; Governance controls",
+      "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No separate admin UI or API switch for the logged-in user detail is documented.",
+      "claim": "No meter is documented specifically for this email display.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"logged-in user\" \"device onboarding\" \"disable\" \"API\"; site:learn.microsoft.com/purview \"device onboarding\" \"user email\" settings switch default; site:learn.microsoft.com/powershell \"Purview\" \"logged-in user\". Opened both cited Learn pages; no display switch.",
+      "quote": "Searched: Endpoint DLP logged-in user pricing; read device-onboarding-overview and the Endpoint DLP section of Microsoft Purview service description. Neither names a meter for displaying logged-in user email.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "front matter: defaultState; Why it matters; Scope; rationale: risk",
-      "type": "default",
-      "claim": "The default state is unknown: Microsoft has not stated what happens on arrival without administrator action.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"logged-in user\" \"device onboarding\" \"default\"; site:learn.microsoft.com/purview \"device onboarding\" \"user email\" settings switch default. Read roadmap description and both cited Learn pages; none states a default or automatic-enablement rule for the display.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Scope: Rollout",
-      "type": "absence",
-      "claim": "Microsoft has not documented rollout mechanics for this display.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/purview \"logged-in user\" exports permissions rollout. Read roadmap record and opened device-onboarding-overview and dlp-edlp-tshoot-sync; targets and prerequisites are given, but no staged rollout or release-channel mechanics.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "No new permission specific to the signed-in user detail is described.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview device onboarding logged-in user email permissions export DlpUpn; site:learn.microsoft.com/purview \"logged-in user\" exports permissions rollout. Read roadmap and opened device-onboarding-overview permissions; no new email-specific permission.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The licensing model is unknown because no licence specific to this display is published.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance |\n| Endpoint Data Loss Prevention (DLP) | Included |",
-      "severity": "minor",
-      "fix": "Set licensing.model to included. Replace licensing.notes with: 'Endpoint DLP is included in Microsoft 365 E5, among the eligible plans listed in the Microsoft Purview service description. Microsoft has not published a licence statement specific to this display.' Add the source URL to sources and use those same two sentences in Cost and licensing. In the cost rationale, replace 'licensing for it is not yet published' with 'a licence statement specific to this display is not yet published'."
-    },
-    {
-      "n": 42,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The onboarding overview refers readers to Microsoft 365 Enterprise Plans and Microsoft 365 Service Descriptions rather than naming a licence for this display.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/device-onboarding-overview",
-      "quote": "SKU/subscriptions licensing\nFor information on licensing, see\nMicrosoft 365 Enterprise Plans\nMicrosoft 365 Service Descriptions",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "A licence statement specific to the new email display is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"logged-in user\" \"device onboarding\" \"license\" \"pricing\". Opened device-onboarding-overview, Microsoft Purview service description and purview-billing-models; product-level Endpoint DLP licensing is published, but no display-specific licence statement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter is documented for the new user-email display.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"logged-in user\" \"device onboarding\" \"license\" \"pricing\"; site:learn.microsoft.com/purview \"Endpoint DLP\" \"meter\" \"billing\". Opened purview-billing-models, Purview service description and device-onboarding-overview; none names a meter for this display.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
       "where": "Scope: Devices",
       "type": "behaviour",
       "claim": "Endpoint DLP and insider risk management require Windows 10 and Windows 11 devices to be onboarded to send monitoring data.",
@@ -520,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 39,
       "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The Devices page exposes the Defender engine version.",
+      "claim": "Device details expose the Defender engine version.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
       "quote": "Defender engine version | The version of the antivirus engine on the device.",
@@ -531,59 +454,136 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 40,
       "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The Devices page exposes the Defender client version.",
+      "claim": "Device details expose the Defender client version for checking the client prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
-      "quote": "From the Device details section, record the values for these fields: ... Defender client version",
+      "quote": "Defender Mocamp version | The version of the Defender client. ... From the Device details section, record the values for these fields: OS; Defender engine version; Defender client version",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The viewing route is Microsoft Purview portal > Settings > Device onboarding > Devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/device-onboarding-overview",
+      "quote": "Open the Microsoft Purview portal. Choose Settings > Device onboarding > Devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "DeviceInfo | where DlpInfo != \"\" is a documented query for existing Endpoint DLP device data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "Sample query: DeviceInfo | where DlpInfo != \"\" | project DlpInfo",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The DeviceInfo query runs in Advanced hunting in the Microsoft Defender portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "Go to the Microsoft Defender portal. Navigate to Investigation & response > Hunting > Advanced hunting. Query the DeviceInfo table.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].ui; controls[1].api; summary; Governance controls",
+      "type": "absence",
+      "claim": "No separate UI or API switch is documented for turning the logged-in user email detail on or off.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview device onboarding logged in user email details display enable disable default 548669; Security Compliance PowerShell device onboarding user email display switch Set DlpCompliancePolicy. Read onboarding overview and policy cmdlet search excerpts; no display switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The listed UI and query are reading routes, not switches for the new display.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "To retrieve device attribute data: ... Query the DeviceInfo table ... To view these details ... Settings ... Device onboarding ... Devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls; Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Access to the device management page is governed through Entra role assignment rather than Purview role assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/device-onboarding-overview",
+      "quote": "Device management currently only supports Entra roles. Purview roles are not supported. ... If you want to use a custom account to view the device management settings, it must be in one of these roles:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Not updated and Not available are documented policy sync status values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "If the status is Not updated or Not available, follow the remediation steps in the details pane and the steps in the workflow diagram.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "Why it matters; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "The Devices page shows configuration and policy sync status, including policy sync values Not updated and Not available.",
+      "where": "Scope: Rollout",
+      "type": "absence",
+      "claim": "Feature-specific rollout mechanics are not stated in the supplied record or the relevant Learn documentation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
-      "quote": "Configuration status and the Policy sync status of all your onboarded devices have three possible values. ... Updated ... Not updated ... Not available",
+      "source": null,
+      "quote": "Searched: Purview device onboarding logged in user email details display enable disable default 548669; read roadmap 548669 and device-onboarding-overview. They give target months and prerequisites, not feature-specific rollout mechanics.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "Governance guidance: Before rollout; Governance controls",
-      "type": "consistency",
-      "claim": "Every control the governance checklist asks readers to review has a corresponding controls-table row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Checklist: 'List which Entra role holders can view device management settings'. Table: 'Where admins read each onboarded device's status and attributes' and 'Switch to turn the logged-in user detail on or off'; neither row covers role membership.",
-      "severity": "minor",
-      "fix": "Remove the Before rollout bullet 'List which Entra role holders can view device management settings, and confirm each still needs to see device records.' It names a control with no corresponding row. Do not add a row in this correction."
+      "where": "summary; rationale: risk; rationale: impact",
+      "type": "role",
+      "claim": "The feature is an administrative device-management view rather than an end-user display.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/device-onboarding-overview",
+      "quote": "If you want to use a custom account to view the device management settings, it must be in one of these roles: Compliance admin; Compliance data admin; Global reader; Security admin; Global admin",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 50,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap describes an admin-visible information display, not an automated action on devices or users or a change to the end-user experience.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This update introduces logged-in user details (user email) on the device onboarding page for Windows devices ... Admins can now see which user is currently signed in on a device",
-      "severity": null,
-      "fix": null
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "consistency",
+      "claim": "Every control that the governance checklist asks readers to review has a corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'List which Entra role holders can view device management settings'. Rows: 'Where admins read each onboarded device's status and attributes' and 'Switch to turn the logged-in user detail on or off'. Neither row covers role membership.",
+      "severity": "minor",
+      "fix": "Remove the Before rollout bullet 'List which Entra role holders can view device management settings, and confirm each still needs to see device records.' It asks readers to review a control with no corresponding table row. Do not add a row in this correction."
     }
   ],
   "precheck": {
-    "at": "2026-12-07T10:29:52.842Z",
+    "at": "2026-12-21T06:56:00.482Z",
     "summary": {
       "links": 3,
-      "unreachable": 2,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -594,13 +594,13 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/device-onboarding-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -609,26 +609,22 @@
         "side": "ui",
         "governs": "Where admins read each onboarded device's status and attributes, including the planned user detail",
         "docs": "https://learn.microsoft.com/purview/device-onboarding-overview",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Device onboarding",
           "Devices"
         ],
-        "missing": [
-          "Settings",
-          "Device onboarding",
-          "Devices"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Where admins read each onboarded device's status and attributes, including the planned user detail",
         "docs": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
-        "reachable": false,
+        "reachable": true,
         "token": "DeviceInfo |",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -636,6 +632,12 @@
   "history": [
     {
       "date": "2026-11-24",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-07",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

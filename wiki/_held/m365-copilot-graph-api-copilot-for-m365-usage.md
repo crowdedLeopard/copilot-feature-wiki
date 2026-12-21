@@ -43,6 +43,9 @@ sources:
   - title: "copilotReportRoot: getMicrosoft365CopilotUserCountSummary"
     url: "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusercountsummary"
     kind: "learn"
+  - title: "copilotReportRoot: getMicrosoft365CopilotUserCountTrend"
+    url: "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusercounttrend"
+    kind: "learn"
   - title: "reportRoot: getMicrosoft365CopilotUsageUserDetail"
     url: "https://learn.microsoft.com/graph/api/reportroot-getmicrosoft365copilotusageuserdetail?view=graph-rest-beta"
     kind: "learn"
@@ -85,7 +88,7 @@ controls:
     note: "The request body sets displayConcealedNames (true conceals names). Needs ReportSettings.ReadWrite.All. The page says Global administrators can change the setting."
 confidence: "medium"
 created: "2026-11-24"
-updated: "2026-11-24"
+updated: "2026-12-21"
 roadmapModified: "2026-02-02T22:00:38"
 changes:
   - date: "2026-11-24"
@@ -100,19 +103,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 81 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-21"
+    note: "Corrected after the independent check: national cloud availability now separates v1.0 (global service only) from beta (global, US Government L4 and L5); the government-cloud open question is reworded; the app consent checklist step is removed; the trend function reference is cited."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 86 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-12-21"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 79
+  claims: 86
+  confirmed: 84
   unconfirmed: 0
   contradicted: 2
-  attempts: 1
-  hash: "30ead6425e27004dc592a6131a8794f5"
+  attempts: 2
+  hash: "6607821cd7e9126a7d1a1d06d82730e0"
 ---
 
 ## What's changing
@@ -123,7 +130,7 @@ The current Learn reference documents four functions under `/copilot/reports`: g
 
 The older beta function under `/reports` carries a note that, going forward, the Microsoft 365 Copilot usage APIs under the `/copilot` URL path segment should be used, and that older page lists D30 where the new reference lists D28. Scripts written against the older route should be checked against the new one. The user detail API returns usage data only for users who have a Microsoft 365 Copilot licence; Microsoft's page points to the admin center Copilot Chat usage report, the Microsoft Purview audit log, Search-UnifiedAuditLog and the Office 365 Management Activity API for unlicensed Copilot Chat usage.
 
-The roadmap record shows status Launched, with a preview target of September CY2024 and a general availability target of November CY2025, in Worldwide (Standard Multi-Tenant) on the Web. The reference pages list the API as available in the global service and not in US Government L4, US Government L5 (DOD) or China operated by 21Vianet.
+The roadmap record shows status Launched, with a preview target of September CY2024 and a general availability target of November CY2025, in Worldwide (Standard Multi-Tenant) on the Web. The v1.0 references list the global service only. The beta references, including the by-date function, list the global service, US Government L4 and US Government L5 (DOD). Neither version lists China operated by 21Vianet as available.
 
 ## Why it matters
 
@@ -158,7 +165,7 @@ Nothing happens if nobody acts, because calling the API requires an app that a t
 
 ## Scope
 
-The endpoints cover users enabled for Microsoft 365 Copilot apps; the user detail reference states that unlicensed Copilot Chat usage is not available through the Graph reports APIs. The roadmap lists Worldwide (Standard Multi-Tenant) and the Web platform, and the Learn references list the global service only.
+The endpoints cover users enabled for Microsoft 365 Copilot apps; the user detail reference states that unlicensed Copilot Chat usage is not available through the Graph reports APIs. The roadmap lists Worldwide (Standard Multi-Tenant) and the Web platform. The v1.0 references list the global service only. The beta references, including the by-date function, list the global service, US Government L4 and US Government L5 (DOD). Neither version lists China operated by 21Vianet as available.
 
 Application access needs consent from a tenant administrator. Delegated access needs the signed-in user to hold a supported Microsoft Entra role: Microsoft's authorisation page lists Company Administrator, Exchange Administrator, SharePoint Administrator, Lync Administrator, Teams Service Administrator, Teams Communications Administrator, Global Reader, Usage Summary Reports Reader and Reports Reader, and the Copilot user detail reference also lists AI Administrator. Whether names are concealed follows the organisation-wide reports setting.
 
@@ -172,7 +179,6 @@ The admin center report is at Microsoft 365 admin center > Reports > Usage > Rep
 - Compare the admin center Copilot usage report with your reporting needs; the API metrics are described as matching it, so start there to confirm which fields you need.
 
 ### At rollout
-- Register the reporting app and ask a tenant administrator to grant consent for Reports.Read.All. Application consent is a separate access requirement; the controls table covers delegated user roles and report concealment, not the consent procedure.
 - Call getMicrosoft365CopilotUserCountSummary first and check the enabled and active counts against the admin center report for the same period.
 - Use the `/copilot/reports` endpoints rather than the older `/reports` beta function.
 
@@ -200,7 +206,7 @@ The concealment setting is organisation-wide: Microsoft says it applies to usage
 ## Open questions
 
 - Does the Microsoft 365 Copilot licence requirement in the Copilot APIs overview apply to the app or admin that calls the usage reports API, or only to the users whose usage is reported? Watch the Copilot APIs overview page.
-- Will the Graph usage reports be offered in US Government clouds? The reference pages list US Government L4 and L5 as unavailable, while the admin center usage overview lists the Microsoft Copilot usage report for GCC, GCC High and DoD.
+- When will the v1.0 Graph usage reports be offered in US Government L4 and L5? The beta references already list both as available.
 - Will unlicensed Copilot Chat usage be added to the Graph reports APIs? The user detail reference currently points to other routes.
 - When will the older beta `/reports` Copilot function be retired? Its page says to use `/copilot` going forward and gives no date.
 
@@ -213,8 +219,8 @@ impact: Low. Only administrators, analysts and developers who build Copilot adop
 <!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Scope; Open questions: US Government clouds / availability: The references list the reporting APIs as global-service only and unavailable in US Government L4 and L5. | Found: | Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet | | --- | --- | --- | --- | | ✅ | ✅ | ✅ | ❌ | | Fix: In What's changing and Scope, replace the blanket availability statement with: 'The v1.0 references list the global service only. The beta references, including the by-date function, list the global service, US Government L4 and US Government L5 (DOD). Neither version lists China operated by 21Vianet as available.' The user detail, summary and trend references document both version-specific tables; the cited by-date reference documents the beta table. Replace the government-cloud Open question with: 'When will the v1.0 Graph usage reports be offered in US Government L4 and L5? The beta references already list both as available.' | Source: https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetailbydate
+- [contradicted, blocker] summary / role: Opting in to the usage reporting API requires both app access and a reporting role, without distinguishing the authorization type. | Found: Application-level authorization - Allows an app to read all service usage reports without a signed-in user. The permissions granted to the application determine authorization. | Fix: Replace the summary's second sentence with: 'Nothing changes for users; admins consent to app access, and delegated calls also require a signed-in user with a reporting role.' This matches the authorization distinction already made in the body. | Source: https://learn.microsoft.com/graph/reportroot-authorization
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / command: The trend function uses GET without a request body. | Found: GET https://graph.microsoft.com/v1.0/copilot/reports/getMicrosoft365CopilotUserCountTrend(period={period}, version={version}) Don't supply a request body for this method. | Fix: Add https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusercounttrend to sources as the reference for the trend function's GET behavior. | Source: https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusercounttrend
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist prescribes granting application consent but the controls table has no consent row. | Found: Register the reporting app and ask a tenant administrator to grant consent for Reports.Read.All. Application consent is a separate access requirement; the controls table covers delegated user roles and report concealment, not the consent procedure. | Fix: Remove the first At rollout checklist bullet. Keep the existing prose in Why it matters and Governance controls explaining administrator consent; do not add a control row.
+- [supported, minor] Governance guidance: Before rollout / admin-path: The checklist's shorter role-assignment path stops at the user's Assigned roles page. | Found: Select the user. ... Choose Assigned roles, and then Add assignment. ... Select the appropriate role, and click Add. | Fix: Extend the parenthetical checklist path to 'Microsoft Entra admin center > Identity > Users > All users > user > Assigned roles > Add assignment', matching controls[0].ui. | Source: https://learn.microsoft.com/graph/reportroot-authorization
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every control the governance checklist asks readers to review has a controls-table row. | Found: Review who holds the Microsoft Entra reporting roles and who has consented apps ... Controls table: Microsoft Entra role; conceal user, group and site names. No row covers application consent. | Fix: Remove 'and who has consented apps' from the After rollout checklist bullet. Keep the existing explanatory consent requirements in the body; do not add a control row.
 -->

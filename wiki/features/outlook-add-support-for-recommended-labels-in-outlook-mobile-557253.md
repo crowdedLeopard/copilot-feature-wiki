@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "medium"
-defaultState: "admin-opt-in"
+defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "per-user"
@@ -24,6 +24,9 @@ tags: ["outlook","ios","mobile","sensitivity-labels","auto-labeling","sensitive-
 sources:
   - title: "Outlook: Add support for Recommended Labels in Outlook mobile"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=557253"
+    kind: "roadmap"
+  - title: "Outlook: Add support for Recommended Labels in Outlook mobile (Android, item 557254)"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=557254"
     kind: "roadmap"
   - title: "Automatically apply a sensitivity label to Microsoft 365 data"
     url: "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically"
@@ -87,7 +90,7 @@ controls:
     note: "Outlook for iOS and Android app configuration documents a key for mandatory labeling only. Label conditions apply across Outlook clients."
 confidence: "medium"
 created: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-21"
 roadmapModified: "2026-06-09T20:46:16"
 changes:
   - date: "2026-12-06"
@@ -96,19 +99,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 58 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-21"
+    note: "Corrected the default state to Not stated, since Microsoft creates default labels with client-side auto-labeling for eligible new customers; removed an unsupported identity statement and reworded two checklist items."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-21"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 58
-  confirmed: 55
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "66db4eead6f332c72654264c6371c6ee"
+  confirmed: 58
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "cbd7825f1d4cfcef3a0084d0d1977140"
 ---
 
 ## What's changing
@@ -121,7 +128,7 @@ The roadmap record lists the item as **Launched**, with General Availability tar
 
 ## Why it matters
 
-The roadmap ties this to labels administrators have already configured, so nothing changes in a tenant with no label set for auto-labeling. Where labels are configured, the conditions written for Outlook on desktop and the web now reach mail written on iPhones and iPads, with no separate mobile switch documented. Tenants that accepted Microsoft's default labels may have one already: the default client-side auto-labeling configuration recommends a label when credit card numbers are detected.
+The roadmap ties this to automatic or recommended labeling policies enabled by admins. Where labels are configured, the conditions written for Outlook on desktop and the web now reach mail written on iPhones and iPads, with no separate mobile switch documented. Microsoft says default labels and policies are automatically created for eligible new customers; existing customers can activate them. The default client-side auto-labeling configuration recommends a label when credit card numbers are detected.
 
 The practical effect is on labels that carry protection. An automatically applied label with encryption now classifies and protects mail sent from iOS. Learn states that for Outlook for iOS and Android, encryption happens in Exchange Online transport after the message is sent, not in the app. Expect questions from mobile users about new prompts, and check that conditions tuned on desktop do not produce false prompts on short mobile replies.
 
@@ -132,7 +139,7 @@ The practical effect is on labels that carry protection. An automatically applie
 - A user can still dismiss a recommendation, and Learn says the user decides whether to accept or reject an automatic label too, so unlabeled sensitive mail remains possible.
 
 **Security & identity**
-- No change to identity. Labels require the mailbox to be hosted in Exchange Online, and encryption for mail sent from Outlook for iOS is applied by Exchange Online transport after sending.
+- Labels require the mailbox to be hosted in Exchange Online, and encryption for mail sent from Outlook for iOS is applied by Exchange Online transport after sending.
 
 **Autonomy & actions**
 - An automatic label can add the label's encryption and content markings to a message without the user choosing them. Which labels do this is set per label in the Microsoft Purview portal.
@@ -161,13 +168,13 @@ The practical effect is on labels that carry protection. An automatically applie
 ### Before rollout
 - List the sensitivity labels with the **Emails** scope that have conditions on the **Auto-labeling for files and emails** page, and note which apply automatically and which only recommend.
 - Check whether the tenant uses Microsoft's default labels, whose default client-side auto-labeling recommends a label when credit card numbers are detected.
-- Check which auto-applied labels add encryption, and confirm with a test send from iOS that intended recipients can open the result.
+- Confirm with a test send from iOS that intended recipients can open messages carrying the expected label.
 - Confirm that the users in the label policy's scope hold one of the licences that include client-side auto-labeling.
 
 ### At rollout
 - Tell iPhone and iPad users that Outlook may now suggest or apply a label while they write, and what each label means.
 - Test on a current Outlook for iOS build with a draft that meets a label's conditions, since Learn publishes no minimum iOS version yet.
-- Test users whose label policy also requires a label, because Learn warns auto-labeling for Office apps might not trigger with mandatory labeling.
+- Test missing or delayed auto-labeling prompts on iOS.
 
 ### After rollout
 - Collect reports of false or missing recommendations from iOS users and compare them with each label's conditions.
@@ -202,15 +209,4 @@ Outlook for iOS and Android has one labeling key in its app configuration settin
 risk: Low. Outlook for iOS applies or suggests only labels that administrators have already configured for auto-labeling, so it stays inside the organisation's existing labeling design.
 cost: Low. The cost is admin time and user communication. The client-side auto-labeling it extends is included with Microsoft 365 E5, E5 Compliance, E5 Information Protection & Governance or Azure Information Protection Premium P2, not with E3 or Business Premium.
 impact: Medium. iPhone and iPad users in tenants with labels set for automatic or recommended labeling see new prompts or labels on the email they write.
--->
-
-<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState / default: The default is admin-opt-in, meaning nobody can use the capability until an administrator enables or configures it. | Found: The default labels and policies are now automatically created for new customers who have an eligible license for Microsoft Purview. ... The default client-side auto-labeling configuration automatically recommends users apply a sensitivity label | Fix: Set defaultState to unknown: the roadmap states a policy prerequisite, not a universal manual opt-in default. Replace 'Tenants that accepted Microsoft's default labels may have one already' with 'Microsoft says default labels and policies are automatically created for eligible new customers; existing customers can activate them.' Keep the documented credit-card recommendation behavior. | Source: https://learn.microsoft.com/purview/default-sensitivity-labels-policies
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The change makes no change to identity. | Found: Searched: Outlook mobile recommended sensitivity labels identity authentication changes. Opened Sensitivity labeling and protection in Outlook for iOS and Android and Manage sensitivity labels in Office apps; neither states that this change has no identity effect. | Fix: Remove 'No change to identity.' Retain the supported mailbox-hosting and transport-encryption statements.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Scope / record: Android support is recorded separately as roadmap item 557254. | Found: "id": 557254; "title": "Outlook: Add support for Recommended Labels in Outlook mobile"; "platforms": ["Android"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=557254 to sources for the Android item and its status and target date.
-- [supported, minor] controls[1].ui; controls[1].note; Governance controls table / admin-path: Microsoft Purview portal > Solutions > Information Protection > Publishing policies > Publish label opens the configuration that selects labels and recipients. | Found: On the Label policies page, select Publish label to start the Create policy configuration. | Fix: Keep the correct path and expand its note to: 'Publish label opens Create policy. On Choose sensitivity labels to publish, select the Choose sensitivity labels to publish link, select labels, and select Add. Choose administrative units on Assign admin units if applicable, then follow the prompts to select users and groups and complete the policy.' | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
-- [contradicted, minor] Governance guidance: Before rollout and At rollout / consistency: Every control the governance checklist asks administrators to inspect has a corresponding controls-table row. | Found: Checklist: 'Check which auto-applied labels add encryption' and 'Test users whose label policy also requires a label'. Table: auto-labeling conditions, publishing recipients, and an undocumented iOS-only switch; no encryption or mandatory-labeling control. | Fix: Do not add rows. Replace the encryption checklist bullet with 'Confirm with a test send from iOS that intended recipients can open messages carrying the expected label.' Replace the mandatory-labeling checklist bullet with 'Test missing or delayed auto-labeling prompts on iOS.'
 -->

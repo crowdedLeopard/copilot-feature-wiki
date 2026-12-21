@@ -88,15 +88,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-21"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 93
-  confirmed: 93
+  claims: 83
+  confirmed: 83
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -199,10 +201,10 @@ cost: Low. No licence or meter is published for the insights, so the only known 
 impact: Low. Only administrators in the roles listed in MC1523077 see the insights; end users notice only if admins act on them, for example by changing network settings.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Role assignments are reached through Microsoft Entra admin center > Entra ID > Users > select the user > Assigned roles > Add assignments. | Found: Browse to **Entra ID** > **Users**. Search for and select the user getting the role assignment. Select **Assigned roles** from the side menu, then select **Add assignments**. | Fix: Extend controls[1].ui.path and its rendered path to 'Entra ID > Users > select the user > Assigned roles > Add assignments > select a role > Assignment type'. The cited page continues through choosing the role and Assignment type; the printed path stops early on the correct assignment flow. | Source: https://learn.microsoft.com/entra/fundamentals/users-assign-role-azure-portal
-- [supported, minor] controls[1].api; Governance controls table / command: POST /v1.0/roleManagement/directory/roleAssignments creates a directory role assignment. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments | Fix: Keep the call unchanged. Add to controls[1].note and its rendered note: 'The request body uses principalId for the assignee, roleDefinitionId for the role and directoryScopeId for the directory scope.' These properties appear in the cited reference's request body table and tenant-scope example. | Source: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; rationale: cost / licensing: Licensing is unknown because no licence specific to these insights has been published. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to included under the standard's product-level licensing rule. Replace the opening licensing sentence with 'Teams requires a Teams license except for joining meetings anonymously; no licence specific to these insights is yet published.' Add https://learn.microsoft.com/microsoftteams/user-access to sources, name that general requirement in licensing.notes and retain the warning not to assume existing telemetry entitlements apply. This does not rule out a future feature-specific add-on. | Source: https://learn.microsoft.com/microsoftteams/user-access
+- [supported, minor] front matter: licensing.model and notes; Cost and licensing; rationale: cost / licensing: Licensing is marked unknown because no feature-specific licence has been published. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to 'included' under the standard's product-level licensing rule. Replace 'The licence a user needs is not yet published' with 'Teams requires a Teams license except for joining meetings anonymously; no licence specific to these insights is yet published.' Add https://learn.microsoft.com/microsoftteams/user-access to sources and give that general requirement in licensing.notes. Retain the caveat that existing telemetry entitlements are not confirmed for these insights and that feature-specific licensing is unpublished. | Source: https://learn.microsoft.com/microsoftteams/user-access
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Role assignment is reached through Microsoft Entra admin center > Entra ID > Users > select the user > Assigned roles > Add assignments. | Found: Select **Assigned roles** from the side menu, then select **Add assignments**. 5. Select a role to assign from the dropdown list and select the **Next** button. 6. Select an **Assignment type**. | Fix: Extend controls[1].ui.path and the corresponding rendered path to 'Entra ID > Users > select the user > Assigned roles > Add assignments > select a role > Assignment type'. The printed path reaches the correct assignment flow but stops before its role and assignment-type choices. | Source: https://learn.microsoft.com/entra/fundamentals/users-assign-role-azure-portal
+- [supported, minor] controls[1].api; Governance controls table / command: POST /v1.0/roleManagement/directory/roleAssignments creates a directory role assignment. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments Content-type: application/json { "@odata.type": "#microsoft.graph.unifiedRoleAssignment", "roleDefinitionId": "c2cf284d-6c41-4e6b-afac-4b80928c9034", | Fix: Keep the call unchanged. Add to controls[1].note and the rendered note: 'The request body uses principalId for the assignee, roleDefinitionId for the role and directoryScopeId for the directory scope.' These properties are documented in the cited reference and its tenant-scope example. | Source: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments
 -->

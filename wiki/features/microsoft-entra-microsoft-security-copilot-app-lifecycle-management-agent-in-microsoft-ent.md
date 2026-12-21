@@ -71,15 +71,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 86
+  confirmed: 86
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -174,8 +176,8 @@ cost: Variable. Learn lists available Security Compute Units (SCUs) as a prerequ
 impact: Low. Administrators configure and use the agent; app owners would also get Teams or email notices if the roadmap description holds.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Why it matters; Governance guidance; Governance controls / admin-path: Microsoft Entra admin center > Agents > View details is the documented general Entra agent setup entry point. | Found: Sign in to the Microsoft Entra admin center ... Browse to Agents and select View details for the agent you want to configure. | Fix: Keep the path and add to controls[0].note and the rendered row: 'The Conditional Access Optimization Agent guide instead labels the left-menu entry Security Copilot agents.' Add https://learn.microsoft.com/entra/security-copilot/conditional-access-agent-optimization#getting-started to sources; it says 'You can also select Security Copilot agents from the left menu.' | Source: https://learn.microsoft.com/entra/security-copilot/entra-agents
+- [supported, minor] controls[0].ui; Why it matters; Governance guidance; Governance controls / admin-path: The general Entra agent setup entry point is Microsoft Entra admin center > Agents > View details. | Found: Sign in to the Microsoft Entra admin center ... Browse to Agents and select View details for the agent you want to configure. | Fix: Keep the path. Add to controls[0].note and the rendered row: 'The Conditional Access Optimization Agent guide instead labels the left-menu entry Security Copilot agents.' Add https://learn.microsoft.com/entra/security-copilot/conditional-access-agent-optimization#getting-started to sources; that guide says 'You can also select Security Copilot agents from the left menu.' | Source: https://learn.microsoft.com/entra/security-copilot/entra-agents
 -->

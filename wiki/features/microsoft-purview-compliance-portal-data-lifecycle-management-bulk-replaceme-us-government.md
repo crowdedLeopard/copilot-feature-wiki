@@ -84,10 +84,12 @@ changes:
     note: "Corrected the licensing model to unknown: Microsoft has not published a licence requirement specific to bulk replacement or removal; the retention label licences remain as background."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-21"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -189,8 +191,8 @@ cost: Low. The only cost the sources show is admin time plus the Purview licence
 impact: Low. The roadmap describes an action that admins run from the Purview portal, so compliance admins notice first; end users are not asked to do anything, though labels visible in their apps may change.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist's instruction to inventory labels marking records or regulatory records has no corresponding controls-table row. | Found: Inventory which labels mark items as records or regulatory records ... Controls: Tenant-wide bulk replacement or removal of retention labels; Who holds the roles that manage retention labels. | Fix: The Before rollout step 'Inventory which labels mark items as records or regulatory records' has no corresponding row. Remove that checklist bullet; retain the existing advice in Risk assessment to confirm how bulk runs treat these label types.
+- [contradicted, minor] Governance guidance: Before rollout / consistency: The instruction to inventory labels marking records or regulatory records has no matching controls-table row. | Found: Inventory which labels mark items as records or regulatory records ... Controls: Tenant-wide bulk replacement or removal of retention labels; Who holds the roles that manage retention labels. | Fix: Remove the Before rollout bullet 'Inventory which labels mark items as records or regulatory records, since Learn treats them differently from standard labels.' Retain the existing Risk assessment advice to confirm how bulk runs treat both label types.
 -->

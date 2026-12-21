@@ -91,17 +91,19 @@ changes:
     note: "Corrected after verification: pay-as-you-go messages, price and billing resource now apply to legacy .agent file agents, with upgraded agents on the Copilot app model; the Copilot Chat-only blocking limit is narrowed to .agent files."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-21"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 68
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "32507b10bf4b57a0202db169a0ac902c"
 ---
@@ -191,8 +193,9 @@ cost: Variable. Access uses a Microsoft 365 Copilot licence or pay-as-you-go bil
 impact: High. Microsoft's notice MC1193415 says all Teams users on Desktop and Mac are affected, and the feature is enabled by default.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Scope / role: The SharePoint-agent billing page lists SharePoint administrator as a setup prerequisite. | Found: To set up SharePoint agents as a resource in Azure, you need to have at least the following permissions as: - A SharePoint administrator | Fix: After the setup-role sentence, add: 'The linked Copilot-node setup guide instead requires Billing Administrator, AI Administrator or Global Administrator for its tasks; it also requires Azure Owner or Contributor rights.' Cite https://learn.microsoft.com/microsoft-365/services/pay-as-you-go-setup-copilot. | Source: https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing
+- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: The checklist asks readers to check licensing and billing entitlement, but the controls table contains only the Teams app allow/block control. | Found: Confirm that intended users have E3 or E5 (with Teams) licensing and either a Microsoft 365 Copilot licence or pay-as-you-go set up separately for SharePoint agents on Mac. Controls: Whether a Teams agent or app is allowed or blocked for the organisation | Fix: Remove the Before rollout checklist bullet beginning 'Confirm that intended users have E3 or E5'. The same licensing requirements are already stated in Cost and licensing; do not add a control row.
 -->

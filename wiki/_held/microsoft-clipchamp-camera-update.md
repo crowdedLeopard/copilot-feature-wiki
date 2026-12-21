@@ -85,18 +85,20 @@ changes:
     note: "New briefing: launched Clipchamp camera update, with Clipchamp licence inclusion and the service plan and label controls that apply."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 65 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 71 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-07"
+  status: "held"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 63
+  claims: 71
+  confirmed: 68
   unconfirmed: 2
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "53b937a8c7c14bc1db7ecaeb86597ae8"
 ---
 
@@ -184,12 +186,14 @@ cost: None. Microsoft's Clipchamp service description lists webcam and screen re
 impact: Low. Only people who record with the camera in the Clipchamp editor see the new controls; administrators and other users notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[2].ui; Governance controls table / absence: An admin UI for enabling the sensitivity-label support governed by EnableSensitivityLabelForVideoFiles is not yet documented. | Found: Option 1: Microsoft Purview portal 1. Sign in to the Microsoft Purview portal. 2. Go to Settings > Information Protection > MP4 video file support. 3. Enable MP4 video file support. | Fix: Set controls[2].ui to surface 'Microsoft Purview portal', path 'Settings > Information Protection > MP4 video file support', docs 'https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files', and update the rendered UI cell accordingly. Add to the row note: 'The portal enables MP4 video file support; disabling support requires SharePoint Online PowerShell.' | Source: https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure / applicability: Existing OneDrive and SharePoint sharing controls apply to the Clipchamp files stored there. | Found: Video files and editing projects you own are stored in your OneDrive/SharePoint and can get managed like any other file type. | Fix: Add https://learn.microsoft.com/clipchamp/ to sources for the statement that video files and editing projects are managed like other OneDrive and SharePoint files. | Source: https://learn.microsoft.com/clipchamp/
-- [supported, minor] Why it matters / applicability: Existing OneDrive and SharePoint retention controls apply to Clipchamp files stored there. | Found: Video files and editing projects you own are stored in your OneDrive/SharePoint and can get managed like any other file type. | Fix: Add https://learn.microsoft.com/clipchamp/ to sources; its overview describes projects as ordinary OneDrive/SharePoint files and its enterprise-video section names Retention policies. | Source: https://learn.microsoft.com/clipchamp/
-- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: Before rollout / admin-path: Billing > Licenses > user or group in the Microsoft 365 admin center reaches the pane where the Microsoft Clipchamp service plan can be deselected. | Found: On the Licenses page, select the row for a specific user or group you want to change. In the details pane, select or deselect the apps and services that you want to give access to or remove access from. | Fix: Change controls[0].ui.path and its rendered table path to 'Billing > Licenses > user or group > Microsoft Clipchamp'. The current path correctly reaches the details pane but stops before the service-plan control already described in the note. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
-- [unsupported, minor] rationale: impact / behaviour: Only people who record with the camera in the Clipchamp editor see the new controls. | Found: Searched: "Clipchamp" "camera update"; Clipchamp camera update new recorder rollout old version choose default deadline 488100. Read roadmap and Clipchamp features; neither limits visibility of the new controls to people who actually record. | Fix: Replace 'Only people who record with the camera in the Clipchamp editor see the new controls' with 'The roadmap describes changes to the camera in the Clipchamp editor'.
-- [unsupported, minor] rationale: impact / behaviour: Administrators and other users notice nothing from this update. | Found: Searched: Clipchamp camera update 488100 recording controls command bar rollout default camera switch admin policy API price; "Clipchamp" "camera update". Read roadmap and Clipchamp features; no source states that administrators or all other users notice nothing. | Fix: Replace 'administrators and other users notice nothing' with 'we expect limited impact outside users of that recorder'. This makes the impact judgement explicit rather than asserting an undocumented exclusion.
+- [supported, minor] Why it matters; Risk assessment: Data exposure / applicability: Existing OneDrive and SharePoint sharing controls apply to Clipchamp files stored there. | Found: Video files and editing projects you own are stored in your OneDrive/SharePoint and can get managed like any other file type. | Fix: Add https://learn.microsoft.com/clipchamp/ to sources for the statement that video files and editing projects are managed like other OneDrive and SharePoint files. | Source: https://learn.microsoft.com/clipchamp/
+- [supported, minor] Why it matters / applicability: Existing OneDrive and SharePoint retention controls apply to the Clipchamp files stored there. | Found: You get all the core management capabilities that other file types in Microsoft 365 have, such as archiving and versions, eDiscovery, Legal Hold, Retention policies, audit logs, permissions and file life cycle, APIs, and analytics. | Fix: Add https://learn.microsoft.com/clipchamp/ to sources; it places video files and editing projects in OneDrive/SharePoint and describes the existing file-management and retention capabilities. | Source: https://learn.microsoft.com/clipchamp/
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: Before rollout / admin-path: Billing > Licenses > user or group in the Microsoft 365 admin center reaches the pane for changing service-plan access. | Found: On the Licenses page, select the row for a specific user or group you want to change. In the details pane, select or deselect the apps and services that you want to give access to or remove access from. | Fix: Change controls[0].ui.path and the corresponding rendered path to 'Billing > Licenses > user or group > Microsoft Clipchamp'. The printed route reaches the correct pane but stops before the service-plan control already named in the note. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
+- [unsupported, minor] rationale: impact / behaviour: Only people who record with the camera in the Clipchamp editor see the new controls. | Found: Searched: "Clipchamp" "camera" "update" "488100"; Clipchamp camera update new recorder old version choose rollout default deadline price meter licence 488100. Read roadmap and learn.microsoft.com/clipchamp/features-clipchamp; neither limits seeing the UI to people who actually record. | Fix: Replace 'Only people who record with the camera in the Clipchamp editor see the new controls' with 'The roadmap describes changes to the camera in the Clipchamp editor'.
+- [unsupported, minor] rationale: impact / behaviour: Administrators and other users notice nothing from the camera update. | Found: Searched: "Clipchamp" "camera" "update" "488100". Read roadmap and learn.microsoft.com/clipchamp/features-clipchamp; neither excludes all administrators and other users from noticing the update. | Fix: Replace 'administrators and other users notice nothing' with 'we expect limited impact outside users of that recorder'.
 -->

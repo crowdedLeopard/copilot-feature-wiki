@@ -74,15 +74,17 @@ changes:
     note: "New briefing: redesigned Clipchamp start page, rolling out, with the Clipchamp licence inclusion and the service plan control."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -173,8 +175,8 @@ cost: Low. Clipchamp Standard is included with Microsoft 365 and Office 365 E3, 
 impact: Medium. People who use the Clipchamp start page to find recordings, playlists and editing projects meet a new layout; administrators have nothing documented to configure.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; controls[1].note; rendered controls table; Governance guidance: Before rollout / admin-path: Microsoft 365 admin center > Billing > Licenses > user or group leads to the details pane where the Clipchamp service plan can be deselected. | Found: On the Licenses page, select the row for a specific user or group you want to change. In the details pane, select or deselect the apps and services that you want to give access to or remove access from. | Fix: Extend controls[1].ui.path to 'Billing > Licenses > user or group > Microsoft Clipchamp' and update the rendered path to match. Keep the note that the Microsoft Clipchamp checkbox is deselected in the details pane; the route is documented at https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
+- [supported, minor] controls[1].ui; rendered controls table; Governance guidance: Before rollout / admin-path: Microsoft 365 admin center > Billing > Licenses > user or group reaches the pane for changing service access. | Found: On the Licenses page, select the row for a specific user or group you want to change. In the details pane, select or deselect the apps and services that you want to give access to or remove access from. | Fix: Extend controls[1].ui.path to 'Billing > Licenses > user or group > Microsoft Clipchamp' and make the rendered path match. Keep the note explaining that the checkbox is deselected in the details pane. Use the same complete route where the governance checklist gives this control's path. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
 -->
