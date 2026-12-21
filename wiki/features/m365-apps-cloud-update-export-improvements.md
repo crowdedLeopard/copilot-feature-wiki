@@ -67,10 +67,12 @@ changes:
     note: "Added the cloud update Microsoft Purview auditing page as a source for the export-auditing open question; status text updated to Launched to match the roadmap record."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

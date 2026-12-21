@@ -85,15 +85,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -199,8 +201,9 @@ cost: Low. The PGP reference lists no PGP-specific licence or meter; existing de
 impact: Low. Only makers who add a PGP action to a desktop flow notice it; the roadmap says the actions appear in the action picker with no other UI change.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].governs; Risk assessment: Data exposure; Governance controls / behaviour: Microsoft documents that sensitive-variable values are not stored in flow run logs. | Found: The flow designer masks the values of sensitive variables during debugging, and it doesn't store them in flow run logs. | Fix: Qualify the control description and repeated prose: 'Microsoft documents omission of sensitive-variable values from portal Run history when signed in with an organization premium account. Microsoft also documents a logging vulnerability affecting global sensitive variables in local subflows in Power Automate for desktop versions 2.62 through 2.66; update to release 2.67.143.26090 or later, or a patched earlier release listed by Microsoft.' Retain the variables reference and cite https://learn.microsoft.com/troubleshoot/power-platform/power-automate/desktop-flows/sensitive-variables-security-update for the exception. | Source: https://learn.microsoft.com/power-automate/guidance/desktop-flow-coding-guidelines/secure-your-data
+- [supported, minor] controls[1].governs; Risk assessment: Data exposure; Governance controls / behaviour: Microsoft documents that sensitive-variable values are kept out of flow run logs. | Found: The flow designer masks the values of sensitive variables during debugging, and it doesn't store them in flow run logs. | Fix: Qualify the control description and repeated prose: 'Microsoft documents omission of sensitive-variable values from portal Run history when signed in with an organization premium account. A security issue can expose global sensitive variables used in local subflows in Power Automate for desktop versions 2.62 through 2.66; update to release 2.67.143.26090 or later, or a patched earlier release listed by Microsoft.' Retain https://learn.microsoft.com/power-automate/desktop-flows/manage-variables and add https://learn.microsoft.com/troubleshoot/power-platform/power-automate/desktop-flows/sensitive-variables-security-update. The cited general guidance supports the claim, but the variables reference qualifies its account scope and the security-update page documents the exception. | Source: https://learn.microsoft.com/power-automate/guidance/desktop-flow-coding-guidelines/secure-your-data
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The cited DLP page gives Power Platform admin center > Settings > Tenant settings > Desktop flow actions in DLP > Show desktop flow actions in DLP policies. | Found: On the left side panel, select Settings. On the Tenant settings page, select Desktop flow actions in DLP. Turn on Show desktop flow actions in DLP policies | Fix: Retain the cited DLP page and note the navigation difference: 'The DLP article gives Settings > Tenant settings; the tenant-settings article gives Manage > Tenant settings, or Settings (gear) > Power Platform settings.' Add https://learn.microsoft.com/power-platform/admin/tenant-settings to sources. The remaining Desktop flow actions in DLP > Show desktop flow actions in DLP policies steps are supported by the DLP article. | Source: https://learn.microsoft.com/power-automate/prevent-data-loss
 -->

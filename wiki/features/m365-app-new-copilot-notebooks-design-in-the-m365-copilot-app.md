@@ -77,15 +77,17 @@ changes:
     note: "New briefing on the launched web Copilot Notebooks redesign, with the Notebooks Cloud Policy switch, the licence Notebooks need and Microsoft's conflicting storage statements."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -183,8 +185,8 @@ cost: Low. Microsoft's requirements page says Notebooks need the Microsoft Copil
 impact: Medium. People who use Copilot Notebooks in the Copilot app on the web see a new, lighter layout, while the fuller Notebooks experience stays in OneNote.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; controls[0].note; Governance controls table and prose / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the copilotpagesnotebooks baseline with mode applyOnce. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors An active `applyOnce` monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. | Fix: Append to controls[0].note: 'Within baseline.resources, resourceType microsoft.copilot.copilotpagesnotebooks uses properties.value: "0" disables the setting and "1" enables it.' The deciding property is documented at https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true
+- [supported, minor] controls[0].api; controls[0].note; Governance controls table and prose / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the copilotpagesnotebooks baseline with mode applyOnce. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors An active `applyOnce` monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. | Fix: Append to controls[0].note and its rendered table note: 'Within baseline.resources, resourceType microsoft.copilot.copilotpagesnotebooks uses properties.value: "0" disables the setting and "1" enables it.' The deciding property is documented at https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true
 -->

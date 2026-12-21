@@ -83,18 +83,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 45 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-07"
+  status: "held"
+  date: "2026-12-21"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 45
-  confirmed: 45
+  confirmed: 44
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "44806ba5d181a120411d856aed9492b6"
 ---
 
@@ -186,4 +188,10 @@ Sensitive-variable masking is a separate maker setting on the same page and does
 risk: Low. It is a designer-side debugging aid for makers, and Microsoft Learn documents no new data access; the one exposure to watch is default values kept in the flow definition.
 cost: Low. The only cost the sources show is maker time and training; the Learn page for this feature names no licence or meter, and the roadmap item states none.
 impact: Low. Only makers who build and debug desktop flows in the designer notice it; production runs are described by the roadmap as unaffected.
+-->
+
+<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing; Scope; Governance guidance: At rollout; Open questions / absence: Microsoft Learn names no minimum Power Automate for desktop version for variable-default debugging. | Found: Installer version 2.69.213.26156 - Microsoft Store version 11.2606.213.0 updates Default values for variables have now been introduced in the flow designer, allowing users to assign a fallback value to a variable that is used when no other value is set. | Fix: Replace the version-absence sentences in What's changing and Scope with: 'Microsoft Learn's Build 2606 release notes introduce variable default values in installer version 2.69.213.26156 and Microsoft Store version 11.2606.213.0.' Cite https://learn.microsoft.com/power-platform/released-versions/power-automate-desktop/2606 and add it to sources. Replace the At rollout pilot bullet with: 'Confirm with a pilot maker that their installation includes variable defaults, introduced in Build 2606 (installer 2.69.213.26156; Microsoft Store 11.2606.213.0).' Remove the minimum-version open question rather than claiming that no version information is published. | Source: https://learn.microsoft.com/power-platform/released-versions/power-automate-desktop/2606
 -->

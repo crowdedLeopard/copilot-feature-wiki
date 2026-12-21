@@ -106,18 +106,20 @@ changes:
     note: "Corrected the licensing wording in the summary, the licence control note and the cost rationale so they follow the service description's table without excluding existing Planner and Project Plan 5 subscriptions."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 46 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-07"
+  status: "held"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 46
+  confirmed: 43
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "ff8863b149d63dc36010f6c5f3162e91"
 ---
 
@@ -212,4 +214,12 @@ Microsoft Learn documents no tenant or plan-level setting for conditional colori
 risk: Low. The roadmap describes a visual highlight of existing task details inside a plan, and Microsoft documents no new data access, permission or automated action for it.
 cost: Medium. The service description gives full use of Conditional coloring to Planner Plan 1 and Planner and Project Plan 3; Microsoft 365 and Microsoft 365 Copilot users are view only, so wider use means buying those per-user subscriptions.
 impact: Medium. Plan members notice it where a colleague with a premium Planner licence sets up colouring; admins may see it as licence requests and trials.
+-->
+
+<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing, first paragraph / absence: Microsoft Learn does not yet have a page describing how conditional coloring works. | Found: Conditional coloring applies colors to tasks automatically based on rules, such as status, priority, or dates, so important or at-risk work stands out visually. | Fix: Replace the documentation-gap sentence with 'Microsoft Learn describes conditional coloring as applying colors automatically based on rules such as status, priority or dates.' Cite https://learn.microsoft.com/planner/microsoft-planner-feature-details. | Source: https://learn.microsoft.com/planner/microsoft-planner-feature-details
+- [contradicted, blocker] Governance controls, closing paragraph; Open questions / absence: Microsoft documents no plan-level setting for conditional coloring. | Found: Rules are stored at the plan level, not per user. Everyone in the plan sees the same conditional coloring results. Update the rule details, or select Delete rule to remove it. | Fix: Replace the closing paragraph's first sentence with 'Microsoft documents no feature-specific tenant-wide switch; users with edit rights and the required premium entitlement can create, edit or delete shared plan-level coloring rules.' Cite https://support.microsoft.com/planner/use-conditional-colors-unified-plans. Narrow the related open question to a tenant-wide switch. | Source: https://support.microsoft.com/planner/use-conditional-colors-unified-plans
+- [contradicted, blocker] summary; controls[0].note; controls[1].note; Why it matters; Scope; Governance guidance: At rollout / applicability: Holding the listed premium licence is sufficient for full use of conditional coloring. | Found: Users with edit rights and the required premium entitlement can create, edit, and delete conditional coloring rules. | Fix: Qualify statements that licence assignment alone determines full use with 'Creating, editing or deleting coloring rules also requires edit rights in the plan.' Add https://support.microsoft.com/planner/use-conditional-colors-unified-plans to sources and cite it for this qualification. Leave the service description's quoted entitlement values unchanged. | Source: https://support.microsoft.com/planner/use-conditional-colors-unified-plans
 -->

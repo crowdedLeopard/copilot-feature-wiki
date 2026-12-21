@@ -118,15 +118,17 @@ changes:
     note: "Corrected after the independent check: replaced an unsupported claim about past practice, narrowed the attribute open question to Employee number, reworded the note on source precedence and removed a checklist step with no matching control."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -230,8 +232,8 @@ cost: Low. The profile card settings page names admin roles and no licence; the 
 impact: Low. Nothing changes on profile cards until an administrator shows a property; after that, users who open profile cards in Outlook, Teams and the other listed apps see the extra fields.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui / admin-path: A people connector can be deleted at Microsoft 365 admin center > Copilot > Connectors > Your Connections > connector > Delete. | Found: Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector to sources for the Copilot > Connectors > Your Connections navigation. Retain the existing peopleconnectors docs link, which supplies the connector selection and Delete steps. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
+- [supported, minor] controls[3].ui; Governance controls; Governance guidance / admin-path: A people-data connection can be deleted at Microsoft 365 admin center > Copilot > Connectors > Your Connections > connector > Delete. | Found: Go to Copilot > Connectors > Your Connections. - Select the connection that you want to modify. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector to sources for the Copilot > Connectors > Your Connections navigation. Keep the existing peopleconnectors docs link, which documents selecting the connector and Delete. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
 -->
