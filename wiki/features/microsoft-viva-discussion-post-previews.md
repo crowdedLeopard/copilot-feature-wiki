@@ -60,10 +60,12 @@ changes:
     note: "New briefing: discussion post previews in Viva Engage on the web, with no admin setting documented on Microsoft Learn."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 38 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 38 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -158,8 +160,8 @@ cost: Low. Discussions come with Viva Engage in Microsoft 365 plans; the only co
 impact: Low. Noticed by people who write discussion posts in Viva Engage on the web; the roadmap describes no change for people who read posts.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first sentence / behaviour: Discussion post previews are not a new data path. | Found: Searched: Viva Engage discussion post previews data access processing sharing security publishing behaviour. Read security-and-compliance search excerpts and the cited formatting page; neither documents preview data processing. The roadmap describes the review step, not its data path. | Fix: Replace 'This is an authoring aid, not a new data path.' with 'The roadmap describes an authoring aid and does not describe new data access.'
+- [unsupported, major] Why it matters: first sentence / behaviour: Discussion post previews are not a new data path. | Found: Searched: Viva Engage discussion post previews data access processing security publishing. Read rich text formatting and security-and-compliance search excerpts; neither states the preview's data path. The roadmap states a review-before-publishing function, not its processing architecture. | Fix: Replace 'This is an authoring aid, not a new data path.' with 'The roadmap describes an authoring aid and does not describe new data access.'
 -->

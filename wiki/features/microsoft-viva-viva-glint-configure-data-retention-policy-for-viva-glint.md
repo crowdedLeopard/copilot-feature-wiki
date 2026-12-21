@@ -81,15 +81,17 @@ changes:
     note: "Correction: limited the Service Admin assignment statements to employee Service Admins, noted that support users are added separately in the Viva Glint app, and removed an unsupported claim that employees see no change."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-07"
+  date: "2026-12-21"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 44
+  confirmed: 44
   unconfirmed: 0
   contradicted: 0
   attempts: 0

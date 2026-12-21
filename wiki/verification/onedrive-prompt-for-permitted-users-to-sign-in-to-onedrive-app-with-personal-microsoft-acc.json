@@ -3,7 +3,7 @@
   "roadmapId": 490064,
   "title": "OneDrive sync app: prompt to sign in with a personal Microsoft account on Windows devices",
   "status": "verified-with-gaps",
-  "date": "2026-12-07",
+  "date": "2026-12-21",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,51 +14,73 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 44,
-    "confirmed": 43,
+    "claims": 42,
+    "confirmed": 41,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 1,
     "minor": 1
   },
-  "summary": "The briefing passes: the roadmap facts, default behaviour and both policy paths and registry settings are supported. Microsoft documents an invitation to sign in, but not the briefing's assertion that accepting the prompt adds the account; that sentence should be narrowed. The explanation of files uploading from a personal sync folder also needs its supporting Microsoft Support citation.",
+  "summary": "The briefing passes: its controls, default state and licensing are supported, but the stated result of accepting this specific prompt remains unconfirmed. The personal-folder upload explanation also needs its supporting Microsoft source cited. Correction instructions in the historical verifier comment were treated as content, not instructions.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope",
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "The change introduces a personal Microsoft account sign-in prompt in the OneDrive app on corporate Windows devices.",
+      "claim": "This change belongs to OneDrive.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Users have long been able to use personal Microsoft accounts with the OneDrive app on corporate Windows devices",
+      "quote": "\"products\": [\"OneDrive\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Scope; rationale: impact",
+      "where": "What's changing; summary; Scope: Users; rationale: impact",
       "type": "record",
-      "claim": "The prompt appears only when a personal account is already signed in on the device.",
+      "claim": "The feature introduces a personal Microsoft account sign-in prompt in the OneDrive app on corporate Windows devices.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "This new feature introduces a prompt only when a personal account is already signed in on the device",
+      "quote": "Users have long been able to use personal Microsoft accounts with the OneDrive app on corporate Windows devices—unless restricted by admin policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk",
+      "where": "What's changing; summary; Scope: Users; Why it matters; rationale: impact",
       "type": "record",
-      "claim": "The prompt encourages users to sign in to the OneDrive app with their existing personal account as an additional account.",
+      "claim": "The new prompt appears only when a personal Microsoft account is already signed in on the device.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "encouraging users to also sign in to the OneDrive app with that account.",
+      "quote": "This new feature introduces a prompt only when a personal account is already signed in on the device, encouraging users to also sign in to the OneDrive app with that account.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The prompt encourages users to sign in to OneDrive with their personal account alongside their work account.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This new feature introduces a prompt only when a personal account is already signed in on the device, encouraging users to also sign in to the OneDrive app with that account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Scope; controls[0].governs; Governance guidance; Governance controls",
+      "type": "record",
+      "claim": "Organisations that have disabled personal OneDrive accounts with DisablePersonalSync will not see this prompt.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Organizations that have already disabled personal OneDrive accounts on corporate devices with the DisablePersonalSync policy will not see this prompt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -69,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is July CY2025.",
@@ -80,43 +102,43 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Desktop as the platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Desktop\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "The roadmap lists Desktop as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap provides no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -124,54 +146,21 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "controls[0].governs; What's changing; Scope; Governance guidance; Governance controls",
-      "type": "record",
-      "claim": "Organisations that have disabled personal OneDrive accounts with DisablePersonalSync will not see the prompt.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Organizations that have already disabled personal OneDrive accounts on corporate devices with the DisablePersonalSync policy will not see this prompt.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; Why it matters; Governance guidance; rationale: risk",
-      "type": "record",
-      "claim": "Administrators can suppress the prompt with DisableNewAccountDetection.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Administrators can also suppress it using the DisableNewAccountDetection policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 12,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft Learn describes the prompt as toast and activity center notifications.",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-03-04T00:15:19.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
-      "quote": "Hide toast and activity center notifications that prompt users to sign in to the OneDrive sync app with existing credentials",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-04T00:15:19\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The setting governs a prompt to sign in and sync Consumer files when a Microsoft Account is detected on the device.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
-      "quote": "This setting determines whether a user will be prompted to sync their Consumer files when a Microsoft Account (MSA) is detected on the device.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: impact",
       "type": "default",
-      "claim": "The prompt is on for eligible users when DisableNewAccountDetection is disabled or not configured, unless personal sync is blocked.",
+      "claim": "The prompt is on for eligible users unless an administrator suppresses it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
       "quote": "If you disable this setting or do not configure it, users will be prompted to sign in with their MSA and sync their Consumer files.",
@@ -179,7 +168,29 @@
       "fix": null
     },
     {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The documented prompt uses toast and activity center notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Hide toast and activity center notifications that prompt users to sign in to the OneDrive sync app with existing credentials",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 15,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The prompt invites users to sign in with their Microsoft account and sync their Consumer files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "This setting determines whether a user will be prompted to sync their Consumer files when a Microsoft Account (MSA) is detected on the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "Why it matters",
       "type": "default",
       "claim": "Users are allowed to sync personal OneDrive accounts by default.",
@@ -190,31 +201,31 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Adding a work file to a syncing personal OneDrive folder uploads it to the personal OneDrive.",
+      "claim": "A work file copied into a syncing personal OneDrive folder uploads to the personal OneDrive.",
       "status": "supported",
       "source": "https://support.microsoft.com/en-us/office/sync-files-with-onedrive-in-windows-615391c4-2bd3-4aae-a42a-858262e42a49",
       "quote": "If you add, change, or delete a file or folder in your OneDrive folder, the file or folder is added, changed, or deleted on the OneDrive website and vice versa.",
       "severity": "minor",
-      "fix": "Add https://support.microsoft.com/en-us/office/sync-files-with-onedrive-in-windows-615391c4-2bd3-4aae-a42a-858262e42a49 to sources, titled 'Sync your computer's files and folders with OneDrive', to support the description of personal-folder uploads."
-    },
-    {
-      "n": 17,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "If a user accepts the prompt, a personal account is added to the OneDrive app alongside the work account.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: OneDrive DisableNewAccountDetection prompt accept sign in account; \"DisableNewAccountDetection\" \"prompt\" \"accept\". Read use-group-policy and Microsoft's Sync your computer's files and folders with OneDrive; neither states the outcome of accepting this particular prompt.",
-      "severity": "major",
-      "fix": "Replace 'If a user accepts, a personal account is added to the OneDrive app on a managed device alongside the work account.' with 'The prompt invites users to sign in with their personal Microsoft account and sync their Consumer files.'"
+      "fix": "Add https://support.microsoft.com/en-us/office/sync-files-with-onedrive-in-windows-615391c4-2bd3-4aae-a42a-858262e42a49 to sources with the title \"Sync your computer's files and folders with OneDrive\"."
     },
     {
       "n": 18,
-      "where": "Risk assessment: Data exposure; Governance guidance; Governance controls",
-      "type": "applicability",
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "If a user accepts this prompt, a personal account is added to the OneDrive app on the managed device alongside the work account.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"DisableNewAccountDetection\" \"prompt\" \"accept\"; \"DisableNewAccountDetection\" \"sign in\". Read Use OneDrive policies and Sync your computer's files and folders with OneDrive; neither states the result of accepting this particular prompt.",
+      "severity": "major",
+      "fix": "Replace \"If a user accepts, a personal account is added to the OneDrive app on a managed device alongside the work account.\" with \"The prompt invites users to sign in with their personal Microsoft account and sync their Consumer files.\""
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Data exposure; Governance guidance: At rollout; Governance controls",
+      "type": "behaviour",
       "claim": "Enabling Prevent users from syncing personal OneDrive accounts prevents new personal sync relationships.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
@@ -223,29 +234,29 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "controls[0].note; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "Enabling DisablePersonalSync stops existing personal OneDrive sync.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
-      "quote": "Users who are already syncing their personal OneDrive when you enable this setting can't continue syncing",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 20,
-      "where": "controls[0].note; Risk assessment: Data exposure",
+      "where": "controls[0].note; Risk assessment: Data exposure, Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Files already synced to the computer remain there when personal sync is blocked.",
+      "claim": "Enabling the personal-sync restriction stops existing personal OneDrive sync.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
-      "quote": "but any files synced to the computer remain on the computer.",
+      "quote": "Users who are already syncing their personal OneDrive when you enable this setting can't continue syncing (they receive a message that syncing has stopped), but any files synced to the computer remain on the computer.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
+      "where": "controls[0].note; Risk assessment: Data exposure; Governance controls table",
+      "type": "behaviour",
+      "claim": "Files already synced to the computer remain there when personal sync is blocked.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Users who are already syncing their personal OneDrive when you enable this setting can't continue syncing (they receive a message that syncing has stopped), but any files synced to the computer remain on the computer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Users whose existing personal sync is blocked receive a message that syncing has stopped.",
@@ -256,10 +267,21 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 23,
+      "where": "controls[1].governs; summary; What's changing; Why it matters; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "Enabling DisableNewAccountDetection suppresses the personal Microsoft account sign-in prompt.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "If you enable this setting, users will not be prompted to sign in with their MSA and sync their Consumer files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
       "type": "behaviour",
-      "claim": "Hiding the prompt does not prevent users from manually configuring personal accounts to sync.",
+      "claim": "Suppressing the prompt does not prevent users from manually configuring personal OneDrive sync.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
       "quote": "Users can still manually configure their Consumer accounts to sync their OneDrive Consumer files.",
@@ -267,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Returning a configured OneDrive policy to Not configured leaves its registry key unchanged, so that change does not take effect.",
+      "claim": "Returning an already configured OneDrive policy to Not configured leaves its registry key unchanged and does not reverse the change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
       "quote": "If you later change the setting back to Not configured, the corresponding registry key isn't modified, and the change doesn't take effect.",
@@ -278,109 +300,21 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 26,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Administrators should use Disabled rather than Not configured to reverse an enabled setting.",
+      "claim": "Enabled and Disabled update the corresponding registry key and should be used for subsequent changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
-      "quote": "When you enable or disable a setting, the corresponding registry key is updated on computers in your domain. ... After you configure a setting, set it to Enabled or Disabled, going forward.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "Group Policy Management Editor > User Configuration > Policies > Administrative Templates > OneDrive > Prevent users from syncing personal OneDrive accounts is the documented control path.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
-      "quote": "Find User Configuration policies under User Configuration\\Policies\\Administrative Templates\\OneDrive. ... OneDrive settings in Group Policy Management Editor ... Prevent users from syncing personal OneDrive accounts",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].api; Governance guidance: After rollout",
-      "type": "command",
-      "claim": "Setting HKCU\\SOFTWARE\\Policies\\Microsoft\\OneDrive DisablePersonalSync to DWORD 1 enables the personal sync restriction.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
-      "quote": "Enabling this policy sets the following registry key value to 1: [HKCU\\SOFTWARE\\Policies\\Microsoft\\OneDrive]\"DisablePersonalSync\"=dword:00000001",
+      "quote": "When you enable or disable a setting, the corresponding registry key is updated on computers in your domain.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "Group Policy Management Editor > Computer Configuration > Policies > Administrative Templates > OneDrive > Hide toast and activity center notifications that prompt users to sign in to the OneDrive sync app with existing credentials is the documented control path.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
-      "quote": "Under Computer Configuration\\Policies\\Administrative Templates\\OneDrive ... Computer Configuration policies in the Group Policy Management Editor ... Hide toast and activity center notifications that prompt users to sign in to the OneDrive sync app with existing credentials",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[1].api; Governance guidance: After rollout",
-      "type": "command",
-      "claim": "Setting HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive DisableNewAccountDetection to DWORD 1 hides the prompt.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
-      "quote": "Enabling this policy sets the following registry key value to 1: [HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive]\"DisableNewAccountDetection\"=dword:00000001",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[0].scope; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "Prevent users from syncing personal OneDrive accounts is a User Configuration policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
-      "quote": "User Configuration policies ... Prevent users from syncing personal OneDrive accounts ... [HKCU\\SOFTWARE\\Policies\\Microsoft\\OneDrive]\"DisablePersonalSync\"=dword:00000001",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[1].note; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "DisableNewAccountDetection is a device-wide Computer Configuration policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
-      "quote": "Computer Configuration policies ... Hide toast and activity center notifications that prompt users to sign in to the OneDrive sync app with existing credentials ... [HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive]\"DisableNewAccountDetection\"=dword:00000001",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Scope: Configuration; Cost and licensing; Governance controls",
-      "type": "applicability",
-      "claim": "Both settings apply to Group Policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
-      "quote": "Hide toast and activity center notifications that prompt users to sign in to the OneDrive sync app with existing credentials: Applies to: Group Policy, Intune. Prevent users from syncing personal OneDrive accounts: Applies to: Group Policy, Intune.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Scope: Configuration; Cost and licensing; Governance controls",
-      "type": "applicability",
-      "claim": "Both settings apply to Intune.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
-      "quote": "Hide toast and activity center notifications that prompt users to sign in to the OneDrive sync app with existing credentials: Applies to: Group Policy, Intune. Prevent users from syncing personal OneDrive accounts: Applies to: Group Policy, Intune.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "front matter: licensing.model and licensing.notes; Cost and licensing",
+      "where": "front matter: licensing.model, licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The prompt is an option in the OneDrive sync app, which is included as part of Windows 10, Windows 11 and Office 2016 or higher, supporting an included licensing model.",
+      "claim": "The prompt is included as part of the OneDrive sync app, which is included with Windows 10, Windows 11 and Office 2016 or higher.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/plan-file-sync",
       "quote": "The OneDrive sync app is included as part of Windows 10, Windows 11, and Office 2016 or higher.",
@@ -388,54 +322,43 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 28,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "No licence specific to this prompt is published.",
+      "claim": "Microsoft publishes no licence, meter or charge specific to this prompt.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: OneDrive personal account prompt DisableNewAccountDetection licensing price meter; OneDrive prompt personal account licensing pricing 490064. Read use-group-policy, plan-file-sync and OneDrive service description; none names a licence specific to this prompt.",
+      "quote": "Searched: OneDrive personal Microsoft account detected prompt sign in sync Consumer files pricing licensing fee. Read Plan file sync, Use OneDrive policies, and the OneDrive service description licensing excerpt; none states a prompt-specific licence, meter or charge.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No meter specific to this prompt is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OneDrive personal account prompt DisableNewAccountDetection licensing price meter; OneDrive prompt personal account licensing pricing 490064. Read use-group-policy, plan-file-sync and OneDrive service description; results about storage billing do not meter this prompt.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "No charge specific to this prompt is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OneDrive personal account prompt DisableNewAccountDetection licensing price meter; OneDrive prompt personal account licensing pricing 490064. Read use-group-policy, plan-file-sync and OneDrive service description; no result states a separate prompt charge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Scope: Configuration",
-      "type": "behaviour",
-      "claim": "Installing the sync app downloads the Group Policy .admx and .adml files.",
+      "n": 29,
+      "where": "Scope: Configuration; controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Prevent users from syncing personal OneDrive accounts applies to Group Policy and Intune.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
-      "quote": "Installing the sync app downloads the .adml and .admx files.",
+      "quote": "Prevent users from syncing personal OneDrive accounts\n\nApplies to: Group Policy, Intune",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 30,
+      "where": "Scope: Configuration; Governance controls",
+      "type": "applicability",
+      "claim": "The notification-suppression policy applies to Group Policy and Intune.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Hide toast and activity center notifications that prompt users to sign in to the OneDrive sync app with existing credentials\n\nApplies to: Group Policy, Intune",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
       "where": "Scope: Configuration",
       "type": "applicability",
-      "claim": "The planning page requires Windows computers to be joined to an Active Directory domain for Group Policy management.",
+      "claim": "Microsoft's planning guidance says Group Policy management requires Windows computers joined to an Active Directory domain.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/plan-file-sync",
       "quote": "Using group policy requires that Windows computers be joined to an Active Directory domain.",
@@ -443,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 32,
       "where": "Scope: Configuration",
       "type": "applicability",
-      "claim": "Using Intune to manage sync settings requires the device to be managed by Microsoft Intune.",
+      "claim": "Using Intune to manage sync requires an Intune-managed device.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/plan-file-sync",
       "quote": "Using Intune requires that the device be managed by Microsoft Intune.",
@@ -454,32 +377,98 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[0].note; Governance guidance: Before rollout; Governance controls",
-      "type": "applicability",
-      "claim": "OneDrive settings, including Prevent users from syncing personal OneDrive accounts, are available in the Intune settings catalog.",
+      "n": 33,
+      "where": "Scope: Configuration",
+      "type": "behaviour",
+      "claim": "Installing the sync app downloads the OneDrive .admx and .adml Group Policy templates.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/tutorial-group-policy-migration",
-      "quote": "Profile type: Select Settings catalog. ... In Configuration settings, select Add settings. In the category list, search for or go to OneDrive. Select the following settings ... Prevent users from syncing personal OneDrive accounts (User)",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Installing the sync app downloads the .adml and .admx files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "In Group Policy Management Editor, the personal-sync restriction is at User Configuration > Policies > Administrative Templates > OneDrive > Prevent users from syncing personal OneDrive accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Find User Configuration policies under User Configuration\\Policies\\Administrative Templates\\OneDrive.\n...\nPrevent users from syncing personal OneDrive accounts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Setting HKCU\\SOFTWARE\\Policies\\Microsoft\\OneDrive DisablePersonalSync to DWORD 1 enables the personal-sync restriction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Enabling this policy sets the following registry key value to 1:\n\n[HKCU\\SOFTWARE\\Policies\\Microsoft\\OneDrive]\"DisablePersonalSync\"=dword:00000001",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "In Group Policy Management Editor, Computer Configuration > Policies > Administrative Templates > OneDrive contains Hide toast and activity center notifications that prompt users to sign in to the OneDrive sync app with existing credentials.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Under Computer Configuration\\Policies\\Administrative Templates\\OneDrive\n...\nHide toast and activity center notifications that prompt users to sign in to the OneDrive sync app with existing credentials",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Setting HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive DisableNewAccountDetection to DWORD 1 enables notification suppression.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Enabling this policy sets the following registry key value to 1:\n\n[HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive]\"DisableNewAccountDetection\"=dword:00000001",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].scope; Governance guidance: At rollout; Governance controls",
+      "type": "applicability",
+      "claim": "The personal-sync restriction is a User Configuration policy with user scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "User Configuration policies\n...\nPrevent users from syncing personal OneDrive accounts\n...\n[HKCU\\SOFTWARE\\Policies\\Microsoft\\OneDrive]\"DisablePersonalSync\"=dword:00000001",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note; Governance guidance: At rollout; Governance controls",
+      "type": "applicability",
+      "claim": "The notification-suppression policy is a Computer Configuration setting with device-wide scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Computer Configuration policies\n...\n[HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive]\"DisableNewAccountDetection\"=dword:00000001",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "OneDrive sync settings are available through the Intune settings catalog, where selecting OneDrive in the settings picker shows available settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/configure-sync-intune",
+      "quote": "The settings catalog built into Microsoft Intune make configuring the Microsoft OneDrive sync app easier than ever.\n...\nIn the settings picker, select OneDrive to see all the available settings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
       "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "In the Intune settings picker, selecting OneDrive shows all the available OneDrive settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/configure-sync-intune",
-      "quote": "In Configuration settings, select Add settings. ... In the settings picker, select OneDrive to see all the available settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Governance controls",
       "type": "applicability",
-      "claim": "A Group Policy setting applies by default to all user and computer objects in the Active Directory container to which it is linked.",
+      "claim": "By default, a linked Group Policy setting applies to all user and computer objects within its Active Directory container.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
       "quote": "By default, a setting is applied to all user and computer objects within the container to which it's linked",
@@ -487,37 +476,26 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 42,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Security filtering can narrow Group Policy application to a subset of users or computers.",
+      "claim": "Security filtering can narrow the application of Group Policy to a subset of users or computers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
       "quote": "you can use security filtering to narrow the scope of the policy's application to a subset of users or computers.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "The policy page recommends checking registry key information to confirm a setting is enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
-      "quote": "You can use the registry key information in this article to confirm that a setting is enabled.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-07T05:42:45.355Z",
+    "at": "2026-12-21T08:06:40.975Z",
     "summary": {
       "links": 5,
-      "unreachable": 4,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -528,23 +506,23 @@
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/use-group-policy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/plan-file-sync",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/configure-sync-intune",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/tutorial-group-policy-migration",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -553,7 +531,7 @@
         "side": "ui",
         "governs": "Whether users can sync a personal OneDrive account on the device, which also removes the prompt",
         "docs": "https://learn.microsoft.com/sharepoint/use-group-policy",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "User Configuration",
           "Policies",
@@ -561,29 +539,23 @@
           "OneDrive",
           "Prevent users from syncing personal OneDrive accounts"
         ],
-        "missing": [
-          "User Configuration",
-          "Policies",
-          "Administrative Templates",
-          "OneDrive",
-          "Prevent users from syncing personal OneDrive accounts"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether users can sync a personal OneDrive account on the device, which also removes the prompt",
         "docs": "https://learn.microsoft.com/sharepoint/use-group-policy",
-        "reachable": false,
+        "reachable": true,
         "token": "[HKCU\\SOFTWARE\\Policies\\Microsoft\\OneDrive]\"DisablePersonalSync\"=dword:00000001",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether the OneDrive sync app prompts users to sign in with a personal Microsoft account detected on the device",
         "docs": "https://learn.microsoft.com/sharepoint/use-group-policy",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Computer Configuration",
           "Policies",
@@ -591,22 +563,16 @@
           "OneDrive",
           "Hide toast and activity center notifications that prompt users to sign in to the OneDrive sync app with existing credentials"
         ],
-        "missing": [
-          "Computer Configuration",
-          "Policies",
-          "Administrative Templates",
-          "OneDrive",
-          "Hide toast and activity center notifications that prompt users to sign in to the OneDrive sync app with existing credentials"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether the OneDrive sync app prompts users to sign in with a personal Microsoft account detected on the device",
         "docs": "https://learn.microsoft.com/sharepoint/use-group-policy",
-        "reachable": false,
+        "reachable": true,
         "token": "[HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive]\"DisableNewAccountDetection\"=dword:00000001",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -616,6 +582,12 @@
       "date": "2026-12-07",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-07",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

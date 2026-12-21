@@ -120,15 +120,17 @@ changes:
     note: "Corrected: added the Graph call that assigns community admins, narrowed the Community Agent filter to community conversations, removed claims about who appoints experts, and added Viva Engage Core licensing."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -229,8 +231,9 @@ cost: Low. The only cost the sources show is community admin time to agree exper
 impact: Low. Community admins and community experts act on it; other members see the expert and verified labels in the communities that use them.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance controls / role: Community admins can assign up to 100 other community admins. | Found: Community admins can assign up to 100 other community admins. | Fix: Keep the cited role guidance, but add to controls[1].note: 'The Graph community reference instead limits community owners to 100 users.' Cite https://learn.microsoft.com/graph/api/resources/community?view=graph-rest-beta, whose owners description says 'The admins of the community. Limited to 100 users.' | Source: https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions
+- [supported, minor] controls[1].note; Governance controls / role: Community admins can assign up to 100 other community admins. | Found: Community admins can assign up to 100 other community admins. | Fix: Append to controls[1].note: 'The Graph community reference instead limits community owners to 100 users.' Cite https://learn.microsoft.com/graph/api/resources/community?view=graph-rest-beta, whose owners description says 'The admins of the community. Limited to 100 users.' Mirror the note in the rendered table. | Source: https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions
+- [supported, minor] Cost and licensing / licensing: According to Set up Answers in Viva, users without the Knowledge service plan can ask, view, vote on and respond to questions in their communities. | Found: Users without the Viva Engage Knowledge service plan don't have the full Answers experience. Those users can ask questions, and view, vote, and respond to questions from communities in which they're a member. | Fix: After this sentence, add: 'The Core licensing guidance instead says users without Answers licences can view Question posts but cannot interact with them or post new questions; Microsoft's descriptions differ.' Cite https://learn.microsoft.com/viva/engage/manage-engage-licenses-microsoft-365#viva-engage-content-in-workplace-search-and-copilot-365, which states 'Users without Answers licenses can view Question posts, but can't interact with them, and can't post new questions.' | Source: https://learn.microsoft.com/viva/engage/eac-answers-overview-set-up
 -->

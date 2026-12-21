@@ -85,15 +85,17 @@ changes:
     note: "New briefing: AI audio overviews for news and pages, with Restricted Content Discovery and licence controls and the government cloud discrepancy."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -194,8 +196,9 @@ cost: Low. Copilot in SharePoint, which the page audio summary depends on, needs
 impact: Medium. Microsoft 365 Copilot users who read SharePoint news and pages see a new audio option, and corporate communicators' posts can be heard as AI summaries.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: Copilot in SharePoint background / date: The Copilot in SharePoint page says general availability begins rolling out on September 30, 2026. | Found: Copilot in SharePoint is currently in public preview. General availability begins rolling out on September 30, 2026. Capabilities might appear in your tenant after that date as the rollout progresses. | Fix: Replace the rollout-date sentence with: 'The Get started with Copilot in SharePoint page still labels Copilot in SharePoint public preview and says general availability begins rolling out on September 30, 2026; capabilities might appear later as rollout progresses.' Keep the existing citation. | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
+- [supported, minor] What's changing: Copilot in SharePoint rollout date / date: The Copilot in SharePoint page says general availability begins rolling out on September 30, 2026. | Found: Copilot in SharePoint is currently in public preview. General availability begins rolling out on September 30, 2026. Capabilities might appear in your tenant after that date as the rollout progresses. | Fix: Replace the rollout-date sentence with: 'The Get started with Copilot in SharePoint page still labels Copilot in SharePoint public preview and says general availability begins rolling out on September 30, 2026; capabilities might appear later as rollout progresses.' Keep the existing citation. | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
+- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: Restricted Content Discovery is reached in SharePoint admin center through Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: expand **Sites** and select **Active sites**. 2. Select the site you want to configure. 3. Open the **Settings** tab, and then turn **Restrict content from Microsoft Copilot** on. | Fix: Keep the cited path. Add to its note: 'Microsoft's readiness guide uses the label Restrict content discovery > On for the same site setting.' Cite https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing, which says to select the site, open Settings and set Restrict content discovery to On. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->

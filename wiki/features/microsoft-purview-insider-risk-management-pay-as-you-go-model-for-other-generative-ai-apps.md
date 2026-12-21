@@ -43,8 +43,14 @@ sources:
   - title: "Use reports in Insider Risk Management"
     url: "https://learn.microsoft.com/purview/insider-risk-management-reports"
     kind: "learn"
+  - title: "Microsoft Purview consumption pricing"
+    url: "https://azure.microsoft.com/pricing/details/purview/"
+    kind: "docs"
   - title: "Microsoft 365 Roadmap item 558288"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=558288"
+    kind: "roadmap"
+  - title: "Microsoft 365 Roadmap item 557548"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=557548"
     kind: "roadmap"
 videos: []
 related: ["insider-risk-management","microsoft-purview-data-lifecycle-management-dlm-meter-change","microsoft-purview-insider-risk-management-priority-content-support-for-risky-ai-usage","microsoft-purview-insider-risk-management-insider-risk-management-for-agents"]
@@ -75,7 +81,7 @@ controls:
     note: "Global Reader, Security Reader or Global Admin. Usage center is in preview; Insider Risk Management is listed as not pausable."
 confidence: "medium"
 created: "2026-11-24"
-updated: "2026-11-24"
+updated: "2026-12-21"
 roadmapModified: "2026-05-11T23:15:11"
 changes:
   - date: "2026-11-24"
@@ -90,19 +96,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-21"
+    note: "Corrected: replaced the stop-or-prompt uncertainty with Microsoft's pricing FAQ statement that pay-as-you-go features cannot be used until consent; added the FAQ's consent roles and the subscription and resource group steps."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-21"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 62
+  claims: 67
+  confirmed: 66
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "fab0f050884efaee17bc4a0203db21a7"
+  contradicted: 1
+  attempts: 0
+  hash: "4f37980c82d4a3ce9627bc3b764a9790"
 ---
 
 ## What's changing
@@ -115,7 +125,7 @@ The roadmap states that "Microsoft Copilot experiences indicators can still be u
 
 ## Why it matters
 
-This is a billing change that attaches usage-based spend to an Insider Risk Management indicator, and in these three clouds it is targeted for March CY2027. Microsoft has not stated what happens on arrival to a tenant that uses the indicator without a linked Azure subscription, so plan on the indicator needing one and settle who owns that subscription before the target date.
+This is a billing change that attaches usage-based spend to an Insider Risk Management indicator, and in these three clouds it is targeted for March CY2027. Microsoft's pricing FAQ says customers who do not enable pay-as-you-go billing cannot use pay-as-you-go features until they consent to the pay-as-you-go model. The government-cloud migration screens and exact enforcement sequence are not specified, so settle who owns the Azure subscription before the target date.
 
 The spend lands on an Azure bill, not in the Microsoft 365 licence budget, so finance and the Purview administrator need to agree an owner. The Usage center lists Insider Risk Management as a feature that cannot be paused, so the levers are whether the indicator is used and how the policies are tuned.
 
@@ -131,7 +141,7 @@ The spend lands on an Azure bill, not in the Microsoft 365 licence budget, so fi
 - The indicator raises risk scores and alerts for analysts; Learn does not describe it blocking users. The roadmap describes this as a billing change.
 
 **Change & support**
-- Without a linked Azure subscription, Microsoft's roadmap says continued use of the indicators is conditional. Expect the indicator to be unavailable or prompting for billing setup, and confirm which in your tenant, as Learn only says a notification might prompt you to configure pay-as-you-go billing.
+- Microsoft's [pricing FAQ](https://azure.microsoft.com/pricing/details/purview/) says customers who do not enable pay-as-you-go billing cannot use pay-as-you-go features until they consent to the pay-as-you-go model. The government-cloud migration screens and exact enforcement sequence are not specified.
 - The per-app deselection (Choose apps to monitor) is documented for Microsoft Copilot experiences and Enterprise AI apps only, so Other AI apps has no documented per-app way to limit what is processed.
 
 ## Cost and licensing
@@ -148,7 +158,7 @@ The roadmap record lists GCC, GCC High and DoD, with the Web platform, General A
 
 The subscription-based enablement procedure applies to organisations that are not current Azure Purview customers using the classic data governance pricing model ([Learn](https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement)). For it, Learn lists an Azure subscription and resource group in the same tenant as Microsoft Purview, and either the MIP_S_Exchange or the EXCHANGE_S_FOUNDATION service plan. Only an account in the Global Administrator role can enable it. That enablement page is marked as preview.
 
-Existing Azure Purview customers using the classic data governance pricing model, and customers using Data Security pay-as-you-go features in free public preview, use a different procedure: Learn says they consent to the pay-as-you-go model in the Microsoft Purview portal under Settings > Account overview > Review Consent, that only a Global Administrator can give that consent, and that the page is marked as preview ([Learn](https://learn.microsoft.com/purview/purview-payg-consent-based-enablement)). Whether either procedure, and the Usage center, apply in the three government clouds is not stated on the pages read.
+Existing Azure Purview customers using the classic data governance pricing model, and customers using Data Security pay-as-you-go features in free public preview, use a different procedure: Learn says they consent to the pay-as-you-go model in the Microsoft Purview portal under Settings > Account overview > Review Consent, that only a Global Administrator can give that consent, and that the page is marked as preview ([Learn](https://learn.microsoft.com/purview/purview-payg-consent-based-enablement)). The [Azure pricing FAQ](https://azure.microsoft.com/pricing/details/purview/) instead lists Global Administrator or Purview Administrator as able to consent. Whether either procedure, and the Usage center, apply in the three government clouds is not stated on the pages read.
 
 ## Governance guidance
 
@@ -159,8 +169,8 @@ Existing Azure Purview customers using the classic data governance pricing model
 - Ask your Microsoft account team whether pay-as-you-go billing is available in your government cloud, as the pages read do not say.
 
 ### At rollout
-- If your organisation is not a current Azure Purview customer using the classic data governance pricing model, ask a Global Administrator to link the Azure subscription in the Microsoft Purview portal under Settings > Account details, if you decide to keep the indicator in use.
-- If your organisation is an existing Azure Purview customer using the classic data governance pricing model, or uses Data Security pay-as-you-go features in free public preview, ask a Global Administrator to use Microsoft Purview portal > Settings > Account overview > Review Consent to consent to the pay-as-you-go model.
+- If your organisation is not a current Azure Purview customer using the classic data governance pricing model, ask a Global Administrator to link the Azure subscription in the Microsoft Purview portal under Settings > Account details, if you decide to keep the indicator in use. Then select your active Azure subscription and resource group.
+- If your organisation is an existing Azure Purview customer using the classic data governance pricing model, or uses Data Security pay-as-you-go features in free public preview, ask a Global Administrator to use Microsoft Purview portal > Settings > Account overview > Review Consent to consent to the pay-as-you-go model. The Azure pricing FAQ instead lists Global Administrator or Purview Administrator as able to consent.
 - Review the policy indicators page for any notification prompting you to configure pay-as-you-go billing.
 
 ### After rollout
@@ -181,14 +191,14 @@ Existing Azure Purview customers using the classic data governance pricing model
 
 Linking the Azure subscription needs the Global Administrator role, while configuring Insider Risk Management policies and settings needs a role such as the Insider Risk Management Admins role group, so two different people may be involved. Usage center access is limited to Global Reader, Security Reader and Global Admin.
 
-The linking row covers the subscription-based procedure. Existing Azure Purview customers using the classic data governance pricing model, and customers using Data Security pay-as-you-go features in free public preview, consent under Settings > Account overview > Review Consent instead (Global Administrator only; preview). Neither flow is confirmed for the government-cloud rollout.
+The linking row covers the subscription-based procedure. Existing Azure Purview customers using the classic data governance pricing model, and customers using Data Security pay-as-you-go features in free public preview, consent under Settings > Account overview > Review Consent instead (Global Administrator only; preview). The Azure pricing FAQ instead lists Global Administrator or Purview Administrator as able to consent. The At rollout consent step has no row in this table. Neither flow is confirmed for the government-cloud rollout.
 
 No row here caps spend. The Usage center's pause toggle is not available for Insider Risk Management, and the Choose apps to monitor option is documented for other indicator groups, not Other AI apps.
 
 ## Open questions
 
 - Is pay-as-you-go billing, and the Azure subscription enablement flow, available in GCC, GCC High and DoD tenants? Watch the Purview billing models page and the roadmap item.
-- What happens on arrival in March CY2027 to a tenant that uses the Other AI apps indicator without a linked Azure subscription: does the indicator stop, or only prompt? Watch Message center.
+- How will the government-cloud rollout present billing setup notifications to tenants without billing configured? Watch Message center.
 - What does the Other AI apps indicator count as a billable activity, and what is its rate? Watch the Microsoft Purview pay-as-you-go pricing page.
 - Does the roadmap's statement that Copilot experiences indicators stay free agree with Learn's pay-as-you-go requirement for non-Microsoft 365 AI data?
 
@@ -198,13 +208,10 @@ cost: Variable. Insider Risk Management's generative AI indicators for non-Micro
 impact: Low. Insider Risk Management administrators and the finance owner of the Azure subscription notice; the roadmap describes a change to indicator billing.
 -->
 
-<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Risk assessment: Change & support; Open questions / absence: Microsoft has not stated whether a tenant without billing enabled can continue using the indicator or merely receives a billing prompt. | Found: If customers don't enable pay-as-you-go billing, they won't be able to use pay-as-you-go features until they consent to the pay-as-you-go model. | Fix: Replace the unresolved stop-versus-prompt statements with: 'Microsoft's pricing FAQ says customers who do not enable pay-as-you-go billing cannot use pay-as-you-go features until they consent to the pay-as-you-go model. The government-cloud migration screens and exact enforcement sequence are not specified.' Cite https://azure.microsoft.com/pricing/details/purview/. Replace the corresponding Open questions item with: 'How will the government-cloud rollout present billing setup notifications to tenants without billing configured? Watch Message center.' Keep defaultState unknown: the FAQ does not specify automatic migration mechanics. | Source: https://azure.microsoft.com/pricing/details/purview/
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / record: Roadmap item 557548 describes the same Other AI apps billing transition. | Found: Record 557548: Other AI apps will move to pay-as-you-go model. Insider Risk Management indicators transitioning to a pay-as-you-go pricing model: “Entering risky prompt in Other AI apps”. | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=557548 to sources for the comparison with the Worldwide record.
-- [supported, minor] controls[1].ui; Governance guidance: At rollout; Governance controls table / admin-path: Subscription linking can start at Microsoft Purview portal > Settings > Account details. | Found: This can also be done from Settings > Account details. ... Select your active Azure subscription from the list. ... Select the resource group. | Fix: Keep 'Settings > Account details' and append to controls[1].note and the At rollout linking instruction: 'Then select your active Azure subscription and resource group.' This completes the procedure documented at https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement. | Source: https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement
-- [supported, minor] Scope; Governance guidance: At rollout; Governance controls / role: The consent Learn page says only Global Administrator can provide consent. | Found: Only an account in the Global Administrator role can provide consent to switch to the pay-as-you-go model. | Fix: Retain the Learn-based instruction and add: 'The Azure pricing FAQ instead lists Global Administrator or Purview Administrator as able to consent.' Cite https://azure.microsoft.com/pricing/details/purview/, which says only accounts with one of those two roles can provide consent. | Source: https://learn.microsoft.com/purview/purview-payg-consent-based-enablement
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist's Review Consent control is represented in the controls table. | Found: At rollout: use Microsoft Purview portal > Settings > Account overview > Review Consent. Table rows cover indicator settings, subscription linking and usage viewing; the prose says the linking row covers the subscription-based procedure. | Fix: Add to the existing Governance controls explanation: 'The At rollout consent step has no row in this table.' Do not add a control row as part of this correction.
+- [supported, minor] controls[0].ui; Governance guidance: Before rollout; Governance controls table / admin-path: The tenant indicator configuration is reached through Purview > Insider Risk Management > Settings > Policy indicators > Generative AI apps indicators. | Found: In the Microsoft Purview portal, go to Insider Risk Management > Settings > Policy indicators. 2. Expand Generative AI apps indicators. | Fix: Keep the path and add to controls[0].note: 'Select the Other AI apps indicator here.' The current route reaches the correct section but stops before selecting the indicator. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
+- [supported, minor] controls[1].ui; Governance guidance: At rollout; Governance controls table / admin-path: The subscription-based billing setup is reached through Microsoft Purview portal > Settings > Account details. | Found: This can also be done from Settings > Account details. 3. Select your active Azure subscription from the list. 4. Select the resource group. | Fix: Keep controls[1].ui.path and append to its note: 'Select your active Azure subscription from the list, then select the resource group.' These final selections are already correctly described in the rollout checklist. | Source: https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement
+- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist directs eligible customers to the consent control, but that control has no table row. | Found: ask a Global Administrator to use Microsoft Purview portal > Settings > Account overview > Review Consent to consent to the pay-as-you-go model. The At rollout consent step has no row in this table. | Fix: The At rollout step to consent under Settings > Account overview > Review Consent has no controls-table row. This is a table-completeness finding, not a request to add a row.
 -->

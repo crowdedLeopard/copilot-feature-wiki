@@ -54,10 +54,12 @@ changes:
     note: "New briefing: launched display change for all-day and Out of Office clashes in the Mail calendar preview; no admin setting documented."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 37 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 37 statements confirmed"
 version: 1
 verification:
   status: "verified"
-  date: "2026-12-07"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"

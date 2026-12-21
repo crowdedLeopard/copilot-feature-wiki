@@ -84,15 +84,17 @@ changes:
     note: "Corrected the risk and impact rationales and the starting-state advice, narrowed the data and autonomy risk lines to what Microsoft documents, removed an unbacked checklist step, and added the Viva Learning product page as a licensing source."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -183,8 +185,8 @@ cost: Low. The only cost the sources show is admin time; Microsoft states Viva L
 impact: Low. This is an administrator-facing control: Knowledge Administrators, Knowledge Managers and users with delegated access can modify notification settings, although each change applies to all users in the tenant.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; What's changing; Governance guidance: At rollout; Governance controls table / admin-path: Admin > Notification Settings in Viva Learning reaches the tenant notification settings tab. | Found: Navigate to the Viva Learning Admin portal: Admin | Viva Learning. 2. Open the Notification Settings tab. 3. Uncheck the option for Copilot Academy notifications. | Fix: The route correctly reaches the tab. Add to controls[0].note: 'For Copilot Academy, the full route is Admin > Notification Settings > Copilot Academy notifications; uncheck that option to disable its notifications.' The final option is documented at https://learn.microsoft.com/viva/learning/academy-copilot. | Source: https://learn.microsoft.com/viva/learning/academy-copilot
+- [supported, minor] controls[0].ui; What's changing; Governance guidance: At rollout; Governance controls table / admin-path: Admin > Notification Settings in Viva Learning reaches the tenant notification settings tab. | Found: Navigate to the Viva Learning Admin portal: Admin | Viva Learning. 2. Open the Notification Settings tab. 3. Uncheck the option for Copilot Academy notifications. | Fix: Add to controls[0].note: 'For Copilot Academy, the full route is Admin > Notification Settings > Copilot Academy notifications; uncheck that option to disable its notifications.' The final option is documented at https://learn.microsoft.com/viva/learning/academy-copilot. | Source: https://learn.microsoft.com/viva/learning/academy-copilot
 -->

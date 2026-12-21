@@ -3,7 +3,7 @@
   "roadmapId": 513276,
   "title": "Viva Engage: users can hide another user's messages from their own view",
   "status": "verified-with-gaps",
-  "date": "2026-12-07",
+  "date": "2026-12-21",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 60,
-    "confirmed": 60,
+    "claims": 54,
+    "confirmed": 54,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: its roadmap facts and documented administrative controls are supported, and targeted searches confirmed the stated documentation gaps. The Graph role-assignment note should name the request-body property that identifies the user.",
+  "summary": "The briefing passes: its roadmap facts, documented admin paths and licensing qualifications are supported. The role-assignment API is correct, but its note should name the userId request-body property; the remaining documentation gaps were confirmed by fresh searches.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment; Governance guidance; rationale: risk",
-      "type": "record",
-      "claim": "Hide user lets Viva Engage users see fewer messages from another user.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "It allows users to see fewer messages from other users",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "Hide user is a user-level moderation control.",
+      "claim": "Hide user messages is a user-level moderation control.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The hide user messages feature is a user-level moderation control.",
@@ -47,19 +36,30 @@
       "fix": null
     },
     {
+      "n": 2,
+      "where": "title; summary; What's changing; Risk assessment: Data exposure; Governance guidance; rationale",
+      "type": "record",
+      "claim": "Users can hide another user's messages to see fewer messages from that person.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "It allows users to see fewer messages from other users, helping to reduce interactions that may be unwanted or inappropriate.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 3,
       "where": "What's changing",
       "type": "record",
-      "claim": "The control is intended to reduce unwanted or inappropriate interactions.",
+      "claim": "The feature is intended to reduce unwanted or inappropriate interactions.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "helping to reduce interactions that may be unwanted or inappropriate.",
+      "quote": "It allows users to see fewer messages from other users, helping to reduce interactions that may be unwanted or inappropriate.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "summary; What's changing; Scope; controls[2].governs; Governance guidance; rationale: risk",
+      "where": "summary; controls[2].governs; What's changing; Scope; Governance guidance; rationale",
       "type": "record",
       "claim": "Users cannot hide designated leaders.",
       "status": "supported",
@@ -70,7 +70,7 @@
     },
     {
       "n": 5,
-      "where": "summary; What's changing; Scope; controls[1].governs; Governance guidance; rationale: risk",
+      "where": "summary; controls[1].governs; What's changing; Scope; Governance guidance; rationale",
       "type": "record",
       "claim": "Users cannot hide corporate communicators.",
       "status": "supported",
@@ -81,9 +81,9 @@
     },
     {
       "n": 6,
-      "where": "What's changing; Scope; Governance guidance: At rollout",
+      "where": "What's changing; Scope; summary; Governance guidance; rationale",
       "type": "record",
-      "claim": "Users cannot hide network admins.",
+      "claim": "Network admins cannot be hidden.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users cannot hide designated leaders, corporate communicators, or network/verified/Engage admins.",
@@ -92,9 +92,9 @@
     },
     {
       "n": 7,
-      "where": "What's changing; Scope; Governance guidance: At rollout",
+      "where": "What's changing; Scope; summary; Governance guidance; rationale",
       "type": "record",
-      "claim": "Users cannot hide verified admins.",
+      "claim": "Verified admins cannot be hidden.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users cannot hide designated leaders, corporate communicators, or network/verified/Engage admins.",
@@ -103,9 +103,9 @@
     },
     {
       "n": 8,
-      "where": "summary; What's changing; Scope; Governance guidance; rationale: risk",
+      "where": "What's changing; Scope; summary; Governance guidance; rationale",
       "type": "record",
-      "claim": "Users cannot hide Engage admins.",
+      "claim": "Engage admins cannot be hidden.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users cannot hide designated leaders, corporate communicators, or network/verified/Engage admins.",
@@ -114,9 +114,9 @@
     },
     {
       "n": 9,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope; rationale: impact",
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope; Governance guidance; rationale",
       "type": "default",
-      "claim": "Hide user is on by default, making the option available without an administrator enabling it.",
+      "claim": "Hide user is on by default and is available to network users without an administrator first enabling it.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The hide user feature is default on; admins can turn it off for their network in the Engage admin center.",
@@ -125,34 +125,34 @@
     },
     {
       "n": 10,
-      "where": "summary; What's changing; Scope; controls[0].note; Governance guidance",
+      "where": "summary; controls[0].note; What's changing; Scope; Governance guidance; Governance controls",
       "type": "record",
-      "claim": "Admins can turn hide user off in the Engage admin center.",
+      "claim": "Admins can turn hide user off for their network in the Engage admin center.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "admins can turn it off for their network in the Engage admin center.",
+      "quote": "The hide user feature is default on; admins can turn it off for their network in the Engage admin center.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "summary; controls[0].scope; What's changing; Governance controls",
+      "where": "front matter: status; What's changing; Scope",
       "type": "record",
-      "claim": "The administrative hide-user switch applies to the network.",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "admins can turn it off for their network",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "front matter: status; What's changing; Scope",
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
       "severity": null,
       "fix": null
     },
@@ -169,75 +169,31 @@
     },
     {
       "n": 14,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The listed platforms are Android, iOS and Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "quote": "\"platforms\": [\"Android\", \"iOS\", \"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "Android is a listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Android\", \"iOS\", \"Web\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "iOS is a listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Android\", \"iOS\", \"Web\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "Web is a listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Android\", \"iOS\", \"Web\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap identifies the product as Microsoft Viva.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [ \"Microsoft Viva\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -245,54 +201,263 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-03-06T00:00:43.",
+      "n": 17,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the user-level hide feature at the time of this check.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-03-06T00:00:43\"",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"hide user\"; Viva Engage hide user messages hide user switch licensing notifications undo. Opened Reduce visibility of a user's posts and Configure conversation settings; these document admin mute and other settings, not personal hide.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].ui; controls[0].api; controls[0].note; What's changing; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents neither the hide-user network switch's navigation path nor an API for it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage Microsoft Graph PowerShell hide user messages network setting mute user leader identification API beta. Opened Configure conversation settings and the Graph Viva Engage API overview; neither gives the switch or its API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[3].note; What's changing; Governance controls",
+      "type": "role",
+      "claim": "Engage admins and network admins can apply the separate admin Mute user option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
+      "quote": "Engage admins and network admins can assign specific users to the mute status in the Engage admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[3]; What's changing; Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Admin Mute user removes the user's thread starters from nonfollowers' Home feed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
+      "quote": "All other users (nonfollowers) can only see a muted user's content by visiting the muted user's storyline or the communities they belong to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[3].note; What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Admin Mute user removes the user's thread starters from nonfollowers' storylines feed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
+      "quote": "Their posted thread starters are removed from the Home feed, storylines feed, and email digests.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not describe the user-level hide feature at the time of writing.",
+      "where": "controls[3].note; What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Admin Mute user removes the user's thread starters from nonfollowers' future email digests.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage hide user messages hide user switch undo notification licensing; Viva Engage hide user disable network admin center hide messages. Opened conversation settings and Mute user; neither describes personal hide user.",
+      "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
+      "quote": "Engage admins and network admins can use the Viva Engage Mute user option to remove a user's thread starters from the network's Home feed and storylines feed, and from future email digests.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "controls[0].ui; controls[0].api; What's changing; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn documents neither the hide-user network switch's navigation path nor an API for it.",
+      "where": "controls[3].note; What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Followers continue to see the muted user's thread starters in the Home feed, storylines feed and email digests.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage hide user disable network admin center hide messages; Viva Engage hide user Graph PowerShell. Opened Engage conversation settings, Graph engagement API overview, and Legacy Viva Engage (Yammer) Core APIs; no hide-user switch path or operation.",
+      "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
+      "quote": "Followers of the muted user's account continue to get notifications of the muted user's posts and see their thread starters in the Home feed, storylines feed, and email digests.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "What's changing; Why it matters; Governance controls",
-      "type": "record",
-      "claim": "Personal hide user is distinct from an administrator applying network-wide Mute user.",
+      "where": "controls[3].note; What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Followers continue to receive notifications of the muted user's posts.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "The hide user messages feature is a user-level moderation control. It allows users to see fewer messages from other users",
+      "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
+      "quote": "Followers of the muted user's account continue to get notifications of the muted user's posts",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Admin Mute user does not hide the user's content from communities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
+      "quote": "The Mute user option doesn't prevent the user from creating content, nor does it hide the user's content from communities or storylines.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Admin Mute user does not hide the user's content from storylines themselves.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
+      "quote": "The Mute user option doesn't prevent the user from creating content, nor does it hide the user's content from communities or storylines.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Scope: Who can turn it off",
+      "type": "role",
+      "claim": "The Engage Administrator role can configure tenant settings and core and premium features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "Configures and manages all aspects of Viva Engage including tenant settings, core and premium features, badges enablement, and compliance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented how a user undoes a personal hide.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage hide user messages hide user switch licensing notifications undo; \"Viva Engage\" \"hide user\". Opened Reduce visibility of a user's posts; its removal instructions are for admin mute, not personal hide.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether a personally hidden user is notified.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage \"hide user\" admin disable licensing price unhide notification; \"Viva Engage\" \"hide user\". Opened Reduce visibility of a user's posts; its notification statement concerns admin mute only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout; Open questions",
+      "type": "absence",
+      "claim": "The Purview list of Viva Engage audit activities names no activity for a user hiding another user.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"hide\" \"user\" \"audit\". Opened Audit log activities, Viva Engage activities table, and searched its text for hide user, HideUser and MuteUser; no personal-hide activity is listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Where admins enable Report conversations, users can report conversations and comments that violate organisational guidelines or policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+      "quote": "Report conversations | Off by default. Admins can enable network users to report conversations and comments that don't follow organizational guidelines or policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "A licence or core-versus-premium entitlement specific to hiding a user is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"hide user\" licensing pricing meter. Opened Viva Engage setup requirements and read Manage Viva Engage Core user licenses search excerpts; neither identifies hide user or assigns it to a tier.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Where Viva Engage licensing is enforced, each user needs a Microsoft 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "If you do enforce Viva Engage licensing, users access the Viva Engage Core experience, but each user must have the following:\n- a Microsoft 365 license.\n- a Viva Engage Core Service Plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Where Viva Engage licensing is enforced, each user needs the Viva Engage Core Service Plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "If you do enforce Viva Engage licensing, users access the Viva Engage Core experience, but each user must have the following:\n- a Microsoft 365 license.\n- a Viva Engage Core Service Plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Viva Engage Core service plan comes with Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "Viva Engage Core or Yammer enterprise | Engage core experiences and the Answers in Viva core experiences Examples: Communities, storyline | Microsoft 365",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Premium Viva Engage experiences come with Microsoft Viva Suite or Microsoft Viva Employee Communications and Communities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "Your organization can use premium Viva Engage experiences if your tenant owns either of these plans:\n- Microsoft Viva Suite\n- Microsoft Viva Employee Communications and Communities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft lists leadership corner, AMAs, storyline announcements, delegation, analytics and campaigns as premium experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "Engage premium experiences Examples: Leadership corner, AMAs (Ask Me Anything), storyline announcements, delegation, analytics, and campaigns",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft documents no meter specific to this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"hide user\" licensing pricing meter. Opened Viva Engage setup requirements and read licensing and service-description search excerpts; no hide-user meter was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The included licensing model represents an option inside the already licensed Viva Engage product, with feature-specific tier entitlement explicitly left unpublished.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "If you do enforce Viva Engage licensing, users access the Viva Engage Core experience, but each user must have the following:\n- a Microsoft 365 license.\n- a Viva Engage Core Service Plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls table",
       "type": "admin-path",
-      "claim": "Corporate communicators are added in Viva Engage admin center through Setup and configuration > Admin roles > Corporate communicator > Add user.",
+      "claim": "Corporate Communicator assignment is at Viva Engage admin center > Setup and configuration > Admin roles > Corporate communicator > Add user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
       "quote": "In the Viva Engage admin center, on the Setup and configuration tab, select Admin roles. Select the Corporate communicator tab > Add user to search for a user by name or email ID.",
@@ -300,18 +465,18 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "controls[1].api; Governance controls table",
+      "n": 41,
+      "where": "controls[1].api; controls[1].note; Governance controls table",
       "type": "command",
-      "claim": "POST /v1.0/employeeExperience/roles/{engagementRoleId}/members assigns the Corporate Communicator role to a user.",
+      "claim": "POST /v1.0/employeeExperience/roles/{engagementRoleId}/members assigns the selected Viva Engage role to a user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0",
-      "quote": "Create a new engagementRoleMember object that assigns a Viva Engage role to a user. POST https://graph.microsoft.com/v1.0/employeeExperience/roles/a40473a5-0fb4-a250-e029-f6fe33d07733/members",
+      "quote": "Create a new engagementRoleMember object that assigns a Viva Engage role to a user.\nPOST https://graph.microsoft.com/v1.0/employeeExperience/roles/a40473a5-0fb4-a250-e029-f6fe33d07733/members\nuserId | String | The Microsoft Entra ID of the user who has the role assigned.",
       "severity": "minor",
-      "fix": "Keep the call unchanged and append to controls[1].note: 'The request body identifies the assignee through userId.' The userId property is documented at https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0#request-body."
+      "fix": "Keep the call unchanged. Append to controls[1].note and the corresponding rendered note: 'The request body identifies the assignee through userId.' The property is documented at https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0#request-body."
     },
     {
-      "n": 27,
+      "n": 42,
       "where": "controls[1].note; Governance controls table",
       "type": "role",
       "claim": "Engage admins, network admins, verified admins and other corporate communicators can assign the Corporate Communicator role.",
@@ -322,21 +487,21 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 43,
       "where": "controls[1].note; Governance controls table",
-      "type": "role",
-      "claim": "Graph role assignment requires EngagementRole.ReadWrite.All.",
+      "type": "command",
+      "claim": "The Graph role-assignment API requires EngagementRole.ReadWrite.All.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0",
-      "quote": "Delegated (work or school account) | EngagementRole.ReadWrite.All | Not available. Application | EngagementRole.ReadWrite.All | Not available.",
+      "quote": "Delegated (work or school account) | EngagementRole.ReadWrite.All | Not available.\nApplication | EngagementRole.ReadWrite.All | Not available.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[1].note; Governance controls",
-      "type": "availability",
-      "claim": "The Viva Engage API in Microsoft Graph supports only native-mode networks.",
+      "n": 44,
+      "where": "controls[1].note; Governance controls table; Governance controls closing bullets",
+      "type": "applicability",
+      "claim": "The Viva Engage API in Microsoft Graph is supported only for native-mode networks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
       "quote": "The Viva Engage API in Microsoft Graph is only supported for Viva Engage networks in native mode. You can't use this API to manage legacy or external Viva Engage networks.",
@@ -344,32 +509,21 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[2].ui; Governance controls table; Governance guidance: Before rollout",
+      "n": 45,
+      "where": "controls[2].ui; Governance guidance: Before rollout; Governance controls table",
       "type": "admin-path",
-      "claim": "Leaders are added in Viva Engage admin center through Feature management > Leadership identification and audiences > Manage leaders > Add leaders.",
+      "claim": "Leader identification is at Viva Engage admin center > Feature management > Leadership identification and audiences > Manage leaders > Add leaders.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
-      "quote": "On the Feature management tab, select Leadership identification and audiences to go to the Manage leaders page. Here, search for users and groups to identify leaders. Select Add leaders and enter the name of the user or group you want to identify as leaders.",
+      "quote": "On the Feature management tab, select Leadership identification and audiences to go to the Manage leaders page. Here, search for users and groups to identify leaders.\nSelect Add leaders and enter the name of the user or group you want to identify as leaders.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[2].api; Governance controls table",
-      "type": "absence",
-      "claim": "Microsoft does not document an API for designating Viva Engage leaders.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph Viva Engage leadership identification leader engagementRole API role members; Viva Engage leadership API identify beta. Opened leadership-identification, Graph engagement API overview, List roles, engagementRole, and Yammer Core APIs; no leader-designation operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
+      "n": 46,
       "where": "controls[2].note; Governance controls table",
       "type": "behaviour",
-      "claim": "Changes to an imported group's membership do not automatically update the designated leaders.",
+      "claim": "Changes to imported group membership do not automatically update who is identified as a leader.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
       "quote": "Subsequent changes to group memberships don't automatically update who is identified as a leader in Viva Engage.",
@@ -377,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 47,
       "where": "controls[2].note; Governance controls table",
       "type": "behaviour",
-      "claim": "Re-adding an imported group picks up new members as leaders.",
+      "claim": "An administrator can re-add an imported group to pick up new leaders.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
       "quote": "You can re-add the group to add new members, or to add and remove individual leaders.",
@@ -388,120 +542,43 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[3].ui; Governance controls table; Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "An admin mutes a user through Viva Engage admin center > Governance and compliance > User management > Mute user > Add a user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
-      "quote": "Go to the Viva Engage admin center. From the Governance and compliance tab, select User management. Select Mute user. Select Add a user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[3].api; Governance controls table",
+      "n": 48,
+      "where": "controls[2].api; Governance controls table",
       "type": "absence",
-      "claim": "Microsoft does not document an API for administratively muting a user's thread starters for the network.",
+      "claim": "No API for designating leaders was found in Microsoft's documentation.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Engage mute user network REST API PowerShell hide user settings; site:learn.microsoft.com/rest/api/yammer mute user. Opened Mute user, Graph engagement API overview, and Legacy Viva Engage (Yammer) Core APIs; no network user-mute operation.",
+      "quote": "Searched: \"Viva Engage\" \"leaders\" \"API\" identify leader. Opened The role of leaders and the Microsoft Graph Viva Engage API overview; the former gives UI steps and the latter no leader-identification operation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[3].note; What's changing; Governance controls table",
-      "type": "role",
-      "claim": "Engage admins and network admins can apply Mute user.",
+      "n": 49,
+      "where": "controls[3].ui; Governance guidance: After rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "Admin mute is at Viva Engage admin center > Governance and compliance > User management > Mute user > Add a user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
-      "quote": "Engage admins and network admins can use the Viva Engage Mute user option",
+      "quote": "Go to the Viva Engage admin center.\nFrom the Governance and compliance tab, select User management.\nSelect Mute user.\nSelect Add a user.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[3].note; What's changing; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Mute user removes the user's thread starters from nonfollowers' Home feed.",
+      "n": 50,
+      "where": "controls[3].api; Governance controls table",
+      "type": "absence",
+      "claim": "No documented API equivalent for the network-level admin Mute user action was found.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
-      "quote": "Their posted thread starters are removed from the Home feed, storylines feed, and email digests. Followers of the muted user's account continue to get notifications of the muted user's posts and see their thread starters in the Home feed, storylines feed, and email digests.",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"mute user\" \"API\". Opened Reduce visibility of a user's posts and the Graph Viva Engage API overview; read legacy REST API search excerpt. No operation assigning network mute status was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[3].note; What's changing; Governance controls table",
+      "n": 51,
+      "where": "Governance controls closing bullets",
       "type": "behaviour",
-      "claim": "Mute user removes the user's thread starters from nonfollowers' storylines feed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
-      "quote": "Their posted thread starters are removed from the Home feed, storylines feed, and email digests. Followers of the muted user's account continue to get notifications of the muted user's posts and see their thread starters in the Home feed, storylines feed, and email digests.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[3].note; What's changing; Governance controls table",
-      "type": "behaviour",
-      "claim": "Mute user removes the user's thread starters from future email digests for nonfollowers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
-      "quote": "remove a user's thread starters from the network's Home feed and storylines feed, and from future email digests. Followers of the muted user's account continue to get notifications of the muted user's posts and see their thread starters in the Home feed, storylines feed, and email digests.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[3].note; What's changing; Governance controls table",
-      "type": "behaviour",
-      "claim": "Followers continue to see the muted user's thread starters.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
-      "quote": "Followers of the muted user's account continue to get notifications of the muted user's posts and see their thread starters in the Home feed, storylines feed, and email digests.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[3].note; What's changing; Governance controls table",
-      "type": "behaviour",
-      "claim": "Followers continue to receive notifications of the muted user's posts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
-      "quote": "Followers of the muted user's account continue to get notifications of the muted user's posts",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Mute user does not hide the user's content from communities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
-      "quote": "The Mute user option doesn't prevent the user from creating content, nor does it hide the user's content from communities or storylines.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Mute user does not hide the user's content from storylines.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
-      "quote": "The Mute user option doesn't prevent the user from creating content, nor does it hide the user's content from communities or storylines.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "A user receives no notification when an administrator mutes their account.",
+      "claim": "Users are not notified when an admin mutes their account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
       "quote": "When a user's account is in muted status, the user receives no notification of this change.",
@@ -509,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Governance controls",
+      "n": 52,
+      "where": "Governance controls closing bullets",
       "type": "behaviour",
-      "claim": "Network user-mute activity is available in the user audit logs.",
+      "claim": "Activity from the admin mute-user feature is available through user audit logs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
       "quote": "All activity from the mute user for network mode feature is available through the user audit logs",
@@ -520,180 +597,37 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Scope: Who can turn it off",
-      "type": "role",
-      "claim": "Engage administrators can configure tenant settings and core and premium Viva Engage features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
-      "quote": "Configures and manages all aspects of Viva Engage including tenant settings, core and premium features, badges enablement, and compliance.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Where Viva Engage licensing is enforced, each user needs a Microsoft 365 licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/setup",
-      "quote": "If you do enforce Viva Engage licensing, users access the Viva Engage Core experience, but each user must have the following: a Microsoft 365 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Where Viva Engage licensing is enforced, each user needs a Viva Engage Core Service Plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/setup",
-      "quote": "If you do enforce Viva Engage licensing, users access the Viva Engage Core experience, but each user must have the following: a Microsoft 365 license. a Viva Engage Core Service Plan.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Viva Engage Core comes with Microsoft 365.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/setup",
-      "quote": "Viva Engage Core or Yammer enterprise | Engage core experiences and the Answers in Viva core experiences Examples: Communities, storyline | Microsoft 365",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Viva Suite enables premium Viva Engage experiences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/setup",
-      "quote": "Your organization can use premium Viva Engage experiences if your tenant owns either of these plans: Microsoft Viva Suite; Microsoft Viva Employee Communications and Communities",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Viva Employee Communications and Communities enables premium Viva Engage experiences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/setup",
-      "quote": "Your organization can use premium Viva Engage experiences if your tenant owns either of these plans: Microsoft Viva Suite; Microsoft Viva Employee Communications and Communities",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The setup page lists leadership corner, AMAs, storyline announcements, delegation, analytics and campaigns as premium examples.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/setup",
-      "quote": "Engage premium experiences Examples: Leadership corner, AMAs (Ask Me Anything), storyline announcements, delegation, analytics, and campaigns",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 53,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The setup page names hide user in neither its core nor its premium examples.",
+      "where": "Governance controls closing bullets",
+      "type": "behaviour",
+      "claim": "The Viva Engage API in Microsoft Graph manages communities and roles.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage hide user licensing pricing meter. Opened https://learn.microsoft.com/viva/engage/setup and read the service-plan table: core examples are Communities and storyline; premium examples are Leadership corner, AMAs, storyline announcements, delegation, analytics, and campaigns.",
+      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
+      "quote": "The Microsoft Graph API enables apps to manage communities and roles in Viva Engage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published hide-user-specific licensing or explicitly identified its core or premium tier.",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The recorded roadmap modification timestamp is 2026-03-06T00:00:43.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage hide user licensing pricing meter; Viva Engage hide user unhide notification user hidden licensing price meter. Read Engage setup, Core user licensing search excerpts, and service-description feature table excerpt; no hide-user-specific tier or entitlement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included, based on the existing product entitlement rather than a published standalone hide-user licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/setup",
-      "quote": "Viva Engage Core or Yammer enterprise | Engage core experiences and the Answers in Viva core experiences Examples: Communities, storyline | Microsoft 365",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft documents no meter specific to hide user at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage hide user licensing pricing meter; Viva Engage hide user unhide notification user hidden licensing price meter. Opened Engage setup and read Core licensing and service-description search excerpts; found no hide-user meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "If an administrator enables Report conversations, users can report conversations and comments that violate organisational guidelines or policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
-      "quote": "Report conversations | Off by default. Admins can enable network users to report conversations and comments that don't follow organizational guidelines or policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Purview's published Viva Engage audit-activity list names no activity for a user hiding another user.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/purview/audit-log-activities Viva Engage hide. Opened audit-log-activities and read the entire Viva Engage activities table; searched its text for hide, Hide, Mute and muted. AdminThreadMuted concerns admin/system thread muting, not personal user hiding.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented how a user undoes a personal hide.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage hide user messages hide user switch undo notification licensing; site:learn.microsoft.com Viva Engage hide undo user. Opened Mute user and conversation settings; the documented trash-icon reversal is for an admin's network mute, not personal hide.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether a personally hidden user is notified.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com Viva Engage hide user notified; Viva Engage hide user unhide notification user hidden licensing price meter. Opened Mute user and conversation settings; the no-notification passage applies to an admin's network mute, not personal hide.",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-06T00:00:43\"",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-07T05:42:45.062Z",
+    "at": "2026-12-21T08:06:37.566Z",
     "summary": {
       "links": 9,
-      "unreachable": 6,
+      "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -704,28 +638,28 @@
       },
       {
         "url": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/engage/leadership-identification",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/engage/setup",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
@@ -739,8 +673,8 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -749,66 +683,51 @@
         "side": "ui",
         "governs": "Who holds the Corporate Communicator role, whose messages users cannot hide",
         "docs": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Setup and configuration",
           "Admin roles",
           "Corporate communicator",
           "Add user"
         ],
-        "missing": [
-          "Setup and configuration",
-          "Admin roles",
-          "Corporate communicator",
-          "Add user"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Who holds the Corporate Communicator role, whose messages users cannot hide",
         "docs": "https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/employeeExperience/roles",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which users are designated leaders, whose messages users cannot hide",
         "docs": "https://learn.microsoft.com/viva/engage/leadership-identification",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Feature management",
           "Leadership identification and audiences",
           "Manage leaders",
           "Add leaders"
         ],
-        "missing": [
-          "Feature management",
-          "Leadership identification and audiences",
-          "Manage leaders",
-          "Add leaders"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Admin mute of a user's thread starters for nonfollowers (separate from user-level hide)",
         "docs": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Governance and compliance",
           "User management",
           "Mute user",
           "Add a user"
         ],
-        "missing": [
-          "Governance and compliance",
-          "User management",
-          "Mute user",
-          "Add a user"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -818,6 +737,12 @@
       "date": "2026-12-07",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-07",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

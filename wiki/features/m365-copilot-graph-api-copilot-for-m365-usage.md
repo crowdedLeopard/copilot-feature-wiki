@@ -4,7 +4,7 @@ slug: "m365-copilot-graph-api-copilot-for-m365-usage"
 roadmapId: 396562
 topic: "governance"
 products: ["Microsoft 365 Admin Center","Microsoft Copilot (Microsoft 365)"]
-summary: "Microsoft Graph now has Copilot usage report endpoints with enabled and active user counts and per-user last activity dates. Nothing changes for users; admins opt in by granting an app access and a reporting role."
+summary: "Microsoft Graph now has Copilot usage report endpoints with enabled and active user counts and per-user last activity dates. Nothing changes for users; admins consent to app access, and delegated calls also require a signed-in user with a reporting role."
 status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -107,19 +107,23 @@ changes:
     note: "Corrected after the independent check: national cloud availability now separates v1.0 (global service only) from beta (global, US Government L4 and L5); the government-cloud open question is reworded; the app consent checklist step is removed; the trend function reference is cited."
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 86 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-21"
+    note: "Corrected after the independent check: the summary now separates app consent from the reporting role needed for delegated calls; the checklist role path ends at Add assignment; the app-consent review step is removed."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-21"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 84
+  claims: 82
+  confirmed: 81
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "6607821cd7e9126a7d1a1d06d82730e0"
+  contradicted: 1
+  attempts: 0
+  hash: "e13d1d2406f8330a545f35cb0e727c8c"
 ---
 
 ## What's changing
@@ -174,7 +178,7 @@ The admin center report is at Microsoft 365 admin center > Reports > Usage > Rep
 ## Governance guidance
 
 ### Before rollout
-- Decide which people or apps may read Copilot usage and assign the matching Microsoft Entra role to those users (Microsoft Entra admin center > Identity > Users > All users > user > Assigned roles).
+- Decide which people or apps may read Copilot usage and assign the matching Microsoft Entra role to those users (Microsoft Entra admin center > Identity > Users > All users > user > Assigned roles > Add assignment).
 - Check the setting that conceals user, group and site names in reports before building user-level dashboards, and decide whether showing names is acceptable for your privacy practices.
 - Compare the admin center Copilot usage report with your reporting needs; the API metrics are described as matching it, so start there to confirm which fields you need.
 
@@ -183,7 +187,7 @@ The admin center report is at Microsoft 365 admin center > Reports > Usage > Rep
 - Use the `/copilot/reports` endpoints rather than the older `/reports` beta function.
 
 ### After rollout
-- Review who holds the Microsoft Entra reporting roles and who has consented apps, since the data can include per-user activity.
+- Review who holds the Microsoft Entra reporting roles, since the data can include per-user activity.
 - Re-check the Learn reference for changes, because the beta versions of these APIs are subject to change.
 - If you reveal user names, note that Microsoft says showing identifiable user information is a logged event in the Microsoft Purview portal audit log.
 
@@ -216,11 +220,9 @@ cost: Low. Microsoft's Copilot APIs overview lists the usage reports API and req
 impact: Low. Only administrators, analysts and developers who build Copilot adoption reports notice it; end users see no change.
 -->
 
-<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary / role: Opting in to the usage reporting API requires both app access and a reporting role, without distinguishing the authorization type. | Found: Application-level authorization - Allows an app to read all service usage reports without a signed-in user. The permissions granted to the application determine authorization. | Fix: Replace the summary's second sentence with: 'Nothing changes for users; admins consent to app access, and delegated calls also require a signed-in user with a reporting role.' This matches the authorization distinction already made in the body. | Source: https://learn.microsoft.com/graph/reportroot-authorization
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout / admin-path: The checklist's shorter role-assignment path stops at the user's Assigned roles page. | Found: Select the user. ... Choose Assigned roles, and then Add assignment. ... Select the appropriate role, and click Add. | Fix: Extend the parenthetical checklist path to 'Microsoft Entra admin center > Identity > Users > All users > user > Assigned roles > Add assignment', matching controls[0].ui. | Source: https://learn.microsoft.com/graph/reportroot-authorization
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every control the governance checklist asks readers to review has a controls-table row. | Found: Review who holds the Microsoft Entra reporting roles and who has consented apps ... Controls table: Microsoft Entra role; conceal user, group and site names. No row covers application consent. | Fix: Remove 'and who has consented apps' from the After rollout checklist bullet. Keep the existing explanatory consent requirements in the body; do not add a control row.
+- [supported, minor] Risk assessment: Security & identity / behaviour: An application's secret or certificate is an authentication control point for application-level access. | Found: These apps can authenticate and get tokens by using the app's identity, rather than a user's delegated identity, with the OAuth 2.0 client credentials flow. You can prove the app's identity using a client secret or certificate. | Fix: Add https://learn.microsoft.com/entra/identity-platform/v2-app-types#server,-daemons,-and-scripts to sources for the app-secret or certificate advice. | Source: https://learn.microsoft.com/entra/identity-platform/v2-app-types#server,-daemons,-and-scripts
+- [contradicted, minor] Governance controls: standalone disable switch and table / consistency: The prose reports a standalone API disable control as undocumented, but the table has no row representing that gap. | Found: Microsoft Learn documents no switch that turns the Copilot usage reports API off on its own ... [The table contains only reporting-role assignment and report-name concealment.] | Fix: Remove the sentence 'Microsoft Learn documents no switch that turns the Copilot usage reports API off on its own at the time of writing (November 2026).' This removes the unmatched control-absence statement without adding a control row.
 -->

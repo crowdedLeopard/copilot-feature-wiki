@@ -130,15 +130,17 @@ changes:
     note: "Corrected policy precedence, eDiscovery wording and the meter statement; narrowed the Copilot Dashboard exception to its Public Preview; dropped an unsupported autonomy claim; action set to review."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -242,10 +244,10 @@ cost: Low. The options sit inside Viva Pulse, which already needs Viva Suite, Vi
 impact: Medium. Survey authors such as managers and team leads get the new options, and the people they survey notice when answers are named or a survey stays open.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; summary; What's changing; Why it matters; Risk assessment / record: The roadmap describes sending a survey without a specified end date for longer-term collection. | Found: sending a survey without a specified end date, allowing for longer-term data collection | Fix: After the roadmap description, add: 'Microsoft's Create a Pulse guide still says authors must add recipients and that a Pulse must stay open for between 1 and 27 days; it does not describe the roadmap's audience-free or open-ended options.' Cite https://support.microsoft.com/topic/create-a-pulse-to-get-feedback-from-your-team-817d3eba-3ce7-4079-80cc-ae8ae96fa61e.
-- [supported, minor] front matter: licensing.model; Cost and licensing; rationale: cost / licensing: The new authoring options are included within Viva Pulse's licensed survey-authoring functionality. | Found: Survey authoring | All customization capabilities, including create your own questions, requests, and series. | Fix: Keep licensing.model as included. Add to Cost and licensing: 'Microsoft's Create a Pulse guide additionally says a Microsoft Forms licence is needed to create and send a Pulse; the Viva Pulse licensing page does not list that prerequisite.' Cite https://support.microsoft.com/topic/create-a-pulse-to-get-feedback-from-your-team-817d3eba-3ce7-4079-80cc-ae8ae96fa61e. | Source: https://learn.microsoft.com/viva/pulse/get-started/licensing-requirements
-- [supported, minor] controls[3].ui; Governance guidance: Before rollout / admin-path: The minimum recipient control is in Viva Pulse app > Manage > Privacy > Minimum number of recipients and responses > Minimum recipients. | Found: In the Manage tab, go to the Privacy tab. ... Under the Minimum number of recipients and responses heading go to the Minimum recipients section | Fix: Keep the cited in-app setup path. Add to Governance controls: 'The Copilot impact page instead describes the minimum-recipient setting under Admin settings > Confidentiality; Microsoft pages currently use different navigation labels for this threshold.' Cite https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization. | Source: https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience
+- [supported, minor] title; summary; What's changing; Why it matters; Risk assessment / record: The roadmap describes surveys without a specified end date for longer-term data collection. | Found: sending a survey without a specified end date, allowing for longer-term data collection | Fix: After the roadmap description, add: "Microsoft's Create a Pulse guide still instructs authors to add recipients and says a Pulse must remain open for between 1 and 27 days; it does not describe the roadmap's audience-free or open-ended options." Cite https://support.microsoft.com/topic/create-a-pulse-to-get-feedback-from-your-team-817d3eba-3ce7-4079-80cc-ae8ae96fa61e.
+- [supported, minor] controls[3].ui; Governance guidance: Before rollout / admin-path: The minimum-recipient control is Viva Pulse app > Manage > Privacy > Minimum number of recipients and responses > Minimum recipients. | Found: In the Manage tab, go to the Privacy tab. ... Under the Minimum number of recipients and responses heading go to the Minimum recipients section | Fix: Keep the cited path. Add to Governance controls: "The Copilot impact page instead describes the minimum-recipient setting under Admin settings > Confidentiality; Microsoft pages currently use different navigation labels for this threshold." Cite https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization. | Source: https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience
+- [supported, minor] front matter: licensing.model; Cost and licensing; rationale: cost / licensing: The authoring options are included within Viva Pulse's licensed survey-authoring functionality. | Found: Survey authoring | All customization capabilities, including create your own questions, requests, and series. | Fix: Keep licensing.model as included. Add to Cost and licensing: "Microsoft's Create a Pulse guide additionally says a Microsoft Forms licence is needed to create and send a Pulse; the Viva Pulse licensing page does not list that prerequisite." Cite https://support.microsoft.com/topic/create-a-pulse-to-get-feedback-from-your-team-817d3eba-3ce7-4079-80cc-ae8ae96fa61e. | Source: https://learn.microsoft.com/viva/pulse/get-started/licensing-requirements
 -->

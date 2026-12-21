@@ -3,7 +3,7 @@
   "roadmapId": 559482,
   "title": "Viva Engage: Recent feed in Home alongside the personalised For you feed",
   "status": "verified-with-gaps",
-  "date": "2026-12-07",
+  "date": "2026-12-21",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 36,
-    "confirmed": 36,
+    "claims": 40,
+    "confirmed": 40,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing matches the roadmap and appropriately leaves the Recent feed's default and administrative controls undocumented. Independent searches found no Recent-specific setting, configuration role or licensing statement. The background explanation of Home should cite the additional Microsoft page that supports it.",
+  "summary": "The briefing passes: its release details match the roadmap, and fresh searches did not find a documented Recent-feed default or administrative control. The general description of Home is supported by a Microsoft page that should be added to the sources.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment; Governance guidance; rationale: impact",
+      "where": "title; summary; What's changing; Scope: Users; rationale: impact",
       "type": "record",
-      "claim": "Viva Engage introduces a Recent feed in Home.",
+      "claim": "Viva Engage adds a Recent feed in Home for its users.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Introducing a new “Recent” feed in Home",
+      "quote": "Introducing a new “Recent” feed in Home to give users a more predictable view of followed and priority communications, while preserving the existing personalized “For you” experience.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "where": "summary; What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The roadmap describes Recent as a more predictable view of followed and priority communications.",
+      "claim": "The roadmap describes Recent as providing a more predictable view of followed communications.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "to give users a more predictable view of followed and priority communications",
@@ -48,9 +48,20 @@
     },
     {
       "n": 3,
-      "where": "title; summary; What's changing; Governance guidance; rationale: risk",
+      "where": "summary; What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The existing personalized For you experience is preserved alongside Recent.",
+      "claim": "The roadmap includes priority communications in the description of Recent.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "to give users a more predictable view of followed and priority communications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "title; summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "The existing personalised For you experience is preserved alongside Recent.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "while preserving the existing personalized “For you” experience.",
@@ -58,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -69,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -80,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is August CY2026.",
@@ -91,8 +102,8 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: clouds; What's changing; Scope",
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
@@ -102,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: platforms; What's changing; Scope",
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
       "type": "record",
-      "claim": "The roadmap platforms are Android, iOS, Teams and Surface Devices, and Web.",
+      "claim": "Android is a listed platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\", \"iOS\", \"Teams and Surface Devices\", \"Web\"]",
@@ -113,10 +124,43 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "iOS is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\", \"Teams and Surface Devices\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "Teams and Surface Devices is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\", \"Teams and Surface Devices\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "Web is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\", \"Teams and Surface Devices\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -124,96 +168,74 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-10-23T21:59:27.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-23T21:59:27\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap categorizes the item under Microsoft Viva.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Viva\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "Microsoft has not stated whether Recent reaches users without administrator action, so its default state is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage Recent feed Home default priority communications ordering administrator disable role licensing; \"Viva Engage\" \"Recent\" \"default\" \"feed\". Read roadmap, service description and tenant/conversation settings; none states Recent's arrival default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the Recent feed as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Engage\" \"Recent feed\"; \"Recent feed\" \"Viva Engage\" \"priority\". Read returned Learn excerpts, both service descriptions and cited configuration pages; found background about Home and other feeds, not documentation of this Recent feed.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 14,
-      "where": "What's changing; Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not defined which posts count as priority communications in Recent.",
+      "where": "front matter: defaultState; Why it matters: arrival",
+      "type": "default",
+      "claim": "Microsoft has not stated whether Recent reaches every user without administrator action.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Engage Recent feed Home default priority communications ordering administrator disable role licensing; \"Recent feed\" \"Viva Engage\" \"priority\". Read roadmap and service descriptions; neither defines priority communications for Recent.",
+      "quote": "Searched: Viva Engage \"Recent\" feed Home default priority communications admin settings licensing; read roadmap, service description, setup and tenant settings. None states the Recent rollout default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; Open questions",
+      "where": "What's changing: second paragraph; Risk assessment: Data exposure",
       "type": "absence",
-      "claim": "Microsoft has not published how Recent orders its posts.",
+      "claim": "Microsoft Learn does not yet describe the Recent feature or its included posts.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Engage Recent feed Home default priority communications ordering administrator disable role licensing; \"Viva Engage\" \"Recent feed\". Read roadmap and returned Home/feed documentation excerpts; no Recent ordering rule found.",
+      "quote": "Searched: \"Viva Engage\" \"Recent\" \"feed\"; Viva Engage Recent feed chronological priority communications ordering persistence Home first feed default. Read service descriptions and setup; results describe other feeds, not Recent.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing; Why it matters; Open questions; rationale: impact",
+      "where": "What's changing: second paragraph; Open questions: priority communications",
       "type": "absence",
-      "claim": "Microsoft has not said whether Home initially opens on Recent or For you.",
+      "claim": "Microsoft has not defined which posts count as priority communications in Recent.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Engage\" \"Recent\" \"default\" \"feed\". Read roadmap, service description, tenant settings and conversation settings; none identifies Recent or For you as the initial Home feed.",
+      "quote": "Searched: Viva Engage Recent feed chronological priority communications ordering persistence Home first feed default; read roadmap and both Engage service descriptions. No definition of Recent priority communications was returned.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "where": "What's changing: second paragraph; Open questions: ordering",
       "type": "absence",
-      "claim": "No licensing statement specific to the Recent feed is published.",
+      "claim": "Microsoft has not published the ordering rule for Recent.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Engage\" \"Recent\" \"license\"; \"Viva Engage\" \"Recent feed\" \"licensing\" \"price\". Read service description and setup licensing excerpt; these document product/feed entitlement, not a Recent-specific licence.",
+      "quote": "Searched: Viva Engage Recent feed chronological priority communications ordering persistence Home first feed default; read roadmap and Engage service descriptions. No Recent ordering rule was returned.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "What's changing; Why it matters; Open questions: default; rationale: impact",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether Home opens on Recent or For you.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage Recent feed chronological priority communications ordering persistence Home first feed default; read roadmap, service description and tenant settings. No initial Home-feed selection was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The feed is treated as included in the licensing for the surrounding Viva Engage product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description",
+      "quote": "| Feature | Small Business | Enterprise | Education |\n| Viva Engage feeds | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
       "type": "licensing",
       "claim": "The service description lists Viva Engage feeds as available in its Small Business, Enterprise and Education columns.",
       "status": "supported",
@@ -223,32 +245,32 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The feed is included in the product's existing licensing rather than having a documented separate entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description",
-      "quote": "For detailed plan information on subscriptions that enable users for Microsoft Viva Engage, see the Microsoft 365 business plan comparison and Microsoft 365 Enterprise plan comparison.\nViva Engage feeds | Yes | Yes | Yes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Cost and licensing: Meter",
+      "n": 21,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
       "type": "absence",
-      "claim": "Neither the roadmap nor the service description publishes a separate licence or charge for Recent.",
+      "claim": "No licensing statement specific to the Recent feed is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Engage\" \"Recent feed\" \"licensing\" \"price\"; \"Viva Engage\" \"Recent\" \"license\". Read the full roadmap and service description and setup licensing excerpt; found no separate Recent licence, meter or charge.",
+      "quote": "Searched: \"Viva Engage\" \"Recent feed\" licensing price default priority order role; read Viva Engage service description and setup licensing sections. They give product-level entitlements, not a Recent-specific licence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 22,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Neither the roadmap nor the service description sets a separate licence or charge for Recent.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"Recent feed\" licensing price default priority order role; read the complete roadmap record and Viva Engage service description. Neither names Recent-specific licensing, pricing or metering.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The service description directs readers to Microsoft 365 plan comparisons for subscriptions enabling Viva Engage.",
+      "claim": "The service description points readers to Microsoft 365 plan comparisons for subscriptions enabling Viva Engage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description",
       "quote": "For detailed plan information on subscriptions that enable users for Microsoft Viva Engage, see the Microsoft 365 business plan comparison and Microsoft 365 Enterprise plan comparison.",
@@ -256,8 +278,19 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Why it matters; Risk assessment: Change & support; Scope",
+      "n": 24,
+      "where": "Why it matters: opening paragraph",
+      "type": "behaviour",
+      "claim": "Home is a place for employees to discover organisational communications, including leadership posts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-engage-features",
+      "quote": "Home Feed - Keep up with what's happening in your organization. It's useful for finding out what your leadership team, coworkers, and people in other departments are talking about and seeing news from SharePoint.",
+      "severity": "minor",
+      "fix": "Replace the first sentence of Why it matters with 'The Home feed helps users keep up with what their leadership team, coworkers and other departments are discussing.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-engage-features and add it to sources."
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Scope: Rollout",
       "type": "behaviour",
       "claim": "Viva Engage users are subject to A/B feature testing or flighting.",
       "status": "supported",
@@ -267,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Why it matters; Risk assessment: Change & support; Governance guidance",
+      "n": 26,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Users in the same Viva Engage network may see differing experiences because of testing.",
+      "claim": "Users in the same Viva Engage network may have different experiences during testing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description",
       "quote": "Users within the same network may have varying experiences due to testing.",
@@ -278,7 +311,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 27,
       "where": "Scope: Rollout",
       "type": "behaviour",
       "claim": "Viva Engage does not use Targeted release to roll out some Microsoft 365 updates.",
@@ -289,8 +322,8 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Scope: Rollout; Governance controls",
+      "n": 28,
+      "where": "Scope: Rollout; Governance controls: final paragraph",
       "type": "behaviour",
       "claim": "Customers cannot opt out of A/B testing in Viva Engage.",
       "status": "supported",
@@ -300,87 +333,43 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes a view of communications, not a new data source or new sharing mechanism.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Introducing a new “Recent” feed in Home to give users a more predictable view of followed and priority communications, while preserving the existing personalized “For you” experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap item mentions no new permissions, roles or sign-in behavior.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Introducing a new “Recent” feed in Home to give users a more predictable view of followed and priority communications, while preserving the existing personalized “For you” experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "The item describes a feed view and does not describe posting, sending or taking actions for users.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Introducing a new “Recent” feed in Home to give users a more predictable view of followed and priority communications, while preserving the existing personalized “For you” experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 29,
-      "where": "Scope: Users",
-      "type": "record",
-      "claim": "The roadmap describes Home users without restricting the feed to a role or licence tier.",
+      "where": "Scope: Roles",
+      "type": "absence",
+      "claim": "Microsoft has not documented a Recent-specific configuration role.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Introducing a new “Recent” feed in Home to give users a more predictable view of followed and priority communications, while preserving the existing personalized “For you” experience.",
+      "source": null,
+      "quote": "Searched: Viva Engage Recent feed configuration administrator role enable disable tenant; read Manage administrator roles in Viva Engage, setup, tenant settings and conversation settings. General Engage roles are documented, but no Recent configuration or specific role is named.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "controls[0] (ui and api); summary; Risk assessment: Change & support; Governance controls",
+      "where": "controls[0] (ui and api both null); summary; Risk assessment: Change & support; Governance controls",
       "type": "absence",
-      "claim": "No tenant admin UI or automation operation is documented to disable Recent or choose the initial Home feed.",
+      "claim": "No administrative UI or automation is documented for Recent availability or the initial Home feed.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Engage\" \"Recent feed\" \"administrator\" \"disable\"; \"Viva Engage\" \"Recent\" \"feed\" \"PowerShell\" \"Graph\". Read tenant/conversation settings, feature access management, Graph overview and legacy REST overview excerpt; no matching control found.",
+      "quote": "Searched: Viva Engage Recent feed admin disable default feed Microsoft Graph beta PowerShell feature access; read tenant/conversation settings, feature-access-management, manage-access-policies and Graph Engage overview v1.0/beta. No Recent availability/default control was documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Governance controls: tenant settings",
+      "where": "Governance controls: final paragraph",
       "type": "absence",
-      "claim": "The documented tenant settings do not include a Recent feed availability or default-feed setting.",
+      "claim": "The cited tenant and conversation settings pages document no setting for the Recent feed.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Engage\" \"Recent\" \"default\" \"feed\". Opened Configure the Viva Engage tenant; its settings table covers name, usage policy, logo, notifications, language, conversation settings and content management, not selecting or disabling Recent.",
+      "quote": "Searched: Viva Engage Recent feed configuration administrator role enable disable tenant; read Configure the Viva Engage tenant and Configure conversation settings for the Viva Engage network in full. Neither documents Recent availability or initial Home-feed selection.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Governance controls: conversation settings",
-      "type": "absence",
-      "claim": "The documented conversation settings do not include a Recent feed availability or default-feed setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Engage\" \"Recent\" \"default\" \"feed\". Opened Configure conversation settings for the Viva Engage network; inspected every setting, including Recommended comments. None selects or disables the Recent feed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Governance controls: feature access management",
+      "where": "Governance controls: final paragraph",
       "type": "behaviour",
-      "claim": "The feature access management table lists AI Summarization as its only Viva Engage feature.",
+      "claim": "The Viva feature access management table lists AI Summarization as its only Viva Engage feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/feature-access-management",
       "quote": "| App | Feature | Control for user opt-out? | Who can manage access | ModuleID |\n|  | AI Summarization | Yes | Engage admin | Viva Engage |",
@@ -388,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Governance controls: Microsoft Graph",
+      "n": 33,
+      "where": "Governance controls: final paragraph",
       "type": "behaviour",
-      "claim": "The documented Microsoft Graph Viva Engage API covers communities and roles, not feed settings.",
+      "claim": "The cited Microsoft Graph Viva Engage API overview covers communities and roles rather than feed settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
       "quote": "The Microsoft Graph API enables apps to manage communities and roles in Viva Engage.",
@@ -399,30 +388,85 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Scope: Roles",
-      "type": "absence",
-      "claim": "Microsoft has not documented a Recent-specific configuration role as of December 2026.",
+      "n": 34,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes a view of communications in Home, not a new data source or sharing capability.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage Recent feed Home default priority communications ordering administrator disable role licensing. Read tenant configuration and returned Manage administrator roles excerpts: general Engage administrator permissions exist, but no Recent-specific role or configuration is documented.",
+      "source": "roadmap record",
+      "quote": "Introducing a new “Recent” feed in Home to give users a more predictable view of followed and priority communications, while preserving the existing personalized “For you” experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap mentions no new permissions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Introducing a new “Recent” feed in Home to give users a more predictable view of followed and priority communications, while preserving the existing personalized “For you” experience.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "Why it matters: opening paragraph",
-      "type": "behaviour",
-      "claim": "Home is a place to discover organizational communications, including leadership posts.",
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes a feed view, not a capability that posts, sends or acts for users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-engage-features",
-      "quote": "Home Feed - Keep up with what's happening in your organization. It's useful for finding out what your leadership team, coworkers, and people in other departments are talking about and seeing news from SharePoint.",
-      "severity": "minor",
-      "fix": "Replace the first sentence of Why it matters with 'The Home feed helps users keep up with what their leadership team, coworkers and other departments are discussing.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-engage-features and add it to sources."
+      "source": "roadmap record",
+      "quote": "Introducing a new “Recent” feed in Home to give users a more predictable view of followed and priority communications, while preserving the existing personalized “For you” experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap mentions no new roles.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Introducing a new “Recent” feed in Home to give users a more predictable view of followed and priority communications, while preserving the existing personalized “For you” experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap mentions no new sign-in behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Introducing a new “Recent” feed in Home to give users a more predictable view of followed and priority communications, while preserving the existing personalized “For you” experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope: Users",
+      "type": "record",
+      "claim": "The roadmap does not limit the Recent feed to a particular role.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Introducing a new “Recent” feed in Home to give users a more predictable view of followed and priority communications, while preserving the existing personalized “For you” experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope: Users",
+      "type": "record",
+      "claim": "The roadmap does not limit the Recent feed to a particular licence tier.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Introducing a new “Recent” feed in Home to give users a more predictable view of followed and priority communications, while preserving the existing personalized “For you” experience.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-07T20:10:38.988Z",
+    "at": "2026-12-21T08:06:38.262Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -472,6 +516,12 @@
       "date": "2026-12-07",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-07",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

@@ -93,15 +93,17 @@ changes:
     note: "Corrected the admin role: Microsoft's Viva Feature Access Management guidance says the Global admin controls all Viva Insights features; only a feature-specific delegated role is unpublished. Noted the Copilot Analytics reports overview on customisation."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -198,8 +200,8 @@ cost: Low. Customisation sits inside the Viva Insights web app, which leaders an
 impact: Medium. Leaders, their delegates and Insights Analysts notice new Customize options on the Reports page; other employees see no change.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Licence / licensing: The environment requirements page states that at least 50 assigned Viva Insights licences are required for advanced analysis and the Microsoft Copilot Dashboard. | Found: At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard. | Fix: After the threshold sentence add: "Microsoft's service description gives a different requirement for the Microsoft Copilot Dashboard and Advanced Copilot Reporting: 'Microsoft 365 Copilot or 10 Insights licenses'; confirm the applicable entitlement with your Microsoft account team." Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-service-description#feature-availability. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements
+- [supported, minor] Cost and licensing: Licence / licensing: The environment requirements page says at least 50 assigned Viva Insights licences are required for advanced analysis and the Microsoft Copilot Dashboard. | Found: At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard. This minimum threshold can be achieved through a combination of licenses. | Fix: After the threshold sentence add: "Microsoft's service description gives a different requirement for the Microsoft Copilot Dashboard and Advanced Copilot Reporting: 'Microsoft 365 Copilot or 10 Insights licenses'; confirm the applicable entitlement with your Microsoft account team." Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-service-description#feature-availability. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements
 -->

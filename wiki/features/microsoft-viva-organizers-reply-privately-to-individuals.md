@@ -79,15 +79,17 @@ changes:
     note: "Corrected after the independent check: the private content row now gives the Yammer REST Supervisor Mode call, and the licensing model is set to included with Viva Engage Core's published requirements."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-07"
+  date: "2026-12-21"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
   contradicted: 0
   attempts: 0

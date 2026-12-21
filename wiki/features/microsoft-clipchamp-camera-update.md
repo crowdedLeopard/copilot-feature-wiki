@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap item 488100"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=488100"
     kind: "roadmap"
+  - title: "Overview of Microsoft Clipchamp's video player, camera and homepage"
+    url: "https://learn.microsoft.com/clipchamp/"
+    kind: "learn"
   - title: "Current features and upcoming roadmap for Clipchamp in Microsoft 365"
     url: "https://learn.microsoft.com/clipchamp/features-clipchamp"
     kind: "learn"
@@ -46,7 +49,7 @@ sources:
   - title: "Which users have the Microsoft Clipchamp service plan, and so Clipchamp itself (PowerShell)"
     url: "https://learn.microsoft.com/microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell"
     kind: "learn"
-  - title: "Whether Clipchamp projects take sensitivity labels and MP4 exports inherit them (PowerShell)"
+  - title: "Whether Clipchamp projects take sensitivity labels and MP4 exports inherit them (Microsoft Purview portal)"
     url: "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files"
     kind: "learn"
 videos: []
@@ -56,7 +59,7 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Billing > Licenses > user or group"
+      path: "Billing > Licenses > user or group > Microsoft Clipchamp"
       docs: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     api:
       kind: "powershell"
@@ -70,15 +73,18 @@ controls:
     note: "Microsoft Learn documents no Clipchamp setting for the camera on its own at the time of writing (December 2026)."
   - governs: "Whether Clipchamp projects take sensitivity labels and MP4 exports inherit them"
     scope: "tenant"
-    ui: null
+    ui:
+      surface: "Microsoft Purview portal"
+      path: "Settings > Information Protection > MP4 video file support"
+      docs: "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files"
     api:
       kind: "powershell"
       call: "Set-SPOTenant -EnableSensitivityLabelForVideoFiles $true"
       docs: "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files"
-    note: "SharePoint Online PowerShell. Covers .clipchamp projects and MP4 files in SharePoint and OneDrive; run per geo-location in Multi-Geo."
+    note: "SharePoint Online PowerShell. Covers .clipchamp projects and MP4 files in SharePoint and OneDrive; run per geo-location in Multi-Geo. The portal enables MP4 video file support; disabling support requires SharePoint Online PowerShell."
 confidence: "medium"
 created: "2026-12-07"
-updated: "2026-12-07"
+updated: "2026-12-21"
 roadmapModified: "2026-02-12T00:15:53"
 changes:
   - date: "2026-12-07"
@@ -87,19 +93,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 65 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 71 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-21"
+    note: "Corrected the sensitivity-label row: added its Microsoft Purview portal path (MP4 video file support), extended the licence path to the Clipchamp service plan, and narrowed the impact rationale."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-21"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 68
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "53b937a8c7c14bc1db7ecaeb86597ae8"
+  claims: 72
+  confirmed: 72
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "f6b3ea132e18c04af5fa3e6209a3d4dc"
 ---
 
 ## What's changing
@@ -165,9 +175,9 @@ The roadmap item mentions no new charge, and Microsoft publishes no meter or pri
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users have the Microsoft Clipchamp service plan, and so Clipchamp itself</strong><br><small>User</small><br><small class="controls__note">In the details pane, deselect the Microsoft Clipchamp service plan. $addLicenses carries the SkuId and DisabledPlans; DisabledPlans overwrites existing disabled plans. License or User Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › user or group <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId &lt;user&gt; -AddLicenses $addLicenses -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users have the Microsoft Clipchamp service plan, and so Clipchamp itself</strong><br><small>User</small><br><small class="controls__note">In the details pane, deselect the Microsoft Clipchamp service plan. $addLicenses carries the SkuId and DisabledPlans; DisabledPlans overwrites existing disabled plans. License or User Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › user or group › Microsoft Clipchamp <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId &lt;user&gt; -AddLicenses $addLicenses -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for the camera recorder or its new recording controls</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no Clipchamp setting for the camera on its own at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Clipchamp projects take sensitivity labels and MP4 exports inherit them</strong><br><small>Tenant</small><br><small class="controls__note">SharePoint Online PowerShell. Covers .clipchamp projects and MP4 files in SharePoint and OneDrive; run per geo-location in Multi-Geo.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -EnableSensitivityLabelForVideoFiles $true</code> <a href="https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Clipchamp projects take sensitivity labels and MP4 exports inherit them</strong><br><small>Tenant</small><br><small class="controls__note">SharePoint Online PowerShell. Covers .clipchamp projects and MP4 files in SharePoint and OneDrive; run per geo-location in Multi-Geo. The portal enables MP4 video file support; disabling support requires SharePoint Online PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Information Protection › MP4 video file support <a href="https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -EnableSensitivityLabelForVideoFiles $true</code> <a href="https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -183,17 +193,5 @@ Microsoft Learn documents no setting for the camera recorder on its own at the t
 <!-- rationale
 risk: Low. The update changes the controls of a webcam recorder Clipchamp already offers; nothing in the roadmap item adds new data access, sharing or automation.
 cost: None. Microsoft's Clipchamp service description lists webcam and screen recording in Clipchamp Standard, which is included with Microsoft 365 and Office 365 E3, E5, Business Standard and Business Premium.
-impact: Low. Only people who record with the camera in the Clipchamp editor see the new controls; administrators and other users notice nothing.
--->
-
-<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].ui; Governance controls table / absence: An admin UI for enabling the sensitivity-label support governed by EnableSensitivityLabelForVideoFiles is not yet documented. | Found: Option 1: Microsoft Purview portal 1. Sign in to the Microsoft Purview portal. 2. Go to Settings > Information Protection > MP4 video file support. 3. Enable MP4 video file support. | Fix: Set controls[2].ui to surface 'Microsoft Purview portal', path 'Settings > Information Protection > MP4 video file support', docs 'https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files', and update the rendered UI cell accordingly. Add to the row note: 'The portal enables MP4 video file support; disabling support requires SharePoint Online PowerShell.' | Source: https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure / applicability: Existing OneDrive and SharePoint sharing controls apply to Clipchamp files stored there. | Found: Video files and editing projects you own are stored in your OneDrive/SharePoint and can get managed like any other file type. | Fix: Add https://learn.microsoft.com/clipchamp/ to sources for the statement that video files and editing projects are managed like other OneDrive and SharePoint files. | Source: https://learn.microsoft.com/clipchamp/
-- [supported, minor] Why it matters / applicability: Existing OneDrive and SharePoint retention controls apply to the Clipchamp files stored there. | Found: You get all the core management capabilities that other file types in Microsoft 365 have, such as archiving and versions, eDiscovery, Legal Hold, Retention policies, audit logs, permissions and file life cycle, APIs, and analytics. | Fix: Add https://learn.microsoft.com/clipchamp/ to sources; it places video files and editing projects in OneDrive/SharePoint and describes the existing file-management and retention capabilities. | Source: https://learn.microsoft.com/clipchamp/
-- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: Before rollout / admin-path: Billing > Licenses > user or group in the Microsoft 365 admin center reaches the pane for changing service-plan access. | Found: On the Licenses page, select the row for a specific user or group you want to change. In the details pane, select or deselect the apps and services that you want to give access to or remove access from. | Fix: Change controls[0].ui.path and the corresponding rendered path to 'Billing > Licenses > user or group > Microsoft Clipchamp'. The printed route reaches the correct pane but stops before the service-plan control already named in the note. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
-- [unsupported, minor] rationale: impact / behaviour: Only people who record with the camera in the Clipchamp editor see the new controls. | Found: Searched: "Clipchamp" "camera" "update" "488100"; Clipchamp camera update new recorder old version choose rollout default deadline price meter licence 488100. Read roadmap and learn.microsoft.com/clipchamp/features-clipchamp; neither limits seeing the UI to people who actually record. | Fix: Replace 'Only people who record with the camera in the Clipchamp editor see the new controls' with 'The roadmap describes changes to the camera in the Clipchamp editor'.
-- [unsupported, minor] rationale: impact / behaviour: Administrators and other users notice nothing from the camera update. | Found: Searched: "Clipchamp" "camera" "update" "488100". Read roadmap and learn.microsoft.com/clipchamp/features-clipchamp; neither excludes all administrators and other users from noticing the update. | Fix: Replace 'administrators and other users notice nothing' with 'we expect limited impact outside users of that recorder'.
+impact: Low. The roadmap describes changes to the camera in the Clipchamp editor; we expect limited impact outside users of that recorder.
 -->
