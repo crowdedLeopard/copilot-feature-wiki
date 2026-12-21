@@ -136,18 +136,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 80 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
-  unconfirmed: 0
+  claims: 80
+  confirmed: 79
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "9749c466e9405576580b334082f085d1"
 ---
 
@@ -250,9 +252,11 @@ cost: Variable. Learn says the network indicator needs pay-as-you-go billing, an
 impact: Low. It adds signals for compliance administrators and Insider Risk Management analysts; the roadmap item describes no change to what end users see.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] Why it matters / cost: Discovery is available only through a network partner that the customer chooses and pays for. | Found: Searched: Purview network data security third party SASE provider subscription purchase licensing costs; read network-data-security licensing and collection-policy deployment prerequisites. Existing provider relationships or procurement are described, but mandatory partner payment is not stated. | Fix: In Why it matters, replace 'but only through a network partner you choose and pay for' with 'through an integrated network partner'. Keep the separately supported Purview per-seat and pay-as-you-go requirements unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Microsoft Purview portal > Data loss prevention > Classifiers > Collection policies > + Create policy reaches collection-policy creation. | Found: Open the Data loss prevention solution and navigate to Classifiers > Collection policies. Select + Create policy. | Fix: Keep the path, which stops on the correct creation page. Add to controls[1].note: 'In the wizard, configure activities and data sources, choose the content capture option, enable Network and non-Microsoft secure browsers, then enable Turn on.' These steps are documented at https://learn.microsoft.com/purview/collection-policies-create-deploy-policy. | Source: https://learn.microsoft.com/purview/collection-policies-create-deploy-policy
-- [supported, minor] controls[1].note; Governance controls / availability: New-FeatureConfiguration is in Public Preview and is available only in Security & Compliance PowerShell. | Found: This cmdlet is available only in Security & Compliance PowerShell. ... This cmdlet is currently available in Public Preview, isn't available in all organizations, and is subject to change. | Fix: Replace the first sentence of controls[1].note with 'The cmdlet is in Public Preview, available only in Security & Compliance PowerShell, is not available in all organizations, and creates collection policies in general.' Retain the instruction to confirm the network setting before scripting. Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-featureconfiguration. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-featureconfiguration
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Microsoft Purview portal > Data loss prevention > Classifiers > Collection policies > + Create policy reaches collection-policy creation. | Found: Open the Data loss prevention solution and navigate to Classifiers > Collection policies. ... Select + Create policy. | Fix: Keep the path, which stops on the correct creation page. Add to controls[1].note: 'In the wizard, configure conditions, activities and data sources, choose the content capture option, enable Network and non-Microsoft secure browsers, then enable Turn on.' Mirror the note in the table. Source: https://learn.microsoft.com/purview/collection-policies-create-deploy-policy. | Source: https://learn.microsoft.com/purview/collection-policies-create-deploy-policy
+- [supported, minor] controls[1].note; Governance controls / availability: New-FeatureConfiguration is in Public Preview. | Found: This cmdlet is currently available in Public Preview, isn't available in all organizations, and is subject to change. | Fix: Replace the first sentence of controls[1].note with 'The cmdlet is in Public Preview, available only in Security & Compliance PowerShell, is not available in all organizations, and creates collection policies in general.' Retain the network-setting confirmation caveat and mirror the qualification in Governance controls and the table. Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-featureconfiguration. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-featureconfiguration
 -->

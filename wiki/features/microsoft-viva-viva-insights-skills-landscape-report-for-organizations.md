@@ -135,15 +135,17 @@ changes:
     note: "Corrected the policy precedence note (user and group policies take priority over tenant-wide ones), reworded the autonomy line, and removed two checklist steps and an unsupported impact clause."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 89 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 86 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-06"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 89
+  claims: 86
+  confirmed: 86
   unconfirmed: 0
   contradicted: 0
   attempts: 0

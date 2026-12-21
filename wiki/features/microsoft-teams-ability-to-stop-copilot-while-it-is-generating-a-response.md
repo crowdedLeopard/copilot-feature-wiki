@@ -75,15 +75,17 @@ changes:
     note: "Corrected: narrowed the compliance-record gap to how a partial response is captured after Stop, citing Purview retention for Copilot, and removed an unsupported statement about Copilot's data reach."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-06"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 41
+  claims: 42
+  confirmed: 42
   unconfirmed: 0
   contradicted: 0
   attempts: 0

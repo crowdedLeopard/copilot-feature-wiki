@@ -105,15 +105,17 @@ changes:
     note: "Corrected the manual-scoring route to Start scoring activity for users on the Policies tab, gave the full app-selection path, named the Data Security processing unit meter, and removed two checklist items that had no control row."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
+  claims: 70
+  confirmed: 69
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -222,10 +224,10 @@ cost: Variable. Learn says the Enterprise AI apps and Other AI applications indi
 impact: Low. Insider Risk Management administrators and analysts configure and review the policies, and the roadmap item describes no change that end users see.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Governance controls; rationale: risk / behaviour: Learn says triggering events can be modified only for Data leaks and Data leaks by priority users, not Risky AI usage. | Found: You can only modify triggering events for policies created from the Data leaks or Data leaks by priority users templates. Policies created from all other templates don't have customizable triggering indicators or events. | Fix: Add: 'The Get started page also documents trigger choices for Data leaks by risky users and Security policy violations by risky users, so Microsoft's descriptions of trigger customisation differ; neither page documents these new Risky AI usage triggers.' Cite https://learn.microsoft.com/purview/insider-risk-management-configure. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
-- [supported, minor] Why it matters / admin-path: An administrator can use Start scoring activity for users on the Policies tab to manually start scoring. | Found: Use Start scoring activity for users on the Policies tab to manually add one or more users to one or more insider risk policies for a specific amount of time. | Fix: Add: 'The policy templates page instead refers to manually adding a user in the Users dashboard; the policy-management page gives the explicit Start scoring activity for users procedure on Policies.' Cite https://learn.microsoft.com/purview/insider-risk-management-policy-templates. | Source: https://learn.microsoft.com/purview/insider-risk-management-policies
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist instruction to start with a narrow user group has no corresponding user-scope control row. | Found: Start with a narrow user group so you can see how many users enter scope before widening it. The controls table covers app selection, opening policy creation, role membership and pay-as-you-go usage, not policy user scope. | Fix: Remove the At rollout bullet 'Start with a narrow user group so you can see how many users enter scope before widening it.' No new control row is required.
+- [supported, minor] What's changing; Governance controls; rationale: risk / behaviour: Learn says triggering events can be modified only for Data leaks and Data leaks by priority users, not Risky AI usage. | Found: You can only modify triggering events for policies created from the Data leaks or Data leaks by priority users templates. Policies created from all other templates don't have customizable triggering indicators or events. | Fix: After this statement, add: 'The Get started page also documents trigger choices for Data leaks by risky users and Security policy violations by risky users, so Microsoft's descriptions of trigger customisation differ; neither page documents these new Risky AI usage triggers.' The differing steps are at https://learn.microsoft.com/purview/insider-risk-management-configure#step-6-required-create-an-insider-risk-management-policy. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
+- [supported, minor] Why it matters / admin-path: An administrator can use Start scoring activity for users on the Policies tab to bypass the triggering-event requirement. | Found: Use Start scoring activity for users on the Policies tab to manually add one or more users to one or more insider risk policies for a specific amount of time. | Fix: Add: 'The policy templates page instead refers to manually adding a user in the Users dashboard; the policy-management page gives the explicit Start scoring activity for users procedure on Policies.' Both https://learn.microsoft.com/purview/insider-risk-management-policy-templates and https://learn.microsoft.com/purview/insider-risk-management-policies are already cited. | Source: https://learn.microsoft.com/purview/insider-risk-management-policies
+- [contradicted, minor] Governance guidance: At rollout / consistency: The instruction to start with a narrow user group is represented by a corresponding controls-table row. | Found: Start with a narrow user group so you can see how many users enter scope before widening it. The controls table covers app selection, opening policy creation, role membership and pay-as-you-go usage, not policy user scope. | Fix: Remove the At rollout bullet 'Start with a narrow user group so you can see how many users enter scope before widening it.' No new control row is required.
 -->

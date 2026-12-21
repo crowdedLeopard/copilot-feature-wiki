@@ -82,15 +82,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 55
+  confirmed: 54
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -192,10 +194,9 @@ cost: Low. Insider Risk Management already needs a supported Microsoft 365 subsc
 impact: Low. Insider Risk Management administrators and analysts notice it, as fewer low-signal Endpoint events appear in activity explorer and scoring. Other users see no change in the roadmap description.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The existing exclusion page is reached in Microsoft Purview portal through Settings > Insider Risk Management > Insider risk settings > Global exclusions. | Found: Select Settings in the upper-right corner of the page, then select Insider Risk Management to go to the Insider Risk Management settings. Under Insider risk settings, select Global exclusions. | Fix: Keep the route, which reaches the correct page. Complete controls[0].note and its rendered table with these suffixes after Global exclusions: 'Type > File paths > Individual file paths > Add file paths to exclude'; 'Type > File types > Individual file types > Add file type'; 'Type > Keywords > Individual keywords > Exclude these keywords'. Source: https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions
-- [supported, minor] controls[0].note; Governance controls table / admin-path: Individual keyword exclusions use Keywords > Individual keywords. | Found: Individual keywords. To add keywords one at a time, enter a keyword in the Exclude these keywords field, then press Enter. | Fix: Replace 'Keywords > Individual keywords' with 'Keywords > Individual keywords > Exclude these keywords' in controls[0].note and the rendered table. Source: https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: Low impact fits a change the rationale says IRM administrators and analysts notice. | Found: impact: "low"; "Insider Risk Management administrators and analysts notice it". The assessment scale defines medium impact as "specific roles such as makers, analysts or one business unit". | Fix: Set impact to 'medium' and replace its rationale with 'Medium. Insider Risk Management administrators and analysts notice fewer low-signal Endpoint events in activity explorer and scoring. Other users see no change in the roadmap description.'
+- [supported, minor] controls[0].ui; controls[0].note; Governance controls table / admin-path: Existing exclusions are reached in Microsoft Purview portal through Settings > Insider Risk Management > Insider risk settings > Global exclusions. | Found: Select Settings in the upper-right corner of the page, then select Insider Risk Management to go to the Insider Risk Management settings. Under Insider risk settings, select Global exclusions. | Fix: Keep the route to Global exclusions. In controls[0].note and the rendered table, give the complete suffixes: 'Type > File paths > Individual file paths > Add file paths to exclude'; 'Type > File types > Individual file types > Add file type'; 'Type > Keywords > Individual keywords > Exclude these keywords'. These are documented at https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: Low impact fits a change whose rationale says IRM administrators and analysts will notice it. | Found: impact: "low"; "Insider Risk Management administrators and analysts notice it". The assessment scale defines medium as "specific roles such as makers, analysts or one business unit". | Fix: Set impact to 'medium' and its rationale to 'Medium. Insider Risk Management administrators and analysts notice fewer low-signal Endpoint events in activity explorer and scoring. Other users see no change in the roadmap description.'
 -->

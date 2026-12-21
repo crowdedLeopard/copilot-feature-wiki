@@ -118,15 +118,17 @@ changes:
     note: "Corrected after the independent check: the audit row now gives Search-UnifiedAuditLog for Viva Glint User Role events in the unified audit log, and the controls notes no longer deny automation for User Roles."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-06"
+  date: "2026-12-21"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -111,10 +111,12 @@ changes:
     note: "Corrected: Manage Integrations needs Manage Surveys for full Viva Integrations access; the audit log row now covers only the in-app log; completed the Advanced Configuration access path; narrowed the risk and impact rationales."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -219,10 +221,10 @@ cost: Low. Viva Glint needs a Viva Suite or Viva Glint subscription, and nothing
 impact: Low. The roadmap describes changes to administration permissions and Service Admin assignment; we expect administrators to be the main audience affected.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].note; Governance controls table / role: Privileged Role Administrator is the least privileged role supported for the Graph call. | Found: For delegated access using work or school accounts, the signed-in user must be assigned a supported Microsoft Entra role or a custom role ... Privileged Role Administrator is the least privileged role supported for this operation. | Fix: Replace the role sentence in controls[1].note and the rendered table with 'For delegated access using work or school accounts, Privileged Role Administrator is the least privileged supported role for the call.' The reference also supports application permissions. | Source: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: Profile access is at Configuration > Employees > People > user > Service Admin: Advanced Configuration Access > Advanced Configuration access. | Found: On the user's detail page, in Service Admin: Advanced Configuration Access, select the pencil symbol to edit. ... In the dialog, turn on Advanced Configuration access and select Save. | Fix: Use 'Configuration > Employees > People > user > Service Admin: Advanced Configuration Access > pencil symbol > Advanced Configuration access' in controls[3].ui.path and the rendered table. The omitted edit icon is a minor omission. | Source: https://learn.microsoft.com/viva/glint/setup/understand-advanced-configuration
 - [supported, minor] What's changing / behaviour: Viva Glint is Microsoft's employee survey platform. | Found: Microsoft Viva Glint is a people-driven platform that provides visibility into the health of your organization. Create a people-science based measurement strategy to assess employee engagement and translate insights into action. | Fix: Add https://learn.microsoft.com/viva/glint/introduction-viva-glint to sources to support the product description. | Source: https://learn.microsoft.com/viva/glint/introduction-viva-glint
-- [supported, minor] controls[1].note / role: Privileged Role Administrator is the least privileged role supported for the Graph call. | Found: For delegated access using work or school accounts, the signed-in user must be assigned a supported Microsoft Entra role or a custom role that grants the permissions required for this operation. Privileged Role Administrator is the least privileged role supported for this operation. | Fix: Replace the role sentence in controls[1].note and the rendered table with 'For delegated access using work or school accounts, Privileged Role Administrator is the least privileged supported role for the call.' | Source: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0
-- [supported, minor] controls[3].ui / admin-path: Profile access is at Configuration > Employees > People > user > Service Admin: Advanced Configuration Access > Advanced Configuration access in the Viva Glint admin dashboard. | Found: On the user's detail page, in Service Admin: Advanced Configuration Access, select the pencil symbol to edit. In the dialog, turn on Advanced Configuration access and select Save. | Fix: In controls[3].ui.path and the rendered table, use 'Configuration > Employees > People > user > Service Admin: Advanced Configuration Access > pencil symbol > Advanced Configuration access'. The omitted edit icon is a minor omission under the verifier's admin-path rule. | Source: https://learn.microsoft.com/viva/glint/setup/understand-advanced-configuration
 -->

@@ -85,16 +85,18 @@ changes:
     note: "Removed the claim that blocking the whole app is the only lever over this search, and reworded the controls note to say the app-level control affects more than search."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-21"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 48
-  confirmed: 48
-  unconfirmed: 0
+  confirmed: 47
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "b721b8492aac700f45ec3834653d8871"
@@ -187,8 +189,10 @@ cost: Low. The SharePoint app in Teams uses the documented Enterprise, Frontline
 impact: Medium. Users who search from inside the SharePoint app on Teams for Android and iOS notice different results and a jump to SharePoint search; other Teams search is not described as changing.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] What's changing: first paragraph / behaviour: Search from inside the SharePoint app previously returned general Teams search results. | Found: Searched: 'Viva Connections search Teams search icon global SharePoint search' and '"SharePoint" "Teams" "scoped" "search"'; read the app overview, setup page, roadmap and supplied notice. They describe the new scope, not the previous results. | Fix: Remove 'instead of general Teams search' from the first paragraph of What's changing. Retain the supported statement that the results are scoped to SharePoint global search.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout / admin-path: Teams admin center > Teams apps > Manage apps is the place to begin checking whether the app is allowed and for whom. | Found: Go to the Manage apps page. Search for the required app and select the app name to open its app details page. Select the Users and groups tab. | Fix: Keep the org-level Allow or Block row unchanged. Expand the checklist bullet to: 'Confirm whether the SharePoint app is allowed in Teams admin center > Teams apps > Manage apps, then check its users at Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to.' The user-availability steps are documented at https://learn.microsoft.com/microsoftteams/app-centric-management. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
+- [supported, minor] Governance guidance: Before rollout / admin-path: Teams admin center > Teams apps > Manage apps is where to begin checking whether the app is allowed and for whom. | Found: Go to the Manage apps page. 2. Search for the required app and select the app name to open its app details page. 3. Select the Users and groups tab. | Fix: Replace the first Before rollout bullet with: 'Confirm whether the SharePoint app is allowed in Teams admin center > Teams apps > Manage apps, then check its users at Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to.' Keep the org-level Allow or Block controls row unchanged. The user-availability steps are at https://learn.microsoft.com/microsoftteams/app-centric-management, already in sources. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
 -->

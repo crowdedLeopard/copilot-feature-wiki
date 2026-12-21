@@ -91,17 +91,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 79
+  claims: 71
+  confirmed: 70
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "f85513198d3f1278109bd5a343f7f078"
 ---
@@ -204,9 +206,10 @@ cost: Variable. OCR is billed through the pay-as-you-go meter for document proce
 impact: Low. The change is in what Insider Risk Management policies detect once OCR is on; the people who work with it are compliance admins and insider risk analysts.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Meter; rationale: cost / cost: Each scanned image counts as one transaction. | Found: Each image scanned counts as one transaction. This pricing means that stand-alone images (JPEG, JPG, PNG, BMP, or TIFF) each count as a single transaction. | Fix: After the transaction explanation, add: 'The Purview OCR page counts standalone TIFF images as one transaction, while the document processing pricing page counts TIF/TIFF by pages processed.' Cite https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services for the latter statement. | Source: https://learn.microsoft.com/purview/ocr-learn-about
-- [supported, minor] controls[2].ui; Governance controls: third row; Governance guidance: Before rollout / admin-path: The billing subscription path starts at Microsoft 365 admin center > Setup > Billing and licenses > Activate pay-as-you-go services and ends at Azure subscription. | Found: select Setup [...] Billing and licenses [...] Activate pay-as-you-go services [...] Get started [...] Pay-as-you-go services [...] Billing [...] Document processing services [...] Set up billing and turn on services [...] Set up billing [...] Azure subscription | Fix: Keep the documented path, but add to controls[2].note: 'The document processing setup page documents this Setup route; the Microsoft 365 pay-as-you-go updates page says the activation entry point moved to Billing > Pay-as-you-go in December 2025.' Add https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-whats-new to sources. | Source: https://learn.microsoft.com/microsoft-365/syntex/syntex-azure-billing
+- [supported, minor] controls[2].ui; Governance guidance: Before rollout; Governance controls: third row / admin-path: The Microsoft 365 admin center Setup billing route printed in the page reaches the Azure subscription selector. | Found: select Setup ... Billing and licenses ... Activate pay-as-you-go services ... Get started ... Pay-as-you-go services ... Billing ... Document processing services ... Set up billing and turn on services ... Set up billing ... Azure subscription | Fix: Keep the cited route, but add to controls[2].note: 'The document processing setup page documents this Setup route; the Microsoft 365 pay-as-you-go updates page says the activation entry point moved to Billing > Pay-as-you-go in December 2025.' Cite https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-whats-new, which states that the entry point moved from Setup to Billing. | Source: https://learn.microsoft.com/microsoft-365/syntex/syntex-azure-billing
+- [supported, minor] summary; Cost and licensing: Meter; rationale: cost / cost: Each scanned image counts as one transaction. | Found: Each image scanned counts as one transaction. This pricing means that stand-alone images (JPEG, JPG, PNG, BMP, or TIFF) each count as a single transaction. | Fix: After the transaction explanation, add: 'The Purview OCR page counts standalone TIFF images as one transaction, while the document processing pricing page counts TIF/TIFF by pages processed.' Cite https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services for its wording 'the number of pages processed for PDF, TIF, or TIFF'. | Source: https://learn.microsoft.com/purview/ocr-learn-about
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist instruction to grant the finance owner resource-group read access has no corresponding controls-table row. | Found: give the finance owner read access to that resource group for Cost Management; table rows cover tenant OCR, a separate IRM OCR switch, and the Azure billing subscription, but not resource-group access. | Fix: Remove ', and give the finance owner read access to that resource group for Cost Management' from the Before rollout billing checklist bullet. Do not add a control row.
 -->

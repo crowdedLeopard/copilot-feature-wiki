@@ -97,15 +97,17 @@ changes:
     note: "Correction: added that tenants not migrated to unified app management must also allow the app on the Integrated apps page in Microsoft 365 admin center, to the availability control and the pilot step."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 81 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-06"
+  date: "2026-12-21"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 82
+  claims: 81
+  confirmed: 81
   unconfirmed: 0
   contradicted: 0
   attempts: 0

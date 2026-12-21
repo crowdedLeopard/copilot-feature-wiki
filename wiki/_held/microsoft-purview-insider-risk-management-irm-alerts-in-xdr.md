@@ -75,18 +75,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 56 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 61 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 60 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 59
+  claims: 60
+  confirmed: 57
   unconfirmed: 1
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "23cbc30e4ec27238cea3bcd8861a17e9"
 ---
 
@@ -179,12 +181,12 @@ cost: Low. The only cost the sources show is admin and analyst time; the Learn p
 impact: Medium. Security operations analysts and Insider Risk Management investigators notice it, because alerts appear in Defender incident and alert queues; ordinary users do not.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Before this change, IRM alerts were seen only by IRM role groups. | Found: Searched: Insider Risk Management alerts previously only role groups access export historical Defender integration. Read permissions, integration, share-data and scc-permissions results; they describe permissions and existing exports, not historical exclusive visibility. | Fix: Replace 'Alerts that were seen only by IRM role groups can be correlated with other detections and queried in bulk' with 'IRM alerts can be correlated with other detections and queried in bulk'.
+- [unsupported, major] Why it matters / behaviour: Before this change, IRM alerts were seen only by IRM role groups. | Found: Searched: Insider Risk Management alerts previously only role groups export historical Defender XDR integration. Read share-data, permissions, integration and scc-permissions results; none establishes historical exclusive visibility. | Fix: Replace 'Alerts that were seen only by IRM role groups can be correlated with other detections and queried in bulk' with 'IRM alerts can be correlated with other detections and queried in bulk'.
+- [contradicted, blocker] controls[1].note; Governance controls: role-group row and closing paragraph / role: Security Operator and Security Reader assignments are set and managed in Defender. | Found: Microsoft Entra roles: You can view the roles and assigned users, but you can't manage them directly in the Microsoft Defender portal. | Fix: Replace 'set in Defender, not here' in controls[1].note and the rendered row with 'Microsoft Entra global roles, separate from IRM role-group membership'. Replace 'those are managed in Defender, not in this table' with 'those are Microsoft Entra global roles, separate from the IRM role-group control in this table'. Cite https://learn.microsoft.com/defender-xdr/m365d-permissions and https://learn.microsoft.com/defender-office-365/mdo-portal-permissions#roles-and-role-groups-in-the-microsoft-defender-portal. | Source: https://learn.microsoft.com/defender-office-365/mdo-portal-permissions#roles-and-role-groups-in-the-microsoft-defender-portal
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: sharing row / admin-path: The sharing control is reached in Microsoft Purview portal at Settings > Insider Risk Management > Data sharing > Sharing data with other Microsoft security solutions. | Found: In Insider Risk Management settings, select the Data sharing setting. Under the Sharing data with other Microsoft security solutions section, turn on the setting. | Fix: Extend the path in controls[0].ui and the rendered table to 'Settings > Insider Risk Management > Data sharing > Sharing data with other Microsoft security solutions > Share user risk details with other security solutions'. The switch label is on the already cited https://learn.microsoft.com/defender-xdr/irm-investigate-alerts-defender. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-share-data
-- [supported, minor] controls[1].note; Governance controls / role: Defender access roles are set and managed in Defender rather than through the IRM role-group control. | Found: Accounts assigned the following Global Microsoft Entra roles can access Microsoft Defender XDR functionality and data: Global Administrator; Security Administrator; Security Operator; Global Reader; Security Reader. To review accounts with these roles, view Permissions in the Microsoft Defender port | Fix: Replace 'set in Defender, not here' with 'Microsoft Entra global roles, separate from IRM role-group membership'. Replace 'those are managed in Defender, not in this table' with 'those are Microsoft Entra global roles, separate from the IRM role-group control in this table'. Cite https://learn.microsoft.com/defender-xdr/m365d-permissions. | Source: https://learn.microsoft.com/defender-xdr/m365d-permissions
-- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: The controls table covers every control the governance checklist asks readers to review. | Found: Identify Microsoft Sentinel automation rules ... Check which Defender and Graph integrations ... Review who can run advanced hunting queries ... The table contains only Data sharing and IRM role-group membership. | Fix: Remove the Before rollout bullets 'Identify Microsoft Sentinel automation rules that act on incidents and test them against incidents without alert content' and 'Check which Defender and Graph integrations (SIEM, ServiceNow, Splunk) would receive IRM alerts'. Replace the After rollout access-review bullet with 'Review Insider Risk Management Analyst and Investigator role-group membership for advanced hunting access'. Keep the supported explanations in Risk assessment unchanged.
+- [supported, minor] controls[0].ui; Governance controls: sharing row / admin-path: The sharing control is reached at Microsoft Purview portal > Settings > Insider Risk Management > Data sharing > Sharing data with other Microsoft security solutions. | Found: In Insider Risk Management settings, select the Data sharing setting. Under the Sharing data with other Microsoft security solutions section, turn on the setting. | Fix: Extend controls[0].ui.path and the rendered sharing path to 'Settings > Insider Risk Management > Data sharing > Sharing data with other Microsoft security solutions > Share user risk details with other security solutions'. The final switch label is documented on the already cited https://learn.microsoft.com/defender-xdr/irm-investigate-alerts-defender. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-share-data
+- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: The controls table covers every control the governance checklist asks the reader to review. | Found: Checklist: 'Identify Microsoft Sentinel automation rules'; 'Check which Defender and Graph integrations'; 'Review who can run advanced hunting queries'. Table: Data sharing and IRM role-group membership only. | Fix: Remove the Before rollout bullets 'Identify Microsoft Sentinel automation rules that act on incidents and test them against incidents without alert content' and 'Check which Defender and Graph integrations (SIEM, ServiceNow, Splunk) would receive IRM alerts'. Replace the After rollout access-review bullet with 'Review Insider Risk Management Analyst and Investigator role-group membership for advanced hunting access'. Keep the supported Risk assessment explanations unchanged; do not add control rows.
 -->
