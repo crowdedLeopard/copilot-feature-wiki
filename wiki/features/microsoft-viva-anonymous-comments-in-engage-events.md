@@ -98,15 +98,17 @@ changes:
     note: "Corrected: Microsoft Learn's Q&A documentation now covers anonymous posting in Viva Engage events (an organiser or moderator setting with no admin policy; eDiscovery keeps the content but not the author); removed the open question on recovering an anonymous author."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
   contradicted: 0
   attempts: 0

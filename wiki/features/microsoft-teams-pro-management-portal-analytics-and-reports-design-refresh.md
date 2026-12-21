@@ -91,15 +91,17 @@ changes:
     note: "Status updated to Rolling out; licensing narrowed to the room reports; noted Teams Shared Devices is now Teams Shared Space; added the activity-log caveat and role-assignment wizard steps; removed the Log history check."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -195,8 +197,8 @@ cost: Low. The only cost the sources show is admin time to update runbooks; no s
 impact: Low. Only admins who use the Pro Management portal see it; the notice names admins using the portal as the people affected.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table; Governance guidance / admin-path: Settings > Roles > role > Assignments > Add assignment opens the portal role-assignment wizard. | Found: Expand Settings > Roles. ... Select the role you want to assign. ... In the role pane, select Assignments > Add assignment. The enrolling-mtrp-managed-service guide instead says: select the Assignments tab and then select Add. | Fix: Retain the path, but add to its note: "The Accessing the Pro Management portal guide labels the wizard entry button Add rather than Add assignment (https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service#how-to-assign-users-to-the-teams-rooms-pro-manager-role)." | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac
+- [supported, minor] controls[1].ui; controls[1].note; Governance controls; Governance guidance / Before rollout / admin-path: Settings > Roles > role > Assignments > Add assignment opens the portal role-assignment wizard, which continues through General settings, Members and Scope. | Found: expand Settings > Roles. ... Select the role you want to assign. ... select Assignments > Add assignment. ... On the General settings page ... On the Members page ... On the Scope page | Fix: Retain the path and wizard note. Add to controls[1].note and the rendered row: "The Accessing the Pro Management portal guide labels the wizard entry button Add rather than Add assignment (https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service#how-to-assign-users-to-the-teams-rooms-pro-manager-role)." That guide states: "select the Assignments tab and then select Add." | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac
 -->

@@ -100,10 +100,12 @@ changes:
     note: "Corrected the first sentence of Why it matters, marked the Usage center as preview, extended the analytics admin path to its switch, and changed the action to act-now as the January CY2027 preview is within 60 days."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

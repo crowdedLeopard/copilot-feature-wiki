@@ -4,7 +4,7 @@ slug: "dynamics-365-contact-center-unified-routing-orchestrate-conversation-dist
 roadmapId: 577788
 topic: "m365-copilot"
 products: ["Microsoft Copilot (Microsoft 365)","Dynamics 365 Contact Center"]
-summary: "Contact Center administrators can write natural language playbooks that reprioritise, overflow and assign queued conversations. Publishing a playbook uses Copilot credits. Nothing is documented as changing until an admin configures one."
+summary: "Contact Center administrators can write natural language playbooks that reprioritise, overflow and assign queued conversations. Publishing can use Copilot credits. Nothing is documented as changing until an admin configures one."
 status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -50,10 +50,13 @@ controls:
     scope: "environment"
     ui:
       surface: "Copilot Service admin center"
-      path: "Customer support > Conversation Orchestration > Prompt gallery > scenario category > playbook template > Queues > Edit"
+      path: "Customer support > Conversation Orchestration > Prompt gallery > scenario category > playbook template > Queues > Edit > Channel > Apply to"
       docs: "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration"
-    api: null
-    note: "Needs System administrator or Omnichannel administrator. In Queues > Edit, select Channel and Apply to. In the playbook editor, Save keeps a draft and Publish activates the playbook."
+    api:
+      kind: "rest"
+      call: "PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid)"
+      docs: "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt"
+    note: "Needs System administrator or Omnichannel administrator. Save keeps a draft; Publish activates the playbook. The request body property msdyn_channel sets the channel (Voice or Messaging); no publish operation is documented."
 confidence: "high"
 created: "2026-11-17"
 updated: "2026-12-21"
@@ -79,19 +82,23 @@ changes:
     note: "Corrected the overflow credit exemption to the overflow page's present-tense conditions, qualified the publish charge, replaced the unpublished-rate note with the Copilot Credits Estimator steps, and added the queue and publish steps to the control note."
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 89 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-21"
+    note: "Corrected after verification: added the CC User Prompt table's PATCH Update request as the control's automation, qualified the summary's credit statement, extended the path to Channel and Apply to, and removed checklist steps that had no control row."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 98 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-21"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 86
+  claims: 98
+  confirmed: 98
   unconfirmed: 0
-  contradicted: 3
-  attempts: 2
-  hash: "c5999aa376471d5816c4849f137a03c6"
+  contradicted: 0
+  attempts: 0
+  hash: "0634fb92944dbb043338db6af0a2db85"
 ---
 
 ## What's changing
@@ -153,9 +160,6 @@ Per MC1536059, General Availability began in late October 2026 and is expected t
 ### Before rollout
 
 - Confirm the licensing requirements in the Dynamics 365 Licensing Guide for your Contact Center tenancy before anyone publishes a playbook.
-- Set up consumption-based billing and agree who owns the Copilot credit spend, using the [Dynamics 365 consumption-based billing documentation](https://learn.microsoft.com/dynamics365/customer-service/administer/setup-pay-as-you-go).
-- Limit the System administrator and Omnichannel administrator roles to people who will own routing logic.
-- Decide which of the four scenarios you want first, and list queues that have custom prioritisation rules, because dynamic prioritisation does not apply to them.
 
 ### At rollout
 
@@ -165,7 +169,6 @@ Per MC1536059, General Availability began in late October 2026 and is expected t
 
 ### After rollout
 
-- Monitor playbook behaviour with the diagnostics custom query that Learn documents, and revise playbooks that do not behave as written.
 - Review active playbooks for conflicts with other queue rules, and re-check them when queues, context variables or user groups change.
 - Track Copilot credit usage after each publish so budget owners see the cost of editing active playbooks.
 
@@ -176,17 +179,15 @@ Per MC1536059, General Availability began in late October 2026 and is expected t
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which queues and channels a playbook applies to, and whether it is published</strong><br><small>Environment</small><br><small class="controls__note">Needs System administrator or Omnichannel administrator. In Queues &gt; Edit, select Channel and Apply to. In the playbook editor, Save keeps a draft and Publish activates the playbook.</small></td><td data-label="Admin UI"><strong>Copilot Service admin center</strong><br>Customer support › Conversation Orchestration › Prompt gallery › scenario category › playbook template › Queues › Edit <a href="https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which queues and channels a playbook applies to, and whether it is published</strong><br><small>Environment</small><br><small class="controls__note">Needs System administrator or Omnichannel administrator. Save keeps a draft; Publish activates the playbook. The request body property msdyn_channel sets the channel (Voice or Messaging); no publish operation is documented.</small></td><td data-label="Admin UI"><strong>Copilot Service admin center</strong><br>Customer support › Conversation Orchestration › Prompt gallery › scenario category › playbook template › Queues › Edit › Channel › Apply to <a href="https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid)</code> <a href="https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 The configuration page does not give a feature-toggle path. The [Responsible AI FAQ](https://learn.microsoft.com/dynamics365/contact-center/implement/conversation-orchestration-rai-faq) says administrators can disable the feature toggle to turn off conversation orchestration. Queue scope, the active or draft status, and deletion are managed per playbook. Learn says the Save button is disabled for active playbooks, so changes go through Save & publish, and cancelling reverts to the last published version.
 
-The Learn page tells administrators to add the CC User Prompt table to a solution to move playbooks between environments. The CC User Prompt table reference lists a Web API request that retrieves records from the table (GET /msdyn_ccuserprompts); that request lists records and is not documented as a way to set queue scope, publish or enable a playbook. Create the queues and context variables a playbook references in the destination environment before migrating it.
+The Learn page tells administrators to add the CC User Prompt table to a solution to move playbooks between environments. Create the queues and context variables a playbook references in the destination environment before migrating it.
 
 Credit spend is governed outside this page: the Dynamics 365 billing page documents Microsoft Cost Management in the Azure portal for pay-as-you-go budgets.
-
-The table above does not yet have rows for the other steps the checklist asks for: setting up consumption-based billing, restricting the System administrator and Omnichannel administrator roles, listing queues with custom prioritisation rules, and monitoring with the diagnostics custom query.
 
 ## Open questions
 
@@ -199,14 +200,4 @@ The table above does not yet have rows for the other steps the checklist asks fo
 risk: Medium. A language model converts each playbook into runtime logic that can transfer or end conversations, and Microsoft says deviations from the intended logic may show only at runtime.
 cost: Variable. Publishing a playbook consumes Copilot credits (the Dynamics 365 consumption meter), except qualifying one-branch, wait-time-only playbooks without context variables; drafts and enabling the feature do not. The configuration page states no fixed per-publish rate, and the Contact Center licence is not named on the feature page.
 impact: Medium. Contact centre administrators configure it, but customers in queues and the representatives who receive their conversations feel the routing changes.
--->
-
-<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; Governance controls: table / absence: No API is documented for the control's channel, queue-scope or publication settings. | Found: Update ... PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid) ... Writable columns/attributes ... msdyn_channel ... Description: Channel type for the policy (Voice or Messaging) | Fix: Replace controls[0].api with kind 'rest', call 'PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid)', and docs 'https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt'. Add to its note: 'The request body property msdyn_channel sets the policy channel (Voice or Messaging). This reference does not establish a publication operation or how to encode queue selections.' Do not equate updating a stage/status column with publishing. | Source: https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt
-- [contradicted, blocker] summary / cost: Publishing a playbook uses Copilot Credits, without qualification. | Found: An upgraded or newly created playbook doesn't use Copilot credits if it meets all of these conditions: ... It has one branch only. ... The branch contains the waiting time in queue exceeds condition only. ... The playbook doesn't use context variables. | Fix: Replace the summary's 'Publishing a playbook uses Copilot credits.' with 'Publishing can use Copilot credits.' The existing body already gives the exemption conditions. | Source: https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: table / admin-path: The control is reached through Customer support > Conversation Orchestration > Prompt gallery > scenario category > playbook template > Queues > Edit in Copilot Service admin center. | Found: In Copilot Service admin center, go to Customer support > Conversation Orchestration. ... select Prompt gallery. ... select a scenario category, and then select a playbook template. ... Select Queues > Edit to open the queues pane. | Fix: The path reaches the queues pane but stops before its controls, and publication is a separate editor action. Set the path to 'Customer support > Conversation Orchestration > Prompt gallery > scenario category > playbook template > Queues > Edit > Channel > Apply to'; retain the note explaining Save and Publish in the editor. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration
-- [contradicted, minor] Governance guidance; Governance controls: final paragraph / consistency: The governance checklist directs readers to configure or review controls that have no corresponding table row. | Found: Set up consumption-based billing ... Limit the System administrator and Omnichannel administrator roles ... Monitor playbook behaviour with the diagnostics custom query ... The table above does not yet have rows for the other steps | Fix: The Before rollout steps for billing set-up, role restriction and queues with custom prioritisation rules, and the After rollout diagnostics-query step have no controls rows. For this correction, remove those checklist steps; the explanatory prose can remain. Do not add unverified rows.
 -->

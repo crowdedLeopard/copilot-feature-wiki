@@ -100,15 +100,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 63
+  confirmed: 62
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -215,9 +217,9 @@ cost: Low. The roadmap names no licence or charge for the logs, so the known cos
 impact: Low. Compliance and audit administrators who search the audit log would notice; the roadmap describes no change for end users.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance guidance: Before rollout; Governance controls / admin-path: Purview OCR scanning is configured at Settings > Optical character recognition (OCR). | Found: Select Settings. Select Optical character recognition (OCR) to enter your OCR configuration settings. Select the locations where you want to scan images. Select the groups that you want included or excluded from OCR scans. | Fix: Extend controls[0].ui.path and the corresponding rendered path to 'Settings > Optical character recognition (OCR) > locations > groups'. The existing path reaches the correct configuration page but stops before the documented location and group choices. | Source: https://learn.microsoft.com/purview/ocr-learn-about
-- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist directs administrators to assign and review audit roles, but the controls table has no role-management row. | Found: Assign the Audit Logs or View-Only Audit Logs role to the compliance staff / Review who holds the audit roles / The three control rows cover OCR scanning, audit searches and unified audit recording. | Fix: Remove the Before rollout bullet beginning 'Assign the Audit Logs or View-Only Audit Logs role'. Replace the After rollout bullet beginning 'Review who holds the audit roles' with 'Review whether auditing is still on as part of the regular compliance review.' Do not add a control row.
+- [supported, minor] controls[0].ui; Governance guidance: Before rollout; Governance controls / admin-path: The OCR scanning configuration is at Microsoft Purview portal > Settings > Optical character recognition (OCR). | Found: Select Settings. 3. Select Optical character recognition (OCR) to enter your OCR configuration settings. 4. Select the locations where you want to scan images. 5. Select the groups that you want included or excluded from OCR scans. | Fix: Extend controls[0].ui.path and the rendered route to 'Settings > Optical character recognition (OCR) > locations > groups'. The existing route reaches the correct page but stops before its location and group choices. Use the same full route in the Before rollout OCR checklist bullet. | Source: https://learn.microsoft.com/purview/ocr-learn-about
+- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: The governance checklist directs audit-role assignment and role review, but its controls table has no role-management row. | Found: Assign the Audit Logs or View-Only Audit Logs role to the compliance staff / Review who holds the audit roles / The three rows govern OCR scanning locations, audit searching and unified audit recording. | Fix: Remove the Before rollout bullet beginning 'Assign the Audit Logs or View-Only Audit Logs role'. Replace the After rollout bullet beginning 'Review who holds the audit roles' with 'Review whether auditing is still on as part of the regular compliance review.' Do not add a control row.
 -->

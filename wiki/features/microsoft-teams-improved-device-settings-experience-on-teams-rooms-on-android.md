@@ -99,15 +99,17 @@ changes:
     note: "Added Microsoft's schedule for retiring Teams Rooms on Android administration in the Teams admin center and the option to import configuration profiles as settings templates; updated the target to February CY2027 to match the roadmap record."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 52
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -206,8 +208,8 @@ cost: Low. The only cost the sources show is admin time to relearn the layout; t
 impact: Low. The roadmap item is about admins finding and changing device settings at the console, so the people who notice are those who configure Teams Rooms on Android devices.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / behaviour: Existing Teams admin center configuration profiles can be imported as settings templates in the Teams Rooms Pro Management portal. | Found: If your organization already uses configuration profiles in Teams Admin Center (TAC) for Teams Rooms on Android devices, IP phones, or Teams Panels, you can import those profiles as settings templates ... Settings > Device settings > Templates (Preview) tab > Import Configuration Profiles | Fix: Replace the final clause of the transition paragraph with: 'existing configuration profiles can be imported as settings templates in the Teams Rooms Pro Management portal, where the settings documentation labels the Templates tab as Preview.' The documentation is https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings. | Source: https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings
+- [supported, minor] Governance controls / behaviour: Existing Teams admin center configuration profiles can be imported as settings templates in the Pro Management portal. | Found: you can import those profiles as settings templates in Teams Room Pro Management portal. Navigate to: Settings > Device settings > Templates (Preview) tab > Import Configuration Profiles (toolbar button) | Fix: Replace the transition paragraph's final clause with: 'existing configuration profiles can be imported as settings templates in the Teams Rooms Pro Management portal, where the settings documentation labels the Templates tab as Preview.' Source: https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings. | Source: https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings
 -->

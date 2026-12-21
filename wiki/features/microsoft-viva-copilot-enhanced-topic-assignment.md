@@ -97,15 +97,17 @@ changes:
     note: "Corrected: the org-wide switch is no longer said to remove comment summarisation and Copilot Highlights (custom On policies can keep them); policy limit now includes the extra tenant-wide policy; dropped the VFAM change-log checklist step."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
   contradicted: 0
   attempts: 0

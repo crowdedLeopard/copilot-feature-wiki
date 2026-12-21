@@ -82,18 +82,20 @@ changes:
     note: "New briefing: planned Purview DLP Agents location for Microsoft Foundry agents, with today's PowerShell route, audit search and the pay-as-you-go meter."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 53 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-08"
+  status: "held"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
-  unconfirmed: 0
+  claims: 53
+  confirmed: 52
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "446f071db8e7680b1fba8589a13ea741"
 ---
 
@@ -190,10 +192,12 @@ cost: Variable. Purview's Foundry page says managing policies for Foundry AI int
 impact: Low. Compliance and security administrators and Foundry agent owners notice it first; agent users notice only once a policy scoped to their agent blocks something.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] Why it matters; Governance guidance: Before rollout / applicability: Explicitly including user context is an independently documented alternative sufficient condition for current Foundry policy enforcement. | Found: Searched: Purview Foundry user context explicitly include user context data security policies; user_security_context Purview. Read Foundry policy note and linked OpenAI reference, then chat reference; found no passage establishing this alternative. | Fix: Replace the enforcement-condition sentence in Why it matters with 'Purview’s Foundry page says data security policies for Foundry interactions apply to API calls that use Microsoft Entra ID authentication with a user-context token.' Replace the Before rollout bullet with 'Ask Foundry developers which agents call models using Microsoft Entra ID authentication with a user-context token, since Purview’s Foundry page states that condition for policy enforcement today.' Source: https://learn.microsoft.com/purview/ai-azure-foundry.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: Microsoft Foundry is Microsoft's Azure platform for building AI apps and agents. | Found: Microsoft Foundry unifies agents, models, and tools under a single management grouping ... The platform provides streamlined management through unified role-based access control (RBAC), networking, and policies under one Azure resource provider namespace. | Fix: Add https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry to sources for the Foundry platform description. | Source: https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry
-- [supported, minor] Why it matters / behaviour: Foundry agents can use tools as well as respond to user requests. | Found: Most projects on Foundry center on an agent: a model paired with instructions and tools that can reason over a request and take action. | Fix: Cite https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry for the description of existing Foundry agents and their tools. | Source: https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry
-- [supported, minor] What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: The current DLP route documented on Purview's Foundry page blocks prompts by sensitive information type, rather than responses or tool results. | Found: Support today is only available for a DLP policy that blocks prompts based on sensitive information types. | Fix: Attribute repeated prompt-only statements specifically to Purview's Foundry page. Replace 'responses and tool results are not covered by it' with "Purview's Foundry page describes prompt-only blocking; Microsoft's developer guidance also describes Agent Framework middleware passing prompts and responses to Purview and enforcing DLP policies." Cite https://learn.microsoft.com/purview/developer/secure-ai-with-purview#protect-against-data-leaks-and-insider-risks for that qualification. | Source: https://learn.microsoft.com/purview/ai-azure-foundry
+- [supported, minor] What's changing / behaviour: Microsoft Foundry is Microsoft's Azure platform for building AI apps and agents. | Found: Microsoft Foundry unifies agents, models, and tools under a single management grouping | Fix: Add https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry to sources for the Foundry platform description. | Source: https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry
+- [supported, minor] Why it matters / behaviour: Foundry agents use tools and reason over user requests. | Found: Most projects on Foundry center on an agent: a model paired with instructions and tools that can reason over a request and take action. | Fix: Cite https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry for the statement about existing Foundry agents using tools. | Source: https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry
+- [supported, minor] What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: The current DLP route described on Purview's Foundry page blocks prompts by sensitive information type, not responses or tool results. | Found: Support today is only available for a DLP policy that blocks prompts based on sensitive information types. | Fix: Attribute prompt-only statements specifically to Purview's Foundry page. Replace 'responses and tool results are not covered by it' with "Purview's Foundry page describes prompt-only blocking; Microsoft's developer guidance also describes Agent Framework middleware passing prompts and responses to Purview and enforcing DLP policies." Cite https://learn.microsoft.com/purview/developer/secure-ai-with-purview#protect-against-data-leaks-and-insider-risks, which states 'Intercept and pass prompts and responses to Microsoft Purview' and 'Enforce your organization’s DLP policies in Microsoft Purview.' | Source: https://learn.microsoft.com/purview/ai-azure-foundry
 -->

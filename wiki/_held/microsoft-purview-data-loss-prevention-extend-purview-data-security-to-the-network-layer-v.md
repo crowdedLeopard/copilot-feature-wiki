@@ -108,18 +108,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 89 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-08"
+  status: "held"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 93
+  claims: 89
+  confirmed: 87
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "d2f9a1b5cd2b4722a97a8c592c64cf32"
 ---
 
@@ -231,12 +233,14 @@ cost: Medium. Learn requires Microsoft 365 E7, or Purview E5 (or equivalent) plu
 impact: Medium. Users in the configured pilot group can see uploads and prompts to AI and cloud apps blocked.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Change & support / applicability: QUIC (UDP) is not supported. | Found: Cloud firewall supports QUIC traffic acquisition and blocking. However, known client issues can affect QUIC connectivity on some platforms, so connections might succeed or fail depending on the client platform and application | Fix: Replace 'QUIC (UDP) is not supported' with 'To prevent QUIC traffic from bypassing HTTP inspection, acquire and block it with cloud firewall; applications without HTTP fallback might lose connectivity.' This is the current prerequisite in the already-cited https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering. Do not imply that QUIC acquisition and blocking enable content inspection of QUIC itself. | Source: https://learn.microsoft.com/entra/global-secure-access/how-to-configure-cloud-firewall-clients
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] title; What's changing: first paragraph / behaviour: Microsoft Entra Internet Access is part of Global Secure Access. | Found: Global Secure Access is the unifying term used for both Microsoft Entra Internet Access and Microsoft Entra Private Access. | Fix: Add https://learn.microsoft.com/entra/global-secure-access/overview-what-is-global-secure-access to sources for this product relationship. | Source: https://learn.microsoft.com/entra/global-secure-access/overview-what-is-global-secure-access
-- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: The printed Purview wizard path reaches Network and non-Microsoft secure browsers. | Found: Select Custom from the Categories list and then select Custom policy from the Regulations list. | Fix: Use Data loss prevention > Policies > + Create policy > Inline web traffic > Categories > Custom > Regulations > Custom policy > Choose where to enforce the policy > Network and non-Microsoft secure browsers. Categories and Regulations are omitted list headings; omitted app and user scope selections are permissible abbreviations. | Source: https://learn.microsoft.com/purview/dlp-create-policy-ai-network-data-security
-- [supported, minor] controls[1].ui; Governance controls: second row / admin-path: The printed Entra Content policies path reaches the Scan with Purview action. | Found: On the Basics tab: ... On the Rules tab: ... Select the appropriate option for the Action menu: ... To use data policies configured in Microsoft Purview, select Scan with Purview. | Fix: Use Global Secure Access > Secure > Content policies > + Create Policy > Basics > Rules > Add rule > Action > Scan with Purview. Basics contains the omitted name and description fields. Add rule is documented in the already-cited https://learn.microsoft.com/entra/global-secure-access/tutorial-internet-access-content-policies. | Source: https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering
+- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: The printed Purview wizard path reaches Network and non-Microsoft secure browsers. | Found: Select Custom from the Categories list and then select Custom policy from the Regulations list. | Fix: Use Data loss prevention > Policies > + Create policy > Inline web traffic > Categories > Custom > Regulations > Custom policy > Choose where to enforce the policy > Network and non-Microsoft secure browsers. Categories and Regulations are omitted list headings; omitted cloud-app and user scope selections are permissible abbreviations. | Source: https://learn.microsoft.com/purview/dlp-create-policy-ai-network-data-security
+- [supported, minor] controls[1].ui; Governance controls: second row / admin-path: The printed Entra Content policies path reaches the Scan with Purview action. | Found: On the Basics tab: ... On the Rules tab: ... Select the appropriate option for the Action menu: ... To use data policies configured in Microsoft Purview, select Scan with Purview. | Fix: Use Global Secure Access > Secure > Content policies > + Create Policy > Basics > Rules > Add rule > Action > Scan with Purview. Basics contains the omitted name and description fields. Add rule is explicitly documented in the already-cited https://learn.microsoft.com/entra/global-secure-access/tutorial-internet-access-content-policies, so the pre-check's missing phrase is not an invented step. | Source: https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering
 - [supported, minor] controls[2].ui; Governance controls: third row / admin-path: The printed Conditional Access path reaches Use Global Secure Access Security Profile. | Found: Set the Target resources to All internet resources with Global Secure Access. ... Under Session, select Use Global Secure Access Security Profile and select the security profile you created. | Fix: Use Identity > Protection > Conditional Access > + Create new policy > Target resources > All internet resources with Global Secure Access > Session > Use Global Secure Access Security Profile. The omitted target-resource scope selection is a permissible abbreviation. | Source: https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering
 - [contradicted, minor] Governance guidance compared with Governance controls / consistency: Every control the governance checklist asks administrators to check, set or monitor has a corresponding controls-table row. | Found: Checklist: Internet Access forwarding profile; a TLS inspection policy; link it to a security profile; Alerts and Activity explorer; GSA traffic logs. Table: Purview DLP policy; Entra content policy rule; security-profile user assignment. | Fix: The checklist's forwarding-profile, TLS-inspection, content-policy-to-security-profile link, Purview alerts/Activity explorer and GSA traffic-log steps have no corresponding table rows. Record this coverage gap; do not add rows as part of this correction.
 -->

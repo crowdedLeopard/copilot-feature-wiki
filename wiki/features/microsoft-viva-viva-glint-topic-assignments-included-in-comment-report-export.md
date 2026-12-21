@@ -106,15 +106,17 @@ changes:
     note: "Corrected the export delivery sentence to the documented ten-second download rule, removed an unsupported claim about suppression rules for exported spreadsheets, and completed the Copilot org-wide setting path."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-08"
+  status: "verified-with-gaps"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -212,4 +214,10 @@ Export comments, Report Template Access and Comment Analytics Languages are set 
 risk: Low. The topic column is added to an export that roles can already run, and the existing per-role Export comments setting still decides who can download verbatim comments.
 cost: Low. The change is part of Viva Glint, which needs a Viva Suite or Viva Glint subscription plan; the only added cost shown is admin and HR time to review export settings and brief report users.
 impact: Medium. Noticed by the HR business partners, senior leaders and admins who export Comments reports to spreadsheets, not by survey takers.
+-->
+
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] rationale: impact / behaviour: The Comments report is aimed at senior leaders, HR business partners and admins rather than survey takers. | Found: Comments ... Senior leaders, HRBPs (Human Resources Business Partners), admins (anyone who would benefit from looking across multiple groups for comparisons) | Fix: Add https://learn.microsoft.com/viva/glint/reports/survey-reports-overview to sources with the title 'Viva Glint reports'; it supports the audience described in the impact rationale. | Source: https://learn.microsoft.com/viva/glint/reports/survey-reports-overview
 -->

@@ -92,17 +92,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-08"
+  status: "verified-with-gaps"
+  date: "2026-12-21"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 84
+  confirmed: 83
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "6bb174b10451f575aa61c7036fdb6213"
 ---
@@ -201,4 +203,10 @@ The interactions can also be retained: Learn says to go to Data Lifecycle Manage
 risk: Medium. Prompts and responses from custom agents flow to Purview only where a developer adds the middleware, so the exposure that remains is agents built without it, and the DLP controls for this case are PowerShell-only.
 cost: Variable. Microsoft Learn lists a Microsoft 365 E5 licence and pay-as-you-go billing as prerequisites; the pay-as-you-go meter is billed through an Azure subscription, and no rate for this integration is quoted here.
 impact: Low. Developers and the security and compliance teams notice it; the Message Center post says there is no change to user experiences in Microsoft 365 services.
+-->
+
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist asks readers to check middleware type and ignore_exceptions even though those settings have no controls-table row. | Found: Require developers to say which Purview middleware type they attached and whether ignore_exceptions is set. | The two rows cover the policy that blocks content and the policy that captures interactions. | Fix: Remove the checklist bullet 'Require developers to say which Purview middleware type they attached and whether ignore_exceptions is set.' Keep the documented middleware discussion in Risk assessment.
 -->

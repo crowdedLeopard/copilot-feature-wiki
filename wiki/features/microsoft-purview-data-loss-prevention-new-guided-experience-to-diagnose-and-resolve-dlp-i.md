@@ -96,15 +96,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 79
+  claims: 81
+  confirmed: 81
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -213,8 +215,8 @@ cost: Variable. Security Copilot-powered insights consume Security Compute Units
 impact: Low. It is aimed at administrators and compliance staff who troubleshoot DLP; Microsoft's notice says there is no impact to user workflows.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: row 2 / admin-path: The Security Copilot Microsoft 365 data-access control is reached through Settings > Owner settings. | Found: In Security Copilot, go to Settings > Owner settings. | Fix: Set controls[1].ui.path and the matching table path to 'Settings > Owner settings > Allow Security Copilot to access data from your Microsoft 365 services'. The existing path stops on the correct page; the cited page supplies this setting label. | Source: https://learn.microsoft.com/copilot/security/privacy-data-security
+- [supported, minor] controls[1].ui; Governance controls: row 2 / admin-path: Security Copilot portal > Settings > Owner settings leads to the Microsoft 365 services data-access control page. | Found: In Security Copilot, go to **Settings** > **Owner settings**. | Fix: Set controls[1].ui.path and the corresponding rendered table path to 'Settings > Owner settings > Allow Security Copilot to access data from your Microsoft 365 services'. The cited page names this setting; the current path stops on the correct page. | Source: https://learn.microsoft.com/copilot/security/privacy-data-security
 -->

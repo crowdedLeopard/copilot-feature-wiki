@@ -101,15 +101,17 @@ changes:
     note: "Roadmap now lists Web alongside Desktop and Mac; re-checked the Workflows app controls and added the AI Builder premium-flow rule as context for the unpublished meter."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
   contradicted: 0
   attempts: 0
