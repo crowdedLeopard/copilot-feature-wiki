@@ -101,18 +101,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 59 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 63 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 61
-  unconfirmed: 1
+  claims: 63
+  confirmed: 59
+  unconfirmed: 2
   contradicted: 2
-  attempts: 0
+  attempts: 1
   hash: "4d97b07337a23c0de9bc42adba15d732"
 ---
 
@@ -216,11 +218,13 @@ cost: Variable. Insider Risk Management indicators for Box, Dropbox, Google Driv
 impact: Low. Insider risk administrators and analysts see the new template and any alerts it raises; monitored users see no change in their apps.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] Governance controls: paragraph after table / behaviour: The quick policy itself has no separate on/off switch. | Found: Searched: Insider Risk Management quick policy turn off. Read policies, including Stop scoring users in a policy and Delete a policy; results document creation, removal from scoring and deletion, not an explicit assurance that no separate switch exists. | Fix: Remove 'The quick policy itself has no separate on/off switch:' and begin the sentence 'The quick policy exists only once an administrator creates it'. The sources document creation, not the categorical absence of another control.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions; Scope: Prerequisites; Governance guidance; Open questions / applicability: The Microsoft Entra account-deletion check can be used instead of the HR connector for departure-triggered scoring. | Found: If you choose not to use the HR connector, select the User account deleted from Microsoft Entra option when configuring trigger events in the policy workflow. | Fix: Add: 'The policy templates page allows the Microsoft Entra account-deletion trigger without an HR connector, but the setup page lists the HR connector as required for departing-user data theft.' Cite https://learn.microsoft.com/purview/insider-risk-management-configure alongside https://learn.microsoft.com/purview/insider-risk-management-policy-templates. | Source: https://learn.microsoft.com/purview/insider-risk-management-policy-templates
-- [unsupported, minor] rationale: impact / behaviour: Monitored users see no change in their apps. | Found: Searched: Insider Risk Management policy monitored users notification source apps user experience. Read policies, configure and Defender app connectors; results describe detection and optional user notifications, not an assurance that users see no app changes. | Fix: Remove 'monitored users see no change in their apps' from the impact rationale.
-- [contradicted, minor] rationale: risk / default: Nothing is monitored until an administrator creates the policy and turns on the indicators. | Found: if ... you select these indicators only in global settings, you can review the user's potentially risky activity in the Activity explorer. If you don't define this user in an Insider Risk Management policy, the policy doesn't evaluate the user as a potential risk | Fix: Replace the risk rationale with: 'Low. The quick policy requires an unrestricted administrator to create it before it can generate policy alerts. Global indicators are disabled by default.' This limits the claim to the new policy, rather than incorrectly making its creation a prerequisite for global activity collection. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
-- [contradicted, minor] Governance guidance: Before rollout; At rollout / consistency: Every checklist control has a corresponding controls-table row. | Found: Confirm with FinOps that pay-as-you-go is linked ... Confirm which cloud apps are connected ... Check that the HR connector or the Microsoft Entra account-deletion check is in place ... Configure email notifications ... [Table: creation, indicators, roles, usage report] | Fix: Remove the checklist bullets that instruct readers to configure or check Azure billing linkage, Defender app connections, departure-signal configuration and email notifications: none has its own control row. Retain the existing prerequisite and notification facts in Scope and Risk assessment; do not add control rows.
+- [supported, minor] Risk assessment: Autonomy & actions; Scope: Prerequisites; Governance guidance; Open questions / applicability: The departing-users template can use either an HR connector or Microsoft Entra account deletion as its departure trigger. | Found: If you choose not to use the HR connector, select the User account deleted from Microsoft Entra option when configuring trigger events in the policy workflow. | Fix: After the departure-trigger sentence, add: 'The policy templates page permits the Microsoft Entra account-deletion trigger without an HR connector, but the setup page lists the HR connector as required for departing-user data theft.' Cite https://learn.microsoft.com/purview/insider-risk-management-configure alongside the existing policy templates source. | Source: https://learn.microsoft.com/purview/insider-risk-management-policy-templates
+- [contradicted, minor] rationale: risk / default: Nothing is monitored until an administrator creates the policy and turns on its indicators. | Found: if ... you select these indicators only in global settings, you can review the user's potentially risky activity in the Activity explorer. If you don't define this user in an Insider Risk Management policy, the policy doesn't evaluate the user as a potential risk | Fix: Replace the risk rationale with: 'Low. The quick policy requires an unrestricted administrator to create it before it can generate policy alerts. Global indicators are disabled by default.' This removes the incorrect claim that policy creation is required for activity collection. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
+- [unsupported, minor] rationale: impact / behaviour: Monitored users see no change in their apps. | Found: Searched: Insider Risk Management monitored users source apps user experience notification quick policy block activity. Read policies, configure, Defender app connectors and workflow search excerpts; none guarantees unchanged source-app user experience. | Fix: Remove '; monitored users see no change in their apps' from the impact rationale.
+- [contradicted, minor] Governance guidance: Before rollout; At rollout; Governance controls / consistency: Every control the governance checklist tells administrators to check or configure appears in the controls table. | Found: Checklist: confirm Azure billing linkage; confirm connected cloud apps; check departure signals; configure email notifications. Table: quick-policy creation, global indicators, role-group membership, pay-as-you-go reporting. | Fix: Remove the checklist bullets beginning 'Confirm with FinOps', 'Confirm which cloud apps', 'Check that the HR connector', and 'Configure email notifications': these controls have no table rows. Retain their existing factual descriptions in Cost and licensing, Scope and Risk assessment; do not add rows.
 -->

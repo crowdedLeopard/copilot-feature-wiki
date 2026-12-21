@@ -85,15 +85,17 @@ changes:
     note: "Current preview target: March CY2027; general availability target: April CY2027. Learn does not yet describe the feature."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-05"
+  date: "2026-12-21"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 40
+  confirmed: 40
   unconfirmed: 0
   contradicted: 0
   attempts: 0

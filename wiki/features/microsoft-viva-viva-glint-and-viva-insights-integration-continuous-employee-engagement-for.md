@@ -87,15 +87,17 @@ changes:
     note: "New briefing: planned continuous Viva Insights metrics in Viva Glint, with the integration's consent, exclusion and role-access controls."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -196,8 +198,8 @@ cost: Low. The integration already needs a Viva Suite or Viva Glint subscription
 impact: Medium. Leaders and managers who read Viva Glint survey results are the people who see the metrics; the roadmap describes no change for other employees.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance guidance: Before rollout; rendered controls table / admin-path: Configuration > Microsoft Viva Integrations > Viva Insights > Import Viva Insights data > Manage Integration reaches the page for imported attributes and their role access. | Found: Select Manage Integration. The Import Viva Insights data page opens. ... Use the ellipses next to each behavior to open a dropdown menu, providing options for you to edit, customize, or delete. | Fix: Extend the existing-integration path to 'Configuration > Microsoft Viva Integrations > Viva Insights > Import Viva Insights data > Manage Integration > attribute > Edit' in controls[2].ui and the rendered table. In the checklist, give this same route when reviewing existing attribute roles. The cited page then says to check or uncheck roles or filters. | Source: https://learn.microsoft.com/viva/glint/setup/insights-to-glint
+- [supported, minor] controls[2].ui; Governance guidance: Before rollout; rendered controls table / admin-path: Configuration > Microsoft Viva Integrations > Viva Insights > Import Viva Insights data > Manage Integration reaches the existing integration's imported attributes and role-access page. | Found: Select Manage Integration. The Import Viva Insights data page opens. ... Use the ellipses next to each behavior to open a dropdown menu, providing options for you to edit, customize, or delete. | Fix: Extend controls[2].ui and the rendered route to 'Configuration > Microsoft Viva Integrations > Viva Insights > Import Viva Insights data > Manage Integration > attribute > Edit'. Give this same route in the checklist when reviewing existing attribute roles; the cited page then says to check or uncheck roles or filters. | Source: https://learn.microsoft.com/viva/glint/setup/insights-to-glint
 -->

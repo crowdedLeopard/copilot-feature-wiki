@@ -98,15 +98,17 @@ changes:
     note: "Corrected the Graph monitoring guidance: Tenant Configuration Management works only with tenant-level policies and fails for this setting if it is configured in any group-level Cloud Policy."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 71 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 70
+  claims: 64
+  confirmed: 63
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -201,9 +203,9 @@ cost: Low. Copilot Notebooks need the Microsoft Copilot licence; Microsoft publi
 impact: Medium. Users who hold the Copilot licence and work in OneNote in the browser notice a new Create Copilot Notebook entry; other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; controls[0].note; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the Copilot Pages and Notebooks policy setting. | Found: Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in `monitorOnly` mode, or applies a desired-state baseline once in `applyOnce` mode. | Fix: Keep the call. Add to controls[0].note and its rendered note: 'To set the policy, set mode to applyOnce and baseline.resources[].properties.value to "0" (disabled) or "1" (enabled) for resourceType microsoft.copilot.copilotpagesnotebooks.' The mode is documented at https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta and value at https://learn.microsoft.com/graph/utcm-copilot-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
-- [unsupported, minor] rationale: impact / behaviour: Users other than Copilot-licensed users working in OneNote in the browser see no change. | Found: Searched: "OneNote on the web" "Copilot Notebooks" "unlicensed"; "OneNote" "Create Copilot Notebook" license users. Read release-notes, cpcn-requirements and Copilot overview excerpts; no passage states that every other user's interface remains unchanged. | Fix: Remove '; other users see no change' from the impact rationale. Keep: 'Medium. Users who hold the Copilot licence and work in OneNote in the browser notice a new Create Copilot Notebook entry.'
+- [supported, minor] controls[0].api; controls[0].note; rendered Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the Copilot Pages and Notebooks policy. | Found: Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode. | Fix: Keep the call. Add to controls[0].note and the rendered note: 'To set the policy, set mode to applyOnce and baseline.resources[].properties.value to "0" (disabled) or "1" (enabled), using resourceType microsoft.copilot.copilotpagesnotebooks.' The mode is documented at https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta and value at https://learn.microsoft.com/graph/utcm-copilot-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [unsupported, minor] rationale: impact / behaviour: Everyone other than Copilot-licensed users working in OneNote in the browser sees no change. | Found: Searched: "OneNote" "Create Copilot Notebook" license unlicensed browser. Read release-notes, cpcn-requirements and licensing excerpts; none states that all other users' interfaces remain unchanged. | Fix: Remove '; other users see no change' from the impact rationale. Keep: 'Medium. Users who hold the Copilot licence and work in OneNote in the browser notice a new Create Copilot Notebook entry.'
 -->

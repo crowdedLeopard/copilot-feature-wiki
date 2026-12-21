@@ -105,15 +105,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-21"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -215,8 +217,8 @@ cost: Low. Insider Risk Management is included in the plans the Microsoft Purvie
 impact: Low. Only Insider Risk Management administrators and the analysts who triage its alerts notice the change, through which activities are scored and alerted.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Scope; controls[].scope; controls[0].note; Governance controls / applicability: Global exclusions apply across all IRM policies in the tenant and therefore affect policy-scoped users. | Found: These types of exclusions apply to every trigger and indicator for all policies that you create within a tenant. | Fix: Add https://learn.microsoft.com/purview/insider-risk-management-settings-detection-groups to sources and cite it for the statement that global exclusions apply to all policies within a tenant. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-detection-groups
+- [supported, minor] Why it matters; Scope; controls[].scope; controls[0].note; Governance controls / applicability: Global exclusions apply across all policies in a tenant and consequently affect the users those policies cover. | Found: These types of exclusions apply to every trigger and indicator for all policies that you create within a tenant. | Fix: Add https://learn.microsoft.com/purview/insider-risk-management-settings-detection-groups to sources and cite it for the statement that global exclusions apply to all policies within a tenant. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-detection-groups
 -->

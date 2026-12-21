@@ -74,18 +74,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 56
+  confirmed: 55
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "32c849ea25f35cb62518b101832545c3"
 ---
 
@@ -175,8 +177,10 @@ cost: Medium. Voice currently requires a Microsoft Copilot licence, and Microsof
 impact: Medium. Users of Outlook for iOS and Android who hold a Copilot licence notice it; others do not see voice, according to Microsoft's FAQ.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn has no page for this Outlook feature, so the inbox-action description rests only on the roadmap. | Found: Copilot in the Outlook mobile app now supports a voice-based inbox catch-up experience. | Fix: Replace 'Microsoft Learn has no page for this Outlook feature.' with 'Microsoft Learn's December 15, 2026 release notes describe voice-based inbox catch-up in Outlook mobile.' Replace 'What follows about the inbox actions themselves is the roadmap's description.' with 'The roadmap and those release notes describe the inbox actions.' Add https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026 to sources. | Source: https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: Microsoft 365 Copilot has a paid add-on licensing route, supporting the page's add-on model. | Found: For users with the paid add-on Microsoft 365 Copilot license, they can toggle between web and work within the Microsoft Copilot app. | Fix: Keep the documented add-on route, but add to licensing.notes and the Licence paragraph: "Microsoft's licensing page also says Microsoft Copilot is available with Microsoft 365 E7, so E7 users do not need a separate Copilot add-on." Cite https://learn.microsoft.com/copilot/plan/copilot-license-options, read in this run, which says "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on". Change the cost rationale's opening to "Medium for users needing the paid Copilot add-on; Microsoft 365 E7 includes Copilot." | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
+- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: Microsoft 365 Copilot has a paid add-on licensing route. | Found: For users with the paid add-on Microsoft 365 Copilot license, they can toggle between web and work within the Microsoft Copilot app. | Fix: Keep the documented add-on route, but add to licensing.notes and the Licence paragraph: 'Microsoft's licensing page also says Microsoft Copilot is available with Microsoft 365 E7, so E7 users do not need a separate Copilot add-on.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options, read in this run: 'Microsoft Copilot is available with Microsoft 365 E7 or as an add-on'. Change the cost rationale's opening to 'Medium for users needing the paid Copilot add-on; Microsoft 365 E7 includes Copilot.' | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
 -->

@@ -25,6 +25,9 @@ sources:
   - title: "Admin tasks for Answers in Viva Engage"
     url: "https://learn.microsoft.com/viva/engage/eac-answers-admin-scenarios"
     kind: "learn"
+  - title: "Answers in Viva Engage: Frequently asked questions"
+    url: "https://learn.microsoft.com/viva/engage/eac-answers-faq"
+    kind: "learn"
   - title: "Viva Engage service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description"
     kind: "learn"
@@ -73,7 +76,7 @@ controls:
     note: "Engage admin or Answers admin role. Removing a topic also removes all applications of the topic and can't be undone."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-20"
+updated: "2026-12-21"
 roadmapModified: "2026-11-19T01:58:21"
 changes:
   - date: "2026-12-04"
@@ -86,19 +89,23 @@ changes:
     note: "Corrected Why it matters: removed the unsupported statement that topic notifications change neither data access nor spend."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-21"
+    note: "Corrected the Autonomy & actions risk to the roadmap's wording, reworded the open question on availability without Answers, and added the Answers FAQ's Knowledge service plan requirement to Cost and licensing."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-20"
-  version: 2
+  status: "verified"
+  date: "2026-12-21"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
+  claims: 49
   confirmed: 49
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 2
-  hash: "a9a4eaaf95d4f195ab4f612667665aaf"
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "44fc9316828bb640a86a7187f11fc94c"
 ---
 
 ## What's changing
@@ -124,7 +131,7 @@ Because subscribing is each user's choice, users who never select the plus sign 
 - No identity change is described for this feature; it is a choice each user makes in Viva Engage.
 
 **Autonomy & actions**
-- As described, the feature sends a bell notification and takes no action on content.
+- The roadmap describes the feature as sending a Viva Engage bell notification.
 
 **Change & support**
 - Users who follow a topic with the Bell icon and expect notifications will not get them until they also subscribe with the plus sign; expect questions to the helpdesk.
@@ -134,6 +141,8 @@ Because subscribing is each user's choice, users who never select the plus sign 
 ## Cost and licensing
 
 **Licence.** The [Viva Engage service description](https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description) lists Topics and Hashtags as available in its Small Business, Enterprise and Education columns. The [Viva Engage setup requirements](https://learn.microsoft.com/viva/engage/setup) page says the Viva Engage Core service plan, which comes with Microsoft 365, enables Engage core experiences and the Answers in Viva core experiences. Where a tenant enforces Viva Engage licensing, each user needs a Microsoft 365 licence and a Viva Engage Core Service Plan. Neither page names topic notifications, and no licence specific to them is published.
+
+The [Answers FAQ](https://learn.microsoft.com/viva/engage/eac-answers-faq) says the Answers experience requires the Viva Engage Knowledge service plan and describes topic subscription within Answers for licensed users; this differs from the setup page's reference to Answers core experiences.
 
 **Meter.** The service description publishes no meter or charge for topic notifications.
 
@@ -181,7 +190,7 @@ The legacy Viva Engage (Yammer) REST API documents `POST subscriptions` and `DEL
 
 - Do topic subscription notifications reach the Teams Activity feed or email as well as the Viva Engage bell? Watch the Answers admin page on Microsoft Learn.
 - How are notifications handled for a post in a private community tagged with a topic that non-members have subscribed to?
-- Is topic subscription available to users without Answers in Viva, given that Learn describes it only on the Answers admin page?
+- Is topic subscription available to users without Answers in Viva?
 - Does the Teams page's statement that Engage experiences in Teams aren't available in GCC cover topic notifications, when the roadmap lists GCC and Teams?
 - Will Microsoft add an admin setting or report for topic subscriptions? Watch Message center and the Viva Engage admin center documentation.
 
@@ -189,13 +198,4 @@ The legacy Viva Engage (Yammer) REST API documents `POST subscriptions` and `DEL
 risk: Low. Nothing happens until a user subscribes to a topic, and what the feature adds is a bell notification inside Viva Engage.
 cost: Low. Topics and Hashtags are listed for Small Business, Enterprise and Education plans in the Viva Engage service description, and no separate licence or meter is published; the cost is explaining the feature to users.
 impact: Low. The notifications go to users who choose to subscribe to a topic; following a topic, by contrast, sends none.
--->
-
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action on content. | Found: Searched: Viva Engage topic subscription notifications private communities permissions identity content actions. Read roadmap and Answers admin guide; they describe notifications but do not state that the feature takes no action on content. | Fix: Replace 'As described, the feature sends a bell notification and takes no action on content.' with 'The roadmap describes the feature as sending a Viva Engage bell notification.'
-- [contradicted, blocker] Open questions: availability without Answers / absence: Microsoft Learn describes topic subscription only on the Answers admin page. | Found: Viva Engage supports a simplified topics experience as a subset of Answers. Licensed users can subscribe to topics in Answers' Discover new topics panel. | Fix: Replace the open question with 'Is topic subscription available to users without Answers in Viva?' Remove the assertion that Learn describes subscription only on the Answers admin page. | Source: https://learn.microsoft.com/viva/engage/eac-answers-faq
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and licensing.notes; Cost and licensing / licensing: The licensing model is included, based on Topics and Hashtags availability and the Microsoft 365 Viva Engage Core service plan. | Found: Viva Engage Core or Yammer enterprise | Engage core experiences and the Answers in Viva core experiences ... | Microsoft 365 | Fix: Keep the product-level Core licensing description, but add: 'The Answers FAQ says the Answers experience requires the Viva Engage Knowledge service plan and describes topic subscription within Answers for licensed users; this differs from the setup page's reference to Answers core experiences.' Cite https://learn.microsoft.com/viva/engage/eac-answers-faq. Do not resolve that difference by assuming all Core users can access the Answers subscription screen. | Source: https://learn.microsoft.com/viva/engage/setup
 -->

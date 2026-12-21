@@ -46,20 +46,20 @@ sources:
   - title: "Create a rule to file mail items from a manager and flag them for follow-up"
     url: "https://learn.microsoft.com/office/client-developer/outlook/pia/how-to-create-a-rule-to-file-mail-items-from-a-manager-and-flag-them-for-follow-up"
     kind: "learn"
-  - title: "Whether users can create and edit inbox rules, including rules with the desktop alert action (Exchange admin center)"
+  - title: "View or modify policy properties in Exchange Online for Outlook on the web and the new Outlook for Windows"
     url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties"
     kind: "learn"
-  - title: "Whether users can create and edit inbox rules, including rules with the desktop alert action (PowerShell)"
+  - title: "Set-OwaMailboxPolicy"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps"
     kind: "learn"
 videos: []
-related: ["outlook-emails-marked-with-external-to-be-supported-as-rules-conditions","outlook-manage-multiple-inbox-rules-at-once","outlook-instantly-find-rules-quick-steps-and-more-by-name"]
+related: ["outlook-rule-to-display-desktop-alert","outlook-play-a-sound-rule"]
 controls:
   - governs: "Whether users can create and edit inbox rules, including rules with the desktop alert action"
     scope: "user"
     ui:
       surface: "Exchange admin center"
-      path: "Roles > Outlook web app policies > policy > Manage features > Information management > Inbox Rules"
+      path: "Roles > Outlook web app policies > policy > Details > Features > Manage features > Edit features > Information management > Inbox Rules"
       docs: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties"
     api:
       kind: "powershell"
@@ -73,7 +73,7 @@ controls:
     note: "Only the Inbox Rules feature as a whole is documented as an admin control at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-21"
 roadmapModified: "2026-11-25T00:10:31"
 changes:
   - date: "2026-12-04"
@@ -86,19 +86,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 44 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-21"
+    note: "Removed the At rollout instruction giving users the new Outlook rule-editing path, and gave the full Exchange admin center path to the Inbox Rules setting."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-20"
-  version: 2
+  status: "verified"
+  date: "2026-12-21"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 42
+  claims: 40
+  confirmed: 40
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "fbc6c08d829e6e3f1e2bd9ec43d400f1"
+  contradicted: 0
+  attempts: 0
+  hash: "d627143d9e17311ed00301c7916ff911"
 ---
 
 ## What's changing
@@ -155,7 +159,6 @@ The action is part of Outlook's inbox rules and carries no separate licence or m
 - Brief the helpdesk that classic Outlook desktop-alert rules are client-only and may need to be recreated in new Outlook with the **Display a Desktop Alert** action.
 
 ### At rollout
-- Tell users moving to new Outlook how to add the action to an existing rule: go to **Settings > Mail > Rules > rule > More actions > Edit rule**, then select **Add an action**.
 - Test one rule that moves mail to a folder and shows an alert, in both new Outlook for Windows and Outlook on the web, and record how each client behaves for your support notes.
 
 ### After rollout
@@ -168,7 +171,7 @@ The action is part of Outlook's inbox rules and carries no separate licence or m
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can create and edit inbox rules, including rules with the desktop alert action</strong><br><small>User</small><br><small class="controls__note">Applies to the mailboxes the Outlook on the web mailbox policy is assigned to, and to new Outlook for Windows. Governs all rules, not this action alone. Default: enabled.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Roles › Outlook web app policies › policy › Manage features › Information management › Inbox Rules <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &lt;policy name&gt; -RulesEnabled $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create and edit inbox rules, including rules with the desktop alert action</strong><br><small>User</small><br><small class="controls__note">Applies to the mailboxes the Outlook on the web mailbox policy is assigned to, and to new Outlook for Windows. Governs all rules, not this action alone. Default: enabled.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Roles › Outlook web app policies › policy › Details › Features › Manage features › Edit features › Information management › Inbox Rules <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &lt;policy name&gt; -RulesEnabled $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Admin switch for the Display a Desktop Alert rule action on its own</strong><br><small>Tenant</small><br><small class="controls__note">Only the Inbox Rules feature as a whole is documented as an admin control at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -188,13 +191,4 @@ The cmdlet reference describes `RulesEnabled` as controlling server-side rules i
 risk: Low. The action shows the user an alert about mail already in their own mailbox, and nothing happens until a user adds it to a rule.
 cost: Low. Microsoft publishes no separate licence or meter for the rule action; it sits inside Outlook, which users already need a licence for. The only cost is helpdesk time for rule questions.
 impact: Low. Only users who choose to add the action to a rule notice it; Microsoft does not describe any change to existing rules or default notifications.
--->
-
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: At rollout / admin-path: In new Outlook users reach rule editing through Settings > Mail > Rules > rule > More actions > Edit rule. | Found: Edit an inbox rule in new Outlook for Windows: 1. Go to File > Settings. 2. Select Mail > Rules. 3. In the rule you want to edit, select More actions (...) > Edit rule. | Fix: Replace the At rollout instruction with: 'Tell users moving to new Outlook for Windows how to add the action to an existing rule: go to File > Settings > Mail > Rules > rule > More actions > Edit rule, then select Add an action.' The cited support article now explicitly begins at File. | Source: https://support.microsoft.com/office/manage-email-messages-by-using-rules-in-outlook-c24f5dea-9465-4df4-ad17-a50704d66c59
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Exchange admin center route is Roles > Outlook web app policies > policy > Manage features > Information management > Inbox Rules. | Found: In the EAC, go to Roles > Outlook web app policies. ... In the Details flyout ... Features: Select Manage features. In the Edit features flyout ... Information management | Fix: Use 'Roles > Outlook web app policies > policy > Details > Features > Manage features > Edit features > Information management > Inbox Rules' in controls[0].ui and the rendered table. The already-cited create-outlook-web-app-mailbox-policy page supplies the Inbox Rules label under Information management. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist tells readers to configure a user rule action, but that control has no corresponding controls-table row. | Found: Tell users ... Edit rule, then select Add an action. | The controls table contains only Inbox Rules policy access and an absent action-specific tenant switch. | Fix: The At rollout checklist step for editing a user rule and selecting Add an action has no corresponding table row; the existing rows describe administrative policy controls, not the user rule setting.
 -->

@@ -103,15 +103,17 @@ changes:
     note: "Corrected the Android Enterprise allowed-accounts admin path, extended the app protection path to Access requirements and Conditional launch, and narrowed the selective wipe and autonomy statements."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -211,10 +213,10 @@ cost: Low. Intune app protection already needs an Intune licence for each user w
 impact: Medium. Outlook for Android users who work across several organisations or mailboxes notice it; Learn describes stricter copy and screenshot behaviour in Outlook's combined views, which could reach more users if Android follows it.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Intune managed-device Outlook configuration route reaches Allow only work or school accounts. | Found: For Targeted app, choose Select app, and then, on the Associated app blade, choose Microsoft Outlook. ... select Require for Allow only work or school accounts. | Fix: Use 'Apps > App configuration policies > Add > Managed devices > Basics > Android Enterprise > All Profile Types > Targeted app > Select app > Associated app > Microsoft Outlook > Settings > Use configuration designer > Configure email account settings > Allow only work or school accounts'. Add to the note: 'Select Yes for Configure email account settings, then Require for Allow only work or school accounts.' The omitted app-selection route selects the target, so this is a minor rather than a wrong path. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune
-- [supported, minor] controls[2].api; controls[2].note; Governance controls table / command: POST /v1.0/deviceAppManagement/androidManagedAppProtections configures Android data protection, PIN and conditional access requirements through request-body properties. | Found: POST https://graph.microsoft.com/v1.0/deviceAppManagement/androidManagedAppProtections "allowedOutboundClipboardSharingLevel": "managedAppsWithPasteIn", "pinRequired": true, "minimumRequiredOsVersion": "Minimum Required Os Version value" | Fix: Append to controls[2].note: 'The request body sets allowedOutboundClipboardSharingLevel and screenCaptureBlocked for data protection, pinRequired for PIN access, and minimumRequiredOsVersion for an operating-system launch requirement.' These properties are documented in the cited v1.0 reference; the method and versioned path are correct. | Source: https://learn.microsoft.com/graph/api/intune-mam-androidmanagedappprotection-create?view=graph-rest-1.0
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: Apps > App selective wipe > Create wipe request reaches the Intune pane for a user-and-device corporate-data wipe. | Found: Select Apps > App selective wipe > Create wipe request. ... Select Select user ... Select Select the device ... Select Create to make a wipe request. | Fix: Extend the route to 'Apps > App selective wipe > Create wipe request > Select user > user > Select the device > device > Create'. The current route stops on the correct pane but before the action that creates the request. | Source: https://learn.microsoft.com/intune/app-management/protection/wipe-corporate-data
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed managed-device Outlook configuration path reaches Allow only work or school accounts. | Found: For Targeted app, choose Select app, and then, on the Associated app blade, choose Microsoft Outlook. ... select Require for Allow only work or school accounts. | Fix: Use 'Apps > App configuration policies > Add > Managed devices > Basics > Android Enterprise > All Profile Types > Targeted app > Select app > Associated app > Microsoft Outlook > Settings > Use configuration designer > Configure email account settings > Allow only work or school accounts'. Add to the note: 'Select Yes for Configure email account settings, then Require for Allow only work or school accounts.' The omitted route chooses the target app, so this is a minor. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune
+- [supported, minor] controls[2].api; controls[2].note; Governance controls table / command: POST /v1.0/deviceAppManagement/androidManagedAppProtections configures Android data protection, PIN and conditional-launch requirements. | Found: POST https://graph.microsoft.com/v1.0/deviceAppManagement/androidManagedAppProtections "allowedOutboundClipboardSharingLevel": "managedAppsWithPasteIn", "pinRequired": true, "minimumRequiredOsVersion": "Minimum Required Os Version value" | Fix: Append to controls[2].note: 'The request body sets allowedOutboundClipboardSharingLevel and screenCaptureBlocked for data protection, pinRequired for PIN access, and minimumRequiredOsVersion for an operating-system launch requirement.' These properties are documented in the cited v1.0 reference. | Source: https://learn.microsoft.com/graph/api/intune-mam-androidmanagedappprotection-create?view=graph-rest-1.0
+- [supported, minor] controls[3].ui; Governance controls table; Governance guidance: After rollout / admin-path: Apps > App selective wipe > Create wipe request reaches the pane for removing a user's organisational app data on a selected device. | Found: Select Apps > App selective wipe > Create wipe request. ... Select Select user ... Select Select the device ... Select Create to make a wipe request. | Fix: Extend the route to 'Apps > App selective wipe > Create wipe request > Select user > user > Select the device > device > Create'. The existing route stops on the correct pane before creating the request. | Source: https://learn.microsoft.com/intune/app-management/protection/wipe-corporate-data
 -->

@@ -117,15 +117,17 @@ changes:
     note: "Corrected: Communication Compliance has its own username pseudonymisation setting, so the open pseudonymisation question now covers only DLP alerts and Defender."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-21"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -229,8 +231,8 @@ cost: Low. Insider Risk Management is included in the Microsoft 365 E5/A5/G5 and
 impact: Low. Only security and compliance analysts notice: DLP alerts, Communication Compliance alerts and Defender user pages gain insider risk severity and activity context.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Data exposure / behaviour: With Show anonymized versions of usernames selected, Communication Compliance Analysts see pseudonyms across the Communication Compliance experience. | Found: User names are anonymized to prevent users in Communication Compliance Analysts role group from seeing who is associated with policy alerts. ... However, user names are displayed when adding new users to existing policies or when assigning users to new policies. | Fix: Add to this sentence: 'However, user names are displayed when adding new users to existing policies or when assigning users to new policies.' This qualification is stated at https://learn.microsoft.com/purview/communication-compliance-plan. | Source: https://learn.microsoft.com/purview/communication-compliance-plan
+- [supported, minor] Risk assessment: Data exposure / behaviour: With Show anonymized versions of usernames selected, Communication Compliance Analysts see pseudonyms across the Communication Compliance experience. | Found: For example, a user 'Grace Taylor' appears with a randomized pseudonym such as 'AnonIS8-988' in all areas of the Communication Compliance experience. ... However, user names are displayed when adding new users to existing policies or when assigning users to new policies. | Fix: Add after this sentence: 'However, user names are displayed when adding new users to existing policies or when assigning users to new policies.' This qualification is stated at https://learn.microsoft.com/purview/communication-compliance-plan. | Source: https://learn.microsoft.com/purview/communication-compliance-plan
 -->

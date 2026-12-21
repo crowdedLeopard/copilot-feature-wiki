@@ -17,14 +17,20 @@ impact: "medium"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Not yet published. Microsoft Learn has not published which user licence covers Ink Canvas at the time of writing (December 2026), and the roadmap item does not say which licence, or which Copilot licence or meter, covers it."
+  model: "mixed"
+  notes: "Inking and non-AI features are available without a Microsoft 365 subscription. Copilot-powered features require an eligible Microsoft 365 subscription, and AI usage limits apply. Confirm the intended account and subscription provide AI access; installing the app alone does not establish eligibility."
 audiences: ["m365-admin","compliance","change-adoption"]
 tags: ["ink-canvas","sharepoint-embedded","data-subject-requests","powershell","copilot","retention"]
 sources:
   - title: "Microsoft 365 Roadmap: Introducing Ink Canvas for capturing and developing ideas with pen and touch"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=571190"
     kind: "roadmap"
+  - title: "What is Ink Canvas?"
+    url: "https://learn.microsoft.com/training/modules/surface-ink-canvas/2-what-is-ink-canvas"
+    kind: "learn"
+  - title: "Accessing Ink Canvas"
+    url: "https://learn.microsoft.com/training/modules/surface-ink-canvas/3-accessing-ink-canvas"
+    kind: "learn"
   - title: "Office 365 Data Subject Requests for the GDPR and CCPA"
     url: "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365"
     kind: "learn"
@@ -115,7 +121,7 @@ controls:
     note: "Copies each canvas to the target's container, then deletes it from the source. The target must have opened Ink Canvas once. Set-InkCanvasOwner moves a single canvas."
 confidence: "medium"
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-21"
 roadmapModified: "2026-12-04T23:15:54"
 changes:
   - date: "2026-12-05"
@@ -136,28 +142,32 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 80 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-21"
+    note: "Corrected: describes Ink Canvas's Copilot features and their licensing (non-AI features need no Microsoft 365 subscription; Copilot features need an eligible one) from Microsoft's Surface training, and notes that the training describes it as preinstalled on Surface Pro 12-inch (2nd Edition)."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
+version: 5
 verification:
-  status: "held"
-  date: "2026-12-20"
-  version: 4
+  status: "verified"
+  date: "2026-12-21"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
+  claims: 77
   confirmed: 77
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "16f7d39baf552fc42afe2499b7b16619"
+  contradicted: 0
+  attempts: 0
+  hash: "fa02ae3ac8cad8741cd08a8d57f35e27"
 ---
 
 ## What's changing
 
-Microsoft plans Ink Canvas, a space in Microsoft 365 for capturing and developing ideas with pen, touch and Copilot. Microsoft's data subject request guide describes Ink Canvas's gallery and in-app export and deletion tools ([Office 365 Data Subject Requests for the GDPR and CCPA](https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365)); its Copilot behaviour is not yet described.
+Microsoft plans Ink Canvas, a space in Microsoft 365 for capturing and developing ideas with pen, touch and Copilot. Microsoft's data subject request guide describes Ink Canvas's gallery and in-app export and deletion tools ([Office 365 Data Subject Requests for the GDPR and CCPA](https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365)); Microsoft's Surface training describes Text Generation for turning canvas content into text and Copilot for understanding and shaping selected canvas content ([What is Ink Canvas?](https://learn.microsoft.com/training/modules/surface-ink-canvas/2-what-is-ink-canvas)).
 
 On the admin side, a PowerShell module, InkCanvasAdmin, lists Ink Canvas canvases "stored in SharePoint Embedded (SPE) containers" and returns each canvas's ID, owner, container ID, size and timestamps. Its cmdlets export, delete and transfer canvases, and Microsoft describes them as covering "GDPR/CCPA Data Subject Request (DSR) compliance operations". The transfer cmdlets copy a canvas into the target user's SharePoint Embedded container and then delete it from the source user's container.
 
-The roadmap item is **In development**, with general availability targeted for **April CY2027** on Desktop and Web, in the Worldwide (Standard Multi-Tenant) cloud. The admin cmdlet reference is already published on Microsoft Learn while the feature itself is still in development.
+The roadmap item is **In development**, with general availability targeted for **April CY2027** on Desktop and Web, in the Worldwide (Standard Multi-Tenant) cloud. The admin cmdlet reference is already published on Microsoft Learn while the feature itself is still in development. The roadmap still lists In development, while Microsoft's Surface training already describes Ink Canvas as preinstalled on Surface Pro 12-inch (2nd Edition) and downloadable on other supported Windows devices ([Accessing Ink Canvas](https://learn.microsoft.com/training/modules/surface-ink-canvas/3-accessing-ink-canvas)).
 
 ## Why it matters
 
@@ -169,7 +179,7 @@ Microsoft has not stated what happens on arrival: whether Ink Canvas appears for
 
 **Data exposure**
 - Canvases are stored in SharePoint Embedded containers. Microsoft's SharePoint Embedded planning page says retention policies "configured for all SharePoint sites apply to all SharePoint sites and all containers in SharePoint Embedded", and that eDiscovery for all SharePoint sites includes SharePoint Embedded containers. Policies scoped to selected sites will miss canvases unless their container URLs are added.
-- What Copilot reads from a canvas, and where that processing happens, is not described.
+- Microsoft's Surface training describes Copilot working with selected canvas content ([What is Ink Canvas?](https://learn.microsoft.com/training/modules/surface-ink-canvas/2-what-is-ink-canvas)); the processing location is not documented for Ink Canvas.
 
 **Security & identity**
 - The InkCanvasAdmin module needs an app registration with the Microsoft Graph application permissions Sites.FullControl.All and FileStorageContainer.Selected, and supports client-credentials sign-in with a client secret. Treat that app and its secret as a privileged credential: limit its owners and where the secret is kept.
@@ -185,7 +195,7 @@ Microsoft has not stated what happens on arrival: whether Ink Canvas appears for
 
 ## Cost and licensing
 
-**Licence:** not yet published. Microsoft Learn has not published which user licence covers Ink Canvas at the time of writing (December 2026), and the roadmap item names only "Microsoft 365". Because the roadmap description includes Copilot, check whether any part of Ink Canvas needs a Microsoft 365 Copilot licence or draws on a meter when Microsoft publishes it.
+**Licence:** Inking and non-AI features are available without a Microsoft 365 subscription. Copilot-powered features require an eligible Microsoft 365 subscription, and AI usage limits apply. Confirm the intended account and subscription provide AI access; installing the app alone does not establish eligibility ([What is Ink Canvas?](https://learn.microsoft.com/training/modules/surface-ink-canvas/2-what-is-ink-canvas)).
 
 **Meter and storage:** SharePoint Embedded publishes storage, archived storage, API transaction and egress meters ([Choose a billing model](https://learn.microsoft.com/sharepoint/dev/embedded/plan/choose-billing-model)). Which tenant pays for Ink Canvas's container type is not yet published. SharePoint Embedded storage does not count against Microsoft 365 storage entitlements ([What is SharePoint Embedded?](https://learn.microsoft.com/sharepoint/dev/embedded/overview)).
 
@@ -241,24 +251,13 @@ Microsoft Learn documents no setting that turns Ink Canvas on or off, for the wh
 ## Open questions
 
 - Will Ink Canvas be on by default for users when it reaches general availability, and will Microsoft add a tenant or per-user switch in the Microsoft 365 admin center or Cloud Policy? Watch Message center for this roadmap item.
-- Which licence covers Ink Canvas, and does its Copilot part need a Microsoft 365 Copilot licence or consume Copilot Credits?
+- Which Microsoft 365 subscriptions are eligible for Ink Canvas Copilot-powered features, and what AI usage limits apply?
 - Is the Ink Canvas container type billed to the tenant?
 - What happens to a user's canvases when the account is deleted without a transfer?
 - Does Remove-InkCanvas honour a Purview retention policy or eDiscovery hold on the user's container?
 
 <!-- rationale
 risk: Medium. Canvases are new user content in SharePoint Embedded containers, and Microsoft Learn documents no switch to turn Ink Canvas off; the documented admin tools list, export, transfer and delete canvases after they exist.
-cost: Variable. SharePoint Embedded publishes storage, archived storage, API transaction and egress meters. Which tenant pays for Ink Canvas and which user licence covers it are not yet published.
+cost: Variable. SharePoint Embedded publishes storage, archived storage, API transaction and egress meters. Which tenant pays for Ink Canvas and the specific eligible subscriptions and AI usage limits are not yet published.
 impact: Medium. The roadmap targets desktop and web, and the people who notice are those who take notes with a pen or touch screen; Microsoft has not stated whether it appears for them by default.
--->
-
-<!-- verifier-findings (2026-12-20, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing / absence: Ink Canvas's Copilot behaviour is not yet described. | Found: Use Text Generation to turn canvas content into text and use Copilot to help understand and shape selected canvas content. | Fix: Replace 'its Copilot behaviour is not yet described' with 'Microsoft's Surface training describes Text Generation for turning canvas content into text and Copilot for understanding and shaping selected canvas content'. Cite https://learn.microsoft.com/training/modules/surface-ink-canvas/2-what-is-ink-canvas. | Source: https://learn.microsoft.com/training/modules/surface-ink-canvas/2-what-is-ink-canvas
-- [contradicted, blocker] front matter: licensing.model and notes; Cost and licensing; Open questions; rationale: cost / licensing: Ink Canvas licensing is unknown and Microsoft has not published which user licence covers it. | Found: Inking and non-AI features are available without a Microsoft 365 subscription. Copilot-powered features require an eligible Microsoft 365 subscription, and AI usage limits apply. | Fix: Set licensing.model to 'mixed'. Replace the licensing notes and Licence paragraph with: 'Inking and non-AI features are available without a Microsoft 365 subscription. Copilot-powered features require an eligible Microsoft 365 subscription, and AI usage limits apply. Confirm the intended account and subscription provide AI access; installing the app alone does not establish eligibility.' Cite https://learn.microsoft.com/training/modules/surface-ink-canvas/2-what-is-ink-canvas. In Open questions replace 'Which licence covers Ink Canvas, and does its Copilot part need a Microsoft 365 Copilot licence or consume Copilot Credits?' with 'Which Microsoft 365 subscriptions are eligible for Ink Canvas Copilot-powered features, and what AI usage limits apply?' In the cost rationale replace 'which user licence covers it' with 'the specific eligible subscriptions and AI usage limits'. | Source: https://learn.microsoft.com/training/modules/surface-ink-canvas/2-what-is-ink-canvas
-- [contradicted, blocker] Risk assessment: Data exposure / absence: What Copilot reads from a canvas is not described. | Found: Use Text Generation to turn canvas content into text and use Copilot to help understand and shape selected canvas content. | Fix: Replace 'What Copilot reads from a canvas, and where that processing happens, is not described' with 'Microsoft's Surface training describes Copilot working with selected canvas content; the processing location is not documented for Ink Canvas.' Cite https://learn.microsoft.com/training/modules/surface-ink-canvas/2-what-is-ink-canvas. | Source: https://learn.microsoft.com/training/modules/surface-ink-canvas/2-what-is-ink-canvas
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: status; What's changing; Scope / record: The roadmap status is In development. | Found: "status": "In development" | Fix: Keep the roadmap status and add: 'The roadmap still lists In development, while Microsoft's Surface training already describes Ink Canvas as preinstalled on Surface Pro 12-inch (2nd Edition) and downloadable on other supported Windows devices.' Cite https://learn.microsoft.com/training/modules/surface-ink-canvas/3-accessing-ink-canvas.
-- [supported, minor] controls[4].note; What's changing; Governance controls / behaviour: Set-InkCanvasOwner moves a single canvas to another user. | Found: Transfers ownership of a single Ink Canvas canvas from a source user to a target user. The canvas is copied to the target user's SharePoint Embedded container and then deleted from the source user's container. | Fix: After the transfer description, add: 'The data subject request guide describes adding an owner with Set-InkCanvasOwner, whereas the cmdlet reference describes copying the canvas and deleting the source.' Both pages are already cited: https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365 and https://learn.microsoft.com/powershell/module/inkcanvasadmin/set-inkcanvasowner. | Source: https://learn.microsoft.com/powershell/module/inkcanvasadmin/set-inkcanvasowner
 -->
