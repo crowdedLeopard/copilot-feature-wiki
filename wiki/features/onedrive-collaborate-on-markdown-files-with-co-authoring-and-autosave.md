@@ -88,15 +88,17 @@ changes:
     note: "First briefing for this item: adds Microsoft's October 2026 announcement of Markdown co-authoring and the existing sharing and version history controls that apply to Markdown files."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -197,10 +199,10 @@ cost: Low. OneDrive is included in Microsoft 365 and Office 365 plans and in Sha
 impact: Medium. Noticed by the teams that edit Markdown files in OneDrive and SharePoint on the web, such as authors of documentation and AI in SharePoint skills, rather than by most users.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The external-sharing setting is under SharePoint admin center > Policies > Sharing > External sharing. | Found: In the SharePoint admin center, expand Policies, and then select Sharing. Under External sharing, set your sharing level for SharePoint and OneDrive. | Fix: Keep controls[1].ui and its rendered table path unchanged. In Governance guidance > Before rollout, replace 'SharePoint admin center > Policies > Sharing' with 'SharePoint admin center > Policies > Sharing > External sharing'. | Source: https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off
+- [supported, minor] controls[2].ui; Governance controls table; Governance guidance / admin-path: Organization version-history limits are reached through SharePoint admin center > Settings > Version history limits. | Found: Go to Settings in the SharePoint admin center Select Version History limits. Select Automatically. | Fix: For the configurable UI route matching the automatic-limits command, change controls[2].ui.path and the corresponding rendered table path to 'Settings > Version history limits > Automatically'. Keep 'Settings > Version history limits' in guidance that only asks readers to review limits. | Source: https://learn.microsoft.com/sharepoint/set-default-org-version-limits
 - [supported, minor] Risk assessment: Change & support; Governance guidance: At rollout / behaviour: Version history can restore earlier file content. | Found: An item or file's version history lets a user see or restore to a previous version, helpful for undoing unintended changes | Fix: Add https://learn.microsoft.com/sharepoint/version-overview to sources to support the advice about restoring earlier text from version history. | Source: https://learn.microsoft.com/sharepoint/version-overview
-- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The external sharing level is under SharePoint admin center > Policies > Sharing > External sharing. | Found: In the SharePoint admin center, expand Policies, and then select Sharing. Under External sharing, set your sharing level for SharePoint and OneDrive. | Fix: Keep controls[1].ui unchanged. In Governance guidance > Before rollout, replace the shorter parenthetical route with 'SharePoint admin center > Policies > Sharing > External sharing' so the prose includes the heading that contains the control. | Source: https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off
-- [supported, minor] controls[2].ui; Governance controls table; Governance guidance / admin-path: Organization version-history limits are reached through SharePoint admin center > Settings > Version history limits. | Found: Go to Settings in the SharePoint admin center Select Version History limits. Select Automatically. | Fix: For the configurable UI route matching the automatic-limits command, set controls[2].ui.path and its rendered table path to 'Settings > Version history limits > Automatically'. Keep the shorter 'Settings > Version history limits' route in guidance that only asks readers to review the current limits. | Source: https://learn.microsoft.com/sharepoint/set-default-org-version-limits
 -->

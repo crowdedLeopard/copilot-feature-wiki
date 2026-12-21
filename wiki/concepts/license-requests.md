@@ -4,8 +4,8 @@ title: "Self-service license requests: how users ask an admin for a licence, and
 slug: "license-requests"
 summary: "The Microsoft 365 admin center process through which users ask an administrator for a product licence instead of buying it themselves, and where administrators approve, reject, share or redirect those requests."
 created: "2026-12-08"
-updated: "2026-12-08"
-version: 2
+updated: "2026-12-21"
+version: 3
 tags: ["license-requests","licensing","m365-admin-center","m365-copilot","admin-controls","cost-management","planner","powershell","self-service-purchases"]
 covers: []
 sources:
@@ -30,6 +30,9 @@ sources:
   - title: "Audit log activities"
     url: "https://learn.microsoft.com/purview/audit-log-activities"
     kind: "learn"
+  - title: "Request a Power Automate premium license from organization admins"
+    url: "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/request-premium-license"
+    kind: "learn"
 related: ["m365-admin-center-new-dedicated-license-requests-page-in-m365-admin-center","planner-task-history","planner-conditional-coloring","licensing","auditing"]
 controls:
   - governs: "Whether users can buy or trial a product themselves, which decides whether they buy it or request it"
@@ -42,7 +45,7 @@ controls:
       kind: "powershell"
       call: "Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductID> -Value \"Disabled\""
       docs: "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell"
-    note: "Set per product. Admin center: Global Administrator. MSCommerce: Global or Billing Administrator. Can take up to 72 hours."
+    note: "Set per product. Admin center: Global Administrator. MSCommerce: Global or Billing Administrator; AOBO partners need Global Administrator for PowerShell too. Can take up to 72 hours."
   - governs: "Which users' licence requests are approved or rejected"
     scope: "user"
     ui:
@@ -96,18 +99,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-21"
+    note: "Corrected the self-service control's role note and the roles paragraph to state that AOBO partners need Global Administrator for PowerShell too, and added the Power Automate licence request page as a source."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-21"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 64
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "148f67b64340c881d2e6590501a648ed"
+  contradicted: 0
+  attempts: 0
+  hash: "89535ca7dd2f76384922ba4883433f82"
 ---
 
 ## What it is
@@ -152,7 +159,7 @@ The cost of each product requested is set on that product's licensing page, not 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can buy or trial a product themselves, which decides whether they buy it or request it</strong><br><small>Tenant</small><br><small class="controls__note">Set per product. Admin center: Global Administrator. MSCommerce: Global or Billing Administrator. Can take up to 72 hours.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org settings › Services › Self-service trials and purchases › product › Do not allow <a href="https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId &lt;ProductID&gt; -Value &quot;Disabled&quot;</code> <a href="https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can buy or trial a product themselves, which decides whether they buy it or request it</strong><br><small>Tenant</small><br><small class="controls__note">Set per product. Admin center: Global Administrator. MSCommerce: Global or Billing Administrator; AOBO partners need Global Administrator for PowerShell too. Can take up to 72 hours.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org settings › Services › Self-service trials and purchases › product › Do not allow <a href="https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId &lt;ProductID&gt; -Value &quot;Disabled&quot;</code> <a href="https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users' licence requests are approved or rejected</strong><br><small>User</small><br><small class="controls__note">User Administrator or License Administrator. Unticked users are rejected by Approve x - Reject y.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › Requests › request › Approve <a href="https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which product, and which of its apps and services, an approved user receives</strong><br><small>User</small><br><small class="controls__note">Set during approval. Approval can instead license users through Assign license by adding people to the following security group.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › Requests › request › Approve › Select a product › Turn apps and services on or off <a href="https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether users are sent to the organisation's own request process instead of the built-in queue</strong><br><small>Tenant</small><br><small class="controls__note">When on, the Requests tab displays no new requests.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › Requests › Connect your request process › Use your request process › Use my organization's request process <a href="https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -161,7 +168,7 @@ The cost of each product requested is set on that product's licensing page, not 
 </tbody>
 </table>
 
-The request tasks need at least the User Administrator or License Administrator role; a partner acting as Admin On Behalf Of (AOBO) needs a Global Administrator role. Changing self-service settings in the admin center needs Global Administrator; changing them with the MSCommerce module needs Global or Billing Administrator, and Global reader can view them.
+The request tasks need at least the User Administrator or License Administrator role; a partner acting as Admin On Behalf Of (AOBO) needs a Global Administrator role. Changing self-service settings in the admin center needs Global Administrator; changing them with the MSCommerce module needs Global or Billing Administrator, and Global reader can view them. AOBO partners need Global Administrator to manage self-service purchases through PowerShell too.
 
 The self-service setting decides whether users buy or request; the request controls decide what happens next. How the Microsoft 365 Copilot **License Requests** page relates to the **Requests** tab under **Billing > Licenses** is not documented. The Planner trials page says administrators can turn the option to request a licence on or off in the admin center, but gives no path, so it has no row here.
 
@@ -182,11 +189,3 @@ Microsoft documents no audit event specific to approving a request. The audit lo
 - Where is the setting the Planner trials page describes for turning licence requests on or off, and does it apply to every product?
 - Is there a Microsoft Graph or PowerShell interface to list, approve or reject licence requests?
 - What happens when a request is approved for a product with no available licences?
-
-<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; Governance controls / roles / role: Changing self-service policies with MSCommerce requires Global or Billing Administrator, without stating the AOBO partner exception. | Found: Partners who are Admins On Behalf Of (AOBO) a customer must have a role that's set to Global Administrator in order to manage and disable self-service purchases in the Microsoft 365 admin center and via PowerShell. | Fix: Keep the Global or Billing Administrator requirement, but add 'AOBO partners require Global Administrator for PowerShell too' to controls[0].note and the corresponding rendered note and role paragraph. The request-task AOBO exception currently given does not state this PowerShell exception. | Source: https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is; title; summary / behaviour: Users can request a product licence from an administrator directly inside the product instead of buying it themselves. | Found: You can request a license from your admin directly in the product. | Fix: Add https://learn.microsoft.com/power-platform/admin/power-automate-licensing/request-premium-license to sources to support the in-product request description. | Source: https://learn.microsoft.com/power-platform/admin/power-automate-licensing/request-premium-license
--->

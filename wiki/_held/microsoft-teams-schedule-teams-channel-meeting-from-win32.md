@@ -91,18 +91,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 40 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-09"
+  status: "held"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 40
+  confirmed: 39
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "6026fad787b81b9077f4fbb9fb3bb9bd"
 ---
 
@@ -192,4 +194,10 @@ Both rows are per-user Teams meeting policy settings and can be changed by a Tea
 risk: Low. Channel meetings already exist in Teams under the Channel meeting scheduling policy; this adds a place to create them, so the main exposure is a meeting posted to a wider channel than the organiser meant.
 cost: Low. The Teams service description lists meetings and standard channels in Teams Business and Enterprise plans, and no separate licence or meter is published for this option. The cost is admin time and user communication.
 impact: Medium. Meeting organisers who work in classic Outlook see a new scheduling choice, and channel members start seeing meetings created from Outlook in their channels.
+-->
+
+<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn does not describe this feature yet, so its behaviour is known only from the roadmap. | Found: December 16, 2026 Schedule Teams channel meetings from classic Outlook: Users can now schedule Teams channel meetings from classic Outlook for Windows. | Fix: Replace 'Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description.' with 'Microsoft Learn's December 16, 2026 Teams admin release notes confirm that users can now schedule Teams channel meetings from classic Outlook for Windows.' Add https://learn.microsoft.com/officeupdates/teams-admin to sources. Retain the narrower warning that the add-in article still says channel meetings must be scheduled within Teams. | Source: https://learn.microsoft.com/officeupdates/teams-admin
 -->

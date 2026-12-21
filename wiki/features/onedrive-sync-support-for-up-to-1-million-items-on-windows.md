@@ -65,16 +65,18 @@ changes:
     note: "First briefing: Windows sync limit rising from 300,000 to 1 million items in a preview for Insiders-ring devices that meet published hardware requirements."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 53 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 3 of 58 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 50
-  unconfirmed: 2
+  claims: 58
+  confirmed: 54
+  unconfirmed: 3
   contradicted: 1
   attempts: 0
   hash: "c1f5367b04935bc7dc3bd85238269423"
@@ -174,12 +176,13 @@ cost: Low. Sync features come with the OneDrive plans in Microsoft 365, Office 3
 impact: Low. Only users on the Insiders ring whose devices meet the requirements notice, and in practice those whose libraries approach or pass 300,000 items.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Teams with very large SharePoint libraries have had to narrow what they sync. | Found: Searched: OneDrive large SharePoint libraries 300000 sync choose folders reduce number items. Read Restrictions and limitations and Recommended sync app configuration; these recommend reducing sync scope, not that teams historically had to do so. | Fix: Remove 'Teams with very large SharePoint libraries have had to narrow what they sync;' and start the remaining sentence 'On a qualifying preview device they can sync far more.' The preceding sentence already states Microsoft's documented recommendation.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The feature adds no new data source or permission and only syncs libraries users could already reach. | Found: Searched: OneDrive one million items preview new permissions sign in sharing changes; OneDrive sync app only sync files folders permission access SharePoint read permissions. The roadmap and Support preview section describe capacity, not an explicit unchanged-permissions guarantee. | Fix: Replace the Data exposure bullet with 'The change raises the supported sync capacity. More content held on a device means more on it to protect if that device is lost.' Replace the risk rationale with 'Low. The roadmap describes a sync-capacity increase for qualifying Windows devices; non-qualifying devices stay at 300,000 items.'
+- [unsupported, major] Why it matters / behaviour: Teams with very large SharePoint libraries have had to narrow what they sync. | Found: Searched: OneDrive large SharePoint libraries 300000 sync choose folders reduce number items. Read Restrictions and limitations and Recommended sync app configuration; these recommend reducing sync scope but do not establish this historical assertion. | Fix: Remove 'Teams with very large SharePoint libraries have had to narrow what they sync;' and begin the remaining sentence 'On a qualifying preview device they can sync far more.'
+- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The feature adds no new data source and only increases sync from libraries the user could already sync. | Found: Searched: OneDrive one million items preview new permissions sign in sharing changes; OneDrive sync app only sync files folders permission access SharePoint read permissions. Read the roadmap, restrictions and policy reference; none explicitly states unchanged data-source reach. | Fix: Replace the Data exposure bullet with 'The change raises the supported sync capacity. More content held on a device means more on it to protect if that device is lost.' In the risk rationale replace 'from libraries users already reach; it adds no new data source or permission' with 'as described in the roadmap'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: Every control the governance checklist tells readers to configure has a corresponding controls-table row. | Found: Checklist: 'narrowed with Group Policy security filtering'. The controls table has only the update-ring policy and the undocumented item-limit switch; it has no security-filtering row. | Fix: Remove ', narrowed with Group Policy security filtering,' from the At rollout bullet, leaving 'Set Set the sync app update ring to Insider for the chosen preview devices and keep everyone else on Production as Microsoft recommends.' Preserve the existing bold formatting of the policy name.
-- [supported, minor] Why it matters / behaviour: Users can access the OneDrive Insider program through the sync app's settings. | Found: About OneDrive in Windows OneDrive Insider program offers you a chance to get prerelease versions of OneDrive. | Fix: Add the source 'How to access OneDrive settings' at https://support.microsoft.com/en-us/office/how-to-access-onedrive-settings-6173f176-fd9a-4a34-88f5-5646ec6f568b, kind docs, for the statement about users joining through sync-app settings. | Source: https://support.microsoft.com/en-us/office/how-to-access-onedrive-settings-6173f176-fd9a-4a34-88f5-5646ec6f568b
+- [unsupported, minor] rationale: risk / behaviour: The feature adds no new permission. | Found: Searched: OneDrive one million items preview new permissions sign in sharing changes; OneDrive sync app only sync files folders permission access SharePoint read permissions. Read roadmap, restrictions and policy reference; no unchanged-permissions guarantee was found for this preview. | Fix: Replace the risk rationale with 'Low. The roadmap describes a sync-capacity increase for qualifying Windows devices; non-qualifying devices stay at 300,000 items.'
+- [supported, minor] Why it matters / behaviour: Users can access the OneDrive Insider program through the sync app's settings. | Found: About OneDrive in Windows OneDrive Insider program offers you a chance to get prerelease versions of OneDrive. | Fix: Add the source 'How to access OneDrive settings', kind docs, at https://support.microsoft.com/en-us/office/how-to-access-onedrive-settings-6173f176-fd9a-4a34-88f5-5646ec6f568b. | Source: https://support.microsoft.com/en-us/office/how-to-access-onedrive-settings-6173f176-fd9a-4a34-88f5-5646ec6f568b
+- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: Every control the governance checklist tells readers to configure has a corresponding controls-table row. | Found: Checklist: 'narrowed with Group Policy security filtering'. The controls table lists only 'Which OneDrive sync app update ring Windows devices use' and 'A setting to turn the 1 million item sync limit on or off'. | Fix: Remove ', narrowed with Group Policy security filtering,' from the At rollout bullet and replace it with ' ', leaving 'Set **Set the sync app update ring** to Insider for the chosen preview devices and keep everyone else on Production as Microsoft recommends.'
 -->

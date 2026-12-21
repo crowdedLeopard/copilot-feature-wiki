@@ -108,15 +108,17 @@ changes:
     note: "Corrected the AI Summarization shutdown and history-deletion statements: user or group enablement policies override a tenant-wide disable and can prevent deletion of summarization data."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-09"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
   contradicted: 0
   attempts: 0

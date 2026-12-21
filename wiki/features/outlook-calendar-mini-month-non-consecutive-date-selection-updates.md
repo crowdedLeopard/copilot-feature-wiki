@@ -55,15 +55,17 @@ changes:
     note: "Corrected after the independent check: cost rated Low rather than None, CalendarEnabled described as on-premises only, and the summary, autonomy bullet and impact rationale narrowed to what the roadmap states."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 50 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 45
+  claims: 50
+  confirmed: 48
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -157,10 +159,10 @@ cost: Low. The known cost is a short communication to calendar-heavy users and t
 impact: Low. We expect the change to be noticed mainly by users selecting several dates in the mini-month; the roadmap does not describe changes to single-click behaviour.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The roadmap describes the feature as selecting dates in a view of the user's own calendar. | Found: Searched: Outlook mini-month select dates calendar own shared; Outlook "mini-month" "non-consecutive". Read the roadmap description; it says calendar mini-month but does not identify calendar ownership. Search results about shared calendars do not establish this feature's scope. | Fix: Replace the Data exposure bullet with: "The roadmap describes date selection in the calendar mini-month and names no new data source."
+- [unsupported, major] Risk assessment: Data exposure / behaviour: The roadmap describes selecting dates in a view of the user's own calendar. | Found: Searched: Outlook mini-month non-consecutive dates Shift Ctrl selection limit actions own shared calendar. Read roadmap and returned excerpts; neither identifies ownership of calendars covered by this update. | Fix: Replace the Data exposure bullet with: "The roadmap describes date selection in the calendar mini-month and names no new data source."
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action; Governance guidance; Cost and licensing / consistency: The action rating is none, although the briefing recommends pre-rollout communication and helpdesk preparation. | Found: action: "none"; "Add a line to helpdesk notes explaining that Shift+Click and CTRL+Click in the calendar mini-month will select non-consecutive dates."; "Indirect cost. A short communication to calendar-heavy users and the helpdesk." | Fix: Set action to "prepare": the standard places low-risk, low-cost changes needing communication in that category.
+- [contradicted, minor] front matter: action; Governance guidance: Before rollout; Cost and licensing: Indirect cost / consistency: The action rating is none despite the briefing recommending pre-rollout communication and helpdesk preparation. | Found: action: "none"; "Add a line to helpdesk notes explaining that Shift+Click and CTRL+Click in the calendar mini-month will select non-consecutive dates."; "Indirect cost. A short communication to calendar-heavy users and the helpdesk." | Fix: Set action to "prepare" to match the recommended pre-rollout communication and the standard's category for low-risk, low-cost changes needing communication.
 -->

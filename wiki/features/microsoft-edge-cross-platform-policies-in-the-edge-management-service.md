@@ -34,6 +34,9 @@ sources:
   - title: "EdgeManagementPolicyOverridesPlatformPolicy"
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementpolicyoverridesplatformpolicy"
     kind: "learn"
+  - title: "EdgeManagementUserPolicyOverridesCloudMachinePolicy"
+    url: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementuserpolicyoverridescloudmachinepolicy"
+    kind: "learn"
   - title: "URLBlocklist"
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/urlblocklist"
     kind: "learn"
@@ -91,7 +94,7 @@ controls:
     note: "Windows 115 or later only; the policy page lists macOS, Android and iOS as Not supported. Disabling stops Edge connecting to the service."
 confidence: "medium"
 created: "2026-12-03"
-updated: "2026-12-09"
+updated: "2026-12-21"
 roadmapModified: "2026-02-10T00:15:36"
 changes:
   - date: "2026-12-03"
@@ -110,19 +113,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 67 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 68 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-21"
+    note: "Removed the unsupported claims that every Edge Administrator can change any configuration policy and that the feature takes no action of its own; noted that the user-policy precedence reference differs from the service guide."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-21"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 66
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "5c1a65b73772873326bc72221fa825f4"
+  claims: 69
+  confirmed: 69
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "c0d6325c35b6ef4f2eecc6cde0b01c6a"
 ---
 
 ## What's changing
@@ -148,14 +155,14 @@ It also widens what a single mistake reaches. Assignments are made to user group
 
 **Security & identity**
 - Group-assigned policies apply as User Policy; policies retrieved through EdgeManagementEnrollmentToken apply as Device Policy. A user who signs in to Edge on a personal phone or Mac receives the settings assigned to them if the policy includes that platform.
-- The page states there are no role restrictions inside the Edge management service, unlike Intune role-based access control, so every Edge Administrator can change any configuration policy, including ones that now reach mobile devices.
+- The page states there are no role restrictions inside the Edge management service, unlike Intune role-based access control.
 
 **Autonomy & actions**
-- No change: the feature applies settings an administrator chose; it takes no action of its own.
+- No change: the feature applies settings an administrator chose.
 
 **Change & support**
 - Settings that work on Windows may not exist on other platforms. Each policy's page in the Edge policy reference lists supported platforms, and some list macOS, iOS and Android as **Not supported** (for example EdgeManagementEnabled).
-- By default, conflicting GPO or MDM policy set on the device overrides service policy, so a Mac or phone already managed elsewhere may not show the cloud value. The service guide documents EdgeManagementPolicyOverridesPlatformPolicy as an override; its [policy reference](https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementpolicyoverridesplatformpolicy) limits it to machine-scope cloud policies on Windows and macOS 119 or later and lists Android and iOS as not supported.
+- By default, conflicting GPO or MDM policy set on the device overrides service policy, so a Mac or phone already managed elsewhere may not show the cloud value. The service guide documents EdgeManagementPolicyOverridesPlatformPolicy as an override; its [policy reference](https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementpolicyoverridesplatformpolicy) limits it to machine-scope cloud policies on Windows and macOS 119 or later and lists Android and iOS as not supported. Microsoft documentation differs for user policies: the [EdgeManagementUserPolicyOverridesCloudMachinePolicy reference](https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementuserpolicyoverridescloudmachinepolicy) says, "If you disable or don't configure this policy, Microsoft Edge management service user policies take precedence."
 - Cloud Policy settings generally apply after Edge restarts; the guide notes that some privacy-control policies apply without a restart. The service is checked every 90 minutes after a change or every 24 hours otherwise, so expect delays when testing.
 
 ## Cost and licensing
@@ -218,14 +225,4 @@ All configuration-policy controls sit in the Microsoft 365 admin center and need
 risk: Low. Settings reach macOS, iOS and Android through administrator-configured policies; the main exposure is a policy reaching devices it was not tested on.
 cost: Low. The management service page names no licence for Cloud policies, so the known cost is admin time; an Intune licence is needed only for Intune-type policies, which support Windows only. Licensing for cloud policies is not yet published.
 impact: Low. Edge Administrators notice first; the effect on users with existing Windows policies is not stated.
--->
-
-<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Security & identity / role: Every Edge Administrator can change any configuration policy, including ones that now reach mobile devices. | Found: Is managed by the Edge management service and is read-only. You can't directly edit or delete the policy from the Configuration policies page. | Fix: Remove ', so every Edge Administrator can change any configuration policy, including ones that now reach mobile devices'. Retain the sourced statement that the service guide documents no role restrictions beyond the required administrator role. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action of its own. | Found: Searched: Microsoft Edge management service cross platform policies automatic autonomous actions administrator settings. Read service guide, configuration tutorial and customization settings; none states this absolute guarantee. | Fix: Remove '; it takes no action of its own'. Retain the statement that the feature applies settings an administrator chose.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].note; Risk assessment: Change & support / default: The service guide says conflicting device GPO or MDM policy overrides service policy by default. | Found: Any policies you apply with Microsoft Edge management service will be overridden if they conflict with an existing Group Policy Object (GPO) or Mobile Device Management (MDM) policy that's set on the device. | Fix: Add after the precedence paragraph: 'Microsoft documentation differs for user policies: the EdgeManagementUserPolicyOverridesCloudMachinePolicy reference says, "If you disable or don't configure this policy, Microsoft Edge management service user policies take precedence."' Cite https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementuserpolicyoverridescloudmachinepolicy. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
-- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: The cited guide gives Microsoft 365 admin center > Settings > Microsoft Edge > Configuration policies > Create policy > Basics for selecting policy platforms. | Found: Navigate to the Configuration policies tab. ... Select Create policy. ... Basics: ... Select the platforms for you would like to configure Edge settings for. | Fix: Add after the controls table: 'These wizard paths follow Get started with configuration policies. Microsoft also documents a preview Organization setup experience using New beside Configuration policies, with Edge management as the configuration type, per-setting Applies to, and Assignments > Add group.' Cite https://learn.microsoft.com/deployedge/configure-edge-with-edge-management-service. This qualification also covers the differing setting and assignment paths in rows 2 and 3. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
 -->

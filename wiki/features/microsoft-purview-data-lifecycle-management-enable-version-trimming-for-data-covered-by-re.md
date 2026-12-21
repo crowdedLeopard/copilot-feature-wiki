@@ -104,15 +104,17 @@ changes:
     note: "Notice MC1574655 now sets no act-by date and moves rollout to January–March 2027, so the action is now review; Learn still does not describe the setting, and the version-limit and trim controls were re-checked."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-09"
+  date: "2026-12-21"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0

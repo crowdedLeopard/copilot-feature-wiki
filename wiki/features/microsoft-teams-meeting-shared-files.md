@@ -76,15 +76,17 @@ changes:
     note: "Re-checked against Microsoft Learn in December 2026: release phases now match the roadmap (General Availability and Preview); Meeting Shared Files still has no Learn page or admin setting."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-09"
+  date: "2026-12-21"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
