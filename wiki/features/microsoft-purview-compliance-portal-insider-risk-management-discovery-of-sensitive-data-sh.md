@@ -85,7 +85,7 @@ controls:
       kind: "powershell"
       call: "New-FeatureConfiguration -FeatureScenario KnowYourData -ScenarioConfig <JSON string>"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-featureconfiguration"
-    note: "The cmdlet is in Public Preview, Security & Compliance PowerShell, and creates collection policies in general. Confirm how it expresses the network setting before scripting."
+    note: "The cmdlet is in Public Preview, available only in Security & Compliance PowerShell, is not available in all organisations, and creates collection policies in general. Confirm how it expresses the network setting before scripting."
   - governs: "Which network partner is integrated with Purview"
     scope: "tenant"
     ui:
@@ -123,7 +123,7 @@ controls:
     note: "The cmdlet adds members to a management role group; Identity takes the role group name. The Insider Risk Management Admins role group also has the configure permission."
 confidence: "medium"
 created: "2026-11-25"
-updated: "2026-11-25"
+updated: "2026-12-21"
 roadmapModified: "2025-09-08T23:45:21"
 changes:
   - date: "2026-11-25"
@@ -138,19 +138,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 80 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-21"
+    note: "Corrected Why it matters to say discovery runs through an integrated network partner, removing the unsupported statement that the customer must pay that partner; noted that the collection policy cmdlet is Security & Compliance PowerShell only and not available in all organisations."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-21"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
+  claims: 79
   confirmed: 79
-  unconfirmed: 1
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "9749c466e9405576580b334082f085d1"
+  attempts: 0
+  hash: "f0fa68fefdb17f25d9e190846d48f7e4"
 ---
 
 ## What's changing
@@ -163,7 +167,7 @@ The roadmap status is In development, the release phase is General Availability,
 
 ## Why it matters
 
-This puts a third party into the data path for insider risk monitoring. IRM would see what employees send to cloud apps and websites Microsoft 365 does not manage, but only through a network partner you choose and pay for. Expect three consequences: a new data flow to approve with your privacy and legal teams, a pay-as-you-go meter billed to an Azure subscription, and new alert content for IRM analysts.
+This puts a third party into the data path for insider risk monitoring. IRM would see what employees send to cloud apps and websites Microsoft 365 does not manage, through an integrated network partner. Expect three consequences: a new data flow to approve with your privacy and legal teams, a pay-as-you-go meter billed to an Azure subscription, and new alert content for IRM analysts.
 
 If nobody acts, Learn's description is that nothing is collected: all global indicators are disabled by default, and network detection needs a collection policy and pay-as-you-go billing. The roadmap item itself does not state its default, so treat this as Learn's description of network indicators rather than a statement about this release in government clouds.
 
@@ -226,7 +230,7 @@ Roles: Learn lists the Insider Risk Management Admin role group among those appl
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether IRM collects network indicators</strong><br><small>Tenant</small><br><small class="controls__note">Network indicators are described under built-in indicators. Learn says they need a collection policy and pay-as-you-go billing.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Settings › Policy indicators › Built-in indicators › Network indicators <a href="https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which network activity a collection policy collects, and whether content is captured</strong><br><small>Tenant</small><br><small class="controls__note">The cmdlet is in Public Preview, Security &amp; Compliance PowerShell, and creates collection policies in general. Confirm how it expresses the network setting before scripting.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Classifiers › Collection policies › + Create policy <a href="https://learn.microsoft.com/purview/collection-policies-create-deploy-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-FeatureConfiguration -FeatureScenario KnowYourData -ScenarioConfig &lt;JSON string&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-featureconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which network activity a collection policy collects, and whether content is captured</strong><br><small>Tenant</small><br><small class="controls__note">The cmdlet is in Public Preview, available only in Security &amp; Compliance PowerShell, is not available in all organisations, and creates collection policies in general. Confirm how it expresses the network setting before scripting.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Classifiers › Collection policies › + Create policy <a href="https://learn.microsoft.com/purview/collection-policies-create-deploy-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-FeatureConfiguration -FeatureScenario KnowYourData -ScenarioConfig &lt;JSON string&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-featureconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which network partner is integrated with Purview</strong><br><small>Tenant</small><br><small class="controls__note">Select Get solution for the partner, then follow that partner's steps. Partners can access some policy configuration, including user identifiers.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Security Store › Get solution <a href="https://learn.microsoft.com/purview/collection-policies-create-deploy-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether pay-as-you-go billing is linked to an Azure subscription</strong><br><small>Tenant</small><br><small class="controls__note">Only a Global Administrator can enable pay-as-you-go. The enablement page is marked preview.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Account details › active Azure subscription › resource group <a href="https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Pay-as-you-go usage by feature</strong><br><small>Tenant</small><br><small class="controls__note">Preview. Access is limited to the roles the page lists. Insider Risk Management is listed as not pausable.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Usage center › Pay-as-you-go <a href="https://learn.microsoft.com/purview/purview-billing-usage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -236,7 +240,7 @@ Roles: Learn lists the Insider Risk Management Admin role group among those appl
 
 A network indicator has three prerequisites in Learn: the indicator selected in IRM settings, a collection policy, and pay-as-you-go billing. Selecting the indicator on its own is not described as collecting anything. The IRM role groups that can configure policies and settings are separate from the Global Administrator role that pay-as-you-go enablement needs, and the Usage center is limited to the roles its page lists.
 
-The pay-as-you-go enablement and Usage center pages are marked preview. The `New-FeatureConfiguration` cmdlet is in Public Preview and creates Purview collection policies in general; confirm how it expresses the network setting before scripting. Microsoft Learn documents no API for IRM policy indicators, the Security Store integration, pay-as-you-go enablement or the Usage center at the time of writing (November 2026).
+The pay-as-you-go enablement and Usage center pages are marked preview. The `New-FeatureConfiguration` cmdlet is in Public Preview, is available only in Security & Compliance PowerShell, is not available in all organisations, and creates Purview collection policies in general; confirm how it expresses the network setting before scripting. Microsoft Learn documents no API for IRM policy indicators, the Security Store integration, pay-as-you-go enablement or the Usage center at the time of writing (November 2026).
 
 ## Open questions
 
@@ -252,11 +256,8 @@ cost: Variable. Learn says the network indicator needs pay-as-you-go billing, an
 impact: Low. It adds signals for compliance administrators and Insider Risk Management analysts; the roadmap item describes no change to what end users see.
 -->
 
-<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters / cost: Discovery is available only through a network partner that the customer chooses and pays for. | Found: Searched: Purview network data security third party SASE provider subscription purchase licensing costs; read network-data-security licensing and collection-policy deployment prerequisites. Existing provider relationships or procurement are described, but mandatory partner payment is not stated. | Fix: In Why it matters, replace 'but only through a network partner you choose and pay for' with 'through an integrated network partner'. Keep the separately supported Purview per-seat and pay-as-you-go requirements unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Microsoft Purview portal > Data loss prevention > Classifiers > Collection policies > + Create policy reaches collection-policy creation. | Found: Open the Data loss prevention solution and navigate to Classifiers > Collection policies. ... Select + Create policy. | Fix: Keep the path, which stops on the correct creation page. Add to controls[1].note: 'In the wizard, configure conditions, activities and data sources, choose the content capture option, enable Network and non-Microsoft secure browsers, then enable Turn on.' Mirror the note in the table. Source: https://learn.microsoft.com/purview/collection-policies-create-deploy-policy. | Source: https://learn.microsoft.com/purview/collection-policies-create-deploy-policy
-- [supported, minor] controls[1].note; Governance controls / availability: New-FeatureConfiguration is in Public Preview. | Found: This cmdlet is currently available in Public Preview, isn't available in all organizations, and is subject to change. | Fix: Replace the first sentence of controls[1].note with 'The cmdlet is in Public Preview, available only in Security & Compliance PowerShell, is not available in all organizations, and creates collection policies in general.' Retain the network-setting confirmation caveat and mirror the qualification in Governance controls and the table. Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-featureconfiguration. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-featureconfiguration
+- [supported, minor] controls[1].ui / admin-path: Data loss prevention > Classifiers > Collection policies > + Create policy opens the collection-policy creation wizard in Microsoft Purview portal. | Found: Open the Data loss prevention solution and navigate to Classifiers > Collection policies. Select + Create policy. | Fix: Keep the documented entry path and append this clarification to controls[1].note: 'This path opens the creation wizard. Configure Content contains, add the network activities, select Unmanaged cloud apps and Edit scope, choose the content-capture option, then enable Network and non-Microsoft secure browsers and Turn on.' | Source: https://learn.microsoft.com/purview/collection-policies-create-deploy-policy
 -->

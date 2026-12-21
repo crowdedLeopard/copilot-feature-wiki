@@ -91,18 +91,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 83 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 91 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 77 statements contradicted, 3 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-07"
+  status: "held"
+  date: "2026-12-21"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 90
-  unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  claims: 77
+  confirmed: 73
+  unconfirmed: 3
+  contradicted: 1
+  attempts: 1
   hash: "f75f8ea092c208aa2bdf58e548096c04"
 ---
 
@@ -202,8 +204,11 @@ cost: Low. The Update Repair page names no separate licence or meter; the costs 
 impact: Low. Admins use the report; users notice only on devices an admin repairs, where Office apps close and reinstall.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Cost and licensing: indirect costs / behaviour: Each repaired device downloads the full build from the CDN. | Found: Searched: Microsoft 365 Apps Click-to-Run Online Repair downloads full installation build. Opened https://learn.microsoft.com/microsoft-365-apps/admin-center/update-repair; it specifies the latest available build, not a full download payload for every repair. | Fix: Replace 'a download of the full build from the CDN for each repaired device' with 'a download of the latest available build from the CDN for each repaired device', as documented at https://learn.microsoft.com/microsoft-365-apps/admin-center/update-repair.
+- [unsupported, blocker] controls[3].api; Governance controls: fourth row automation / command: The cited page documents OfficeClickToRun.exe with scenario=Repair platform=x64 RepairType=FullRepair forceappshutdown=True DisplayLevel=True for manual Online Repair. | Found: Searched: "Update Repair" "OfficeClickToRun.exe" scenario Repair FullRepair; "OfficeClickToRun.exe" "RepairType=FullRepair" "platform=x64". Opened https://learn.microsoft.com/microsoft-365-apps/admin-center/update-repair; it gives only Windows UI steps, not this command. | Fix: Set controls[3].api to null and replace the fourth rendered automation cell with 'Not yet documented'. The cited page does not document OfficeClickToRun.exe or any of the printed parameters, and the searches found no Microsoft command reference establishing this invocation.
+- [unsupported, blocker] controls[3].note; Governance controls: fourth row note / role: The manual repair command must be run from an elevated Command Prompt. | Found: Searched: "OfficeClickToRun.exe" "RepairType=FullRepair" "platform=x64"; "Update Repair" "OfficeClickToRun.exe" scenario Repair FullRepair. Read https://learn.microsoft.com/microsoft-365-apps/admin-center/update-repair; it documents no command or Command Prompt elevation requirement. | Fix: Remove 'Run from an elevated Command Prompt; verify the x64 platform matches the installation.' from controls[3].note and the rendered fourth-row note when removing the unsupported command. Retain the note that the documented UI repair covers one device.
+- [contradicted, blocker] What's changing: Needs repair definition / behaviour: A device at least one version behind with an error needing no separate remediation qualifies as Needs repair. | Found: Update Repair doesn't consider error codes `50006` (apps in use), `50002` (update trigger disabled), or `30156` (user postponed the update) when determining whether a device needs repair. | Fix: Qualify the existing definition with: 'Error codes 50006, 50002 and 30156 are ignored for this classification: devices reporting only these errors that are one or two versions behind remain Outdated and do not appear in the report.' This exception is documented at https://learn.microsoft.com/microsoft-365-apps/admin-center/update-repair#how-update-repair-works. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/update-repair
+- [unsupported, major] Cost and licensing: indirect costs / behaviour: Every repaired device downloads the full build from the CDN. | Found: Searched: "Update Repair" "full" download build. Read https://learn.microsoft.com/microsoft-365-apps/admin-center/update-repair; it specifies downloading the latest available build, not a full download payload for every repair. | Fix: Replace 'a download of the full build from the CDN for each repaired device' with 'a download of the latest available build from the CDN for each repaired device', matching https://learn.microsoft.com/microsoft-365-apps/admin-center/update-repair.
 -->

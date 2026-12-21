@@ -94,18 +94,20 @@ changes:
     note: "New briefing: recommended and automatic sensitivity labels in Outlook for iOS, launched, with the Purview label controls and the gap in Learn's iOS version table."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 58 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 58
-  confirmed: 56
+  confirmed: 55
   unconfirmed: 1
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "66db4eead6f332c72654264c6371c6ee"
 ---
 
@@ -202,11 +204,13 @@ cost: Low. The cost is admin time and user communication. The client-side auto-l
 impact: Medium. iPhone and iPad users in tenants with labels set for automatic or recommended labeling see new prompts or labels on the email they write.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The change makes no change to identity. | Found: Searched: Outlook mobile recommended sensitivity labels identity authentication changes. Opened Sensitivity labeling and protection in Outlook for iOS and Android and Manage sensitivity labels in Office apps. Neither states that this change has no identity effect. | Fix: Remove 'No change to identity.' Keep the separately supported Exchange Online mailbox and transport-encryption statements.
+- [contradicted, blocker] front matter: defaultState / default: The default is admin-opt-in, meaning nobody can use the capability until an administrator enables or configures it. | Found: The default labels and policies are now automatically created for new customers who have an eligible license for Microsoft Purview. ... The default client-side auto-labeling configuration automatically recommends users apply a sensitivity label | Fix: Set defaultState to unknown: the roadmap states a policy prerequisite, not a universal manual opt-in default. Replace 'Tenants that accepted Microsoft's default labels may have one already' with 'Microsoft says default labels and policies are automatically created for eligible new customers; existing customers can activate them.' Keep the documented credit-card recommendation behavior. | Source: https://learn.microsoft.com/purview/default-sensitivity-labels-policies
+- [unsupported, major] Risk assessment: Security & identity / behaviour: The change makes no change to identity. | Found: Searched: Outlook mobile recommended sensitivity labels identity authentication changes. Opened Sensitivity labeling and protection in Outlook for iOS and Android and Manage sensitivity labels in Office apps; neither states that this change has no identity effect. | Fix: Remove 'No change to identity.' Retain the supported mailbox-hosting and transport-encryption statements.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; controls[1].note; Governance controls table / admin-path: Microsoft Purview portal > Solutions > Information Protection > Publishing policies > Publish label starts Create policy, where users and groups are selected. | Found: Sign in to the Microsoft Purview portal > Solutions > Information Protection > Publishing policies. On the Label policies page, select Publish label to start the Create policy configuration. | Fix: The path is correct but stops at the start of the wizard. Keep it and replace the note with 'Publish label opens Create policy. On Choose sensitivity labels to publish, select the Choose sensitivity labels to publish link, select labels, and select Add. Choose administrative units on Assign admin units if applicable, then follow the configuration prompts to select users and groups and complete the policy.' These remaining steps are documented at https://learn.microsoft.com/purview/create-sensitivity-labels. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
-- [contradicted, minor] Governance guidance: Before rollout and At rollout / consistency: Every control the governance checklist asks the reader to inspect has a corresponding controls-table row. | Found: Checklist: 'Check which auto-applied labels add encryption' and 'Test users whose label policy also requires a label'. Table: automatic-labeling conditions, publishing-policy recipients, and a missing iOS-only switch; no encryption or mandatory-labeling control. | Fix: Do not add control rows. Replace the encryption checklist bullet with 'Confirm with a test send from iOS that intended recipients can open messages carrying the expected label.' Replace the mandatory-labeling checklist bullet with 'Test missing or delayed auto-labeling prompts on iOS.'
+- [supported, minor] summary; What's changing; Scope / record: Android support is recorded separately as roadmap item 557254. | Found: "id": 557254; "title": "Outlook: Add support for Recommended Labels in Outlook mobile"; "platforms": ["Android"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=557254 to sources for the Android item and its status and target date.
+- [supported, minor] controls[1].ui; controls[1].note; Governance controls table / admin-path: Microsoft Purview portal > Solutions > Information Protection > Publishing policies > Publish label opens the configuration that selects labels and recipients. | Found: On the Label policies page, select Publish label to start the Create policy configuration. | Fix: Keep the correct path and expand its note to: 'Publish label opens Create policy. On Choose sensitivity labels to publish, select the Choose sensitivity labels to publish link, select labels, and select Add. Choose administrative units on Assign admin units if applicable, then follow the prompts to select users and groups and complete the policy.' | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
+- [contradicted, minor] Governance guidance: Before rollout and At rollout / consistency: Every control the governance checklist asks administrators to inspect has a corresponding controls-table row. | Found: Checklist: 'Check which auto-applied labels add encryption' and 'Test users whose label policy also requires a label'. Table: auto-labeling conditions, publishing recipients, and an undocumented iOS-only switch; no encryption or mandatory-labeling control. | Fix: Do not add rows. Replace the encryption checklist bullet with 'Confirm with a test send from iOS that intended recipients can open messages carrying the expected label.' Replace the mandatory-labeling checklist bullet with 'Test missing or delayed auto-labeling prompts on iOS.'
 -->

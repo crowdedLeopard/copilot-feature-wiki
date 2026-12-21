@@ -49,6 +49,9 @@ sources:
   - title: "Add-RoleGroupMember"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember"
     kind: "learn"
+  - title: "Roles and role groups in Microsoft Defender for Office 365 and Microsoft Purview"
+    url: "https://learn.microsoft.com/microsoft-365/security/office-365-security/scc-permissions"
+    kind: "learn"
 videos: []
 related: []
 controls:
@@ -62,7 +65,7 @@ controls:
       kind: "powershell"
       call: "Add-RoleGroupMember -Identity \"Insider Risk Management\" -Member \"<user-UPN>\""
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember"
-    note: "Insider Risk Management Admins is a separate role group with the same configure right; Data Connector Admin, needed to create the connector, is assigned separately."
+    note: "Insider Risk Management Admins has the same configure right; Data Connector Admin, needed to create the connector, is included by default in both the Insider Risk Management and Insider Risk Management Admins role groups."
   - governs: "Whether third-party detections can be imported through the Insider Risk Indicators connector"
     scope: "tenant"
     ui:
@@ -89,7 +92,7 @@ controls:
     note: "Data leaks example: I don't want to specify priority content right now; trigger User performs an exfiltration activity triggering event, Use default thresholds (Recommended). Then Specify custom thresholds on the next page."
 confidence: "medium"
 created: "2026-11-25"
-updated: "2026-11-25"
+updated: "2026-12-21"
 roadmapModified: "2025-08-19T23:15:40"
 changes:
   - date: "2026-11-25"
@@ -112,19 +115,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-21"
+    note: "Corrected after the independent check: Data Connector Admin is now described as included by default in both Insider Risk Management role groups, citing the Purview role groups page."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-21"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "a47571736c8b4122631ad1ef9e0ce2e2"
+  contradicted: 0
+  attempts: 0
+  hash: "a7a6478b6ea424a8f3d23531ca73f4d2"
 ---
 
 ## What's changing
@@ -197,14 +204,14 @@ Custom indicators work only in policies created from the Data theft and Data lea
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Who can configure Insider Risk Management policies and settings</strong><br><small>Tenant</small><br><small class="controls__note">Insider Risk Management Admins is a separate role group with the same configure right; Data Connector Admin, needed to create the connector, is assigned separately.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and groups › Roles groups › Insider Risk Management › Edit › Choose users <a href="https://learn.microsoft.com/purview/insider-risk-management-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;Insider Risk Management&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who can configure Insider Risk Management policies and settings</strong><br><small>Tenant</small><br><small class="controls__note">Insider Risk Management Admins has the same configure right; Data Connector Admin, needed to create the connector, is included by default in both the Insider Risk Management and Insider Risk Management Admins role groups.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and groups › Roles groups › Insider Risk Management › Edit › Choose users <a href="https://learn.microsoft.com/purview/insider-risk-management-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;Insider Risk Management&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether third-party detections can be imported through the Insider Risk Indicators connector</strong><br><small>Tenant</small><br><small class="controls__note">Preview. Needs the Data Connector Admin role.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Data connectors › My connectors › Add connector › Insider Risk Indicators (preview) <a href="https://learn.microsoft.com/purview/import-insider-risk-indicators" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which imported detections exist as custom indicators</strong><br><small>Tenant</small><br><small class="controls__note">The connector must exist first.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Settings › Policy indicators › Custom Indicators › Add custom indicator <a href="https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which policies use a custom indicator and at what threshold</strong><br><small>Tenant</small><br><small class="controls__note">Data leaks example: I don't want to specify priority content right now; trigger User performs an exfiltration activity triggering event, Use default thresholds (Recommended). Then Specify custom thresholds on the next page.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Policies › Create policy › Policy template › policy category › Data leaks › Content to prioritize › Triggers for this policy › Policy indicators › custom indicator <a href="https://learn.microsoft.com/purview/insider-risk-management-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Creating the connector needs the Data Connector Admin role, which is separate from the Insider Risk Management role groups that configure policies and settings. The row for role groups covers the Insider Risk Management role group only; where the Data Connector Admin role is assigned is covered on the Microsoft Purview permissions page.
+Creating the connector needs the Data Connector Admin role, which is included by default in the Insider Risk Management and Insider Risk Management Admins role groups. The row for role groups covers the Insider Risk Management role group only; where the Data Connector Admin role is assigned is covered on the Microsoft Purview permissions page.
 
 The three configuration steps depend on one another: the custom indicator can only be created after the connector exists, and the policy can only select an indicator that exists. Microsoft Learn documents no automation for the connector, the indicator or the policy selection at the time of writing (November 2026); the upload script is a data upload, not a control over the feature.
 
@@ -222,11 +229,8 @@ cost: Low. The cost the sources show is admin time to build the export, connecto
 impact: Low. Admins build the connector and policy, and analysts see custom indicator details in alerts, Activity explorer and the User timeline.
 -->
 
-<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; Governance controls / role: Data Connector Admin must be assigned separately from membership of the Insider Risk Management role groups that configure policies and settings. | Found: Data Connector Admin | Create and manage connectors to import and archive non-Microsoft data in Microsoft 365. | ... Data Security Management  Insider Risk Management  Insider Risk Management Admins  Organization Management | Fix: Replace the final clause of controls[0].note and the rendered note with 'Data Connector Admin, needed to create the connector, is included by default in both the Insider Risk Management and Insider Risk Management Admins role groups.' Replace the first sentence below the controls table with 'Creating the connector needs the Data Connector Admin role, which is included by default in the Insider Risk Management and Insider Risk Management Admins role groups.' Cite https://learn.microsoft.com/microsoft-365/security/office-365-security/scc-permissions, whose role-group rows and Data Connector Admin row both list this membership. | Source: https://learn.microsoft.com/microsoft-365/security/office-365-security/scc-permissions
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The cited role page gives Microsoft Purview portal > Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users. | Found: Select Settings in the upper-right corner of the page, select Roles and groups, then select Roles groups in the left navigation pane. | Fix: Retain the cited path, but append to controls[0].note and the rendered note: 'Microsoft's general permissions page instead labels the route Settings > Roles and scopes > Role groups > role group > Edit > Choose users.' Cite https://learn.microsoft.com/purview/purview-permissions, which gives those alternative labels. | Source: https://learn.microsoft.com/purview/insider-risk-management-permissions
-- [supported, minor] controls[3].ui; controls[3].note; Governance controls table / admin-path: The Data leaks example follows the documented policy workflow through indicator selection, with custom policy thresholds selected on the next page. | Found: On the Policy indicators page ... Select the indicators you want to apply to the policy. On the Decide whether to use default or custom indicator thresholds page ... Specify custom thresholds | Fix: Extend controls[3].ui.path and the rendered path to 'Insider Risk Management > Policies > Create policy > Policy template > policy category > Data leaks > Content to prioritize > Triggers for this policy > Policy indicators > custom indicator > Decide whether to use default or custom indicator thresholds > Specify custom thresholds'. Keep the existing note's priority-content and triggering-event choices. The current path reaches indicator selection but stops before the threshold control named by the row. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
+- [supported, minor] controls[3].ui; controls[3].note; rendered controls table / admin-path: The printed Data leaks workflow reaches custom indicator selection, with Specify custom thresholds on the following page described in the note. | Found: On the Policy indicators page ... Select the indicators you want to apply to the policy. On the Decide whether to use default or custom indicator thresholds page ... Specify custom thresholds | Fix: Append ' > Decide whether to use default or custom indicator thresholds > Specify custom thresholds' to controls[3].ui.path and the corresponding rendered path. The current path stops at indicator selection; the cited Get started page documents the threshold control on the next page. Keep the existing wizard choices in the note. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
 -->

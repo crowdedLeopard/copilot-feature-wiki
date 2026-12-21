@@ -2,338 +2,36 @@
   "slug": "m365-copilot-graph-api-copilot-for-m365-usage",
   "roadmapId": 396562,
   "title": "Microsoft 365 Copilot: usage reports in the Microsoft Graph API",
-  "status": "verified-with-gaps",
-  "date": "2026-12-07",
+  "status": "held",
+  "date": "2026-12-21",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-21",
+    "reasons": [
+      "1 blocking finding (claim 35)"
+    ]
+  },
   "counts": {
-    "claims": 77,
-    "confirmed": 76,
+    "claims": 81,
+    "confirmed": 79,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 0,
+    "contradicted": 2,
+    "blocker": 1,
     "major": 0,
     "minor": 2
   },
-  "summary": "The reporting endpoints, access requirements, controls and roadmap details are supported by Microsoft documentation. Two minor corrections remain: cite the trend endpoint reference and remove the consent checklist step that has no corresponding control row. All eleven Learn references flagged for throttling were accessible during this check.",
+  "summary": "Hold: the briefing incorrectly excludes US Government clouds from the beta Copilot reporting APIs. Microsoft now documents beta availability in US Government L4 and L5; the v1.0 APIs remain global-service only. The control paths and automation calls are supported.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Why it matters",
-      "type": "record",
-      "claim": "Microsoft Graph exposes Copilot usage reporting data for customized reports and analytics.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Copilot for Microsoft 365 usage will be added to the Microsoft Graph API, allowing for the creation of customized reporting and analytics.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "The roadmap describes tenant-level enabled and active user counts matching the admin center report.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Metrics included in the Graph API will match those available in the Copilot for Microsoft 365 usage report in the Microsoft 365 admin center, including tenant-level count of enabled users and active users",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "The roadmap describes per-user last activity dates overall and per Microsoft 365 app.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "as well as last activity date per user (all up and per Microsoft 365 app).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Learn calls the admin center report the Microsoft Copilot usage report.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage",
-      "quote": "The Microsoft Copilot usage report provides a summary of how users adopt, retain, and engage with Microsoft Copilot and its associated enabled apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "getMicrosoft365CopilotUserCountSummary aggregates enabled and active users over a specified period.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/resources/copilotreportroot",
-      "quote": "Get the aggregated number of active and enabled users of Microsoft 365 Copilot for a specified time period.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "getMicrosoft365CopilotUserCountTrend gives daily enabled and active user trends.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/resources/copilotreportroot",
-      "quote": "Get the trend in the daily number of active and enabled users of Microsoft 365 Copilot for a specified time period.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "getMicrosoft365CopilotUsageUserDetail gives the most recent activity for enabled users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/resources/copilotreportroot",
-      "quote": "Get the most recent activity data for enabled users of Microsoft 365 Copilot apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "getMicrosoft365CopilotUsageUserDetailByDate is a beta function reporting user-level usage for one selected date.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetailbydate",
-      "quote": "APIs under the `/beta` version are subject to change. Use of these APIs in production applications is not supported.\n\nGet user-level Microsoft 365 Copilot usage detail for all reported users on a single selected date.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The current copilotReportRoot reference documents the four named reporting functions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/resources/copilotreportroot",
-      "quote": "getMicrosoft365CopilotUserCountSummary; getMicrosoft365CopilotUserCountTrend; getMicrosoft365CopilotUsageUserDetail; getMicrosoft365CopilotUsageUserDetailByDate",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The summary includes enabled and active users for Teams, Word, PowerPoint, Outlook, Excel, OneNote, Loop, Copilot Chat and Edge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusercountsummary",
-      "quote": "Microsoft Teams Enabled Users\n- Microsoft Teams Active Users\n- Word Enabled Users\n- Word Active Users\n- PowerPoint Enabled Users\n- PowerPoint Active Users\n- Outlook Enabled Users\n- Outlook Active Users\n- Excel Enabled Users\n- Excel Active Users",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "User detail includes last activity dates per app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "quote": "Microsoft Teams Copilot Last Activity Date\n- Word Copilot Last Activity Date\n- Excel Copilot Last Activity Date\n- PowerPoint Copilot Last Activity Date\n- Outlook Copilot Last Activity Date\n- OneNote Copilot Last Activity Date\n- Loop Copilot Last Activity Date",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The period-based current functions accept D7, D28, D90, D180 or ALL.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "quote": "The supported values are `D7`, `D28`, `D90`, `D180`, `ALL`.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The v1.0 report reference documents a CSV stream response.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "quote": "If successful, this function returns a `200 OK` response code and a stream in the response body. The contents of the stream are a CSV file with the requested report.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The beta report reference documents JSON responses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "quote": "If successful, this function returns a `200 OK` response code and a JSON representation of the requested report in the response body.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
-      "type": "behaviour",
-      "claim": "The older beta /reports reference directs callers to the /copilot usage APIs going forward.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/reportroot-getmicrosoft365copilotusageuserdetail?view=graph-rest-beta",
-      "quote": "Going forward, use the Microsoft 365 Copilot usage APIs under the `/copilot` URL path segment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The older reference lists D30 rather than the D28 in the new reference.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/reportroot-getmicrosoft365copilotusageuserdetail?view=graph-rest-beta",
-      "quote": "The supported values are: `D7`, `D30`, `D90`, `D180`, `ALL`.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "The user detail API returns usage data only for users with a Microsoft 365 Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "quote": "This API only returns usage data for users who have a Microsoft 365 Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Scope; Open questions",
-      "type": "behaviour",
-      "claim": "Unlicensed Copilot Chat usage data is unavailable through Microsoft Graph reports APIs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "quote": "Unlicensed Copilot Chat usage data isn't available through Microsoft Graph reports APIs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft points to the admin center Copilot Chat Usage report for unlicensed usage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "quote": "View unlicensed usage in the Microsoft 365 Admin Center Copilot Chat Usage report",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft points to Microsoft Purview Audit Log for unlicensed usage audit data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "quote": "Access audit data through Microsoft Purview Audit Log",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "command",
-      "claim": "Microsoft names Search-UnifiedAuditLog as a programmatic export alternative for unlicensed usage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "quote": "Export programmatically using `Search-UnifiedAuditLog` (PowerShell) or the Office 365 Management Activity API",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft names the Office 365 Management Activity API as another programmatic export alternative.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "quote": "Export programmatically using `Search-UnifiedAuditLog` (PowerShell) or the Office 365 Management Activity API",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "front matter: status; What's changing",
-      "type": "record",
-      "claim": "The roadmap status is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The preview target is September CY2024.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"September CY2024\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The general availability target is November CY2025.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"November CY2025\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The roadmap release phases are General Availability and Preview.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
       "where": "front matter: products",
       "type": "record",
       "claim": "The roadmap products are Microsoft 365 Admin Center and Microsoft Copilot (Microsoft 365).",
@@ -344,54 +42,395 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The general availability target is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The preview target is September CY2024.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"September CY2024\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-02-02T22:00:38.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-02T22:00:38\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft Graph exposes Copilot usage reporting data for custom reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/copilot-apis-overview",
+      "quote": "Query user counts and usage data for Microsoft 365 Copilot in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "The roadmap describes API metrics matching the admin center Copilot usage report.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Metrics included in the Graph API will match those available in the Copilot for Microsoft 365 usage report in the Microsoft 365 admin center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap includes tenant-level enabled user counts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "including tenant-level count of enabled users and active users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap includes tenant-level active user counts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "including tenant-level count of enabled users and active users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap describes last activity dates per user overall and per Microsoft 365 app.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "last activity date per user (all up and per Microsoft 365 app)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn calls the admin center report the Microsoft Copilot usage report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage",
+      "quote": "# Microsoft Copilot usage report",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "copilotReportRoot documents the summary, trend, user detail and by-date functions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/resources/copilotreportroot",
+      "quote": "getMicrosoft365CopilotUserCountSummary; getMicrosoft365CopilotUserCountTrend; getMicrosoft365CopilotUsageUserDetail; getMicrosoft365CopilotUsageUserDetailByDate",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "getMicrosoft365CopilotUserCountSummary aggregates enabled and active users for a period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusercountsummary",
+      "quote": "Get the aggregated number of active and enabled users of Microsoft 365 Copilot for a specified time period.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "getMicrosoft365CopilotUserCountTrend provides the daily trend.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/resources/copilotreportroot",
+      "quote": "Get the trend in the daily number of active and enabled users of Microsoft 365 Copilot for a specified time period.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "The current API reference lists the global service as supported.",
+      "type": "behaviour",
+      "claim": "getMicrosoft365CopilotUsageUserDetail returns the most recent usage data for enabled users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ❌ | ❌ | ❌ |",
+      "quote": "Get the most recent usage data for users who are enabled for Microsoft 365 Copilot apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The by-date function returns user-level usage for one selected date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetailbydate",
+      "quote": "Get user-level Microsoft 365 Copilot usage detail for all reported users on a single selected date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The by-date function is a beta preview API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetailbydate",
+      "quote": "GET https://graph.microsoft.com/beta/copilot/reports/getMicrosoft365CopilotUsageUserDetailByDate(date={date})",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The summary reports enabled users for Teams, Word, PowerPoint, Outlook, Excel, OneNote, Loop, Copilot Chat and Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusercountsummary",
+      "quote": "Microsoft Teams Enabled Users; Word Enabled Users; PowerPoint Enabled Users; Outlook Enabled Users; Excel Enabled Users; OneNote Enabled Users; Loop Enabled Users; Copilot Chat Enabled Users; Edge Enabled Users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The summary reports active users for Teams, Word, PowerPoint, Outlook, Excel, OneNote, Loop, Copilot Chat and Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusercountsummary",
+      "quote": "Microsoft Teams Active Users; Word Active Users; PowerPoint Active Users; Outlook Active Users; Excel Active Users; OneNote Active Users; Loop Active Users; Copilot Chat Active Users; Edge Active Users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The user detail report includes last activity dates per app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
+      "quote": "Microsoft Teams Copilot Last Activity Date; Word Copilot Last Activity Date; Excel Copilot Last Activity Date; PowerPoint Copilot Last Activity Date; Outlook Copilot Last Activity Date; OneNote Copilot Last Activity Date; Loop Copilot Last Activity Date",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The period-based functions support D7, D28, D90, D180 and ALL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
+      "quote": "The supported values are `D7`, `D28`, `D90`, `D180`, `ALL`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The v1.0 reference returns a CSV stream.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
+      "quote": "The contents of the stream are a CSV file with the requested report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The beta reference returns JSON.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
+      "quote": "If successful, this function returns a `200 OK` response code and a JSON representation of the requested report in the response body.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The older beta /reports reference directs callers to the /copilot usage APIs going forward.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/reportroot-getmicrosoft365copilotusageuserdetail?view=graph-rest-beta",
+      "quote": "Going forward, use the Microsoft 365 Copilot usage APIs under the `/copilot` URL path segment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The older /reports reference lists D30 rather than the new reference's D28.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/reportroot-getmicrosoft365copilotusageuserdetail?view=graph-rest-beta",
+      "quote": "The supported values are: `D7`, `D30`, `D90`, `D180`, `ALL`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "The user detail API returns usage data only for users with a Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
+      "quote": "This API only returns usage data for users who have a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Scope; Open questions",
+      "type": "behaviour",
+      "claim": "Unlicensed Copilot Chat usage is unavailable through Graph reports APIs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
+      "quote": "Unlicensed Copilot Chat usage data isn't available through Microsoft Graph reports APIs.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "What's changing; Scope; Open questions",
-      "type": "availability",
-      "claim": "The API reference lists US Government L4 as unavailable.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The user detail reference points to the admin center Copilot Chat usage report for unlicensed usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ❌ | ❌ | ❌ |",
+      "quote": "View unlicensed usage in the Microsoft 365 Admin Center Copilot Chat Usage report",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "What's changing; Scope; Open questions",
-      "type": "availability",
-      "claim": "The API reference lists US Government L5 (DOD) as unavailable.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The reference points to Microsoft Purview Audit Log for unlicensed usage audit data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ❌ | ❌ | ❌ |",
+      "quote": "Access audit data through Microsoft Purview Audit Log",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "The API reference lists China operated by 21Vianet as unavailable.",
+      "where": "What's changing",
+      "type": "command",
+      "claim": "The reference names Search-UnifiedAuditLog as a programmatic export alternative.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ❌ | ❌ | ❌ |",
+      "quote": "Export programmatically using `Search-UnifiedAuditLog` (PowerShell) or the Office 365 Management Activity API",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The reference names the Office 365 Management Activity API as a programmatic export alternative.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
+      "quote": "Export programmatically using `Search-UnifiedAuditLog` (PowerShell) or the Office 365 Management Activity API",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Scope; Open questions: US Government clouds",
+      "type": "availability",
+      "claim": "The references list the reporting APIs as global-service only and unavailable in US Government L4 and L5.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetailbydate",
+      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ✅ | ✅ | ❌ |",
+      "severity": "blocker",
+      "fix": "In What's changing and Scope, replace the blanket availability statement with: 'The v1.0 references list the global service only. The beta references, including the by-date function, list the global service, US Government L4 and US Government L5 (DOD). Neither version lists China operated by 21Vianet as available.' The user detail, summary and trend references document both version-specific tables; the cited by-date reference documents the beta table. Replace the government-cloud Open question with: 'When will the v1.0 Graph usage reports be offered in US Government L4 and L5? The beta references already list both as available.'"
+    },
+    {
+      "n": 36,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The reporting APIs are unavailable in China operated by 21Vianet.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetailbydate",
+      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ✅ | ✅ | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft describes identifying people who might not need a licence as a usage-report scenario.",
+      "claim": "Microsoft's usage reports overview describes identifying users who might not need a licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
       "quote": "you can see who uses a service to the fullest extent and who barely uses it and might not need a Microsoft 365 license.",
@@ -399,10 +438,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "summary; Why it matters; Scope; Governance controls; rationale: risk",
+      "n": 38,
+      "where": "Why it matters; Scope; Governance guidance; Governance controls; rationale: risk",
       "type": "role",
-      "claim": "Tenant administrator consent is required for application-level and delegated application access to usage reports.",
+      "claim": "A tenant administrator must consent to the calling application for both application and delegated access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/reportroot-authorization",
       "quote": "The Microsoft Entra tenant administrator must explicitly grant consent to your application. This is required both for application-level authorization and user delegated authorization.",
@@ -410,10 +449,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Why it matters; Risk assessment: Security & identity; Scope; controls[0].note",
+      "n": 39,
+      "where": "Why it matters; Risk assessment: Security & identity; Scope; Governance controls",
       "type": "role",
-      "claim": "Delegated calls additionally require the signed-in user to hold a supported Microsoft Entra limited administrator role.",
+      "claim": "Delegated calls require the signed-in user to hold a supported Microsoft Entra limited administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/reportroot-authorization",
       "quote": "In addition to the app having been granted the required permissions, the user must be a member of a Microsoft Entra ID limited administrator role.",
@@ -421,10 +460,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 40,
       "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
       "type": "default",
-      "claim": "Admin-opt-in describes API access because the application requires tenant administrator consent before it can read reports.",
+      "claim": "The API capability is admin-opt-in because application access requires administrator consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/reportroot-authorization",
       "quote": "The Microsoft Entra tenant administrator must explicitly grant consent to your application. This is required both for application-level authorization and user delegated authorization.",
@@ -432,7 +471,51 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 41,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The user detail report includes display name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
+      "quote": "Returned reports contain the following information.\n\n- Report Refresh Date\n- User Principal Name\n- Display Name",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The user detail report includes user principal name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
+      "quote": "- User Principal Name",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The by-date schema lists activity flags and counts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetailbydate",
+      "quote": "`allAppsCopilotActionCount` | Int64 | Number of Copilot actions across all supported applications.\n`isActive` | Boolean | Whether the user was active in any reported Copilot experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The by-date schema includes report refresh and selected dates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetailbydate",
+      "quote": "| `reportRefreshDate` | Date | Date when the report data was refreshed. |\n| `reportSelectedDate` | Date | Date selected by the request. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "default",
       "claim": "Usage reports hide user information by default.",
@@ -443,43 +526,21 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 46,
       "where": "Risk assessment: Data exposure; Scope; Governance controls",
       "type": "applicability",
-      "claim": "The organization-wide report concealment setting applies to Microsoft Graph usage reports.",
+      "claim": "The organisation's report concealment setting applies to Microsoft Graph usage reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "This setting also applies to the Microsoft 365 usage reports in Microsoft Graph and Power BI and to the usage reports in Microsoft Teams Admin center.",
+      "quote": "This setting also applies to the Microsoft 365 usage reports in Microsoft Graph and Power BI",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 47,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The user detail report includes display name and user principal name.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "quote": "Returned reports contain the following information.\n\n- Report Refresh Date\n- User Principal Name\n- Display Name",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The by-date response schema includes activity flags and counts, with refresh and selected dates rather than per-app last activity dates.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetailbydate",
-      "quote": "\"reportRefreshDate\": \"2026-09-17\",\n      \"reportSelectedDate\": \"2026-09-14\",\n      \"userPrincipalName\": \"DC8C64D6EC3A3AA17481D7E5EB5B68A6\",\n      \"displayName\": \"C65E8D8AFA0DAB9639EDFAAEA94AFE66\",\n      \"allAppsCopilotActionCount\": 10,",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Microsoft describes Graph reports data as sensitive.",
+      "claim": "Microsoft describes reports data as sensitive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/reportroot-authorization",
       "quote": "Reports data that is accessible via the Microsoft Graph reports API is sensitive.",
@@ -487,10 +548,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 48,
       "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
       "type": "role",
-      "claim": "The Copilot usage functions list Reports.Read.All for delegated work or school access.",
+      "claim": "The Copilot usage functions list Reports.Read.All for delegated access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
       "quote": "| Delegated (work or school account) | Reports.Read.All | Not available. |",
@@ -498,8 +559,8 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
+      "n": 49,
+      "where": "Risk assessment: Data exposure; Governance guidance: At rollout; rationale: risk",
       "type": "role",
       "claim": "The Copilot usage functions list Reports.Read.All for application access.",
       "status": "supported",
@@ -509,79 +570,24 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Security & identity; controls[0].note",
-      "type": "role",
-      "claim": "Global Reader access is limited to tenant-level data without detailed metrics.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/reportroot-authorization",
-      "quote": "The Global Reader and Usage Summary Reports Reader roles will only have access to tenant-level data, without visibility into detailed metrics.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Risk assessment: Security & identity; controls[0].note",
-      "type": "role",
-      "claim": "Usage Summary Reports Reader access is limited to tenant-level data without detailed metrics.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/reportroot-authorization",
-      "quote": "The Global Reader and Usage Summary Reports Reader roles will only have access to tenant-level data, without visibility into detailed metrics.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Application-level authorization allows reading usage reports without a signed-in user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/reportroot-authorization",
-      "quote": "Application-level authorization - Allows an app to read all service usage reports without a signed-in user. The permissions granted to the application determine authorization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "command",
-      "claim": "The user-count summary function uses a read-only GET request.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusercountsummary",
-      "quote": "GET https://graph.microsoft.com/v1.0/copilot/reports/getMicrosoft365CopilotUserCountSummary(period={period}, version={version})",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "command",
-      "claim": "The user-count trend function uses a read-only GET request.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusercounttrend",
-      "quote": "GET https://graph.microsoft.com/v1.0/copilot/reports/getMicrosoft365CopilotUserCountTrend(period={period}, version={version})",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusercounttrend to sources as the reference for the trend function's GET behavior."
-    },
-    {
       "n": 50,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "command",
-      "claim": "The user detail function uses a read-only GET request.",
+      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "Global Reader and Usage Summary Reports Reader have tenant-level access without detailed metrics.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "quote": "GET https://graph.microsoft.com/v1.0/copilot/reports/getMicrosoft365CopilotUsageUserDetail(period={period}, version={version})",
+      "source": "https://learn.microsoft.com/graph/reportroot-authorization",
+      "quote": "The Global Reader and Usage Summary Reports Reader roles will only have access to tenant-level data, without visibility into detailed metrics.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "command",
-      "claim": "The by-date function uses a read-only GET request.",
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Application-level authorization permits reading usage reports without a signed-in user.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetailbydate",
-      "quote": "GET https://graph.microsoft.com/beta/copilot/reports/getMicrosoft365CopilotUsageUserDetailByDate(date={date})",
+      "source": "https://learn.microsoft.com/graph/reportroot-authorization",
+      "quote": "Application-level authorization - Allows an app to read all service usage reports without a signed-in user.",
       "severity": null,
       "fix": null
     },
@@ -589,18 +595,51 @@
       "n": 52,
       "where": "Risk assessment: Autonomy & actions",
       "type": "command",
-      "claim": "The usage report functions take no request body.",
+      "claim": "The user detail function uses GET without a request body.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "quote": "Don't supply a request body for this method.",
+      "quote": "GET https://graph.microsoft.com/v1.0/copilot/reports/getMicrosoft365CopilotUsageUserDetail(period={period}, version={version})\nDon't supply a request body for this method.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "command",
+      "claim": "The summary function uses GET without a request body.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusercountsummary",
+      "quote": "GET https://graph.microsoft.com/v1.0/copilot/reports/getMicrosoft365CopilotUserCountSummary(period={period}, version={version})\nDon't supply a request body for this method.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "command",
+      "claim": "The by-date function uses GET without a request body.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetailbydate",
+      "quote": "GET https://graph.microsoft.com/beta/copilot/reports/getMicrosoft365CopilotUsageUserDetailByDate(date={date})\nDon't supply a request body for this method.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "command",
+      "claim": "The trend function uses GET without a request body.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusercounttrend",
+      "quote": "GET https://graph.microsoft.com/v1.0/copilot/reports/getMicrosoft365CopilotUserCountTrend(period={period}, version={version})\nDon't supply a request body for this method.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusercounttrend to sources as the reference for the trend function's GET behavior."
+    },
+    {
+      "n": 56,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The Copilot usage report typically becomes available within 48 hours of the end of the activity day in UTC.",
+      "claim": "Copilot activity report data typically becomes available within 48 hours after the day's end in UTC.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage",
       "quote": "For Copilot activity on a given day, the report typically becomes available within 48 hours of the end of that day (in UTC).",
@@ -608,10 +647,21 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "n": 57,
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The Copilot APIs overview lists usage reports and specifies a Microsoft 365 Copilot licence for each user accessing Copilot functionality via the APIs, supporting the per-user model.",
+      "claim": "The licensing model is per-user under the Copilot APIs overview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/copilot-apis-overview",
+      "quote": "Microsoft 365 Copilot license - Required for each user who accesses Microsoft 365 Copilot functionality via these APIs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The overview lists usage reports and requires a Microsoft 365 Copilot licence for each user accessing Copilot functionality via its APIs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/copilot-apis-overview",
       "quote": "Microsoft 365 Copilot license - Required for each user who accesses Microsoft 365 Copilot functionality via these APIs. This license provides access to the AI capabilities that power the APIs.",
@@ -619,76 +669,54 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 59,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "Microsoft does not explicitly clarify whether the reporting app or calling administrator itself needs the Copilot licence.",
+      "claim": "The overview does not specify whether the reporting app or administrator itself needs that Copilot licence.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Reports.Read.All license administrator; Copilot reports API caller admin license. Opened Copilot APIs overview, usage-user-detail reference and reportroot-authorization; the overview gives a general per-user requirement without a reports-caller clarification.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "The usage reports API references and overview publish no separate price, meter or credit rate for these endpoints.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot usage reports API pricing; usage reports licensing pricing in Copilot extensibility. Opened Copilot APIs overview, copilotReportRoot and all four function references; none states a separate reports-endpoint price, meter or credit rate.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Scope",
-      "type": "role",
-      "claim": "The authorization page lists the nine supported Microsoft Entra limited administrator roles reproduced in Scope.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/reportroot-authorization",
-      "quote": "Company Administrator, Exchange Administrator, SharePoint Administrator, Lync Administrator, Teams Service Administrator, Teams Communications Administrator, Global Reader, Usage Summary Reports Reader, or Reports Reader.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Scope",
-      "type": "role",
-      "claim": "The Copilot user detail reference additionally lists AI Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "quote": "the tenant administrator must assign the user one of the following Microsoft Entra ID limited administrator roles:\n\n- Company Administrator\n- AI Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Scope",
-      "type": "admin-path",
-      "claim": "The report path is Microsoft 365 admin center > Reports > Usage > Reports > Microsoft Copilot > Copilot > Usage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage",
-      "quote": "On the Usage page, under Reports, select Microsoft Copilot, and then select Copilot.\n5. On the report page, select the Usage tab to view adoption and usage metrics.",
+      "quote": "Searched: '\"Copilot\" \"usage reports API\" \"license\" \"price\"'; read Copilot APIs overview Requirements and licensing paragraphs, user-detail reference and authorization reference; none specifies a reports-caller licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "Scope",
-      "type": "admin-path",
-      "claim": "If Reports is hidden, select Show all before Reports.",
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "The usage reports reference and overview publish no separate endpoint price, meter or credit rate.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage",
-      "quote": "In the navigation menu, select Reports. If you don't see Reports, select Show all, and then select Reports.",
+      "source": null,
+      "quote": "Searched: '\"Copilot\" \"usage reports API\" \"license\" \"price\"'; opened Copilot APIs overview, reporting references, Copilot pay-as-you-go meters and usage-based billing services table; no separate reporting-endpoint price, meter or rate found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 61,
+      "where": "Scope: admin center report path",
+      "type": "admin-path",
+      "claim": "The usage report is at Microsoft 365 admin center > Reports > Usage > Reports > Microsoft Copilot > Copilot > Usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage",
+      "quote": "On the Usage page, under Reports, select Microsoft Copilot, and then select Copilot.\nOn the report page, select the Usage tab to view adoption and usage metrics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Scope",
+      "type": "admin-path",
+      "claim": "Show all reveals Reports when it is hidden in admin center navigation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage",
+      "quote": "If you don't see Reports, select Show all, and then select Reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "Enabled Users means unique users with Microsoft Copilot licences over the selected timeframe.",
+      "claim": "Enabled Users counts unique users with Microsoft Copilot licences over the selected timeframe.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage",
       "quote": "Enabled Users shows the total number of unique users in your organization with Microsoft Copilot licenses over the selected timeframe.",
@@ -696,21 +724,43 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls",
-      "type": "admin-path",
-      "claim": "Assign the reporting user's role in Microsoft Entra admin center > Identity > Users > All users > user > Assigned roles > Add assignment.",
+      "n": 64,
+      "where": "Scope: delegated role list",
+      "type": "role",
+      "claim": "The authorization page lists the nine reporting roles reproduced in Scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/reportroot-authorization",
-      "quote": "Sign in to the Microsoft Entra admin center.\n2. Expand the Identity menu > Users > select All users.\n3. Select the user.\n4. Choose Assigned roles, and then Add assignment.",
+      "quote": "Company Administrator, Exchange Administrator, SharePoint Administrator, Lync Administrator, Teams Service Administrator, Teams Communications Administrator, Global Reader, Usage Summary Reports Reader, or Reports Reader.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[0].api; Governance controls",
+      "n": 65,
+      "where": "Scope",
+      "type": "role",
+      "claim": "The Copilot user detail reference also lists AI Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
+      "quote": "the tenant administrator must assign the user one of the following Microsoft Entra ID limited administrator roles:\n\n- Company Administrator\n- AI Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "Reporting roles can be assigned at Microsoft Entra admin center > Identity > Users > All users > user > Assigned roles > Add assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/reportroot-authorization",
+      "quote": "Expand the Identity menu > Users > select All users.\nSelect the user.\nChoose Assigned roles, and then Add assignment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "POST /v1.0/roleManagement/directory/roleAssignments creates the directory role assignment.",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments creates a directory role assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments",
       "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments",
@@ -718,32 +768,43 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "controls[0].note; Governance controls",
+      "n": 68,
+      "where": "controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "The role assignment request identifies the assigned role with roleDefinitionId and the user principal with principalId.",
+      "claim": "The role assignment request body selects the assigned role with roleDefinitionId.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments",
-      "quote": "\"roleDefinitionId\": \"c2cf284d-6c41-4e6b-afac-4b80928c9034\",\n    \"principalId\": \"f8ca5a85-489a-49a0-b555-0a6d81e56f0d\",\n    \"directoryScopeId\": \"/\"",
+      "quote": "roleDefinitionId can be either the service-wide template Id or the directory-specific roleDefinitionId.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[1].ui; Governance controls",
+      "n": 69,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The role assignment request identifies the recipient through principalId.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments",
+      "quote": "| principalId | String | Required. Identifier of the principal to which the assignment is granted. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The concealment control is in Microsoft 365 admin center > Settings > Org settings > Services > Reports > Conceal user, group, and site names in all reports.",
+      "claim": "The concealment control is at Settings > Org settings > Services > Reports > Conceal user, group, and site names in all reports in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "Select Org Settings.\n4. On the Services tab, select Reports.\n5. In the Reports panel, uncheck the checkbox next to Conceal user, group, and site names in all reports.",
+      "quote": "Select Org Settings.\nOn the Services tab, select Reports.\nIn the Reports panel, uncheck the checkbox next to Conceal user, group, and site names in all reports.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
-      "where": "controls[1].api; Governance controls",
+      "n": 71,
+      "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "PATCH /v1.0/admin/reportSettings updates tenant-level report settings.",
+      "claim": "PATCH /v1.0/admin/reportSettings changes tenant-level reporting settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update",
       "quote": "PATCH https://graph.microsoft.com/v1.0/admin/reportSettings",
@@ -751,10 +812,10 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[1].note; Governance controls",
+      "n": 72,
+      "where": "controls[1].note; Governance controls table",
       "type": "command",
-      "claim": "Setting displayConcealedNames to true conceals names in reports.",
+      "claim": "The request body's displayConcealedNames property conceals names when true.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update",
       "quote": "displayConcealedNames | Boolean | If set to `true`, all reports conceal user information such as usernames, groups, and sites. If `false`, all reports show identifiable information.",
@@ -762,21 +823,21 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "controls[1].note; Governance controls",
+      "n": 73,
+      "where": "controls[1].note; Governance controls table",
       "type": "role",
       "claim": "Updating report settings requires ReportSettings.ReadWrite.All.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update",
-      "quote": "| Delegated (work or school account) | ReportSettings.ReadWrite.All | Not available. |\n| Delegated (personal Microsoft account) | Not supported. | Not supported. |\n| Application | ReportSettings.ReadWrite.All | Not available. |",
+      "quote": "| Delegated (work or school account) | ReportSettings.ReadWrite.All | Not available. |\n| Application | ReportSettings.ReadWrite.All | Not available. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
+      "n": 74,
       "where": "controls[1].note; Governance controls",
       "type": "role",
-      "claim": "Microsoft says Global administrators can change whether reports display concealed information.",
+      "claim": "Global administrators can change report concealment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
       "quote": "Global administrators can update the settings to display concealed information if your organization's privacy practices allow it.",
@@ -784,18 +845,18 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 75,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "The concealment setting is organization-wide and covers admin center reports, Microsoft Graph and Power BI.",
+      "claim": "The organisation-wide concealment setting also applies to usage reports in Power BI.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "The organization setting that hides or shows this information applies to the following properties:\n\nThis setting also applies to the Microsoft 365 usage reports in Microsoft Graph and Power BI",
+      "quote": "This setting also applies to the Microsoft 365 usage reports in Microsoft Graph and Power BI",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
+      "n": 76,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Showing identifiable user information is logged in the Microsoft Purview portal audit log.",
@@ -806,81 +867,70 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Governance controls",
+      "n": 77,
+      "where": "Governance controls: separate API switch",
       "type": "absence",
-      "claim": "Microsoft Learn documents no switch that independently turns off the Copilot usage reports API.",
+      "claim": "Learn documents no switch dedicated to turning off the Copilot usage reports API on its own.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: disable Copilot usage reports API; Graph Copilot reports API disable tenant switch. Opened reportroot-authorization, Copilot APIs overview, copilotReportRoot and all four function references; no independent feature-off switch is documented there.",
+      "quote": "Searched: '\"Copilot\" \"usage\" \"reports\" \"disable\" API tenant switch'; read reporting references, reportroot authorization and Copilot APIs security/authentication. Found consent, permissions and reporting roles, not a separate usage-report API switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Open questions",
+      "n": 78,
+      "where": "Open questions: older beta retirement",
       "type": "absence",
-      "claim": "The older beta /reports page gives no retirement date.",
+      "claim": "The older beta /reports function's page gives no retirement date.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: getMicrosoft365CopilotUsageUserDetail retired; reportroot-getmicrosoft365copilotusageuserdetail retirement deprecation. Opened the older beta reference and the current copilotReportRoot references; the old page directs callers to /copilot without a retirement date.",
+      "quote": "Searched: '\"getMicrosoft365CopilotUsageUserDetail\" \"retirement\"'; opened the old beta reportRoot reference and searched its full text for retir, deprecat and sunset. It directs callers to /copilot but states no retirement date.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
+      "n": 79,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Beta versions of the Copilot usage APIs are subject to change.",
+      "claim": "Beta versions of the reporting APIs are subject to change.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/resources/copilotreportroot",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetailbydate",
       "quote": "APIs under the `/beta` version are subject to change. Use of these APIs in production applications is not supported.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
+      "n": 80,
       "where": "Governance guidance: At rollout; Governance controls",
       "type": "consistency",
-      "claim": "The consent operation prescribed in the rollout checklist has no corresponding controls-table row.",
+      "claim": "The checklist prescribes granting application consent but the controls table has no consent row.",
       "status": "contradicted",
       "source": "page",
       "quote": "Register the reporting app and ask a tenant administrator to grant consent for Reports.Read.All. Application consent is a separate access requirement; the controls table covers delegated user roles and report concealment, not the consent procedure.",
       "severity": "minor",
-      "fix": "Remove the first At rollout checklist bullet. Keep the existing prose in Why it matters and Governance controls explaining administrator consent; no new control row is requested."
+      "fix": "Remove the first At rollout checklist bullet. Keep the existing prose in Why it matters and Governance controls explaining administrator consent; do not add a control row."
     },
     {
-      "n": 76,
-      "where": "Open questions",
+      "n": 81,
+      "where": "Open questions: US Government clouds",
       "type": "availability",
-      "claim": "Unlike the API reference, the admin center usage overview lists the Microsoft Copilot usage report for GCC, GCC High and DoD.",
+      "claim": "The admin center usage overview lists the Microsoft Copilot usage report for GCC, GCC High and DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
       "quote": "| Report | Public | GCC | GCC-High | DoD | Microsoft 365 operated by 21Vianet |\n| Microsoft Copilot usage | Yes | Yes | Yes | Yes | N/A^2^ |",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 77,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-02-02T22:00:38.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-02-02T22:00:38\"",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-07T05:42:49.012Z",
+    "at": "2026-12-21T05:46:21.502Z",
     "summary": {
       "links": 12,
-      "unreachable": 11,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -891,58 +941,58 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/resources/copilotreportroot",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetailbydate",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusercountsummary",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/reportroot-getmicrosoft365copilotusageuserdetail?view=graph-rest-beta",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/copilot-apis-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/reportroot-authorization",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/adminreportsettings-update",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -951,7 +1001,7 @@
         "side": "ui",
         "governs": "Which users can read Copilot usage reports through the API (Microsoft Entra role)",
         "docs": "https://learn.microsoft.com/graph/reportroot-authorization",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Identity",
           "Users",
@@ -959,29 +1009,23 @@
           "Assigned roles",
           "Add assignment"
         ],
-        "missing": [
-          "Identity",
-          "Users",
-          "All users",
-          "Assigned roles",
-          "Add assignment"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Which users can read Copilot usage reports through the API (Microsoft Entra role)",
         "docs": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/roleManagement/directory",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether usage reports conceal user, group and site names",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Org settings",
@@ -989,22 +1033,16 @@
           "Reports",
           "Conceal user, group, and site names in all reports"
         ],
-        "missing": [
-          "Settings",
-          "Org settings",
-          "Services",
-          "Reports",
-          "Conceal user, group, and site names in all reports"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether usage reports conceal user, group and site names",
         "docs": "https://learn.microsoft.com/graph/api/adminreportsettings-update",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/admin/reportSettings",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1018,6 +1056,12 @@
     },
     {
       "date": "2026-11-24",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-07",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

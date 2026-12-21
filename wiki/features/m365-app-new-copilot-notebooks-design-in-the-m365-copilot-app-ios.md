@@ -97,15 +97,17 @@ changes:
     note: "New briefing on the launched iOS Copilot Notebooks redesign, with the Notebooks Cloud Policy switch, the licence Notebooks need and Microsoft's conflicting storage statements."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
 version: 1
 verification:
   status: "verified"
-  date: "2026-12-07"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -87,18 +87,20 @@ changes:
     note: "Corrected: the Set-Label row now describes label conditions and notes the reference does not document choosing recommended versus automatic mode; removed unsupported 'no new data reach' and 'no change to sign-in' statements; completed the auto-labelling policies path."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 62 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 61
+  claims: 60
+  confirmed: 58
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "59b3e4c1b77f5d667c29a18876ec9ac3"
 ---
 
@@ -198,11 +200,12 @@ cost: Low. Client-side auto-labelling is included with Microsoft 365 E5, E5 Comp
 impact: Medium. Android users in organisations that use recommended or automatic labels start to see label prompts or labels applied to the email they write.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure, first bullet / behaviour: This Android feature checks the message against label conditions using sensitive information types or trainable classifiers. | Found: Searched: Outlook Android recommended automatic sensitivity labels sensitive information types trainable classifiers 557254. Read auto-labeling, versions and mobile-labeling pages; the label editor supports both, but no passage confirms this new Android feature's detection engines. | Fix: Replace the first sentence of the first Data exposure bullet with 'The roadmap says the feature recommends or automatically applies a label when the message contains sensitive information and administrators have enabled automatic or recommended labelling.' Keep Android condition-type support as an open question.
+- [unsupported, major] Risk assessment: Data exposure, first bullet / behaviour: This Android feature checks the message using sensitive information types or trainable classifiers configured on the label. | Found: Searched: Outlook Android recommended automatic sensitivity labels sensitive information types trainable classifiers 557254. Read auto-labeling, minimum-versions and mobile-labeling pages; label-editor options are documented, but Android engine support is not confirmed. | Fix: Replace the first sentence of the first Data exposure bullet with 'The roadmap says the feature recommends or automatically applies a label when the message contains sensitive information and administrators have enabled automatic or recommended labelling.' Keep the Android condition-type question open.
+- [contradicted, blocker] Cost and licensing: Licence; front matter: licensing.notes; Governance guidance: Before rollout / licensing: The licensing guidance presents holding a listed Premium/Plan 2 entitlement as sufficient without the corresponding Standard/Plan 1 assignment qualification. | Found: A standard/Plan 1 license must be assigned in addition to the premium/P2 license for users to have access to sensitivity labeling for Information Protection for Office 365 and AIP, even if the premium licenses/Plan 2 are assigned. | Fix: Add to licensing.notes and the Licence paragraph: 'The corresponding Standard/Plan 1 licence must also be assigned alongside Premium/Plan 2; for example, AIP P2 users must also have AIP P1 assigned.' Append 'and have the corresponding Standard/Plan 1 licence assigned alongside Premium/Plan 2' to the Before rollout licence check. The cited Microsoft Purview service description states this prerequisite. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Scope / record: The same capability for iOS is a separate roadmap item, 557253. | Found: Record 557253: "title": "Outlook: Add support for Recommended Labels in Outlook mobile"; "platforms": ["iOS"]. Its description matches record 557254. | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=557253 to sources, titled 'Outlook: Add support for Recommended Labels in Outlook mobile', with kind 'roadmap'.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Microsoft Purview portal > Solutions > Information Protection > Publishing policies > Publish label opens the configuration used to publish labels to users and groups. | Found: Solutions > Information Protection > Publishing policies. ... select Publish label to start the Create policy configuration. ... On the Choose sensitivity labels to publish page, select the Choose sensitivity labels to publish link. | Fix: Extend controls[1].ui.path to 'Solutions > Information Protection > Publishing policies > Publish label > Choose sensitivity labels to publish > Choose sensitivity labels to publish'. Keep the note that the Create policy configuration selects the labels and users and groups; the cited instructions leave the remaining wizard prompts to the UI. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
+- [supported, minor] summary; What's changing; Scope / record: The corresponding iOS capability is tracked separately under roadmap item 557253. | Found: "id": 557253; "title": "Outlook: Add support for Recommended Labels in Outlook mobile"; "platforms": ["iOS"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=557253 to sources with title 'Outlook: Add support for Recommended Labels in Outlook mobile' and kind 'roadmap'.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Microsoft Purview portal > Solutions > Information Protection > Publishing policies > Publish label opens label publishing-policy configuration. | Found: Solutions > Information Protection > Publishing policies. ... select Publish label to start the Create policy configuration. ... On the Choose sensitivity labels to publish page, select the Choose sensitivity labels to publish link. | Fix: Extend controls[1].ui.path and the matching table path to 'Solutions > Information Protection > Publishing policies > Publish label > Choose sensitivity labels to publish > Choose sensitivity labels to publish'. Keep the note explaining that the configuration selects labels and users and groups. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
 -->

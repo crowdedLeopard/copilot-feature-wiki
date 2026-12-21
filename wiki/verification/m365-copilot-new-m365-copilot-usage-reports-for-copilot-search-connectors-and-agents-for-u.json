@@ -3,7 +3,7 @@
   "roadmapId": 573170,
   "title": "Microsoft 365 Copilot: usage reports for Copilot Search, connectors and agents in US Government clouds",
   "status": "verified-with-gaps",
-  "date": "2026-12-07",
+  "date": "2026-12-21",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 36,
-    "confirmed": 36,
+    "claims": 35,
+    "confirmed": 35,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 4
+    "minor": 5
   },
-  "summary": "The briefing matches the roadmap and Microsoft's reporting documentation. Minor corrections should complete the report navigation, simplify the Graph calls, and replace the unnecessary caveat about role-based report access.",
+  "summary": "The briefing passes: the roadmap facts and documented reporting controls are supported. Minor corrections should complete the report navigation, simplify the Graph calls, clarify role-assignment applicability, and distinguish published product licensing from unpublished government-release prerequisites.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Microsoft plans new Copilot Search usage reports for US Government customers.",
+      "claim": "Microsoft is introducing usage reports for Copilot Search, Copilot Connectors and Copilot Agents for US Government customers.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We are introducing new Microsoft 365 Copilot usage reports for Copilot Search, Copilot Connectors, and Copilot Agents for US Government customers",
@@ -37,64 +37,9 @@
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing",
+      "where": "summary; What's changing; Governance controls",
       "type": "record",
-      "claim": "The planned government reporting release includes Copilot Connectors.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "new Microsoft 365 Copilot usage reports for Copilot Search, Copilot Connectors, and Copilot Agents",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "The planned government reporting release includes Copilot Agents.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "new Microsoft 365 Copilot usage reports for Copilot Search, Copilot Connectors, and Copilot Agents",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: clouds; summary; What's changing; Scope",
-      "type": "record",
-      "claim": "GCC, described as GCC Moderate in the roadmap description, is in scope.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]; across GCC Moderate, GCC High, and DoD environments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: clouds; summary; What's changing; Scope",
-      "type": "record",
-      "claim": "GCC High is in scope.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: clouds; summary; What's changing; Scope",
-      "type": "record",
-      "claim": "DoD is in scope.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "summary; What's changing; Governance controls; rationale: impact",
-      "type": "record",
-      "claim": "The reports will give administrators organisation-level usage and adoption insights.",
+      "claim": "The reports provide organization-level usage and adoption insights for administrators.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "These reports will provide administrators with organization-level and user-level insights to help them understand usage and adoption of these Copilot capabilities.",
@@ -102,18 +47,18 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "n": 3,
+      "where": "summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "The reports will include user-level usage and adoption insights.",
+      "claim": "The reports provide user-level usage and adoption insights.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "These reports will provide administrators with organization-level and user-level insights",
+      "quote": "These reports will provide administrators with organization-level and user-level insights to help them understand usage and adoption of these Copilot capabilities.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
+      "n": 4,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -124,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 5,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target is December 2026.",
+      "claim": "The roadmap target is December CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"December CY2026\"",
@@ -135,40 +80,7 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: platforms",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: products; summary",
-      "type": "record",
-      "claim": "The roadmap associates the release with Microsoft Copilot (Microsoft 365) and Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Microsoft 365 admin center\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
+      "n": 6,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -179,10 +91,54 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 7,
+      "where": "front matter: clouds; summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The government release covers GCC Moderate, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "across GCC Moderate, GCC High, and DoD environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms",
+      "type": "record",
+      "claim": "The listed platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap lists Microsoft Copilot (Microsoft 365) and Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [ \"Microsoft Copilot (Microsoft 365)\", \"Microsoft 365 admin center\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified on November 3, 2026.",
+      "claim": "The roadmap record was modified on 2026-11-03T00:14:11.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-11-03T00:14:11\"",
@@ -190,32 +146,32 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 12,
       "where": "What's changing; Why it matters",
       "type": "availability",
-      "claim": "Learn currently lists Copilot Search usage reporting as unavailable in government clouds.",
+      "claim": "Learn currently lists Copilot Search usage reports as unavailable in government clouds, unlike Public.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports?view=o365-worldwide",
-      "quote": "| Microsoft Copilot Search usage | Yes | N/A^1^ | N/A^1^ | N/A^1^ | N/A^2^ |\nN/A^1^: The report will be released in the future.",
+      "quote": "| Microsoft Copilot Search usage | Yes | N/A^1^ | N/A^1^ | N/A^1^ | N/A^2^ |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 13,
       "where": "What's changing; Why it matters",
       "type": "availability",
-      "claim": "Learn currently lists Copilot Connectors usage reporting as unavailable in government clouds.",
+      "claim": "Learn currently lists Copilot Connectors usage reports as unavailable in government clouds, unlike Public.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports?view=o365-worldwide",
-      "quote": "| Microsoft 365 Copilot Connectors usage | Yes | N/A^1^ | N/A^1^ | N/A^1^ | N/A^2^ |\nN/A^1^: The report will be released in the future.",
+      "quote": "| Microsoft 365 Copilot Connectors usage | Yes | N/A^1^ | N/A^1^ | N/A^1^ | N/A^2^ |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
+      "n": 14,
       "where": "What's changing; Why it matters",
       "type": "availability",
-      "claim": "The Learn overview currently lists Copilot Agent usage reporting as available in Public only.",
+      "claim": "The usage reports overview lists Copilot Agent usage as available in Public only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports?view=o365-worldwide",
       "quote": "| Microsoft Copilot Agent usage | Yes | N/A^1^ | N/A^1^ | N/A^2^ | N/A^2^ |",
@@ -223,43 +179,87 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "controls[0].ui; Governance controls table",
+      "n": 15,
+      "where": "front matter: defaultState; controls[2].note",
+      "type": "default",
+      "claim": "Microsoft has not stated the rollout default for the new government reporting release.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Search Connectors Agents usage reports GCC GCC High DoD licensing prerequisites enable disable reports default 573170; \"Copilot\" \"usage reports\" \"government\" \"enable\" \"default\". Opened roadmap record, reports overview, reporting options and all three report articles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is unknown.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
+      "severity": "minor",
+      "fix": "Set licensing.model to 'included' for a reporting option inside the licensed product. Set notes to: 'For the underlying product, Microsoft Copilot is available as an add-on for eligible US Government Microsoft 365 subscription plans. Prerequisites specific to this government reporting release are not yet published.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. This does not establish a Copilot licence requirement for report readers."
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Licensing prerequisites specific to this government reporting release have not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot government usage reports licensing prerequisites Search connectors agents reports license. Opened Copilot licence options, reporting options, usage reports overview and Search, Connectors and Agents report articles; no government-report-specific entitlement was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].ui; Governance controls table; Scope",
       "type": "admin-path",
-      "claim": "Copilot reports are reached through Microsoft 365 admin center > Reports > Usage > Microsoft Copilot.",
+      "claim": "Copilot usage reports can be reached through Microsoft 365 admin center > Reports > Usage > Microsoft Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
-      "quote": "To view reports, go to Reports > Usage. ... Select Microsoft Copilot > Readiness or Usage",
+      "quote": "To view reports, go to Reports > Usage. ... Select Microsoft Copilot > Readiness or Usage:",
       "severity": "minor",
-      "fix": "Complete the path as 'Reports > Usage > Microsoft Copilot > Usage' for the usage report documented at https://learn.microsoft.com/copilot/manage/copilot-admin-reports."
+      "fix": "Complete the general usage report path as 'Reports > Usage > Microsoft Copilot > Usage', matching the cited reporting options page. Retain the link to https://learn.microsoft.com/copilot/manage/copilot-admin-reports."
+    },
+    {
+      "n": 19,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments creates a directory role assignment using principalId and roleDefinitionId, with directoryScopeId '/' for tenant-wide scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments ... \"roleDefinitionId\": \"c2cf284d-6c41-4e6b-afac-4b80928c9034\", \"principalId\": \"f8ca5a85-489a-49a0-b555-0a6d81e56f0d\", \"directoryScopeId\": \"/\"",
+      "severity": "minor",
+      "fix": "Set controls[0].api.call to 'POST /v1.0/roleManagement/directory/roleAssignments'. Add to its note: 'The request body sets principalId, roleDefinitionId and directoryScopeId; directoryScopeId / gives tenant-wide scope.' Make the same change in the rendered table."
     },
     {
       "n": 20,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /v1.0/roleManagement/directory/roleAssignments creates a directory role assignment using principalId, roleDefinitionId and directoryScopeId.",
+      "where": "controls[0].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The role-assignment API assigns a general Microsoft Entra directory role rather than opening a report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments\n\"roleDefinitionId\": \"c2cf284d-6c41-4e6b-afac-4b80928c9034\",\n\"principalId\": \"f8ca5a85-489a-49a0-b555-0a6d81e56f0d\",\n\"directoryScopeId\": \"/\"",
-      "severity": "minor",
-      "fix": "Set controls[0].api.call to 'POST /v1.0/roleManagement/directory/roleAssignments'. Add to its note: 'The request body sets principalId, roleDefinitionId and directoryScopeId; directoryScopeId / gives tenant-wide scope.'"
+      "quote": "Create a new unifiedRoleAssignment object. ... Create a role assignment for the directory provider:",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 21,
       "where": "controls[0].note; Governance controls table",
       "type": "applicability",
-      "claim": "The role-assignment API assigns a general directory role rather than opening a report, with applicability to these reports described as unconfirmed.",
+      "claim": "Microsoft has not confirmed the general role-assignment call as an access control specific to these reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
       "quote": "To use the reporting features described in this article, you need to sign into different portals with the appropriate permissions. ... AI Administrator: Accesses the Copilot reports.",
       "severity": "minor",
-      "fix": "Replace the applicability caveat with: 'Assigning a reporting role controls access; the reporting options page lists AI Administrator as able to access Copilot reports. The API assigns the role rather than opening the report.'"
+      "fix": "Replace the applicability caveat with: 'Assigning a reporting role controls access; the reporting options page lists AI Administrator as able to access Copilot reports. The API assigns the role rather than opening the report.' Retain the request-body clarification from the API correction."
     },
     {
       "n": 22,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Report name concealment is configured at Settings > Org settings > Services > Reports > Conceal user, group, and site names in all reports in Microsoft 365 admin center.",
+      "claim": "The concealment setting is at Settings > Org settings > Services > Reports > Conceal user, group, and site names in all reports in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports#show-user-group-or-site-details-in-usage-reports",
       "quote": "Select Org Settings. ... On the Services tab, select Reports. ... In the Reports panel, uncheck the checkbox next to Conceal user, group, and site names in all reports.",
@@ -270,18 +270,18 @@
       "n": 23,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "PATCH /beta/admin/reportSettings updates tenant report concealment through displayConcealedNames.",
+      "claim": "PATCH /beta/admin/reportSettings updates report concealment through displayConcealedNames.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
-      "quote": "PATCH https://graph.microsoft.com/beta/admin/reportSettings\nContent-Type: application/json\nContent-length: 37\n\n{\n  \"displayConcealedNames\": true\n}",
+      "quote": "PATCH https://graph.microsoft.com/beta/admin/reportSettings ... { \"displayConcealedNames\": true }",
       "severity": "minor",
-      "fix": "Set controls[1].api.call to 'PATCH /beta/admin/reportSettings'. Add to its note: 'The request body sets displayConcealedNames.' Retain the true/false explanation and beta warning."
+      "fix": "Set controls[1].api.call to 'PATCH /beta/admin/reportSettings'. Add to its note: 'The request body sets displayConcealedNames.' Retain the true/false explanation and beta warning, and make the same change in the rendered table."
     },
     {
       "n": 24,
       "where": "controls[1].note; Governance controls table",
       "type": "behaviour",
-      "claim": "displayConcealedNames true conceals names.",
+      "claim": "Setting displayConcealedNames to true conceals names.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
       "quote": "If set to true, all reports conceal user information such as usernames, groups, and sites.",
@@ -292,7 +292,7 @@
       "n": 25,
       "where": "controls[1].note; Governance controls table",
       "type": "behaviour",
-      "claim": "displayConcealedNames false shows identifiable information.",
+      "claim": "Setting displayConcealedNames to false shows identifiable names.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
       "quote": "If false, all reports show identifiable information.",
@@ -303,29 +303,51 @@
       "n": 26,
       "where": "controls[1].note; Governance controls table",
       "type": "behaviour",
-      "claim": "Beta Graph APIs are subject to change and unsupported in production applications.",
+      "claim": "Microsoft Graph beta APIs are subject to change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
-      "quote": "APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
+      "quote": "APIs under the /beta version in Microsoft Graph are subject to change.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "Governance controls: text after table",
-      "type": "role",
-      "claim": "The reporting options page lists AI Administrator as able to access Copilot reports.",
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Use of Microsoft Graph beta APIs in production applications is not supported.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
-      "quote": "AI Administrator: Accesses the Copilot reports.",
+      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
+      "quote": "Use of these APIs in production applications is not supported.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Risk assessment: Data exposure; Security & identity; Scope",
-      "type": "role",
-      "claim": "Report access is role-based and report readers can access user-level usage data.",
+      "where": "controls[1].scope; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "The tenant reporting privacy setting governs concealment of user, group and site names in usage reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports#show-user-group-or-site-details-in-usage-reports",
+      "quote": "By default, all reports hide user information such as usernames, display names, groups, and sites to help companies support local privacy laws.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].ui; controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft has not documented a government-specific switch for the new reports in either the admin UI or API.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Search Connectors Agents usage reports GCC GCC High DoD licensing prerequisites enable disable reports default 573170. Opened reporting options, reports overview, three report articles and reportSettings reference; no government-report UI or API switch was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Report readers can access user-level usage data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports?view=o365-worldwide",
       "quote": "To view usage reports, you must have one of the following permissions: ... Reports Reader ... Use the service reports to research to what extent a specific user is using the service.",
@@ -333,103 +355,70 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[1]; Risk assessment: Security & identity; Governance controls: prose",
-      "type": "applicability",
-      "claim": "The tenant report concealment setting governs whether usage reports show user, group and site identities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
-      "quote": "Update tenant-level settings for Microsoft 365 reports. ... If set to true, all reports conceal user information such as usernames, groups, and sites. If false, all reports show identifiable information.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[2].ui; controls[2].api; controls[2].note; Governance controls table",
-      "type": "absence",
-      "claim": "Microsoft has not documented a government-specific switch for the new usage reports.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot usage reports government GCC enable disable report switch default Graph report settings; \"Copilot\" \"reports\" \"GCC\" \"switch\" \"Graph\". Opened reporting options, usage reports overview, Search/Connectors/Agents report pages and Graph adminReportSettings reference; no such switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 31,
-      "where": "front matter: defaultState; controls[2].note",
-      "type": "default",
-      "claim": "The rollout default for this government reporting release is not stated.",
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "Usage report access follows Microsoft 365 admin center reporting roles.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"Search\" \"reports\" \"GCC\" \"default\"; Copilot usage reports government GCC enable disable report switch default Graph report settings. Read roadmap, reporting options, overview and Search/Connectors/Agents reports; no government rollout default, distinct from name-concealment default.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports?view=o365-worldwide",
+      "quote": "To view usage reports, you must have one of the following permissions: ... Usage Summary Reports Reader (with no user details). ... Reports Reader ... AI Administrator",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "front matter: licensing; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Licensing prerequisites specific to this government reporting release have not been published.",
+      "where": "Governance controls: closing paragraph",
+      "type": "role",
+      "claim": "Learn lists AI Administrator as a role that can access Copilot reports.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"usage reports\" \"government\" \"licensing\" \"Copilot\"; Microsoft 365 Copilot Search Connectors Agents usage reports GCC government licensing prerequisites 573170. Opened Copilot license options, reporting options, overview and individual reports; no government-report entitlement requirement.",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
+      "quote": "AI Administrator: Accesses the Copilot reports.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Governance controls: text after table",
-      "type": "absence",
-      "claim": "Microsoft has not confirmed that the documented Agents report's exact design and metrics describe this government release.",
+      "where": "Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "Learn documents a Microsoft Copilot Agents usage report.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Copilot government usage reports Search Connectors Agents metrics rollout December 2026; \"573170\" \"reports\". Opened Agents report and overview; read release-notes excerpts. No statement ties its exact design to this government release.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
+      "quote": "The Microsoft Copilot Agent usage report helps you track how agents are used in Microsoft Copilot Chat and Microsoft 365 apps - Word, Excel, and PowerPoint.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Open questions: Exact rollout date per cloud",
+      "where": "Governance controls: closing paragraph; Open questions: Metric definitions",
       "type": "absence",
-      "claim": "Exact rollout dates by government cloud remain unpublished in the sources checked.",
+      "claim": "Microsoft has not confirmed that the documented Agents report's exact design and metrics describe this government release.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Copilot government usage reports Search Connectors Agents metrics rollout December 2026; \"573170\" \"reports\". Read roadmap, reporting options, usage overview and individual reports; only the roadmap's month-level target, not cloud-specific dates.",
+      "quote": "Searched: \"Copilot\" \"Agents\" \"government\" \"usage report\" metrics. Opened Agents-new, Search and Connectors report articles, reporting options and overview; none explicitly assigns those exact designs or metric definitions to the government release.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Open questions: Whether Copilot Credits reporting follows",
+      "where": "Open questions: Exact rollout date per cloud",
       "type": "absence",
-      "claim": "Whether Copilot Credits reporting will follow this government release remains open.",
+      "claim": "An exact rollout date per government cloud remains unpublished.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Copilot Credits usage report GCC GCC High DoD government availability. Opened usage reports overview, which lists Credits as Public Yes and government N/A; roadmap covers Search, Connectors and Agents only. No follow-on government Credits reporting commitment found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Open questions: Metric definitions for the government clouds",
-      "type": "absence",
-      "claim": "Government-specific metric definitions are not yet documented for this release.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Copilot government usage reports Search Connectors Agents metrics rollout December 2026. Opened Search, Connectors and Agents reports plus usage overview; general metrics are documented, but no government-specific metric definitions were found.",
+      "quote": "Searched: \"Copilot\" \"reports\" \"GCC\" \"December\"; Copilot Search Connectors Agents usage reports GCC GCC High DoD licensing prerequisites enable disable reports default 573170. Read roadmap, overview, reporting options and report articles; found a month target, not exact cloud dates.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-07T05:42:49.096Z",
+    "at": "2026-12-21T05:46:22.017Z",
     "summary": {
       "links": 7,
-      "unreachable": 6,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -440,33 +429,33 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports?view=o365-worldwide",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports#show-user-group-or-site-details-in-usage-reports",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -475,33 +464,29 @@
         "side": "ui",
         "governs": "Access to the Copilot usage reports",
         "docs": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Reports",
           "Usage",
           "Microsoft Copilot"
         ],
-        "missing": [
-          "Reports",
-          "Usage",
-          "Microsoft Copilot"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Access to the Copilot usage reports",
         "docs": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/roleManagement/directory",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether user, group and site names are concealed in reports",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports#show-user-group-or-site-details-in-usage-reports",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Org settings",
@@ -509,22 +494,16 @@
           "Reports",
           "Conceal user, group, and site names in all reports"
         ],
-        "missing": [
-          "Settings",
-          "Org settings",
-          "Services",
-          "Reports",
-          "Conceal user, group, and site names in all reports"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether user, group and site names are concealed in reports",
         "docs": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
-        "reachable": false,
+        "reachable": true,
         "token": "/beta/admin/reportSettings",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -550,6 +529,12 @@
     },
     {
       "date": "2026-11-24",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-07",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

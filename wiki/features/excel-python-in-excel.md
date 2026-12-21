@@ -121,15 +121,17 @@ changes:
     note: "Corrected the cost rating from low to medium, since full premium compute and manual or partial recalculation need the paid Python in Excel add-on; added the GCC High and DoD service description as a source."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-07"
+  date: "2026-12-21"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0

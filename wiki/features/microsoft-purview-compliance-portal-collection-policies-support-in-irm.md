@@ -69,10 +69,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 54 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 65 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 65 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -175,11 +177,11 @@ cost: Low. The only cost the sources show is admin time; Insider Risk Management
 impact: Medium. Insider Risk Management administrators and analysts notice first, because the device signals they review can change; end users see no new screen on any source read.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: No alert can be raised on an activity filtered out by a collection policy. | Found: Searched: Insider Risk Management collection policy filtered out activity no alert. Read collection-policies-solution-overview, policy-indicators and policy-template and alert search excerpts; they say not collected or available for review, not the stronger alert guarantee. | Fix: Remove 'and no alert can be raised on it'; retain the documented statement that the activity is not collected.
+- [unsupported, major] Risk assessment: Security & identity / behaviour: No alert can be raised on an activity filtered out by a collection policy. | Found: Searched: Insider risk management collection policies automatic device indicators alert filtered activity. Read overview, IRM indicators, and search excerpts for templates and alerts; they state not collected or available for review, not an absolute no-alert guarantee. | Fix: Remove 'and no alert can be raised on it'; retain the documented statement that the activity is not collected.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing / licensing: Collection policies have no separate licensing requirement. | Found: There are no licensing requirements to apply collection policies. Instead, you must be licensed for the workload for which you're creating the policy. | Fix: Add: 'The collection policies overview gives different guidance: collection policies require Purview E5 (or equivalent) per-seat licenses, and the feature is unavailable in the portal without them (https://learn.microsoft.com/purview/collection-policies-solution-overview#licensing).' | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-purview-collection-policies
-- [contradicted, minor] Governance guidance: Before rollout; After rollout; Governance controls / consistency: The governance checklist names controls to inventory or monitor that have no corresponding controls-table row. | Found: Inventory the IRM policies that use device indicators and the devices they cover / Confirm in IRM alerts and Activity explorer that expected device activities still arrive / The table contains only collection policies. | Fix: Remove the first Before rollout bullet and the final After rollout bullet: the IRM policy inventory, device onboarding status, IRM alerts and Activity explorer have no corresponding controls-table rows.
+- [supported, minor] front matter: licensing.model; Cost and licensing / licensing: Collection policies are included under the workload's licensing rather than requiring a separate collection-policy licence. | Found: There are no licensing requirements to apply collection policies. Instead, you must be licensed for the workload for which you're creating the policy. | Fix: Add: 'The collection policies overview gives different guidance: collection policies require Purview E5 (or equivalent) per-seat licenses, and the feature is unavailable in the portal without them (https://learn.microsoft.com/purview/collection-policies-solution-overview#licensing).' | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-purview-collection-policies
+- [contradicted, minor] Governance guidance: Before rollout; After rollout; Governance controls / consistency: The checklist asks readers to inventory or check controls that have no corresponding controls-table rows. | Found: Inventory the IRM policies that use device indicators and the devices they cover / Confirm in IRM alerts and Activity explorer that expected device activities still arrive / The controls table contains only collection policies. | Fix: Remove the first Before rollout bullet and the final After rollout bullet; the IRM policy inventory, device onboarding status, IRM alerts and Activity explorer have no corresponding controls-table rows.
 -->

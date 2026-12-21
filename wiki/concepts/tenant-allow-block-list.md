@@ -132,14 +132,16 @@ changes:
     note: "Corrected: Teams PowerShell row narrowed to domains; Submissions allow behaviour and unified RBAC workload conditions qualified; IPv6 expiry clarified; checklist limited to controls in the table."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 153 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 149 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 153
-  confirmed: 152
+  claims: 149
+  confirmed: 148
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -230,9 +232,11 @@ Spoofed senders share 1024 entries. Teams allows 4,000 domain and 200 user block
 - When the Teams delegation setting leaves public preview, will Defender for Office 365 Plan 1 or Plan 2 remain a prerequisite, given that the Defender page does not list it?
 - How does Microsoft decide an allow entry is no longer needed before removing it?
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui / admin-path: The Defender sender-expiry path ends Tenant Allow/Block Lists > Domains & addresses > entry > Edit. | Found: In the Edit domains & addresses flyout that opens, the following settings are available: Block entries: Remove block entry after; Allow entries: Remove allow entry after | Fix: Extend controls[2].ui.path to 'Email & collaboration > Policies & rules > Threat policies > Rules > Tenant Allow/Block Lists > Domains & addresses > entry > Edit > Edit domains & addresses > Remove block entry after'; retain the note giving 'Remove allow entry after' for allow entries. Apply the same extension in the rendered table. | Source: https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-email-spoof-configure
-- [contradicted, minor] What to check: set an expiry for Files; controls table / consistency: The checklist instructs setting file-entry expiry, but the controls table includes file deletion only. | Found: What to check: 'Domains & addresses and Files tabs, and set an expiry for or remove entries no longer needed.' Table: 'When an existing domain or address entry expires'; 'Removal of file hash allow and block entries'. | Fix: Replace the second What to check bullet with 'Use the **Never expire** filter on the **Domains & addresses** and **Files** tabs, and remove entries no longer needed.' Do not add a control row.
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Defender sender-expiry path ends Tenant Allow/Block Lists > Domains & addresses > entry > Edit. | Found: In the **Edit domains & addresses** flyout that opens, the following settings are available: - **Block entries**: - **Remove block entry after** | Fix: Extend controls[2].ui.path and the rendered path to 'Email & collaboration > Policies & rules > Threat policies > Rules > Tenant Allow/Block Lists > Domains & addresses > entry > Edit > Edit domains & addresses > Remove block entry after'. Retain the note naming 'Remove allow entry after' for allow entries. | Source: https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-email-spoof-configure
+- [supported, minor] Risks and limits: Expiry, submission-created allows / behaviour: Submission-created domain, address, file and URL allows last 45 days after the filtering system determines the entity is clean. | Found: are kept for 45 days after the filtering system determines that the entity is clean, and then the allow entry is removed. | Fix: Retain the overview's description but append: 'The sender and URL configuration pages instead label the default "45 days after last used date"; the file editing options use that label too.' These descriptions are at the already-cited tenant-allow-block-list-email-spoof-configure, tenant-allow-block-list-urls-configure and tenant-allow-block-list-files-configure Microsoft Learn URLs. | Source: https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-about
+- [supported, minor] Risks and limits: Teams blocks are slower and broader / behaviour: Teams entries block new meetings, chats, channels and calls. | Found: After you add the block entry for the domain or sender address in Teams, all new Teams communication from that organization is blocked. Block communication includes new Teams meetings, chats, channels, and calls. | Fix: Append to this bullet: 'For domain blocking, the Teams external access page also says a custom external access policy's domain settings take precedence over organization settings.' The already-cited https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat states this under 'Configure granular domains in external access policies'. | Source: https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure
+- [contradicted, minor] What to check: set an expiry for Files; Governance controls table / consistency: The checklist's instruction to set file-entry expiry is represented in the controls table. | Found: Checklist: 'Domains & addresses and Files tabs, and set an expiry for or remove entries no longer needed.' Table: 'When an existing domain or address entry expires'; 'Removal of file hash allow and block entries'. | Fix: Replace the second What to check bullet with 'Use the **Never expire** filter on the **Domains & addresses** and **Files** tabs, and remove entries no longer needed.' Do not add a control row.
 -->

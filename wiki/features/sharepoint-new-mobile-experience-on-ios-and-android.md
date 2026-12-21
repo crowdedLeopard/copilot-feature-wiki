@@ -96,15 +96,17 @@ changes:
     note: "Removed the statement that app protection save restrictions apply to the SharePoint app, which Intune lists as N/A for Save copies of org data; the rollout test now checks PIN requirements only."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-21"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -196,8 +198,9 @@ cost: Low. Microsoft publishes no separate licence or charge for the redesign; t
 impact: Medium. People who use the SharePoint app on iOS or Android devices will see a different layout; the roadmap lists no other platforms.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout / admin-path: Existing app protection policies can be inspected from Microsoft Intune admin center > Apps > Protection. | Found: Select **Apps** > **Protection**. ... In the **Protection** pane, select the policy you want to change. ... select **Properties**. ... Next to the section titled **Apps**, select **Edit**. | Fix: Expand the checklist route to 'Microsoft Intune admin center > Apps > Protection > policy > Properties > Apps > Edit > Target policy to' to show where an existing policy's app targeting is inspected, as documented at https://learn.microsoft.com/intune/app-management/protection/create-policy. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
+- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Existing SharePoint app protection policy targeting can be checked under Microsoft Intune admin center > Apps > Protection. | Found: Select Apps > Protection. ... In the Protection pane, select the policy you want to change. ... select Properties. ... Next to the section titled Apps, select Edit. | Fix: Expand the checklist route to 'Microsoft Intune admin center > Apps > Protection > policy > Properties > Apps > Edit > Target policy to', as documented at https://learn.microsoft.com/intune/app-management/protection/create-policy. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
+- [supported, minor] Governance guidance: Before rollout, second bullet / admin-path: Whether mobile notifications stay allowed can be checked through SharePoint admin center > Settings > Notifications. | Found: Select the Notifications setting for SharePoint. ... Select or clear Allow notifications. | Fix: Complete the checklist route as 'SharePoint admin center > Settings > Notifications > Allow notifications', matching controls[2].ui and https://learn.microsoft.com/sharepoint/notifications. | Source: https://learn.microsoft.com/sharepoint/notifications
 -->

@@ -98,15 +98,17 @@ changes:
     note: "Cost rating changed from none to low, with the rationale now naming admin time as the identified cost; the impact rationale no longer limits who notices the change."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-21"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 50
+  claims: 47
+  confirmed: 46
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -203,8 +205,8 @@ cost: Low. The identified cost is admin time to review sharing defaults and info
 impact: Low. The change concerns shareable file links in Outlook for Android meeting descriptions, which now show the document name instead of a URL.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: The low impact rating fits the assessment scale for this automatic user-facing display change. | Found: impact: "low"; defaultState: "on"; The roadmap item says the links "now automatically show as the document name", so the display change reaches Android users without any admin action. | Fix: Set impact to high under the scale's 'change to default behaviour' definition. Replace the impact rationale with: 'High. The default display changes automatically for shareable file links in Outlook for Android meeting descriptions, showing document names instead of URLs.'
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: The low impact rating fits the assessment scale for this automatic change to default display behaviour. | Found: impact: "low"; defaultState: "on"; The roadmap item says the links "now automatically show as the document name", so the display change reaches Android users without any admin action. | Fix: Set impact to high under the scale's 'change to default behaviour' definition. Replace the impact rationale with: 'High. The default display changes automatically for shareable file links in Outlook for Android meeting descriptions, showing document names instead of URLs.'
 -->

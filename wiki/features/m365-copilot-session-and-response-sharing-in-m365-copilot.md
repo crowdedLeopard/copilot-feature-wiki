@@ -69,15 +69,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 64
+  claims: 68
+  confirmed: 65
   unconfirmed: 0
   contradicted: 3
   attempts: 0
@@ -193,12 +195,13 @@ cost: Low. The only cost the sources show is admin time to decide on the setting
 impact: High. Microsoft's notice MC1461700 says all Microsoft 365 Copilot users are affected and that the feature is enabled by default, so a Share option appears for users without an admin acting.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; What's changing; unattributed running prose / behaviour: The briefing calls the product Microsoft 365 Copilot. | Found: Microsoft 365 Copilot is now named Microsoft Copilot, and Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat. | Fix: Use 'Microsoft Copilot' in the title and unattributed running prose; retain the original product name when reporting the roadmap record or MC1461700. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
-- [supported, minor] front matter: licensing.model, licensing.notes; Cost and licensing / licensing: Licensing is unknown because no feature-specific licence is published. | Found: Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Set licensing.model to 'included'. Begin licensing.notes and Cost and licensing with: 'For Microsoft Copilot, users need a Microsoft Copilot license and licenses for the Microsoft 365 apps and services where they plan to use Copilot. Microsoft has not published a licence specific to sharing.' Keep the cited requirements URL and narrower feature-specific absence. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist requests a sensitivity-label setup review without a corresponding control row. | Found: Checklist: 'ask whether your sensitivity label setup is relevant'. Table rows: 'Whether users can share Copilot sessions and responses' and 'Sharing for specific users or groups only'. | Fix: Remove the Before rollout bullet beginning 'Check which teams handle material'; the requested sensitivity-label review has no corresponding controls-table row.
+- [supported, minor] title; What's changing; unattributed running prose / behaviour: The product is called Microsoft 365 Copilot. | Found: Microsoft 365 Copilot is now named Microsoft Copilot, and Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat. | Fix: Use 'Microsoft Copilot' in the title and unattributed running prose; retain the original product name when reporting the roadmap record or MC1461700. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
+- [supported, minor] front matter: licensing.model and licensing.notes; Cost and licensing / licensing: The licensing model is unknown because no feature-specific licence is published. | Found: Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Set licensing.model to 'included'. Begin licensing.notes and Cost and licensing with: 'For Microsoft Copilot, users need a Microsoft Copilot license and licenses for the Microsoft 365 apps and services where they plan to use Copilot. Microsoft has not published a licence specific to sharing.' Retain https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements as the source. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
+- [supported, minor] Risk assessment: Security & identity; Governance guidance: At rollout / admin-path: Users can stop sharing a link in Copilot under Settings > Data controls > Shared links. | Found: Go to Settings. 3. Select Data controls. 4. Select Shared links, where you can: - Review links you created. - Copy a sharing link again. - Stop sharing an existing link. To stop sharing a link, find the link you want to remove and select Stop sharing. | Fix: In Security & identity, replace the path with 'Copilot > Settings > Data controls > Shared links > link > Stop sharing'. The printed route reaches the correct page but stops before its control. | Source: https://support.microsoft.com/microsoft-365-copilot/share-conversations-responses-in-microsoft-copilot
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist requests a sensitivity-label setup review without a corresponding control row. | Found: Checklist: 'ask whether your sensitivity label setup is relevant'. Table rows: 'Whether users can share Copilot sessions and responses' and 'Sharing for specific users or groups only'. | Fix: Remove the Before rollout bullet beginning 'Check which teams handle material'; its sensitivity-label review has no corresponding controls-table row.
 - [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist directs users to shared-link management without a corresponding control row. | Found: Checklist: 'Copilot > Settings > Data controls > Shared links lets them stop sharing a link'. Table rows cover only the tenant sharing switch and unavailable user/group scoping. | Fix: Remove ', and that Copilot > Settings > Data controls > Shared links lets them stop sharing a link' from the At rollout communication bullet; retain its other advice and the explanatory Security & identity text.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist requests Purview audit-record review without a corresponding control row. | Found: Checklist: 'Review Microsoft Purview audit records for sharing events, link access and blocked sharing attempts'. Table rows cover only the tenant sharing switch and unavailable user/group scoping. | Fix: Remove the After rollout bullet beginning 'Review Microsoft Purview audit records'; the requested audit review has no corresponding controls-table row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist requests Purview audit-record review without a corresponding control row. | Found: Checklist: 'Review Microsoft Purview audit records for sharing events, link access and blocked sharing attempts'. Table rows cover only the tenant sharing switch and unavailable user/group scoping. | Fix: Remove the After rollout bullet beginning 'Review Microsoft Purview audit records'; its audit review has no corresponding controls-table row.
 -->

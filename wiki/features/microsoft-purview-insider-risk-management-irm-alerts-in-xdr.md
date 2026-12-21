@@ -37,6 +37,12 @@ sources:
   - title: "Get started with Insider Risk Management"
     url: "https://learn.microsoft.com/purview/insider-risk-management-configure"
     kind: "learn"
+  - title: "Manage access to Microsoft Defender XDR with Microsoft Entra global roles"
+    url: "https://learn.microsoft.com/defender-xdr/m365d-permissions"
+    kind: "learn"
+  - title: "Microsoft Defender for Office 365 permissions in the Microsoft Defender portal"
+    url: "https://learn.microsoft.com/defender-office-365/mdo-portal-permissions#roles-and-role-groups-in-the-microsoft-defender-portal"
+    kind: "learn"
   - title: "Who is in the Insider Risk Management role groups that view alerts and configure settings (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember"
     kind: "learn"
@@ -61,10 +67,10 @@ controls:
       kind: "powershell"
       call: "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\""
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember"
-    note: "Existing role-group control. Defender access also needs Security Operator or Security Reader, set in Defender, not here. The cmdlet page describes management role groups generally."
+    note: "Existing role-group control. Defender access also needs Security Operator or Security Reader, Microsoft Entra global roles, separate from IRM role-group membership. The cmdlet page describes management role groups generally."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-21"
+updated: "2026-12-21"
 roadmapModified: "2026-10-16T22:00:35"
 changes:
   - date: "2026-11-21"
@@ -77,19 +83,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 61 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 60 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-21"
+    note: "Corrected: Security Operator and Security Reader are described as Microsoft Entra global roles rather than roles managed in Defender; removed a claim about who saw IRM alerts before; narrowed the checklist to controls in the table."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-21"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 60
-  confirmed: 57
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "23cbc30e4ec27238cea3bcd8861a17e9"
+  confirmed: 60
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "4d8fae6f702655a7e2cdc54fa45d288f"
 ---
 
 ## What's changing
@@ -104,7 +114,7 @@ Learn lists data not yet in the integration: exfiltration through email events, 
 
 ## Why it matters
 
-This moves insider-risk signals out of the Purview portal and into the tool a security operations centre (SOC) works in. Alerts that were seen only by IRM role groups can be correlated with other detections and queried in bulk, which helps find patterns but widens who can see insider-risk data about named users.
+This moves insider-risk signals out of the Purview portal and into the tool a security operations centre (SOC) works in. IRM alerts can be correlated with other detections and queried in bulk, which helps find patterns but widens who can see insider-risk data about named users.
 
 Microsoft has not stated what happens on arrival beyond the roadmap saying the setting enables it, and Learn says data sharing must be turned on. Treat it as a decision for the IRM owner and the SOC lead together: who may see this data, and whether existing Microsoft Sentinel automation copes with incidents that carry no alert content.
 
@@ -141,8 +151,6 @@ The feature is aimed at SOC analysts and IRM investigators rather than end users
 ### Before rollout
 - Agree between the IRM owner and the SOC lead who may see named insider-risk alerts in Defender, using the roles on the Learn page.
 - Review Insider Risk Management role-group membership in the Microsoft Purview portal.
-- Identify Microsoft Sentinel automation rules that act on incidents and test them against incidents without alert content.
-- Check which Defender and Graph integrations (SIEM, ServiceNow, Splunk) would receive IRM alerts.
 
 ### At rollout
 - Turn on the Data sharing setting in Insider Risk Management settings only after the role review is complete.
@@ -150,7 +158,7 @@ The feature is aimed at SOC analysts and IRM investigators rather than end users
 - Test that IRM alerts appear under the Microsoft Purview Insider Risk Management Service source in the Defender incident and alert queues.
 
 ### After rollout
-- Review who can run advanced hunting queries over DataSecurityBehaviors and DataSecurityEvents.
+- Review Insider Risk Management Analyst and Investigator role-group membership for advanced hunting access.
 - Check that alert status changes in Defender are reflected in IRM, and watch Learn for the missing data types.
 - Re-read the roadmap record each month until the status moves from In development.
 
@@ -162,11 +170,11 @@ The feature is aimed at SOC analysts and IRM investigators rather than end users
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether Insider Risk Management shares alerts and data with Microsoft Defender XDR</strong><br><small>Tenant</small><br><small class="controls__note">Learn labels it Data sharing; the roadmap says Share data with Microsoft Defender XDR. Learn describes it for Microsoft security solutions; US Government availability is not stated.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Insider Risk Management › Data sharing › Sharing data with other Microsoft security solutions <a href="https://learn.microsoft.com/purview/insider-risk-management-settings-share-data" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Who is in the Insider Risk Management role groups that view alerts and configure settings</strong><br><small>Tenant</small><br><small class="controls__note">Existing role-group control. Defender access also needs Security Operator or Security Reader, set in Defender, not here. The cmdlet page describes management role groups generally.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and groups › Roles groups › Insider Risk Management › Edit › Choose users <a href="https://learn.microsoft.com/purview/insider-risk-management-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;&lt;role-group&gt;&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who is in the Insider Risk Management role groups that view alerts and configure settings</strong><br><small>Tenant</small><br><small class="controls__note">Existing role-group control. Defender access also needs Security Operator or Security Reader, Microsoft Entra global roles, separate from IRM role-group membership. The cmdlet page describes management role groups generally.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and groups › Roles groups › Insider Risk Management › Edit › Choose users <a href="https://learn.microsoft.com/purview/insider-risk-management-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;&lt;role-group&gt;&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-The Data sharing setting is the switch; role-group membership and Defender roles decide who sees the data once it is on. Learn documents no API for the setting at the time of writing (November 2026), so it is changed in the portal. Role-group membership is the existing control for IRM access; Learn requires Defender roles as well, and those are managed in Defender, not in this table. The setting label differs across pages (Data sharing, Share user risk details with other security solutions, and the roadmap's Share data with Microsoft Defender XDR).
+The Data sharing setting is the switch; role-group membership and Defender roles decide who sees the data once it is on. Learn documents no API for the setting at the time of writing (November 2026), so it is changed in the portal. Role-group membership is the existing control for IRM access; Learn requires Defender roles as well, and those are Microsoft Entra global roles, separate from the IRM role-group control in this table. The setting label differs across pages (Data sharing, Share user risk details with other security solutions, and the roadmap's Share data with Microsoft Defender XDR).
 
 ## Open questions
 
@@ -179,14 +187,4 @@ The Data sharing setting is the switch; role-group membership and Defender roles
 risk: Medium. Once sharing is on, the roadmap says IRM data in Defender XDR does not honour anonymisation, so SOC analysts can see insider-risk alerts by user alongside other alerts.
 cost: Low. The only cost the sources show is admin and analyst time; the Learn page lists a supported Microsoft 365 subscription and Defender XDR access as prerequisites, and no charge specific to sharing is published.
 impact: Medium. Security operations analysts and Insider Risk Management investigators notice it, because alerts appear in Defender incident and alert queues; ordinary users do not.
--->
-
-<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Before this change, IRM alerts were seen only by IRM role groups. | Found: Searched: Insider Risk Management alerts previously only role groups export historical Defender XDR integration. Read share-data, permissions, integration and scc-permissions results; none establishes historical exclusive visibility. | Fix: Replace 'Alerts that were seen only by IRM role groups can be correlated with other detections and queried in bulk' with 'IRM alerts can be correlated with other detections and queried in bulk'.
-- [contradicted, blocker] controls[1].note; Governance controls: role-group row and closing paragraph / role: Security Operator and Security Reader assignments are set and managed in Defender. | Found: Microsoft Entra roles: You can view the roles and assigned users, but you can't manage them directly in the Microsoft Defender portal. | Fix: Replace 'set in Defender, not here' in controls[1].note and the rendered row with 'Microsoft Entra global roles, separate from IRM role-group membership'. Replace 'those are managed in Defender, not in this table' with 'those are Microsoft Entra global roles, separate from the IRM role-group control in this table'. Cite https://learn.microsoft.com/defender-xdr/m365d-permissions and https://learn.microsoft.com/defender-office-365/mdo-portal-permissions#roles-and-role-groups-in-the-microsoft-defender-portal. | Source: https://learn.microsoft.com/defender-office-365/mdo-portal-permissions#roles-and-role-groups-in-the-microsoft-defender-portal
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: sharing row / admin-path: The sharing control is reached at Microsoft Purview portal > Settings > Insider Risk Management > Data sharing > Sharing data with other Microsoft security solutions. | Found: In Insider Risk Management settings, select the Data sharing setting. Under the Sharing data with other Microsoft security solutions section, turn on the setting. | Fix: Extend controls[0].ui.path and the rendered sharing path to 'Settings > Insider Risk Management > Data sharing > Sharing data with other Microsoft security solutions > Share user risk details with other security solutions'. The final switch label is documented on the already cited https://learn.microsoft.com/defender-xdr/irm-investigate-alerts-defender. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-share-data
-- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: The controls table covers every control the governance checklist asks the reader to review. | Found: Checklist: 'Identify Microsoft Sentinel automation rules'; 'Check which Defender and Graph integrations'; 'Review who can run advanced hunting queries'. Table: Data sharing and IRM role-group membership only. | Fix: Remove the Before rollout bullets 'Identify Microsoft Sentinel automation rules that act on incidents and test them against incidents without alert content' and 'Check which Defender and Graph integrations (SIEM, ServiceNow, Splunk) would receive IRM alerts'. Replace the After rollout access-review bullet with 'Review Insider Risk Management Analyst and Investigator role-group membership for advanced hunting access'. Keep the supported Risk assessment explanations unchanged; do not add control rows.
 -->

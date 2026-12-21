@@ -87,15 +87,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 33 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 36 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 35 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-21"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
-  confirmed: 36
+  claims: 35
+  confirmed: 35
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -177,11 +179,12 @@ cost: Low. Admin time to review report access and adoption metrics; licensing fo
 impact: Low. Affects admins and adoption leads in US Government tenants.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Copilot reports are reached through Microsoft 365 admin center > Reports > Usage > Microsoft Copilot. | Found: To view reports, go to Reports > Usage. ... Select Microsoft Copilot > Readiness or Usage | Fix: Complete the path as 'Reports > Usage > Microsoft Copilot > Usage' for the usage report documented at https://learn.microsoft.com/copilot/manage/copilot-admin-reports. | Source: https://learn.microsoft.com/copilot/manage/copilot-admin-reports
-- [supported, minor] controls[0].api; Governance controls table / command: POST /v1.0/roleManagement/directory/roleAssignments creates a directory role assignment using principalId, roleDefinitionId and directoryScopeId. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments "roleDefinitionId": "c2cf284d-6c41-4e6b-afac-4b80928c9034", "principalId": "f8ca5a85-489a-49a0-b555-0a6d81e56f0d", "directoryScopeId": "/" | Fix: Set controls[0].api.call to 'POST /v1.0/roleManagement/directory/roleAssignments'. Add to its note: 'The request body sets principalId, roleDefinitionId and directoryScopeId; directoryScopeId / gives tenant-wide scope.' | Source: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0
-- [supported, minor] controls[0].note; Governance controls table / applicability: The role-assignment API assigns a general directory role rather than opening a report, with applicability to these reports described as unconfirmed. | Found: To use the reporting features described in this article, you need to sign into different portals with the appropriate permissions. ... AI Administrator: Accesses the Copilot reports. | Fix: Replace the applicability caveat with: 'Assigning a reporting role controls access; the reporting options page lists AI Administrator as able to access Copilot reports. The API assigns the role rather than opening the report.' | Source: https://learn.microsoft.com/copilot/manage/copilot-admin-reports
-- [supported, minor] controls[1].api; Governance controls table / command: PATCH /beta/admin/reportSettings updates tenant report concealment through displayConcealedNames. | Found: PATCH https://graph.microsoft.com/beta/admin/reportSettings Content-Type: application/json Content-length: 37 { "displayConcealedNames": true } | Fix: Set controls[1].api.call to 'PATCH /beta/admin/reportSettings'. Add to its note: 'The request body sets displayConcealedNames.' Retain the true/false explanation and beta warning. | Source: https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta
+- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. | Fix: Set licensing.model to 'included' for a reporting option inside the licensed product. Set notes to: 'For the underlying product, Microsoft Copilot is available as an add-on for eligible US Government Microsoft 365 subscription plans. Prerequisites specific to this government reporting release are not yet published.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. This does not establish a Copilot licence requirement for report readers. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
+- [supported, minor] controls[0].ui; Governance controls table; Scope / admin-path: Copilot usage reports can be reached through Microsoft 365 admin center > Reports > Usage > Microsoft Copilot. | Found: To view reports, go to Reports > Usage. ... Select Microsoft Copilot > Readiness or Usage: | Fix: Complete the general usage report path as 'Reports > Usage > Microsoft Copilot > Usage', matching the cited reporting options page. Retain the link to https://learn.microsoft.com/copilot/manage/copilot-admin-reports. | Source: https://learn.microsoft.com/copilot/manage/copilot-admin-reports
+- [supported, minor] controls[0].api; Governance controls table / command: POST /v1.0/roleManagement/directory/roleAssignments creates a directory role assignment using principalId and roleDefinitionId, with directoryScopeId '/' for tenant-wide scope. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments ... "roleDefinitionId": "c2cf284d-6c41-4e6b-afac-4b80928c9034", "principalId": "f8ca5a85-489a-49a0-b555-0a6d81e56f0d", "directoryScopeId": "/" | Fix: Set controls[0].api.call to 'POST /v1.0/roleManagement/directory/roleAssignments'. Add to its note: 'The request body sets principalId, roleDefinitionId and directoryScopeId; directoryScopeId / gives tenant-wide scope.' Make the same change in the rendered table. | Source: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0
+- [supported, minor] controls[0].note; Governance controls table / applicability: Microsoft has not confirmed the general role-assignment call as an access control specific to these reports. | Found: To use the reporting features described in this article, you need to sign into different portals with the appropriate permissions. ... AI Administrator: Accesses the Copilot reports. | Fix: Replace the applicability caveat with: 'Assigning a reporting role controls access; the reporting options page lists AI Administrator as able to access Copilot reports. The API assigns the role rather than opening the report.' Retain the request-body clarification from the API correction. | Source: https://learn.microsoft.com/copilot/manage/copilot-admin-reports
+- [supported, minor] controls[1].api; Governance controls table / command: PATCH /beta/admin/reportSettings updates report concealment through displayConcealedNames. | Found: PATCH https://graph.microsoft.com/beta/admin/reportSettings ... { "displayConcealedNames": true } | Fix: Set controls[1].api.call to 'PATCH /beta/admin/reportSettings'. Add to its note: 'The request body sets displayConcealedNames.' Retain the true/false explanation and beta warning, and make the same change in the rendered table. | Source: https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta
 -->

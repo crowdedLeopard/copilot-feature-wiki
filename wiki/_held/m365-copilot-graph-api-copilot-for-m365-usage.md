@@ -98,18 +98,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 81 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-07"
+  status: "held"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 76
+  claims: 81
+  confirmed: 79
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "30ead6425e27004dc592a6131a8794f5"
 ---
 
@@ -208,9 +210,11 @@ cost: Low. Microsoft's Copilot APIs overview lists the usage reports API and req
 impact: Low. Only administrators, analysts and developers who build Copilot adoption reports notice it; end users see no change.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing; Scope; Open questions: US Government clouds / availability: The references list the reporting APIs as global-service only and unavailable in US Government L4 and L5. | Found: | Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet | | --- | --- | --- | --- | | ✅ | ✅ | ✅ | ❌ | | Fix: In What's changing and Scope, replace the blanket availability statement with: 'The v1.0 references list the global service only. The beta references, including the by-date function, list the global service, US Government L4 and US Government L5 (DOD). Neither version lists China operated by 21Vianet as available.' The user detail, summary and trend references document both version-specific tables; the cited by-date reference documents the beta table. Replace the government-cloud Open question with: 'When will the v1.0 Graph usage reports be offered in US Government L4 and L5? The beta references already list both as available.' | Source: https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetailbydate
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / command: The user-count trend function uses a read-only GET request. | Found: GET https://graph.microsoft.com/v1.0/copilot/reports/getMicrosoft365CopilotUserCountTrend(period={period}, version={version}) | Fix: Add https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusercounttrend to sources as the reference for the trend function's GET behavior. | Source: https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusercounttrend
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The consent operation prescribed in the rollout checklist has no corresponding controls-table row. | Found: Register the reporting app and ask a tenant administrator to grant consent for Reports.Read.All. Application consent is a separate access requirement; the controls table covers delegated user roles and report concealment, not the consent procedure. | Fix: Remove the first At rollout checklist bullet. Keep the existing prose in Why it matters and Governance controls explaining administrator consent; no new control row is requested.
+- [supported, minor] Risk assessment: Autonomy & actions / command: The trend function uses GET without a request body. | Found: GET https://graph.microsoft.com/v1.0/copilot/reports/getMicrosoft365CopilotUserCountTrend(period={period}, version={version}) Don't supply a request body for this method. | Fix: Add https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusercounttrend to sources as the reference for the trend function's GET behavior. | Source: https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusercounttrend
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist prescribes granting application consent but the controls table has no consent row. | Found: Register the reporting app and ask a tenant administrator to grant consent for Reports.Read.All. Application consent is a separate access requirement; the controls table covers delegated user roles and report concealment, not the consent procedure. | Fix: Remove the first At rollout checklist bullet. Keep the existing prose in Why it matters and Governance controls explaining administrator consent; do not add a control row.
 -->

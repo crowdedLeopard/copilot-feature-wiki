@@ -2,39 +2,33 @@
   "slug": "microsoft-purview-compliance-portal-insider-risk-management-bring-your-own-detections",
   "roadmapId": 122278,
   "title": "Microsoft Purview Insider Risk Management: bring your own detections as custom indicators",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-21",
-  "version": 4,
+  "version": 5,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-21",
-    "reasons": [
-      "1 blocking finding (claim 64)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 64,
-    "confirmed": 63,
+    "claims": 60,
+    "confirmed": 60,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 2
+    "minor": 1
   },
-  "summary": "The briefing incorrectly says the connector administrator role must be assigned separately: Microsoft lists it as included in both Insider Risk Management administrator role groups. The preview behaviour and roadmap facts are supported; two minor navigation clarifications also remain.",
+  "summary": "The briefing accurately distinguishes the roadmap's overdue target from the documented preview. Its roles, default, limits and configuration guidance are supported; the policy path could show the final threshold-setting step directly rather than leaving it in the note.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing",
+      "where": "What's changing; summary",
       "type": "record",
-      "claim": "The roadmap plans to accept customer activity indicators from homegrown systems, SIEM/UEBA platforms and other business applications for existing Insider Risk Management playbooks.",
+      "claim": "The roadmap plans customer-provided indicators from homegrown systems, SIEM/UEBA and line-of-business applications for existing Insider Risk Management playbooks.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Allow customers to bring their own user activity\nindicators from homegrown, SIEM/UEBA platforms, or other line-of-business\napplications, and leverage them in existing Insider Risk Management playbooks.",
@@ -45,7 +39,7 @@
       "n": 2,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
-      "claim": "The record still reports In development.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\"",
@@ -89,7 +83,7 @@
       "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "Web is the listed platform.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\n    \"Web\"\n  ]",
@@ -100,7 +94,7 @@
       "n": 7,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "General Availability is a listed release phase.",
+      "claim": "The record lists General Availability and Preview as release phases.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Preview\"\n  ]",
@@ -109,31 +103,20 @@
     },
     {
       "n": 8,
-      "where": "front matter: releasePhase; What's changing",
+      "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "Preview is a listed release phase.",
+      "claim": "The December CY2025 target had passed by November 2026 while the record still said In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Preview\"\n  ]",
+      "quote": "\"status\": \"In development\",\n  \"statusKey\": \"in-development\",\n  \"targetDate\": \"December CY2025\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "What's changing; Open questions",
-      "type": "record",
-      "claim": "The December CY2025 target had already passed by November 2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"December CY2025\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "summary; What's changing; Risk assessment: Change & support",
+      "where": "summary; What's changing; Risk assessment; controls[1].note",
       "type": "availability",
-      "claim": "Microsoft Learn documents bring-your-own detections as a preview, rather than a final general availability design.",
+      "claim": "Microsoft Learn documents the connector capability as preview rather than a final general availability design.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
       "quote": "Set up a connector to import third-party insider risk detections (preview)",
@@ -141,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance",
+      "n": 10,
+      "where": "What's changing; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "The preview imports preprocessed, aggregated detections from SIEM solutions such as Microsoft Sentinel or Splunk.",
+      "claim": "Bring-your-own detections imports preprocessed, aggregated detections from SIEM solutions such as Microsoft Sentinel or Splunk.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
       "quote": "To bring your own detections to the insider risk management solution, import preprocessed, aggregated detections from security information and event management (SIEM) solutions such as Microsoft Sentinel or Splunk.",
@@ -152,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 11,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Raw detection signals cannot be imported; the documented import accepts preprocessed aggregations as a file.",
@@ -163,51 +146,29 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Why it matters; rationale: risk",
+      "n": 12,
+      "where": "What's changing; Why it matters; Governance controls; rationale: risk",
       "type": "behaviour",
-      "claim": "The documented setup starts by creating an Insider Risk Indicators (preview) connector in Microsoft Purview.",
+      "claim": "Configuration consists of creating the connector, creating custom indicators and using them in policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
-      "quote": "In Microsoft Purview, create the Insider Risk Indicators (preview) connector as described in this article.",
+      "quote": "1. In Microsoft Purview, create the Insider Risk Indicators (preview) connector as described in this article.\n2. In the insider risk management solution, create custom indicators.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Cost and licensing; Open questions",
+      "type": "behaviour",
+      "claim": "The documented sample script uploads detection data from a CSV file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
+      "quote": "The last step in setting up a connector is running a sample script that uploads the data in the CSV file.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "The sample script uploads CSV data to the Microsoft cloud for Insider Risk Management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
-      "quote": "The sample script that you run in Step 4 uploads your data to the Microsoft cloud so that the insider risk management solution can use it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Why it matters; Governance guidance",
-      "type": "behaviour",
-      "claim": "The setup includes creating custom indicators in Insider Risk Management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
-      "quote": "In the insider risk management solution, create custom indicators.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Governance guidance; Governance controls",
-      "type": "behaviour",
-      "claim": "Custom indicators are selected in policies as triggers or policy indicators, with thresholds where applicable.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
-      "quote": "In the insider risk management solution, use the custom indicators in policies as triggers or indicators and define thresholds.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
       "where": "What's changing; Scope; Governance guidance",
       "type": "applicability",
       "claim": "Custom indicators can only be used with Data theft and Data leaks templates.",
@@ -218,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 15,
       "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk",
       "type": "behaviour",
-      "claim": "Crossing the configured threshold can bring a user into policy scope.",
+      "claim": "Crossing the configured threshold brings a user into policy scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
       "quote": "When user activity crosses the threshold value that you specify for the policy, the user is brought into scope of the insider risk management policy and is scored for risk.",
@@ -229,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 16,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The user brought into policy scope is scored for risk.",
+      "claim": "A user brought into scope by the threshold is scored for risk.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
       "quote": "the user is brought into scope of the insider risk management policy and is scored for risk.",
@@ -240,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 17,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "An alert is generated for analysts to investigate using custom indicator details.",
+      "claim": "The documented threshold outcome includes an alert that analysts can investigate using custom indicator details.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
       "quote": "An alert is generated and analysts can investigate the alert using custom indicator details.",
@@ -251,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 18,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "A homegrown leaver-prediction model is a documented example of a custom trigger.",
+      "claim": "A leaver-prediction model is a documented example of a custom trigger.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
       "quote": "This example shows how to structure a CSV file to create a 'home-grown' trigger that could be used to predict the probability of an employee leaving an organization.",
@@ -262,18 +223,18 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 19,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Salesforce and Dropbox activity detections are documented custom indicator examples.",
+      "claim": "Salesforce and Dropbox activities are documented examples of third-party detections.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
-      "quote": "This example shows how to create multiple policy indicators (one for Dropbox and one for Salesforce) from a single CSV file.",
+      "quote": "For example, you might want to extend your detections to include Salesforce and Dropbox activities and use them alongside the built-in detections provided by insider risk management",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 20,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Insider Risk Management investigations can lead to cases.",
@@ -284,18 +245,18 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "n": 21,
+      "where": "front matter: defaultState; summary; Why it matters; Open questions",
       "type": "default",
-      "claim": "The documented preview is admin-opt-in: an administrator must configure the connector, custom indicator and policy before it operates.",
+      "claim": "The documented preview is admin-opt-in because it requires administrator configuration before it can operate.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "All global indicators are disabled by default; you must select one or more indicators to configure an Insider Risk Management policy.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "Before potentially risky activities can trigger alerts, you must configure a policy.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 22,
       "where": "Why it matters",
       "type": "default",
       "claim": "All global indicators are disabled by default.",
@@ -306,21 +267,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 23,
       "where": "Risk assessment: Data exposure; Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "Imported records identify users by their Microsoft Entra user principal name.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
-      "quote": "The Microsoft Entra UserPrincipalName (UPN) used to identify the user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Data exposure; Governance guidance",
-      "type": "behaviour",
-      "claim": "An event date/time is mandatory in imported records.",
+      "claim": "CSV records identify the user through a mandatory user principal name.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
       "quote": "Only the UserPrincipalName and date/time fields are mandatory.",
@@ -328,10 +278,21 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Risk assessment: Data exposure; Governance guidance",
+      "n": 24,
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Additional optional fields can appear in Activity explorer, alerts and cases.",
+      "claim": "CSV records require an event date and time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
+      "quote": "Mandatory field that displays the date/time that the activity occurred.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Optional CSV fields can appear in Activity explorer, alerts and cases.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
       "quote": "All other fields are optional but can be helpful for the analyst or investigator in decision making when they triage alerts (these fields appear in the Activity explorer and in alerts and cases).",
@@ -339,10 +300,21 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 26,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The sample script uploads the data to the Microsoft cloud.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
+      "quote": "The sample script that you run in Step 4 uploads your data to the Microsoft cloud so that the insider risk management solution can use it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
       "where": "Risk assessment: Security & identity; Cost and licensing; Governance guidance",
       "type": "behaviour",
-      "claim": "The connector and upload script authenticate using a registered Microsoft Entra application.",
+      "claim": "The connector and upload script authenticate through a registered Microsoft Entra application.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
       "quote": "When you create this app, Microsoft Entra ID can authenticate the connector when it runs and attempts to access your organization. Use this app to authenticate the script that you run in Step 4 to upload your data to the Microsoft cloud.",
@@ -350,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 28,
       "where": "Risk assessment: Security & identity; Governance guidance",
       "type": "behaviour",
-      "claim": "The upload script accepts the Microsoft Entra application secret as a parameter.",
+      "claim": "The sample script takes the application's secret as an authentication parameter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
       "quote": "appSecret | This is the Microsoft Entra application secret for the app that you created in Microsoft Entra ID in Step 1. This value is also used for authentication.",
@@ -361,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 29,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The sample script is not supported under Microsoft's standard support programmes.",
+      "claim": "The sample script is not supported under a Microsoft standard support program.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
       "quote": "This sample script isn't supported under any Microsoft standard support program or service.",
@@ -372,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 30,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "webhook.ingestion.office.com must be allowed through the firewall for the script to run.",
+      "claim": "The script requires webhook.ingestion.office.com to be allowed through the firewall.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
       "quote": "Make sure to add the webhook.ingestion.office.com domain to your firewall allowlist for your organization. If this domain is blocked, the script doesn't run.",
@@ -383,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 31,
       "where": "Risk assessment: Autonomy & actions; Governance guidance",
       "type": "behaviour",
-      "claim": "Microsoft instructs administrators to set custom rather than default thresholds for a selected custom trigger or indicator.",
+      "claim": "Microsoft instructs administrators to use a custom threshold rather than the default for a custom trigger or indicator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "After selecting your custom trigger or indicator, make sure to set a custom threshold (don't use the default thresholds).",
@@ -394,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 32,
       "where": "Risk assessment: Autonomy & actions; Governance guidance",
       "type": "behaviour",
-      "claim": "Trigger thresholds cannot be set for a custom indicator created with Use only as a triggering event without any thresholds.",
+      "claim": "Trigger thresholds cannot be set when Use only as a triggering event without any thresholds is selected.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "You can't set trigger thresholds on a custom indicator if you select the Use only as a triggering event without any thresholds option.",
@@ -405,7 +377,7 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 33,
       "where": "Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
       "claim": "The maximum number of custom indicators is 10.",
@@ -416,8 +388,8 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Change & support",
+      "n": 34,
+      "where": "Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
       "claim": "The maximum number of fields per custom indicator is 20.",
       "status": "supported",
@@ -427,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 35,
       "where": "Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "Custom indicator triggers are limited to 15,000 per UTC calendar day.",
+      "claim": "The custom indicator trigger limit is 15,000 per UTC calendar day.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-limits",
       "quote": "Triggers (per UTC calendar day)\n\n| Item | Limit |\n| --- | --- |\n| Custom indicators | 15,000 |",
@@ -438,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 36,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Records duplicating another record's UPN and timestamp in the same CSV file are dropped.",
+      "claim": "A record sharing a timestamp and UPN with another record in the uploaded file is dropped.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
       "quote": "If any record in the uploaded CSV file contains the same timestamp and UPN as other records in the file, the record is dropped.",
@@ -449,32 +421,21 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 37,
       "where": "Risk assessment: Change & support; Governance guidance",
-      "type": "date",
-      "claim": "Microsoft instructs administrators to wait 24 hours after updating custom indicators and associated policies before uploading data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
-      "quote": "Make sure to wait 24 hours before uploading the data after you update the custom indicators and the associated policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Uploading before configuration changes have synchronised can leave some data unscored.",
+      "claim": "Microsoft says to wait 24 hours after updating custom indicators and associated policies before uploading, because unsynchronised changes can leave data unscored.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
-      "quote": "If you immediately upload the data while the updates are syncing, some data might not be scored for risk.",
+      "quote": "Make sure to wait 24 hours before uploading the data after you update the custom indicators and the associated policies. This waiting period ensures all components sync. If you immediately upload the data while the updates are syncing, some data might not be scored for risk.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "n": 38,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Governance guidance; rationale: cost",
       "type": "licensing",
-      "claim": "Insider Risk Management requires a supported subscription and appropriate licences assigned to users, consistent with a per-user licensing model.",
+      "claim": "Insider Risk Management requires a supported subscription and appropriate licences assigned to users, consistent with the per-user model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "To access and use Insider Risk Management, administrators need to verify their organization has a supported subscription and assign the appropriate licenses to users.",
@@ -482,21 +443,21 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 39,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "A licence requirement specific to custom indicators or the Insider Risk Indicators connector is not published separately from the product requirements.",
+      "claim": "No separate licence specific to custom indicators or the Insider Risk Indicators connector is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'purview custom indicators Insider Risk Indicators connector licensing price billing'; read connector, policy-indicators, configure and Purview service description; found product and Data Connectors entitlements, not a separate custom-indicator licence.",
+      "quote": "Searched: Insider Risk Management custom indicators connector licensing pricing pay as you go. Opened import-insider-risk-indicators, insider-risk-management-configure, insider-risk-management-settings-policy-indicators and purview-billing-models on Learn; no separate feature licence found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 40,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "The billing models page meters indicators for Box, Dropbox, Google Drive, AWS, Azure and Microsoft Fabric on data security processing units under pay-as-you-go.",
+      "claim": "The billing models page bills the listed cloud storage, cloud service and Microsoft Fabric indicators on data security processing units under pay-as-you-go.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "Insider Risk Management indicators that detect activity in cloud storage apps (Box, Dropbox, Google Drive), cloud services (AWS, Azure), and Microsoft Fabric (Power BI) are billed on data security processing units.",
@@ -504,54 +465,32 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "front matter: licensing.notes; Cost and licensing: Meter",
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost; Open questions",
       "type": "absence",
-      "claim": "The billing models page does not specifically list custom indicators among its pay-as-you-go indicator categories.",
+      "claim": "The published billing guidance does not identify a meter or charge specifically for imported custom indicators.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Learn 'purview custom indicators Insider Risk Indicators connector licensing price billing'; opened purview-billing-models and policy-indicators; the billing table names Cloud and generative AI policy indicators, not custom indicators.",
+      "quote": "Searched: Insider Risk Management custom indicators connector licensing pricing pay as you go. Read purview-billing-models and custom-indicator and pay-as-you-go sections of insider-risk-management-settings-policy-indicators; no custom-import meter or charge stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "A charge or meter specifically applicable to importing custom detections through this connector is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Learn 'purview custom indicators Insider Risk Indicators connector licensing price billing'; opened connector, configure, policy-indicators, billing-models and Purview service description; no passage specifies a connector-import or custom-indicator charge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
+      "n": 42,
       "where": "Cost and licensing: Indirect costs",
       "type": "behaviour",
-      "claim": "Microsoft suggests scheduling the upload script to run daily.",
+      "claim": "Microsoft suggests daily script scheduling with CSV refreshes on a similar schedule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
-      "quote": "After you run the script, consider scheduling a task to run it automatically on a daily basis so the most current data is uploaded to the Microsoft cloud.",
+      "quote": "schedule the script to run automatically on a recurring basis, such as once a day. This schedule requires updating the data in the CSV file on a similar (if not the same) schedule so that it contains the latest information.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "behaviour",
-      "claim": "The CSV needs refreshing on a similar schedule to the recurring upload.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
-      "quote": "This schedule requires updating the data in the CSV file on a similar (if not the same) schedule so that it contains the latest information.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
+      "n": 43,
       "where": "Scope",
       "type": "availability",
-      "claim": "Insider Risk Management is available in tenants hosted in geographical regions and countries supported by Azure service dependencies.",
+      "claim": "Insider Risk Management is available in tenants hosted in regions and countries supported by Azure service dependencies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "Insider Risk Management is currently available in tenants hosted in geographical regions and countries supported by Azure service dependencies.",
@@ -559,8 +498,8 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Scope; controls[1].note; Governance controls",
+      "n": 44,
+      "where": "Scope; controls[0].note; controls[1].note; Governance controls",
       "type": "role",
       "claim": "Creating the connector requires the Data Connector Admin role.",
       "status": "supported",
@@ -570,54 +509,65 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Scope; controls[0].governs; Governance controls",
+      "n": 45,
+      "where": "Scope; controls[0].governs",
       "type": "role",
       "claim": "The Insider Risk Management role group can configure policies and settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "Actions | Insider Risk Management | Insider Risk Management Admins\nConfigure policies and settings | Yes | Yes",
+      "quote": "| Actions | Insider Risk Management | Insider Risk Management Admins | Insider Risk Management Analysts | Insider Risk Management Investigators | Insider Risk Management Auditors | Insider Risk Management Approvers |\n| Configure policies and settings | Yes | Yes | No | No | No | No |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Scope; controls[0].note; Governance controls",
+      "n": 46,
+      "where": "Scope; controls[0].note",
       "type": "role",
-      "claim": "Insider Risk Management Admins is a separate role group with the same configure-policies-and-settings right.",
+      "claim": "The Insider Risk Management Admins role group can configure policies and settings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "Actions | Insider Risk Management | Insider Risk Management Admins\nConfigure policies and settings | Yes | Yes",
+      "source": "https://learn.microsoft.com/microsoft-365/security/office-365-security/scc-permissions",
+      "quote": "Users in this role group can create, read, update, and delete insider risk management policies, global settings, and role group assignments.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Scope",
+      "n": 47,
+      "where": "controls[0].note; Scope; Governance controls",
       "type": "role",
-      "claim": "Multiple role groups include Data Connector Admin by default.",
+      "claim": "Data Connector Admin is included by default in the Insider Risk Management role group.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
-      "quote": "Multiple role groups include this role by default.",
+      "source": "https://learn.microsoft.com/microsoft-365/security/office-365-security/scc-permissions",
+      "quote": "Insider Risk Management ... Case Management  Custodian  Data Connector Admin  Data Security Investigation Contributor  Insider Risk Management Admin",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[0].ui; Governance controls table",
+      "n": 48,
+      "where": "controls[0].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "Data Connector Admin is included by default in the Insider Risk Management Admins role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/security/office-365-security/scc-permissions",
+      "quote": "Case Management  Data Connector Admin  Insider Risk Management Admin  Purview Copilot Workspace Contributor  View-Only Case",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].ui; rendered controls table",
       "type": "admin-path",
-      "claim": "The cited role page gives Microsoft Purview portal > Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users.",
+      "claim": "The Purview role-group membership path is Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "Select Settings in the upper-right corner of the page, select Roles and groups, then select Roles groups in the left navigation pane.",
-      "severity": "minor",
-      "fix": "Retain the cited path, but append to controls[0].note and the rendered note: 'Microsoft's general permissions page instead labels the route Settings > Roles and scopes > Role groups > role group > Edit > Choose users.' Cite https://learn.microsoft.com/purview/purview-permissions, which gives those alternative labels."
+      "quote": "select Roles and groups, then select Roles groups in the left navigation pane.\n3. Select the Insider Risk Management role group, then select Edit.\n4. Select Choose users",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[0].api; Governance controls table",
+      "n": 50,
+      "where": "controls[0].api; rendered controls table",
       "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"Insider Risk Management\" -Member \"<user-UPN>\" adds a user to that management role group.",
+      "claim": "Add-RoleGroupMember -Identity \"Insider Risk Management\" -Member \"<user-UPN>\" adds a user to that role group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
       "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group.\nThe Identity parameter specifies the role group to add a member to.\nUser ID or user principal name (UPN)",
@@ -625,98 +575,98 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[1].ui; Governance controls table",
+      "n": 51,
+      "where": "controls[1].ui; rendered controls table",
       "type": "admin-path",
-      "claim": "The connector is selected through Microsoft Purview portal > Settings > Data connectors > My connectors > Add connector > Insider Risk Indicators (preview).",
+      "claim": "The connector setup is reached in Purview through Settings > Data connectors > My connectors > Add connector > Insider Risk Indicators (preview).",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
-      "quote": "Select Settings > Data connectors.\nSelect My connectors, then select Add connector.\nFrom the list, select Insider Risk Indicators (preview).",
+      "quote": "2. Select Settings > Data connectors.\n3. Select My connectors, then select Add connector.\n4. From the list, select Insider Risk Indicators (preview).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[2].ui; Governance controls table",
+      "n": 52,
+      "where": "controls[1].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No API or PowerShell operation is documented for configuring the Insider Risk Indicators connector itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Indicators connector create manage API PowerShell Security Compliance New connector. Read import-insider-risk-indicators and its search excerpts; found portal creation and data-upload automation, not a connector-configuration operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[2].ui; rendered controls table",
       "type": "admin-path",
-      "claim": "Custom indicator creation is reached through Microsoft Purview portal > Insider Risk Management > Settings > Policy indicators > Custom Indicators > Add custom indicator.",
+      "claim": "Custom indicator creation is reached through Purview > Insider Risk Management > Settings > Policy indicators > Custom Indicators > Add custom indicator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "In Insider Risk Management settings, select Policy indicators and then select the Custom Indicators tab.\nSelect Add custom indicator.",
+      "quote": "1. In Insider Risk Management settings, select Policy indicators and then select the Custom Indicators tab.\n2. Select Add custom indicator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[2].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No PowerShell or API operation for creating custom indicators is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management custom indicators create PowerShell API Set-InsiderRiskPolicy. Read insider-risk-management-settings-policy-indicators, insider-risk-management-configure and returned policy excerpts; no custom-indicator configuration call found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[3].ui; controls[3].note; rendered controls table",
+      "type": "admin-path",
+      "claim": "The printed Data leaks workflow reaches custom indicator selection, with Specify custom thresholds on the following page described in the note.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "On the Policy indicators page ... Select the indicators you want to apply to the policy.\nOn the Decide whether to use default or custom indicator thresholds page ... Specify custom thresholds",
+      "severity": "minor",
+      "fix": "Append ' > Decide whether to use default or custom indicator thresholds > Specify custom thresholds' to controls[3].ui.path and the corresponding rendered path. The current path stops at indicator selection; the cited Get started page documents the threshold control on the next page. Keep the existing wizard choices in the note."
+    },
+    {
+      "n": 56,
+      "where": "controls[3].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No API or PowerShell call is documented for selecting custom indicators and their thresholds in an Insider Risk Management policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management policy custom indicators thresholds PowerShell API configure; also custom indicators create PowerShell API Set-InsiderRiskPolicy. Read policy-indicator and Get started pages and policy search excerpts; no matching configuration operation found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "controls[3].ui; controls[3].note; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Data leaks example follows the documented policy workflow through indicator selection, with custom policy thresholds selected on the next page.",
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "A Number field is required to set a custom indicator threshold.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-      "quote": "On the Policy indicators page ... Select the indicators you want to apply to the policy.\nOn the Decide whether to use default or custom indicator thresholds page ... Specify custom thresholds",
-      "severity": "minor",
-      "fix": "Extend controls[3].ui.path and the rendered path to 'Insider Risk Management > Policies > Create policy > Policy template > policy category > Data leaks > Content to prioritize > Triggers for this policy > Policy indicators > custom indicator > Decide whether to use default or custom indicator thresholds > Specify custom thresholds'. Keep the existing note's priority-content and triggering-event choices. The current path reaches indicator selection but stops before the threshold control named by the row."
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "Only fields that have a Number data type appear in the Data from mapping file list, since a Number data type is required to set a threshold value. The data type is specified when you set up the connector.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 58,
-      "where": "controls[1].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft documents no API or PowerShell operation that creates or configures this Insider Risk Indicators connector.",
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Connector configuration maps event time and the Microsoft 365 user's email address from the CSV.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Learn '\"Insider Risk Indicators\" \"connector\" \"create\" \"API\"'; opened import-insider-risk-indicators and insider-risk-management-configure; found UI setup and upload automation, not connector configuration operations.",
+      "source": "https://learn.microsoft.com/purview/import-insider-risk-indicators",
+      "quote": "Enter the values for Event time (UTC time) and Microsoft 365 user email address based on the appropriate values from the CSV file. These fields are mandatory for the connector.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "controls[2].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft documents no API or PowerShell operation for creating or configuring custom indicators.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'site:learn.microsoft.com/powershell \"Insider Risk\" \"custom indicators\"'; opened policy-indicators and connector pages; found UI creation, not a configuration call.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[3].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft documents no API or PowerShell operation for selecting these custom indicators and thresholds in policies.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'site:learn.microsoft.com/powershell \"insider\" \"policy\" \"indicator\"'; opened configure and policy-indicators pages; found policy UI steps, not an automation operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[2].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The connector must exist before a custom indicator can be created.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "To create a custom indicator to import third-party indicator data, you must first create an Insider Risk Indicators connector (preview).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Only a Number field can be used to configure a custom indicator threshold.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "Only fields that have a Number data type appear in the Data from mapping file list, since a Number data type is required to set a threshold value.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
       "where": "rationale: impact",
       "type": "behaviour",
-      "claim": "Custom indicator triggers and insights appear in Alerts dashboard, Activity explorer and User timeline.",
+      "claim": "Custom-indicator triggers and insights appear in alerts, Activity explorer and the User timeline.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "After adding the custom indicator to your policies, the triggers and insights generated based on the custom indicators appear in the Alerts dashboard, Activity explorer, and User timeline.",
@@ -724,21 +674,21 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "controls[0].note; Governance controls",
-      "type": "role",
-      "claim": "Data Connector Admin must be assigned separately from membership of the Insider Risk Management role groups that configure policies and settings.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoft-365/security/office-365-security/scc-permissions",
-      "quote": "Data Connector Admin | Create and manage connectors to import and archive non-Microsoft data in Microsoft 365. | ... Data Security Management  Insider Risk Management  Insider Risk Management Admins  Organization Management",
-      "severity": "blocker",
-      "fix": "Replace the final clause of controls[0].note and the rendered note with 'Data Connector Admin, needed to create the connector, is included by default in both the Insider Risk Management and Insider Risk Management Admins role groups.' Replace the first sentence below the controls table with 'Creating the connector needs the Data Connector Admin role, which is included by default in the Insider Risk Management and Insider Risk Management Admins role groups.' Cite https://learn.microsoft.com/microsoft-365/security/office-365-security/scc-permissions, whose role-group rows and Data Connector Admin row both list this membership."
+      "n": 60,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The connector must exist before a custom indicator is created, and an indicator is created before it is added to a policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "To create a custom indicator to import third-party indicator data, you must first create an Insider Risk Indicators connector (preview).\nNow you can add the custom indicator to an insider risk policy",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-21T04:00:48.518Z",
+    "at": "2026-12-21T05:46:05.327Z",
     "summary": {
-      "links": 9,
+      "links": 10,
       "unreachable": 0,
       "uiPaths": 4,
       "uiPathsWithMissingWords": 0,
@@ -789,6 +739,11 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/security/office-365-security/scc-permissions",
         "ok": true,
         "status": 200
       }
@@ -900,6 +855,12 @@
     {
       "date": "2026-12-06",
       "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-21",
+      "status": "held",
       "version": 4,
       "model": "gpt-6.1-sol"
     }
