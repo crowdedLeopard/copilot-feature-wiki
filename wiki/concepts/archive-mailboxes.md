@@ -131,14 +131,16 @@ changes:
     note: "Corrected: initial archive size now depends on the licence (50 GB on Plan 1, 100 GB initially on Plan 2); added the E5 Records Management condition for 3 TB; qualified the 1.5 TB limit, the 10 MB MRM rule and the shared-mailbox exception; completed the MRM tag wizard path."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 137 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 138 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 137
-  confirmed: 137
+  claims: 138
+  confirmed: 138
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -75,15 +75,17 @@ changes:
     note: "Rollout window updated to late December 2026 through mid-January 2027 per MC1488844 (updated 7 December); rollout dates attributed to the notice; licensing now cites the qualified Microsoft 365 entitlement and service description."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0

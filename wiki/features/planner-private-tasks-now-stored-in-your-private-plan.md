@@ -92,10 +92,12 @@ changes:
     note: "Rollout dates updated to MC1488845's 7 December revision (late December 2026 to mid-January 2027); licensing narrowed to qualifying Microsoft 365 licences; task history licensing added from the service description."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"

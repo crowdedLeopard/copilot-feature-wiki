@@ -89,15 +89,17 @@ changes:
     note: "Corrected: replaced unsupported statements on how templates are published and on attachment storage costs; narrowed the .plat search step to sites you can access; added sources for Planner sign-in, calendar sync and Planner Agent settings."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 56
+  claims: 58
+  confirmed: 57
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -196,8 +198,8 @@ cost: Low. The Planner service description lists templates as included with Micr
 impact: Medium. Plan owners and project leads who reuse plan structures notice it; other users meet it only when someone shares a template with their group.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every governance-checklist control has a corresponding controls-table row. | Found: Check group sites with widened sharing for .plat files, as templates take the site's permissions. The controls table lists only a template-switch gap, Teams app availability and organization-wide Planner availability. | Fix: The After rollout instruction 'Check group sites with widened sharing for .plat files, as templates take the site's permissions' has no corresponding SharePoint permissions control row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every control the governance checklist asks readers to check has a corresponding controls-table row. | Found: Checklist: "Check group sites with widened sharing for .plat files, as templates take the site's permissions." Table: template-switch documentation gap, Planner app availability in Teams, and organization-wide Planner availability; no SharePoint permissions row. | Fix: Remove the After rollout bullet 'Check group sites with widened sharing for .plat files, as templates take the site's permissions.' It asks readers to check a permissions control that has no corresponding table row.
 -->

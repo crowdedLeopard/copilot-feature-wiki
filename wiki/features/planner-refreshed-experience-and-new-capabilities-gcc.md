@@ -88,15 +88,17 @@ changes:
     note: "New briefing on the refreshed Planner interface and Goals in basic plans for US Government GCC tenants, Launched with a September CY2026 target."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-08"
+  status: "verified-with-gaps"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -190,4 +192,10 @@ Goals is the part to check before users ask about it. In commercial clouds Micro
 risk: Low. The roadmap describes interface, navigation and layout changes and Goals inside existing plans, with no new sharing, sign-in or automated actions.
 cost: Low. Planner is listed in Office 365 Government G1, G3, G5 and F3; the known cost is admin and service desk time. Which licence Goals needs in GCC is not yet published.
 impact: Medium. People who use Planner for the web and Planner in Teams in the GCC tenant see a new interface and navigation; administrators have nothing new to configure.
+-->
+
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; title; summary; Why it matters / record: The roadmap item states that this update introduces Goals in basic plans. | Found: This update also introduces Goals in basic plans. | Fix: After the roadmap description, add: "Microsoft's downgrade documentation still says Goals are only available in premium plans (https://learn.microsoft.com/planner/plan-downgrade), whereas this roadmap item introduces Goals in basic plans and the current admin documentation describes licence-dependent capabilities in unified plans." Add the downgrade URL to sources.
 -->

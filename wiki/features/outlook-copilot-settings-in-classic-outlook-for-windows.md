@@ -77,16 +77,18 @@ changes:
     note: "Corrected: default state now Not stated (action Review); removed claims that users can switch Copilot off from the page; Integrated Apps availability now described as not overriding admin deployments, distinct from blocking."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 44 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 47
-  unconfirmed: 1
+  claims: 44
+  confirmed: 42
+  unconfirmed: 2
   contradicted: 0
   attempts: 0
   hash: "a8f0d777022e87710798a80e7c25e004"
@@ -176,10 +178,11 @@ cost: Low. Microsoft publishes no licence or meter for the settings page itself;
 impact: Medium. Users of classic Outlook for Windows who use Copilot see a new Copilot settings entry on the File menu; Microsoft has not said which users see it.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: The change does not change what Copilot can reach. | Found: Searched: '561491 data access' and 'classic Outlook Copilot settings page data access permissions unchanged'; read release-notes and configure-copilot-admin-center. Microsoft describes centralized settings and respected policies, not an explicit unchanged-data-reach guarantee. | Fix: Replace the opening sentence with: 'Microsoft describes a change to where users find Copilot preferences; the release-notes entry does not describe new data access.'
+- [unsupported, major] Why it matters / behaviour: The change does not change what Copilot can reach. | Found: Searched: 'site:learn.microsoft.com "classic Outlook" "Copilot settings" "data access"'; read release-notes and configure-copilot-admin-center. They describe centralized settings and respected policies, not a guarantee of unchanged data reach. | Fix: Replace the opening sentence with: 'Microsoft describes a change to where users find Copilot preferences; the release-notes entry does not describe new data access.'
+- [unsupported, major] controls[0].note; Why it matters; Governance controls / behaviour: Neither Integrated Apps blocking nor availability decides what the Copilot settings page shows. | Found: Searched: 'site:learn.microsoft.com "Copilot settings" "classic Outlook" "Integrated Apps"'; read the Integrated Apps guide, release-notes and configure-copilot-admin-center. No source states how those controls affect this page's displayed contents. | Fix: Delete 'Neither decides what the settings page shows.' Replace the controls[0] note with 'Global Admins. Governs use of the Copilot app in Outlook and the Microsoft Copilot application.' Replace 'not with this page' in Why it matters with 'as documented in the Integrated Apps guide'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout / admin-path: Administrators can review app blocking and user availability by going to Microsoft 365 admin center > Settings > Integrated Apps. | Found: Select Settings, then select Integrated Apps. Select the Available Apps or Blocked Apps list. Select an app to view more details about the app, applicable host products, and availability status within your organization. | Fix: Replace the first Before rollout bullet with: 'Review blocking and availability at Microsoft 365 admin center > Settings > Integrated Apps > Available Apps or Blocked Apps > Copilot. To scope self-installation and use, go to Available Apps > Copilot > Users > Specific users/group in the organization can install; this availability setting does not override admin deployments.' The full route is documented at https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
+- [supported, minor] Governance guidance: Before rollout / admin-path: Administrators can review app blocking and availability at Microsoft 365 admin center > Settings > Integrated Apps. | Found: Select Settings, then select Integrated Apps. Select the Available Apps or Blocked Apps list. Select an app to view more details about the app, applicable host products, and availability status within your organization. | Fix: Replace the first Before rollout bullet with: 'Review blocking and availability at Microsoft 365 admin center > Settings > Integrated Apps > Available Apps or Blocked Apps > Copilot. To scope self-installation and use, go to Available Apps > Copilot > Users > Specific users/group in the organization can install; this availability setting does not override admin deployments.' | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
 -->

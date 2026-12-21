@@ -81,17 +81,19 @@ changes:
     note: "Corrected: no longer says members can change public views from OneDrive; audit roles now split between the Purview portal and Exchange admin center for the cmdlet; dropped the ListViewUpdated applicability caveat."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
+  claims: 42
   confirmed: 41
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "47c1708386b72d532f90c764e2551a7a"
 ---
@@ -184,8 +186,9 @@ cost: Low. OneDrive comes with Microsoft 365, Office 365 and SharePoint plans, a
 impact: Medium. OneDrive web users who open SharePoint libraries can switch, create and manage views there, according to the roadmap.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Governance guidance: At rollout / behaviour: A personal SharePoint view can be seen only by its creator. | Found: You can create a personal view (that only you can see) or, if you have permissions to do so, you can create a public view for everyone who uses the list to see. | Fix: Add https://support.microsoft.com/en-us/office/create-change-or-delete-a-view-of-a-list-or-library-27ae65b8-bc5b-4949-b29b-4ee87144a9c9 to sources with the title 'Create, change, or delete a view of a list or library' to support the personal-view definition. | Source: https://support.microsoft.com/en-us/office/create-change-or-delete-a-view-of-a-list-or-library-27ae65b8-bc5b-4949-b29b-4ee87144a9c9
+- [supported, minor] What's changing; Governance guidance: At rollout / behaviour: A personal SharePoint view can be seen only by its creator. | Found: You can create a personal view (that only you can see) or, if you have permissions to do so, you can create a public view for everyone who uses the list to see. | Fix: Add https://support.microsoft.com/en-us/office/create-change-or-delete-a-view-of-a-list-or-library-27ae65b8-bc5b-4949-b29b-4ee87144a9c9 to sources with the title 'Create, change, or delete a view of a list or library'. | Source: https://support.microsoft.com/en-us/office/create-change-or-delete-a-view-of-a-list-or-library-27ae65b8-bc5b-4949-b29b-4ee87144a9c9
+- [contradicted, minor] front matter: action; Why it matters / consistency: The prepare action rating fits a capability the page describes as optional for each user, without a documented replacement of existing behaviour. | Found: action: "prepare"; defaultState: "user-opt-in"; "each user chooses whether to use it." | Fix: Set action to 'review': the standard assigns review to an optional capability when no source says existing behaviour changes. Retain the communication and test-library advice.
 -->

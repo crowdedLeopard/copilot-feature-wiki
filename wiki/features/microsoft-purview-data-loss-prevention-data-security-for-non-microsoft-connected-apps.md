@@ -49,6 +49,9 @@ sources:
   - title: "Get started with Microsoft Defender for Cloud Apps"
     url: "https://learn.microsoft.com/defender-cloud-apps/get-started"
     kind: "learn"
+  - title: "Connect apps to get visibility and control with Microsoft Defender for Cloud Apps"
+    url: "https://learn.microsoft.com/defender-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps"
+    kind: "learn"
   - title: "Defender for Cloud Apps REST API"
     url: "https://learn.microsoft.com/defender-cloud-apps/api-introduction"
     kind: "learn"
@@ -92,7 +95,7 @@ controls:
       path: "Cloud apps > Policies > Policy management > All policies"
       docs: "https://learn.microsoft.com/defender-cloud-apps/migrate-file-policies-to-purview"
     api: null
-    note: "Where the migration page opens the file policy list. Retiring 6 January 2027. MC1449180 says to turn off or delete overlapping file policies first; the migration page says to disable them only after validating Purview policies."
+    note: "Non-Microsoft workloads retire 30 April 2027 (6 January 2027 for SharePoint and OneDrive). MC1449180: turn off or delete overlapping file policies first; migration page: disable only after validating Purview policies."
   - governs: "Instances DLP location for non-Microsoft cloud apps (retiring)"
     scope: "tenant"
     ui:
@@ -106,7 +109,7 @@ controls:
     note: "Today's alternative, not a control over the new dedicated locations. Learn says this location retires on 6 January 2027. Cmdlet needs Compliance Administrator or Compliance Data Administrator."
 confidence: "high"
 created: "2026-11-17"
-updated: "2026-12-08"
+updated: "2026-12-21"
 roadmapModified: "2026-11-19T00:53:06"
 changes:
   - date: "2026-11-17"
@@ -141,19 +144,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 95 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 7
+  - date: "2026-12-21"
+    note: "Correction: MC1449180 update date set to 8 December 2026; added the preview pause (new preview 15 March 2027, GA 31 March 2027); file policy retirement for non-Microsoft workloads corrected to 30 April 2027; removed the Instances checklist step; added the app connector guide page to sources."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
+version: 8
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-21"
-  version: 7
+  version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 95
-  confirmed: 91
+  confirmed: 95
   unconfirmed: 0
-  contradicted: 4
-  attempts: 1
-  hash: "b942ff36244a78f874ffe88e9770d9ee"
+  contradicted: 0
+  attempts: 0
+  hash: "412401650b995b836888dbe52f864e9a"
 ---
 
 ## What's changing
@@ -162,15 +169,15 @@ Microsoft Purview is adding dedicated policy locations for non-Microsoft apps, s
 
 Per MC1449180 and Learn, DLP supports Google Workspace, Box, Dropbox, Salesforce, ServiceNow, AWS and Cisco Webex. Auto-labeling supports Google Workspace and Box. The DLP policies detect, monitor and protect sensitive data at rest in these apps. Learn's pages for both capabilities are marked preview and say the apps roll out in phases, so not every app is available in every tenant at the same time.
 
-The roadmap item is In development, with a preview date of October CY2026 and a General Availability target of March CY2027. MC1449180 was updated on 7 December 2026 and gives Public Preview beginning in mid-March 2027 and expected to complete by late March 2027, and General Availability for Worldwide beginning in late March 2027 (previously mid-March) and expected to complete by early April 2027 (previously late March). It lists no act-by date and says no action is required before rollout. The roadmap lists Worldwide (Standard Multi-Tenant) only, and the platform as Web.
+The roadmap item is In development, with a preview date of October CY2026 and a General Availability target of March CY2027. MC1449180 was updated on 8 December 2026 and gives Public Preview beginning in mid-March 2027 and expected to complete by late March 2027, and General Availability for Worldwide beginning in late March 2027 (previously mid-March) and expected to complete by early April 2027 (previously late March). Learn still describes the capabilities as preview, but MC1449180's 8 December 2026 update pauses the current public preview: new third-party app policies cannot be created during the pause. The new public preview begins 15 March 2027 and GA begins 31 March 2027. MC1449180 lists no act-by date and says no action is required before rollout. The roadmap lists Worldwide (Standard Multi-Tenant) only, and the platform as Web.
 
-Separately, Learn says file policies in Defender for Cloud Apps retire on 6 January 2027, and that the **Instances** DLP location is retired on the same date. Policies in Purview and in Defender for Cloud Apps cannot coexist, per Learn, so teams that use file policies today have a migration to plan.
+Separately, Learn says Defender for Cloud Apps DLP file policies for non-Microsoft workloads retire on 30 April 2027; 6 January 2027 is the date for SharePoint and OneDrive workloads. Learn also says the **Instances** DLP location is retired on 6 January 2027. Policies in Purview and in Defender for Cloud Apps cannot coexist, per Learn, so teams that use file policies today have a migration to plan.
 
 ## Why it matters
 
 This extends the same Purview policy framework to data that sits outside Microsoft 365, so one team can govern sensitive files in Box or Google Workspace the way it governs SharePoint. It also adds a consumption meter: MC1449180 says usage is billed through the Microsoft Purview At Rest Protection pay-as-you-go meter, so a policy scoped to a large repository carries a cost.
 
-Nothing in the sources says existing behaviour changes for tenants that create no policy. The pressure comes from the retirement of Defender for Cloud Apps file policies on 6 January 2027, ahead of the March 2027 General Availability that MC1449180 gives: tenants that rely on file policies need equivalent Purview policies, and MC1449180 says to turn off or delete the overlapping file policy before creating the Purview one.
+Nothing in the sources says existing behaviour changes for tenants that create no policy. The pressure comes from the retirement of Defender for Cloud Apps file policies: Defender for Cloud Apps DLP file policies for non-Microsoft workloads retire on 30 April 2027; 6 January 2027 is the date for SharePoint and OneDrive workloads. Tenants that rely on file policies need equivalent Purview policies, and MC1449180 says to turn off or delete the overlapping file policy before creating the Purview one.
 
 ## Risk assessment
 
@@ -210,7 +217,7 @@ Nothing in the sources says existing behaviour changes for tenants that create n
 - **Prerequisites:** each app must first be connected through a Defender for Cloud Apps app connector. For auto-labeling, the sensitivity labels must already be published.
 - **Policy rules:** only the Custom policy template is supported, only advanced DLP rules are supported, administrative units are not supported (scope is Full directory), and non-Microsoft app locations cannot be combined with SharePoint, OneDrive, Exchange, Fabric or Devices in the same DLP policy, per Learn.
 - **Roles:** Compliance administrator, Compliance data administrator, Information Protection, Information Protection Admin or Security administrator role group membership, per Learn.
-- **Rollout:** a preview on Learn now; MC1449180 gives Public Preview beginning in mid-March 2027 and General Availability beginning in late March 2027. The roadmap's target is March CY2027 and is a plan, not a shipped date.
+- **Rollout:** Learn still describes the capabilities as preview, but MC1449180's 8 December 2026 update pauses the current public preview: new third-party app policies cannot be created during the pause. The new public preview begins 15 March 2027 and GA begins 31 March 2027. MC1449180 gives Public Preview beginning in mid-March 2027 and expected to complete by late March 2027, and General Availability beginning in late March 2027 and expected to complete by early April 2027. The roadmap's target is March CY2027 and is a plan, not a shipped date.
 
 ## Governance guidance
 
@@ -231,7 +238,6 @@ Nothing in the sources says existing behaviour changes for tenants that create n
 ### After rollout
 
 - Check the Azure bill for the pay-as-you-go charge and compare it to the number of files in scope.
-- Recreate any DLP policy that uses the **Instances** location before 6 January 2027 (row: Instances location, retiring).
 
 ## Governance controls
 
@@ -243,7 +249,7 @@ Nothing in the sources says existing behaviour changes for tenants that create n
 <tr><td data-label="Control"><strong>DLP policy for non-Microsoft connected apps</strong><br><small>Tenant</small><br><small class="controls__note">Path continues: app &gt; Edit &gt; Specific instances &gt; + Include instance. Preview page. Custom template and advanced rules only; no simulation mode. Role groups listed under Scope.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Loss Prevention › Policies › + Create policy › What info do you want to protect? › Enterprise applications &amp; devices › Custom › Custom policy › Assign admin units › Full directory › Choose where to apply the policy <a href="https://learn.microsoft.com/purview/dlp-non-microsoft-connected-applications" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Auto-labeling policy for non-Microsoft connected apps</strong><br><small>Tenant</small><br><small class="controls__note">Then: Choose a label to auto-apply &gt; Choose a label &gt; Choose a sensitivity label &gt; Add &gt; Assign admin units &gt; Full directory &gt; Choose locations where you want to apply the label. Preview. Box, Google Workspace only. Publish labels first.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information protection › Policies › Auto-labeling policies › + Create auto-labeling policy › What type of auto-labeling policy do you want to create? › Automatically apply labels only › Custom › Custom policy <a href="https://learn.microsoft.com/purview/information-protection-non-microsoft-connected-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Defender for Cloud Apps app connectors that Purview relies on</strong><br><small>Tenant</small><br><small class="controls__note">Prerequisite for any policy on these apps. Each app has its own connector guide.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Settings › Cloud Apps › Connected Apps › App Connectors › + Connect an app <a href="https://learn.microsoft.com/defender-cloud-apps/get-started" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Defender for Cloud Apps file policies that overlap the Purview policies</strong><br><small>Tenant</small><br><small class="controls__note">Where the migration page opens the file policy list. Retiring 6 January 2027. MC1449180 says to turn off or delete overlapping file policies first; the migration page says to disable them only after validating Purview policies.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Cloud apps › Policies › Policy management › All policies <a href="https://learn.microsoft.com/defender-cloud-apps/migrate-file-policies-to-purview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Defender for Cloud Apps file policies that overlap the Purview policies</strong><br><small>Tenant</small><br><small class="controls__note">Non-Microsoft workloads retire 30 April 2027 (6 January 2027 for SharePoint and OneDrive). MC1449180: turn off or delete overlapping file policies first; migration page: disable only after validating Purview policies.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Cloud apps › Policies › Policy management › All policies <a href="https://learn.microsoft.com/defender-cloud-apps/migrate-file-policies-to-purview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Instances DLP location for non-Microsoft cloud apps (retiring)</strong><br><small>Tenant</small><br><small class="controls__note">Today's alternative, not a control over the new dedicated locations. Learn says this location retires on 6 January 2027. Cmdlet needs Compliance Administrator or Compliance Data Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Policies › + Create policy › Custom › Custom policy › Admin units › Locations › Instances › Edit › Specific instances › + Include instances <a href="https://learn.microsoft.com/purview/dlp-use-policies-non-microsoft-cloud-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpCompliancePolicy -Name &lt;policy name&gt; -ThirdPartyAppDlpLocation All</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -260,23 +266,10 @@ The Purview roles that can create these policies are listed under Scope. Creatin
 - Which Enterprise tier Purview licence is required? Learn's feature pages point to licensing guidance without naming a plan.
 - Which cmdlet or API will manage the dedicated app locations? Watch the New-DlpCompliancePolicy and New-AutoSensitivityLabelPolicy references.
 - Will auto-labeling extend beyond Box and Google Workspace, and will further DLP attributes arrive for each app? Watch MC1449180 and the Learn preview pages.
-- General Availability is now given as beginning in late March 2027, after the 6 January 2027 Defender for Cloud Apps file policy retirement that Learn gives. How should tenants that rely on file policies cover the period between? Watch Message center and the migration page.
+- Learn still gives 6 January 2027 for retirement of the Instances location, while MC1449180 pauses new third-party policy creation until the new preview begins on 15 March 2027. How should tenants using Instances maintain coverage? Confirm the conflicting timelines with Microsoft.
 
 <!-- rationale
 risk: Medium. Policies can act on data in third-party services (the notice lists quarantine and access controls), simulation mode is not supported, and a policy that overlaps a Defender for Cloud Apps file policy can cause unexpected enforcement.
 cost: Variable. Microsoft's notice MC1449180 says usage is billed through the Microsoft Purview At Rest Protection pay-as-you-go meter, at 1,000 files = 1 data asset, on top of Enterprise tier Purview licensing.
 impact: Low. Administrators who create and run the policies notice it first; the roadmap and notice name no end-user experience, and Learn says policy tips and user overrides are not supported for these apps.
--->
-
-<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: rollout paragraph / record: MC1449180 was updated on 7 December 2026. | Found: Updated December 8, 2026: We're pausing the current Public Preview of Microsoft Purview for third-party (3P) apps. | Fix: Replace 'MC1449180 was updated on 7 December 2026' with 'MC1449180 was updated on 8 December 2026'.
-- [contradicted, blocker] What's changing; Why it matters; controls[3].note; Open questions / date: Defender for Cloud Apps file policies for these non-Microsoft applications retire on 6 January 2027, before the March General Availability. | Found: SharePoint and OneDrive workloads: January 6, 2027. - Non-Microsoft workloads: April 30, 2027. | Fix: Replace the file-policy retirement statement throughout the current briefing and controls[3].note with 'Defender for Cloud Apps DLP file policies for non-Microsoft workloads retire on 30 April 2027; 6 January 2027 is the date for SharePoint and OneDrive workloads.' In What's changing, retain the separate statement that the Instances location page gives 6 January 2027, but remove 'on the same date'. Replace the final Open questions bullet with 'Learn still gives 6 January 2027 for retirement of the Instances location, while MC1449180 pauses new third-party policy creation until the new preview begins on 15 March 2027. How should tenants using Instances maintain coverage? Confirm the conflicting timelines with Microsoft.' | Source: https://learn.microsoft.com/defender-cloud-apps/migrate-file-policies-to-purview
-- [contradicted, blocker] Scope: Rollout; What's changing / availability: The feature is described as a current preview without disclosing that creating new third-party policies is paused. | Found: We're pausing the current Public Preview ... New Public Preview: Begins March 15, 2027 - General Availability (GA): Begins March 31, 2027 During the pause, you can't create new policies for third-party apps. | Fix: Add to What's changing and replace Scope's 'a preview on Learn now' wording with: 'Learn still describes the capabilities as preview, but MC1449180's 8 December 2026 update pauses the current public preview: new third-party app policies cannot be created during the pause. The new public preview begins 15 March 2027 and GA begins 31 March 2027.' Retain the notice's broader rollout completion windows and the roadmap's separate target dates.
-- [contradicted, blocker] Governance guidance: After rollout / consistency: The checklist places recreation of Instances policies before 6 January 2027 in the After rollout section, although rollout is given as March 2027. | Found: Public Preview beginning in mid-March 2027 ... General Availability beginning in late March 2027. ... After rollout ... Recreate any DLP policy that uses the Instances location before 6 January 2027 | Fix: Remove the 'Recreate any DLP policy that uses the Instances location before 6 January 2027' bullet from After rollout. The new Open questions wording in the retirement-date correction identifies the January Instances deadline versus the policy-creation pause without promising an achievable migration.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Purview DLP path reaches Choose where to apply the policy, with instance-scoping steps left in the note. | Found: Go to Solutions > Data Loss Prevention > Policies > + Create policy. ... On Choose where to apply the policy, select one or more of the supported non-Microsoft apps | Fix: Set controls[0].ui.path and the corresponding rendered path to 'Solutions > Data Loss Prevention > Policies > + Create policy > What info do you want to protect? > Enterprise applications & devices > Custom > Custom policy > Assign admin units > Full directory > Choose where to apply the policy > app > Edit > Specific instances > + Include instance'. Remove the duplicated path continuation from the note. | Source: https://learn.microsoft.com/purview/dlp-non-microsoft-connected-applications
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed auto-labeling path through Automatically apply labels only and Custom policy is documented but leaves label and location selection in its note. | Found: On What type of auto-labeling policy do you want to create?, choose Automatically apply labels only. ... On Choose locations where you want to apply the label, select one or more of the supported non-Microsoft apps | Fix: Set controls[1].ui.path and the rendered path to 'Solutions > Information protection > Policies > Auto-labeling policies > + Create auto-labeling policy > What type of auto-labeling policy do you want to create? > Automatically apply labels only > Custom > Custom policy > Choose a label to auto-apply > Choose a label > Choose a sensitivity label > Add > Assign admin units > Full directory > Choose locations where you want to apply the label'. Remove the duplicated continuation from the note. | Source: https://learn.microsoft.com/purview/information-protection-non-microsoft-connected-apps
-- [supported, minor] controls[2].note / behaviour: Each app has its own connector guide and enablement process. | Found: For detailed instructions, see the app connector guides for each app. ... Each cloud app has its own enablement process based on the APIs it supports. | Fix: Add https://learn.microsoft.com/defender-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps to sources for the existing statement that each app has its own connector guide. | Source: https://learn.microsoft.com/defender-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps
 -->

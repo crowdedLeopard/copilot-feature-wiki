@@ -61,10 +61,12 @@ changes:
     note: "Corrected What's changing: Microsoft Learn's Outlook mobile release notes list Follow for iOS in build 5.2630.0 (7 August 2026); cited the release notes."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 36 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 36 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"

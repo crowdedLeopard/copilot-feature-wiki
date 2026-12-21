@@ -91,15 +91,17 @@ changes:
     note: "Correction: removed unsupported statements attributed to the Copilot in Power Automate overview (default state, tenant-level scope, cross-geo dependency); the scope note now cites only the Copilot hub page."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 52
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -189,8 +191,8 @@ cost: Low. The preview is documented as available for organization premium accou
 impact: Low. It affects makers who build UI and browser automation in desktop flows, not end users or flow consumers.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls / admin-path: The feature article gives Power Platform admin center > Copilot > Settings > Power Automate > Copilot in Power Automate > On. | Found: In Power Platform admin center, go to Copilot > Settings. Under the Power Automate section, select Copilot in Power Automate, and then enable the On check box in the displayed pane. | Fix: Keep the feature article's supported path, but add: 'The Copilot hub overview additionally describes selecting an environment or group, then Edit setting, before configuring the control.' Cite https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub#settings for that qualification. | Source: https://learn.microsoft.com/power-automate/desktop-flows/ai-assisted-ui-automation-repair#how-to-turn-on-and-use-the-feature
+- [supported, minor] controls[0].ui; Governance controls / admin-path: The feature article gives Power Platform admin center > Copilot > Settings > Power Automate > Copilot in Power Automate > On. | Found: In Power Platform admin center, go to Copilot > Settings. Under the Power Automate section, select Copilot in Power Automate, and then enable the On check box in the displayed pane. | Fix: Keep the feature article's supported path, but add: 'The Copilot hub overview additionally describes selecting an environment or group, then Edit setting, before configuring the control.' Cite https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub#settings for this qualification. | Source: https://learn.microsoft.com/power-automate/desktop-flows/ai-assisted-ui-automation-repair#how-to-turn-on-and-use-the-feature
 -->

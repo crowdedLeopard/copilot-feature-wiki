@@ -2,8 +2,8 @@
   "slug": "planner-refreshed-experience-and-new-capabilities-gcc",
   "roadmapId": 568791,
   "title": "Planner: refreshed interface and Goals in basic plans for GCC tenants",
-  "status": "verified",
-  "date": "2026-12-08",
+  "status": "verified-with-gaps",
+  "date": "2026-12-21",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 51,
-    "confirmed": 51,
+    "claims": 57,
+    "confirmed": 57,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "The briefing passes: its release details match the roadmap, and Microsoft documentation supports the controls and product licensing it describes. It appropriately leaves the GCC-specific Goals entitlement and refresh rollout mechanics unresolved.",
+  "summary": "The roadmap facts, licensing qualifications and documented controls pass verification. One minor correction is needed: flag that Microsoft's downgrade documentation describes Goals as premium-only, unlike the roadmap and the unified-plan documentation.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; summary; title",
+      "where": "What's changing; summary; title; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "The roadmap describes a refreshed Planner interface.",
+      "claim": "The roadmap describes a cleaner, more modern Planner interface.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Planner will be updated with a cleaner, more modern interface",
@@ -37,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "What's changing; summary; rationale: impact",
+      "where": "What's changing; summary; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "The roadmap describes improved navigation.",
+      "claim": "The update includes improved navigation.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "improved navigation",
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "What's changing; Governance guidance",
       "type": "record",
-      "claim": "The roadmap describes responsive layouts.",
+      "claim": "The update includes responsive layouts.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "responsive layouts",
@@ -59,9 +59,9 @@
     },
     {
       "n": 4,
-      "where": "What's changing; Governance guidance",
+      "where": "What's changing; summary; Scope; Governance guidance",
       "type": "record",
-      "claim": "The update aims for a more consistent experience across Planner in Teams and Planner for the web.",
+      "claim": "The roadmap describes a more consistent experience across Planner in Teams and Planner for the web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "a more consistent experience across Planner in Teams and Planner for the web",
@@ -70,42 +70,31 @@
     },
     {
       "n": 5,
-      "where": "What's changing; summary; title; rationale: risk",
+      "where": "What's changing; title; summary; Why it matters",
       "type": "record",
-      "claim": "The update introduces Goals in basic plans.",
+      "claim": "The roadmap item states that this update introduces Goals in basic plans.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This update also introduces Goals in basic plans.",
-      "severity": null,
-      "fix": null
+      "severity": "minor",
+      "fix": "After the roadmap description, add: \"Microsoft's downgrade documentation still says Goals are only available in premium plans (https://learn.microsoft.com/planner/plan-downgrade), whereas this roadmap item introduces Goals in basic plans and the current admin documentation describes licence-dependent capabilities in unified plans.\" Add the downgrade URL to sources."
     },
     {
       "n": 6,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: status; summary; What's changing; changes",
       "type": "record",
-      "claim": "Roadmap item 568791 covers GCC.",
+      "claim": "Roadmap item 568791 is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"GCC\"]",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "front matter: status; summary; What's changing; Why it matters",
-      "type": "record",
-      "claim": "The item is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "front matter: targetDate; What's changing; changes",
       "type": "record",
-      "claim": "The target is September CY2026.",
+      "claim": "The roadmap target is September CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"September CY2026\"",
@@ -113,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -124,10 +113,21 @@
       "fix": null
     },
     {
+      "n": 9,
+      "where": "front matter: clouds; title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Item 568791 is the GCC entry.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 568791, \"clouds\": [\"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 10,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The platforms are Desktop, Mac, Teams and Surface Devices, and Web.",
+      "claim": "The platforms listed are Desktop, Mac, Teams and Surface Devices, and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Teams and Surface Devices\", \"Web\"]",
@@ -138,7 +138,7 @@
       "n": 11,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "No preview date is specified.",
+      "claim": "The record gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -147,105 +147,39 @@
     },
     {
       "n": 12,
-      "where": "summary",
+      "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap item lists no administrator step.",
+      "claim": "The roadmap modification timestamp is 2026-09-28T22:58:08.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Microsoft Planner will be updated with a cleaner, more modern interface, improved navigation, responsive layouts, and a more consistent experience across Planner in Teams and Planner for the web. This update also introduces Goals in basic plans.",
+      "quote": "\"modified\": \"2026-09-28T22:58:08\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
       "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Planner for admins describes a refreshed design.",
+      "type": "record",
+      "claim": "Roadmap item 568792 describes the same refresh and Goals in basic plans.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/planner/planner-for-admins",
-      "quote": "A refreshed design makes it easy to find and focus your work.",
+      "source": "roadmap record",
+      "quote": "568792: Microsoft Planner will be updated with a cleaner, more modern interface, improved navigation, responsive layouts, and a more consistent experience across Planner in Teams and Planner for the web. This update also introduces Goals in basic plans.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Planner for admins lists goals among capabilities plans can grow into.",
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "Roadmap item 568792 is the GCC High entry.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/planner/planner-for-admins",
-      "quote": "Start simple and evolve your plans with goals, timelines, task hierarchy, dependencies, portfolios, and more.",
+      "source": "roadmap record",
+      "quote": "\"id\": 568792, \"clouds\": [\"GCC High\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Basic plans are now unified plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/planner/planner-for-admins",
-      "quote": "Basic plans are now unified plans.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Risk assessment; Scope",
-      "type": "licensing",
-      "claim": "Capabilities in a shared unified plan depend on each user's assigned licence and can differ between members.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/planner/planner-for-admins",
-      "quote": "A unified plan doesn't require every member of the plan to have the same license. Users can collaborate in the same plan, while the capabilities available to each user depend on their assigned license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Learn does not describe this GCC release specifically, and Planner for admins names no cloud.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Planner refreshed experience GCC Goals basic plans license automatic rollout opt out switch back classic defer pilot admin'; opened Planner for admins, Planner service description and Office 365 Government. No GCC refresh release description found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "Microsoft has not stated whether this GCC refresh automatically replaces the current interface or offers switching.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Planner refreshed experience GCC automatic default switch old interface existing plans tasks permissions migration'; read Planner for admins and manage-planner-app. No refresh-specific default found; automatic Planner enablement and Task chat rollout are different claims.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source found says this refresh changes existing plans, tasks or permissions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Planner refreshed experience GCC automatic default switch old interface existing plans tasks permissions migration'; read roadmap, Planner for admins and manage-planner-app. Found no such statement for this refresh; premium-plan conversion is a separate operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "Roadmap item 568792 is the GCC High entry for the same described update.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "568792: \"clouds\": [\"GCC High\"]; \"This update also introduces Goals in basic plans.\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
       "where": "What's changing",
       "type": "record",
       "claim": "Roadmap item 568792 is Launched.",
@@ -256,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 16,
       "where": "What's changing",
       "type": "record",
-      "claim": "Roadmap item 568792 targets September CY2026.",
+      "claim": "Roadmap item 568792 has a September CY2026 target.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "568792: \"targetDate\": \"September CY2026\"",
@@ -267,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 17,
       "where": "What's changing",
       "type": "record",
-      "claim": "Roadmap item 568792 lists the same platforms as the GCC entry.",
+      "claim": "Roadmap item 568792 lists the same platforms as item 568791.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "568792: \"platforms\": [\"Desktop\", \"Mac\", \"Teams and Surface Devices\", \"Web\"]",
@@ -278,18 +212,29 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Scope",
+      "n": 18,
+      "where": "What's changing",
       "type": "record",
-      "claim": "Roadmap item 573274 covers the refreshed Planner experience for DoD.",
+      "claim": "Roadmap item 573274 also describes the Planner interface refresh.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "573274: \"title\": \"Planner: Refreshed experience and new capabilities\"; \"clouds\": [\"DoD\"]",
+      "quote": "573274: Microsoft Planner will be updated with a cleaner, more modern interface, improved navigation, responsive layouts, and a more consistent experience across Planner in Teams and Planner for the web.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 19,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "Roadmap item 573274 is the DoD entry.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 573274, \"clouds\": [\"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "What's changing",
       "type": "record",
       "claim": "Roadmap item 573274 is Rolling out.",
@@ -300,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 21,
       "where": "What's changing",
       "type": "record",
-      "claim": "Roadmap item 573274 targets November CY2026.",
+      "claim": "Roadmap item 573274 has a November CY2026 target.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "573274: \"targetDate\": \"November CY2026\"",
@@ -311,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 22,
       "where": "What's changing",
       "type": "record",
       "claim": "Roadmap item 573274 lists Web only.",
@@ -322,21 +267,120 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Planner is included in Office 365 Government G1, G3, G5 and F3.",
+      "n": 23,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Planner for admins already describes a refreshed design.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/office-365-us-government",
-      "quote": "| Office 365 service | Office 365 Government G1 | Office 365 Government G3 | Office 365 Government G5 | Office 365 Government F3 |\n| Microsoft Planner | Yes | Yes | Yes | Yes |",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "A refreshed design makes it easy to find and focus your work.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Planner for admins lists goals among capabilities plans can grow into.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Start simple and evolve your plans with goals, timelines, task hierarchy, dependencies, portfolios, and more.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The Planner for admins page does not name a cloud.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner refreshed experience GCC Goals basic plans license licensing. Opened https://learn.microsoft.com/planner/planner-for-admins in full; it names no cloud.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The admin documentation says basic plans are now unified plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Basic plans are now unified plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Risk assessment; Scope",
+      "type": "licensing",
+      "claim": "Capabilities in a unified plan, including access to Goals, depend on the individual user's assigned licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "users with Microsoft Copilot can use premium and AI-powered capabilities included with that license, such as Planner Agent, Goals, task scheduling, task history, and task dependencies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Users with different licences can collaborate in the same unified plan while having different available capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "A unified plan doesn't require every member of the plan to have the same license. Users can collaborate in the same plan, while the capabilities available to each user depend on their assigned license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Cost and licensing",
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default state of this GCC refresh is not stated, including whether it replaces the previous interface automatically.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner refreshed experience GCC automatic rollout default switch. Read record 568791 and https://learn.microsoft.com/planner/planner-for-admins; no GCC refresh arrival default found. General Planner app defaults do not state this refresh's default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether GCC users can switch between the refreshed and previous interfaces.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner refreshed interface switch previous experience defer rollout pilot admin default GCC. Opened https://learn.microsoft.com/planner/planner-for-admins and /microsoftteams/manage-planner-app; no GCC interface-switching period documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not specifically describe this GCC release, so its release-specific behaviour is attributed to the roadmap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner refreshed experience GCC Goals basic plans license licensing; Planner refreshed experience GCC automatic rollout default switch. Opened https://learn.microsoft.com/planner/planner-for-admins and Planner service description; no GCC release-specific description found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The Planner service description defines its Microsoft 365 category for Commercial and Academic audiences.",
+      "claim": "The included licensing model rests on Planner being listed in Office 365 Government G1, G3, G5 and F3, with Goals licensing separately qualified.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/office-365-us-government",
+      "quote": "| Feature | Office 365 Government G1 | Office 365 Government G3 | Office 365 Government G5 | Office 365 Government F3 |\n| Microsoft Planner | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Planner service description defines its Microsoft 365 entitlement column for Commercial and Academic audiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
       "quote": "In this service description, Microsoft 365 refers to Planner capabilities included with eligible Microsoft 365 and Office 365 suites for Commercial and Academic audiences.",
@@ -344,8 +388,8 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Why it matters; Cost and licensing; Open questions",
+      "n": 34,
+      "where": "Why it matters; Cost and licensing",
       "type": "licensing",
       "claim": "The service description lists Goals as No for Planner included in Microsoft 365.",
       "status": "supported",
@@ -355,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 35,
       "where": "front matter: licensing.notes; Why it matters; Cost and licensing; Open questions",
       "type": "licensing",
       "claim": "The service description lists Goals as Yes for Planner Plan 1.",
@@ -366,7 +410,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 36,
       "where": "front matter: licensing.notes; Why it matters; Cost and licensing; Open questions",
       "type": "licensing",
       "claim": "The service description lists Goals as Yes for Planner and Project Plan 3.",
@@ -377,7 +421,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 37,
       "where": "front matter: licensing.notes; Why it matters; Cost and licensing; Open questions",
       "type": "licensing",
       "claim": "The service description lists Goals as Yes for Microsoft 365 Copilot.",
@@ -388,7 +432,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 38,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Planner for admins names Goals among capabilities included with Microsoft Copilot.",
@@ -399,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 39,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft Copilot is available as an add-on in GCC.",
+      "claim": "Microsoft's Copilot licence options page says Microsoft Copilot is available as an add-on in GCC.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses",
       "quote": "Microsoft Copilot is available as an add-on in Government Community Cloud (GCC), Government Community Cloud High (GCC High), and Department of Defense (DoD) environments for the following plans.",
@@ -410,32 +454,32 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "front matter: licensing.notes; Why it matters; Cost and licensing; Scope; Open questions; rationale: cost",
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has not published the GCC-specific licence entitlement for Goals in basic plans.",
+      "claim": "The licence required for Goals in basic plans specifically in GCC has not yet been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Planner Goals basic plans GCC licensing entitlement government' and 'Planner Goals GCC licensing Microsoft Copilot Government Community Cloud add-on'; read Planner for admins, Planner service description, Office 365 Government and Copilot licence options. No GCC Goals entitlement found.",
+      "quote": "Searched: Planner refreshed experience GCC Goals basic plans license licensing; site:learn.microsoft.com/planner GCC \"Goals\" license. Read Planner service description, Planner for admins, Office 365 Government and Copilot licence options; no GCC Goals-specific entitlement found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 41,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft documents no meter specifically for the refresh.",
+      "claim": "Microsoft documents no meter specifically for this interface refresh.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Planner refreshed interface Goals basic plans pricing meter consumption'; read Planner service description and Planner for admins. The service description mentions metered Planner APIs, not a meter for the interface refresh.",
+      "quote": "Searched: Planner refreshed experience Goals pricing meter charge. Read https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description and /planner/planner-for-admins; no refresh meter found. The service description's Graph API metering is a different scope.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 42,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The Office 365 Government page lists Planner plans as customer content stored at rest in US datacenters.",
+      "claim": "The Office 365 Government service description includes Planner plans among customer content stored at rest in United States datacenters.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/office-365-us-government",
       "quote": "Customer content is stored at rest in datacenters physically located only in the U.S.A. This includes but isn't limited to:\n- Microsoft Planner plans",
@@ -443,131 +487,10 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[0].note; Scope; Governance controls",
-      "type": "role",
-      "claim": "Turning Planner off through PowerShell is documented for a global admin.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/planner/disable-planner",
-      "quote": "If you're a global admin and you want to turn off Microsoft Planner for your organization, you can use Windows PowerShell.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[0].api; Risk assessment; Governance controls",
-      "type": "command",
-      "claim": "Set-PlannerConfiguration -IsPlannerAllowed $false turns Planner off for the organisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/planner/disable-planner",
-      "quote": "## Turn off Planner for your organization using PowerShell\nSet-PlannerConfiguration -IsPlannerAllowed $false\nTo turn on Planner back:\nSet-PlannerConfiguration -IsPlannerAllowed $true",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[0].governs; Governance controls",
-      "type": "applicability",
-      "claim": "The documented organisation-wide disable control applies to basic plans in Planner in Teams and on the web.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/planner/disable-planner",
-      "quote": "This article applies to:\n- Basic plans in the Planner app in Teams and Web",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[0].ui",
-      "type": "absence",
-      "claim": "No administrator UI is documented for the organisation-wide control that disables Planner across web and Teams.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Planner IsPlannerAllowed admin center UI turn off entire organization PowerShell'; read disable-planner, Planner admin FAQ excerpts and manage-planner-app. Found PowerShell and a Teams-only app block, not a UI equivalent for this cross-surface control.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 43,
-      "where": "controls[1].ui; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Teams admin center > Teams apps > Manage apps > Planner > Block turns off the Planner app for the organisation in Teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
-      "quote": "In the left pane of the Teams admin center, go to Teams apps > Manage apps.\nTo turn off Planner for your organization, search for the Planner app, select it, and then select Block.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> changes a Teams app's tenant state.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Module: MicrosoftTeams PowerShell module\nUpdate-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true\n-Id: Application ID of Microsoft Teams app.\n-IsBlocked: The state of the app in the tenant.\nType: Boolean",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[2]; Risk assessment; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No UI or API setting is documented to retain the previous interface or defer this refresh.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Planner refreshed design retain previous interface defer rollout pilot group Set-PlannerConfiguration Microsoft Graph API'; read Planner for admins, disable-planner, manage-planner-app and Planner REST API excerpts. No UI, PowerShell or Graph refresh-deferral setting found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no setting to pilot this refresh with a group.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Planner refreshed design retain previous interface defer rollout pilot group Set-PlannerConfiguration Microsoft Graph API'; read Planner for admins and Planner API excerpts. Group controls found govern plans or Planner Agent, not piloting this refresh.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Settings and policies configured for Planner for the web also apply to Planner in Teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
-      "quote": "Settings and policies that you configure for Planner for web will also apply to Planner in Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft points to a custom app permission policy for allowing or blocking Planner for specific Teams users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
-      "quote": "To allow or block specific users in your organization from using Planner, make sure Planner is turned on for your organization on the Manage apps page, and then create a custom policy for app permissions and assign it to those users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[0].note; controls[1].note; Risk assessment; Governance controls",
-      "type": "applicability",
-      "claim": "The documented disable and Teams block controls govern Planner access rather than selectively retaining the old interface or disabling Goals.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
-      "quote": "You can turn off or turn on the app at the org level on the Manage apps page in the Teams admin center.\nTo turn off Planner for your organization, search for the Planner app, select it, and then select Block.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
       "where": "Risk assessment: Security & identity; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes no new sign-in, permission or sharing behaviour.",
+      "claim": "The roadmap description names no new sign-in, permission or sharing behaviour.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Planner will be updated with a cleaner, more modern interface, improved navigation, responsive layouts, and a more consistent experience across Planner in Teams and Planner for the web. This update also introduces Goals in basic plans.",
@@ -575,10 +498,153 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 44,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "Nothing in the roadmap description specifies autonomous action on a user's behalf.",
+      "claim": "Nothing described in the roadmap acts autonomously on a user's behalf.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Planner will be updated with a cleaner, more modern interface, improved navigation, responsive layouts, and a more consistent experience across Planner in Teams and Planner for the web. This update also introduces Goals in basic plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "The sources do not describe changes to existing plans, tasks or permissions caused by this refresh.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/planner refreshed interface existing plans tasks permissions changes. Read record 568791, Planner for admins and Manage the Planner app in Teams; no such refresh-specific changes found. Plan conversion and downgrade changes concern different operations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].api; Risk assessment; Governance controls",
+      "type": "command",
+      "claim": "Set-PlannerConfiguration -IsPlannerAllowed $false is documented for turning Planner off, not retaining the old interface or disabling Goals alone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "If you're a global admin and you want to turn off Microsoft Planner for your organization, you can use Windows PowerShell.\nSet-PlannerConfiguration -IsPlannerAllowed $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[0].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Turning Planner off through the documented PowerShell procedure is for a global admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "If you're a global admin and you want to turn off Microsoft Planner for your organization, you can use Windows PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].governs and scope; Governance controls",
+      "type": "applicability",
+      "claim": "The tenant-wide Planner disable procedure applies to basic plans in Planner in Teams and on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "This article applies to:\n- Basic plans in the Planner app in Teams and Web",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].ui",
+      "type": "absence",
+      "claim": "An admin UI for the tenant-wide Planner disable setting covering basic plans on both web and Teams is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner turn off organization IsPlannerAllowed admin center UI. Opened https://learn.microsoft.com/planner/disable-planner and /microsoftteams/manage-planner-app; read Planner admin FAQ search excerpt. Found PowerShell and Teams-only blocking, not this cross-surface UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].ui; Governance guidance: At rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "The cited path for blocking Planner in the Teams admin center is Teams apps > Manage apps > Planner > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "In the left pane of the Teams admin center, go to Teams apps > Manage apps.\nTo turn off Planner for your organization, search for the Planner app, select it, and then select Block.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> sets the Teams app's tenant state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "This cmdlet updates app state and app available values for the Microsoft Teams app.\n-Id: Application ID of Microsoft Teams app.\n-IsBlocked: The state of the app in the tenant.\nType: Boolean",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[1].governs, scope and note; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Blocking Planner at organisation level controls access to the Teams app rather than selectively controlling the refresh.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "You can turn off or turn on the app at the org level on the Manage apps page in the Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[2].ui and api; Risk assessment; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No tenant UI or automation setting to retain the previous interface or defer this refresh is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner refreshed interface switch previous experience defer rollout pilot admin default GCC; Planner Set-PlannerConfiguration previous interface defer refresh pilot rollout. Read Planner for admins, disable-planner and manage-planner-app; no refresh-specific setting found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no setting for piloting this interface refresh with a group.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/planner Set-PlannerConfiguration previous interface defer refresh pilot rollout. Opened https://learn.microsoft.com/planner/planner-for-admins and /microsoftteams/manage-planner-app; no refresh pilot control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft says settings and policies configured for Planner for the web also apply to Planner in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "Settings and policies that you configure for Planner for web will also apply to Planner in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "The cited Planner management page points to a custom app permission policy for allowing or blocking specific users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "To allow or block specific users in your organization from using Planner, make sure Planner is turned on for your organization on the Manage apps page, and then create a custom policy for app permissions and assign it to those users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "summary; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap item lists no administrator step for the refresh.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Planner will be updated with a cleaner, more modern interface, improved navigation, responsive layouts, and a more consistent experience across Planner in Teams and Planner for the web. This update also introduces Goals in basic plans.",
@@ -587,7 +653,7 @@
     }
   ],
   "precheck": {
-    "at": "2026-12-08T05:52:34.156Z",
+    "at": "2026-12-21T14:00:52.697Z",
     "summary": {
       "links": 10,
       "unreachable": 0,
@@ -685,5 +751,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-08",
+      "status": "verified",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

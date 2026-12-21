@@ -94,17 +94,19 @@ changes:
     note: "Corrected the approval path to put Approve before Select a product, added the take-over exception to licence assignment in user-bought subscriptions, and added the Use your request process pane to its path."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-08"
+  status: "held"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 65
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "148f67b64340c881d2e6590501a648ed"
 ---
 
@@ -181,8 +183,10 @@ Microsoft documents no audit event specific to approving a request. The audit lo
 - Is there a Microsoft Graph or PowerShell interface to list, approve or reject licence requests?
 - What happens when a request is approved for a product with no available licences?
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].note; Governance controls / roles / role: Changing self-service policies with MSCommerce requires Global or Billing Administrator, without stating the AOBO partner exception. | Found: Partners who are Admins On Behalf Of (AOBO) a customer must have a role that's set to Global Administrator in order to manage and disable self-service purchases in the Microsoft 365 admin center and via PowerShell. | Fix: Keep the Global or Billing Administrator requirement, but add 'AOBO partners require Global Administrator for PowerShell too' to controls[0].note and the corresponding rendered note and role paragraph. The request-task AOBO exception currently given does not state this PowerShell exception. | Source: https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] What it is; title; summary / behaviour: Users can request a product licence from an administrator directly inside the product instead of buying it themselves. | Found: You can request a license from your admin directly in the product. | Fix: Add https://learn.microsoft.com/power-platform/admin/power-automate-licensing/request-premium-license to sources to support the in-product request description. | Source: https://learn.microsoft.com/power-platform/admin/power-automate-licensing/request-premium-license
 -->

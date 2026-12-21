@@ -113,16 +113,18 @@ changes:
     note: "Corrected held statements: removed claims that progress notes are exported and that goal values are visible to every plan member; narrowed the Excel export wording; clarified trial-setting roles and licence-request costs."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 57 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 57
-  confirmed: 57
-  unconfirmed: 0
+  confirmed: 56
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "51b5dbcb793408fe5a149db2348b5990"
@@ -220,8 +222,11 @@ cost: Low. Goals already needs Planner Plan 1, Planner and Project Plan 3 or Mic
 impact: Low. Only people licensed for Goals who track goals in their plans notice the new fields; Microsoft 365 suite licences do not include Goals.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] summary / behaviour: Initial, target, current and aspirational values are all shown in the Goals grid. | Found: Searched: "Planner" "Goals grid" "values"; Planner measurable goal values licensing price meter admin roles initial aspirational. Read roadmap, Planner feature details and service description. Only current values are stated to appear in the Goals grid. | Fix: Replace the first summary sentence with: 'Planner Goals gain initial, target, current and aspirational values, with current values in the Goals grid and the new fields in Excel exports.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].api / command: Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False disables a product's self-service purchases and trials. | Found: Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False | Fix: Add to the row note: 'The MSCommerce reference instead documents Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Value "Disabled" for the same setting.' The reference is https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell, already in sources. | Source: https://learn.microsoft.com/microsoft-copilot-studio/admin-block-viral-signups
+- [supported, minor] controls[2].api / command: Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False disables a product's self-service trials and purchases. | Found: Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False | Fix: Add to the row note: 'The MSCommerce reference instead documents Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Value "Disabled" for the same setting.' That reference is https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell, already in sources. | Source: https://learn.microsoft.com/microsoft-copilot-studio/admin-block-viral-signups
+- [supported, minor] Risk assessment: Data exposure / behaviour: Exporting produces an Excel workbook that can be shared outside Planner. | Found: Export to Excel downloads plan data, including tasks and their attributes, into an Excel workbook for offline analysis, reporting, or sharing outside Planner. | Fix: Add https://learn.microsoft.com/planner/microsoft-planner-feature-details to sources and cite it for the statement about exported workbooks being shared outside Planner. | Source: https://learn.microsoft.com/planner/microsoft-planner-feature-details
 -->

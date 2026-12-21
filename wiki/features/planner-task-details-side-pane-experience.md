@@ -79,15 +79,17 @@ changes:
     note: "New briefing: Task Details Side Pane in Planner, launched; licensing from the Planner admin page, no admin setting documented for the pane."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 38 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 45 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 36
+  claims: 45
+  confirmed: 43
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -185,9 +187,9 @@ cost: Low. Task editing and Planner views come with the Microsoft 365 plans that
 impact: Medium. People who work in Planner on the web, desktop and Mac see task details in a different place; Microsoft has not stated whether the side pane replaces the dialog for everyone by default.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first sentence / behaviour: The change does not change what Planner stores. | Found: Searched: "Planner" "Task Details Side Pane" "storage" "permissions". Opened the September blog, side-pane Support article and Planner service description; they describe a layout and editing existing fields, not an assurance of unchanged stored data. | Fix: Replace 'This changes where task details appear, not what Planner stores or who can reach it.' with 'This changes where task details appear; Microsoft describes no change to task data or access permissions.'
-- [unsupported, major] Why it matters: first sentence / behaviour: The change does not change who can reach Planner data. | Found: Searched: "Planner" "Task Details Side Pane" "storage" "permissions"; "Planner" "side pane" "sign-in" "sharing". Opened the September blog and side-pane Support article; neither expressly guarantees unchanged access boundaries. | Fix: Replace 'This changes where task details appear, not what Planner stores or who can reach it.' with 'This changes where task details appear; Microsoft describes no change to task data or access permissions.'
+- [unsupported, major] Why it matters: first sentence / behaviour: The change does not change what Planner stores. | Found: Searched: "Planner" "Task Details Side Pane" "storage" "permissions" "sharing" "sign-in". Read the September blog, side-pane Support article, service description and Planner admin FAQ; none expressly guarantees unchanged stored data for this feature. | Fix: Replace 'This changes where task details appear, not what Planner stores or who can reach it.' with 'This changes where task details appear; Microsoft describes no change to task data or access permissions.'
+- [unsupported, major] Why it matters: first sentence / behaviour: The change does not change who can reach Planner data. | Found: Searched: "Planner" "Task Details Side Pane" "storage" "permissions" "sharing" "sign-in". Read the September blog and side-pane Support article; neither expressly guarantees unchanged access boundaries for this feature. | Fix: Replace 'This changes where task details appear, not what Planner stores or who can reach it.' with 'This changes where task details appear; Microsoft describes no change to task data or access permissions.'
 -->

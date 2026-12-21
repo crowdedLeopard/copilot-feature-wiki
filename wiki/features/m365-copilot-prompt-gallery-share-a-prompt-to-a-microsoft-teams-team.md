@@ -62,15 +62,17 @@ changes:
     note: "New briefing: sharing Prompt Gallery prompts with a Teams team, with the documented PowerShell export and the missing admin switch."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 45
+  claims: 49
+  confirmed: 48
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -165,11 +167,11 @@ cost: Low. Prompt Gallery is part of Microsoft Copilot and Copilot Chat, and Mic
 impact: Low. Only users who choose to share a prompt, and members of the teams they share with, notice the change.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Sharing does not run anything on its own, and execution always requires a team member's choice. | Found: Searched: '"Prompt Gallery" "shared" "run"'; '"Copilot Prompt Gallery" "use" "Send"'. Opened Prompt Gallery overview, export, Sharing prompts with a Team and Get started writing prompts. These describe sharing and prompt reuse, not an explicit no-execution guarantee. | Fix: Replace the Autonomy & actions bullet with: 'The roadmap describes sharing custom prompts so team members can discover and reuse them in Prompt Gallery.' This retains the documented behavior without an unqualified guarantee about execution.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Sharing does not run anything on its own; a team member must choose to run the shared prompt. | Found: Searched: "Copilot Prompt Gallery" shared prompt file permissions run Send. Read Gallery overview, export, Sharing prompts with a Team and Get started writing prompts. These describe sharing and use, but do not explicitly guarantee that sharing never executes a prompt. | Fix: Replace the Autonomy & actions bullet with 'The roadmap describes sharing custom prompts so team members can discover and reuse them in Prompt Gallery.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / behaviour: Team prompts appear under Teams in Prompt Gallery. | Found: and by team (under Teams). | Fix: Keep the Learn-supported description, but qualify it: 'Learn calls this area Teams; Microsoft's team-sharing instructions call the tab Team prompts.' Cite https://support.microsoft.com/topic/2fa7a228-8645-4dc4-beec-d75d6d0bc752, whose Using your team prompts steps say 'Select the Team prompts tab.' | Source: https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery
-- [supported, minor] Why it matters; Governance guidance: At rollout / behaviour: An administrator-published organizational-prompts route exists for organization-wide prompt needs. | Found: Organizational prompts are Microsoft Copilot prompts that your organization creates and publishes for their end users. Administrators can create, view, update, delete, import, and publish prompts so they're shared with users in your organizations. | Fix: Add https://learn.microsoft.com/copilot/manage/organizational-prompts to sources for the statement about the admin-published organizational-prompts route; the linked wiki briefing is not primary evidence. | Source: https://learn.microsoft.com/copilot/manage/organizational-prompts
+- [supported, minor] What's changing; Scope / behaviour: Team prompts appear under Teams in Prompt Gallery. | Found: and by team (under Teams). | Fix: Replace the tab description with 'Learn calls the team area Teams; Microsoft's team-sharing instructions call the tab Team prompts.' Add https://support.microsoft.com/topic/2fa7a228-8645-4dc4-beec-d75d6d0bc752 to sources; its Using your team prompts section says 'Select the Team prompts tab.' | Source: https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery
+- [supported, minor] Why it matters; Governance guidance: At rollout / behaviour: An administrator-published organizational-prompts route exists for organization-wide prompt needs. | Found: Administrators can create, view, update, delete, import, and publish prompts so they're shared with users in your organizations. | Fix: Add https://learn.microsoft.com/copilot/manage/organizational-prompts to sources for the administrator-published organizational-prompts route. | Source: https://learn.microsoft.com/copilot/manage/organizational-prompts
 -->

@@ -40,6 +40,12 @@ sources:
   - title: "Create and deploy data loss prevention policies"
     url: "https://learn.microsoft.com/purview/dlp-create-deploy-policy"
     kind: "learn"
+  - title: "Develop and deploy secure and compliant Microsoft Foundry or custom AI apps"
+    url: "https://learn.microsoft.com/purview/developer/secure-ai-with-purview"
+    kind: "learn"
+  - title: "What is Microsoft Foundry?"
+    url: "https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry"
+    kind: "learn"
   - title: "DLP rule that blocks sensitive information types in prompts to an Entra-registered AI app (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule"
     kind: "learn"
@@ -75,7 +81,7 @@ controls:
     note: "Requires the Audit Logs or View-Only Audit Logs role. Run the cmdlet in Exchange Online PowerShell."
 confidence: "medium"
 created: "2026-12-08"
-updated: "2026-12-08"
+updated: "2026-12-21"
 roadmapModified: "2026-12-08T00:19:29"
 changes:
   - date: "2026-12-08"
@@ -84,19 +90,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 53 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-21"
+    note: "Corrected the Foundry enforcement condition to a user-context token only, as Purview's Foundry page states, and attributed prompt-only blocking to that page alongside Microsoft's Agent Framework guidance."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-21"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 52
-  unconfirmed: 1
+  claims: 55
+  confirmed: 55
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "446f071db8e7680b1fba8589a13ea741"
+  attempts: 0
+  hash: "c929fdbd4f6226c59965394939c56163"
 ---
 
 ## What's changing
@@ -109,18 +119,18 @@ The item is In development, with preview targeted for March CY2027 and general a
 
 ## Why it matters
 
-Foundry agents call tools and return answers as well as taking prompts, and today's documented DLP route covers prompts only and depends on each app's developers integrating with the Purview APIs. An Agents location scoped per agent would let a compliance team start with the agents that handle regulated data and cover responses and tool traffic too. Expect tool calls and tool results to need the most testing, because Microsoft has not yet documented which tools are supported.
+Foundry agents call tools and return answers as well as taking prompts, and the DLP route on Purview's Foundry page today covers prompts only and depends on each app's developers integrating with the Purview APIs. An Agents location scoped per agent would let a compliance team start with the agents that handle regulated data and cover responses and tool traffic too. Expect tool calls and tool results to need the most testing, because Microsoft has not yet documented which tools are supported.
 
-Microsoft has not stated what happens on arrival, and no source says existing agents will behave differently when the location appears. Learn already sets a condition worth carrying forward: Purview data security policies for Foundry interactions apply to API calls that use Microsoft Entra ID authentication with a user-context token, or that explicitly include user context. Whether the Agents location keeps that condition is not yet documented.
+Microsoft has not stated what happens on arrival, and no source says existing agents will behave differently when the location appears. Learn already sets a condition worth carrying forward: Purview’s Foundry page says data security policies for Foundry interactions apply to API calls that use Microsoft Entra ID authentication with a user-context token. Whether the Agents location keeps that condition is not yet documented.
 
 ## Risk assessment
 
 **Data exposure**
-- Until an Agents-location policy exists, the documented DLP route for Foundry blocks sensitive information types in prompts only, and only where the app integrates with the Purview APIs; responses and tool results are not covered by it.
+- Until an Agents-location policy exists, the documented DLP route for Foundry blocks sensitive information types in prompts only, and only where the app integrates with the Purview APIs. Purview's Foundry page describes prompt-only blocking; Microsoft's developer guidance also describes Agent Framework middleware passing prompts and responses to Purview and enforcing DLP policies.
 - Which tool calls are supported is not yet documented, so a policy may leave some of an agent's tools uninspected.
 
 **Security & identity**
-- For calls made without a user-context token or explicit user context, Learn says interactions are displayed in Purview Audit and DSPM for AI Activity Explorer only, so agents called without user context may sit outside policy enforcement today.
+- For calls made without a user-context token, Learn says interactions are displayed in Purview Audit and DSPM for AI Activity Explorer only, so agents called without user context may sit outside policy enforcement today.
 
 **Autonomy & actions**
 - Expect a blocked tool call to interrupt the step the agent was taking; confirm in the preview how each agent responds before scoping a policy to agents that run business processes.
@@ -151,7 +161,7 @@ Microsoft has not stated what happens on arrival, and no source says existing ag
 ### Before rollout
 - List the Foundry agents that handle regulated data, with the tools each one calls, so the first Agents-location policy can be scoped to them.
 - Agree with the owner of the Azure subscription linked to Purview pay-as-you-go who pays for Data Security for Gen AI Applications use.
-- Ask Foundry developers which agents call models with a user-context token or explicit user context, since Learn ties Foundry policy enforcement to that today.
+- Ask Foundry developers which agents call models using Microsoft Entra ID authentication with a user-context token, since Purview’s Foundry page states that condition for policy enforcement today.
 - Take stock of any DLP rules already created with New-DlpComplianceRule for Entra-registered AI apps, so they are not duplicated by Agents-location policies.
 
 ### At rollout
@@ -187,17 +197,13 @@ The Agents location itself is not yet documented, so no admin path, role or Powe
 - Will Microsoft create a default policy for the location, or does nothing apply until an administrator creates one? Watch Message center before the March CY2027 preview.
 
 <!-- rationale
-risk: Medium. Rated on today's behaviour continuing, as the default is not stated: the DLP route Learn documents for Foundry today blocks prompts by sensitive information type only, and only for apps that integrate with the Purview APIs.
+risk: Medium. Rated on today's behaviour continuing, as the default is not stated: the DLP route Purview's Foundry page documents today blocks prompts by sensitive information type only, and only for apps that integrate with the Purview APIs.
 cost: Variable. Purview's Foundry page says managing policies for Foundry AI interactions requires pay-as-you-go billing, charged to an Azure subscription on the Data Security for Gen AI Applications meter. A rate specific to the Agents location is not yet published.
 impact: Low. Compliance and security administrators and Foundry agent owners notice it first; agent users notice only once a policy scoped to their agent blocks something.
 -->
 
-<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters; Governance guidance: Before rollout / applicability: Explicitly including user context is an independently documented alternative sufficient condition for current Foundry policy enforcement. | Found: Searched: Purview Foundry user context explicitly include user context data security policies; user_security_context Purview. Read Foundry policy note and linked OpenAI reference, then chat reference; found no passage establishing this alternative. | Fix: Replace the enforcement-condition sentence in Why it matters with 'Purview’s Foundry page says data security policies for Foundry interactions apply to API calls that use Microsoft Entra ID authentication with a user-context token.' Replace the Before rollout bullet with 'Ask Foundry developers which agents call models using Microsoft Entra ID authentication with a user-context token, since Purview’s Foundry page states that condition for policy enforcement today.' Source: https://learn.microsoft.com/purview/ai-azure-foundry.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: Microsoft Foundry is Microsoft's Azure platform for building AI apps and agents. | Found: Microsoft Foundry unifies agents, models, and tools under a single management grouping | Fix: Add https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry to sources for the Foundry platform description. | Source: https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry
-- [supported, minor] Why it matters / behaviour: Foundry agents use tools and reason over user requests. | Found: Most projects on Foundry center on an agent: a model paired with instructions and tools that can reason over a request and take action. | Fix: Cite https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry for the statement about existing Foundry agents using tools. | Source: https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry
-- [supported, minor] What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: The current DLP route described on Purview's Foundry page blocks prompts by sensitive information type, not responses or tool results. | Found: Support today is only available for a DLP policy that blocks prompts based on sensitive information types. | Fix: Attribute prompt-only statements specifically to Purview's Foundry page. Replace 'responses and tool results are not covered by it' with "Purview's Foundry page describes prompt-only blocking; Microsoft's developer guidance also describes Agent Framework middleware passing prompts and responses to Purview and enforcing DLP policies." Cite https://learn.microsoft.com/purview/developer/secure-ai-with-purview#protect-against-data-leaks-and-insider-risks, which states 'Intercept and pass prompts and responses to Microsoft Purview' and 'Enforce your organization’s DLP policies in Microsoft Purview.' | Source: https://learn.microsoft.com/purview/ai-azure-foundry
+- [supported, minor] controls[1].ui / absence: No Microsoft Purview portal creation route is documented for the Entra-registered application DLP rule. | Found: Searched: Purview Foundry Entra registered AI app DLP UploadText Block portal UI configure policy. Read developer/use-the-api search excerpt: 'The Microsoft Purview portal doesn't currently support creating DLP policies for Entra-registered applications.' | Fix: Add https://learn.microsoft.com/purview/developer/use-the-api to sources; its Prerequisites section explicitly states that the Microsoft Purview portal does not currently support creating DLP policies for Entra-registered applications.
 -->
