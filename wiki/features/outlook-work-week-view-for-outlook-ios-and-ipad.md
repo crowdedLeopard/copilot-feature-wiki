@@ -57,15 +57,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
+  claims: 48
+  confirmed: 47
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -153,8 +155,8 @@ cost: None. The view is part of Outlook for iOS, which commercial users are lice
 impact: Low. Only Outlook for iOS users who choose Work week in the view picker notice it; the roadmap and release notes describe no change to existing views.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: There is no security or identity change. | Found: Searched: Outlook work week iOS syncing default account days permissions sign-in view. Read the roadmap, Work Week release note, FAQ and app configuration reference; none states that security and identity are unchanged. | Fix: Remove 'No change: ' from the Security & identity bullet, leaving: 'Microsoft describes no new sign-in, permission or identity for the view.'
+- [unsupported, major] Risk assessment: Security & identity / behaviour: Security and identity do not change. | Found: Searched: Outlook iOS work week permissions sign-in default view; Outlook work week iOS sync default account. Read roadmap, release notes, FAQ and app configuration reference; none states that security and identity are unchanged. | Fix: Remove 'No change: ' from the Security & identity bullet, leaving: 'Microsoft describes no new sign-in, permission or identity for the view.'
 -->

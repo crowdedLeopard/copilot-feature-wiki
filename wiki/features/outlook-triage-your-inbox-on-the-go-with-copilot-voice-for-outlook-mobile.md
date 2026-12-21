@@ -18,13 +18,16 @@ defaultState: "user-opt-in"
 action: "prepare"
 licensing:
   model: "add-on"
-  notes: "Microsoft's voice FAQ says voice features aren't currently available for users without a Microsoft Copilot licence and will reach them soon. Microsoft describes Microsoft 365 Copilot as a paid add-on licence. No price specific to voice is published."
+  notes: "Microsoft's voice FAQ says voice features aren't currently available for users without a Microsoft Copilot licence and will reach them soon. Microsoft Copilot is available with Microsoft 365 E7 or as a paid add-on for eligible Microsoft 365 plans. No price specific to voice is published."
 audiences: ["m365-admin","end-user","change-adoption","compliance"]
 tags: ["outlook","mobile","m365-copilot","speech","write-actions","licensing","ios"]
 sources:
   - title: "Microsoft 365 Roadmap 516575"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=516575"
     kind: "roadmap"
+  - title: "Microsoft 365 Copilot release notes"
+    url: "https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026"
+    kind: "learn"
   - title: "Frequently asked questions about voice features in Microsoft Copilot"
     url: "https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64"
     kind: "docs"
@@ -33,6 +36,9 @@ sources:
     kind: "docs"
   - title: "Updated Windows and Microsoft Copilot Chat experience"
     url: "https://learn.microsoft.com/windows/client-management/manage-windows-copilot"
+    kind: "learn"
+  - title: "What you need to use Microsoft Copilot"
+    url: "https://learn.microsoft.com/copilot/plan/copilot-license-options"
     kind: "learn"
   - title: "Assign or unassign licenses for users in the Microsoft 365 admin center"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
@@ -61,7 +67,7 @@ controls:
     note: "Needs at least License Administrator or User Administrator. Governs all of the user's Copilot features, not voice alone."
 confidence: "medium"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-21"
 roadmapModified: "2026-11-30T23:56:15"
 changes:
   - date: "2026-12-01"
@@ -76,26 +82,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-21"
+    note: "Corrected the statement that Microsoft Learn has no page for this feature: the December 15, 2026 Copilot release notes describe it. Added that Microsoft Copilot is available with Microsoft 365 E7 or as an add-on."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-21"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 55
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "32c849ea25f35cb62518b101832545c3"
+  contradicted: 0
+  attempts: 0
+  hash: "23edc39b6dca7f90cd0cea2fc79021c7"
 ---
 
 ## What's changing
 
 Users of the Outlook mobile app can hold a spoken conversation with Copilot to work through their inbox. The roadmap item states that users can ask Copilot to summarise recent unread emails and then flag, pin, archive or mark them as read, and can interrupt or redirect Copilot at any point.
 
-Microsoft Learn has no page for this Outlook feature. Microsoft's support FAQ on voice in Microsoft Copilot lists, among its intended uses, the ability to "triage your inbox and draft replies with 'voice catch up' in Outlook mobile". The same FAQ says a user starts a voice chat by selecting **Start a new voice chat** in the compose box, and stops Copilot listening by selecting **Mute** or **Dismiss**. What follows about the inbox actions themselves is the roadmap's description.
+Microsoft Learn's December 15, 2026 release notes describe voice-based inbox catch-up in Outlook mobile. Microsoft's support FAQ on voice in Microsoft Copilot lists, among its intended uses, the ability to "triage your inbox and draft replies with 'voice catch up' in Outlook mobile". The same FAQ says a user starts a voice chat by selecting **Start a new voice chat** in the compose box, and stops Copilot listening by selecting **Mute** or **Dismiss**. The roadmap and those release notes describe the inbox actions.
 
 The roadmap record shows the item as **Launched**, with a preview date of November CY2025 and a general availability target of April CY2026, on Android and iOS, in the Worldwide (Standard Multi-Tenant) cloud.
 
@@ -123,7 +133,7 @@ The practical levers are the Copilot licence and user guidance. Expect service d
 
 ## Cost and licensing
 
-- **Licence.** Microsoft's voice FAQ says voice features aren't currently available for users without a Microsoft Copilot licence, and that they will be available to those users soon. Microsoft's Windows Copilot management page describes Microsoft 365 Copilot as a paid add-on licence. The Get started with Copilot Voice page says voice availability depends on the subscription and region.
+- **Licence.** Microsoft's voice FAQ says voice features aren't currently available for users without a Microsoft Copilot licence, and that they will be available to those users soon. Microsoft's Windows Copilot management page describes Microsoft 365 Copilot as a paid add-on licence. Microsoft's licensing page says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. The Get started with Copilot Voice page says voice availability depends on the subscription and region.
 - **Meter.** Microsoft publishes no meter or price specific to voice in Outlook mobile at the time of writing (December 2026).
 - **Indirect costs.** User briefings on the inbox actions and spoken summaries, and service desk time for mail that was archived or marked as read by voice.
 
@@ -173,14 +183,6 @@ Microsoft's voice FAQ states that there is no feature-specific toggle for admins
 
 <!-- rationale
 risk: Medium. Voice can change message state in the user's mailbox (flag, pin, archive, mark as read) and reads email aloud, and Microsoft states there is no feature-specific admin toggle to turn voice off.
-cost: Medium. Voice currently requires a Microsoft Copilot licence, and Microsoft describes Microsoft 365 Copilot as a paid add-on. No Outlook mobile voice-specific price is published; communication and service desk time are additional indirect costs.
+cost: Medium for users needing the paid Copilot add-on; Microsoft Copilot is available with Microsoft 365 E7. Voice currently requires a Microsoft Copilot licence, and Microsoft describes Microsoft 365 Copilot as a paid add-on. No Outlook mobile voice-specific price is published; communication and service desk time are additional indirect costs.
 impact: Medium. Users of Outlook for iOS and Android who hold a Copilot licence notice it; others do not see voice, according to Microsoft's FAQ.
--->
-
-<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn has no page for this Outlook feature, so the inbox-action description rests only on the roadmap. | Found: Copilot in the Outlook mobile app now supports a voice-based inbox catch-up experience. | Fix: Replace 'Microsoft Learn has no page for this Outlook feature.' with 'Microsoft Learn's December 15, 2026 release notes describe voice-based inbox catch-up in Outlook mobile.' Replace 'What follows about the inbox actions themselves is the roadmap's description.' with 'The roadmap and those release notes describe the inbox actions.' Add https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026 to sources. | Source: https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: Microsoft 365 Copilot has a paid add-on licensing route. | Found: For users with the paid add-on Microsoft 365 Copilot license, they can toggle between web and work within the Microsoft Copilot app. | Fix: Keep the documented add-on route, but add to licensing.notes and the Licence paragraph: 'Microsoft's licensing page also says Microsoft Copilot is available with Microsoft 365 E7, so E7 users do not need a separate Copilot add-on.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options, read in this run: 'Microsoft Copilot is available with Microsoft 365 E7 or as an add-on'. Change the cost rationale's opening to 'Medium for users needing the paid Copilot add-on; Microsoft 365 E7 includes Copilot.' | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
 -->

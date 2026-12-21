@@ -94,15 +94,17 @@ changes:
     note: "Corrected the Access Permissions path to Custom setup > Users > Access Permissions, citing the connector deployment overview; added the 28-day index removal rule after connection failures."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 85 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-06"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 85
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
   contradicted: 0
   attempts: 0

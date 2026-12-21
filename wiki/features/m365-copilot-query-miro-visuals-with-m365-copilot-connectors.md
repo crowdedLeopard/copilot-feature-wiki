@@ -103,15 +103,17 @@ changes:
     note: "Corrected the After rollout step on crawl-failure emails: Microsoft 365 suite must also be selected under Include these services in service health's email settings."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 74
+  claims: 77
+  confirmed: 75
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -223,10 +225,10 @@ cost: Low. Learn states that indexing synced connector data incurs no extra cost
 impact: Low. Only tenants whose admins create a Miro connection are affected, and a staged rollout can limit results to a named group of users first.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks administrators to confirm Miro app scopes and All teams installation, but neither Miro-side control has a controls-table row. | Found: Before rollout: confirm the Miro app's scopes and its company-level installation for All teams. The table contains only access permissions, identity mapping, staged rollout and deletion. | Fix: The Before rollout step about confirming Miro app scopes and company-level All teams installation has no corresponding controls-table row; retain the advice without treating the table as complete.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instructs administrators to configure crawl-failure email notifications, but the controls table has no notification-settings row. | Found: After rollout: For crawl-failure emails ... check Issues in your environment that require action ... select Microsoft 365 suite. The four table rows contain no email notification setting. | Fix: The After rollout step about crawl-failure email subscriptions has no corresponding controls-table row; retain the verified instructions without treating the table as complete.
 - [supported, minor] controls[3].governs; Governance controls / behaviour: Deleting a connection removes the items indexed through it. | Found: To remove all items that were indexed via a connection, you can delete a connection. | Fix: Add https://learn.microsoft.com/graph/connecting-external-content-manage-connections to sources and cite it for the statement that deleting a connection removes its indexed items. | Source: https://learn.microsoft.com/graph/connecting-external-content-manage-connections
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks readers to confirm Miro app scopes and All teams installation, but the controls table has no corresponding Miro-side controls. | Found: Before rollout: confirm the Miro app's scopes and its company-level installation for All teams. The table contains access permissions, identity mapping, staged rollout and deletion, but no Miro app scopes or installation row. | Fix: The Before rollout step about checking Miro app scopes and company-level All teams installation has no corresponding controls-table row. Narrow that bullet to 'Agree with the Miro company admin which boards should be searchable.'
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instructs readers to configure crawl-failure email notifications, but the controls table has no notification-settings row. | Found: After rollout: For crawl-failure emails ... check Issues in your environment that require action ... select Microsoft 365 suite. The table's four rows contain no notification setting. | Fix: The After rollout step about configuring crawl-failure email subscriptions has no corresponding controls-table row. Remove its sentence beginning 'For crawl-failure emails', retaining 'Check the connection state on Your Connections.'
 -->

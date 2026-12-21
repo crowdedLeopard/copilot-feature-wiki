@@ -90,15 +90,17 @@ changes:
     note: "Corrected: What's changing now cites the 1 December 2026 release notes on basic-plan chat instead of saying Learn has no page on it; removed the licence-check checklist item."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-05"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
   contradicted: 0
   attempts: 0

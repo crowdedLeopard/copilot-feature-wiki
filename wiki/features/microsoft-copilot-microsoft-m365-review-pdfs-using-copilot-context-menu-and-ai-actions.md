@@ -98,15 +98,17 @@ changes:
     note: "Corrected Risk assessment: replaced the unconfirmed sensitivity-label point with Microsoft's VIEW and EXTRACT rule for encrypted content, added that Purview Audit logs Copilot interactions without prompt text, and removed the two Open questions on labels and audit."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-06"
+  status: "verified-with-gaps"
+  date: "2026-12-21"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -201,4 +203,10 @@ Licence assignment is shown because it decides who holds the Microsoft Copilot l
 risk: Medium. Users can put selected PDF text to Copilot from OneDrive and SharePoint on the web, and Microsoft Learn documents no switch for this feature at the time of writing.
 cost: Low. PDF context-menu actions are part of Copilot in OneDrive, and Microsoft says users need a Microsoft 365 Copilot licence to use Copilot in OneDrive and SharePoint; the added cost is admin time to test and brief users.
 impact: Medium. People who review PDFs in OneDrive and SharePoint on the web notice a new Copilot menu; Microsoft says Copilot in OneDrive is always on for licensed users.
+-->
+
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance controls: paragraph after table / behaviour: KnowledgeAgentScope controls which SharePoint sites the different Knowledge Agent feature is available on. | Found: This parameter allows administrators to control which SharePoint sites the Knowledge Agent feature is available on. | Fix: Remove the clause beginning '; its Copilot-related parameters, such as KnowledgeAgentScope'. Although the cmdlet reference supports it, https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started says these preview controls are retiring, existing settings remain in effect until November 1, 2026, and availability is managed through Site AI settings and Restricted Content Discovery after that date. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps
 -->

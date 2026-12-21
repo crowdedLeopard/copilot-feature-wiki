@@ -92,7 +92,7 @@ controls:
     note: "Monitoring only. The Usage center lists Insider Risk Management as not pausable."
 confidence: "high"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-21"
 roadmapModified: "2026-03-09T23:15:17"
 changes:
   - date: "2026-11-29"
@@ -103,19 +103,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 63 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-21"
+    note: "Corrected: removed the claim that the quick policy has no separate on/off switch, reworded the risk and impact rationales, noted the setup page lists the HR connector as required, and dropped checklist steps with no control row."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-21"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 63
-  confirmed: 59
-  unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "4d97b07337a23c0de9bc42adba15d732"
+  confirmed: 63
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "f0647ca92bb9d95c58b4a20f5e4c253c"
 ---
 
 ## What's changing
@@ -145,7 +149,7 @@ If nobody acts, nothing changes: the template sits in the policy wizard and no i
 
 **Autonomy & actions**
 - The policy detects and alerts; nothing on the Learn page says it blocks or changes activity in the source apps.
-- It scores users leaving the organisation. Learn says the departing-users template starts scoring when either the HR connector or the automatic check for account deletion in Microsoft Entra is in use, so detection quality depends on which signal the tenant has.
+- It scores users leaving the organisation. Learn says the departing-users template starts scoring when either the HR connector or the automatic check for account deletion in Microsoft Entra is in use, so detection quality depends on which signal the tenant has. The policy templates page permits the Microsoft Entra account-deletion trigger without an HR connector, but the setup page lists the HR connector as required for departing-user data theft.
 
 **Change & support**
 - Expect alert noise at first; Microsoft's roadmap text says post-deployment tuning can be expected. Policy warnings and high-severity alerts can be sent by email.
@@ -175,14 +179,10 @@ A charge or rate specific to this quick policy, beyond the indicator meter above
 
 ### Before rollout
 - Decide with HR, legal and the works council or privacy lead whether monitoring departing users in Box, Dropbox, Google Drive, Azure, AWS and Fabric is in scope for the insider risk programme.
-- Confirm with FinOps that pay-as-you-go is linked to an Azure subscription and agree a monthly budget for data security processing units, using the Purview pricing page.
-- Confirm which cloud apps are connected in Microsoft Defender, since only connected apps offer indicators.
-- Check that the HR connector or the Microsoft Entra account-deletion check is in place, so the template has a departure signal to score against.
 
 ### At rollout
 - Create the policy from Insider Risk Management > Policies > Create policy > Quick policy, signed in as an unrestricted administrator.
 - Turn off cloud storage indicators for apps the organisation does not use under Insider Risk Management > Settings > Policy indicators.
-- Configure email notifications for policy warnings and high-severity alerts on the new policy.
 
 ### After rollout
 - Review the Pay-as-you-go report under Insider Risk Management > Reports weekly for the first month and compare it with the budget.
@@ -203,7 +203,7 @@ A charge or rate specific to this quick policy, beyond the indicator meter above
 </tbody>
 </table>
 
-The quick policy itself has no separate on/off switch: it exists only once an administrator creates it, and creating it requires an unrestricted administrator (a role-group member with no administrative units assigned). Indicators selected on the **Policy indicators** settings page apply to all Insider Risk Management policies and cannot be configured individually in the policy wizard, so turning an app's indicator off there affects every policy that uses it. Pay-as-you-go spend for Insider Risk Management cannot be paused from the Usage center; the Usage center lists it as not pausable. Microsoft Learn documents no PowerShell cmdlet or Graph API for creating Insider Risk Management policies, selecting indicators or reading the pay-as-you-go report at the time of writing (November 2026). Connecting Box, Dropbox, Google Drive, AWS and Azure is done in Microsoft Defender; see [Connect apps](https://learn.microsoft.com/defender-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps).
+The quick policy exists only once an administrator creates it, and creating it requires an unrestricted administrator (a role-group member with no administrative units assigned). Indicators selected on the **Policy indicators** settings page apply to all Insider Risk Management policies and cannot be configured individually in the policy wizard, so turning an app's indicator off there affects every policy that uses it. Pay-as-you-go spend for Insider Risk Management cannot be paused from the Usage center; the Usage center lists it as not pausable. Microsoft Learn documents no PowerShell cmdlet or Graph API for creating Insider Risk Management policies, selecting indicators or reading the pay-as-you-go report at the time of writing (November 2026). Connecting Box, Dropbox, Google Drive, AWS and Azure is done in Microsoft Defender; see [Connect apps](https://learn.microsoft.com/defender-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps).
 
 ## Open questions
 
@@ -213,18 +213,7 @@ The quick policy itself has no separate on/off switch: it exists only once an ad
 - Will Insider Risk Management become pausable in the Usage center, giving a spend stop for these indicators? Watch the Manage pay-as-you-go usage page.
 
 <!-- rationale
-risk: Low. The quick policy is a template: global policy indicators are disabled by default, so nothing is monitored or billed until an administrator creates the policy and turns on the indicators.
+risk: Low. The quick policy requires an unrestricted administrator to create it before it can generate policy alerts. Global indicators are disabled by default.
 cost: Variable. Insider Risk Management indicators for Box, Dropbox, Google Drive, AWS, Azure and Microsoft Fabric bill on data security processing units through pay-as-you-go, one unit per 10,000 user activities processed.
-impact: Low. Insider risk administrators and analysts see the new template and any alerts it raises; monitored users see no change in their apps.
--->
-
-<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance controls: paragraph after table / behaviour: The quick policy itself has no separate on/off switch. | Found: Searched: Insider Risk Management quick policy turn off. Read policies, including Stop scoring users in a policy and Delete a policy; results document creation, removal from scoring and deletion, not an explicit assurance that no separate switch exists. | Fix: Remove 'The quick policy itself has no separate on/off switch:' and begin the sentence 'The quick policy exists only once an administrator creates it'. The sources document creation, not the categorical absence of another control.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions; Scope: Prerequisites; Governance guidance; Open questions / applicability: The departing-users template can use either an HR connector or Microsoft Entra account deletion as its departure trigger. | Found: If you choose not to use the HR connector, select the User account deleted from Microsoft Entra option when configuring trigger events in the policy workflow. | Fix: After the departure-trigger sentence, add: 'The policy templates page permits the Microsoft Entra account-deletion trigger without an HR connector, but the setup page lists the HR connector as required for departing-user data theft.' Cite https://learn.microsoft.com/purview/insider-risk-management-configure alongside the existing policy templates source. | Source: https://learn.microsoft.com/purview/insider-risk-management-policy-templates
-- [contradicted, minor] rationale: risk / default: Nothing is monitored until an administrator creates the policy and turns on its indicators. | Found: if ... you select these indicators only in global settings, you can review the user's potentially risky activity in the Activity explorer. If you don't define this user in an Insider Risk Management policy, the policy doesn't evaluate the user as a potential risk | Fix: Replace the risk rationale with: 'Low. The quick policy requires an unrestricted administrator to create it before it can generate policy alerts. Global indicators are disabled by default.' This removes the incorrect claim that policy creation is required for activity collection. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
-- [unsupported, minor] rationale: impact / behaviour: Monitored users see no change in their apps. | Found: Searched: Insider Risk Management monitored users source apps user experience notification quick policy block activity. Read policies, configure, Defender app connectors and workflow search excerpts; none guarantees unchanged source-app user experience. | Fix: Remove '; monitored users see no change in their apps' from the impact rationale.
-- [contradicted, minor] Governance guidance: Before rollout; At rollout; Governance controls / consistency: Every control the governance checklist tells administrators to check or configure appears in the controls table. | Found: Checklist: confirm Azure billing linkage; confirm connected cloud apps; check departure signals; configure email notifications. Table: quick-policy creation, global indicators, role-group membership, pay-as-you-go reporting. | Fix: Remove the checklist bullets beginning 'Confirm with FinOps', 'Confirm which cloud apps', 'Check that the HR connector', and 'Configure email notifications': these controls have no table rows. Retain their existing factual descriptions in Cost and licensing, Scope and Risk assessment; do not add rows.
+impact: Low. Insider risk administrators and analysts see the new template and any alerts it raises.
 -->

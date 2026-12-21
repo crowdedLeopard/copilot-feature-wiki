@@ -134,14 +134,16 @@ changes:
     note: "Corrected the authentication strength row: it sets which methods a strength allows, and a Conditional Access policy enforces it. Removed the Activity report checklist item."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -233,8 +235,8 @@ Microsoft states that passkeys (FIDO2) are available in all Microsoft Entra ID e
 - When will more than three passkey profiles be supported?
 - Will credential provenance or assurance become enforceable in policy once out of preview?
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui / admin-path: AAGUID restrictions are configured at Entra ID > Security > Authentication methods > Policies > Passkey (FIDO2) > Configure > + Add passkey profile > Enforce key restrictions in Microsoft Entra admin center. | Found: On the Configure tab, select + Add passkey profile. ... Key Restriction Policy ... Enforce key restrictions should be set to Yes only if your organization wants to only allow or disallow certain security key models or passkey providers | Fix: Include the documented heading in controls[3].ui.path and the rendered row: 'Entra ID > Security > Authentication methods > Policies > Passkey (FIDO2) > Configure > + Add passkey profile > Key Restriction Policy > Enforce key restrictions'. The cited page gives Key Restriction Policy as a heading, not a selectable step. | Source: https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2
+- [supported, minor] controls[3].ui / admin-path: Enforce key restrictions is available through the Entra Passkey (FIDO2) policy, Configure and + Add passkey profile. | Found: On the **Configure** tab, select **+ Add passkey profile**. ... **Key Restriction Policy** ... **Enforce key restrictions** should be set to **Yes** only if your organization wants to only allow or disallow certain security key models or passkey providers | Fix: In controls[3].ui.path and the rendered row, use 'Entra ID > Security > Authentication methods > Policies > Passkey (FIDO2) > Configure > + Add passkey profile > Key Restriction Policy > Enforce key restrictions'. The omitted Key Restriction Policy text is a heading, not a required selection. | Source: https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2
 -->

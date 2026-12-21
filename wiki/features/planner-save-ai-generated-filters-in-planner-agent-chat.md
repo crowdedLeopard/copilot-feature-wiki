@@ -86,15 +86,17 @@ changes:
     note: "Corrected after verification: the current roadmap target is March CY2027; the Planner Agent switch is now split into an organisation-wide row and a security-group row. This replaces the earlier 2026-12-05 target-date note, which named an earlier target no source supports."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
 version: 6
 verification:
   status: "verified"
-  date: "2026-12-05"
+  date: "2026-12-21"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0

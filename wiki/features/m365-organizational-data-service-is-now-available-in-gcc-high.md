@@ -121,15 +121,17 @@ changes:
     note: "Corrected: custom-attribute access policies now limited to attributes shared with Workforce Insights; stated that Viva Glint is not available for GCC High; removed the destination-app checklist step; clarified data precedence roles."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 94
+  claims: 96
+  confirmed: 96
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -232,8 +234,8 @@ cost: Low. Microsoft ties licensing to the apps that consume the data (for Micro
 impact: Low. Global Administrators and Organizational Data Source Administrators notice it first; users only see imported values after an import is set up and distributed to apps.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: access-policy row / admin-path: Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies reaches the access-policy wizard. | Found: Get-started: Under Settings, select Viva. Under Data management, select Microsoft 365 Organizational Data Service. Access policies: select Settings. Under the Organization-wide access policy section, select Edit access policies. | Fix: The existing route is supported by the cited get-started and access-policy pages. Extend controls[1].ui.path, and the matching table cell, to 'Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies > Configure policies > policy > Edit access policy' to reach individual policy editing, as documented at https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies. | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies
+- [supported, minor] controls[1].ui; Governance controls: access policies / admin-path: Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies reaches access-policy configuration. | Found: Under the Organization-wide access policy section, select Edit access policies. ... To edit one of the configurable access policies, select the access policy from the list, then select Edit access policy. | Fix: The opening route is supported by the already-cited get-started page. Extend controls[1].ui.path and the matching table cell to 'Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies > Configure policies > policy > Edit access policy', using https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies. | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies
 -->

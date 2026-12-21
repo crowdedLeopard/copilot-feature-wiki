@@ -83,15 +83,17 @@ changes:
     note: "Corrected: removed unsupported claims about identity model, automated actions and export columns; extended the Issues path to the issue pane; noted device selection is rolling out gradually; dropped the Devices-filter checklist step."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -180,9 +182,9 @@ cost: Low. It comes with cloud update, which needs one of the Microsoft 365 or O
 impact: Low. Administrators who use cloud update see the new card and tabs in the Microsoft 365 Apps admin center.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls: row 2 / command: POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra directory role at tenant scope. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments { "@odata.type": "#microsoft.graph.unifiedRoleAssignment", "principalId": "<Object ID of user or group>", "roleDefinitionId": "<ID of role definition>", "directoryScopeId": "/" } | Fix: Keep the call unchanged. Append to controls[1].note and the rendered row note: 'The request body identifies the assignee with principalId, the role with roleDefinitionId, and tenant scope with directoryScopeId set to "/", as documented at https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal.' | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
-- [supported, minor] controls[2].ui; Governance controls: row 3 / admin-path: Microsoft 365 Apps admin center > Cloud Update > profile > Settings > Device selection criteria reaches the profile assignment setting. | Found: In the left navigation, expand Cloud Update, and then select the profile that you want to manage. On the profile page, select the Settings tab. Select Device selection criteria. Select + Add groups to add Microsoft Entra groups or select + Add channels to add built-in channel groups. | Fix: Extend controls[2].ui.path and its rendered path to 'Cloud Update > profile > Settings > Device selection criteria > + Add groups'. Keep the existing note identifying '+ Add channels' as the alternative for built-in channel groups. The full route is documented at https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-profiles-channels. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-profiles-channels
+- [supported, minor] controls[1].api; Governance controls: row 2 / command: POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra directory role at tenant scope. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments { "@odata.type": "#microsoft.graph.unifiedRoleAssignment", "principalId": "<Object ID of user or group>", "roleDefinitionId": "<ID of role definition>", "directoryScopeId": "/" } | Fix: Keep the call unchanged. Append to controls[1].note and the rendered row note: 'The request body identifies the assignee with principalId, the role with roleDefinitionId, and tenant scope with directoryScopeId set to "/".' These properties are documented at https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
+- [supported, minor] controls[2].ui; Governance controls: row 3 / admin-path: Microsoft 365 Apps admin center > Cloud Update > profile > Settings > Device selection criteria reaches profile assignment settings. | Found: expand **Cloud Update**, and then select the profile that you want to manage. On the profile page, select the **Settings** tab. Select **Device selection criteria**. Select **+ Add groups** to add Microsoft Entra groups | Fix: Extend controls[2].ui.path and its rendered path to 'Cloud Update > profile > Settings > Device selection criteria > + Add groups'. Keep the existing note identifying '+ Add channels' as the alternative for built-in channel groups. Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-profiles-channels. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-profiles-channels
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 558441,
   "title": "SharePoint: create and edit pages by prompting an AI chat pane",
   "status": "verified-with-gaps",
-  "date": "2026-12-05",
+  "date": "2026-12-21",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 65,
-    "confirmed": 63,
+    "claims": 62,
+    "confirmed": 60,
     "unconfirmed": 1,
     "contradicted": 1,
     "blocker": 0,
     "major": 1,
     "minor": 3
   },
-  "summary": "The briefing passes: the roadmap facts, licensing split and listed controls are supported. Microsoft documentation does not establish its claim that AI-drafted text from grounding documents is visible regardless of readers' source-file permissions; that should be phrased as a risk to review, not a documented mechanism. Minor corrections should flag the surrounding documentation's preview status and reconcile a differing control label.",
+  "summary": "Pass with a descriptive gap: Microsoft documents the licensing, availability and listed controls, but the claimed visibility of text derived from grounding documents is not established for this feature. The page should also acknowledge the source's public-preview label, an alternative documented setting label and the checklist's missing Site AI control row.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "title; What's changing; summary",
       "type": "record",
-      "claim": "The planned capability supports authoring new SharePoint pages through an AI chat pane.",
+      "claim": "Authors can create and edit SharePoint pages using an AI chat pane.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature allows you to edit new and existing pages with an AI chat pane.",
@@ -37,18 +37,7 @@
     },
     {
       "n": 2,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The capability supports editing existing pages through an AI chat pane.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This feature allows you to edit new and existing pages with an AI chat pane.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "summary; What's changing; Why it matters; Risk assessment",
+      "where": "summary; What's changing; Why it matters; Risk assessment: Autonomy & actions",
       "type": "record",
       "claim": "Authors can add web parts using prompts.",
       "status": "supported",
@@ -58,40 +47,29 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "n": 3,
+      "where": "summary; What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "Authors can add grounding documents using prompts.",
+      "claim": "Authors can add grounding documents for AI page work.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Now, with just prompts, you can add webparts, grounding documents, and refine the visuals and text on your page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Prompts can refine page visuals and text.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "refine the visuals and text on your page.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Authors can refine page visuals using prompts.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Now, with just prompts, you can add webparts, grounding documents, and refine the visuals and text on your page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "summary; What's changing; Why it matters",
-      "type": "record",
-      "claim": "Authors can refine page text using prompts.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Now, with just prompts, you can add webparts, grounding documents, and refine the visuals and text on your page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "front matter: status; summary; What's changing",
       "type": "record",
       "claim": "The roadmap item is Launched.",
@@ -102,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 6,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is August CY2026.",
@@ -113,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 7,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is March CY2026.",
@@ -124,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 8,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -135,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -146,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 10,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists General Availability, Preview and Targeted Release.",
@@ -157,21 +135,21 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters",
-      "type": "default",
-      "claim": "Everyday Copilot in SharePoint capabilities arrive for licensed users without an opt-in step.",
+      "n": 11,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn has no dedicated page for this page-authoring chat-pane feature at the time of writing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "Users must have an active Microsoft 365 Copilot license. Everyday Copilot in SharePoint capabilities are included with this license at no extra cost, and no opt-in step is required.",
+      "source": null,
+      "quote": "Searched: SharePoint \"Plan and Create Pages\" \"AI\" chat pane grounding documents; \"SharePoint\" \"pages\" \"chat pane\" \"grounding\". Read get-started and RCD; results describe site creation, Foundry retrieval or other page models, not this feature.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
-      "where": "summary; Cost and licensing; Scope; controls[2].governs",
+      "n": 12,
+      "where": "summary; What's changing; Cost and licensing: Licence; Scope",
       "type": "licensing",
-      "claim": "Users need an active Microsoft 365 Copilot licence for Copilot in SharePoint page authoring.",
+      "claim": "Copilot in SharePoint users must have an active Microsoft 365 Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
       "quote": "Users must have an active Microsoft 365 Copilot license.",
@@ -179,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: licensing.notes; What's changing; Cost and licensing; rationale: cost",
+      "n": 13,
+      "where": "licensing.notes; What's changing; Cost and licensing; Governance controls; rationale: cost",
       "type": "licensing",
-      "claim": "Everyday page creation and editing is included with the Microsoft 365 Copilot licence at no extra cost.",
+      "claim": "Everyday page creation and editing are included with the Microsoft 365 Copilot licence at no extra cost.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
       "quote": "Everyday Copilot in SharePoint capabilities are included with this license at no extra cost, and no opt-in step is required. [...] Create and edit pages, libraries, or lists",
@@ -190,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "front matter: licensing.notes; What's changing; Cost and licensing; rationale: cost",
+      "n": 14,
+      "where": "licensing.notes; What's changing; Cost and licensing; controls[3].note; rationale: cost",
       "type": "cost",
-      "claim": "Creating and editing pages at scale requires Copilot Credits.",
+      "claim": "Creating and editing pages at scale is advanced work requiring Copilot Credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
       "quote": "Requires Copilot Credits [...] Create and edit files, pages, libraries, and lists at scale",
@@ -201,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: licensing.notes; What's changing; Cost and licensing; rationale: cost",
+      "n": 15,
+      "where": "licensing.notes; What's changing; Cost and licensing; controls[3].note; rationale: cost",
       "type": "cost",
-      "claim": "Generating new images in pages and editing existing images requires Copilot Credits.",
+      "claim": "Generating or editing images in pages requires Copilot Credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
       "quote": "Requires Copilot Credits [...] Generate new images in document libraries and pages, and edit existing ones",
@@ -212,52 +190,74 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 16,
       "where": "front matter: licensing.model; What's changing; Cost and licensing",
       "type": "licensing",
-      "claim": "Copilot in SharePoint has a mixed model combining included everyday work with credit-consuming advanced work.",
+      "claim": "Copilot in SharePoint has mixed licensing: included everyday work and usage-based advanced work.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
       "quote": "Copilot in SharePoint is currently in public preview. [...] Copilot in SharePoint uses a hybrid business model. Everyday individual productivity is included with the Microsoft 365 Copilot license. Advanced work requires usage-based billing and consumes Copilot Credits.",
       "severity": "minor",
-      "fix": "Add to What's changing: 'The get-started page still labels Copilot in SharePoint as public preview, while describing its general-availability licensing and availability changes; the roadmap lists this page-authoring item as Launched.' Keep the published licensing split rather than presenting the surrounding documentation as unqualified final documentation."
+      "fix": "Add to What's changing: 'The get-started page still labels Copilot in SharePoint as public preview while describing general-availability licensing and availability changes; the roadmap lists this page-authoring item as Launched.'"
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Everyday Copilot in SharePoint capabilities are available to licensed users with no opt-in step.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Everyday Copilot in SharePoint capabilities are included with this license at no extra cost, and no opt-in step is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].note; What's changing; Why it matters; Governance guidance: Before rollout",
+      "type": "date",
+      "claim": "The preview-era KnowledgeAgent availability settings remained effective until November 1, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Existing PowerShell settings remain in effect until November 1, 2026.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 19,
-      "where": "front matter: cost; Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "Advanced work is metered in Copilot Credits through usage-based billing.",
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "After November 1, 2026, Microsoft directs administrators to Site AI settings and Restricted Content Discovery for availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "These capabilities are called advanced work and use Copilot Credits through usage-based billing.",
+      "quote": "After November 1, 2026, manage availability by using Site AI settings and Restricted Content Discovery.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "Cost and licensing: Limits; controls[3].note",
-      "type": "licensing",
-      "claim": "Advanced work requires usage-based billing enabled through a Microsoft 365 admin center spending policy.",
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Learn says general availability of Copilot in SharePoint begins rolling out on September 30, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "To use advanced capabilities or to work at greater scale, users need usage-based billing enabled through a spending policy in the Microsoft 365 admin center and available Copilot Credits.",
+      "quote": "General availability begins rolling out on September 30, 2026. Capabilities might appear in your tenant after that date as the rollout progresses.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "Cost and licensing: Limits",
-      "type": "licensing",
-      "claim": "Advanced work requires available Copilot Credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "To use advanced capabilities or to work at greater scale, users need usage-based billing enabled through a spending policy in the Microsoft 365 admin center and available Copilot Credits.",
-      "severity": null,
-      "fix": null
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance: At rollout; rationale: risk",
+      "type": "behaviour",
+      "claim": "Text drafted from grounding documents becomes published content visible to page readers regardless of source-file access.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: SharePoint Copilot pages grounding documents generated text published page readers source file permissions. Read get-started, RCD and search excerpts for data protection, KB and Copilot Pages; only KB explicitly states source permissions do not carry over.",
+      "severity": "major",
+      "fix": "Replace this mechanism in Why it matters and Data exposure with 'Review grounding-document sensitivity and the intended page audience before publishing AI-drafted content.' Replace the At rollout bullet with 'Ask page authors to review grounding-document sensitivity and the intended page audience before publishing.' In the risk rationale use 'Copilot can refine page text and accept grounding documents, so reviewing content before publication is important.'"
     },
     {
       "n": 22,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; Cost and licensing",
+      "where": "Why it matters; Risk assessment: Autonomy & actions; Cost and licensing: Meter",
       "type": "behaviour",
       "claim": "Users with credits must confirm before advanced work spends Copilot Credits.",
       "status": "supported",
@@ -268,119 +268,9 @@
     },
     {
       "n": 23,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "Credit consumption varies with task type and complexity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "Copilot Credit consumption varies based on the type and complexity of the task and nature and volume of the content involved.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "Credit consumption varies with the nature and volume of the content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "Copilot Credit consumption varies based on the type and complexity of the task and nature and volume of the content involved.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Cost and licensing: Meter",
-      "type": "behaviour",
-      "claim": "The get-started page points to the Copilot Credits Guide for example credit scenarios.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "For examples of credit scenarios, see the Copilot Credits Guide.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Why it matters; controls[1].note; Governance guidance",
-      "type": "date",
-      "claim": "Existing preview PowerShell availability settings remained in effect until November 1, 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "Existing PowerShell settings remain in effect until November 1, 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Why it matters; Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "KnowledgeAgentScope is a retired preview-era Set-SPOTenant parameter for availability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "Copilot in SharePoint is retiring the PowerShell commands used to opt tenants and sites in or out during preview—KnowledgeAgentScope [...] Use the existing KnowledgeAgent parameters in Set-SPOTenant to manage availability",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing; Governance controls",
-      "type": "availability",
-      "claim": "After November 1, 2026 Microsoft directs administrators to manage availability through Site AI settings and Restricted Content Discovery.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "After November 1, 2026, manage availability by using Site AI settings and Restricted Content Discovery.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "Learn gives September 30, 2026 as the beginning of the general-availability rollout for Copilot in SharePoint as a whole.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "General availability begins rolling out on September 30, 2026. Capabilities might appear in your tenant after that date as the rollout progresses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn has no dedicated page for this AI chat-pane page-authoring feature at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint \"Create pages with AI\" chat pane grounding documents page authoring; \"SharePoint\" \"pages\" \"AI\" \"chat pane\". Read get-started and restricted-content-discovery; results concern site/library creation or other products, not this feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0].ui; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Restricted Content Discovery is at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "In the SharePoint admin center, expand Sites and select Active sites. [...] Select the site you want to configure. [...] Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
-      "severity": "minor",
-      "fix": "Keep the path supported by the cited setting page. Add to its note: 'Microsoft's readiness guidance instead labels this setting Restrict content discovery > On.' Cite https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management, whose Step 3 gives that alternate label."
-    },
-    {
-      "n": 32,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery for a site.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Enable Restricted Content Discovery for a site [...] Use PowerShell [...] Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
       "where": "controls[0].governs; What's changing; Risk assessment; Governance controls",
       "type": "applicability",
-      "claim": "Restricted Content Discovery removes Create pages with AI, the Copilot button and AI actions menus from the restricted site.",
+      "claim": "Restricted Content Discovery removes the Copilot button, AI actions menus and Create pages with AI entry points from a site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "Users don't see entry points such as the Copilot button, AI actions menus (including creating agents), or Create pages with AI.",
@@ -388,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[0].note; Risk assessment: Data exposure; Security & identity; Governance controls",
+      "n": 24,
+      "where": "controls[0].note; Risk assessment: Data exposure and Security & identity; Governance controls",
       "type": "behaviour",
-      "claim": "Restricted Content Discovery does not change permissions or remove users' existing direct access, including ordinary editing access.",
+      "claim": "Restricted Content Discovery changes discoverability, not permissions or existing direct access, so it does not remove manual editing permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "Restricted Content Discovery doesn't change existing permissions. Users who already have access to content can continue to access that content directly.",
@@ -399,120 +289,131 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[0].note; Cost and licensing: Indirect costs",
+      "n": 25,
+      "where": "Risk assessment: Change & support; Scope; Governance controls",
+      "type": "role",
+      "claim": "Site owners manage Site AI settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "The Site AI settings panel lets site owners manage how users interact with AI on their site, including Copilot in SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "Site AI settings are reached from the site's Settings > Site AI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "To open the panel, go to Settings > Site AI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Site AI settings let owners hide the Copilot button on site pages for site visitors only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Hide the Copilot button on site pages for site visitors only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Daily service protection limits can still apply to Copilot-licensed users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "In rare cases, daily service protection limits might still apply for Copilot licensed users to help ensure fair access for everyone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Reaching a service protection limit temporarily makes Copilot features in SharePoint unavailable until reset.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "If a user reaches a service protection limit, Copilot features in SharePoint are temporarily unavailable until the limit resets.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Change & support; Scope",
+      "type": "availability",
+      "claim": "Copilot in SharePoint supports only languages in both the SharePoint Online and Microsoft Copilot supported-language lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Copilot in SharePoint supports only languages that appear in both the SharePoint Online supported language list and the Microsoft Copilot supported language list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: Limits; licensing.notes",
       "type": "licensing",
-      "claim": "Restricted Content Discovery requires the organisation to be licensed for Copilot and have SharePoint Advanced Management available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "You can configure Restricted Content Discovery if your organization is licensed for Copilot and has SharePoint Advanced Management available.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[0].note; Scope: Roles",
-      "type": "role",
-      "claim": "By default only SharePoint administrators can manage Restricted Content Discovery.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[1].ui; controls[1].api; Governance controls",
-      "type": "absence",
-      "claim": "No tenant-wide control specifically for AI page creation separate from the rest of Copilot in SharePoint is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint AI page creation tenant disable switch Set-SPOTenant page authoring; \"Set-SPOTenant\" \"AI\" \"pages\" \"disable\". Read get-started and Set-SPOTenant excerpts; found site controls and legacy general controls, not a page-specific tenant switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[2].ui; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Product licences can be assigned at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "In the admin center, go to the Billing > Licenses page. [...] Select a product. [...] On the product details page, select Assign licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[2].api",
-      "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns the specified licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell. [...] Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[2].note; Scope: Roles",
-      "type": "role",
-      "claim": "Licence assignment requires at least a License or User Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "You must be at least a License or User Administrator to assign licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[3].ui; Cost and licensing: Limits; Governance guidance",
-      "type": "admin-path",
-      "claim": "A SharePoint advanced-work spending policy is configured through Copilot > Cost management > Add spending policy > Access scope > Agents and services > Advanced work in SharePoint > Limits and alerts.",
+      "claim": "Advanced work requires usage-based billing enabled through a spending policy in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "go to Copilot > Cost management. [...] Select Add spending policy [...] Under Access scope [...] Under Agents and services, select Advanced work in SharePoint. [...] Set Limits and alerts for the policy",
+      "quote": "To use advanced capabilities or to work at greater scale, users need usage-based billing enabled through a spending policy in the Microsoft 365 admin center and available Copilot Credits.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[3].api; controls[3].note; Governance controls",
-      "type": "command",
-      "claim": "PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates the policy's periodLimit and perUserLimit.",
+      "n": 32,
+      "where": "Cost and licensing: Limits",
+      "type": "licensing",
+      "claim": "Advanced work also requires available Copilot Credits.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-      "quote": "PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b [...] The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods.",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "users need usage-based billing enabled through a spending policy in the Microsoft 365 admin center and available Copilot Credits.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[3].note; Cost and licensing: Limits; Governance guidance: After rollout",
+      "n": 33,
+      "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "Usage-based features pause until the next month when the monthly credit limit is reached.",
+      "claim": "Credit consumption varies with task type and complexity and content nature and volume; Microsoft links to the Copilot Credits Guide for examples.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "When 20% of the monthly credit limit remains, Copilot notifies the user that usage-based features pause until the next month when the limit is reached.",
+      "quote": "Copilot Credit consumption varies based on the type and complexity of the task and nature and volume of the content involved. For examples of credit scenarios, see the Copilot Credits Guide.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 34,
       "where": "Cost and licensing: Limits",
       "type": "cost",
       "claim": "Copilot warns users when 20% of the monthly credit limit remains.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "When 20% of the monthly credit limit remains, Copilot notifies the user that usage-based features pause until the next month when the limit is reached.",
+      "quote": "When 20% of the monthly credit limit remains, Copilot notifies the user",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 35,
+      "where": "controls[3].note; Cost and licensing: Limits; Governance guidance: After rollout",
+      "type": "cost",
+      "claim": "Usage-based features pause until the next month when the monthly credit limit is reached.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Copilot notifies the user that usage-based features pause until the next month when the limit is reached.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "Cost and licensing: Limits",
       "type": "behaviour",
-      "claim": "Users can request more credits from the low-credit notification.",
+      "claim": "Users can request more credits from the warning prompt.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
       "quote": "Users can request more credits from that prompt.",
@@ -520,7 +421,7 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 37,
       "where": "Cost and licensing: Indirect costs; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "Existing policies may automatically include new services when Allow new agents and services as they become available is enabled.",
@@ -531,32 +432,43 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Daily service protection limits can temporarily make Copilot features in SharePoint unavailable until the limit resets.",
+      "n": 38,
+      "where": "controls[0].note; Cost and licensing: Indirect costs",
+      "type": "licensing",
+      "claim": "Restricted Content Discovery requires Copilot licensing and SharePoint Advanced Management availability.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "In rare cases, daily service protection limits might still apply for Copilot licensed users [...] If a user reaches a service protection limit, Copilot features in SharePoint are temporarily unavailable until the limit resets.",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "You can configure Restricted Content Discovery if your organization is licensed for Copilot and has SharePoint Advanced Management available.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Risk assessment: Change & support; Scope: Users",
-      "type": "availability",
-      "claim": "Copilot in SharePoint supports only languages on both the SharePoint Online and Microsoft Copilot supported-language lists.",
+      "n": 39,
+      "where": "controls[0].note; Scope",
+      "type": "role",
+      "claim": "By default only SharePoint administrators manage Restricted Content Discovery.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "Copilot in SharePoint supports only languages that appear in both the SharePoint Online supported language list and the Microsoft Copilot supported language list.",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 40,
+      "where": "controls[2].note; Scope",
+      "type": "role",
+      "claim": "Licence assignment requires at least a License or User Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "Scope: Clouds",
       "type": "availability",
-      "claim": "Copilot in SharePoint currently does not support GCC, GCC High, DoD, Office 365 air-gapped cloud environments or Microsoft 365 operated by 21Vianet.",
+      "claim": "Copilot in SharePoint is not currently supported in GCC, GCC High, DoD, Office 365 air-gapped clouds or Microsoft 365 operated by 21Vianet.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
       "quote": "Microsoft 365 Government—GCC, GCC High, DoD, Office 365 air-gapped cloud environments, and Microsoft 365 operated by 21Vianet don't currently support Copilot in SharePoint.",
@@ -564,98 +476,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout; Governance controls",
-      "type": "admin-path",
-      "claim": "Site AI settings are opened from the SharePoint site's Settings > Site AI.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "The Site AI settings panel lets site owners manage how users interact with AI on their site [...] To open the panel, go to Settings > Site AI.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "Site owners manage Site AI settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "The Site AI settings panel lets site owners manage how users interact with AI on their site, including Copilot in SharePoint.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "Site AI settings let owners hide the Copilot button on site pages for site visitors only.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "Owners can: [...] Hide the Copilot button on site pages for site visitors only.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
+      "n": 42,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Site AI settings let owners choose whether Copilot in SharePoint or a custom agent opens from the global-header agent icon.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "Choose which agent opens from the agent icon on the global header—either Copilot in SharePoint or a custom agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Site AI settings let owners enable advanced document processing for the site.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "Owners can: [...] Enable advanced document processing for the site.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true enables delegation of Restricted Content Discovery management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "If you want site administrators to manage the setting for their own sites, enable delegation by using the following PowerShell command: [...] Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "Once a SharePoint administrator enables delegation, site administrators can manage Restricted Content Discovery for their own sites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "By default, only SharePoint administrators can manage Restricted Content Discovery. [...] When delegation is enabled, site administrators can manage Restricted Content Discovery for their sites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Site administrators must justify changes to Restricted Content Discovery settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "If a site administrator makes a change to Restricted Content Discovery settings, they must provide a justification for the change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Restricted Content Discovery updates take time to propagate and can take more than a week for sites with more than 500,000 items.",
+      "claim": "Restricted Content Discovery updates propagate asynchronously and can take over a week for sites with more than 500,000 items.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "For sites with more than 500,000 items, an update to Restricted Content Discovery could take more than a week to fully process and reflect in search and Copilot experiences.",
@@ -663,21 +487,153 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Microsoft describes Restricted Content Discovery as a temporary governance control during access review.",
+      "n": 43,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true enables delegated Restricted Content Discovery management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Restricted Content Discovery is designed as a temporary governance control that gives organizations time to review and right-size access while continuing their Copilot deployment.",
+      "quote": "If you want site administrators to manage the setting for their own sites, enable delegation by using the following PowerShell command: [...] Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[4].ui; Governance guidance: After rollout",
+      "n": 44,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Delegation allows site administrators to manage Restricted Content Discovery for their own sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "When delegation is enabled, site administrators can manage Restricted Content Discovery for their sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "A site administrator changing Restricted Content Discovery must provide a justification.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "If a site administrator makes a change to Restricted Content Discovery settings, they must provide a justification for the change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Site AI settings let owners select the agent that opens from the global-header agent icon.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Choose which agent opens from the agent icon on the global header—either Copilot in SharePoint or a custom agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Site AI settings let owners enable advanced document processing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Enable advanced document processing for the site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].ui; Governance guidance: Before rollout; rendered controls",
       "type": "admin-path",
-      "claim": "The audit search is at Microsoft Purview portal > Audit > Search.",
+      "claim": "The setting is at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "In the SharePoint admin center, expand Sites and select Active sites. [...] Select the site you want to configure. [...] Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
+      "severity": "minor",
+      "fix": "Keep the cited path. Add to its note: 'Microsoft's readiness guidance alternatively labels the setting Restrict content discovery > On.' Cite https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management, whose Restrict content discovery steps use that label."
+    },
+    {
+      "n": 49,
+      "where": "controls[0].api; rendered controls",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Enable Restricted Content Discovery for a site [...] Use PowerShell [...] Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].ui and controls[1].api; Governance controls; rendered controls",
+      "type": "absence",
+      "claim": "No tenant-wide switch specifically for AI page creation, separate from Copilot in SharePoint generally, is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"SharePoint\" \"page creation\" \"tenant\" \"AI\" disable; \"SharePoint\" \"Create pages with AI\" \"control\"; \"Set-SPOTenant\" \"AI\" \"pages\" \"disable\". Read get-started, RCD and Set-SPOTenant excerpts; results show broader/site controls, not this separate switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[2].ui; Governance guidance: Before rollout; rendered controls",
+      "type": "admin-path",
+      "claim": "Product licence assignment is at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page. [...] Select a product. [...] On the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].api; rendered controls",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a product licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. [...] Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[3].ui; Cost and licensing: Limits; Governance guidance; rendered controls",
+      "type": "admin-path",
+      "claim": "A SharePoint spending policy is configured through Copilot > Cost management > Add spending policy > Access scope > Agents and services > Advanced work in SharePoint > Limits and alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "go to Copilot > Cost management. [...] Select Add spending policy [...] Under Access scope [...] Under Agents and services, select Advanced work in SharePoint. [...] Set Limits and alerts for the policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[3].api; controls[3].note; Governance controls; rendered controls",
+      "type": "command",
+      "claim": "PATCH /beta/copilot/costManagement/spendingPolicies/{id} can update periodLimit and perUserLimit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "PATCH /copilot/costManagement/spendingPolicies/{id} [...] The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The spending-policy update operation uses the beta API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported. [...] PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[4].ui; Governance guidance: After rollout; rendered controls",
+      "type": "admin-path",
+      "claim": "Audit searches are available at Microsoft Purview portal > Audit > Search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
       "quote": "Sign in to the Microsoft Purview portal. [...] Select the Audit solution card. [...] On the Search page, configure the following search criteria as applicable",
@@ -685,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[4].api",
+      "n": 57,
+      "where": "controls[4].api; rendered controls",
       "type": "command",
-      "claim": "POST /v1.0/security/auditLog/queries creates an audit log query.",
+      "claim": "POST /v1.0/security/auditLog/queries creates an audit-log search query.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries",
       "quote": "Create a new auditLogQuery object. [...] POST https://graph.microsoft.com/v1.0/security/auditLog/queries",
@@ -696,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[4].note; Governance guidance: After rollout",
+      "n": 58,
+      "where": "controls[4].note; Governance guidance: After rollout; rendered controls",
       "type": "applicability",
-      "claim": "Copilot interaction audit records with AppHost SharePoint include drafting content for SharePoint pages.",
+      "claim": "Copilot audit interactions with AppHost SharePoint include drafting content for a SharePoint page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
       "quote": "SharePoint | Copilot in SharePoint. Copilot is used within SharePoint (likely on a SharePoint site or page). For instance, a user might ask Copilot to summarize a SharePoint news post or draft content for a SharePoint page.",
@@ -707,10 +663,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 59,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "AccessedResources identifies resources accessed by Copilot, with Action indicating read, create or modify.",
+      "claim": "AccessedResources identifies resources Copilot accessed, including read, create and modify actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
       "quote": "AccessedResources | References to all resources (files, documents, emails, etc.) which Copilot accessed in response to the user's request. [...] Action refers to the nature of access which Copilot performed on the resource. Common values include read, create, modify.",
@@ -718,54 +674,65 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance: At rollout; rationale: risk",
+      "n": 60,
+      "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Text drafted from grounding documents becomes published page content visible to every page reader regardless of their access to the source file.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: SharePoint Copilot pages grounding documents generated text published source permissions readers; \"SharePoint\" \"page\" \"grounding\" \"publish\". Read get-started, RCD, and permission results; explicit source-permission rules concern KB/Loop, not this feature.",
-      "severity": "major",
-      "fix": "Replace the asserted source-permission mechanism in Why it matters and Risk assessment with 'Review grounding-document sensitivity and the intended page audience before publishing AI-drafted content.' Replace the At rollout instruction with 'Ask page authors to review grounding-document sensitivity and the intended page audience before publishing.' In the risk rationale replace the same premise with 'Copilot can refine page text and accept grounding documents, so reviewing content before publication is important.' These are editorial risk-management advice, not an unverified claim about permission inheritance or automatic publication."
+      "claim": "Microsoft describes Restricted Content Discovery as a temporary governance control that can be removed after review.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Restricted Content Discovery is designed as a temporary governance control [...] After the review is complete, you can remove the restriction and allow the sites to become discoverable again.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 65,
+      "n": 61,
       "where": "Governance guidance: At rollout; controls",
       "type": "consistency",
-      "claim": "The governance checklist names the Site AI visitor-button control, but that control has no corresponding controls-table row.",
+      "claim": "The governance checklist's Site AI visitor-button control has no corresponding controls-table row.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Tell site owners that Settings > Site AI hides the Copilot button on site pages for site visitors only. [...] Controls: Whether Create pages with AI and other AI entry points appear on a site; Tenant-wide switch for AI page creation [...] No Site AI row is present.",
+      "quote": "Tell site owners that Settings > Site AI hides the Copilot button on site pages for site visitors only. [...] The controls table lists RCD, a tenant-switch gap, licence assignment, spending limits and audit search, but no Site AI row.",
       "severity": "minor",
-      "fix": "Remove the At rollout checklist bullet that tells site owners to use Settings > Site AI. Keep the documented Site AI explanation in the notes; do not add a control row as part of this correction."
+      "fix": "Remove the At rollout checklist bullet telling site owners to use Settings > Site AI; retain the documented explanation in Governance controls. Do not add a control row as part of this correction."
+    },
+    {
+      "n": 62,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The variable cost rating reflects metered advanced work using Copilot Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Advanced work requires usage-based billing and consumes Copilot Credits.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-05T06:54:55.804Z",
+    "at": "2026-12-21T02:57:26.108Z",
     "summary": {
       "links": 9,
-      "unreachable": 4,
+      "unreachable": 0,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 4,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-copilot",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=558441",
@@ -794,8 +761,8 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -804,28 +771,23 @@
         "side": "ui",
         "governs": "Whether Create pages with AI and other AI entry points appear on a site",
         "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Sites",
           "Active sites",
           "Settings",
           "Restrict content from Microsoft Copilot"
         ],
-        "missing": [
-          "Sites",
-          "Active sites",
-          "Settings",
-          "Restrict content from Microsoft Copilot"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether Create pages with AI and other AI entry points appear on a site",
         "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-SPOSite",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
@@ -855,7 +817,7 @@
         "side": "ui",
         "governs": "Monthly credit limits on a spending policy that covers advanced work in SharePoint",
         "docs": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Copilot",
           "Cost management",
@@ -865,15 +827,7 @@
           "Advanced work in SharePoint",
           "Limits and alerts"
         ],
-        "missing": [
-          "Copilot",
-          "Cost management",
-          "Add spending policy",
-          "Access scope",
-          "Agents and services",
-          "Advanced work in SharePoint",
-          "Limits and alerts"
-        ]
+        "missing": []
       },
       {
         "index": 3,
@@ -901,12 +855,19 @@
         "side": "api",
         "governs": "Audit records of Copilot interactions in SharePoint",
         "docs": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/security/auditLog",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-05",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

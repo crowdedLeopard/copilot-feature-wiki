@@ -3,7 +3,7 @@
   "roadmapId": 577184,
   "title": "Dynamics 365 Customer Service: Intraday Agent manages queues and schedule adherence",
   "status": "verified-with-gaps",
-  "date": "2026-12-06",
+  "date": "2026-12-21",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 62,
-    "confirmed": 60,
+    "claims": 61,
+    "confirmed": 59,
     "unconfirmed": 0,
     "contradicted": 2,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: its roadmap facts, workforce-alert setting and product licensing requirement are supported, and searches did not find Intraday Agent-specific documentation. All cited Learn pages opened successfully, including the updated Workforce Engagement Management overview. Two checklist instructions refer to controls missing from the controls table; these are minor corrections.",
+  "summary": "The roadmap description, release targets, documented workforce-alert control and product-level licensing are supported. Two checklist steps refer to workforce-management installation or reporting controls missing from the controls table; these are minor consistency findings and do not hold publication.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "Microsoft plans an autonomous Intraday Agent to manage Dynamics 365 Customer Service intraday operations.",
+      "claim": "Microsoft plans an autonomous Intraday Agent for Dynamics 365 Customer Service.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Dynamics 365 Customer Service: Manage intraday operations with AI agent; Intraday Agent is an autonomous AI agent that helps manage intraday operational scenarios.",
+      "quote": "Intraday Agent is an autonomous AI agent that helps manage intraday operational scenarios.",
       "severity": null,
       "fix": null
     },
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "summary; What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "Intraday queue tracking continuously monitors queue volumes in real time.",
+      "claim": "Intraday queue tracking monitors queue volumes in real time.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Continuously monitors queue volumes in real time.",
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "Queue tracking detects significant deviations between actual volume and forecast demand.",
+      "claim": "Queue tracking detects significant deviations of actual volume from forecast demand.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Detects anomalies when actual volume deviates significantly from forecasted demand.",
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "What's changing; Scope: Who is affected",
       "type": "record",
-      "claim": "The agent notifies supervisors with alerts and recommendations.",
+      "claim": "The agent notifies supervisors with proactive alerts and recommendations.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Notifies supervisors with proactive alerts and recommendations.",
@@ -83,7 +83,7 @@
       "n": 6,
       "where": "summary; What's changing; Why it matters; Scope: Who is affected",
       "type": "record",
-      "claim": "The agent automates corrective schedule adjustments.",
+      "claim": "The agent automates schedule adjustments as corrective actions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Automates corrective actions such as adjusting schedules, rescheduling breaks, or reallocating service representatives to maintain SLA performance.",
@@ -94,7 +94,7 @@
       "n": 7,
       "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The agent can autonomously reschedule breaks.",
+      "claim": "The agent can autonomously reschedule breaks for queue or adherence mitigation.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Autonomously mitigates deviations through actions such as break rescheduling, shift extensions, overtime activation, or flexible channel reassignment.",
@@ -105,7 +105,7 @@
       "n": 8,
       "where": "What's changing",
       "type": "record",
-      "claim": "Queue tracking can automatically reallocate service representatives.",
+      "claim": "Queue tracking can reallocate service representatives to maintain SLA performance.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Automates corrective actions such as adjusting schedules, rescheduling breaks, or reallocating service representatives to maintain SLA performance.",
@@ -114,18 +114,7 @@
     },
     {
       "n": 9,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance",
-      "type": "record",
-      "claim": "Both tracking capabilities support customisable instructions to align mitigation actions with business needs.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Supports customizable instructions to align mitigation actions with business needs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "summary; What's changing; Risk assessment: Data exposure",
+      "where": "title; summary; What's changing; Risk assessment: Data exposure",
       "type": "record",
       "claim": "Adherence tracking monitors representatives against scheduled shift activities in real time.",
       "status": "supported",
@@ -135,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
       "claim": "Adherence tracking detects late logins.",
@@ -146,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 11,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
       "claim": "Adherence tracking detects extended breaks.",
@@ -157,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
       "claim": "Adherence tracking detects early logouts.",
@@ -168,8 +157,8 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Why it matters; Risk assessment; rationale: risk and impact",
+      "n": 13,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
       "claim": "The agent can autonomously extend shifts.",
       "status": "supported",
@@ -179,8 +168,8 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; Why it matters; Risk assessment; Cost and licensing; rationale: risk",
+      "n": 14,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions; Cost and licensing; rationale: risk",
       "type": "record",
       "claim": "The agent can autonomously activate overtime.",
       "status": "supported",
@@ -190,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 15,
       "where": "What's changing; Risk assessment: Autonomy & actions; rationale: impact",
       "type": "record",
       "claim": "The agent can autonomously reassign channels.",
@@ -201,8 +190,19 @@
       "fix": null
     },
     {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "Both tracking capabilities support customisable instructions to align mitigation actions with business needs.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Supports customizable instructions to align mitigation actions with business needs.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 17,
-      "where": "front matter: status; What's changing; Scope",
+      "where": "front matter: status; What's changing; Scope: Release phase",
       "type": "record",
       "claim": "The roadmap status is In development.",
       "status": "supported",
@@ -213,31 +213,31 @@
     },
     {
       "n": 18,
-      "where": "front matter: targetDate; What's changing; Scope",
+      "where": "front matter: previewDate; What's changing; Scope: Release phase",
       "type": "record",
-      "claim": "The general availability target is March CY2027, not a commitment.",
+      "claim": "The roadmap preview target is September CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"March CY2027\", \"status\": \"In development\"",
+      "quote": "\"previewDate\": \"September CY2026\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "front matter: previewDate; What's changing; Scope",
+      "where": "front matter: targetDate; What's changing; Scope: Release phase",
       "type": "record",
-      "claim": "The preview target is September CY2026, not a commitment.",
+      "claim": "The roadmap general availability target is March CY2027.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": \"September CY2026\", \"status\": \"In development\"",
+      "quote": "\"targetDate\": \"March CY2027\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: clouds; What's changing; Scope: Cloud",
       "type": "record",
-      "claim": "The record lists only Worldwide (Standard Multi-Tenant), without establishing exclusion elsewhere.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as its sole cloud entry.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -246,9 +246,9 @@
     },
     {
       "n": 21,
-      "where": "front matter: platforms; What's changing; Scope",
+      "where": "front matter: platforms; What's changing; Scope: Product and surface",
       "type": "record",
-      "claim": "The record lists the Web platform.",
+      "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -257,20 +257,9 @@
     },
     {
       "n": 22,
-      "where": "front matter: products; What's changing; Scope",
+      "where": "front matter: releasePhase; What's changing; Scope: Release phase",
       "type": "record",
-      "claim": "The record lists Microsoft Copilot (Microsoft 365) and Dynamics 365 Customer Service.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Customer Service\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The record lists General Availability and Preview release phases.",
+      "claim": "The roadmap lists General Availability and Preview as release phases.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -278,194 +267,128 @@
       "fix": null
     },
     {
+      "n": 23,
+      "where": "front matter: products; What's changing; Scope: Product and surface",
+      "type": "record",
+      "claim": "The roadmap products are Microsoft Copilot (Microsoft 365) and Dynamics 365 Customer Service.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Customer Service\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 24,
-      "where": "What's changing",
+      "where": "summary; What's changing; Cost and licensing",
       "type": "absence",
-      "claim": "The roadmap does not state the agent's default or how an administrator enables it.",
+      "claim": "No Microsoft Learn page describing the Intraday Agent was found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: read the complete supplied roadmap record, including both capability lists; it contains no default-state or administrator-enablement statement.",
+      "quote": "Searched: \"Intraday Agent\" Dynamics 365; no returned passage names it. Opened the cited workforce alerts, WEM app, data residency and workspace requirements pages; none describes this agent.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "front matter: defaultState; Why it matters; Open questions",
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
       "type": "default",
-      "claim": "The Intraday Agent's default state is unknown, and no source says existing behaviour changes on arrival.",
+      "claim": "The Intraday Agent's default state is unknown, and no source states that its arrival changes existing behaviour.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Intraday Agent' Dynamics 365 Customer Service enable default security roles approval audit action limits prerequisites; read roadmap, workforce alerts, WEM overview and autonomous-agents-overview. No Intraday Agent default found.",
+      "quote": "Searched: \"Intraday Agent\" \"enable\" \"default\" \"roles\". Read the roadmap description and both workforce-alert enablement sections; the record states no agent default and the documented off-by-default setting governs alerts.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "summary; What's changing; Cost and licensing; Governance guidance",
+      "where": "controls[0]; summary; Risk assessment: Security & identity; Governance controls; rationale: risk",
       "type": "absence",
-      "claim": "Microsoft Learn has no page describing the Intraday Agent at the time of writing.",
+      "claim": "No Intraday Agent availability or action-control setting, configuring role or API is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Intraday Agent'; Dynamics 365 Customer Service manage intraday operations autonomous queue adherence tracking agent licensing enable. Read WEM overview, workforce-alert pages and autonomous-agents-overview; none describes this agent.",
+      "quote": "Searched: \"Intraday Agent\" \"enable\" \"default\" \"roles\"; \"Intraday Agent\" \"table\" \"entity reference\" \"dependencies\". Read WEM app settings and roles and both workforce-alert pages; no Intraday Agent control was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "controls[0].ui and controls[0].api; summary; Governance controls; rationale: risk",
+      "where": "Risk assessment: Data exposure",
       "type": "absence",
-      "claim": "No Intraday Agent availability or permitted-action setting or API is documented.",
+      "claim": "Intraday Agent-specific table and service dependencies are not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Intraday Agent' enable default security roles approval audit action limits; 'Intraday Agent' Dataverse table entity reference API configuration instructions. Read WEM overview, autonomous-agents-overview and msdyn_agentconfiguration reference; no specific control found.",
+      "quote": "Searched: \"Intraday Agent\" \"table\" \"entity reference\" \"dependencies\"; \"Intraday\" \"agent\" \"Dataverse\" \"configuration\". Read the general agent data-residency page; no Intraday-specific dependency documentation was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls; Open questions",
+      "where": "Risk assessment: Security & identity; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not stated which security roles configure the Intraday Agent.",
+      "claim": "Intraday Agent-specific identity details beyond the general Dynamics 365 guidance are not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Intraday Agent' identity prerequisites approval audit security roles custom instructions; 'Intraday Agent' Dynamics 365 Customer Service enable default security roles. Read WEM overview and general agent guidance; no Intraday-specific configuring role found.",
+      "quote": "Searched: \"Intraday Agent\" \"approval\" \"audit\" \"limit\" \"identity\". Read agent-capabilities-data-residency, which covers Customer Service and WEM generally but does not name Intraday Agent.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Risk assessment: Data exposure",
+      "where": "Risk assessment: Autonomy & actions; Open questions",
       "type": "absence",
-      "claim": "Intraday-specific table and service dependencies are not documented.",
+      "claim": "Microsoft has not published whether the Intraday Agent requires an approval step.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Intraday Agent' Dataverse table entity reference API configuration instructions identity data dependencies. Read msdyn_agentconfiguration reference, agent-capabilities-data-residency and WEM overview; none identifies Intraday-specific dependencies.",
+      "quote": "Searched: \"Intraday Agent\" \"approval\" \"audit\" \"limit\" \"identity\". Read the roadmap and cited WEM app and workforce-alert pages; no Intraday Agent approval mechanism was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "General Dynamics 365 agent guidance identifies Entra ID, Dataverse, Dataverse MCP and Power Platform as processing authentication and request data.",
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published whether an Intraday Agent action audit trail exists.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/developer/agent-capabilities-data-residency",
-      "quote": "Entra ID, Dataverse, Dataverse MCP, and Power Platform process authentication and request data.",
+      "source": null,
+      "quote": "Searched: \"Intraday Agent\" \"approval\" \"audit\" \"limit\" \"identity\". Read the roadmap and general agent data-residency guidance; general diagnostic logs do not document this agent's action audit trail.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "General agent guidance says transient processing can occur outside the geography selected for Dataverse.",
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: Before rollout; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published an Intraday Agent action limit or how its instructions enforce hard limits.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/developer/agent-capabilities-data-residency",
-      "quote": "Agent service routing can select a healthy processing deployment, and transient processing can occur outside the geography selected for Dataverse.",
+      "source": null,
+      "quote": "Searched: \"Intraday Agent\" \"approval\" \"audit\" \"limit\" \"identity\"; \"Intraday Agent\" Dynamics 365. Read the roadmap's customisable-instructions description; it specifies no action limits or enforcement mechanism.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The Dataverse geography alone does not identify every supporting service's location.",
+      "where": "summary; front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "An Intraday Agent-specific licence or add-on requirement is not published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/developer/agent-capabilities-data-residency",
-      "quote": "The selected Dataverse geography doesn't by itself establish the processing or storage location of every supporting service.",
+      "source": null,
+      "quote": "Searched: Dynamics 365 intraday agent licensing pricing Copilot credits. Read workspace system requirements and December 2026 Partner Center billing announcements; the former names the product licence and the latter does not list Intraday Agent.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "The general Dynamics 365 agent guidance covers Customer Service and Workforce Engagement Management.",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "An Intraday Agent-specific price or meter is not published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/developer/agent-capabilities-data-residency",
-      "quote": "Applies to: Dynamics 365 Customer Service, Dynamics 365 Sales, Dynamics 365 Customer Insights, and Dynamics 365 Field Service. Workforce Engagement Management capabilities are covered under Customer Service.",
+      "source": null,
+      "quote": "Searched: Dynamics 365 intraday agent licensing pricing Copilot credits. Read the roadmap, workspace requirements and December 2026 Partner Center billing release schedule; none names an Intraday Agent price or meter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Risk assessment: Security & identity; Open questions",
-      "type": "behaviour",
-      "claim": "The general agent guidance says agents read and update Dataverse using the signed-in user's permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/developer/agent-capabilities-data-residency",
-      "quote": "Agents read and update Dataverse by using the signed-in user's permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "Intraday Agent-specific identity details beyond the general agent guidance are not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Intraday Agent' identity prerequisites approval audit security roles custom instructions; 'Intraday Agent' Dataverse table entity reference API configuration instructions identity data dependencies. Read general data-residency guidance and WEM overview; no specific identity details found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "The existing preview Workforce Engagement Management app has dedicated WFM Administrator, WFM Scheduler and WFM Intraday Analyst roles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-wem-app-overview",
-      "quote": "WFM Administrator, WFM Forecaster, WFM Scheduler, WFM Intraday Analyst, and WFM Service Rep for workforce management. These roles are in preview and apply only within the Workforce Engagement Management app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "No documentation says the dedicated WFM app roles govern the Intraday Agent.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Intraday Agent' identity prerequisites approval audit security roles custom instructions. Read WEM overview: roles apply only within that app; neither it nor general agent guidance identifies the Intraday Agent as governed by those roles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published whether the Intraday Agent requires approval before corrective actions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Intraday Agent' identity prerequisites approval audit security roles custom instructions; 'Intraday Agent' Dynamics 365 Customer Service enable default security roles approval audit action limits prerequisites. Read roadmap and autonomous-agents-overview; no approval rule found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published an Intraday Agent action audit trail.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Intraday Agent' identity prerequisites approval audit security roles custom instructions. Read roadmap, general agent diagnostics guidance and autonomous-agents-overview; search also returned general Customer Service audit guidance, not an Intraday action audit trail.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published Intraday Agent action limits.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Intraday Agent' Dynamics 365 Customer Service enable default security roles approval audit action limits prerequisites; 'Intraday Agent' identity prerequisites approval audit security roles custom instructions. Read roadmap and autonomous-agents-overview; no action limit found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Copilot Service workspace requires an active Microsoft Dynamics 365 Customer Service Enterprise subscription in the tenant for each user.",
@@ -476,98 +399,32 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 35,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The licensing model is included at the product-requirement level, with agent-specific entitlement and metering left open.",
+      "claim": "The included licensing model records the existing Customer Service Enterprise entitlement, with agent-specific licensing expressly left unpublished.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/implement/customer-service-workspace-system-requirements",
-      "quote": "This section lists the prerequisites to use Copilot Service workspace. Licensing: An active subscription to Microsoft Dynamics 365 Customer Service Enterprise in your tenant for each user.",
+      "quote": "An active subscription to Microsoft Dynamics 365 Customer Service Enterprise in your tenant for each user.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "summary; licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Intraday Agent-specific licensing is not published, and the workspace prerequisite page does not name this agent.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Intraday Agent' Dynamics 365 licensing Copilot Credits metering pricing; Dynamics 365 Customer Service agent capabilities licensing billing workforce management intraday. Read workspace prerequisites, agent-session licensing excerpts and WEM overview; no Intraday entitlement found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "summary; licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "No Intraday Agent-specific price or meter is published, so agent-specific charges cannot be stated or ruled out.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Intraday Agent' Dynamics 365 licensing Copilot Credits metering pricing; Dynamics 365 Customer Service agent capabilities licensing billing workforce management intraday. Read Copilot Studio billing scope and agent-usage-estimator excerpts; no Intraday meter or price found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The roadmap names no licence, add-on or meter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: read the complete supplied roadmap record; neither its description nor its metadata contains a licence, add-on, meter or price.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Scope: Prerequisites",
-      "type": "absence",
-      "claim": "Intraday Agent-specific prerequisites are not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Intraday Agent' Dynamics 365 Customer Service enable default security roles approval audit action limits prerequisites; 'Intraday Agent' identity prerequisites approval audit security roles custom instructions. Read WEM overview and autonomous-agents-overview; no Intraday prerequisites found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Scope: Prerequisites; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Existing workforce management features require an administrator to install the Workforce Management for Customer Service package in the Power Platform admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-wem-app-overview",
-      "quote": "An administrator must install the Workforce Management for Customer Service package in the Power Platform admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
+      "n": 36,
       "where": "What's changing; controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The existing volume-spike and adherence workforce alerts are preview features.",
+      "type": "availability",
+      "claim": "The documented workforce alerts are preview features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-adherence-alerts",
-      "quote": "Use workforce alerts for adherence notifications (preview). This is a preview feature. The same setting controls adherence alerts and volume spike alerts.",
+      "quote": "Use workforce alerts for adherence notifications (preview)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions; controls[1]",
+      "n": 37,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions; Governance controls",
       "type": "behaviour",
-      "claim": "Existing workforce alerts are informational notifications to supervisors and do not reroute conversations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-volume-spike-alerts",
-      "quote": "Use workforce alerts to notify supervisors when conversation volume stays above forecast for a specified number of intervals. Volume spike alerts are informational. They don't reroute conversations, change staffing, or modify the published schedule.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Existing volume-spike workforce alerts do not change staffing.",
+      "claim": "Existing volume spike alerts are informational and do not reroute conversations, change staffing or modify the published schedule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-volume-spike-alerts",
       "quote": "Volume spike alerts are informational. They don't reroute conversations, change staffing, or modify the published schedule.",
@@ -575,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Why it matters; Risk assessment: Autonomy & actions",
+      "n": 38,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions; Governance controls",
       "type": "behaviour",
-      "claim": "Existing workforce alerts do not modify the published schedule.",
+      "claim": "Existing adherence alerts are informational and do not change presence, reroute conversations or modify the published schedule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-adherence-alerts",
       "quote": "Adherence alerts are informational. They don't change presence, reroute conversations, or modify the published schedule.",
@@ -586,32 +443,43 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[1].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The workforce-alert enable control is in Copilot Service admin center at Operations > Workforce management > Intraday management > Workforce alerts (preview) > Manage > Enable workforce alerts.",
+      "n": 39,
+      "where": "Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Existing volume spike workforce alerts notify supervisors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-volume-spike-alerts",
-      "quote": "Under Operations, select Workforce management. On the Workforce management page, expand Intraday management. Next to Workforce alerts (preview), select Manage. Set Enable workforce alerts to On.",
+      "quote": "Use workforce alerts to notify supervisors when conversation volume stays above forecast for a specified number of intervals.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[1].api; Governance controls",
-      "type": "absence",
-      "claim": "No API that enables the existing workforce-alert setting is documented.",
+      "n": 40,
+      "where": "Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Existing adherence workforce alerts notify supervisors.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Dynamics 365 'Enable workforce alerts' API Dataverse entity reference Power Platform PowerShell pac admin; 'workforce alerts' 'table' 'entity reference' enable setting. Read both alert pages and pac admin excerpts; no operation setting this control found.",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-adherence-alerts",
+      "quote": "Use workforce alerts to notify supervisors when customer service representatives (service representatives or representatives) are out of adherence with their published schedule.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
+      "n": 41,
+      "where": "controls[1].ui; Governance controls: workforce alerts row",
+      "type": "admin-path",
+      "claim": "The workforce-alert switch is in Copilot Service admin center under Operations > Workforce management > Intraday management > Workforce alerts (preview) > Manage > Enable workforce alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-volume-spike-alerts",
+      "quote": "In the Copilot Service admin center site map, under Operations, select Workforce management. ... expand Intraday management. ... Next to Workforce alerts (preview), select Manage. ... Set Enable workforce alerts to On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "controls[1].note; Governance controls",
       "type": "default",
-      "claim": "Existing workforce alerts are off by default.",
+      "claim": "The existing workforce alerts setting is off by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-volume-spike-alerts",
       "quote": "Workforce alerts are turned off by default.",
@@ -619,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[1].governs; Governance controls",
+      "n": 43,
+      "where": "Governance controls",
       "type": "role",
-      "claim": "An administrator must enable workforce alerts before supervisors can access the alerts page.",
+      "claim": "Enabling existing workforce alerts is an administrator action.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-volume-spike-alerts",
       "quote": "An administrator must enable the feature before supervisors can access the Workforce alerts page in Copilot Service workspace.",
@@ -630,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Governance controls",
+      "n": 44,
+      "where": "controls[1].governs; Governance controls",
       "type": "applicability",
-      "claim": "Enable workforce alerts governs both existing volume-spike and adherence alerts.",
+      "claim": "The Enable workforce alerts setting governs both existing adherence alerts and volume spike alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-adherence-alerts",
       "quote": "The same setting controls adherence alerts and volume spike alerts.",
@@ -641,13 +509,145 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[1].note; What's changing; Risk assessment: Autonomy & actions; Governance controls",
+      "n": 45,
+      "where": "controls[1].api; Governance controls",
       "type": "absence",
-      "claim": "The documented informational workforce-alert feature is distinct from the planned autonomous agent, and Microsoft has not documented its enable setting as an Intraday Agent control.",
+      "claim": "No API operation for the Enable workforce alerts setting is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Intraday Agent' enable default security roles approval audit action limits; Dynamics 365 'Enable workforce alerts' API. Read both alert pages and WEM overview: the setting controls informational alerts, with no stated Intraday Agent applicability.",
+      "quote": "Searched: \"workforce alerts\" \"table\" \"Web API\" enable; \"workforce alerts\" \"Enable\" \"msdyn\". Read both workforce-alert articles and WEM administration settings; no operation or setting column for this switch was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].note; What's changing; Risk assessment: Autonomy & actions; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft has not documented existing informational workforce alerts or their enablement switch as controls over the Intraday Agent.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Intraday Agent\" Dynamics 365; \"Intraday Agent\" \"enable\" \"default\" \"roles\". Read both workforce-alert pages: they govern informational alerts and do not name the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Data exposure; Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "The general Dynamics 365 agent data-residency guidance covers Customer Service in the commercial public cloud.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/developer/agent-capabilities-data-residency",
+      "quote": "Applies to: Dynamics 365 Customer Service, Dynamics 365 Sales, Dynamics 365 Customer Insights, and Dynamics 365 Field Service ... This guidance applies to the listed products in the commercial public cloud.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "The general Dynamics 365 agent guidance covers Workforce Engagement Management under Customer Service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/developer/agent-capabilities-data-residency",
+      "quote": "Workforce Engagement Management capabilities are covered under Customer Service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The general agent guidance identifies Entra ID, Dataverse, Dataverse MCP and Power Platform as services processing authentication and request data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/developer/agent-capabilities-data-residency",
+      "quote": "Entra ID, Dataverse, Dataverse MCP, and Power Platform process authentication and request data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The general agent guidance says transient processing can occur outside the geography selected for Dataverse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/developer/agent-capabilities-data-residency",
+      "quote": "Agent service routing can select a healthy processing deployment, and transient processing can occur outside the geography selected for Dataverse.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Dataverse geography alone does not identify every supporting service's location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/developer/agent-capabilities-data-residency",
+      "quote": "The Dataverse geography alone doesn't identify the location of every supporting service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "behaviour",
+      "claim": "The general Dynamics 365 agent guidance says agents read and update Dataverse using the signed-in user's permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/developer/agent-capabilities-data-residency",
+      "quote": "Agents read and update Dataverse by using the signed-in user's permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Dedicated workforce-management roles are in preview and apply within the Workforce Engagement Management app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-wem-app-overview",
+      "quote": "These roles are in preview and apply only within the Workforce Engagement Management app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "The Workforce Engagement Management app's documented roles include WFM Administrator, WFM Scheduler and WFM Intraday Analyst.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-wem-app-overview",
+      "quote": "WFM Administrator, WFM Forecaster, WFM Scheduler, WFM Intraday Analyst, and WFM Service Rep for workforce management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Scope: Prerequisites; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Existing workforce-management features require an administrator to install the Workforce Management for Customer Service package in the Power Platform admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-wem-app-overview",
+      "quote": "An administrator must install the Workforce Management for Customer Service package in the Power Platform admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance guidance: After rollout",
+      "type": "availability",
+      "claim": "The existing intraday performance report is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-performance-report",
+      "quote": "Use the intraday performance report (preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The intraday performance report compares planned and actual performance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-performance-report",
+      "quote": "Supervisors and workforce managers can use the report to compare planned and actual performance interval by interval, broken out by channel and queue",
       "severity": null,
       "fix": null
     },
@@ -655,29 +655,7 @@
       "n": 58,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The existing intraday performance report is in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-performance-report",
-      "quote": "Use the intraday performance report (preview). This is a preview feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "The intraday performance report supports reviewing planned versus actual performance.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-performance-report",
-      "quote": "Supervisors and workforce managers can use the report to compare planned and actual performance interval by interval, broken out by channel and queue.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "The adherence history report supports reviewing schedule adherence over time.",
+      "claim": "The adherence history report reviews representatives' schedules against actual work activity over time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-adherence-history-report",
       "quote": "The adherence history report shows how customer service representative schedules align with actual work activity over time.",
@@ -685,35 +663,46 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Governance guidance: After rollout; Governance controls",
-      "type": "consistency",
-      "claim": "The checklist asks readers to check the intraday performance and adherence history reporting controls, but the controls table has no corresponding rows.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Check the existing preview intraday performance report and adherence history report ... Controls table: Intraday Agent availability/actions; existing workforce alerts.",
-      "severity": "minor",
-      "fix": "Remove the After rollout bullet beginning 'Check the existing preview intraday performance report and adherence history report': it asks readers to check reporting controls that have no corresponding controls-table rows."
+      "n": 59,
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "Intraday Agent-specific prerequisites are not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Intraday Agent\" Dynamics 365; \"Intraday Agent\" \"table\" \"entity reference\" \"dependencies\". Read roadmap, WEM app prerequisites and workspace requirements; none gives prerequisites specific to this agent.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 62,
+      "n": 60,
       "where": "Governance guidance: Before rollout; Governance controls",
       "type": "consistency",
-      "claim": "The checklist asks readers to take stock of workforce-management installation and use, but the controls table has no corresponding row.",
+      "claim": "The checklist's instruction to take stock of workforce-management installation and use has a corresponding controls-table row.",
       "status": "contradicted",
       "source": "page",
       "quote": "Check whether workforce management is already installed and in use in your environments ... Controls table: Intraday Agent availability/actions; existing workforce alerts.",
       "severity": "minor",
-      "fix": "Remove the Before rollout bullet beginning 'Check whether workforce management is already installed and in use in your environments': the installation/enablement control it asks readers to check has no corresponding controls-table row."
+      "fix": "Remove the Before rollout bullet beginning 'Check whether workforce management is already installed and in use in your environments': the installation and enablement control it asks readers to check has no corresponding controls-table row."
+    },
+    {
+      "n": 61,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist's instruction to check the intraday performance and adherence history reports has corresponding controls-table rows.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check the existing preview intraday performance report and adherence history report ... Controls table: Intraday Agent availability/actions; existing workforce alerts.",
+      "severity": "minor",
+      "fix": "Remove the After rollout bullet beginning 'Check the existing preview intraday performance report and adherence history report': the reporting controls it asks readers to check have no corresponding controls-table rows."
     }
   ],
   "precheck": {
-    "at": "2026-12-06T02:10:55.672Z",
+    "at": "2026-12-21T02:57:28.225Z",
     "summary": {
       "links": 8,
-      "unreachable": 7,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -726,38 +715,38 @@
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-volume-spike-alerts",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-adherence-alerts",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-wem-app-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/developer/agent-capabilities-data-residency",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/customer-service/implement/customer-service-workspace-system-requirements",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-performance-report",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-adherence-history-report",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -766,7 +755,7 @@
         "side": "ui",
         "governs": "Whether supervisors can use the existing workforce alerts (informational, not the agent)",
         "docs": "https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-volume-spike-alerts",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Operations",
           "Workforce management",
@@ -775,14 +764,7 @@
           "Manage",
           "Enable workforce alerts"
         ],
-        "missing": [
-          "Operations",
-          "Workforce management",
-          "Intraday management",
-          "Workforce alerts",
-          "Manage",
-          "Enable workforce alerts"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -802,6 +784,12 @@
     },
     {
       "date": "2026-11-25",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-06",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

@@ -103,15 +103,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -207,9 +209,9 @@ cost: Low. Planner is included in the Microsoft 365 and Office 365 plans Microso
 impact: Medium. Any Outlook on the web or new Outlook for Windows user can add Planner from Apps, so task-heavy teams and Copilot-licensed users who use Planner Agent are the ones who notice.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support; Governance controls / applicability: Microsoft's app usage FAQ advises blocking the app in both Teams admin center and Microsoft 365 admin center. | Found: Block the app in both the Teams admin center and the Microsoft 365 admin center. If your organization uses Unified app management, settings made in one admin center sync with the other. This synchronization doesn't prevent passive usage. | Fix: Replace the blanket advice in Risk assessment and Governance controls with: 'Microsoft's app usage FAQ advises blocking in both admin centres; its app-management overview clarifies that tenants not migrated to unified app management must block in both, while migrated tenants can block in either. Synchronization does not prevent passive usage.' Cite https://learn.microsoft.com/microsoftteams/manage-apps-across-m365 alongside the existing app usage FAQ. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-teams-apps-usage
-- [supported, minor] controls[0].note; Governance controls: applicability; Open questions / applicability: The correctly documented general Planner app block is presented with a caveat that its effect in Outlook is not stated. | Found: Ensures org-wide defaults for both admin centers are in sync and governs agent and app availability and installation across Teams, Outlook, and Microsoft Copilot apps | Fix: Replace the final sentence of controls[0].note, and its repeated caveat after the table, with: 'For tenants migrated to unified agent and app management, app status, availability and installation settings synchronize between Teams admin center and Microsoft 365 admin center and govern availability and installation across Teams, Outlook and Microsoft Copilot apps; synchronization does not prevent passive usage.' Keep the Teams Administrator or Global Administrator qualifier. Cite https://learn.microsoft.com/microsoftteams/uam-tac-mac in sources. In Open questions, replace the Teams-block question with: 'After blocking Planner, does passive Planner content remain visible in Outlook? Does setting IsPlannerAllowed to $false remove Planner from Apps in Outlook?' | Source: https://learn.microsoft.com/microsoftteams/uam-tac-mac
+- [supported, minor] controls[0].note; Governance controls; Open questions / applicability: The general Planner app block is documented, but its effect on Outlook availability is presented as unconfirmed. | Found: Ensures org-wide defaults for both admin centers are in sync and governs agent and app availability and installation across Teams, Outlook, and Microsoft Copilot apps | Fix: Replace the final sentence of controls[0].note and the repeated caveat after the table with: 'For tenants migrated to unified agent and app management, app status, availability and installation settings synchronize between Teams admin center and Microsoft 365 admin center and govern availability and installation across Teams, Outlook and Microsoft Copilot apps; synchronization does not prevent passive usage.' Keep the role qualifier. Cite https://learn.microsoft.com/microsoftteams/uam-tac-mac. Replace the first Open question with: 'After blocking Planner, does passive Planner content remain visible in Outlook? Does setting IsPlannerAllowed to $false remove Planner from Apps in Outlook?' | Source: https://learn.microsoft.com/microsoftteams/uam-tac-mac
+- [supported, minor] Risk assessment: Change & support; Governance controls / applicability: Microsoft's app usage FAQ advises blocking an app in both Teams admin center and Microsoft 365 admin center. | Found: Block the app in both the Teams admin center and the Microsoft 365 admin center. | Fix: Replace the blanket advice in Risk assessment and Governance controls with: 'Microsoft's app usage FAQ advises blocking in both admin centres; its app-management overview clarifies that tenants not migrated to unified app management must block in both, while migrated tenants can block in either. Synchronization does not prevent passive usage.' Cite https://learn.microsoft.com/microsoftteams/manage-apps-across-m365 alongside the existing app usage FAQ. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-teams-apps-usage
 -->

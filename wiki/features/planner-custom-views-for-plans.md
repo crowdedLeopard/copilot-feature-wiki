@@ -69,15 +69,17 @@ changes:
     note: "Corrected the description of the IsPlannerAllowed switch: it is a coarse alternative that turns off basic plans in Planner in Teams and on the web, not the only off switch. Licensing model set to included."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 38 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
+  claims: 38
+  confirmed: 37
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -170,8 +172,8 @@ cost: Low. The only cost the sources show is admin and change-management time; w
 impact: Medium. Team leads and project managers who run triage and tracking in Planner on the web are the ones who will notice; other users see no change unless they use saved views.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / default: Other users see no change unless they use saved views. | Found: Searched: Planner custom saved views availability on by default existing plans unchanged users roles permissions save views. Read roadmap record, Planner for admins and service description; none guarantees an unchanged experience for users who do not use saved views. | Fix: Remove '; other users see no change unless they use saved views' from the impact rationale. Keep the first clause as the impact judgement: 'Medium. Team leads and project managers who run triage and tracking in Planner on the web are the ones who will notice.' This removes the unsupported default-behaviour guarantee and agrees with defaultState: unknown.
+- [unsupported, minor] rationale: impact / default: Other users see no change unless they use saved views. | Found: Searched: "Planner" "custom views" "default" "role"; "Planner" "saved views" license personal shared limit default price. Read roadmap, Planner for admins, feature details and service description; none guarantees unchanged behaviour for users who do not use saved views. | Fix: Remove '; other users see no change unless they use saved views' from the impact rationale. Retain: 'Medium. Team leads and project managers who run triage and tracking in Planner on the web are the ones who will notice.' This removes the unsupported arrival-behaviour guarantee and agrees with defaultState: unknown.
 -->
