@@ -51,15 +51,17 @@ changes:
     note: "New briefing: planned font colour, highlight colour and recently used fonts in Outlook for Android compose, with no documented admin control."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 35 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 36 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 35
-  confirmed: 34
+  claims: 36
+  confirmed: 35
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -152,10 +154,10 @@ cost: Low. The options come inside Outlook for iOS and Android, which Microsoft 
 impact: Medium. People who write email in Outlook for Android (and iOS, which the record also lists) will see new formatting options; administrators see nothing to configure.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: first paragraph / behaviour: The recently used fonts list will appear at the top of the font list. | Found: Searched: Outlook Android "recently used" "top" "font"; Outlook Android "recently used fonts" "highlight". Read roadmap, Outlook mobile release notes and app configuration settings; none states a position at the top. | Fix: Replace 'a list of recently used fonts at the top of the font list' with 'easy access to recently used fonts in the font list'.
+- [unsupported, major] What's changing: first paragraph / behaviour: Recently used fonts will appear at the top of the font list. | Found: Searched: Outlook Android "recently used fonts" "top" "highlight". Read the roadmap record and searched Outlook mobile release notes and app configuration settings for font, highlight and recently used; none states a position at the top. | Fix: Replace 'a list of recently used fonts at the top of the font list' with 'easy access to recently used fonts in the font list'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters: desktop-client comparison / behaviour: Desktop Outlook supports font and colour formatting, the factual premise of the comparison with Android. | Found: Outlook allows you to change the font, color, size, and style for new messages and replies and forwards independently. | Fix: Cite https://support.microsoft.com/en-us/office/change-the-default-font-or-text-color-for-email-messages-in-outlook-1aabb236-01d4-4faf-b998-a4087da3ceab for the desktop-formatting comparison, or remove that comparison. | Source: https://support.microsoft.com/en-us/office/change-the-default-font-or-text-color-for-email-messages-in-outlook-1aabb236-01d4-4faf-b998-a4087da3ceab
+- [supported, minor] Why it matters: desktop-client comparison / behaviour: Desktop Outlook supports font and colour formatting. | Found: Click Font next to each section to choose your preferred font style, size, and color. | Fix: Remove 'It brings Outlook for Android's compose formatting closer to the desktop clients, which tends to reduce "how do I make this red?" questions rather than create new ones.' | Source: https://learn.microsoft.com/answers/a/12225630
 -->

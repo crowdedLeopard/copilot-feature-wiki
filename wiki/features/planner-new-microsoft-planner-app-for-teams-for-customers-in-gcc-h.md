@@ -77,15 +77,17 @@ changes:
     note: "New briefing for the new Planner app in Teams in GCC High, with licensing, the Project for the web caveat and the two documented availability controls."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 51
+  claims: 56
+  confirmed: 55
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -181,10 +183,11 @@ cost: Low. The Office 365 US Government service description lists Microsoft Plan
 impact: Medium. Teams users who track tasks see a new app with My Day, My Tasks and My Plans; admins and the service desk field the questions.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing: Premium features; Scope: Users; rationale: cost / licensing: Premium capabilities require a premium licence such as Planner Plan 1, Project Plan 3 or Project Plan 5. | Found: Users with a Planner premium license such as Planner Plan 1, Project Plan 3, or Project Plan 5, can use the premium capabilities in Planner. | Fix: Use the current subscription names 'Planner Plan 1, Planner and Project Plan 3, or Planner and Project Plan 5' wherever the premium licences are named. Cite https://learn.microsoft.com/office365/servicedescriptions/project-online-service-description/project-web-service-description, which uses those names; the Teams article retains the older names. | Source: https://learn.microsoft.com/microsoftteams/manage-planner-app
-- [supported, minor] Governance controls prose: specific users / applicability: The Teams Planner admin page points to custom app permission policies to allow or block Planner for specific users. | Found: To allow or block specific users in your organization from using Planner, make sure Planner is turned on for your organization on the Manage apps page, and then create a custom policy for app permissions and assign it to those users. | Fix: Add: 'The linked app permission policy documentation says permission policies no longer apply after an organisation moves to app centric management; organisations where policies are still available can continue using them.' Cite https://learn.microsoft.com/microsoftteams/teams-app-permission-policies. | Source: https://learn.microsoft.com/microsoftteams/manage-planner-app
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks administrators to check eDiscovery searches, but the controls table has no corresponding control. | Found: After rollout: 'Confirm eDiscovery searches cover where the app's content is stored'. The controls table lists only Teams app availability and the organisation-wide Planner switch. | Fix: Remove the 'Confirm eDiscovery searches cover...' checklist bullet; the storage facts remain in Risk assessment. This reconciles the checklist with the existing table without adding an unverified control row.
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Premium features; Scope: Users; rationale: cost / licensing: Premium capabilities require a premium licence such as Planner Plan 1, Project Plan 3 or Project Plan 5. | Found: Users with a Planner premium license such as Planner Plan 1, Project Plan 3, or Project Plan 5, can use the premium capabilities in Planner. | Fix: Replace the named subscriptions with 'Planner Plan 1, Planner and Project Plan 3, or Planner and Project Plan 5' wherever they occur. The already-cited https://learn.microsoft.com/office365/servicedescriptions/project-online-service-description/project-web-service-description uses these names; the Teams article retains older names. | Source: https://learn.microsoft.com/microsoftteams/manage-planner-app
+- [supported, minor] Why it matters: flagged emails from Exchange / behaviour: The flagged emails surfaced by Planner come from Exchange. | Found: Microsoft Exchange Online is a hosted messaging solution that delivers email, calendar, contacts, and tasks ... each user subscription has its own mailbox. Folders and messages in these mailboxes reside at a Microsoft datacenter. | Fix: Cite https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description for the Exchange email storage premise in Why it matters. | Source: https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description
+- [supported, minor] Governance controls prose: specific users / applicability: The Teams Planner admin page points to custom app permission policies for allowing or blocking specific users. | Found: To allow or block specific users in your organization from using Planner, make sure Planner is turned on for your organization on the Manage apps page, and then create a custom policy for app permissions and assign it to those users. | Fix: Add: 'Permission policies no longer apply after an organisation moves to app centric management; organisations where policies are still available can continue using them.' The qualification is stated at the already-linked https://learn.microsoft.com/microsoftteams/teams-app-permission-policies. | Source: https://learn.microsoft.com/microsoftteams/manage-planner-app
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks administrators to check eDiscovery searches, but the controls table has no corresponding control. | Found: After rollout: 'Confirm eDiscovery searches cover where the app's content is stored'. The controls table lists only Teams app availability and the organisation-wide Planner switch. | Fix: Remove the 'Confirm eDiscovery searches cover...' checklist bullet. Keep the separately supported content-storage facts; do not add a control row.
 -->

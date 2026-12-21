@@ -78,16 +78,18 @@ changes:
     note: "New briefing: planned inline comments and notifications for Markdown files, with the existing tenant switches for file comments and notifications."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 41 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 38
-  unconfirmed: 0
+  claims: 41
+  confirmed: 40
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "0429f945d6b4dfde5e837360b11182be"
@@ -180,9 +182,11 @@ cost: Low. The only cost the sources show is admin and support time. No licence 
 impact: Medium. People who keep Markdown files in OneDrive and SharePoint, such as technical writers and engineering teams, notice new comments and notifications; other users are unaffected.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Comments and notifications are made by people and nothing acts on its own. | Found: Searched: SharePoint OneDrive Markdown inline comments notifications default rollout storage licensing price meter 566202; "Markdown" "inline" "SharePoint". Read roadmap and notifications page; neither establishes the categorical claim that nothing acts on its own. | Fix: Replace the bullet with: 'No autonomous actions are described in the roadmap item; it describes users leaving comments and receiving notifications.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing / licensing: The licensing model is included in the existing product entitlement. | Found: OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan. | Fix: Keep licensing.model as included. Add to licensing.notes and the Licence bullet: 'OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan.' Retain the narrower statement that no licensing specific to Markdown comments is published. | Source: https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description
-- [supported, minor] controls[0].note; Risk assessment: Change & support; Governance controls; Open questions / applicability: The existing tenant control governs file commenting, with a caveat that coverage of Markdown inline comments is not stated. | Found: Disables or enables commenting functionality on the files. PARAMVALUE: True | False | Fix: Replace the applicability caveat in controls[0].note and its rendered copy with: 'SharePoint Online administrator. The reference describes this tenant setting as disabling or enabling commenting functionality on files.' Use that general reach in the prose instead of saying the general file-comment control is unconfirmed; retain the practical advice to test Markdown inline-comment behaviour. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant
+- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing / licensing: The licensing model is included in the existing product entitlement. | Found: OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan. | Fix: Keep licensing.model as included. Add to licensing.notes and the Licence bullet: 'OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan.' Keep the narrower absence of feature-specific licensing. | Source: https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description
+- [supported, minor] controls[0].note; Risk assessment: Change & support; Governance controls; Open questions / applicability: The tenant control governs file commenting, with a caveat that coverage of Markdown inline comments is not stated. | Found: Disables or enables commenting functionality on the files. PARAMVALUE: True | False | Fix: Replace controls[0].note and its rendered copy with: 'SharePoint Online administrator. The reference describes this tenant setting as disabling or enabling commenting functionality on files.' Replace the matching prose caveat with that general reach; retain advice and questions about testing Markdown inline-comment behaviour. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant
 -->

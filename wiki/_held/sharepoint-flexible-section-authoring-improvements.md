@@ -66,18 +66,20 @@ changes:
     note: "Corrected unsupported statements: the Data exposure and Autonomy & actions bullets, the risk and impact rationales and the Why it matters opening now say only what Microsoft's blog states."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 46 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-09"
+  status: "held"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
+  claims: 46
+  confirmed: 45
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "3932734544b3b24c80f9971d488b8178"
 ---
 
@@ -164,4 +166,10 @@ Microsoft documents no tenant or site setting that turns Flexible Sections or th
 risk: Low. These are page-editor tools for authors; Microsoft describes conversion to a Flexible Section as non-destructive.
 cost: Low. Pages are listed in the SharePoint service description as available in every plan that includes SharePoint; the only cost is the time to brief page authors.
 impact: Medium. Page and news authors notice the new guides and the conversion option.
+-->
+
+<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].api; Governance controls: table / absence: Automation for the tenant-wide modern-page creation setting is not yet documented. | Found: PATCH https://graph.microsoft.com/v1.0/admin/sharepoint/settings ... isSitePagesCreationEnabled | Boolean | Indicates whether creating new modern pages is allowed on SharePoint sites. | Fix: Replace controls[1].api null with kind 'graph', call 'PATCH /v1.0/admin/sharepoint/settings', and docs 'https://learn.microsoft.com/graph/api/sharepointsettings-update?view=graph-rest-1.0'. Append to the row note: 'The request body sets isSitePagesCreationEnabled.' Reflect the same call in the rendered table and cite this reference. | Source: https://learn.microsoft.com/graph/api/sharepointsettings-update?view=graph-rest-1.0
 -->

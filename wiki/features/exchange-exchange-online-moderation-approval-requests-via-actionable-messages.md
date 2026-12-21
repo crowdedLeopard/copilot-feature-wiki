@@ -97,15 +97,17 @@ changes:
     note: "Corrected who approves moderated mail: distribution-group owners approve when no moderators are set; qualified the expiry notice to senders, which may not arrive during heavy usage."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-10"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 47
+  confirmed: 47
   unconfirmed: 0
   contradicted: 0
   attempts: 0

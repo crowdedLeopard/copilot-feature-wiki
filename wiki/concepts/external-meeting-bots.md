@@ -69,14 +69,16 @@ changes:
     note: "New page: how Teams detects external meeting bots, the three meeting policy modes, the registered-bot allowlist and the lobby admission setting."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 55
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -156,8 +158,8 @@ Managing meeting policies needs the Teams Administrator or Teams Communications 
 - Will audit records or a Teams admin center report show which bots were detected, admitted or blocked?
 - Does any licence requirement apply to detection or blocking?
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].api / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -UsersCanAdmitFromLobby <value> controls who can admit from the lobby. | Found: ### -UsersCanAdmitFromLobby This policy controls who can admit from the lobby. | Fix: Keep the documented command. Append to controls[2].note: 'The cmdlet reference documents this parameter; the baseline-protection guide instead says to manage this setting through the Teams admin center.' The conflicting text is 'You must manage this setting through the Teams admin center' at https://learn.microsoft.com/microsoftteams/configure-meetings-baseline-protection. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps
+- [supported, minor] controls[2].api / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -UsersCanAdmitFromLobby <value> controls who can admit from the lobby. | Found: ### -UsersCanAdmitFromLobby This policy controls who can admit from the lobby. | Fix: Keep the command. Append to controls[2].note and its rendered note: 'The cmdlet reference documents this parameter; the baseline-protection guide instead says to manage this setting through the Teams admin center.' The conflicting text is 'You must manage this setting through the Teams admin center' at https://learn.microsoft.com/microsoftteams/configure-meetings-baseline-protection. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps
 -->

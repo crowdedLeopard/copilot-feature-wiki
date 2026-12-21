@@ -77,16 +77,18 @@ changes:
     note: "New briefing: teammates' calendars shown automatically in new Outlook's calendar pane, with each calendar's Default permission as the control on what colleagues see."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-09"
+  status: "verified-with-gaps"
+  date: "2026-12-21"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 40
-  unconfirmed: 0
+  claims: 45
+  confirmed: 44
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "0db3f69819b479e007d5db80b6a476fe"
@@ -179,4 +181,10 @@ The Default entry is set per calendar, not per tenant: Microsoft documents it as
 risk: Low. The roadmap describes where teammates' calendars are listed, not a change to who may read them; each calendar's Default permission entry still sets what colleagues without their own entry can see.
 cost: Low. The Exchange Online service description lists Outlook on the web in every plan in its table; the only cost shown is admin time and user communication.
 impact: High. The roadmap says teammates' calendars are displayed automatically, so most users of the new Outlook will see new entries in their calendar list.
+-->
+
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Why it matters: first paragraph / behaviour: Most staff use this calendar screen daily. | Found: Searched: 'Outlook calendar most employees staff use daily usage calendar navigation'; read Outlook calendar API overview and Manage your calendar in new Outlook for Windows training results. They describe calendar capabilities, not the proportion of staff using this screen daily. | Fix: Replace 'This is a visible change to a screen most staff use daily, and it arrives without an administrator acting' with 'This is a visible change to the calendar navigation pane, and it arrives automatically'.
 -->

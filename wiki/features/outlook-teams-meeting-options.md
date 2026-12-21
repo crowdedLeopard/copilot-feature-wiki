@@ -88,15 +88,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 38
+  claims: 41
+  confirmed: 40
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -193,9 +195,9 @@ cost: Low. The Teams Meeting button in Outlook for Mac needs Outlook activated w
 impact: Medium. Mac users who schedule Teams meetings from Outlook notice a changed invite-writing experience; Windows, web and mobile users are not named in the roadmap item.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: At rollout / behaviour: Meeting options changes affect the specific meeting rather than changing tenant meeting policy. | Found: A meeting organizer can change the settings for a specific meeting from the meeting options. | Fix: Add https://learn.microsoft.com/microsoftteams/platform/apps-in-teams-meetings/teams-apps-in-meetings#user-roles-in-teams-meeting to sources for the At rollout statement that changes apply to that meeting only. | Source: https://learn.microsoft.com/microsoftteams/platform/apps-in-teams-meetings/teams-apps-in-meetings#user-roles-in-teams-meeting
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist asks readers to decide on meeting templates or sensitivity labels, but neither enforcement control appears in the controls table. | Found: Identify meetings whose lobby settings must not change, and decide whether a meeting template or sensitivity label (Teams Premium) is needed to enforce them. ... Controls: Outlook scheduling; lobby default; separate Meeting Options button switch. | Fix: Remove the Before rollout bullet beginning 'Identify meetings whose lobby settings must not change'. Retain the documented enforcement explanation in the prose and existing control note; do not add a control row.
+- [supported, minor] Governance guidance: At rollout / behaviour: Meeting options changes affect the specific meeting rather than changing tenant meeting policy. | Found: A meeting organizer can change the settings for a specific meeting from the [**meeting options**] | Fix: Add https://learn.microsoft.com/microsoftteams/platform/apps-in-teams-meetings/teams-apps-in-meetings#user-roles-in-teams-meeting to sources for the At rollout statement that changes apply to that meeting only. | Source: https://learn.microsoft.com/microsoftteams/platform/apps-in-teams-meetings/teams-apps-in-meetings#user-roles-in-teams-meeting
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks readers to decide on meeting templates or sensitivity labels, but neither enforcement control appears in the controls table. | Found: Identify meetings whose lobby settings must not change, and decide whether a meeting template or sensitivity label (Teams Premium) is needed to enforce them. ... Controls: Outlook scheduling; lobby default; separate Meeting Options button switch. | Fix: Remove the Before rollout bullet beginning 'Identify meetings whose lobby settings must not change'. Retain the documented enforcement explanation in the prose and existing control note; do not add a control row.
 -->

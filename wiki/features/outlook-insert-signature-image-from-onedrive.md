@@ -89,15 +89,17 @@ changes:
     note: "Corrected: prerequisites and roles now read as not yet published, the Intune app protection rows are no longer said to exclude this feature, and both Intune paths now include the Basics and Apps wizard pages."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-09"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 42
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
   contradicted: 0
   attempts: 0

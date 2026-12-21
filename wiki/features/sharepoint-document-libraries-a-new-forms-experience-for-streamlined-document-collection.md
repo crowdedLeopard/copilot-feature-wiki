@@ -61,17 +61,19 @@ changes:
     note: "Corrected: removed the claims that label, retention and DLP coverage of form-submitted files is undocumented, and qualified the Copilot licence note as applying to document generation forms in the AI in SharePoint public preview."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-21"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 41
+  claims: 38
+  confirmed: 37
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "c13b616f7ebaac79a4f1bc37a59c0975"
 ---
@@ -162,8 +164,8 @@ cost: Low. Using SharePoint needs a licence that includes SharePoint; Microsoft 
 impact: Medium. Site owners and teams that collect documents (HR, procurement, project offices) will build forms; people sent a form link see a new way to submit files.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Autonomy & actions; Governance guidance: After rollout / behaviour: The When a form is submitted trigger supports list forms, file upload forms and document generation forms. | Found: ### When a form is submitted (preview) - Operation ID: - GetOnNewItemsFromForm This operation triggers a flow when a list, document generation, or file upload form is submitted. | Fix: Use **When a form is submitted (preview)** wherever the briefing names the trigger, and add https://learn.microsoft.com/connectors/sharepointonline/ to sources. That current reference marks the trigger itself as preview, separately from the AI in SharePoint preview distinction. | Source: https://learn.microsoft.com/connectors/sharepointonline/
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The pilot checklist names sensitivity and retention controls that have no corresponding controls-table rows. | Found: confirm where the file lands, who can see it and whether the library's sensitivity label and retention apply. Controls table: Whether forms in document libraries are available in the tenant or on a site | Fix: Remove 'and whether the library's sensitivity label and retention apply' from the At rollout pilot bullet. Those controls have no table rows; do not add rows as part of this correction.
 -->

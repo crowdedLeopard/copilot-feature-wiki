@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap: Microsoft Teams: Schedule Teams Channel Meeting from Win32"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=571389"
     kind: "roadmap"
+  - title: "Release notes for Microsoft Teams"
+    url: "https://learn.microsoft.com/officeupdates/teams-admin"
+    kind: "learn"
   - title: "Manage who can start instant meetings and schedule meetings"
     url: "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings"
     kind: "learn"
@@ -78,7 +81,7 @@ controls:
     note: "Use Channel meeting scheduling to decide who can create channel meetings at all."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-21"
 roadmapModified: "2026-11-17T18:36:41"
 changes:
   - date: "2026-12-04"
@@ -93,26 +96,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 40 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-21"
+    note: "Corrected: What's changing now cites the December 16, 2026 Teams admin release notes, which confirm the feature; the Teams Meeting add-in page still says channel meetings must be scheduled in Teams."
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-21"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 39
+  claims: 47
+  confirmed: 47
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "6026fad787b81b9077f4fbb9fb3bb9bd"
+  contradicted: 0
+  attempts: 0
+  hash: "3be19d94d04b2e195cd02c3da4e09bb7"
 ---
 
 ## What's changing
 
 Organisers can schedule a Microsoft Teams channel meeting from classic Outlook on Windows, rather than only from Teams. The roadmap item states that "users can now schedule Teams Channel Meetings from Win32 (Outlook classic client)", and names no step an administrator must take. A channel meeting is one that, in Microsoft's words, "everybody in a team can see", join and use the chat of.
 
-Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. The Learn page on the Teams Meeting add-in still says, at the time of writing (December 2026), that the add-in "is for scheduled meetings with specific participants, not for meetings in a channel. Your users must schedule channel meetings within Teams." The roadmap and Learn therefore disagree, and the Learn page has not caught up with the rollout.
+Microsoft Learn's December 16, 2026 Teams admin release notes confirm that users can now schedule Teams channel meetings from classic Outlook for Windows. The Learn page on the Teams Meeting add-in still says, at the time of writing (December 2026), that the add-in "is for scheduled meetings with specific participants, not for meetings in a channel. Your users must schedule channel meetings within Teams." The add-in page therefore disagrees with the roadmap and the release notes, and has not caught up with the rollout.
 
 The roadmap item is **Rolling out**, with a target of November CY2026, for General Availability and Targeted Release in the Worldwide (Standard Multi-Tenant) cloud. Its description names the Windows (Win32) classic client, while its platform list gives Desktop and Mac.
 
@@ -194,10 +201,4 @@ Both rows are per-user Teams meeting policy settings and can be changed by a Tea
 risk: Low. Channel meetings already exist in Teams under the Channel meeting scheduling policy; this adds a place to create them, so the main exposure is a meeting posted to a wider channel than the organiser meant.
 cost: Low. The Teams service description lists meetings and standard channels in Teams Business and Enterprise plans, and no separate licence or meter is published for this option. The cost is admin time and user communication.
 impact: Medium. Meeting organisers who work in classic Outlook see a new scheduling choice, and channel members start seeing meetings created from Outlook in their channels.
--->
-
-<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn does not describe this feature yet, so its behaviour is known only from the roadmap. | Found: December 16, 2026 Schedule Teams channel meetings from classic Outlook: Users can now schedule Teams channel meetings from classic Outlook for Windows. | Fix: Replace 'Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description.' with 'Microsoft Learn's December 16, 2026 Teams admin release notes confirm that users can now schedule Teams channel meetings from classic Outlook for Windows.' Add https://learn.microsoft.com/officeupdates/teams-admin to sources. Retain the narrower warning that the add-in article still says channel meetings must be scheduled within Teams. | Source: https://learn.microsoft.com/officeupdates/teams-admin
 -->

@@ -65,15 +65,17 @@ changes:
     note: "Added the Supported accounts page's conflicting guidance on accounts without Outlook client-app licences; target date updated to January CY2027 to match the roadmap record."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+  - date: "2026-12-21"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-09"
+  date: "2026-12-21"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 45
+  confirmed: 45
   unconfirmed: 0
   contradicted: 0
   attempts: 0

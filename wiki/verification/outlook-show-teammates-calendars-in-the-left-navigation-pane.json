@@ -2,8 +2,8 @@
   "slug": "outlook-show-teammates-calendars-in-the-left-navigation-pane",
   "roadmapId": 495468,
   "title": "Outlook: teammates' calendars shown automatically in the calendar navigation pane",
-  "status": "verified",
-  "date": "2026-12-09",
+  "status": "verified-with-gaps",
+  "date": "2026-12-21",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 40,
-    "confirmed": 40,
-    "unconfirmed": 0,
+    "claims": 45,
+    "confirmed": 44,
+    "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
-    "major": 0,
+    "major": 1,
     "minor": 0
   },
-  "summary": "The briefing passes: its rollout facts match the roadmap, and Microsoft documentation supports the calendar-permission controls and product-level licensing. Independent searches found no documented switch or feature-specific licensing statement for the new teammates' calendar view; the briefing appropriately leaves its detailed behaviour open.",
+  "summary": "The roadmap details, automatic default and calendar-permission controls are supported. Searches confirmed the narrowly stated documentation gaps; the assertion that most staff use the calendar screen daily is unsupported and should be removed.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Why it matters; Scope; rationale: impact",
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "Microsoft plans to display teammates' calendars automatically in new Outlook's left navigation pane.",
+      "claim": "This roadmap item concerns Outlook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "Microsoft plans to display teammates' calendars automatically in the new Outlook's left navigation pane.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can now see their teammates' calendars (including peers, direct reports, and managers) automatically displayed in the left navigation pane of the new outlook.",
@@ -36,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 3,
       "where": "summary; What's changing; Scope",
       "type": "record",
-      "claim": "The teammates named in the roadmap include peers, direct reports and managers.",
+      "claim": "The calendars displayed include those of peers.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "including peers, direct reports, and managers",
@@ -47,10 +58,43 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
+      "where": "summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The calendars displayed include those of direct reports.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "including peers, direct reports, and managers",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The calendars displayed include those of managers.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "including peers, direct reports, and managers",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The default state is on: the calendars appear automatically rather than requiring users to add them.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now see their teammates' calendars (including peers, direct reports, and managers) automatically displayed in the left navigation pane of the new outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: status; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap status remains In development.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -58,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The listed release phase is General Availability.",
@@ -69,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 9,
       "where": "front matter: targetDate; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap target is May CY2026, which is past as of the December 2026 run.",
+      "claim": "The target is May CY2026, which has passed by the December 21, 2026 run date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"May CY2026\"",
@@ -80,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 10,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record supplies no preview date.",
+      "claim": "The record provides no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -91,18 +135,7 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
@@ -113,10 +146,21 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 12,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap description carries the #newoutlookforwindows tag.",
+      "claim": "The description carries the newoutlookforwindows tag.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "#newoutlookforwindows",
@@ -124,73 +168,84 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: defaultState; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "The default state is on: the planned calendars appear automatically rather than requiring users to add them.",
+      "n": 14,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-04-07T23:15:03.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Users can now see their teammates' calendars (including peers, direct reports, and managers) automatically displayed in the left navigation pane of the new outlook.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this specific new teammates' calendar feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook teammates calendars; new Outlook teammates calendars left navigation pane manager direct reports remove permissions; 495468. Opened release-notes-outlook-new and managers-team-calendar-not-shown; neither documents this new view.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented how this new feature determines peers, direct reports and managers.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook teammates manager calendar group limit; new Outlook peers direct reports calendars limit remove. Opened managers-team-calendar-not-shown and searched release-notes-outlook-new; results document classic Outlook, not this feature's relationship selection.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented how many calendars this new feature adds.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook teammates manager calendar group limit; new Outlook peers direct reports calendars limit remove. Read managers-team-calendar-not-shown and searched release-notes-outlook-new; no count limit for the new view was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether users can remove the automatically listed teammates' calendars.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook team calendars hide; new Outlook peers direct reports calendars limit remove. Read managers-team-calendar-not-shown and searched release-notes-outlook-new; no removal rule for this new feature was found.",
+      "quote": "\"modified\": \"2026-04-07T23:15:03\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; Open questions",
+      "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft has not documented how much this new view displays, including with None or AvailabilityOnly on the Default entry.",
+      "claim": "No Message Center post was supplied with this task.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: new Outlook teammates calendars Default AvailabilityOnly None visible; new Outlook teammates calendars left navigation pane manager direct reports remove permissions. Read calendar permission articles and searched release-notes-outlook-new; no new-view rendering rule was found.",
+      "quote": "Searched: the supplied task, roadmap record and pre-check file; none supplies a Message Center post or an act-by date.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this specific teammates-calendar feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"teammates\" \"calendars\" \"new Outlook\"'; opened new Outlook release notes, Policy Management, Manage your Calendar surface, and Share and delegate your calendar. No documentation for this specific feature was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented how this feature identifies peers, direct reports and managers.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook teammates calendars left navigation pane organization directory manager attribute'; read managers-team-calendar-not-shown and new Outlook release notes. The former describes classic Outlook, not this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published how many teammates' calendars this feature adds.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook \"teammates\" calendars remove hide permissions direct reports manager limit'; read managers-team-calendar-not-shown and new Outlook release notes. No calendar-count limit for this feature was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether users can remove the automatically listed teammates' calendars.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook \"teammates\" calendars remove hide permissions direct reports manager limit'; opened new Outlook release notes, calendar-surface training and Policy Management. No feature-specific removal or persistence behavior was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described how much of each calendar this new navigation feature displays.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook \"teammates\" calendars remove hide permissions direct reports manager limit'; read new Outlook release notes and calendar-sharing training. General sharing permissions are documented, but this feature's displayed view is not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Classic Outlook has a Show Manager's Team Calendars option.",
@@ -201,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 22,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The related classic Outlook behaviour depends on the Manager attribute being configured.",
+      "claim": "The classic Outlook manager-team calendar feature depends on the Manager attribute being configured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/outlook/calendaring/managers-team-calendar-not-shown",
       "quote": "This issue may occur for one of the following reasons: ... The Manager attribute in Active Directory isn't configured.",
@@ -212,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 23,
       "where": "What's changing; Risk assessment: Change & support; Open questions",
       "type": "behaviour",
-      "claim": "Classic Outlook does not display a manager's team calendar when the manager has more than 100 direct reports.",
+      "claim": "Classic Outlook does not display the manager's team calendar when the manager has more than 100 direct reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/outlook/calendaring/managers-team-calendar-not-shown",
       "quote": "If a manager has more than 100 direct reports listed in Active Directory, Outlook doesn't display the manager's team calendar. This is by design.",
@@ -223,65 +278,21 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 24,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "absence",
-      "claim": "Microsoft has not said whether the classic Manager-attribute and direct-report rules apply to this new feature.",
+      "claim": "Microsoft has not stated that classic Outlook's Manager-attribute and direct-report rules apply to this new feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: new Outlook teammates manager calendar group limit; new Outlook peers direct reports calendars limit remove. Read managers-team-calendar-not-shown and searched release-notes-outlook-new; no text extends those classic rules to this new view.",
+      "quote": "Searched: 'Outlook teammates calendars left navigation pane organization directory manager attribute' and 'Outlook \"teammates\" calendars remove hide permissions direct reports manager limit'; read classic troubleshooting and new Outlook release notes. No applicability statement was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "Why it matters; Risk assessment; controls[1].governs; Governance controls; rationale: risk",
-      "type": "behaviour",
-      "claim": "The Default calendar permission entry applies to authenticated users in the organisation without an explicit entry.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/manage-calendar-permissions",
-      "quote": "The Default entry applies to authenticated users in the organization who don't have an explicit entry.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Why it matters; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "Calendar folder permissions determine the calendar information a colleague can read.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/understand-calendar-delegate-permissions",
-      "quote": "A calendar permission entry grants a named role or a set of granular rights to a user. ... A calendar role grants access only to the calendar folder.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "AvailabilityOnly permits free/busy viewing without meeting details.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/understand-calendar-delegate-permissions",
-      "quote": "AvailabilityOnly | Free/busy only | No | No | No | View availability without meeting details.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "LimitedDetails permits free/busy, subject and location.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/understand-calendar-delegate-permissions",
-      "quote": "LimitedDetails | Free/busy, subject, and location | No | No | No | View availability and limited meeting details.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
+      "n": 25,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes a display change, not a change to calendar permissions.",
+      "claim": "The roadmap describes a change to calendar listing rather than a change to calendar permissions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can now see their teammates' calendars (including peers, direct reports, and managers) automatically displayed in the left navigation pane of the new outlook. #newoutlookforwindows",
@@ -289,7 +300,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 26,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The roadmap describes no new sign-in, identity or permission model.",
@@ -300,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 27,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "Beyond listing calendars, the roadmap describes no action taken on a user's behalf.",
+      "claim": "The roadmap describes listing calendars, not taking further actions on a user's behalf.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can now see their teammates' calendars (including peers, direct reports, and managers) automatically displayed in the left navigation pane of the new outlook. #newoutlookforwindows",
@@ -311,142 +322,43 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Outlook on the web is marked available, subject to footnotes, in every plan in the cited Exchange Online feature table.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
-      "quote": "Outlook on the web ... | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 28,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included under the existing product entitlement, with the notes identifying the Exchange Online plans for the record's Web platform.",
+      "where": "Why it matters; Risk assessment: Data exposure; controls[1].governs; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "In Exchange Online, a calendar's Default entry determines baseline access for authenticated colleagues without an explicit entry.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
-      "quote": "Each user who accesses the Exchange Online service must be assigned to a subscription plan ... Outlook on the web ... | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/understand-calendar-delegate-permissions",
+      "quote": "Default applies to authenticated users in the organization who don't have an explicit permission entry. Its typical value is AvailabilityOnly.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "No licensing statement specific to this teammates' calendar view is published.",
+      "where": "Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "AvailabilityOnly permits free/busy visibility without meeting details.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook teammates calendars licensing price charge. Opened Exchange Online service description; read Understand licensing in new Outlook search excerpts. These describe product entitlements, not a separate licence for this calendar view.",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/understand-calendar-delegate-permissions",
+      "quote": "| AvailabilityOnly | Free/busy only | No | No | No | View availability without meeting details. |",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no meter or charge specific to this feature.",
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "LimitedDetails adds subject and location to free/busy visibility.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook teammates calendars licensing price charge. Opened Exchange Online service description and read new Outlook licensing search excerpts; neither identifies a meter or charge for the teammates' calendar view.",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/understand-calendar-delegate-permissions",
+      "quote": "| LimitedDetails | Free/busy, subject, and location | No | No | No | View availability and limited meeting details. |",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "Changing calendar permissions through Exchange Online PowerShell requires an account permitted to manage mailbox folders.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/manage-calendar-permissions",
-      "quote": "Open an Exchange Online PowerShell session. Use an account that has permission to manage mailbox folders.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[0]; summary; Risk assessment; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "No tenant or policy UI or automation switch is documented to stop this new teammates' calendar list.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook teammates calendars policy disable Set-OwaMailboxPolicy Set-MailboxCalendarConfiguration; new Outlook team calendars hide. Read both cmdlet references and policy-management search excerpts; classic manager-calendar controls do not establish a switch for this new feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[0].note; Governance controls",
-      "type": "absence",
-      "claim": "Set-OwaMailboxPolicy lists no parameter for teammates' calendars in the navigation pane.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook teammates calendars policy disable Set-OwaMailboxPolicy Set-MailboxCalendarConfiguration. Opened Set-OwaMailboxPolicy and searched its full text for teammate, manager, direct report, team and calendar; the calendar parameters cover other features.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[0].note; Governance controls",
-      "type": "absence",
-      "claim": "Set-MailboxCalendarConfiguration lists no parameter for teammates' calendars in the navigation pane.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook teammates calendars policy disable Set-OwaMailboxPolicy Set-MailboxCalendarConfiguration. Opened Set-MailboxCalendarConfiguration and searched its full text for teammate, manager, direct report, team and calendar; no parameter controls this new list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "In the calendar owner's classic Outlook, Calendar > Home > Calendar Permissions > Permissions reaches the calendar sharing permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/share-calendar-and-contacts",
-      "quote": "Select Calendar. ... Select Home > Calendar Permissions. ... On the Permissions tab, make any changes to the calendar sharing permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[1].api; Governance controls table; Governance guidance",
-      "type": "command",
-      "claim": "Set-MailboxFolderPermission -Identity \"<owner>:\\Calendar\" -User Default -AccessRights AvailabilityOnly sets the calendar's Default access to free/busy only.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/manage-calendar-permissions",
-      "quote": "Set-MailboxFolderPermission -Identity \"${CalendarOwner}:\\Calendar\" -User Default -AccessRights LimitedDetails ... Lowering it below AvailabilityOnly can prevent free/busy lookups for this calendar.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "Get-MailboxFolderPermission in Exchange Online PowerShell can review a calendar's Default permission entry.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/validate-calendar-permissions",
-      "quote": "Use Get-MailboxFolderPermission to return the calendar access control list ... Default is present. Its typical role is AvailabilityOnly.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Microsoft warns that lowering Default below AvailabilityOnly can prevent free/busy lookups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/manage-calendar-permissions",
-      "quote": "Lowering it below AvailabilityOnly can prevent free/busy lookups for this calendar.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[1].scope; Governance controls",
-      "type": "behaviour",
-      "claim": "Default is a per-calendar permission, not a tenant-wide configuration.",
+      "where": "controls[1].scope; controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Changing Default is an existing per-calendar access control, not a tenant-wide calendar-listing switch.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/manage-calendar-permissions",
       "quote": "To change the organization-wide fallback access for this calendar, update the Default entry:",
@@ -454,19 +366,162 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The existing Default permission control sets calendar access rights rather than controlling the new navigation-pane listing.",
+      "n": 32,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The calendar owner can change sharing permissions in classic Outlook at Calendar > Home > Calendar Permissions > Permissions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/manage-calendar-permissions",
-      "quote": "Use Set-MailboxFolderPermission to replace the access rights on an existing entry. ... To change the organization-wide fallback access for this calendar, update the Default entry:",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/share-calendar-and-contacts",
+      "quote": "1. Select Calendar. ... 2. Select Home > Calendar Permissions. ... 3. On the Permissions tab, make any changes to the calendar sharing permissions.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].api; Governance guidance",
+      "type": "command",
+      "claim": "Set-MailboxFolderPermission -Identity \"<owner>:\\Calendar\" -User Default -AccessRights AvailabilityOnly changes that calendar's fallback access to free/busy only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/manage-calendar-permissions",
+      "quote": "Use Set-MailboxFolderPermission to replace the access rights on an existing entry. ... Set-MailboxFolderPermission -Identity \"${CalendarOwner}:\\Calendar\" -User Default -AccessRights LimitedDetails",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Changing calendar folder permissions in Exchange Online PowerShell requires an account with permission to manage mailbox folders.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/manage-calendar-permissions",
+      "quote": "Open an Exchange Online PowerShell session. Use an account that has permission to manage mailbox folders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-MailboxFolderPermission in Exchange Online PowerShell can review a calendar's Default permission entry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/validate-calendar-permissions",
+      "quote": "Get-MailboxFolderPermission -Identity \"${CalendarOwner}:\\Calendar\" | ... Confirm the following values: Default is present. Its typical role is AvailabilityOnly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft warns that lowering Default below AvailabilityOnly can prevent free/busy lookups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/manage-calendar-permissions",
+      "quote": "The Default entry applies to authenticated users in the organization who don't have an explicit entry. Lowering it below AvailabilityOnly can prevent free/busy lookups for this calendar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0]; summary; Risk assessment: Change & support; Governance guidance",
+      "type": "absence",
+      "claim": "No tenant or policy UI or automation switch specifically stopping teammates' calendars from appearing is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook teammates calendars left navigation pane disable admin OwaMailboxPolicy MailboxCalendarConfiguration' and '\"teammates\" \"calendar\" \"admin\"'; opened Policy Management and both cited cmdlet references. No feature-specific switch was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The Set-OwaMailboxPolicy reference lists no parameter specifically controlling teammates' calendar listing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Set-OwaMailboxPolicy reference for teammate, peer, manager, calendar and disable; read its calendar parameters and searched 'new Outlook teammates calendars left navigation pane disable admin OwaMailboxPolicy MailboxCalendarConfiguration'. No matching parameter was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The Set-MailboxCalendarConfiguration reference lists no parameter specifically controlling teammates' calendar listing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Set-MailboxCalendarConfiguration reference for teammate, peer, manager and calendar; searched 'new Outlook teammates calendars left navigation pane disable admin OwaMailboxPolicy MailboxCalendarConfiguration'. No matching parameter was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included within the existing product subscription, with no published feature-specific entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "Each user who accesses the Exchange Online service must be assigned to a subscription plan, and each user subscription has its own mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Exchange Online feature table lists Outlook on the web as available in every displayed plan, from Business Basic to Exchange Online Kiosk, subject to footnotes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "| Clients and mobile devices | Outlook on the web ... | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not published a licensing statement specific to this calendar view.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook teammates calendars automatic peers direct reports manager remove hide limit licensing price' and '\"teammates\" \"calendars\" \"license\" \"price\"'; opened Exchange Online service description and new Outlook licensing. No feature-specific licence was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook teammates calendars automatic peers direct reports manager remove hide limit licensing price' and '\"teammates\" \"calendars\" \"license\" \"price\"'; opened Exchange Online service description and new Outlook licensing. No feature-specific meter was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft publishes no charge specific to this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook teammates calendars automatic peers direct reports manager remove hide limit licensing price' and '\"teammates\" \"calendars\" \"license\" \"price\"'; opened Exchange Online service description and new Outlook licensing. No feature-specific price was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Most staff use this calendar screen daily.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Outlook calendar most employees staff use daily usage calendar navigation'; read Outlook calendar API overview and Manage your calendar in new Outlook for Windows training results. They describe calendar capabilities, not the proportion of staff using this screen daily.",
+      "severity": "major",
+      "fix": "Replace 'This is a visible change to a screen most staff use daily, and it arrives without an administrator acting' with 'This is a visible change to the calendar navigation pane, and it arrives automatically'."
     }
   ],
   "precheck": {
-    "at": "2026-12-09T08:08:29.404Z",
+    "at": "2026-12-21T21:46:11.357Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -550,5 +605,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-09",
+      "status": "verified",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

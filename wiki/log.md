@@ -2882,3 +2882,12 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-21 lint: 1954 briefings ok, 0 errors (0 quarantined), 27 warnings, 2514 notes; 2064 checked, 0 awaiting correction, 13 held
 - 2026-12-21 index: 1934 briefings, 20 archived, 110 concepts indexed
 - 2026-12-21 digest: 2026-w52 written (278 updated briefings)
+- 2026-12-21 message-center: 823 posts read (federated credential (GitHub Actions OIDC)), 567 in scope and published, 2 new, 0 changed, 234 outside the topics, 22 withheld by the tenant screen (11 targeted-wording, 4 tenant-word, 2 tenant-domain, 1 email-address, 5 guid); 790 in the ledger, 24 with an act-by date ahead (4s)
+- 2026-12-21 ingest: 2431 roadmap items fetched, 1868 in scope, 0 new, 0 changed, 9 queued for compile (copilot-studio 4, power-platform 2, governance 2, m365-copilot 0, modern-work 1; 0 review due; 0 refresh after a Message Center post), 267 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 0 archived, 77 briefed item(s) missing from the feed (1s)
+- 2026-12-21 source watch: 6 of 4597 Microsoft pages cited by 2044 live pages re-read in 1s (4591 read earlier today), 6 read for the first time, 0 changed
+- 2026-12-21 compile: 1 briefings written, 0 rejected by schema, 0 not reached, 1 attempted (copilot, claude-opus-5.5, 76 AI credits)
+- 2026-12-21 verify: 25 checked (10 verified, 14 verified with gaps, 1 held, 0 not reached, 1 live page(s) held on re-check (check-expired 1; blockers: absence 1)) on copilot gpt-6.1-sol; 13 page(s) held in total
+- 2026-12-21 spend: 1,253 AI credits this run (76 writing, 1,177 checking); 18,333 of 15,000 today over 12 runs; next run not started: today's budget of 15,000 AI credits is spent (COMPILE_DAILY_CREDITS)
+- 2026-12-21 lint: 1954 briefings ok, 0 errors (0 quarantined), 27 warnings, 2493 notes; 2064 checked, 0 awaiting correction, 13 held
+- 2026-12-21 index: 1934 briefings, 20 archived, 110 concepts indexed
+- 2026-12-21 digest: 2026-w52 written (279 updated briefings)
