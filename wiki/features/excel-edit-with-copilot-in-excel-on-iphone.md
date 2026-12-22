@@ -104,7 +104,7 @@ controls:
     note: "No setting specific to this feature is documented at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-05"
+updated: "2026-12-22"
 roadmapModified: "2026-11-26T00:16:54"
 changes:
   - date: "2026-12-04"
@@ -129,19 +129,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-22"
+    note: "Corrected: removed the open questions on whether Purview label controls apply and on which models and the Anthropic subprocessor setting affect Edit with Copilot, which Microsoft documents for Copilot in Excel."
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-22"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 46
+  claims: 47
+  confirmed: 47
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "f300d1dba8c7755530fb4ac2da4cf1ea"
+  contradicted: 0
+  attempts: 0
+  hash: "5ad79b739736f25ca096a119ccc4b6b3"
 ---
 
 ## What's changing
@@ -221,8 +225,6 @@ No setting specific to Edit with Copilot on iPhone is documented, so the availab
 - Is Edit with Copilot available to licensed iPhone users as soon as their Excel app updates, or does it need an admin step? Watch the Microsoft 365 Copilot release notes.
 - Does Edit with Copilot on iPhone follow the service description's Microsoft 365 Copilot licence requirement, or does it also reach Copilot Chat users without the add-on?
 - When Copilot keeps working after the user leaves the app, where does the work run and when are changes saved to the file in OneDrive or SharePoint?
-- Do Purview controls that stop Copilot processing labelled files apply to Edit with Copilot in Excel on iPhone?
-- Which models does Edit with Copilot use on iPhone, and does the Anthropic subprocessor setting in the Microsoft 365 admin center affect it?
 
 <!-- rationale
 risk: Medium. Copilot changes workbook content on a phone and, per the roadmap, keeps working after the user leaves the app; the licence and the iOS connected-experiences policy cover it, but no switch for this feature alone is documented.
@@ -230,16 +232,9 @@ cost: Medium. Microsoft's Copilot service description lists Edit with Copilot in
 impact: Medium. Excel users on iPhone who hold a Microsoft 365 Copilot licence notice it, along with the owners of workbooks they edit with Copilot.
 -->
 
-<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: Purview controls / absence: Whether Purview controls preventing processing of labelled files apply to this Copilot-in-Excel experience remains undocumented. | Found: This feature is available in Microsoft 365 Copilot, Copilot Chat, Cowork, and Copilot in Word, Excel, and PowerPoint. | Fix: Remove the Purview applicability open question. Microsoft documents this control for Copilot in Excel, the class that the Excel getting-started page explicitly places iPhone in. If retaining a statement, use: 'Microsoft documents DLP policies that prevent Copilot in Excel from processing files with selected sensitivity labels.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [contradicted, blocker] Open questions: which models / absence: The models available for workbook editing in this Copilot-in-Excel experience are not documented. | Found: Copilot in Excel supports Claude models from Anthropic and GPT models from OpenAI for editing your workbooks. | Fix: Remove 'Which models does Edit with Copilot use on iPhone' from the open question. The FAQ documents models for Copilot in Excel and explicitly includes iPhone in its platform coverage; no iPhone exclusion is stated. Do not replace it with an invented platform-specific model list. | Source: https://support.microsoft.com/en-us/excel/copilot/frequently-asked-questions-about-copilot-in-excel
-- [contradicted, blocker] Open questions: whether Anthropic setting affects the feature / absence: Whether the Anthropic subprocessor setting affects this Copilot-in-Excel experience remains undocumented. | Found: For enterprise customers, your admin must enable Anthropic as a Microsoft sub-processor before you can use Claude. | Fix: Remove the question about whether the Anthropic setting affects the feature. If retaining a statement, use: 'Microsoft's Excel FAQ says enterprise administrators must enable Anthropic as a Microsoft subprocessor before users can use Claude in Copilot in Excel.' Cite https://support.microsoft.com/en-us/excel/copilot/frequently-asked-questions-about-copilot-in-excel. The provider-settings page also states that provider access assignments are enforced across Microsoft Copilot experiences. | Source: https://support.microsoft.com/en-us/excel/copilot/frequently-asked-questions-about-copilot-in-excel
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; What's changing / behaviour: The iPhone editing experience changes workbooks through chat. | Found: In editing mode, Copilot in Excel can edit your workbook directly based on your requests. ... Excel on iPhone | Chat mode. Edit mode support is rolling out to production. | Fix: Add https://support.microsoft.com/topic/a2fd6fe4-97ac-416b-b89a-22f4d1357c7a to sources; it documents the editing interface and explicitly includes iPhone in its platform table. | Source: https://support.microsoft.com/topic/a2fd6fe4-97ac-416b-b89a-22f4d1357c7a
-- [supported, minor] front matter: licensing.notes; summary; Cost and licensing; Scope; rationale: cost and impact / licensing: The service description lists Edit with Copilot in Word, Excel, PowerPoint and OneNote as a Premium feature requiring a Microsoft 365 Copilot licence. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote ... ^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Keep the service-description attribution. Add: 'Microsoft's Copilot-in-Excel FAQ also lists Copilot Chat-eligible business or enterprise subscriptions and describes standard access without the add-on; it says edit support is rolling out to production for iPhone.' Cite https://support.microsoft.com/en-us/excel/copilot/frequently-asked-questions-about-copilot-in-excel. Replace the licensing open question with this documented difference, without claiming an iPhone-specific exception. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; rationale: cost / licensing: The service description describes Microsoft 365 Copilot as an add-on plan with licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Keep the attribution and add: 'Microsoft's licence-options page also says Copilot is available with Microsoft 365 E7 or as an add-on for eligible plans, and can be purchased without a qualifying Microsoft 365 subscription; available experiences depend on the user's apps and services licences.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-- [supported, minor] controls[1].ui; Governance controls: connected-experiences row / admin-path: Cloud Policy exposes the named content-analysis policy through Customization > Policy Management > Policy configurations > Create > Configure Settings. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Start with the basics page ... On the Choose the scope page ... On the Configure Settings page, select the policies | Fix: In front matter and the rendered table use 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content'. The cited Cloud Policy overview supplies the route; the row's iOS preferences page supplies the policy label. The omitted pages concern naming and scope. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [supported, minor] Open questions: Anthropic subprocessor setting / behaviour: Microsoft provides an Anthropic subprocessor setting in the Microsoft 365 admin center. | Found: Go to the Microsoft 365 admin center and select Copilot > Settings > View all. ... Select AI providers operating as Microsoft subprocessors. ... select Anthropic. | Fix: Add https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor to sources for the setting's existence. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [supported, minor] front matter: licensing.model and notes; Cost and licensing; rationale: cost / licensing: The service description calls Microsoft 365 Copilot an add-on plan with licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Keep the add-on model and attribution, but append in Cost and licensing: "The Copilot overview also says Copilot is available as a standalone SKU without an existing qualifying Microsoft 365 subscription; available experiences still depend on the user's Microsoft 365 app and service licences." Cite https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The connected-experiences policy is reached through Customization > Policy Management > Policy configurations > Create > Configure Settings. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Choose the scope page ... On the Configure Settings page, select the policies | Fix: Complete controls[1].ui.path and the rendered path as "Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content". The cited iOS preferences page documents the final policy, and the already-cited Cloud Policy overview documents the navigation. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

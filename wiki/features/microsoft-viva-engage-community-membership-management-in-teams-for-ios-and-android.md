@@ -118,10 +118,12 @@ changes:
     note: "Corrected: removed the claim that the Teams page calls communities in Teams a public preview, said the communities setting is documented under global settings only, and named the Graph request body property."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -223,8 +225,8 @@ cost: None. Microsoft Learn lists a Microsoft 365 licence, a Teams licence and a
 impact: Low. Only community admins see the new options. Members notice only when an admin adds or removes them.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: The Microsoft 365 admin center documentation says a removed member is blocked from a private group after five minutes. | Found: When you remove a member from a private group, it takes 5 minutes for the person to be blocked from the group. | Fix: After this sentence, add: 'For Viva Engage, Microsoft also says changes to connected communities, including membership and permissions, can take up to 24 hours to take effect throughout the network.' Cite https://learn.microsoft.com/viva/engage/engage-microsoft-365-groups#how-long-before-changes-to-a-viva-engage-community-connected-to-microsoft-365-groups-take-effect-in-viva-engage. | Source: https://learn.microsoft.com/microsoft-365/admin/create-groups/add-or-remove-members-from-groups
+- [supported, minor] Risk assessment: Data exposure / behaviour: The Microsoft 365 admin center page says a removed member is blocked from a private group after five minutes. | Found: When you remove a member from a private group, it takes 5 minutes for the person to be blocked from the group. | Fix: After this sentence, add: 'For Viva Engage, Microsoft also says changes to connected communities, including membership and permissions, can take up to 24 hours to take effect throughout the network.' Cite https://learn.microsoft.com/viva/engage/engage-microsoft-365-groups#how-long-does-it-take-for-changes-to-group-membership-permissions-and-other-settings-to-take-effect. That page states: 'Changes to connected communities can take up to 24 hours to take effect throughout your network. Such changes include changes to group membership, permissions, name, and other settings.' | Source: https://learn.microsoft.com/microsoft-365/admin/create-groups/add-or-remove-members-from-groups
 -->

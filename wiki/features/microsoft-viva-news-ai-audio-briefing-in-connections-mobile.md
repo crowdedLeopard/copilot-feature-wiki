@@ -78,15 +78,17 @@ changes:
     note: "Corrected: Why it matters now says the roadmap describes a new way to consume existing news; the app availability route now notes it requires app centric management, with permission policies as the alternative."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-12"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
   contradicted: 0
   attempts: 0

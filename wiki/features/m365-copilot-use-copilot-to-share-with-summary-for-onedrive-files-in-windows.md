@@ -114,15 +114,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 43 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 42 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 44 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 41
+  claims: 44
+  confirmed: 43
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -221,10 +223,10 @@ cost: Low. The OneDrive sync release notes tie Copilot in File Explorer and the 
 impact: Medium. Licensed Copilot users on Windows who share OneDrive files see the new option, and their recipients receive the summaries.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Change & support; Governance guidance: At rollout / behaviour: Users without a Microsoft 365 Copilot licence do not see Copilot in File Explorer or the summary option. | Found: Searched: OneDrive File Explorer Copilot share summary unlicensed users visible option Copilot Chat. Read sync release notes, Windows share-summary release notes and Copilot requirements; licensed access is stated, but hiding the option from unlicensed work or school users is not. | Fix: In Risk assessment: Change & support, remove 'and why users without a Microsoft 365 Copilot licence do not see Copilot in File Explorer'. Replace the second At rollout checklist bullet with 'Brief the help desk on where the option appears.'
+- [unsupported, major] Risk assessment: Change & support; Governance guidance: At rollout / behaviour: Users without a Microsoft 365 Copilot licence do not see Copilot in File Explorer or the summary option. | Found: Searched: OneDrive File Explorer Copilot share summary Copilot Chat unlicensed visible option. Read sync release notes, Windows share-summary release entries and Copilot requirements; licensed access is stated, but hiding the option from unlicensed work or school users is not. | Fix: In Risk assessment: Change & support, remove 'and why users without a Microsoft 365 Copilot licence do not see Copilot in File Explorer'. Replace the second At rollout checklist bullet with 'Brief the help desk on where the option appears.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The OneDrive external sharing level is under SharePoint admin center > Policies > Sharing > External sharing. | Found: In the SharePoint admin center, expand Policies, and then select Sharing. Under External sharing, set your sharing level for SharePoint and OneDrive. | Fix: Extend controls[2].ui.path and the corresponding rendered table path to 'Policies > Sharing > External sharing > OneDrive'. In the Before rollout checklist, replace '(Policies > Sharing)' with '(Policies > Sharing > External sharing > OneDrive)'. | Source: https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off
+- [supported, minor] controls[2].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The OneDrive external sharing level is under SharePoint admin center > Policies > Sharing > External sharing. | Found: In the SharePoint admin center, expand **Policies**, and then select **Sharing**. Under **External sharing**, set your sharing level for SharePoint and OneDrive. | Fix: Extend controls[2].ui.path and the corresponding rendered table path to 'Policies > Sharing > External sharing > OneDrive'. In the Before rollout checklist, replace '(Policies > Sharing)' with '(Policies > Sharing > External sharing > OneDrive)'. | Source: https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off
 -->

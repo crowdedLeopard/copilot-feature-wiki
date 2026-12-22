@@ -93,17 +93,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-11"
+  status: "verified-with-gaps"
+  date: "2026-12-22"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 55
+  confirmed: 54
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "50f063bd56b62ea902176cea21dd479e"
 ---
@@ -201,4 +203,10 @@ The decision for an administrator is mainly communication: tell users what the c
 risk: Low. The change adds a model choice to image creation users already have; Microsoft lists Black Forest Labs FLUX among models it hosts on Azure under its Data Protection Addendum and says data does not leave Microsoft.
 cost: Low. Copilot in PowerPoint comes with Microsoft 365 Copilot (Basic) and the Microsoft 365 Copilot add-on; Microsoft publishes no separate charge for choosing an image model, so the known cost is communication and admin time.
 impact: Low. Only PowerPoint desktop users who use Copilot to make images see the new choice, and each user decides whether to change the model.
+-->
+
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] front matter: action / consistency: The prepare action rating fits an optional image-model choice whose use is user-opt-in. | Found: action: "prepare"; defaultState: "user-opt-in"; "each user decides whether to change the model." The standard assigns review to an optional capability that changes nothing until a user chooses it. | Fix: Set action to "review": the documented change is an optional image-model choice, not a replacement of existing behaviour.
 -->

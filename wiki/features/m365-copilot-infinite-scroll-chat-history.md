@@ -90,15 +90,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -188,9 +190,10 @@ cost: Low. Microsoft publishes no licence or meter for this change; Copilot Chat
 impact: High. It changes default chat-history behaviour in Copilot Chat on the web: older chats appear as users scroll, with no click to load them, although the effect on each user is small.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Microsoft Purview wizard route reaches retention and deletion configuration for Microsoft Copilot experiences. | Found: For the **Assign admin units** page, keep the default of **Full directory**. Currently, admin units aren't supported for this policy. | Fix: Expand the front-matter and rendered UI path to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Microsoft Copilot experiences > Decide if you want to retain content, delete it, or both'. The omitted admin-unit step retains its documented default; the other additions name the wizard pages. Source: https://learn.microsoft.com/purview/create-retention-policies. | Source: https://learn.microsoft.com/purview/create-retention-policies
-- [supported, minor] controls[1].api; Governance controls table / command: The creation guide documents Set-AppRetentionCompliancePolicy with Identity and Applications User:M365Copilot. | Found: Set-AppRetentionCompliancePolicy -Identity “<policy name>” -Applications "User:M365Copilot" | Fix: Append to the retention row's front-matter and rendered note: 'Microsoft's creation guide shows User:M365Copilot alone, but the cmdlet reference marks Microsoft Copilot experiences as Preview and says all six application identifiers must be used together.' Link this qualification to https://learn.microsoft.com/powershell/module/exchangepowershell/set-appretentioncompliancepolicy#-applications. This reports the disagreement between the cited creation guide and cmdlet reference without silently choosing one. | Source: https://learn.microsoft.com/purview/create-retention-policies
+- [supported, minor] title; summary; What's changing; Scope; rationale: risk and impact / behaviour: Microsoft 365 Copilot Chat loads older conversations automatically as users scroll through chat history. | Found: Infinite scroll makes it easier to browse older Copilot chat sessions by loading conversations automatically as users scroll. | Fix: Use 'Microsoft Copilot Chat' instead of 'Microsoft 365 Copilot Chat' in the title and current-experience descriptions. The cited https://learn.microsoft.com/copilot/plan/copilot-overview now says 'The Microsoft 365 Copilot Chat app is now called Microsoft Copilot Chat'. Preserve the roadmap product label and the historical release-notes heading when reporting those sources. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Microsoft Purview wizard route reaches retention and deletion configuration for Microsoft Copilot experiences. | Found: For the Assign admin units page, keep the default of Full directory. Currently, admin units aren't supported for this policy. | Fix: Expand the front-matter and rendered UI path to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Microsoft Copilot experiences > Decide if you want to retain content, delete it, or both'. The omitted admin-unit step retains its documented default; the other additions name wizard pages. Source: https://learn.microsoft.com/purview/create-retention-policies. | Source: https://learn.microsoft.com/purview/create-retention-policies
+- [supported, minor] controls[1].api; Governance controls table / command: The creation guide documents Set-AppRetentionCompliancePolicy with Identity and Applications User:M365Copilot. | Found: Set-AppRetentionCompliancePolicy -Identity “<policy name>” -Applications "User:M365Copilot" | Fix: Append to the retention row's front-matter and rendered note: 'Microsoft's creation guide shows User:M365Copilot alone, but the cmdlet reference marks Microsoft Copilot experiences as Preview and says all six application identifiers must be used together.' Link this qualification to https://learn.microsoft.com/powershell/module/exchangepowershell/set-appretentioncompliancepolicy#-applications. This reports the disagreement between the two cited pages without silently choosing one. | Source: https://learn.microsoft.com/purview/create-retention-policies
 -->

@@ -104,17 +104,19 @@ changes:
     note: "Corrected: the Teams mobility policy's LinksInTeams setting is now listed as the documented browser-choice control for Teams Mobile links, replacing the no-control statements; impact raised to high; Intune app protection source added."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-16"
+  status: "verified-with-gaps"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 51
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "400eebe83f9c2e1d76270c940c1a2f23"
 ---
@@ -207,4 +209,11 @@ Microsoft's setup page names Teams administrator permissions for pinning the app
 risk: Low. The link opens the same SharePoint page in a different place; the SharePoint app in Teams inherits its security from Microsoft 365, SharePoint and Teams, so nobody reaches content they could not open before.
 cost: Low. The SharePoint app in Teams comes with Enterprise, Frontline or Academic licences for one experience; the only cost the sources show is communication and helpdesk time.
 impact: High. The default opening behaviour for SharePoint page and news links changes for Teams mobile users who have access to the SharePoint app in Teams.
+-->
+
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Change & support / behaviour: Frontline users with the tailored apps experience have the SharePoint app in Teams pinned first. | Found: Frontline users who see the tailored app experience have the SharePoint app in Teams pinned in the first position in the Teams left-side app bar on both mobile and desktop. | Fix: Add https://learn.microsoft.com/sharepoint/homesites/edit-sharepoint-app-in-teams to sources for the frontline pinning statement. | Source: https://learn.microsoft.com/sharepoint/homesites/edit-sharepoint-app-in-teams
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's instruction to check Integrated apps in Microsoft 365 admin center has a corresponding control row. | Found: check the Integrated apps page in the Microsoft 365 admin center as well. The controls table provides Teams admin center app controls and the Teams mobility PowerShell policy, but no Microsoft 365 admin center Integrated apps row. | Fix: Remove 'If your organisation is not migrated to unified app management, check the Integrated apps page in the Microsoft 365 admin center as well.' from the first Before rollout bullet, and remove the second bullet's final sentence. Keep the verified cross-centre prerequisite in Why it matters and the control notes.
 -->

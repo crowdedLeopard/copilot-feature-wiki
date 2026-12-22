@@ -96,15 +96,17 @@ changes:
     note: "Status and release phase now match the roadmap record (Rolling out, General Availability); the home site creation path now runs to Create site, with the existing-site route in its note; removed the At rollout site-permissions check."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-17"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
   contradicted: 0
   attempts: 0

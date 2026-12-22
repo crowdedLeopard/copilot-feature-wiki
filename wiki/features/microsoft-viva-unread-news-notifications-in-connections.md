@@ -92,15 +92,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-22"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 47
+  claims: 49
+  confirmed: 48
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -198,8 +200,11 @@ cost: Low. Viva Connections is available to all Microsoft 365 or Office 365 ente
 impact: High. The Viva Connections app is preinstalled for all Teams users, and the roadmap item says users will receive the notification weekly on desktop and mobile.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The notification only links to content and nothing is posted, changed or shared on the user's behalf. | Found: Searched: Viva Connections weekly notification automatic post share actions. Read the roadmap, news-reader and notification troubleshooting; they describe links and reading but do not guarantee that nothing else is posted, changed or shared. | Fix: Replace the bullet with: 'The roadmap describes a notification linking users to relevant SharePoint news.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The notification only links to content and nothing is posted, changed or shared on the user's behalf. | Found: Searched: Viva Connections weekly unread notification default enabled relevant audience targeting automatic post share. Read the roadmap, news-reader and both notification articles; they describe links and reading, not a guarantee that nothing is posted, changed or shared. | Fix: Replace the bullet with: 'The roadmap describes a notification linking users to relevant SharePoint news.'
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].ui; Governance guidance: Before rollout; Governance controls: rendered row; Open questions / admin-path: Teams desktop and web users can control Connections notification types at Settings > Notifications and activity > Apps > Viva Connections. | Found: On Teams desktop and in Teams on the web, you can selectively enable or disable specific notification types under Settings > Notifications and activity > Apps > Viva Connections. | Fix: Keep the cited path, but add to controls[2].note: 'Microsoft also documents Settings > Notifications and activity > SharePoint at https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-news-notifications; its two articles give different paths.' | Source: https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications
+- [supported, minor] controls[3].ui; Governance controls: rendered row / admin-path: Teams mobile has a push-notification control at Settings > Notifications > General Activity > Apps on Teams. | Found: you can toggle all push notifications (including Viva Connections) in the Teams mobile app under Settings > Notifications > General Activity > Apps on Teams. | Fix: Keep the cited path, but add to controls[3].note: 'Microsoft also documents iOS: Settings > Notifications > Custom > Notify me for > Apps on Teams; Android: Settings > Notifications > Custom > Teams - General > Apps on Teams at https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-news-notifications. Its two articles give different paths.' | Source: https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications
 -->

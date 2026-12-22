@@ -28,6 +28,9 @@ sources:
   - title: "Microsoft Copilot overview"
     url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
     kind: "learn"
+  - title: "Understand usage-based billing and cost management for Copilot Credits"
+    url: "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits"
+    kind: "learn"
   - title: "Manage Copilot Chat"
     url: "https://learn.microsoft.com/copilot/manage/manage-copilot-chat"
     kind: "learn"
@@ -90,7 +93,7 @@ controls:
     note: "Global Administrator. Microsoft suggests assigning a group of licensed users to keep the app from unlicensed users. The availability setting does not override admin-deployed apps; previous admin deployments remain honoured."
 confidence: "medium"
 created: "2026-11-28"
-updated: "2026-12-05"
+updated: "2026-12-22"
 roadmapModified: "2026-05-05T23:00:02"
 changes:
   - date: "2026-11-28"
@@ -113,19 +116,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-22"
+    note: "Corrected the meter statement: baseline Copilot Chat is included with eligible licences, and Microsoft lists models with usage-based billing in Copilot Chat and Office among services billed using Copilot Credits."
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-22"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "a63be987b19d2d05ac04860ac7c02247"
+  contradicted: 0
+  attempts: 0
+  hash: "57d012d4a34dfc853a5ff3434b84c06d"
 ---
 
 ## What's changing
@@ -165,7 +172,7 @@ The controls are uneven. Outlook and the Copilot app are managed through Integra
 
 **Licence.** The [Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) calls Copilot Chat (Basic) "the standalone baseline experience included with eligible Microsoft 365 licenses". The current [License options](https://learn.microsoft.com/copilot/plan/copilot-license-options) page says Microsoft 365 Copilot can also be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use it. The overview describes the full in-app experience as Microsoft 365 Copilot (Premium); the License options page says Microsoft Copilot is included with Microsoft 365 E7 or available as an add-on for eligible plans.
 
-**Meter.** No meter is documented for chatting in the side pane. The overview notes that access to custom or other agents from Copilot Chat is pay-as-you-go; that is billed separately (see [/concepts/copilot-credits/](/concepts/copilot-credits/)).
+**Meter.** Baseline Copilot Chat is included with eligible Microsoft 365 licences ([Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview)). Microsoft also lists models with usage-based billing in Copilot Chat and Office among services billed using Copilot Credits ([usage-based billing overview](https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits)). The overview notes that access to custom or other agents from Copilot Chat is pay-as-you-go; that is billed separately (see [/concepts/copilot-credits/](/concepts/copilot-credits/)).
 
 **Limits.** Fair use limits apply to some features. Microsoft states that it sets and manages them, does not publish specific limits, and that admins cannot view or adjust them.
 
@@ -224,10 +231,4 @@ The controls are uneven. Outlook and the Copilot app are managed through Integra
 risk: Medium. Users without a Copilot licence can send open document content to Copilot Chat; Enterprise Data Protection applies and Basic chat cannot use Microsoft Graph. Microsoft documents a narrower side-pane policy for unlicensed users as well as the broader connected-experiences privacy policy.
 cost: Low. Microsoft describes Copilot Chat as included with eligible Microsoft 365 licences; the cost is admin time and help-desk load, including questions about fair use limits Microsoft introduced in November 2026.
 impact: High. The roadmap describes access beyond Copilot add-on licence holders, while current Learn documentation distinguishes Basic users with and without in-app access.
--->
-
-<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Meter / absence: No meter is documented for chatting in the side pane. | Found: Services managed by usage-based billing in the Microsoft admin center now include: ... Models with usage-based billing in Copilot Chat and Office | Fix: Replace 'No meter is documented for chatting in the side pane.' with 'Baseline Copilot Chat is included with eligible Microsoft 365 licences. Microsoft also lists models with usage-based billing in Copilot Chat and Office among services billed using Copilot Credits.' Cite https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits alongside the existing overview citation; retain the separate statement about agent billing. | Source: https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits
 -->

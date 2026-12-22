@@ -138,18 +138,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 85 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-16"
+  status: "held"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 82
+  claims: 85
+  confirmed: 81
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 4
+  attempts: 1
   hash: "5f9fae1a0dcfba02ba072aead5cc1e57"
 ---
 
@@ -255,9 +257,14 @@ cost: Low. Microsoft removed the extra Viva licence requirement for Announcement
 impact: Medium. Users of noncustomised Viva Connections experiences see SharePoint branding in Teams desktop and mobile, and home site authors get new web parts and a new configuration flow.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].ui; Governance controls / admin-path: The cited Set up Viva Connections link opens the instructions for SharePoint admin center > Sites > Active sites > home site > Membership. | Found: redirected from https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center ... canonicalUrl: https://learn.microsoft.com/en-us/sharepoint/homesites/sharepoint-app-in-teams-plan | Fix: Keep the path, which Learn search excerpts support, but replace controls[1].ui.docs and its rendered Learn link with https://learn.microsoft.com/sharepoint/manage-site-collection-administrators and add that page to sources. The opened replacement documents Active sites, selecting a site, Membership, and adding or removing site owners, members and visitors. The old link now opens a planning article without those instructions. | Source: https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center
+- [contradicted, blocker] controls[2].ui; Governance controls / admin-path: The cited link opens instructions for Settings > Home sites > home site > ... > Edit audience > Scope down the audience for this home site. | Found: Plan, build, and launch a SharePoint home site for your organization | Fix: Remove controls[2] and its rendered table row, retaining the audience control's name and guidance in the governance notes without an exact path; do not replace the UI side with null, which would wrongly assert that no UI is documented. Learn search excerpts give the printed route, but the live docs URL redirects to https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-plan, which has neither Edit audience nor Scope down the audience for this home site. No working replacement page containing that control was established in this run. | Source: https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center
+- [contradicted, blocker] controls[3].ui; Governance controls / admin-path: The cited link opens instructions for SharePoint admin center > Settings > Home sites > Change order. | Found: Plan, build, and launch a SharePoint home site for your organization | Fix: Remove controls[3] and its rendered table row, retaining the ordering control's name and guidance in the governance notes without an exact path; do not replace the UI side with null. Learn search excerpts support the path, but the live URL redirects to https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-plan, which contains no Change order control. No working replacement page containing that control was established in this run. | Source: https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center
+- [contradicted, blocker] controls[6].ui; Governance controls / admin-path: The cited setup link opens the Teams admin center route Teams apps > Setup policies > Global (Org-wide default) > Pinned apps > + Add apps. | Found: redirected from https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center ... canonicalUrl: https://learn.microsoft.com/en-us/sharepoint/homesites/sharepoint-app-in-teams-plan | Fix: Replace controls[6].ui.docs and its rendered Learn link with https://learn.microsoft.com/microsoftteams/teams-app-setup-policies and add it to sources. That opened page documents editing Global (Org-wide default) under Teams apps > Setup policies and adding apps under Pinned apps. Keep the existing route, which is also supported by Learn search excerpts; its present link opens a planning article without the pinning control. | Source: https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: clouds; Scope / record: The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High. | Found: "clouds": ["Worldwide (Standard Multi-Tenant)", "GCC", "GCC High"] | Fix: Keep the roadmap cloud list. Add to Scope: 'The roadmap lists GCC and GCC High, but the Office 365 Government service description excludes Announcements from Viva Connections on mobile and tablet in GCC, GCC High and DoD; Microsoft's cloud guidance differs.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/office-365-us-government#platform-features, whose footnote 24 says 'with the exception of Announcements and Analytics features'.
-- [supported, minor] controls[1].note; Governance controls / behaviour: Add-SPOUser can add an existing user or security group to a SharePoint group. | Found: Adds an existing Office 365 user or an Office 365 security group to a SharePoint group. | Fix: Add https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spouser to sources; it explicitly supports the security-group statement, which the cited migration walkthrough does not state. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spouser
+- [supported, minor] front matter: clouds; Scope / record: The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High. | Found: "clouds": ["Worldwide (Standard Multi-Tenant)", "GCC", "GCC High"] | Fix: Keep the roadmap cloud list. Add to Scope: 'The roadmap lists GCC and GCC High, but the Office 365 Government service description excludes Announcements from Viva Connections on mobile and tablet in GCC, GCC High and DoD.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/office-365-us-government#platform-features. Its footnote 24 says 'with the exception of Announcements and Analytics features'.
+- [supported, minor] controls[1].note; Governance controls / behaviour: Add-SPOUser can add an existing user or security group to a SharePoint group. | Found: Adds an existing Office 365 user or an Office 365 security group to a SharePoint group. | Fix: Add https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spouser to sources; that reference explicitly states the security-group capability, unlike the cited migration walkthrough. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spouser
 -->

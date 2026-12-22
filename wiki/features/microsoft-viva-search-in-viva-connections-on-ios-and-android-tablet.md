@@ -88,15 +88,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-16"
+  status: "verified-with-gaps"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -191,4 +193,11 @@ The open point is scope. [Microsoft Support](https://support.microsoft.com/offic
 risk: Low. The roadmap describes a new way into search inside an app users already have; Microsoft Support says its results come from across Microsoft 365 apps.
 cost: None. Microsoft's Viva service description lists Viva Connections desktop, dashboard and mobile as included in Microsoft 365 and Office 365 F, A, E and Business plans, and publishes no separate charge for tablet search.
 impact: Medium. People who open Viva Connections on an iOS or Android tablet see the new search entry point and layout; the roadmap item names tablets only.
+-->
+
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing: compact tablet and mobile experience / behaviour: Tablet and mobile users have a compact Dashboard, News and Resources experience. | Found: The SharePoint app in Teams on your phone or tablet includes the same three key elements as the desktop version: Dashboard, News, and Resources. | Fix: Replace the sentence attributing a compact experience to the Learn overview with: 'Microsoft Support describes Dashboard, News and Resources on phone or tablet, with a tab for each and a more compact layout.' The supporting page is https://support.microsoft.com/office/viva-connections-on-the-go-753e0607-0bfd-4712-ad7e-18490dd565a2. The current Learn overview does not contain the quoted phrase. | Source: https://support.microsoft.com/office/viva-connections-on-the-go-753e0607-0bfd-4712-ad7e-18490dd565a2
+- [supported, minor] Scope: Roles; Governance guidance: Before rollout / role: A SharePoint administrator can manage home sites and Connections experiences. | Found: A SharePoint Administrator can create and manage Connections experiences. | Fix: Add https://learn.microsoft.com/viva/microsoft-viva-admin-roles to sources and replace the Roles bullet with: 'SharePoint admin permissions are required to access the SharePoint admin center; the Viva admin roles page says a SharePoint Administrator can create and manage Connections experiences, and a Teams Administrator or higher role is required to pin the app in the Teams admin center.' The current cited setup URL now opens the home-site planning guide. | Source: https://learn.microsoft.com/viva/microsoft-viva-admin-roles#admin-and-management-roles-for-each-app
 -->

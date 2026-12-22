@@ -3,7 +3,7 @@
   "roadmapId": 567887,
   "title": "SharePoint: Viva Connections multi-home site management moves to the SharePoint admin center",
   "status": "verified",
-  "date": "2026-12-17",
+  "date": "2026-12-22",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,19 +14,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 68,
-    "confirmed": 68,
+    "claims": 69,
+    "confirmed": 69,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: the management paths, commands and licensing match Microsoft documentation, with the multi-home-site PowerShell limitations clearly qualified. It accurately reports the automatic transition and distinguishes the roadmap target from Microsoft's rollout notice.",
+  "summary": "The briefing passes: its roadmap facts, rollout notice, licensing and administrative controls are supported. Microsoft Learn search excerpts confirm the navigation labels flagged by the pre-check, and the briefing appropriately qualifies the PowerShell limitations and unanswered migration questions.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Why it matters",
+      "where": "summary; What's changing; Why it matters",
       "type": "record",
       "claim": "Viva Connections multi-home site management is moving from the Microsoft 365 admin center to the SharePoint admin center.",
       "status": "supported",
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "Audience targeting configuration moves to the SharePoint admin center.",
+      "claim": "Home site audience targeting will be configured in the SharePoint admin center.",
       "status": "supported",
       "source": "Message Center post MC1457839",
       "quote": "Audience targeting configuration for Home sites will be managed in SharePoint admin center.",
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "Home site priority order is managed in the SharePoint admin center.",
+      "claim": "Home site priority order will be managed in the SharePoint admin center.",
       "status": "supported",
       "source": "Message Center post MC1457839",
       "quote": "Administrators can manage Home site priority order and remove Home sites through the SharePoint admin center experience.",
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "What's changing",
       "type": "record",
-      "claim": "Administrators can remove home sites through the SharePoint admin center.",
+      "claim": "Administrators will remove home sites through the SharePoint admin center.",
       "status": "supported",
       "source": "Message Center post MC1457839",
       "quote": "Administrators can manage Home site priority order and remove Home sites through the SharePoint admin center experience.",
@@ -83,7 +83,7 @@
       "n": 6,
       "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "Existing Microsoft 365 admin center entry points will direct administrators to the new experience.",
+      "claim": "Existing Microsoft 365 admin center entry points will direct administrators to the new SharePoint admin center experience.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Existing entry points in the Microsoft 365 admin center will direct administrators to the new SPAC experience.",
@@ -105,7 +105,7 @@
       "n": 8,
       "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "record",
-      "claim": "The draft and enabled management states are being retired.",
+      "claim": "The legacy draft and enabled management states are being retired.",
       "status": "supported",
       "source": "Message Center post MC1457839",
       "quote": "Legacy Viva Connections management concepts, including draft and enabled states, will be retired.",
@@ -125,9 +125,9 @@
     },
     {
       "n": 10,
-      "where": "What's changing",
+      "where": "What's changing; front matter: defaultState",
       "type": "record",
-      "claim": "Microsoft's notice says the upgrade of existing legacy experiences is automatic.",
+      "claim": "MC1457839 says the upgrade of existing legacy experiences is automatic.",
       "status": "supported",
       "source": "Message Center post MC1457839",
       "quote": "Existing legacy Viva Connections experiences will be automatically upgraded to full Home sites.",
@@ -147,39 +147,6 @@
     },
     {
       "n": 12,
-      "where": "Scope; rationale: impact",
-      "type": "record",
-      "claim": "The notice identifies SharePoint and Viva Connections administrators as affected.",
-      "status": "supported",
-      "source": "Message Center post MC1457839",
-      "quote": "SharePoint and Viva Connections administrators who manage Viva Connections experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice gives early September 2026 as the beginning of rollout.",
-      "status": "supported",
-      "source": "Message Center post MC1457839",
-      "quote": "General Availability (Worldwide): Rollout will begin early September.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice gives mid-September 2026 as expected rollout completion.",
-      "status": "supported",
-      "source": "Message Center post MC1457839",
-      "quote": "Expected completion: Mid September 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -190,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 13,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is August CY2026.",
@@ -201,43 +168,43 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 14,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
+      "n": 15,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
+      "n": 16,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists the Desktop platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\"]",
+      "quote": "\"platforms\": [ \"Desktop\" ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 17,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -245,7 +212,18 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 18,
+      "where": "What's changing; Governance controls",
+      "type": "admin-path",
+      "claim": "Learn documents the new home site management experience at SharePoint admin center > Settings > Home sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "You can now add home sites, assign audiences, set the order of home sites, and remove home sites from SharePoint admin center > Settings > Home sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
       "where": "What's changing; Scope; rationale: risk",
       "type": "behaviour",
       "claim": "Existing home sites appear in the SharePoint admin center automatically.",
@@ -256,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 20,
       "where": "What's changing; Scope; rationale: risk",
       "type": "behaviour",
       "claim": "Existing audiences carry over automatically.",
@@ -267,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 21,
       "where": "What's changing; Scope; rationale: risk",
       "type": "behaviour",
-      "claim": "Existing home site order carries over automatically.",
+      "claim": "The existing priority order carries over automatically.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
       "quote": "your existing home sites, audiences, and order appear in the SharePoint admin center automatically.",
@@ -278,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 22,
       "where": "What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "Learn says Viva Connections management in the Microsoft 365 admin center will be retired.",
+      "claim": "Learn says Microsoft 365 admin center experience management will be retired.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
       "quote": "Managing Viva Connections experiences in the Microsoft 365 admin center will be retired, so we recommend using the SharePoint admin center going forward.",
@@ -289,164 +267,65 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 23,
       "where": "What's changing",
-      "type": "availability",
-      "claim": "Learn documents the SharePoint admin center management experience as available now, alongside the roadmap's Rolling out status.",
+      "type": "record",
+      "claim": "MC1457839 gives a rollout beginning early September 2026.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "You can now add home sites, assign audiences, set the order of home sites, and remove home sites from SharePoint admin center > Settings > Home sites.",
+      "source": "Message Center post MC1457839",
+      "quote": "General Availability (Worldwide): Rollout will begin early September.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1457839 gives an expected completion in mid-September 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1457839",
+      "quote": "Expected completion: Mid September 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Risk assessment; Governance guidance; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not specified how existing draft-state experiences are treated in the automatic upgrade or their subsequent visibility.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Connections draft upgraded home sites DraftMode; MC1457839 draft upgrade DraftMode. Read MC1457839, roadmap description, setup excerpts on legacy draft/enable steps, and Set-SPOHomeSite; none explains automatic migration of drafts.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Create a home site at SharePoint admin center > Settings > Home sites > Add > Create a new site > Use template > Create site.",
+      "where": "Risk assessment: Security & identity; Scope; Governance controls",
+      "type": "role",
+      "claim": "Learn requires SharePoint administrator permissions and says to sign in as a SharePoint admin or higher to manage home sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "Select Settings, and then select Home sites. ... Select Add, and then select Create a new site. ... Preview the Home site template, and then select Use template. ... Select Create site.",
+      "quote": "Sign in to the SharePoint admin center as a SharePoint admin or higher.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-SPOHomeSite -HomeSiteUrl <site URL> sets a site as a home site, subject to the row's single-home-site qualification.",
+      "where": "controls[1].note; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The audience determines which home site people see by default.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohomesite",
-      "quote": "Sets a SharePoint Site as a Home Site. ... Set-SPOHomeSite -HomeSiteUrl <String> ... -HomeSiteUrl ... Sets the URL of the site collection to be the home site.",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "The audience determines which home site people see by default when they open Viva Connections in Teams.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "controls[0].note; Governance controls table",
-      "type": "admin-path",
-      "claim": "The existing-site route is SharePoint admin center > Settings > Home sites > Add > Use an existing communication site.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "Select Settings, and then select Home sites. ... Select Add, and then select Use an existing communication site.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Edit an audience at SharePoint admin center > Settings > Home sites > home site > three dots menu > Edit audience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "In Settings > Home sites, select the home site. ... Select the three dots menu (...), and then select Edit audience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[1].api; Governance controls table; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not document automation for setting a home site's audience.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint home site audience targeting PowerShell Graph API set audience groups; Viva Connections home sites audience priority order PowerShell Microsoft Graph API Set-SPOHomeSite. Read the setup page and Set-SPOHomeSite reference; no audience-setting operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Change priority order at SharePoint admin center > Settings > Home sites > Change order.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "In Settings > Home sites, select Change order.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[2].api; Governance controls table; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not document automation for setting home site priority order.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint home sites priority order PowerShell Graph API change order; Viva Connections home sites audience priority order PowerShell Microsoft Graph API Set-SPOHomeSite. Read setup and Set-SPOHomeSite references and Graph SharePoint search excerpts; no matching operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[3].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Remove a home site at SharePoint admin center > Settings > Home sites > home site > three dots menu > Remove as home site.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "In Settings > Home sites, select the three dots menu (...) for a home site. ... Select Remove as home site. A confirmation panel opens.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[3].api; Governance controls table",
-      "type": "command",
-      "claim": "Remove-SPOHomeSite removes the current home site setting, with the row explicitly qualifying multi-home-site support.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/remove-spohomesite",
-      "quote": "Removes the current SharePoint Online Home site setting. ... Remove-SPOHomeSite",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Security & identity; Scope; Governance controls",
-      "type": "role",
-      "claim": "Home site administration requires SharePoint administrator permissions, with Learn directing sign-in as SharePoint admin or higher.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "SharePoint administrator permissions to manage home sites and Viva Connection experiences. ... Sign in to the SharePoint admin center as a SharePoint admin or higher.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Teams administrator permissions are required to pin the Viva Connections app in the Teams admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "Teams administrator permissions to pin the Viva Connections app in the Teams admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[1].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "Home site audiences can use Microsoft Entra security groups or Microsoft 365 groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "Filter by group: Search for and select one or more Microsoft Entra security groups or Microsoft 365 groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[1].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "Audience targeting can optionally filter by licence type.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "Scope down the audience for this home site, and then filter by group, by license type, or both.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
       "where": "controls[1].note; Risk assessment: Data exposure; Governance controls",
-      "type": "applicability",
-      "claim": "Audience assignment does not grant access; site permissions govern access to the home site.",
+      "type": "behaviour",
+      "claim": "Assigning an audience does not grant site access; site permissions govern access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
       "quote": "Assigning an audience doesn't grant access to a home site. Site permissions control who can access the site.",
@@ -454,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 29,
       "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "People targeted by an audience need at least visitor permissions to the site.",
+      "type": "role",
+      "claim": "Targeted people need at least visitor permissions to the home site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
       "quote": "Make sure the people you target with an audience also have at least visitor permissions to the site.",
@@ -465,43 +344,54 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[2].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "The highest-ordered home site matching a person's audience is shown by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "The order determines which home site they see by default: the highest-ordered home site that matches their audience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
+      "n": 30,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Audience, order and home site changes can take up to 24 hours to take effect for users.",
+      "claim": "Changes to audiences, order and home sites can take up to 24 hours to take effect for users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "Changes to audiences, order, and home sites can take up to 24 hours to take effect for users.",
+      "quote": "Changes to audiences, order, and home sites can take up to 24 hours to take effect for users. Consider this timing when you plan changes.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Creating a Viva Connections experience requires an Enterprise, Frontline or Academic licence type.",
+      "n": 31,
+      "where": "controls[0].note; Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "Learn describes Set-SPOHomeSite as initially supporting a single home site, with additional home sites managed in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "An Enterprise (E), Frontline (F), or Academic (A) license type to create a Viva Connections experience.",
+      "quote": "Initially it will continue supporting a single SharePoint home site setup. Setting up more SharePoint home sites can be done in the MAC. Support for setting up multiple SharePoint home sites will be supported at a later stage.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 32,
+      "where": "controls[3].note; Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "Learn says Remove-SPOHomeSite was not initially supported for multiple home sites and instead directed users to the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "This command won't be supported initially for multiple SharePoint home sites customers, but the MAC will support this operation. Users attempting to use the cmdlet will receive an error message and be redirected to the MAC.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 subscribers with an E, F or A licence are limited to creating and using one experience without the additional entitlement.",
+      "claim": "An Enterprise, Frontline or Academic licence is needed to create an experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "You must have an Enterprise (E), Frontline (F), or Academic (A) license type to create a Connections experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Users with a Microsoft 365 E, F or A subscription are limited to creating and using one experience without the additional Viva entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
       "quote": "Users with a Microsoft 365 subscription (E, F, or A license) are limited to creating and using one experience.",
@@ -509,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 35,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Creating or using two or more experiences requires every tenant user to have Microsoft Viva Suite or Viva Communications and Communities.",
+      "claim": "Creating or using two or more experiences requires every user in the tenant to have Microsoft Viva Suite or Viva Communications and Communities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
       "quote": "If you want to create or use two or more experiences (up to 50), then every user in your tenant must have a Microsoft Viva Suite or Viva Communications and Communities license.",
@@ -520,21 +410,21 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 36,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The documented maximum is 50 experiences per tenant.",
+      "claim": "The documented multiple-experience limit is 50.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "Organizations are limited to creating a maximum of 50 Viva Connections experiences overall per tenant.",
+      "quote": "If you want to create or use two or more experiences (up to 50)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 37,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The home sites update page says organisations requiring multiple home sites still need appropriate licensing.",
+      "claim": "The home sites update page says organizations requiring multiple home sites still need appropriate licensing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
       "quote": "Organizations that require multiple home sites still need the appropriate licensing.",
@@ -542,32 +432,43 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is mixed, reflecting the base Microsoft 365 entitlement and the additional multi-experience entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "Users with a Microsoft 365 subscription (E, F, or A license) are limited to creating and using one experience. ... every user in your tenant must have a Microsoft Viva Suite or Viva Communications and Communities license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
+      "n": 38,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Learn points readers to Microsoft Viva plans and pricing for licence prices.",
+      "claim": "Learn points readers to Microsoft Viva plans and pricing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "See Microsoft Viva plans and pricing for more information.",
+      "quote": "See Microsoft Viva plans and pricing for more info.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 39,
+      "where": "Scope; rationale: impact",
+      "type": "record",
+      "claim": "MC1457839 identifies SharePoint and Viva Connections administrators as the affected audience.",
+      "status": "supported",
+      "source": "Message Center post MC1457839",
+      "quote": "SharePoint and Viva Connections administrators who manage Viva Connections experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
       "where": "Scope",
-      "type": "applicability",
-      "claim": "SharePoint home sites outside a multi-geo tenant's main geo manage their permissions in the SharePoint admin center.",
+      "type": "role",
+      "claim": "Teams administrator permissions are needed to pin the Viva Connections app in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "Teams administrator permissions to pin the Viva Connections app in the Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "Home sites outside the main geo of a multi-geo tenant manage their permissions in the SharePoint admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
       "quote": "SharePoint home sites that are part of a multi-geo tenant outside of the main geo need to manage their permissions in the SharePoint admin center.",
@@ -575,7 +476,18 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 42,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Learn advises ordering home sites from the most specific audience to the broadest.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "Order home sites from the most specific audience to the broadest. This way, smaller audiences see their tailored home site instead of the one meant for everyone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Removing a home site does not delete the site or its content.",
@@ -586,32 +498,175 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 44,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "A removed home site remains available as a regular communication site.",
+      "claim": "Removing the home site designation leaves a regular communication site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
       "quote": "The site remains available as a regular communication site under Sites > Active sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "The former home site remains listed under SharePoint admin center > Sites > Active sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "The site remains available as a regular communication site under Sites > Active sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "The creation route is SharePoint admin center > Settings > Home sites > Add > Create a new site > Use template > Create site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "Select Settings, and then select Home sites. ... Select Add, and then select Create a new site. ... Preview the Home site template, and then select Use template. ... Select Create site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[0].note; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "An existing communication site can be added through Settings > Home sites > Add > Use an existing communication site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "Select Settings, and then select Home sites. ... Select Add, and then select Use an existing communication site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].api; Governance controls: first row",
+      "type": "command",
+      "claim": "Set-SPOHomeSite -HomeSiteUrl <site URL> sets a site as a home site, subject to the multiple-home-site limitation stated in the row note.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohomesite",
+      "quote": "Sets a SharePoint Site as a Home Site. ... -HomeSiteUrl ... Sets the URL of the site collection to be the home site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].ui; Governance controls: second row",
+      "type": "admin-path",
+      "claim": "The audience route is SharePoint admin center > Settings > Home sites > home site > three dots menu > Edit audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "In Settings > Home sites, select the home site. ... Select the three dots menu (…), and then select Edit audience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].api; Governance controls: second row; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented a script or API operation for setting a home site's audience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint home site audience targeting configure Microsoft Graph REST PowerShell API; home sites audience order PowerShell API. Read setup audience steps, Set-SPOHomeSite, Remove-SPOHomeSite and Graph SharePoint overview excerpts; no matching operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].note; Governance controls: second row",
+      "type": "behaviour",
+      "claim": "Microsoft Entra security groups can define a home site's audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "Filter by group: Search for and select one or more Microsoft Entra security groups or Microsoft 365 groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[1].note; Governance controls: second row",
+      "type": "behaviour",
+      "claim": "Microsoft 365 groups can define a home site's audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "Filter by group: Search for and select one or more Microsoft Entra security groups or Microsoft 365 groups.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "The remaining communication site is listed at SharePoint admin center > Sites > Active sites.",
+      "where": "controls[1].note; Governance controls: second row",
+      "type": "behaviour",
+      "claim": "Home site audiences can optionally be filtered by licence type.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "The site remains available as a regular communication site under Sites > Active sites.",
+      "quote": "Scope down the audience for this home site, and then filter by group, by license type, or both.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "Governance controls",
+      "where": "controls[2].ui; Governance controls: third row",
       "type": "admin-path",
-      "claim": "Manage home site access at SharePoint admin center > Sites > Active sites > the home site > Membership.",
+      "claim": "The ordering route is SharePoint admin center > Settings > Home sites > Change order.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "In Settings > Home sites, select Change order.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[2].api; Governance controls: third row; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented a script or API operation for setting home site priority order.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint home sites priority order set PowerShell Graph REST API; home sites audience order PowerShell API. Read setup ordering steps, Set-SPOHomeSite, Remove-SPOHomeSite and Graph SharePoint root-resource excerpts; no matching operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[2].note; Governance controls: third row",
+      "type": "behaviour",
+      "claim": "A person sees the highest-ordered home site whose audience they match by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "The order determines which home site they see by default: the highest-ordered home site that matches their audience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[3].ui; Governance controls: fourth row",
+      "type": "admin-path",
+      "claim": "The removal route is SharePoint admin center > Settings > Home sites > home site > three dots menu > Remove as home site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "In Settings > Home sites, select the three dots menu (…) for a home site. ... Select Remove as home site. A confirmation panel opens.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[3].api; controls[3].note; Governance controls: fourth row",
+      "type": "command",
+      "claim": "Remove-SPOHomeSite removes the current home site setting, subject to the multiple-home-site limitation stated in the row note.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/remove-spohomesite",
+      "quote": "Removes the current SharePoint Online Home site setting. ... Remove-SPOHomeSite",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls: site access",
+      "type": "admin-path",
+      "claim": "Site access is managed at SharePoint admin center > Sites > Active sites > the home site > Membership.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
       "quote": "In the SharePoint admin center, select Sites > Active sites, and then select the home site. ... Select the Membership tab. ... Add site owners, and add members and visitors as needed.",
@@ -619,120 +674,54 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "The legacy Microsoft 365 admin center route is Settings > Viva > Viva Connections > Create and manage Viva Connections experiences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "Select Settings to expand the selection and select Viva. ... Select Viva Connections to open the Viva Connections admin center. ... Select Create and manage Viva Connections experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Governance controls",
-      "type": "availability",
-      "claim": "Learn describes the legacy Microsoft 365 admin center management experience as available during the transition.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "During the transition, you can still manage Viva Connections experiences in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[0].note; Risk assessment: Change & support; Governance controls",
-      "type": "behaviour",
-      "claim": "Learn describes Set-SPOHomeSite as initially supporting a single home site, with additional home sites set up in the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "Initially it will continue supporting a single SharePoint home site setup. Setting up more SharePoint home sites can be done in the MAC.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[3].note; Risk assessment: Change & support; Governance controls",
-      "type": "behaviour",
-      "claim": "Learn says Remove-SPOHomeSite initially does not support multiple home sites, while the Microsoft 365 admin center supports removal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "This command won't be supported initially for multiple SharePoint home sites customers, but the MAC will support this operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[0].note; Open questions",
-      "type": "absence",
-      "claim": "Whether the documented home site cmdlets gain multi-home-site management support after this move is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Connections home sites audience priority order PowerShell Microsoft Graph API Set-SPOHomeSite; Viva Connections draft experiences upgrade full home sites DraftMode migration. Read setup, Set-SPOHomeSite and Remove-SPOHomeSite; no updated multi-home-site support commitment.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 60,
-      "where": "Governance controls; Open questions",
-      "type": "command",
-      "claim": "Set-SPOHomeSite documents a DraftMode parameter.",
+      "where": "Governance controls: legacy route",
+      "type": "admin-path",
+      "claim": "The legacy route is Microsoft 365 admin center > Settings > Viva > Viva Connections > Create and manage Viva Connections experiences, still available during transition.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohomesite",
-      "quote": "-DraftMode ... Whether to set the home site to draft mode.",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "During the transition, you can still manage Viva Connections experiences in the Microsoft 365 admin center. ... Select Settings ... select Viva. ... Select Viva Connections ... Select Create and manage Viva Connections experiences.",
       "severity": null,
       "fix": null
     },
     {
       "n": 61,
       "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated how DraftMode relates to the retired management state or whether the parameter will be retired.",
+      "type": "command",
+      "claim": "The Set-SPOHomeSite reference documents a DraftMode parameter.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint home sites migration draft enabled states DraftMode retired automatically upgraded; Viva Connections draft experiences upgrade full home sites DraftMode migration. Read setup, Set-SPOHomeSite and MC1457839; no parameter retirement or post-migration mapping stated.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohomesite",
+      "quote": "[-DraftMode <Boolean>] ... Whether to set the home site to draft mode.",
       "severity": null,
       "fix": null
     },
     {
       "n": 62,
-      "where": "Why it matters; Risk assessment; Governance guidance; Open questions; rationale: risk",
+      "where": "Governance controls; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not specified the treatment or subsequent visibility of currently draft experiences during the automatic upgrade.",
+      "claim": "Microsoft has not explained how DraftMode relates to the retired management state or said it will be retired.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Connections draft experiences upgrade full home sites DraftMode migration; SharePoint home sites migration draft enabled states DraftMode retired automatically upgraded. Read setup, home sites improvements, Set-SPOHomeSite and MC1457839; no draft-specific migration treatment.",
+      "quote": "Searched: Viva Connections draft upgraded home sites DraftMode; MC1457839 draft upgrade DraftMode. Read MC1457839, Set-SPOHomeSite DraftMode definition and setup migration/legacy excerpts; no retirement mapping or parameter-retirement statement found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 63,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Learn advises ordering home sites from the most specific audience to the broadest.",
+      "where": "controls[0].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Current documentation does not resolve whether the two home site cmdlets gain multiple-home-site management support after this move.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "Order home sites from the most specific audience to the broadest.",
+      "source": null,
+      "quote": "Searched: Set-SPOHomeSite Remove-SPOHomeSite SharePoint admin center multiple home sites support. Read both cmdlet references and setup command table: only initial single-site support and initial multi-site removal limitation are specified.",
       "severity": null,
       "fix": null
     },
     {
       "n": 64,
-      "where": "Governance guidance: Before rollout; summary",
-      "type": "record",
-      "claim": "Microsoft recommends reviewing internal documentation and updating administrator training to reference the SharePoint admin center.",
-      "status": "supported",
-      "source": "Message Center post MC1457839",
-      "quote": "Review internal documentation that references Viva Connections management in the Microsoft 365 admin center. ... Update administrator training materials to reference the SharePoint admin center experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
       "where": "front matter: defaultState",
       "type": "default",
-      "claim": "The management transition is on by default rather than requiring administrator enablement.",
+      "claim": "The management migration is on automatically rather than requiring administrator opt-in.",
       "status": "supported",
       "source": "Message Center post MC1457839",
       "quote": "Existing legacy Viva Connections experiences will be automatically upgraded to full Home sites. ... No action is required before rollout.",
@@ -740,46 +729,68 @@
       "fix": null
     },
     {
+      "n": 65,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects the standard Microsoft 365 entitlement for one experience and the additional Viva entitlement for multiple experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "Users with a Microsoft 365 subscription (E, F, or A license) are limited to creating and using one experience. ... every user in your tenant must have a Microsoft Viva Suite or Viva Communications and Communities license.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 66,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The described management operations are administrator actions rather than autonomous operations.",
+      "where": "Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "Microsoft recommends reviewing internal documentation that references management in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "Message Center post MC1457839",
-      "quote": "Administrators can create and manage multiple Home sites from SharePoint admin center. ... Administrators can manage Home site priority order and remove Home sites through the SharePoint admin center experience.",
+      "quote": "Review internal documentation that references Viva Connections management in the Microsoft 365 admin center.",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
-      "where": "Why it matters; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Legacy procedures could use draft and enabled states to stage a launch and hide an experience from viewers.",
+      "where": "Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "Microsoft recommends updating administrator training materials to reference the SharePoint admin center experience.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "Enable each Viva Connections experience to make it visible to your audience. ... If you need to update the experience, you can also return it to Draft status and hide it from viewers.",
+      "source": "Message Center post MC1457839",
+      "quote": "Update administrator training materials to reference the SharePoint admin center experience.",
       "severity": null,
       "fix": null
     },
     {
       "n": 68,
-      "where": "front matter: cost; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Low cost rates the process and training work caused by this move, while retaining the existing multi-home-site licensing requirements.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "No autonomous behaviour is described for this management change; configuration changes are administrator actions.",
       "status": "supported",
-      "source": "Message Center post MC1457839",
-      "quote": "No action is required before rollout. ... Update administrator training materials to reference the SharePoint admin center experience. ... Validate internal operational procedures after rollout to ensure they reference the SharePoint admin center.",
+      "source": null,
+      "quote": "Searched: Viva Connections home sites autonomous. Read roadmap, MC1457839 and setup excerpts for creation, audiences, order and removal: these describe administrator operations and automatic migration, not autonomous operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap associates this change with SharePoint and Microsoft Viva.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [ \"SharePoint\", \"Microsoft Viva\" ]",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-17T02:12:33.070Z",
+    "at": "2026-12-22T10:01:07.564Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 4,
       "apiCalls": 2,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -831,7 +842,11 @@
           "Use template",
           "Create site"
         ],
-        "missing": []
+        "missing": [
+          "Create a new site",
+          "Use template",
+          "Create site"
+        ]
       },
       {
         "index": 0,
@@ -855,7 +870,10 @@
           "three dots menu",
           "Edit audience"
         ],
-        "missing": []
+        "missing": [
+          "three dots menu",
+          "Edit audience"
+        ]
       },
       {
         "index": 2,
@@ -868,7 +886,9 @@
           "Home sites",
           "Change order"
         ],
-        "missing": []
+        "missing": [
+          "Change order"
+        ]
       },
       {
         "index": 3,
@@ -883,7 +903,10 @@
           "three dots menu",
           "Remove as home site"
         ],
-        "missing": []
+        "missing": [
+          "three dots menu",
+          "Remove as home site"
+        ]
       },
       {
         "index": 3,
@@ -914,6 +937,12 @@
       "date": "2026-11-28",
       "status": "verified-with-gaps",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-17",
+      "status": "verified",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

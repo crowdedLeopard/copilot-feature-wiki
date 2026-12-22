@@ -101,10 +101,12 @@ changes:
     note: "Corrected: removed the unsupported custom messaging policy toggle and public preview claims, replaced the one-tap wording with the roadmap's, added Messaging settings to the admin path, qualified the events limitation and noted the Graph request body."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -202,8 +204,8 @@ cost: None. Communities are part of the Viva Engage Core service plan, which Mic
 impact: Low. Only people who open Engage communities in Teams on iOS notice an extra part of the community page; community admins may get questions about what is pinned.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls table / command: POST /v1.0/groups/{groupId}/owners/$ref adds a community admin through the associated Microsoft 365 group. | Found: Add a community admin | POST /groups/{groupId}/owners/$ref ... The Viva Engage API in Microsoft Graph is only supported for Viva Engage networks in native mode. | Fix: Append to controls[1].note and its rendered counterpart: 'Microsoft documents this Viva Engage API use case for networks in native mode, not legacy or external networks.' The existing method, version and path are correct; keep them. | Source: https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0
+- [supported, minor] controls[1].api; Governance controls table / command: POST /v1.0/groups/{groupId}/owners/$ref adds a community admin through the community's associated Microsoft 365 group. | Found: Add a community admin | POST /groups/{groupId}/owners/$ref ... The Viva Engage API in Microsoft Graph is only supported for Viva Engage networks in native mode. You can't use this API to manage legacy or external Viva Engage networks. | Fix: Append to controls[1].note and the rendered note: 'Microsoft documents this Viva Engage API use case for networks in native mode, not legacy or external networks.' Keep POST /v1.0/groups/{groupId}/owners/$ref. The cited overview states this qualification. | Source: https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0
 -->
