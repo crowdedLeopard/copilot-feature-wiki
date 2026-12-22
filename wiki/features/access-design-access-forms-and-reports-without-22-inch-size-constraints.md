@@ -34,6 +34,9 @@ sources:
   - title: "About Microsoft 365 Apps in the enterprise"
     url: "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps"
     kind: "learn"
+  - title: "Report.Width property (Access)"
+    url: "https://learn.microsoft.com/office/vba/api/access.report.width"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap: Access: Design Access forms and reports without 22-inch size constraints"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=478926"
     kind: "roadmap"
@@ -49,7 +52,7 @@ controls:
     scope: "other"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Devices > Configuration > new policy > Windows 10 and later > Settings catalog > Microsoft Office 2016 (Machine) > Updates > Update Channel"
+      path: "Devices > Configuration > new policy > Windows 10 and later > Settings catalog > Settings picker > Microsoft Office 2016 (Machine) > Updates > Update Channel"
       docs: "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels"
     api:
       kind: "other"
@@ -58,7 +61,7 @@ controls:
     note: "Office Deployment Tool: the configuration file's Updates element sets Channel (for example Channel=\"Current\"). Cloud Update and policy settings take precedence over it."
 confidence: "medium"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-22"
 roadmapModified: "2026-06-23T23:15:39"
 changes:
   - date: "2026-12-10"
@@ -75,19 +78,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 43 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-22"
+    note: "Corrected: removed the claim that Microsoft has not published which other channels' builds include the change, reworded the designer guidance on older builds as untested, and added the Settings picker step to the Intune path."
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 44 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-22"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 41
+  claims: 44
+  confirmed: 43
   unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "1ee2f636c3bb777c059bfb5a767dc7e5"
+  contradicted: 0
+  attempts: 0
+  hash: "c2718274ed56322f1e74266f4406f7ee"
 ---
 
 ## What's changing
@@ -129,7 +136,7 @@ Indirect costs are testing time for shared databases across the update channels 
 
 - **Users:** Access desktop users whose installation is on a build that includes the change; in practice, the designers who build forms and reports, and the people who use their databases.
 - **Platforms and clouds:** Desktop, Worldwide (Standard Multi-Tenant), as the roadmap item lists them.
-- **Rollout:** the Current Channel (Preview) release notes list the change in Version 2605 (Build 20026.20038). Those notes say Microsoft often rolls out features to Current Channel (Preview) over a period of time. The Current Channel release notes list no matching feature entry at the time of writing (December 2026), and Microsoft has not published which builds of other channels include it.
+- **Rollout:** the Current Channel (Preview) release notes list the change in Version 2605 (Build 20026.20038). Those notes say Microsoft often rolls out features to Current Channel (Preview) over a period of time. The Current Channel release notes list no matching feature entry at the time of writing (December 2026).
 - **Prerequisites:** none are published beyond running a build that includes the change.
 
 ## Governance guidance
@@ -140,7 +147,7 @@ Indirect costs are testing time for shared databases across the update channels 
 - Test a form or report wider than 22 inches, built on a pilot device that has the change, by opening it on an older build and on Access Runtime.
 
 ### At rollout
-- Tell Access designers that wider forms and reports will not display as intended for colleagues on older builds until testing shows otherwise.
+- Tell Access designers that compatibility of wider forms and reports with older builds is not yet documented and should be tested before sharing wider objects.
 - Align the update channel for designers and users of the same shared database, using the Update Channel setting in the Intune settings catalog or your existing channel management method.
 
 ### After rollout
@@ -155,7 +162,7 @@ Indirect costs are testing time for shared databases across the update channels 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether designers can build forms and reports wider than 22 inches</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting for this at the time of writing (December 2026); the update channel below decides only when devices receive the build.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which update channel a device's Microsoft 365 Apps, including Access, follow</strong><br><small class="controls__note">Office Deployment Tool: the configuration file's Updates element sets Channel (for example Channel=&quot;Current&quot;). Cloud Update and policy settings take precedence over it.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Configuration › new policy › Windows 10 and later › Settings catalog › Microsoft Office 2016 (Machine) › Updates › Update Channel <a href="https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>setup.exe /configure yourconfigfile.xml</code> <a href="https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which update channel a device's Microsoft 365 Apps, including Access, follow</strong><br><small class="controls__note">Office Deployment Tool: the configuration file's Updates element sets Channel (for example Channel=&quot;Current&quot;). Cloud Update and policy settings take precedence over it.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Configuration › new policy › Windows 10 and later › Settings catalog › Settings picker › Microsoft Office 2016 (Machine) › Updates › Update Channel <a href="https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>setup.exe /configure yourconfigfile.xml</code> <a href="https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -174,12 +181,8 @@ cost: Low. It ships as a feature update to the Access desktop app in Microsoft 3
 impact: Low. Only Access database designers who choose to build wider forms or reports, and the people who use those databases, will notice.
 -->
 
-<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Governance guidance: At rollout, first bullet / behaviour: Wider forms and reports will not display as intended for colleagues on older builds until testing shows otherwise. | Found: Searched: Access 22-inch Runtime; site:learn.microsoft.com/office Access 22-inch compatibility; site:learn.microsoft.com/officeupdates Access 22-inch Runtime older. Read Preview and Beta feature entries and Report.Width; none states incorrect display on older builds. | Fix: Replace the first At rollout bullet with: Tell Access designers that compatibility of wider forms and reports with older builds is not yet documented and should be tested before sharing wider objects.
-- [contradicted, blocker] Scope: Rollout / absence: Microsoft has not published which builds of other channels include the change. | Found: Version 2606: May 07 Version 2606 (Build 20105.20000) Feature updates Access Design Access forms and reports without 22-inch size constraints | Fix: In Scope: Rollout, delete the clause ', and Microsoft has not published which builds of other channels include it'. Beta Channel already documents the feature in Version 2606, Build 20105.20000. | Source: https://learn.microsoft.com/officeupdates/beta-channel#version-2606-may-07
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: defaultState; What's changing; Why it matters; Risk assessment; rationale: impact / default: The capability is user-opt-in because designers choose to use the extra width rather than administrators enabling it. | Found: Microsoft Access automatically sets the Width property when you create or size a control or when you size a window in form Design view or report Design view. | Fix: Add https://learn.microsoft.com/office/vba/api/access.report.width to sources for the designer-controlled width premise; the independent search found no feature-specific admin switch. | Source: https://learn.microsoft.com/office/vba/api/access.report.width
-- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: At rollout / admin-path: The printed Microsoft Intune admin center path reaches the Update Channel setting. | Found: go to Devices > Configuration, and create a new policy. Select Windows 10 and later as the platform and Settings catalog as the profile type. In the Settings picker, select Microsoft Office 2016 (Machine) > Updates Update Channel = target udpate channel | Fix: Set controls[1].ui.path and the rendered path to: Devices > Configuration > new policy > Windows 10 and later > Settings catalog > Settings picker > Microsoft Office 2016 (Machine) > Updates > Update Channel. | Source: https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels
+- [unsupported, major] Why it matters / behaviour: Access databases are often shared across desktops on different update channels and builds. | Found: Searched: Access shared databases different update channels builds; Access forms reports 22 inch size constraints older versions compatibility Runtime. Read change-update-channels and the Access release note; neither establishes how commonly shared databases span different channels or builds. | Fix: Replace 'Access databases are often shared across desktops on different update channels and builds, and Microsoft has not said' with 'For databases shared across different update channels or builds, Microsoft has not said'.
 -->

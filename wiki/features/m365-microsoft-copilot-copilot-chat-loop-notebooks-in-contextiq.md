@@ -68,15 +68,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 41
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -168,8 +170,8 @@ cost: Low. The Microsoft Copilot overview says Copilot Chat (Basic) is included 
 impact: Low. Only Copilot Chat users who keep Loop Notebooks content and choose to scope a prompt to it will notice.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls table / absence: No automation is documented for the group-scoped Copilot Pages and Copilot Notebooks policy in this row. | Found: Searched: "Create and view Copilot Pages and Copilot Notebooks" Graph PowerShell group policy API. Read notebook admin policies, Cloud Policy overview and graph/utcm-copilot-resources: TCM supports tenant-level policies only and fails when the setting is in a group-level policy. | Fix: Keep controls[0].api null. Append to its note: 'No group-scoped automation is documented. Microsoft Graph Tenant Configuration Management supports this setting in preview only in tenant-level policies; it fails if the setting is configured in any group-level policy.' Add https://learn.microsoft.com/graph/utcm-copilot-resources#prerequisites-and-permissions to sources.
+- [supported, minor] controls[0].api; Governance controls table / absence: No automation is documented for the group-scoped Copilot Pages and Copilot Notebooks policy in this row. | Found: Searched: "Create and view Copilot Pages and Copilot Notebooks" Graph PowerShell API group policy. Read notebook policies, Cloud Policy overview and graph/utcm-copilot-resources: TCM supports tenant-level policies only and fails for settings in group-level policies. | Fix: Keep controls[0].api null. Append to its note and the matching table note: 'No group-scoped automation is documented. Microsoft Graph Tenant Configuration Management supports this setting in preview only in tenant-level policies; it fails if the setting is configured in any group-level policy.' Add https://learn.microsoft.com/graph/utcm-copilot-resources#prerequisites-and-permissions to sources.
 -->

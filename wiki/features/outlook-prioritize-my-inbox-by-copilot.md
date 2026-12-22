@@ -85,15 +85,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -192,8 +194,8 @@ cost: Low. The known cost is communication and support time. Which Copilot licen
 impact: Medium. Users who turn on Prioritize see new priority marks, summaries and sort and filter options in the message list; how many users can do so depends on a licence rule Microsoft has not published.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; controls[0].note; Why it matters; Risk assessment; Governance guidance; rationale: risk / applicability: Disabling connected experiences that analyze content removes Copilot features in Outlook on Windows, Mac, iOS and Android, including priority marking, drafting and summarising. | Found: Microsoft Copilot features won't be available to your users in the following apps: ... Outlook ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: In Risk assessment, qualify the sentence about disabling Allow the use of connected experiences in Office that analyze content with 'when running the most current versions of these apps'. Keep the separate Windows and non-Windows policy surfaces. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
+- [supported, minor] summary; controls[0].note; Why it matters; Risk assessment; Governance guidance; rationale: risk / applicability: Disabling connected experiences that analyze content removes Copilot features in Outlook on Windows, Mac, iOS and Android, including priority marking, drafting and summarising. | Found: This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: In Risk assessment, add 'when running the most current versions of these apps' to the sentence about disabling Allow the use of connected experiences in Office that analyze content. Keep the existing distinction between Windows and non-Windows policy surfaces. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
 -->

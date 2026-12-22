@@ -111,18 +111,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-10"
+  status: "held"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 68
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "a63be987b19d2d05ac04860ac7c02247"
 ---
 
@@ -222,4 +224,10 @@ The controls are uneven. Outlook and the Copilot app are managed through Integra
 risk: Medium. Users without a Copilot licence can send open document content to Copilot Chat; Enterprise Data Protection applies and Basic chat cannot use Microsoft Graph. Microsoft documents a narrower side-pane policy for unlicensed users as well as the broader connected-experiences privacy policy.
 cost: Low. Microsoft describes Copilot Chat as included with eligible Microsoft 365 licences; the cost is admin time and help-desk load, including questions about fair use limits Microsoft introduced in November 2026.
 impact: High. The roadmap describes access beyond Copilot add-on licence holders, while current Learn documentation distinguishes Basic users with and without in-app access.
+-->
+
+<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Meter / absence: No meter is documented for chatting in the side pane. | Found: Services managed by usage-based billing in the Microsoft admin center now include: ... Models with usage-based billing in Copilot Chat and Office | Fix: Replace 'No meter is documented for chatting in the side pane.' with 'Baseline Copilot Chat is included with eligible Microsoft 365 licences. Microsoft also lists models with usage-based billing in Copilot Chat and Office among services billed using Copilot Credits.' Cite https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits alongside the existing overview citation; retain the separate statement about agent billing. | Source: https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits
 -->

@@ -69,7 +69,7 @@ controls:
     note: "Applies to users on a non-optimised VDI environment, such as Mac users of Teams as a published app, who fall back to server-side rendering."
 confidence: "high"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-22"
 roadmapModified: "2026-08-05T22:47:32"
 changes:
   - date: "2026-12-10"
@@ -80,19 +80,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 80 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 81 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-22"
+    note: "Corrected: Scope now says Learn documents Mac support for Omnissa in public preview (Horizon Client 2609.1); removed an unsupported autonomy statement; clarified the Settings > About path."
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-22"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 78
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "2c3288ce12be1e47b50b228ff4dc6dd6"
+  claims: 82
+  confirmed: 81
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "1f1eca2dbf894b0a0a9d34eb6f32df29"
 ---
 
 ## What's changing
@@ -121,7 +125,7 @@ Because the policy allows the optimisation by default, Mac users who meet the ve
 - With strict-location Continuous Access Evaluation, authentication is evaluated against the Mac's IP; Learn suggests relaxing strict location enforcement or adding endpoint or ISP ranges to trusted locations.
 
 **Autonomy & actions**
-- No change: the engine processes media only for calls and meetings the user starts or joins.
+- Nothing further to report under this heading; the media engine installation is covered under Security & identity.
 
 **Change & support**
 - Learn lists features unsupported on Mac, including town hall optimisation as an attendee, sharing system audio, outgoing screen sharing in end-to-end encrypted meetings, Remote App or published apps and, for Azure Virtual Desktop and Windows 365, cross-cloud meetings and authenticated proxies.
@@ -140,7 +144,7 @@ Because the policy allows the optimisation by default, Mac users who meet the ve
 
 ## Scope
 
-- **Users:** people who run Teams in a Citrix, Azure Virtual Desktop or Windows 365 desktop from a Mac. Learn says Mac is not supported for the new optimisation on Omnissa or Amazon (see [/features/microsoft-teams-new-vdi-solution-for-omnissa-on-mac/](/features/microsoft-teams-new-vdi-solution-for-omnissa-on-mac/)).
+- **Users:** people who run Teams in a Citrix, Azure Virtual Desktop or Windows 365 desktop from a Mac. The Mac-specific section of Learn now documents Omnissa support in public preview with Horizon Client 2609.1, although its feature-list introduction still says Mac is supported only on AVD/W365 and Citrix; Amazon Mac is not listed as supported (see [/features/microsoft-teams-new-vdi-solution-for-omnissa-on-mac/](/features/microsoft-teams-new-vdi-solution-for-omnissa-on-mac/)).
 - **Minimum versions (Learn):** Teams 26072.521.4595.7966 or higher for Mac endpoints; Windows App for MAC 11.3.4, non-App Store version; Citrix Workspace app for MAC 2508.10 with MsTeamsPluginCitrix 2025.49.x.x; macOS 14, 15 or 26 (requires CWA 2511).
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, as the roadmap record lists them.
 - **Configuration:** the Teams VDI policy, managed with the MicrosoftTeams PowerShell module.
@@ -158,7 +162,7 @@ Because the policy allows the optimisation by default, Mac users who meet the ve
 - Tell Mac users which features are unsupported on Mac, such as sharing system audio, before they meet them in calls.
 
 ### After rollout
-- Check the VDI Status Indicator or Settings > About on pilot Macs for SlimCore media optimisation.
+- Check the VDI Status Indicator or the Teams top-bar ellipsis (...) > Settings > About on pilot Macs for SlimCore media optimisation.
 - Watch the VDI optimisation failure errors in Teams client health and the VDI 2.0 Optimized category in Call Quality Dashboard reports.
 - Assign the pilot policy back to $Null with Grant-CsTeamsVdiPolicy once tested, so users fall back to the default policy.
 
@@ -190,12 +194,8 @@ cost: Low. The Teams service description makes all supported plans eligible for 
 impact: Medium. Users who open Teams in a Citrix, Azure Virtual Desktop or Windows 365 desktop from a Mac notice a different media stack, new features and some unsupported ones.
 -->
 
-<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: There is no autonomy change: the engine processes media only for calls and meetings the user starts or joins. | Found: Searched: Teams SlimCore only calls Silent Testing. Read vdi-2 networking, Mac, installation and profile sections and Teams Silent Testing excerpts; no exclusive user-action limit stated. | Fix: Remove 'No change: the engine processes media only for calls and meetings the user starts or joins.' The documentation checked does not establish this exclusive limit.
-- [contradicted, blocker] Scope: Users / availability: Learn says Mac is not supported for the new optimisation on Omnissa. | Found: Mac is now rolled out 100% to General Availability for AVD/W365 and Citrix environments, and public preview for Omnissa. ... For Omnissa customers, Horizon Client 2609.1 bundles the Teams Plugin and can optimize users in Public Preview ring. | Fix: Replace 'Learn says Mac is not supported for the new optimisation on Omnissa or Amazon' with 'The Mac-specific section of Learn now documents Omnissa support in public preview with Horizon Client 2609.1, although its feature-list introduction still says Mac is supported only on AVD/W365 and Citrix; Amazon Mac is not listed as supported.' Keep the existing Omnissa briefing link. | Source: https://learn.microsoft.com/microsoftteams/vdi-2
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: After rollout / admin-path: Settings > About on pilot Macs can be used to check Teams media optimisation. | Found: Also, users can select the ellipsis (three dots ...) on the top bar, then selecting Settings > About. The Teams and client versions are listed there. | Fix: Replace 'Settings > About on pilot Macs' with 'the Teams top-bar ellipsis (...) > Settings > About on pilot Macs', following https://learn.microsoft.com/microsoftteams/vdi-2#verifying-that-the-endpoint-is-optimized. | Source: https://learn.microsoft.com/microsoftteams/vdi-2
-- [contradicted, minor] Governance guidance; Governance controls / consistency: Every control the governance checklist asks readers to set or check appears in the controls table. | Found: Checklist: 'allow the Mac endpoints UDP and TCP access'; 'Check the VDI Status Indicator'; 'Watch the VDI optimisation failure errors ... and ... Call Quality Dashboard reports.' The table contains only VDI policy settings and assignment. | Fix: The Before rollout firewall allow-list step and the After rollout optimisation-status, Teams client health and Call Quality Dashboard monitoring steps have no matching controls-table rows. This finding does not request additional rows.
+- [contradicted, minor] Governance guidance; Governance controls / consistency: Every control the governance checklist tells readers to configure or check is represented in the controls table. | Found: Checklist: "allow the Mac endpoints UDP and TCP access", "Deploy the Citrix plugin", "Watch the VDI optimisation failure errors". The table contains only VDI2Optimization, VDI policy assignment and DisableCallsAndMeetings. | Fix: The network allow-list, Citrix plugin-deployment and optimisation-monitoring checklist steps have no corresponding controls-table rows. Keep those existing instructions as operational guidance outside the governance checklist; retain the policy-setting and policy-assignment checklist steps. Do not add rows.
 -->

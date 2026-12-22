@@ -87,15 +87,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -191,8 +193,8 @@ cost: Low. No voice-specific licence, price or meter is published; the known cos
 impact: Medium. Users of Copilot Chat in Word and PowerPoint on desktop notice a new way to talk to Copilot; others see no change.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure; Governance guidance: At rollout / behaviour: For work or school accounts, Copilot Voice user and Copilot audio are temporarily stored for feedback. | Found: Work or school accounts ... Copilot Voice ... User audio and Copilot audio are temporarily stored to support feedback scenarios. | Fix: Keep the support-page statement. Add: 'The cited Windows Copilot guidance still says "No user or Copilot audio is stored", which conflicts with this support guidance.' Link that sentence to https://learn.microsoft.com/windows/client-management/manage-windows-copilot. | Source: https://support.microsoft.com/topic/get-started-with-voice-features-in-microsoft-365-copilot-9262968d-565e-470c-a04b-991eb8e0d1ea
+- [supported, minor] Risk assessment: Data exposure; Governance guidance: At rollout / behaviour: For work or school accounts, Copilot Voice user and Copilot audio are temporarily stored for feedback. | Found: Work or school accounts Copilot Voice User audio and Copilot audio are temporarily stored to support feedback scenarios. | Fix: Keep the support-page statement. Add: 'The cited Windows Copilot guidance still says "No user or Copilot audio is stored", which conflicts with this support guidance.' Link that sentence to https://learn.microsoft.com/windows/client-management/manage-windows-copilot. | Source: https://support.microsoft.com/topic/get-started-with-voice-features-in-microsoft-365-copilot-9262968d-565e-470c-a04b-991eb8e0d1ea
 -->

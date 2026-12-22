@@ -17,7 +17,7 @@ impact: "medium"
 defaultState: "on"
 action: "prepare"
 licensing:
-  model: "included"
+  model: "unknown"
   notes: "Microsoft's notice ties the feature to users with Microsoft 365 Copilot capabilities. Microsoft 365 Copilot (Basic) covers users without the add-on licence who have Copilot inside apps; which tier includes Explain This is not yet published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["outlook","copilot-chat","m365-copilot","m365-admin-center","licensing"]
@@ -72,7 +72,7 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-11-28"
-updated: "2026-12-08"
+updated: "2026-12-22"
 roadmapModified: "2026-12-08T00:17:32"
 changes:
   - date: "2026-11-28"
@@ -97,19 +97,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 54 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 58 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-22"
+    note: "Corrected: licensing model set to Not yet published, since no Microsoft page names the tier that covers Explain This; reworded the risk rationale so it no longer says Copilot processes only the selected text."
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-22"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 56
-  unconfirmed: 2
+  claims: 51
+  confirmed: 51
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "5839c972675fdb354621b00279fdfae2"
+  attempts: 0
+  hash: "007eab395f32b857d1cabf792df6da8f"
 ---
 
 ## What's changing
@@ -196,15 +200,7 @@ Microsoft Learn documents no setting, at the time of writing (December 2026), th
 - Which minimum classic Outlook for Windows build carries the feature? The notice asks only for the latest version.
 
 <!-- rationale
-risk: Low. Copilot processes only the email text a user selects, and Microsoft's notice says existing Microsoft 365 security, compliance and data protection policies continue to apply.
+risk: Low. Users invoke Copilot on selected email text, and Microsoft's notice says existing Microsoft 365 security, compliance and data protection policies continue to apply.
 cost: Low. The only cost the sources show is helpdesk briefing and user communication; which Copilot licence tier includes this feature is not yet published.
 impact: Medium. Every eligible classic Outlook for Windows user sees a new Explain This button when they highlight email text, and helpdesks will get questions about it.
--->
-
-<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: licensing.model / licensing: The licensing model for Explain This is included. | Found: Searched: Outlook user initiated insights Copilot licensing pricing policy Explain This. Read MC1311978, Copilot overview, requirements and release notes. The notice names Copilot capabilities, not a license; Basic and licensed Copilot differ, with no tier established for Explain This. | Fix: Set licensing.model to 'unknown'. Retain the existing notes that MC1311978 identifies users with Microsoft 365 Copilot capabilities and that the tier covering Explain This is not yet published; do not imply that inclusion in a particular existing license has been established.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: Copilot processes only the email text a user selects. | Found: Searched: Outlook Explain This Copilot processes only selected text; "classic Outlook" "Explain This" Copilot license policy disable meter selected text. Read MC1311978, roadmap, Copilot overview and requirements. Processing selected content is stated; processing only that content is not. | Fix: Replace the risk rationale with: 'Low. Users invoke Copilot on selected email text, and Microsoft's notice says existing Microsoft 365 security, compliance and data protection policies continue to apply.'
 -->

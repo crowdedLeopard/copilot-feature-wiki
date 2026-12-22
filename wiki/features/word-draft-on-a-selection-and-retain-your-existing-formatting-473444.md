@@ -49,6 +49,9 @@ sources:
   - title: "Microsoft 365 Roadmap 473461"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=473461"
     kind: "roadmap"
+  - title: "Whether Copilot features, including drafting, are available in Word on Mac (Microsoft 365 Apps admin center)"
+    url: "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences#setting-preferences"
+    kind: "learn"
 videos: []
 related: ["word-draft-on-a-selection-and-retain-your-existing-formatting","m365-copilot-drafting-on-a-selection-includes-being-able-to-reference-files-people-485729","connected-experiences","sensitivity-labels","cloud-policy"]
 controls:
@@ -57,7 +60,7 @@ controls:
     ui:
       surface: "Microsoft 365 Apps admin center"
       path: "Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content"
-      docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+      docs: "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences#setting-preferences"
     api:
       kind: "other"
       call: "Preference domain com.microsoft.office, key OfficeExperiencesAnalyzingContentPreference = FALSE (Boolean)"
@@ -78,7 +81,7 @@ controls:
     note: "Microsoft Learn documents no setting for this behaviour at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-22"
 roadmapModified: "2024-12-18T00:15:02"
 changes:
   - date: "2026-12-10"
@@ -87,19 +90,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 46 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-22"
+    note: "Corrected the documentation link for the Cloud Policy connected-experiences setting to the Office for Mac privacy preferences page, which lists it; the rest of the page is unchanged."
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-22"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 45
-  unconfirmed: 1
+  claims: 47
+  confirmed: 47
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "2159f9317aceba83ca49f266bc418890"
+  attempts: 0
+  hash: "48b45ca4f085768cb5b64ebfb215aaf8"
 ---
 
 ## What's changing
@@ -165,7 +172,7 @@ No separate licence, price or meter is published for this change. The indirect c
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Copilot features, including drafting, are available in Word on Mac</strong><br><small>User</small><br><small class="controls__note">Turns off all connected experiences that analyse content, not only Copilot. If not set, these experiences are available. Preference enforced by Configuration Profile or MDM.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Start with the basics › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Preference domain com.microsoft.office, key OfficeExperiencesAnalyzingContentPreference = FALSE (Boolean)</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot features, including drafting, are available in Word on Mac</strong><br><small>User</small><br><small class="controls__note">Turns off all connected experiences that analyse content, not only Copilot. If not set, these experiences are available. Preference enforced by Configuration Profile or MDM.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Start with the basics › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences#setting-preferences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Preference domain com.microsoft.office, key OfficeExperiencesAnalyzingContentPreference = FALSE (Boolean)</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether documents with a given sensitivity label are processed by Copilot in Word</strong><br><small class="controls__note">Security &amp; Compliance PowerShell; not available in the Microsoft Purview portal. Mac support is listed as rolling out from 16.110. Content stays available to Copilot in Teams and Copilot Chat.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &lt;label GUID&gt; -AdvancedSettings @{BlockContentAnalysisServices=&quot;True&quot;}</code> <a href="https://learn.microsoft.com/purview/sensitivity-labels-office-apps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for retained formatting when drafting on a selection</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting for this behaviour at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -183,10 +190,4 @@ Neither documented control is specific to this feature. The connected experience
 risk: Low. The roadmap describes a change to how drafted text is formatted, not to what Copilot can read or do, and existing controls over Copilot in Word on Mac still apply.
 cost: Low. Copilot in Word comes with Microsoft 365 Copilot (Basic) or the Microsoft 365 Copilot add-on licence; no separate licence or meter is published for this change, so the cost is a line in user communications.
 impact: Low. Only people who draft with Copilot in Word for Mac notice, and what they notice is fewer formatting fixes.
--->
-
-<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].ui; Governance controls: first row / admin-path: The control's linked Cloud Policy overview documents the printed route through Configure Settings to Allow the use of connected experiences in Office that analyze content. | Found: Searched: exact setting label in the cited Cloud Policy overview, read in full; it documents the wizard through Configure Settings but not the setting itself. The label and its Cloud Policy availability are documented on the separately cited Mac privacy preferences page. | Fix: Keep the printed path, which is supported across the two cited pages. Change controls[0].ui.docs and the corresponding Admin UI Learn link to https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences#setting-preferences; retain the Cloud Policy overview in sources for the wizard route.
 -->

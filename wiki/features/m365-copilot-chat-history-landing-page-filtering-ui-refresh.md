@@ -63,15 +63,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 36 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 38 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 36 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 37
+  claims: 36
+  confirmed: 35
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -158,8 +160,8 @@ cost: Low. Listed under Microsoft 365 Copilot Chat, which Microsoft describes as
 impact: Medium. Noticed by Copilot Chat users who filter their past conversations on the Chat History page; nobody else sees a difference.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first sentence / behaviour: The Chat History page is a page each user sees only for their own conversations. | Found: Searched: 'Microsoft 365 Copilot Chat history only own conversations shared conversations access users'; read release-notes, microsoft-365-copilot-privacy and content-sharing search excerpts. None establishes the claimed exclusivity. | Fix: Replace the first sentence of Why it matters with: 'This is a usability change that Microsoft describes as making it easier for individuals to manage and revisit their own chat history.' This wording is supported by https://learn.microsoft.com/microsoft-365/copilot/release-notes.
+- [unsupported, major] Why it matters: first sentence / behaviour: The Chat History page is a page each user sees only for their own conversations. | Found: Searched: 'Microsoft 365 Copilot Chat history only own conversations shared conversations access users'; read release-notes, microsoft-365-copilot-privacy, manage-copilot-chat and content-sharing excerpts. None establishes this exclusivity. | Fix: Replace the first sentence of Why it matters with: 'This is a usability change that Microsoft describes as making it easier for individuals to manage and revisit their own chat history.'
 -->

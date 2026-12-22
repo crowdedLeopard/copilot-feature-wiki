@@ -70,18 +70,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 51 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-19"
+  status: "held"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
-  unconfirmed: 0
+  claims: 51
+  confirmed: 50
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "126ad14ed72f1bbd6a7d16e44b03d365"
 ---
 
@@ -165,4 +167,10 @@ The nearest existing control governs Access as a whole: the About Microsoft 365 
 risk: Low. The roadmap describes a form design property that filters one list by another; it mentions no new data access, sign-in or automated action.
 cost: Low. Access comes with Microsoft 365 Apps, which needs an assigned licence; no separate licence or price for this property is published, so the known cost is testing time.
 impact: Low. Access database designers and the users of the forms they change notice it; nobody else does.
+-->
+
+<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] summary / default: No admin action is required. | Found: Searched: "Access" "LinkMasterFields" "combo" "admin action" rollout required. Read roadmap record, ComboBox reference, Current Channel notes and Cloud Policy overview; none states that this feature requires no administrator action. | Fix: Replace the summary's second sentence with: "No admin setting is documented; Microsoft has not stated what happens on arrival." Keep the body's explicitly labelled wiki recommendation separate from a statement of Microsoft's rollout requirements.
 -->
