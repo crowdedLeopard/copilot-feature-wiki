@@ -83,15 +83,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 74 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 69 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 70
+  claims: 69
+  confirmed: 65
   unconfirmed: 1
   contradicted: 3
   attempts: 0
@@ -195,12 +197,12 @@ cost: Low. Learn says Copilot memory is available to Copilot Chat users with and
 impact: Medium. Users of Copilot in Word, Excel, PowerPoint, OneNote and Workspaces would notice responses shaped by their own history; the roadmap target is November CY2026.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: Learn's Enhanced personalization overview says memory uses Microsoft 365 usage data. | Found: Searched: '"enhanced personalization" "usage data"'; opened Enhanced personalization control and Manage Copilot personalization and memory. The current overview lists chats, emails, transcripts, profiles and connectors, but does not state Microsoft 365 usage data. | Fix: Remove 'Microsoft 365 usage data and' from Why it matters and 'usage data,' from the first Data exposure bullet. In the risk rationale, replace 'private Teams, Outlook and usage data' with 'private Teams and Outlook data'. The remaining inputs are supported by https://learn.microsoft.com/graph/control-enhanced-personalization-privacy.
+- [unsupported, major] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: Learn's Enhanced personalization overview says memory uses Microsoft 365 usage data. | Found: Searched: '"enhanced personalization" "usage data"'. Read Enhanced personalization control and Manage Copilot personalization and memory. The overview lists chats, emails, transcripts, profile information and connectors, but does not state Microsoft 365 usage data. | Fix: Remove 'Microsoft 365 usage data and' from Why it matters and 'usage data,' from the first Data exposure bullet. In the risk rationale replace 'private Teams, Outlook and usage data' with 'private Teams and Outlook data'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist directs an eDiscovery search without a corresponding controls-table row. | Found: Run a Purview eDiscovery search for item class IPM.Contact for a test user, export the results, and locate memory data in the CopilotMemory folder. / The eDiscovery search and Customer Lockbox checks in the governance guidance have no row in this table. | Fix: Remove the After rollout bullet beginning 'Run a Purview eDiscovery search'. Keep the supported eDiscovery description in Risk assessment; do not add a controls row.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks the reader to check the Customer Lockbox process without a corresponding controls-table row. | Found: Ask the compliance team to confirm that memory held in a hidden mailbox folder fits your eDiscovery and Customer Lockbox process. / The eDiscovery search and Customer Lockbox checks in the governance guidance have no row in this table. | Fix: Remove the Before rollout bullet beginning 'Ask the compliance team to confirm'. Keep the supported mailbox-protection description in Risk assessment; do not add a controls row.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist directs a Customer Lockbox process check without a corresponding controls-table row. | Found: Ask the compliance team to confirm that memory held in a hidden mailbox folder fits your eDiscovery and Customer Lockbox process. / The eDiscovery search and Customer Lockbox checks in the governance guidance have no row in this table. | Fix: Remove the Before rollout bullet beginning 'Ask the compliance team to confirm'. Keep the supported mailbox-protection description in Risk assessment; do not add a controls row.
 - [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist directs a check of user memory switches without a corresponding controls-table row. | Found: Check that users who are excluded see their Custom instructions, Saved memories and Chat history switches in Settings > Personalization as turned off. / The table lists tenant Enhanced personalization, information restrictions, retention and audit, not user switches. | Fix: Remove the At rollout bullet beginning 'Check that users who are excluded'. Keep the supported user-control description in Governance controls; do not add a controls row.
 -->

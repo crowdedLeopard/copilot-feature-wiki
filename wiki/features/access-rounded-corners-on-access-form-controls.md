@@ -68,15 +68,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 3 of 43 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 3 of 46 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 3 of 41 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-22"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 42
+  claims: 41
+  confirmed: 37
   unconfirmed: 3
   contradicted: 1
   attempts: 0
@@ -164,11 +166,11 @@ cost: Low. Access is part of Microsoft 365 Apps, and no feature-specific licence
 impact: Low. Only people who design or use Access desktop forms would notice a rounded control; administrators have nothing to configure in a documented admin centre.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: CornerRadius adds no data access. | Found: Searched: 'Access CornerRadius data access permissions identity automation'. Read the roadmap, Access Object model and both cited release notes. None states that CornerRadius adds no data access; the roadmap merely mentions none. | Fix: Replace 'it adds no data access, identity or automation' with 'the roadmap mentions no new data access, identity behaviour or automated actions'.
-- [unsupported, minor] rationale: risk / behaviour: CornerRadius adds no identity behaviour. | Found: Searched: 'Access CornerRadius data access permissions identity automation'. Read the roadmap, Access Object model and both cited release notes. None states that CornerRadius adds no identity behaviour. | Fix: Replace 'it adds no data access, identity or automation' with 'the roadmap mentions no new data access, identity behaviour or automated actions'.
-- [unsupported, minor] rationale: risk / behaviour: CornerRadius adds no automation. | Found: Searched: 'Access CornerRadius data access permissions identity automation'. Read the roadmap, Access Object model and both cited release notes. None states that CornerRadius adds no automation. | Fix: Replace 'it adds no data access, identity or automation' with 'the roadmap mentions no new data access, identity behaviour or automated actions'.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The governance checklist asks readers to check an update-channel control that has no corresponding controls-table row. | Found: Checklist: 'Check which update channel the Microsoft 365 Apps devices of those users are on'. Only table row: 'Administrator switch for rounded corners on Access form controls'. | Fix: Remove the Before rollout bullet beginning 'Check which update channel': that checklist control has no corresponding controls-table row. Do not add a row.
+- [unsupported, minor] rationale: risk / behaviour: CornerRadius adds no data access. | Found: Searched: '"Access" "CornerRadius" "data access" "permissions" "identity" "automation"'. Read roadmap, Access Object model and both channel notes. None states that CornerRadius adds no data access; the roadmap merely omits it. | Fix: Replace 'it adds no data access, identity or automation' with 'the roadmap mentions no new data access, identity behaviour or automated actions'.
+- [unsupported, minor] rationale: risk / behaviour: CornerRadius adds no identity behaviour. | Found: Searched: '"Access" "CornerRadius" "data access" "permissions" "identity" "automation"'. Read roadmap, Access Object model and both channel notes. None states that CornerRadius adds no identity behaviour. | Fix: Replace 'it adds no data access, identity or automation' with 'the roadmap mentions no new data access, identity behaviour or automated actions'.
+- [unsupported, minor] rationale: risk / behaviour: CornerRadius adds no automation. | Found: Searched: '"Access" "CornerRadius" "data access" "permissions" "identity" "automation"'. Read roadmap, Access Object model and both channel notes. None states that CornerRadius adds no automation. | Fix: Replace 'it adds no data access, identity or automation' with 'the roadmap mentions no new data access, identity behaviour or automated actions'.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The governance checklist asks readers to check an update-channel control that has no corresponding controls-table row. | Found: Checklist: 'Check which update channel the Microsoft 365 Apps devices of those users are on'. The only table row is 'Administrator switch for rounded corners on Access form controls'. | Fix: Remove the Before rollout bullet beginning 'Check which update channel': that checklist control has no corresponding controls-table row. Do not add a row.
 -->

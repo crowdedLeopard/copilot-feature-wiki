@@ -3,7 +3,7 @@
   "roadmapId": 567121,
   "title": "Microsoft 365 admin center: Copilot Chat usage report for GCC, GCC High and DoD",
   "status": "verified-with-gaps",
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 63,
-    "confirmed": 63,
+    "claims": 64,
+    "confirmed": 64,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The roadmap facts, report access roles and tenant-wide name-concealment controls are supported. Two minor qualifications remain: the report's general entry-point list needs government-cloud caveats, and the reporting-window question should compare the two feature-specific descriptions rather than treat the general reporting overview as definitive.",
+  "summary": "The briefing passes: the roadmap facts, report navigation and tenant-wide privacy control are supported. Two minor clarifications remain: distinguish the report's general entry-point list from government-cloud availability, and compare reporting periods with the Copilot overview rather than the general usage-reports overview.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Roadmap item 567121 concerns a Microsoft 365 admin center Copilot Chat usage report for government clouds.",
+      "claim": "The roadmap item concerns the Microsoft 365 admin center Copilot Chat usage report for GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Copilot (Microsoft 365): Microsoft 365 admin center - Usage reports - Copilot Chat for GCC, GCC High and DoD",
@@ -37,9 +37,20 @@
     },
     {
       "n": 2,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "front matter: status; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap lists the item as Launched.",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -47,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is July CY2026.",
@@ -58,51 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: roadmapModified; What's changing",
-      "type": "record",
-      "claim": "The roadmap record was last modified on 29 September 2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-09-29T23:05:21\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 5,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap gives no preview date.",
@@ -113,13 +80,46 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: products",
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope: Clouds and platform",
       "type": "record",
-      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "claim": "The roadmap lists GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope: Clouds and platform",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified; What's changing",
+      "type": "record",
+      "claim": "The roadmap record was last modified on 29 September 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-09-29T23:05:21\"",
       "severity": null,
       "fix": null
     },
@@ -147,7 +147,7 @@
     },
     {
       "n": 12,
-      "where": "What's changing: roadmap description",
+      "where": "What's changing: roadmap description; rationale: risk",
       "type": "record",
       "claim": "The roadmap describes user-level activity insights as anonymized by default.",
       "status": "supported",
@@ -158,39 +158,6 @@
     },
     {
       "n": 13,
-      "where": "front matter: defaultState; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether the report arrives automatically or requires enablement, so its arrival default is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Copilot Chat usage report GCC government rollout report enable default tenant availability; \"Copilot Chat usage report\" \"automatically\" \"enable\". Read roadmap, report article, usage overview and Copilot service description; no arrival default stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: licensing.model and notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "A licence required to view this report is not published in the reviewed documentation, so the viewing entitlement is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot Chat usage report\" \"license\" \"view\" \"GCC\". Read Microsoft Copilot Chat usage report, usage reports overview, Copilot overview, Copilot license options and Copilot service description; no licence for viewing this report stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The report article and usage reports overview publish no meter or charge for viewing this report.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot Chat usage report\" \"price\" \"charge\" licensing. Read the report article and usage reports overview in full, plus Copilot license options and Copilot overview; no report-viewing meter or charge stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
       "where": "summary; What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The report provides insights into active usage of Microsoft Copilot Chat.",
@@ -201,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing: Learn report metrics",
+      "n": 14,
+      "where": "What's changing: Learn report metrics; Why it matters",
       "type": "behaviour",
-      "claim": "The report includes the total number of active users.",
+      "claim": "The report shows total active users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
       "quote": "Active users shows the total number of users who submitted at least one prompt to Microsoft Copilot Chat during the selected period.",
@@ -212,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 15,
       "where": "What's changing: Learn report metrics",
       "type": "behaviour",
-      "claim": "The report includes average daily active users.",
+      "claim": "The report shows average daily active users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
       "quote": "Average daily active users indicates the average number of people using Microsoft Copilot Chat per day over the selected period.",
@@ -223,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing: Learn report metrics",
+      "n": 16,
+      "where": "What's changing: Learn report metrics; rationale: risk",
       "type": "behaviour",
-      "claim": "The report includes total prompts submitted.",
+      "claim": "The report shows total prompts submitted.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
       "quote": "Total prompts submitted refers to the overall number of prompts users sent to Microsoft Copilot Chat during the selected period.",
@@ -234,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 17,
       "where": "What's changing: Learn report metrics",
       "type": "behaviour",
-      "claim": "The report includes average prompts submitted per user.",
+      "claim": "The report shows average prompts submitted per user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
       "quote": "Average prompts submitted per user represents the mean number of prompts each active user sent to Microsoft Copilot Chat during the selected period.",
@@ -245,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 18,
       "where": "What's changing: report views",
       "type": "behaviour",
       "claim": "The report has a Summary view.",
@@ -256,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 19,
       "where": "What's changing: report views",
       "type": "behaviour",
       "claim": "The report has a Trend view.",
@@ -267,8 +234,8 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing: report views",
+      "n": 20,
+      "where": "What's changing: report views; Why it matters",
       "type": "behaviour",
       "claim": "The Trend view can be filtered by entry point.",
       "status": "supported",
@@ -278,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 21,
       "where": "What's changing: entry points; Scope: Users",
       "type": "behaviour",
       "claim": "The report article lists Teams, Outlook, m365.cloud.microsoft/chat, Microsoft Copilot (app), Edge, Word, Excel, PowerPoint and OneNote as entry points.",
@@ -289,10 +256,10 @@
       "fix": "After Scope: Users, add: 'This is the report article's general entry-point list, not a government-cloud availability list. Microsoft's service description lists Copilot in the Edge sidepane as not currently available in GCC, GCC High or DoD, and says Copilot Chat is currently not available in Web apps for M365 Copilot (Basic) users in those clouds.' Cite and add to sources https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot#feature-availability."
     },
     {
-      "n": 25,
+      "n": 22,
       "where": "What's changing: per-user table; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The per-user table includes total prompts submitted by each user.",
+      "claim": "The per-user table shows each user's total prompts submitted.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
       "quote": "Prompts submitted | The total number of prompts submitted by this user to Microsoft Copilot Chat during the specified period.",
@@ -300,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 23,
       "where": "What's changing: per-user table; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The per-user table includes active days.",
+      "claim": "The per-user table shows each user's active days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
       "quote": "Active days | The total number of days the user submitted prompts to Microsoft Copilot Chat within the specified timeframe.",
@@ -311,19 +278,19 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 24,
       "where": "What's changing: per-user table; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The per-user table includes an overall last activity date.",
+      "claim": "The per-user table shows the overall last activity date.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
-      "quote": "Last activity date (UTC) | The most recent date on which the user sent a message to Microsoft Copilot Chat in Teams, Outlook, m365.cloud.microsoft/chat, Microsoft Edge, the Microsoft Copilot (app), Word, Excel, PowerPoint, or OneNote.",
+      "quote": "The most recent date on which the user sent a message to Microsoft Copilot Chat in Teams, Outlook, m365.cloud.microsoft/chat, Microsoft Edge, the Microsoft Copilot (app), Word, Excel, PowerPoint, or OneNote.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Risk assessment: Data exposure",
+      "n": 25,
+      "where": "What's changing: per-user table; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The per-user table includes app-specific last activity dates.",
       "status": "supported",
@@ -333,8 +300,8 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing: export",
+      "n": 26,
+      "where": "What's changing: export; Why it matters",
       "type": "behaviour",
       "claim": "Report data can be exported to a CSV file.",
       "status": "supported",
@@ -344,40 +311,40 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "licensing.notes; What's changing; Risk assessment; Cost and licensing; Scope; Governance guidance",
-      "type": "licensing",
+      "n": 27,
+      "where": "licensing.notes; What's changing; Cost and licensing; Scope: Users; Open questions",
+      "type": "behaviour",
       "claim": "The report article says this report currently supports only users without a Microsoft Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
-      "quote": "The report currently supports only users without a Microsoft Copilot license who interact with Copilot Chat",
+      "quote": "The report currently supports only users without a Microsoft Copilot license",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "licensing.notes; What's changing; Risk assessment; Cost and licensing; Governance guidance; Open questions",
+      "n": 28,
+      "where": "licensing.notes; What's changing; Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The report article directs readers to the Microsoft Copilot usage report for licensed users' Copilot Chat activity.",
+      "claim": "The report article directs readers to the Microsoft Copilot usage report for licensed users' Copilot Chat usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
-      "quote": "To view Copilot Chat usage for Microsoft Copilot licensed users in the organization, see the Microsoft Copilot usage report in the Microsoft 365 admin center.",
+      "quote": "Yes. To view Copilot Chat usage for Microsoft Copilot licensed users in the organization, see the Microsoft Copilot usage report in the Microsoft 365 admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 29,
       "where": "licensing.notes; What's changing; Cost and licensing",
       "type": "behaviour",
-      "claim": "The Copilot overview instead says the Copilot Chat report applies to all licenses, disagreeing with the report article's user coverage.",
+      "claim": "The Copilot overview instead says the Chat usage report applies to all licenses, disagreeing with the report article's user coverage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview#track-and-increase-copilot-adoption",
-      "quote": "The Microsoft Copilot Chat usage report provides you with insights into how users are engaging with Copilot Chat (applies to all licenses) and related chat-based experiences",
+      "quote": "The Microsoft Copilot Chat usage report provides you with insights into how users are engaging with Copilot Chat (applies to all licenses)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 30,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Excel edit mode is not currently included in active usage metrics.",
@@ -388,7 +355,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 31,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "PowerPoint edit mode is not currently included in active usage metrics.",
@@ -399,7 +366,7 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 32,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Learn says support for Excel and PowerPoint edit mode might be added in a future release.",
@@ -410,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "What's changing: data latency",
+      "n": 33,
+      "where": "What's changing: report latency",
       "type": "behaviour",
-      "claim": "The report typically becomes available within 48 hours after the end of the activity day in UTC.",
+      "claim": "For a day's activity the report typically becomes available within 48 hours after that day ends in UTC.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
       "quote": "For Copilot activity on a given day, the report typically becomes available within 48 hours of the end of that day (in UTC).",
@@ -421,32 +388,43 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 34,
       "where": "What's changing: cloud documentation",
       "type": "absence",
-      "claim": "The report article itself does not specify which clouds it covers.",
+      "claim": "The report article does not itself specify the clouds it covers.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Copilot Chat usage report GCC government rollout report enable default tenant availability. Read the complete Microsoft Copilot Chat usage report article; it names no clouds and refers to the usage reports overview.",
+      "quote": "Searched: Copilot Chat usage report GCC automatically enabled default viewing report license pricing meter. Read the full Microsoft Copilot Chat usage report article, including its scope note, navigation, metrics and FAQ; it gives no cloud list.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 35,
       "where": "What's changing; Scope: Clouds and platform",
       "type": "availability",
-      "claim": "The usage reports overview marks the Copilot Chat usage report as available in GCC, GCC-High and DoD.",
+      "claim": "The usage reports overview marks the Microsoft Copilot Chat usage report available in GCC, GCC-High and DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "| Report | Public | GCC | GCC-High | DoD | Microsoft 365 operated by 21Vianet |\n| Microsoft Copilot Chat usage | Yes | Yes | Yes | Yes | N/A",
+      "quote": "| Report | Public | GCC | GCC-High | DoD | Microsoft 365 operated by 21Vianet |\n| Microsoft Copilot Chat usage | Yes | Yes | Yes | Yes | N/A^2^ |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 36,
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the report arrives automatically or requires enablement, so its arrival default is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat usage report GCC automatically enabled default viewing report license pricing meter. Opened the roadmap record, Chat usage report, usage reports overview and Copilot overview; none states automatic arrival or required enablement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "default",
-      "claim": "User-specific information such as usernames and display names is hidden by default in usage reports.",
+      "claim": "User-specific information such as usernames and display names is hidden in usage reports by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
       "quote": "By default, user-specific information like usernames, display names, groups, and sites is hidden in usage reports.",
@@ -454,21 +432,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Data exposure; Governance controls",
-      "type": "behaviour",
-      "claim": "Unchecking the name-concealment checkbox displays identifiable information.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports#show-user-group-or-site-details-in-usage-reports",
-      "quote": "Use the Microsoft 365 admin center to show user, group, or site details\nIn the Reports panel, uncheck the checkbox next to Conceal user, group, and site names in all reports.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Why it matters; Risk assessment; controls[0].scope and note; Governance controls",
+      "n": 38,
+      "where": "controls[0].scope; summary; Why it matters; Governance controls",
       "type": "applicability",
-      "claim": "Name concealment is a tenant-wide reporting setting rather than a setting for this report alone.",
+      "claim": "The concealment setting is tenant-wide and applies to usage reports generally, including this report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
       "quote": "Update tenant-level settings for Microsoft 365 reports.\nIf set to true, all reports conceal user information such as usernames, groups, and sites. If false, all reports show identifiable information.",
@@ -476,7 +443,18 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 39,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "behaviour",
+      "claim": "Unchecking the concealment checkbox displays identifiable information in usage reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports#show-user-group-or-site-details-in-usage-reports",
+      "quote": "Use the Microsoft 365 admin center to show user, group, or site details\nIn the Reports panel, uncheck the checkbox next to Conceal user, group, and site names in all reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Showing identifiable user information is logged in the Microsoft Purview audit log.",
@@ -487,13 +465,35 @@
       "fix": null
     },
     {
+      "n": 41,
+      "where": "Risk assessment: Security & identity; Scope: Who can view it",
+      "type": "role",
+      "claim": "Global Administrator is a role permitted to view usage reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports#before-you-begin",
+      "quote": "To view usage reports, you must have one of the following permissions:\n- Global Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity; Scope: Who can view it",
+      "type": "role",
+      "claim": "Reports Reader is a role permitted to view usage reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports#before-you-begin",
+      "quote": "To view usage reports, you must have one of the following permissions:\nReports Reader",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 43,
       "where": "Risk assessment: Security & identity; Scope: Who can view it",
       "type": "role",
-      "claim": "Global Administrator is among the roles permitted to view usage reports.",
+      "claim": "AI Administrator is a role permitted to view usage reports.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "To view usage reports, you must have one of the following permissions:\nGlobal Administrator",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports#before-you-begin",
+      "quote": "To view usage reports, you must have one of the following permissions:\nAI Administrator",
       "severity": null,
       "fix": null
     },
@@ -501,10 +501,10 @@
       "n": 44,
       "where": "Risk assessment: Security & identity; Scope: Who can view it",
       "type": "role",
-      "claim": "Reports Reader is among the roles permitted to view usage reports.",
+      "claim": "Usage Summary Reports Reader can view usage reports without user details.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "Reports Reader",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports#before-you-begin",
+      "quote": "Usage Summary Reports Reader (with no user details).",
       "severity": null,
       "fix": null
     },
@@ -512,32 +512,32 @@
       "n": 45,
       "where": "Risk assessment: Security & identity; Scope: Who can view it",
       "type": "role",
-      "claim": "AI Administrator is among the roles permitted to view usage reports.",
+      "claim": "User Experience Success Manager can view usage reports without user details.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "AI Administrator",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports#before-you-begin",
+      "quote": "User Experience Success Manager (with no user details)",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Risk assessment: Security & identity; Scope: Who can view it",
+      "where": "Scope: Who can view it",
       "type": "role",
-      "claim": "Usage Summary Reports Reader can view usage reports with no user details.",
+      "claim": "Exchange Administrator is a role permitted to view usage reports.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "Usage Summary Reports Reader (with no user details).",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports#before-you-begin",
+      "quote": "To view usage reports, you must have one of the following permissions:\nExchange Administrator",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "Risk assessment: Security & identity; Scope: Who can view it",
+      "where": "Scope: Who can view it",
       "type": "role",
-      "claim": "User Experience Success Manager can view usage reports with no user details.",
+      "claim": "SharePoint Administrator is a role permitted to view usage reports.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "User Experience Success Manager (with no user details)",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports#before-you-begin",
+      "quote": "To view usage reports, you must have one of the following permissions:\nSharePoint Administrator",
       "severity": null,
       "fix": null
     },
@@ -545,10 +545,10 @@
       "n": 48,
       "where": "Scope: Who can view it",
       "type": "role",
-      "claim": "Exchange Administrator is among the roles permitted to view usage reports.",
+      "claim": "Teams Administrator is a role permitted to view usage reports.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "Exchange Administrator",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports#before-you-begin",
+      "quote": "To view usage reports, you must have one of the following permissions:\nTeams Administrator",
       "severity": null,
       "fix": null
     },
@@ -556,51 +556,29 @@
       "n": 49,
       "where": "Scope: Who can view it",
       "type": "role",
-      "claim": "SharePoint Administrator is among the roles permitted to view usage reports.",
+      "claim": "Teams Communications Administrator is a role permitted to view usage reports.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "SharePoint Administrator",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports#before-you-begin",
+      "quote": "To view usage reports, you must have one of the following permissions:\nTeams Communications Administrator",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "Scope: Who can view it",
-      "type": "role",
-      "claim": "Teams Administrator is among the roles permitted to view usage reports.",
+      "where": "Scope: Where; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The report is reached through Microsoft 365 admin center > Reports > Usage > Reports > Microsoft Copilot > Copilot Chat.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "Teams Administrator",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
+      "quote": "In the navigation menu, select Reports.\nSelect Usage.\nOn the Usage page, under Reports, select Microsoft Copilot, and then select Copilot Chat.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "Scope: Who can view it",
-      "type": "role",
-      "claim": "Teams Communications Administrator is among the roles permitted to view usage reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "Teams Communications Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Scope: Where; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The report route is Microsoft 365 admin center > Reports > Usage > Reports > Microsoft Copilot > Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
-      "quote": "Go to the Microsoft 365 admin center.\nIn the navigation menu, select Reports.\nSelect Usage.\nOn the Usage page, under Reports, select Microsoft Copilot, and then select Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
       "where": "Scope: Where",
       "type": "admin-path",
-      "claim": "If Reports is not visible, administrators should select Show all first.",
+      "claim": "Select Show all first if Reports is not visible in the navigation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
       "quote": "If you don't see Reports, select Show all, and then select Reports.",
@@ -608,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 52,
       "where": "Scope: Where; Open questions",
       "type": "behaviour",
-      "claim": "The report article documents 7, 28, 90 or 180-day reporting views.",
+      "claim": "The report article documents filters for the last 7, 28, 90 or 180 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
       "quote": "You can view the Microsoft Copilot Chat report over the last 7, 28, 90, or 180 days.",
@@ -619,21 +597,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The licence options page lists Microsoft Copilot as an add-on in GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses",
-      "quote": "Microsoft Copilot is available as an add-on in Government Community Cloud (GCC), Government Community Cloud High (GCC High), and Department of Defense (DoD) environments for the following plans.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[0].ui",
+      "n": 53,
+      "where": "controls[0].ui; Governance controls",
       "type": "admin-path",
-      "claim": "Name concealment is configured in Microsoft 365 admin center > Settings > Org settings > Services > Reports > Conceal user, group, and site names in all reports.",
+      "claim": "The concealment control is in Microsoft 365 admin center > Settings > Org settings > Services > Reports > Conceal user, group, and site names in all reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports#show-user-group-or-site-details-in-usage-reports",
       "quote": "In the navigation menu, select Settings.\nSelect Org Settings.\nOn the Services tab, select Reports.\nIn the Reports panel, uncheck the checkbox next to Conceal user, group, and site names in all reports.",
@@ -641,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[0].api",
+      "n": 54,
+      "where": "controls[0].api; Governance controls",
       "type": "command",
-      "claim": "PATCH /beta/admin/reportSettings updates the tenant reporting setting.",
+      "claim": "PATCH /beta/admin/reportSettings updates the tenant-level usage report setting through Microsoft Graph.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
       "quote": "Update tenant-level settings for Microsoft 365 reports.\nPATCH https://graph.microsoft.com/beta/admin/reportSettings",
@@ -652,65 +619,109 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "controls[0].note; Governance controls",
-      "type": "command",
-      "claim": "The Graph request body sets displayConcealedNames, and false shows identifiable information.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
-      "quote": "displayConcealedNames | Boolean | If set to true, all reports conceal user information such as usernames, groups, and sites. If false, all reports show identifiable information.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[0].note",
-      "type": "behaviour",
-      "claim": "The documented Graph call uses the beta API.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
-      "quote": "APIs under the /beta version in Microsoft Graph are subject to change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
+      "n": 55,
       "where": "controls[0].note; Governance controls; rationale: risk",
       "type": "role",
-      "claim": "Global administrators can change the reporting setting to display concealed information.",
+      "claim": "Global administrators can change the setting to display concealed information.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports#show-user-group-or-site-details-in-usage-reports",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
       "quote": "Global administrators can update the settings to display concealed information if your organization's privacy practices allow it.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The organization reporting setting also applies to usage reports in Microsoft Graph, Power BI and the Teams admin center.",
+      "n": 56,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "The Graph request body sets displayConcealedNames, and false shows identifiable information.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports#show-user-group-or-site-details-in-usage-reports",
+      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
+      "quote": "displayConcealedNames | Boolean | If set to true, all reports conceal user information such as usernames, groups, and sites. If false, all reports show identifiable information. This property represents a setting in the Microsoft 365 admin center. Required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "The documented call uses the beta API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
+      "quote": "APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls: applicability paragraph",
+      "type": "applicability",
+      "claim": "The concealment setting also applies to Microsoft 365 usage reports in Microsoft Graph.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
       "quote": "This setting also applies to the Microsoft 365 usage reports in Microsoft Graph and Power BI and to the usage reports in Microsoft Teams Admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Governance controls",
+      "n": 59,
+      "where": "Governance controls: applicability paragraph",
       "type": "applicability",
-      "claim": "The admin center checkbox and Graph displayConcealedNames property are routes to the same setting.",
+      "claim": "The concealment setting also applies to Microsoft 365 usage reports in Power BI.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
-      "quote": "This property represents a setting in the Microsoft 365 admin center.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "This setting also applies to the Microsoft 365 usage reports in Microsoft Graph and Power BI",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls: applicability paragraph",
+      "type": "applicability",
+      "claim": "The concealment setting also applies to usage reports in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "This setting also applies to the Microsoft 365 usage reports in Microsoft Graph and Power BI and to the usage reports in Microsoft Teams Admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No licence entitlement for viewing this report is published on the pages examined, so the viewing licensing model remains unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat usage report viewing license requirements report charge. Opened Chat usage report, usage reports overview, Copilot overview and license options. They give viewer roles and counted-user coverage, not a viewing licence requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Cost and licensing; rationale: cost; front matter: cost",
+      "type": "absence",
+      "claim": "The report and usage reports overview publish no meter or charge for viewing this report, leaving admin time as the cost identified by the briefing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat usage report viewing license requirements report charge; Copilot Chat usage report GCC automatically enabled default viewing report license pricing meter. Read the full report and usage reports overview; neither publishes a report-viewing meter or charge.",
       "severity": null,
       "fix": null
     },
     {
       "n": 63,
+      "where": "Cost and licensing: government add-on",
+      "type": "licensing",
+      "claim": "Microsoft's licence options page describes Microsoft Copilot as an add-on for US Government environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
       "where": "Open questions: reporting window",
       "type": "behaviour",
-      "claim": "The usage reports overview lists 7, 30, 90 and 180-day reporting periods, presented as a discrepancy with this report's 28-day view.",
+      "claim": "The general usage reports overview lists 7, 30, 90 and 180 days, presented as a discrepancy with this report's 28-day view.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
       "quote": "Usage reports are generally available for the last 7, 30, 90, and 180 days. For details about specific report availability, see the individual usage report articles.",
@@ -719,7 +730,7 @@
     }
   ],
   "precheck": {
-    "at": "2026-12-18T18:47:58.630Z",
+    "at": "2026-12-22T14:14:55.159Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -827,6 +838,12 @@
     },
     {
       "date": "2026-12-14",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-18",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

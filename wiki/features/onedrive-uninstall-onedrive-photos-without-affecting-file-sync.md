@@ -61,15 +61,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -167,8 +169,8 @@ cost: Low. Only admin time and service desk communication are known costs; no li
 impact: Low. Only people on Windows desktops who choose to remove the Photos experience notice it, and the roadmap says their sync is unaffected.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / availability: The release notes describe Browse your photos in OneDrive as available for personal Microsoft accounts. | Found: Available for personal Microsoft accounts. Select View photos in the OneDrive activity center to open it. | Fix: After the release-notes account-scope sentence, add: 'Newer Microsoft guidance also describes Gallery, file-name or tag search, Favorites and local folders for work or school accounts; it does not establish the account scope of the independent uninstall option.' Cite https://support.microsoft.com/onedrive/windows/browse-your-photos-on-windows, which states: 'With a work or school account, you can browse Gallery, search for a photo by file name or tags, mark Favorites, and add local folders.' | Source: https://learn.microsoft.com/sharepoint/sync-release-notes
+- [supported, minor] What's changing; Scope / availability: The release notes describe Browse your photos in OneDrive as available for personal Microsoft accounts. | Found: Available for personal Microsoft accounts. Select View photos in the OneDrive activity center to open it. | Fix: After the release-notes account-scope sentence, add: 'Newer Microsoft Photos guidance also describes Gallery, file-name or tag search, Favorites and local folders for work or school accounts; it does not establish the account scope of the independent uninstall option.' Cite https://support.microsoft.com/onedrive/windows/browse-your-photos-on-windows, which states: 'With a work or school account, you can browse Gallery, search for a photo by file name or tags, mark Favorites, and add local folders.' | Source: https://learn.microsoft.com/sharepoint/sync-release-notes
 -->

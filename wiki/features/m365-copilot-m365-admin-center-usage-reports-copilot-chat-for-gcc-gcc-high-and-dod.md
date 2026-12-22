@@ -80,15 +80,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -183,9 +185,9 @@ cost: Low. The only cost the sources show is admin time to read the report; no l
 impact: Low. Administrators and report readers see the new report; end users notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] What's changing: entry points; Scope: Users / behaviour: The report article lists Teams, Outlook, m365.cloud.microsoft/chat, Microsoft Copilot (app), Edge, Word, Excel, PowerPoint and OneNote as entry points. | Found: The report currently supports only users without a Microsoft Copilot license who interact with Copilot Chat in Teams, Outlook, m365.cloud.microsoft/chat, Microsoft Copilot (app), Microsoft Edge, Word, Excel, PowerPoint, and OneNote. | Fix: After Scope: Users, add: 'This is the report article's general entry-point list, not a government-cloud availability list. Microsoft's service description lists Copilot in the Edge sidepane as not currently available in GCC, GCC High or DoD, and says Copilot Chat is currently not available in Web apps for M365 Copilot (Basic) users in those clouds.' Cite and add to sources https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot#feature-availability. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage
-- [supported, minor] Open questions: reporting window / behaviour: The usage reports overview lists 7, 30, 90 and 180-day reporting periods, presented as a discrepancy with this report's 28-day view. | Found: Usage reports are generally available for the last 7, 30, 90, and 180 days. For details about specific report availability, see the individual usage report articles. | Fix: Replace the final Open questions bullet with: 'The report article documents 7, 28, 90 or 180-day views, while Microsoft's Copilot overview describes this same report as having 7, 30, 90 or 180-day views. Watch those two pages for clarification.' Link 'Copilot overview' to https://learn.microsoft.com/copilot/plan/copilot-overview#track-and-increase-copilot-adoption. The general usage reports overview explicitly defers to the individual report articles. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports
+- [supported, minor] Open questions: reporting window / behaviour: The general usage reports overview lists 7, 30, 90 and 180 days, presented as a discrepancy with this report's 28-day view. | Found: Usage reports are generally available for the last 7, 30, 90, and 180 days. For details about specific report availability, see the individual usage report articles. | Fix: Replace the final Open questions bullet with: 'The report article documents 7, 28, 90 or 180-day views, while Microsoft's Copilot overview describes this same report as having 7, 30, 90 or 180-day views. Watch those two pages for clarification.' Link 'Copilot overview' to https://learn.microsoft.com/copilot/plan/copilot-overview#track-and-increase-copilot-adoption. The general usage reports overview explicitly defers to the individual report articles. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports
 -->

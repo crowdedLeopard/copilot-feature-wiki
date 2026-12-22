@@ -3,7 +3,7 @@
   "roadmapId": 531761,
   "title": "Microsoft Defender for Office 365: hunt on Microsoft Teams calls and meetings",
   "status": "verified-with-gaps",
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,13 +22,13 @@
     "major": 0,
     "minor": 4
   },
-  "summary": "The briefing passes: the roadmap facts, licensing, table contents and hunting limits are supported, including the updated retention documentation. Minor corrections should complete the permissions route and API note, acknowledge a discrepancy between Microsoft's API references, and remove a checklist instruction without a matching control row.",
+  "summary": "The briefing passes: its roadmap facts, licensing, hunting limits and Teams call retention statements are supported, including the updated ISOC documentation. Minor corrections should complete the access-control guidance, acknowledge inconsistent Graph provider documentation and remove a checklist instruction that has no controls-table row.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; Scope",
+      "where": "summary; What's changing; Cost and licensing; Scope",
       "type": "record",
-      "claim": "The roadmap describes security admins with Defender for Office 365 Plan 2 hunting on Teams calls and meetings in their organisation.",
+      "claim": "The roadmap describes security admins with Defender for Office 365 Plan 2 hunting on Teams calls and meetings in their organization.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Security admins with Defender for Office 365 Plan 2 can hunt on calls and meetings made inside Microsoft Teams for their organization",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The roadmap status remains In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -59,23 +59,23 @@
     },
     {
       "n": 4,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
@@ -83,10 +83,10 @@
       "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "Web is the platform listed by the roadmap.",
+      "claim": "The roadmap lists the Web platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Web\" ]",
+      "quote": "\"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
@@ -94,7 +94,7 @@
       "n": 7,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The record provides no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -114,108 +114,31 @@
     },
     {
       "n": 9,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "Microsoft has not stated what this feature does on arrival, so its default state is unknown.",
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Defender for Office 365.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: CallActivityEvents Teams calls meetings default enabled enable disable automatic rollout. Read roadmap, CallActivityEvents, Teams support, What's new and advanced-hunting-overview; none states this feature's arrival default.",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Defender for Office 365\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Hunting on Teams calls and meetings is included in Defender for Office 365 Plan 2.",
+      "where": "summary; What's changing; Scope",
+      "type": "behaviour",
+      "claim": "CallActivityEvents is an advanced hunting table containing activities during Teams calls in the organization.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
-      "quote": "Microsoft 365 E5 and Defender for Office 365 Plan 2 extend Teams protection with a set of extra capabilities designed to disrupt the attack chain:",
+      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-callactivityevents-table",
+      "quote": "The `CallActivityEvents` table in the advanced hunting schema contains details about activities performed during Microsoft Teams calls in your organization.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "The Teams support page also places this capability in Microsoft 365 E5.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
-      "quote": "Microsoft 365 E5 and Defender for Office 365 Plan 2 extend Teams protection with a set of extra capabilities",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The comparison table does not include advanced hunting on Teams calls and meetings in Plan 1 or all Teams licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
-      "quote": "| Advanced hunting on Teams calls and meetings |  |  | ![](media/feature_present_icon.png) |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: licensing.notes; Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "The Teams support page publishes no separate price for this capability.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Defender Office 365 Teams calls meetings advanced hunting CallActivityEvents price meter licensing automated actions. Read mdo-support-teams-about in full and ISOC billing/retention; the Teams support page lists entitlement, not a separate price.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "The Teams support page publishes no separate meter for this capability.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Defender Office 365 Teams calls meetings advanced hunting CallActivityEvents price meter licensing automated actions. Opened mdo-support-teams-about and integrated-security-operations-data-billing-retention; the former states no separate hunting meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "title; summary; What's changing; Scope",
-      "type": "behaviour",
-      "claim": "CallActivityEvents is an advanced hunting table containing activities during Teams calls and meetings in the organisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
-      "quote": "You can hunt across activities performed during Microsoft Teams calls and meetings using the CallActivityEvents advanced hunting table.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Defender for Office 365 records populate CallActivityEvents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-callactivityevents-table",
-      "quote": "This advanced hunting table is populated by records from Microsoft Defender for Office 365.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing; Risk assessment: Change & support; Scope",
-      "type": "behaviour",
-      "claim": "Queries using the table do not work or return results if Defender for Office 365 is not deployed in Microsoft Defender.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-callactivityevents-table",
-      "quote": "If your organization hasn't deployed the service in Microsoft Defender, queries that use the table don't work or return any results.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
       "where": "What's changing: columns",
       "type": "behaviour",
-      "claim": "The table includes the activity type.",
+      "claim": "The table has an activity-type column.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-callactivityevents-table",
       "quote": "| `ActivityType` | `string` | Type of activity performed during the call |",
@@ -223,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 12,
       "where": "What's changing: columns",
       "type": "behaviour",
-      "claim": "The table includes the activity status.",
+      "claim": "The table records the activity's success or failure status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-callactivityevents-table",
       "quote": "| `ActivityStatus` | `string` | Success or failure of the activity performed |",
@@ -234,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 13,
       "where": "What's changing: columns",
       "type": "behaviour",
-      "claim": "The table includes the activity timestamp.",
+      "claim": "The table records an activity timestamp.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-callactivityevents-table",
       "quote": "| `ActivityTimestamp` | `datetime` | Date and time when the activity was recorded |",
@@ -245,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 14,
       "where": "What's changing: columns; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The table includes the activity initiator's user principal name.",
@@ -256,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 15,
       "where": "What's changing: columns; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The table includes the activity initiator's display name.",
@@ -267,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 16,
       "where": "What's changing: columns",
       "type": "behaviour",
-      "claim": "The table includes the activity recipient's account identifier.",
+      "claim": "The table includes an account identifier for the activity recipient.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-callactivityevents-table",
       "quote": "| `ActivityRecipientUpn` | `string` | Unique identifier for the account of the activity recipient |",
@@ -278,8 +201,8 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing: columns; Why it matters; Risk assessment: Data exposure",
+      "n": 17,
+      "where": "What's changing: columns; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The table includes the activity initiator's phone number.",
       "status": "supported",
@@ -289,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 18,
       "where": "What's changing: columns; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The table includes the activity recipient's phone number.",
@@ -300,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 19,
       "where": "What's changing: columns; Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The table includes the call join URL.",
@@ -311,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 20,
       "where": "What's changing: columns",
       "type": "behaviour",
       "claim": "The table includes the call name.",
@@ -322,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 21,
       "where": "What's changing: columns",
       "type": "behaviour",
       "claim": "The table includes the call scheduling type.",
@@ -333,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 22,
       "where": "What's changing: columns; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The table includes the activity initiator's tenant name.",
+      "claim": "The table includes the activity initiator's tenant display name.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-callactivityevents-table",
       "quote": "| `ActivityInitiatorTenantDisplayName` | `string` | Name of the organization that the activity initiator belongs to |",
@@ -344,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 23,
       "where": "What's changing: columns; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The table includes the activity initiator's tenant region.",
@@ -355,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 24,
       "where": "What's changing: columns",
       "type": "behaviour",
       "claim": "The table includes the activity initiator's client platform.",
@@ -366,10 +289,32 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "What's changing; Open questions",
+      "n": 25,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Defender for Office 365 records populate the table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-callactivityevents-table",
+      "quote": "This advanced hunting table is populated by records from Microsoft Defender for Office 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Risk assessment: Change & support; Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Queries do not work or return results unless Defender for Office 365 is deployed in Microsoft Defender.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-callactivityevents-table",
+      "quote": "If your organization hasn't deployed the service in Microsoft Defender, queries that use the table don't work or return any results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing: Learn documentation",
       "type": "date",
-      "claim": "Learn lists Teams call and meeting hunting in the October 2026 What's new section.",
+      "claim": "The Defender for Office 365 What's new page lists the Teams call hunting table under October 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/defender-for-office-365-whats-new",
       "quote": "## October 2026\n\n- **Hunt across activities in Microsoft Teams calls and meetings**: The [CallActivityEvents table]",
@@ -377,21 +322,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Microsoft says the table helps security teams investigate suspicious call activity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/defender-for-office-365-whats-new",
-      "quote": "contains details about activities performed during Microsoft Teams calls and meetings in your organization, helping security teams investigate suspicious call activity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
+      "n": 28,
       "where": "Why it matters; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Advanced hunting queries can be reused to build custom detection rules.",
+      "claim": "Threat hunting queries can be reused to build custom detection rules.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview",
       "quote": "You can use the same threat hunting queries to build custom detection rules.",
@@ -399,7 +333,7 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 29,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Custom detection rules run automatically.",
@@ -410,10 +344,43 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 30,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft says the table helps security teams investigate suspicious call activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/defender-for-office-365-whats-new",
+      "quote": "contains details about activities performed during Microsoft Teams calls and meetings in your organization, helping security teams investigate suspicious call activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "Microsoft has not stated what happens on arrival, so the feature's default state is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"CallActivityEvents\" \"enable\" \"default\"' and '\"CallActivityEvents\" hunting enable automatically rollout'; read roadmap, table reference, Teams support, What's new and advanced-hunting overview. No feature-specific arrival default or enablement requirement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Query access to the table exposes its call metadata columns.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-callactivityevents-table",
+      "quote": "The `CallActivityEvents` table in the advanced hunting schema contains details about activities performed during Microsoft Teams calls in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Risk assessment: Data exposure; Cost and licensing: Indirect costs",
       "type": "behaviour",
-      "claim": "Advanced hunting retains up to 30 days of native Defender data by default.",
+      "claim": "Advanced hunting supports up to 30 days of native Defender data by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview",
       "quote": "Advanced hunting supports up to 30 days of native Defender data retention by default.",
@@ -421,29 +388,29 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 34,
       "where": "Risk assessment: Data exposure; Cost and licensing: Indirect costs",
       "type": "licensing",
-      "claim": "An eligible ISOC licence provides up to 90 days of supported data in advanced hunting.",
+      "claim": "An eligible ISOC license provides up to 90 days for supported Defender data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview",
-      "quote": "Advanced hunting is a query-based threat hunting tool that you use to explore up to 30 days of raw Defender data, or up to 90 days of supported data with an eligible Integrated Security Operations Center (ISOC) license.",
+      "quote": "With ISOC, customers who have an eligible Microsoft Defender Suite, Microsoft 365 E5, or Microsoft 365 E7 license receive 90 days of included retention for supported Microsoft Defender data",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 35,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "CallActivityEvents is explicitly included in the ISOC 90-day retention benefit.",
+      "claim": "CallActivityEvents is included in the ISOC up-to-90-day retention benefit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/integrated-security-operations-data-billing-retention",
-      "quote": "The following tables and data sources are currently included:\n... Microsoft Defender for Office 365\n    - `CallActivityEvents`",
+      "quote": "The following tables and data sources are currently included:\n... **Microsoft Defender for Office 365**\n\n    - `CallActivityEvents`",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 36,
       "where": "Risk assessment: Data exposure",
       "type": "date",
       "claim": "The included ISOC retention benefit starts November 15, 2026.",
@@ -454,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Security & identity; Scope; rationale: risk",
+      "n": 37,
+      "where": "Risk assessment: Security & identity; Scope: Prerequisites; rationale: risk",
       "type": "role",
-      "claim": "Users must have assigned permissions before running advanced hunting queries.",
+      "claim": "Users must be assigned permissions before running advanced hunting queries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview",
       "quote": "You need to be assigned permissions before you can run advanced hunting queries.",
@@ -465,7 +432,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 38,
       "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
       "type": "role",
       "claim": "Defender unified RBAC is a documented route to advanced hunting access.",
@@ -476,29 +443,29 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 39,
       "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
       "type": "role",
-      "claim": "Defender for Office 365 role groups are another documented route to hunting data access.",
+      "claim": "Defender for Office 365 role groups are among the documented advanced hunting permission options.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview",
-      "quote": "Membership in one of the following Email & Collaboration role groups provides access to email data tables in advanced hunting:",
+      "quote": "Membership in one of the following Email & Collaboration role groups provides access to email data tables in advanced hunting",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 40,
       "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
       "type": "role",
-      "claim": "Exchange Online role groups are a documented route to Exchange Online data surfaced in advanced hunting.",
+      "claim": "Exchange Online role groups are among the documented advanced hunting permission options.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview",
-      "quote": "To access Exchange Online data surfaced in advanced hunting, users must be members of one of the following Exchange Online role groups:",
+      "quote": "To access Exchange Online data surfaced in advanced hunting, users must be members of one of the following Exchange Online role groups",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 41,
       "where": "Risk assessment: Security & identity",
       "type": "role",
       "claim": "Learn lists Global Administrator as granting full read access to all advanced hunting data.",
@@ -509,7 +476,7 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 42,
       "where": "Risk assessment: Security & identity",
       "type": "role",
       "claim": "Learn lists Security Administrator as granting full read access to all advanced hunting data.",
@@ -520,7 +487,7 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 43,
       "where": "Risk assessment: Security & identity",
       "type": "role",
       "claim": "Learn lists Security Reader as granting full read access to all advanced hunting data.",
@@ -531,7 +498,7 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 44,
       "where": "Risk assessment: Security & identity",
       "type": "role",
       "claim": "Learn lists Global Reader as granting full read access to all advanced hunting data.",
@@ -542,43 +509,98 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 45,
       "where": "controls[0].note; Risk assessment: Security & identity; Open questions",
       "type": "absence",
-      "claim": "The advanced hunting overview's explicit Email & collaboration metadata permission table list does not name CallActivityEvents.",
+      "claim": "The hunting overview's explicit Email & collaboration metadata permission table list does not name CallActivityEvents.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: CallActivityEvents advanced hunting permissions Email collaboration metadata ActivityType external calls; \"CallActivityEvents\" \"permission\" \"metadata\". Read advanced-hunting-overview Get access and custom-permissions-details; its explicit table list omits CallActivityEvents.",
+      "quote": "Searched: '\"CallActivityEvents\" \"permission\"' and '\"CallActivityEvents\" permissions activity types recorded calls'; read the overview's complete Get access list, table reference and unified RBAC permissions. The overview's explicit table list omits CallActivityEvents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Hunting queries themselves read data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-security-runhuntingquery?view=graph-rest-1.0",
+      "quote": "Queries a specified set of event, activity, or entity data supported by Microsoft 365 Defender to proactively look for specific threats in your environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "absence",
+      "claim": "The sources describe no automated action on calls or end-user behavior change for this roadmap item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"CallActivityEvents\" \"automatic\" actions' and '\"CallActivityEvents\" hunting enable automatically rollout'; read roadmap, table reference, Teams support, What's new and hunting overview. They describe call hunting, not automatic call actions for this item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.model, licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Teams call and meeting hunting is included in Defender for Office 365 Plan 2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
+      "quote": "| Advanced hunting on Teams calls and meetings |  |  | ![](media/feature_present_icon.png) |",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "behaviour",
-      "claim": "Hunting queries read data rather than themselves changing calls.",
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft also places Teams call hunting among Microsoft 365 E5's extra protection capabilities.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview",
-      "quote": "Advanced hunting is a query-based threat hunting tool that you use to explore up to 30 days of raw Defender data",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
+      "quote": "Microsoft 365 E5 and Defender for Office 365 Plan 2 extend Teams protection with a set of extra capabilities designed to disrupt the attack chain:",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The roadmap and Learn describe no automated action on calls for this item.",
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The comparison table does not mark Teams call hunting as included in Plan 1 or all Teams licenses.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Defender Office 365 Teams calls meetings advanced hunting CallActivityEvents price meter licensing automated actions; \"CallActivityEvents\" \"custom detection\". Read roadmap, table, Teams support, What's new and hunting overview; no item-specific automated call action stated.",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
+      "quote": "| Feature | All Teamslicenses | Defender for Office 365Plan 1 | Defender for Office 365Plan 2 |\n| Advanced hunting on Teams calls and meetings |  |  | ![](media/feature_present_icon.png) |",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The Teams protection page publishes no separate price for this hunting capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams calls meetings advanced hunting price meter Defender Office 365'; read the full Teams support page, its Plan 2 capability list and plan comparison. That page gives no separate price for call hunting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The Teams protection page publishes no separate meter for this hunting capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams calls meetings advanced hunting price meter Defender Office 365'; read the full Teams support page and ISOC billing and retention page. The Teams support page names no call-hunting meter; this is not a claim that extended retention is free.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
       "where": "Cost and licensing: Indirect costs",
       "type": "behaviour",
-      "claim": "The advanced hunting result-set limit is 100,000 rows per query.",
+      "claim": "The advanced hunting overview limits each query result set to 100,000 rows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview",
       "quote": "| Result set | 100,000 rows | Every query | Each query can return up to 100,000 records. |",
@@ -586,29 +608,29 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 54,
       "where": "Cost and licensing: Indirect costs",
       "type": "behaviour",
-      "claim": "Advanced hunting queries have a 10-minute timeout.",
+      "claim": "The advanced hunting overview gives a 10-minute query timeout.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview",
-      "quote": "| Timeout | 10 minutes | Every query | Each query can run for up to 10 minutes. If it doesn't complete within 10 minutes, the service displays an error. |",
+      "quote": "Each query can run for up to 10 minutes. If it doesn't complete within 10 minutes, the service displays an error.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
+      "n": 55,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Microsoft Defender portal > Permissions > Microsoft Defender XDR > Roles > Create custom role > Choose permissions reaches the role permissions page.",
+      "claim": "The Defender portal path Permissions > Microsoft Defender XDR > Roles > Create custom role > Choose permissions reaches role permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles",
-      "quote": "On the Permissions page, under Microsoft Defender XDR, select Roles > Create custom role.\n... On the Choose permissions page, select each of the following as needed",
+      "quote": "On the Permissions page, under Microsoft Defender XDR, select Roles > Create custom role. ... On the Choose permissions page, select each of the following as needed",
       "severity": "minor",
-      "fix": "The path stops on the right page. Extend controls[0].ui.path and the rendered route to 'Permissions > Microsoft Defender XDR > Roles > Create custom role > Choose permissions > Security operations > Raw data > Email & collaboration metadata (read)', with the last levels supported by the already-cited https://learn.microsoft.com/defender-xdr/advanced-hunting-overview. Preserve the caveat that the explicit table list does not name CallActivityEvents."
+      "fix": "The route stops on the right page. Extend controls[0].ui.path and the rendered route to 'Permissions > Microsoft Defender XDR > Roles > Create custom role > Choose permissions > Security operations > Raw data > Email & collaboration metadata (read)', using the already-cited https://learn.microsoft.com/defender-xdr/advanced-hunting-overview for the last levels. Preserve the caveat that the overview's explicit table list does not name CallActivityEvents."
     },
     {
-      "n": 54,
+      "n": 56,
       "where": "controls[0].api; Governance controls table",
       "type": "command",
       "claim": "POST /beta/roleManagement/defender/roleAssignments creates a Defender provider role assignment.",
@@ -616,35 +638,35 @@
       "source": "https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta",
       "quote": "To create role assignment for a Defender provider:\n\nPOST /roleManagement/defender/roleAssignments",
       "severity": "minor",
-      "fix": "Keep the endpoint. Add to controls[0].note and the rendered note: 'The request body sets roleDefinitionId for the assigned role and principalIds for the assigned users or groups.' These properties are described in the linked https://learn.microsoft.com/graph/api/resources/unifiedroleassignmentmultiple?view=graph-rest-beta reference and already named in the prose."
-    },
-    {
-      "n": 55,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The Defender provider role assignment API is beta.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta",
-      "quote": "APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[0].note; Governance controls table",
-      "type": "role",
-      "claim": "The Defender role assignment API requires RoleManagement.ReadWrite.Defender.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta",
-      "quote": "### For Defender provider\n... Delegated (work or school account) | RoleManagement.ReadWrite.Defender\n... Application | RoleManagement.ReadWrite.Defender",
-      "severity": null,
-      "fix": null
+      "fix": "Keep the endpoint. Add to controls[0].note and the rendered note: 'The request body sets roleDefinitionId for the assigned role and principalIds for the assigned users or groups.' The linked resource reference documents both properties: https://learn.microsoft.com/graph/api/resources/unifiedroleassignmentmultiple?view=graph-rest-beta."
     },
     {
       "n": 57,
-      "where": "Governance controls",
+      "where": "controls[0].note; Governance controls table",
+      "type": "role",
+      "claim": "The Defender provider role-assignment API requires RoleManagement.ReadWrite.Defender.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta",
+      "quote": "### For Defender provider\n... Delegated (work or school account) | RoleManagement.ReadWrite.Defender ... Application | RoleManagement.ReadWrite.Defender",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[0].note; Governance controls",
+      "type": "availability",
+      "claim": "The documented Defender provider role-assignment endpoint is a beta API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta",
+      "quote": "APIs under the `/beta` version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls: enforcement",
       "type": "applicability",
-      "claim": "Defender unified RBAC must be activated before its new roles and assignments are enforced.",
+      "claim": "Defender unified RBAC must be activated before its configured permissions and role assignments are enforced.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles",
       "quote": "For the Microsoft Defender portal to start enforcing the permissions and assignments configured in your new or imported roles, you need to activate the new Microsoft Defender unified RBAC model.",
@@ -652,54 +674,54 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Governance controls",
+      "n": 60,
+      "where": "Governance controls: Choose permissions",
       "type": "admin-path",
-      "claim": "After choosing role permissions, Assign users and data sources > Add assignment allows selecting employees and data sources.",
+      "claim": "The Choose permissions page lets administrators select the role's required permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles",
-      "quote": "On the Assign users and data sources page, select Add assignment.\n... Employees: Select Microsoft Entra security groups or individual users\n... Data sources: Select the Data sources drop down",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Unless stated otherwise, unified RBAC permissions apply to all supported workloads.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/custom-permissions-details",
-      "quote": "Unless otherwise stated, all permissions are applicable to all supported workloads",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Unified RBAC permissions apply to the data scope chosen during assignment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/custom-permissions-details",
-      "quote": "will be applied to the data scope selected during the data source and assignment stage.",
+      "quote": "On the Choose permissions page, select each of the following as needed to configure permissions for that area:",
       "severity": null,
       "fix": null
     },
     {
       "n": 61,
-      "where": "Governance controls: runHuntingQuery",
-      "type": "command",
-      "claim": "POST /v1.0/security/runHuntingQuery lets applications run advanced hunting queries.",
+      "where": "Governance controls: Assign users and data sources",
+      "type": "admin-path",
+      "claim": "Assign users and data sources > Add assignment allows selection of employees and data sources.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/security-security-runhuntingquery?view=graph-rest-1.0",
-      "quote": "Queries a specified set of event, activity, or entity data supported by Microsoft 365 Defender\n... POST https://graph.microsoft.com/v1.0/security/runHuntingQuery",
+      "source": "https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles",
+      "quote": "On the Assign users and data sources page, select Add assignment. ... Employees: Select Microsoft Entra security groups or individual users ... Data sources: Select the Data sources drop down",
       "severity": null,
       "fix": null
     },
     {
       "n": 62,
+      "where": "Governance controls: permissions scope",
+      "type": "applicability",
+      "claim": "Unless otherwise stated, unified RBAC permissions apply to all supported workloads within the selected data scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/custom-permissions-details",
+      "quote": "Unless otherwise stated, all permissions are applicable to all supported workloads and will be applied to the data scope selected during the data source and assignment stage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
       "where": "Governance controls: runHuntingQuery",
+      "type": "command",
+      "claim": "POST /v1.0/security/runHuntingQuery lets applications run advanced hunting queries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-security-runhuntingquery?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/security/runHuntingQuery",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls: runHuntingQuery permission",
       "type": "role",
-      "claim": "ThreatHunting.Read.All is a permission for the hunting query API.",
+      "claim": "ThreatHunting.Read.All is a documented permission for runHuntingQuery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/security-security-runhuntingquery?view=graph-rest-1.0",
       "quote": "| Application | ThreatHunting.Read.All | ThreatHunting.ReadWrite.All |",
@@ -707,21 +729,21 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Governance controls: runHuntingQuery",
+      "n": 65,
+      "where": "Governance controls: runHuntingQuery table caveat",
       "type": "absence",
-      "claim": "The runHuntingQuery reference does not name CallActivityEvents.",
+      "claim": "The runHuntingQuery reference does not list CallActivityEvents by name.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: CallActivityEvents advanced hunting permissions Email collaboration metadata ActivityType external calls. Opened security-security-runhuntingquery?view=graph-rest-1.0 in full; no CallActivityEvents mention appears in its description, request, permissions or examples.",
+      "quote": "Searched: '\"CallActivityEvents\" permissions activity types recorded calls'; read the complete v1.0 runHuntingQuery reference, including its request, permissions and examples. CallActivityEvents is not named there.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
+      "n": 66,
       "where": "Governance controls: role assignment request body",
       "type": "command",
-      "claim": "The role assignment request identifies the assigned role with roleDefinitionId.",
+      "claim": "The role assignment request uses roleDefinitionId to identify the assigned role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/unifiedroleassignmentmultiple?view=graph-rest-beta",
       "quote": "| roleDefinitionId | String | Identifier of the unifiedRoleDefinition the assignment is for. |",
@@ -729,21 +751,21 @@
       "fix": "Add https://learn.microsoft.com/graph/api/resources/unifiedroleassignmentmultiple?view=graph-rest-beta to sources. Append to the role-assignment paragraph: 'The create-operation reference lists the Defender provider, but the linked resource-type reference currently lists only Cloud PC and Microsoft Intune as supported providers.' Keep the documented beta Defender endpoint."
     },
     {
-      "n": 65,
+      "n": 67,
       "where": "Governance controls: role assignment request body",
       "type": "command",
-      "claim": "The role assignment request identifies assigned principals with principalIds.",
+      "claim": "The role assignment request uses principalIds to identify its assigned principals.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/unifiedroleassignmentmultiple?view=graph-rest-beta",
-      "quote": "| principalIds | String collection | Identifiers of the principals to which the assignment is granted. Supports $filter (any operator only). |",
+      "quote": "| principalIds | String collection | Identifiers of the principals to which the assignment is granted. Supports `$filter` (`any` operator only). |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Open questions: recorded calls and activity types",
+      "n": 68,
+      "where": "Open questions: participant coverage",
       "type": "behaviour",
-      "claim": "The table page names account types for call participants.",
+      "claim": "The table reference names participant account types, including phone-network and unauthenticated accounts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-callactivityevents-table",
       "quote": "Classification of how the activity initiator is provisioned in the organization; possible values: Entra, consumer, Azure Communication Services, Public Switched Telephone Network, Unauthenticated",
@@ -751,35 +773,13 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Open questions: recorded calls and activity types",
-      "type": "absence",
-      "claim": "The table page does not publish the full list of ActivityType values.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"CallActivityEvents\" \"ActivityType\" \"values\"; CallActivityEvents advanced hunting permissions Email collaboration metadata ActivityType external calls. Read full CallActivityEvents schema and Azure Monitor schema excerpts; ActivityType is described without a value list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[0].governs; Governance controls; Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Advanced hunting data access, including access to the call table's metadata, is governed by assigned permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview",
-      "quote": "You need to be assigned permissions before you can run advanced hunting queries.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 69,
-      "where": "Why it matters; rationale: risk",
+      "where": "Open questions: ActivityType values",
       "type": "absence",
-      "claim": "No source states that this hunting feature changes existing end-user behaviour.",
+      "claim": "The table reference does not publish the full list of ActivityType values.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: CallActivityEvents Teams calls meetings default enabled enable disable automatic rollout. Read the roadmap, CallActivityEvents, Teams support and What's new; these describe security-team hunting and no change in existing end-user behaviour.",
+      "quote": "Searched: '\"CallActivityEvents\" \"ActivityType\"'; read the complete Defender table schema and returned Azure Monitor schema excerpts. ActivityType is described as the type of activity, without an enumeration of values.",
       "severity": null,
       "fix": null
     },
@@ -787,16 +787,16 @@
       "n": 70,
       "where": "Governance guidance: After rollout; Governance controls",
       "type": "consistency",
-      "claim": "Every control that the governance checklist asks readers to review appears in the controls table.",
+      "claim": "Every control the governance checklist asks readers to review has a corresponding controls-table row.",
       "status": "contradicted",
       "source": "page",
       "quote": "After rollout: 'Review any custom detection rules built on CallActivityEvents and who owns them.' The only controls row covers 'Who can run advanced hunting queries over Defender data, including the Teams call table'.",
       "severity": "minor",
-      "fix": "Remove 'Review any custom detection rules built on CallActivityEvents and who owns them.' from After rollout because it has no matching controls row. Do not add a control row as part of this correction."
+      "fix": "Remove 'Review any custom detection rules built on CallActivityEvents and who owns them.' from After rollout because it has no corresponding controls-table row. Do not add a row as part of this correction."
     }
   ],
   "precheck": {
-    "at": "2026-12-18T07:57:37.797Z",
+    "at": "2026-12-22T14:14:48.597Z",
     "summary": {
       "links": 10,
       "unreachable": 0,
@@ -907,6 +907,12 @@
     },
     {
       "date": "2026-12-14",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-18",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"
