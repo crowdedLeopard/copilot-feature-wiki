@@ -91,15 +91,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 101 statements confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 102 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-22"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 106
-  confirmed: 106
+  claims: 102
+  confirmed: 102
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -208,8 +210,9 @@ cost: Low. Microsoft states there is no charge for Frontier Tuning during its pr
 impact: Medium. Agent creators in Agent Builder see the new templates and the tune option; colleagues notice only when a tuned agent is shared with them.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support; Governance controls: How the controls interact / behaviour: The transition and lifecycle guidance says restricting or disabling tuning preserves existing agents and their inference availability. | Found: **Inference is unaffected.** Users can continue to use existing agents for inference, subject to the agent's sharing and permission settings. | Fix: In Change & support, begin the lifecycle bullet with 'Earlier Copilot Tuning preview guidance says restricting or disabling tuning is forward-looking'. In How the controls interact, begin the paragraph with 'Earlier Copilot Tuning preview guidance says'. Describe the conflicting Disable tuning option as belonging to that earlier guidance, rather than to the current Frontier Tuning admin guide, which no longer contains that transition table or option. | Source: https://learn.microsoft.com/copilot/manage/copilot-tuning-admin-guide#eligibility-requirements
+- [supported, minor] Risk assessment: Change & support; Governance controls: How the controls interact / behaviour: The transition and lifecycle guidance says existing tuned agents remain usable for inference after tuning is restricted or disabled. | Found: **Inference is unaffected.** Users can continue to use existing agents for inference, subject to the agent's sharing and permission settings. | Fix: Begin the Change & support lifecycle bullet with 'Earlier Copilot Tuning preview guidance says restricting or disabling tuning is forward-looking'. Begin How the controls interact with 'Earlier Copilot Tuning preview guidance says'. Attribute its transition table, lifecycle section, conflicting Disable tuning option and model/snapshot deletion statements to that earlier guidance, rather than to the current Frontier Tuning guide, which no longer contains those passages. | Source: https://learn.microsoft.com/copilot/manage/copilot-tuning-admin-guide#eligibility-requirements
+- [supported, minor] Governance controls: Tenant tuning availability; Risk assessment: Security & identity / behaviour: The Copilot Tuning guide documents tenant availability options for all users, selected users or groups, or disabling tuning. | Found: Three availability options are supported: ... **Enable for all users:** ... **Enable for specific users or groups:** ... **Disable tuning:** | Fix: Start Tenant tuning availability with 'Earlier Copilot Tuning preview guidance documents three options' and attribute its access-request flow, open-source model option and AI-admin management statement to that earlier guidance. In Security & identity, replace 'Who may tune at all is the tenant availability setting (all users, specific users or groups, or disabled)' with 'Earlier Copilot Tuning preview guidance gives tenant availability options for all users, specific users or groups, or disabling tuning.' The live Frontier Tuning admin guide no longer lists these options. | Source: https://learn.microsoft.com/copilot/manage/copilot-tuning-admin-guide
 -->

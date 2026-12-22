@@ -54,15 +54,17 @@ changes:
     note: "New briefing for reply, reply all and forward options on opened .eml attachments in Outlook for iOS."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 37 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 36 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-22"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 36
+  claims: 36
+  confirmed: 35
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -153,10 +155,10 @@ cost: None. The options are part of Outlook for iOS, which Microsoft's FAQ says 
 impact: Low. Only users of Outlook for iOS who open .eml attachments notice, and the roadmap describes options being added, not anything removed.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: suspicious-message forwarding / behaviour: Users commonly forward suspicious messages as .eml attachments to colleagues or security mailboxes. | Found: Searched: phishing forward attachment .eml; report phishing forward attachment eml submissions email. Read Phishing trends and techniques and Submissions documentation excerpts. They describe attached emails and reporting workflows, not the prevalence of this colleague/security-mailbox practice. | Fix: Remove ', which is common when users pass a suspicious message to a colleague or a security mailbox' from the sentence in Why it matters.
+- [unsupported, major] Why it matters: suspicious-message forwarding / behaviour: Users commonly forward suspicious messages as .eml attachments to colleagues or security mailboxes. | Found: Searched: phishing attached email .eml forward attachment report suspicious messages. Read Phishing trends and techniques and Microsoft reporting-documentation excerpts; they describe attached emails and reporting routes, not the prevalence of this practice. | Fix: Remove ', which is common when users pass a suspicious message to a colleague or a security mailbox' from the sentence in Why it matters.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing / behaviour: A .eml attachment is an email message attached as a file. | Found: An attacker sends a fraudulent email that asks you to open or download an attachment, such as a PDF, Microsoft Word document, calendar invitation (`.ics`), or attached email (`.eml`). | Fix: Add https://learn.microsoft.com/defender-endpoint/malware/phishing-trends to sources to support the explanation that .eml is an attached email. | Source: https://learn.microsoft.com/defender-endpoint/malware/phishing-trends
+- [supported, minor] summary; What's changing; Why it matters / behaviour: A .eml attachment is an email message attached as a file. | Found: An attacker sends a fraudulent email that asks you to open or download an attachment, such as a PDF, Microsoft Word document, calendar invitation (`.ics`), or attached email (`.eml`). | Fix: Add https://learn.microsoft.com/defender-endpoint/malware/phishing-trends to sources with the title 'Phishing trends and techniques' to support the explanation of .eml. | Source: https://learn.microsoft.com/defender-endpoint/malware/phishing-trends
 -->

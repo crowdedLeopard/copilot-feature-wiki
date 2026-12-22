@@ -67,10 +67,12 @@ changes:
     note: "Roadmap target moved from November CY2026 to February CY2027; data the control processes updated from Learn, and Work IQ MCP policies noted as a separate control over agent access to memory."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-11"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

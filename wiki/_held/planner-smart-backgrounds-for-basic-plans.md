@@ -79,18 +79,20 @@ changes:
     note: "Corrected: removed the claim that Microsoft has not described how a background is chosen or applied, and the matching open question; narrowed the gap to whether existing plans get backgrounds automatically; dropped the claim that administrators and other workloads are unaffected."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 44 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-10"
+  status: "held"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 43
+  claims: 44
+  confirmed: 42
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "ce59dddc1a4c2829bc96124ed00ed2e4"
 ---
 
@@ -175,4 +177,11 @@ Microsoft Learn documents no setting specific to smart backgrounds at the time o
 risk: Low. Smart backgrounds are a visual customisation of a plan, listed under Customization in the Planner service description, and nothing Microsoft publishes describes new data access or actions.
 cost: None. The Planner service description marks Smart backgrounds as available with Microsoft Planner included in Microsoft 365, as well as with Planner Plan 1, Planner and Project Plan 3 and Microsoft 365 Copilot.
 impact: Low. People who use Planner see a new way to customise how a plan looks.
+-->
+
+<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing / absence: Microsoft Learn has no page describing this feature itself. | Found: Smart backgrounds apply themed visual backgrounds to a plan, with suggestions based on the plan's name or content, to personalize and distinguish plans. | Fix: Replace 'Microsoft Learn has no page for this feature itself.' with 'Microsoft Learn describes smart backgrounds as themed visual backgrounds, with suggestions based on the plan's name or content.' Cite https://learn.microsoft.com/planner/microsoft-planner-feature-details. | Source: https://learn.microsoft.com/planner/microsoft-planner-feature-details
+- [contradicted, blocker] Risk assessment: Data exposure; rationale: risk / absence: Microsoft does not describe smart backgrounds reading any plan content or introducing data access. | Found: Smart backgrounds apply themed visual backgrounds to a plan, with suggestions based on the plan's name or content, to personalize and distinguish plans. | Fix: Replace the Data exposure bullet with 'Microsoft describes background suggestions as based on the plan's name or content.' Cite https://learn.microsoft.com/planner/microsoft-planner-feature-details. Replace the risk rationale with 'Low. Smart backgrounds are a visual customisation of a plan, listed under Customization in the Planner service description.' | Source: https://learn.microsoft.com/planner/microsoft-planner-feature-details
 -->

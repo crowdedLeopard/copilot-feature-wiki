@@ -98,15 +98,17 @@ changes:
     note: "Corrected against the Learn from your system preview page: learning is a maker opt-in that runs every two weeks and consumes Copilot Credits under a spending policy; added the opt-in path to the controls table and removed answered questions."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 83
+  confirmed: 83
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -200,9 +202,9 @@ cost: Variable. Learning runs consume Copilot Credits; reviewing each suggestion
 impact: Low. Makers and administrators who manage business skills in Work IQ-enabled environments see suggestions; agent users notice only skills someone has activated.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Environments; Governance guidance: Before rollout / default: Business Applications in Work IQ is on by default for new public production environments outside the stated exceptions. | Found: Business Applications in Work IQ is on by default for new public production environments created for new or existing tenants. The following environments are exceptions: | Fix: Keep the qualified new-environment statement, and add: 'Microsoft's general Manage feature settings reference still lists the default for Turn on Dataverse intelligence (Work IQ) for agents and AI experiences as Off, unlike the new-environment default described here.' Cite https://learn.microsoft.com/power-platform/admin/settings-features#dataverse-intelligence-preview. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Power Apps > environment > More > Business skills > Set up learning > Learn from your system reaches the learning opt-in. | Found: Select Set up learning on the command bar, or select the Let your system learn card. In the Let your system learn pane, select the Learn from your system checkbox. | Fix: Set controls[1].ui.path and the corresponding rendered path to 'environment > More > Business skills > Set up learning > Let your system learn > Learn from your system'. The omitted pane is a nonselectable container, not a blocking navigation choice. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skill-learning
+- [supported, minor] Scope: Environments; Governance guidance: Before rollout / default: Business Applications in Work IQ is on by default for new public production environments outside the documented exceptions. | Found: Business Applications in Work IQ is on by default for new public production environments created for new or existing tenants. The following environments are exceptions: | Fix: Keep the qualified new-environment statement. Add: 'Microsoft's general Manage feature settings reference still lists the default for Turn on Dataverse intelligence (Work IQ) for agents and AI experiences as Off, unlike the new-environment default described here.' Cite https://learn.microsoft.com/power-platform/admin/settings-features#dataverse-intelligence-preview, whose table gives that setting's default value as Off. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Power Apps > environment > More > Business skills > Set up learning > Learn from your system reaches the learning opt-in. | Found: Select Set up learning on the command bar, or select the Let your system learn card. 4. In the Let your system learn pane, select the Learn from your system checkbox. | Fix: Set controls[1].ui.path and the corresponding rendered path to 'environment > More > Business skills > Set up learning > Let your system learn > Learn from your system'. The omitted pane is a nonselectable container, not a blocking navigation choice. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skill-learning
 -->

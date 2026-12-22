@@ -3,7 +3,7 @@
   "roadmapId": 542185,
   "title": "Outlook: schedule meetings through Copilot chat in classic Outlook for Windows",
   "status": "verified-with-gaps",
-  "date": "2026-12-10",
+  "date": "2026-12-22",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 46,
-    "confirmed": 45,
+    "claims": 44,
+    "confirmed": 43,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 1,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "The briefing passes: its roadmap facts, licensing and administrative controls are supported, including the connected-experiences control described in the updated privacy documentation. The claim that scheduling agendas draw on email remains unsupported and should be removed; Microsoft's differing descriptions of invitation sending and room rebooking are appropriately disclosed.",
+  "summary": "The briefing passes: its licensing, controls and roadmap details are supported. The statement that scheduling agendas draw on email is unconfirmed and should be narrowed; the audit navigation also needs an additional supporting reference.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope",
+      "where": "title; summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "Copilot chat supports meeting scheduling in classic Outlook for Windows.",
+      "claim": "This feature provides meeting scheduling in Copilot chat in classic Outlook for Windows.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Outlook: Scheduling with Copilot chat in classic Outlook for Windows",
@@ -37,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "What's changing",
+      "where": "What's changing; summary",
       "type": "record",
-      "claim": "Users can initiate scheduling directly from chat.",
+      "claim": "Users can ask Copilot to schedule meetings directly from chat.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can now schedule meetings directly from chat",
@@ -48,9 +48,9 @@
     },
     {
       "n": 3,
-      "where": "What's changing; Governance guidance: At rollout",
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
       "type": "record",
-      "claim": "The alternative scheduling entry point is labelled Schedule with Copilot.",
+      "claim": "Users can start scheduling by selecting Schedule with Copilot in the UI.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "or by clicking \"Schedule with Copilot\" in the UI.",
@@ -70,12 +70,12 @@
     },
     {
       "n": 5,
-      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "record",
-      "claim": "Copilot books meeting rooms.",
+      "claim": "Copilot can book rooms for meetings.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "book rooms",
+      "quote": "it will find available times, book rooms",
       "severity": null,
       "fix": null
     },
@@ -83,7 +83,7 @@
       "n": 6,
       "where": "summary; What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "Copilot drafts meeting agendas.",
+      "claim": "Copilot can draft meeting agendas.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "draft agendas",
@@ -92,45 +92,45 @@
     },
     {
       "n": 7,
-      "where": "summary; What's changing; Risk assessment: Autonomy & actions; rationale: risk",
+      "where": "summary; What's changing; Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The roadmap says Copilot sends meeting invitations.",
+      "claim": "The roadmap says Copilot can send meeting invitations within the chat experience.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "and send invites",
+      "quote": "and send invites—all within the chat experience.",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap places these scheduling capabilities within the chat experience.",
+      "where": "summary; What's changing; Cost and licensing; Scope; licensing.notes",
+      "type": "licensing",
+      "claim": "The feature requires a Microsoft 365 Copilot licence, as stated by the roadmap and release notes.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "all within the chat experience.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "This feature requires a Microsoft 365 Copilot license and is rolling out in phases.",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "summary; What's changing; Cost and licensing; Scope",
-      "type": "record",
-      "claim": "The roadmap says this feature is available to users with a Microsoft 365 Copilot licence.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This feature is available to users with a Microsoft 365 Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
       "where": "front matter: status; summary; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target date is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
       "severity": null,
       "fix": null
     },
@@ -147,64 +147,42 @@
     },
     {
       "n": 12,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap target date is March CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"March CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Current Channel, General Availability and Preview as release phases.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"Current Channel\", \"General Availability\", \"Preview\"]",
+      "quote": "\"releasePhase\": [ \"Current Channel\", \"General Availability\", \"Preview\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as the cloud.",
+      "claim": "The roadmap platform is Desktop.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"platforms\": [ \"Desktop\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Desktop as the platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-04-15T23:00:31.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-04-15T23:00:31\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
       "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
       "type": "behaviour",
-      "claim": "The release notes describe Copilot finding times, booking rooms, drafting agendas and sending invitations automatically.",
+      "claim": "The release notes describe automatic invitation sending.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "It finds available times, books rooms, drafts agendas, and sends invites automatically.",
@@ -212,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 16,
       "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
       "type": "behaviour",
-      "claim": "The same release-note entry ends its instructions with the user reviewing and sending the meeting invite.",
+      "claim": "The release notes' steps end with the user reviewing and sending the meeting invite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "4. Review and send the meeting invite.",
@@ -223,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 17,
       "where": "What's changing; Why it matters; Risk assessment: Change & support; Scope",
       "type": "availability",
-      "claim": "The release notes say this licensed feature is rolling out in phases.",
+      "claim": "The release notes describe phased rollout.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "This feature requires a Microsoft 365 Copilot license and is rolling out in phases.",
@@ -234,43 +212,54 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 18,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn has no admin page specifically for this classic Outlook scheduling feature.",
+      "claim": "Microsoft Learn has no dedicated administration page for this scheduling feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Schedule with Copilot\" \"admin\"; Copilot scheduling classic Outlook admin enable disable default scheduling policy Exchange PowerShell. Read release-notes, configure-copilot-admin-center and room-rebooking guidance; no feature-specific admin page found.",
+      "quote": "Searched: Copilot scheduling classic Outlook scheduling admin policy disable Exchange PowerShell scheduling enabled default; read release-notes, configure-copilot-admin-center and set-mailboxcalendarconfiguration. No dedicated administration page found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: defaultState; Why it matters; Risk assessment: Change & support",
+      "type": "default",
+      "claim": "Microsoft has not stated the default enablement state of this scheduling feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot scheduling classic Outlook scheduling admin policy disable Exchange PowerShell scheduling enabled default. Read roadmap, release-notes, configure-copilot-admin-center and set-mailboxcalendarconfiguration; no feature-specific default found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1]; summary; Why it matters; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No separate UI or API switch is documented for Copilot scheduling in classic Outlook.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot scheduling classic Outlook scheduling admin policy disable Exchange PowerShell scheduling enabled default; read configure-copilot-admin-center and set-mailboxcalendarconfiguration. ConversationalSchedulingEnabled is not identified as this feature's control.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "front matter: defaultState; Why it matters; Risk assessment: Change & support",
-      "type": "default",
-      "claim": "Microsoft has not stated whether this scheduling feature is enabled by default, so defaultState is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"scheduling\" \"enabled by default\" \"classic\". Read roadmap, scheduling release-note entry and Copilot admin settings; phased rollout is stated, but no scheduling default. Rebooking and scheduled-prompt defaults concern different features.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
       "where": "Why it matters: first paragraph",
       "type": "behaviour",
-      "claim": "Agendas generated by this scheduling feature pull in content from email.",
+      "claim": "Agendas drafted by this scheduling feature pull in content from email.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Copilot schedule meetings classic Outlook agenda email calendar data sources. Read release-notes and microsoft-365-copilot-privacy. Agenda drafting is stated; email-thread analysis appears for a different email-to-meeting feature, not this scheduling feature.",
+      "quote": "Searched: Copilot schedule meetings classic Outlook agenda email calendar data sources. Read release-notes and microsoft-365-copilot-privacy; email-thread agenda generation is described for another feature, not this scheduling feature.",
       "severity": "major",
       "fix": "Replace 'Expect questions about wrong times, wrong rooms and agendas that pull in content from email.' with 'Expect questions about wrong times, wrong rooms and drafted agendas.'"
     },
     {
-      "n": 23,
+      "n": 22,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The scheduling interaction takes place inside the user's Outlook session.",
+      "claim": "Users perform this scheduling flow within their classic Outlook session.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "1. Open classic Outlook for Windows.\n2. Start a chat with Copilot or click \"Schedule with Copilot\" in the UI.\n3. Ask Copilot to schedule a meeting with colleagues.",
@@ -278,18 +267,18 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 23,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not described the specific mailbox, calendar or file content this scheduling feature draws on.",
+      "claim": "Microsoft has not described the specific mailbox, calendar or file content this scheduling feature uses.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot schedule meetings classic Outlook agenda email calendar data sources. Read release-notes, requirements and privacy guidance. General Graph grounding is documented; no scheduling-specific description of the mailbox, calendar or file content used was found.",
+      "quote": "Searched: Copilot schedule meetings classic Outlook agenda email calendar data sources. Read release-notes, microsoft-365-copilot-privacy and microsoft-copilot-requirements; they do not specify this feature's grounding inputs.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 24,
       "where": "Risk assessment: Security & identity",
       "type": "availability",
       "claim": "Microsoft's requirements page says Copilot works with supported versions of classic Outlook.",
@@ -300,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 25,
       "where": "Risk assessment: Security & identity; Scope: Mailbox",
       "type": "availability",
       "claim": "Mailbox-grounded Copilot experiences require an Exchange Online mailbox.",
@@ -311,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout; Open questions",
+      "n": 26,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance; Open questions",
       "type": "availability",
-      "claim": "Microsoft lists classic Outlook for Windows as not currently supported for Copilot room rebooking.",
+      "claim": "The room rebooking page lists classic Outlook for Windows as currently unsupported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
       "quote": "Classic Outlook for Windows isn't currently supported.",
@@ -322,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 27,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The room rebooking page also says rooms added through Copilot scheduling can trigger automatic replacement after a decline.",
+      "claim": "The room rebooking page also says rooms added through Copilot scheduling can trigger automatic rebooking.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
       "quote": "If the original room was added from a supported client or through Copilot scheduling, Copilot will automatically try to book another room if that room declines the invitation.",
@@ -333,21 +322,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The room rebooking page does not resolve its Copilot-scheduling statement against its classic-client limitation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot scheduling room booking audit event CopilotInteraction calendar. Read configure-copilot-room-rebook in full: it excludes classic Outlook, then includes rooms added through Copilot scheduling, without specifying the scheduling client in that exception.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "front matter: licensing.model and licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "n": 28,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The feature is included with the Microsoft 365 Copilot licence rather than requiring a separately named scheduling licence.",
+      "claim": "The scheduling feature is included within the Microsoft 365 Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "This feature is available to users with a Microsoft 365 Copilot license.",
@@ -355,21 +333,21 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "n": 29,
+      "where": "licensing.notes; Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "Neither the roadmap description nor the feature's release-note entry names a separate meter or per-use charge.",
+      "claim": "Neither the roadmap nor the feature's release note names a separate meter or per-use charge.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot\" \"scheduling\" \"license\" \"meter\". Read roadmap, complete scheduling release-note entry and usage-based-billing FAQ. Neither feature entry names a meter; the FAQ describes everyday chat and Copilot in Microsoft 365 apps as included.",
+      "quote": "Searched: \"Copilot\" \"classic Outlook\" \"scheduling\" \"license\" \"billing\". Read the full roadmap description, release-notes entry for 542185 and usage-based-billing-faq-microsoft-365-copilot-business; neither feature source names a separate charge.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "n": 30,
+      "where": "controls[0].ui; Cost and licensing; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Licences can be assigned in Microsoft 365 admin center through Billing > Licenses > product > Assign licenses.",
+      "claim": "Microsoft 365 admin center > Billing > Licenses > product > Assign licenses reaches licence assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "1. In the admin center, go to the Billing > Licenses page.\n2. Select a product.\n3. On the product details page, select Assign licenses.",
@@ -377,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[0].api; Governance controls table; Cost and licensing: Licence",
+      "n": 31,
+      "where": "controls[0].api; Cost and licensing",
       "type": "command",
-      "claim": "Microsoft Graph PowerShell assigns a user licence with Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @().",
+      "claim": "Microsoft Graph PowerShell assigns a licence with Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @().",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
       "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
@@ -388,7 +366,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 32,
       "where": "controls[0].note; Scope: Roles; Governance controls",
       "type": "role",
       "claim": "Assigning licences requires at least License Administrator or User Administrator.",
@@ -399,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[0].note; Why it matters; Governance controls table",
+      "n": 33,
+      "where": "controls[0].note; Why it matters; rationale: risk",
       "type": "applicability",
-      "claim": "Microsoft 365 Copilot licence assignment governs the user's entitlement to licensed Copilot capabilities generally, not scheduling alone.",
+      "claim": "Assignment of the Microsoft 365 Copilot product licence governs licensed Copilot capabilities, not scheduling alone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "Microsoft Copilot license | Required for licensed Microsoft Copilot capabilities",
@@ -410,21 +388,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[1]; summary; Why it matters; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "No separate admin UI or automation switch for Copilot meeting scheduling in classic Outlook is documented as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Schedule with Copilot\" \"admin\"; \"Copilot\" \"scheduling\" \"disable\" \"policy\"; \"Copilot\" \"scheduling\" \"Set-OwaMailboxPolicy\". Read Copilot admin settings and searched Set-OwaMailboxPolicy reference for Copilot/scheduling; no scheduling-specific switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[2].ui; Governance controls table",
+      "n": 34,
+      "where": "controls[2].ui; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "The analyze-content policy is under Group Policy Management > User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center.",
+      "claim": "The content-analysis policy is under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center in Group Policy Management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
       "quote": "If you’re using the Group Policy Management tool, all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center.",
@@ -432,21 +399,21 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[2].api; Governance controls table",
+      "n": 35,
+      "where": "controls[2].api",
       "type": "command",
       "claim": "Setting registry value UserContentDisabled to 2 disables Allow the use of connected experiences in Office that analyze content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "| Allow the use of connected experiences in Office that analyze content | UserContentDisabled | 1=Enabled  2=Disabled |",
+      "quote": "Allow the use of connected experiences in Office that analyze content | UserContentDisabled | 1=Enabled  2=Disabled",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[2].governs and note; Why it matters; Governance guidance; Governance controls",
+      "n": 36,
+      "where": "controls[2].note; Why it matters; Governance guidance; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Disabling connected experiences that analyze content removes Copilot features from Outlook, Excel, OneNote, PowerPoint and Word on managed devices.",
+      "claim": "Turning off content-analyzing connected experiences removes Copilot features from Outlook, Excel, OneNote, PowerPoint and Word.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps:\n- Excel\n- OneNote\n- Outlook\n- PowerPoint\n- Word",
@@ -454,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[2].note; Governance controls table",
+      "n": 37,
+      "where": "controls[2].note",
       "type": "behaviour",
-      "claim": "These privacy policies can also be implemented through Cloud Policy.",
+      "claim": "The content-analysis connected-experiences policy can also be implemented through Cloud Policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
       "quote": "These policy settings can be implemented by using either Group Policy or Cloud Policy.",
@@ -465,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Governance controls: paragraph after table",
-      "type": "applicability",
-      "claim": "The analyze-content policy also governs other connected experiences that analyze Office content.",
+      "n": 38,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The content-analysis policy also controls other connected experiences that analyze content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
       "quote": "You can use the Allow the use of connected experiences in Office that analyze content policy setting to control whether these types of connected experiences are available to your users.",
@@ -476,21 +443,21 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[3].ui; Governance controls table",
+      "n": 39,
+      "where": "controls[3].ui",
       "type": "admin-path",
-      "claim": "Copilot audit searches use Microsoft Purview portal > Solutions > Audit > Search > Activities – operation names.",
+      "claim": "Microsoft Purview portal > Solutions > Audit > Search > Activities – operation names reaches Copilot audit search.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "To search for specific Copilot or AI application scenarios, use the Activities – operation names field in the Microsoft Purview portal to filter audit logs by properties like Operation, RecordType, and Workload.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/power-platform/admin/activity-logging-auditing/activity-logs-dataverse-model-driven-apps#access-the-logs",
+      "quote": "On the left navigation pane, select Solutions and then select Audit.\nOn the Search page, you can filter for different Power Platform activities in the Activities list.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/power-platform/admin/activity-logging-auditing/activity-logs-dataverse-model-driven-apps#access-the-logs to sources for the Solutions > Audit navigation. Keep the existing audit-copilot link, which documents the Activities – operation names field."
     },
     {
-      "n": 43,
-      "where": "controls[3].api; Governance controls table; Governance guidance: After rollout",
+      "n": 40,
+      "where": "controls[3].api",
       "type": "command",
-      "claim": "Exchange PowerShell searches Copilot interactions using Search-UnifiedAuditLog -StartDate <date> -EndDate <date> -Operations CopilotInteraction.",
+      "claim": "Search-UnifiedAuditLog -StartDate <date> -EndDate <date> -Operations CopilotInteraction searches Copilot interaction events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
       "quote": "Search-UnifiedAuditLog\n    -EndDate <ExDateTime>\n    -StartDate <ExDateTime>\n    [-Operations <String[]>]\nThe Operations parameter filters the log entries by operation.",
@@ -498,21 +465,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[3].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Copilot audit records carry an AppHost property identifying the host application.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "AppHost | The same Copilot application can be deployed within multiple host applications. This property helps identify the application that hosted the interaction between a user and Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
+      "n": 41,
       "where": "controls[3].note; Governance guidance: After rollout; Governance controls",
       "type": "behaviour",
-      "claim": "OutlookSidepane identifies the classic Outlook Copilot side-pane experience.",
+      "claim": "Copilot audit records use AppHost, with OutlookSidepane identifying the classic Outlook Copilot pane.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
       "quote": "OutlookSidepane | Copilot in Outlook side pane. Denotes the classic Outlook Copilot experience via the Copilot pane in Outlook.",
@@ -520,19 +476,41 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Governance controls: paragraph after table",
+      "n": 42,
+      "where": "controls[3]; Why it matters; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "Copilot interactions in Outlook can be monitored using CopilotInteraction audit records.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "The system automatically generates audit logs when a user interacts with Copilot, Cowork, or an AI application.\nFor user interactions with Copilot or Cowork, this property contains CopilotInteraction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls",
       "type": "absence",
-      "claim": "Microsoft has not documented whether this feature's scheduling actions, such as room bookings, appear as their own audit entries.",
+      "claim": "Microsoft has not documented whether this scheduling feature's room bookings appear as distinct audit entries.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot scheduling room booking audit event CopilotInteraction calendar. Read audit-copilot and searched audit-log-activities for scheduling, room booking and CopilotInteraction. Generic interaction events are documented; no distinct scheduling-action audit mapping found.",
+      "quote": "Searched: Copilot scheduling classic Outlook room booking audit events scheduling actions. Read audit-copilot and searched audit-log-activities for CopilotInteraction, scheduling and room booking; no feature-specific action-to-event mapping found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Open questions: scheduling-specific switch",
+      "type": "admin-path",
+      "claim": "Copilot > Settings is the Microsoft 365 admin center location for Copilot settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "As an administrator, you can manage many Microsoft Copilot settings from Copilot > Settings in the Microsoft 365 admin center.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-10T04:07:40.369Z",
+    "at": "2026-12-22T20:34:39.255Z",
     "summary": {
       "links": 14,
       "unreachable": 0,
@@ -707,6 +685,12 @@
     },
     {
       "date": "2026-12-07",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-10",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

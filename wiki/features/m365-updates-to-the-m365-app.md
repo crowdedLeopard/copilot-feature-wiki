@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "high"
-defaultState: "unknown"
+defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
@@ -31,6 +31,9 @@ sources:
   - title: "Configure Microsoft Copilot settings in the Microsoft 365 admin center"
     url: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
     kind: "learn"
+  - title: "The Microsoft 365 app transition to the Microsoft Copilot app"
+    url: "https://support.microsoft.com/office/the-microsoft-365-app-transition-to-the-microsoft-365-copilot-app-22eac811-08d6-4df3-92dd-77f193e354a5"
+    kind: "docs"
   - title: "Microsoft 365 Roadmap item 471003"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=471003"
     kind: "roadmap"
@@ -44,7 +47,7 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (December 2026); user and help desk communication is the available lever."
 confidence: "medium"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-22"
 roadmapModified: "2024-12-20T23:15:46"
 changes:
   - date: "2026-12-10"
@@ -61,19 +64,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 38 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-22"
+    note: "Corrected: the default state is now On for the name and icon change, citing Microsoft's transition FAQ that existing users see it on web, mobile and Windows; layout rollout mechanics remain unstated."
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-22"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 37
+  claims: 41
+  confirmed: 41
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "bf4fd46d87b56d3bb893267246376763"
+  contradicted: 0
+  attempts: 0
+  hash: "9fdb827e4fe804140ccb91bf29fdd799"
 ---
 
 ## What's changing
@@ -82,7 +89,7 @@ Microsoft plans to change the Microsoft 365 app's name, icon and interface to su
 
 Microsoft Learn records the naming part as released. The 2025 Microsoft 365 Copilot release notes, under updates released between January 24, 2025, and February 4, 2025, list "Updates to the Microsoft 365 (Office) app" for Windows, Web, Android and iOS, and state that the Microsoft 365 Copilot app (formerly Microsoft 365 app) has a new name and icon. Those release notes do not describe the smaller header or the App toolbar, so what this page says about the layout is the roadmap's description.
 
-The name has since changed again: Microsoft's Get started with the Microsoft Copilot app page states that the Microsoft 365 Copilot app is now called Microsoft Copilot.
+The name has since changed again: Microsoft's Get started with the Microsoft Copilot app page states that the Microsoft 365 Copilot app is now called Microsoft Copilot. Microsoft's [transition FAQ](https://support.microsoft.com/office/the-microsoft-365-app-transition-to-the-microsoft-365-copilot-app-22eac811-08d6-4df3-92dd-77f193e354a5) says existing users see the name and icon changes on web, mobile and Windows; users not seeing them should connect to the internet and restart the app.
 
 The roadmap record still shows the item as In development, with a target of January CY2025, for General Availability and Targeted Release in the Worldwide (Standard Multi-Tenant) cloud. The record lists the Desktop and Web platforms; the release note lists Windows, Web, Android and iOS. No Message Center post was supplied for this item.
 
@@ -164,10 +171,4 @@ Microsoft Learn documents no setting that keeps the previous name, icon or layou
 risk: Low. The roadmap describes a change to the app's name, icon and layout and names no new data access, permission or automated action.
 cost: Low. App features follow the Microsoft 365 licences users already hold; Microsoft publishes no separate licence or meter for this redesign, so the cost is staff time to update guides and brief the help desk.
 impact: High. The app name and icon change, and the roadmap plans to consolidate app-level tools and settings into the left App toolbar, affecting recognition and navigation.
--->
-
-<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState / default: The default state of the app update is unknown. | Found: ## Will existing users need to take any action? Existing users with a work/school and/or personal account can see these changes reflected on their web, mobile (iOS, Android) and Windows app. | Fix: Set defaultState to 'on' for the documented name and icon transition. Add: 'Microsoft's transition FAQ says existing users see the name and icon changes on web, mobile and Windows; users not seeing them should connect to the internet and restart the app.' Cite https://support.microsoft.com/office/the-microsoft-365-app-transition-to-the-microsoft-365-copilot-app-22eac811-08d6-4df3-92dd-77f193e354a5. Retain the narrower caveat that the smaller header and left App toolbar rollout mechanics are not stated. | Source: https://support.microsoft.com/office/the-microsoft-365-app-transition-to-the-microsoft-365-copilot-app-22eac811-08d6-4df3-92dd-77f193e354a5
 -->

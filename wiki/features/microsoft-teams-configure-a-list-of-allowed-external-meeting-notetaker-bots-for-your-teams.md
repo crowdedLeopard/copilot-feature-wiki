@@ -4,7 +4,7 @@ slug: "microsoft-teams-configure-a-list-of-allowed-external-meeting-notetaker-bo
 roadmapId: 580451
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Teams plans a list of external notetaker bots that may join your meetings, with other bots blocked or sent to the lobby. In development, now targeted for March CY2027; Microsoft has not stated a default or any action for admins."
+summary: "Teams plans a list of external notetaker bots that may join your meetings, with other bots blocked or sent to the lobby. In development, now targeted for March CY2027; Microsoft has not stated the rollout default for existing policies or any action for admins."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC"]
@@ -34,6 +34,9 @@ sources:
   - title: "Set-CsTeamsMeetingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps"
     kind: "learn"
+  - title: "New-CsTeamsMeetingPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamsmeetingpolicy?view=teams-ps"
+    kind: "learn"
   - title: "Manage Teams licenses"
     url: "https://learn.microsoft.com/microsoftteams/user-access"
     kind: "learn"
@@ -61,7 +64,7 @@ controls:
     note: "Existing setting, not the allow list. Options: Do not detect bots, When detected, require approval before joining (default), Block all detected bots."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-12-10"
+updated: "2026-12-22"
 roadmapModified: "2026-12-04T23:19:16"
 changes:
   - date: "2026-11-20"
@@ -106,19 +109,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 59 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 9
+  - date: "2026-12-22"
+    note: "Corrected after verification: Learn documents an empty allowlist by default for new meeting policies; the summary, risk rationale and open question now say only that rollout behaviour for existing policies is not stated."
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+version: 10
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-22"
-  version: 9
+  version: 10
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 58
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "4f334bab532cf83594af79c2789dae34"
+  contradicted: 0
+  attempts: 0
+  hash: "641cfec6d31956b9aa1c8cbab1c01ecf"
 ---
 
 ## What's changing
@@ -210,17 +217,11 @@ For the approval option, Learn advises configuring meeting lobby settings so tha
 ## Open questions
 
 - When will the Teams admin center show the allowed-bots list, and when will the allowlist feature be enabled for every organisation? Watch the Learn page on managing external bots and Message center.
-- What is the default, and does anything change for existing meetings before an admin configures the list? Watch the roadmap item and Message center.
+- How are existing meeting policies initialised when the feature is enabled? Learn documents an empty allowlist by default for newly created meeting policies ([New-CsTeamsMeetingPolicy](https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamsmeetingpolicy?view=teams-ps)). Watch Message center for rollout behaviour.
 - Can organisers still admit a bot that is neither allowed nor blocked? Watch Learn.
 
 <!-- rationale
-risk: Low. This is a new control over external bots and Microsoft has not stated its default, so exposure is rated on today's behaviour continuing, where the default meeting policy option holds detected bots in the lobby until they are explicitly admitted.
+risk: Low. This is a new control over external bots and Microsoft has not stated how existing policies are initialised during rollout, so exposure is rated on today's behaviour continuing, where the default meeting policy option holds detected bots in the lobby until they are explicitly admitted.
 cost: Low. The only cost the sources show is admin time to vet bots, build the list and brief organisers; no licence or meter for the list is published beyond the Teams licence each user needs.
 impact: Low. Teams admins and security teams see the control; organisers and bot users notice only where a policy blocks or admits a bot, and Microsoft has not said whether anything changes before an admin configures it.
--->
-
-<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary; rationale: risk; Open questions: default / default: Microsoft has not stated a default for the allowed-bots list. | Found: ### -AllowedExternalBotAppIds The default is an empty list. Pass a comma-separated list of IDs to populate the allowlist. | Fix: Narrow the summary's 'Microsoft has not stated a default' to 'Microsoft has not stated the rollout default for existing policies'. In the risk rationale replace 'Microsoft has not stated its default' with 'Microsoft has not stated how existing policies are initialized during rollout'. Replace the default open question with 'How are existing meeting policies initialized when the feature is enabled? Learn documents an empty allowlist by default for newly created meeting policies (https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamsmeetingpolicy?view=teams-ps). Watch Message center for rollout behaviour.' Retain defaultState unknown specifically for existing-policy rollout; do not infer that rollout behaviour from the new-policy default. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamsmeetingpolicy?view=teams-ps
 -->

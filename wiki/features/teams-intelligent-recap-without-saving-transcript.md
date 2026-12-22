@@ -133,15 +133,17 @@ changes:
     note: "Corrected the PowerShell reference note: it now documents the expiry and recap-off settings; added its 1 to 99999 day range, new-recaps-only scope and the rolling-out -1 (no expiry) value."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
 version: 7
 verification:
   status: "verified"
-  date: "2026-12-10"
+  date: "2026-12-22"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 82
+  claims: 83
+  confirmed: 83
   unconfirmed: 0
   contradicted: 0
   attempts: 0

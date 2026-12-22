@@ -75,18 +75,20 @@ changes:
     note: "Corrected the Microsoft Copilot licence requirement (no qualifying prerequisite licence), added the E5 licence needed for label-based Copilot DLP, and updated the Copilot Chat licence wording."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-11"
+  status: "held"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 64
+  confirmed: 63
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "bd4e076010e4d81831aa71cef7b36021"
 ---
 
@@ -175,4 +177,10 @@ Microsoft Learn documents no setting that switches attachment listing off on its
 risk: Low. Copilot lists attachments from mail the user sent or received, and Microsoft states that Copilot prompts run in the security context of the user who initiates the prompt, so nothing new becomes reachable.
 cost: Low. Microsoft Copilot requires a Microsoft Copilot licence. Users need licences for the Microsoft 365 apps and services where they plan to use Copilot. No licence requirement specific to attachment listing is published, and no meter for it; the known cost is admin time to check Copilot DLP coverage and brief users and the help desk.
 impact: Medium. Copilot users who ask for attachments by sender or date get a new kind of answer; administrators get no new setting to manage.
+-->
+
+<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Security & identity; Open questions: external-email DLP / absence: The external-email control's effect on this Copilot email-listing experience is not stated. | Found: It applies to Microsoft 365 Copilot and Copilot Chat, including email summarization and reasoning experiences that use email data. | Fix: Replace 'How it affects this list is not stated.' with 'This preview control applies to Microsoft 365 Copilot and Copilot Chat, including email summarization and reasoning experiences that use email data.' Remove the Open questions bullet asking whether the external-email condition removes external attachments from the list. Retain the preceding documented exclusion from grounding, summarisation and citation; do not infer an attachment-specific rendering mechanism. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#block-external-email-from-being-processed-preview. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

@@ -51,15 +51,17 @@ changes:
     note: "New briefing for the Android roadmap item: reply, reply all and forward on opened .eml attachments in Outlook for Android."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 3 of 34 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 3 of 29 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-22"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 34
-  confirmed: 31
+  claims: 29
+  confirmed: 26
   unconfirmed: 3
   contradicted: 0
   attempts: 0
@@ -150,12 +152,13 @@ cost: Low. Outlook for Android comes with the Microsoft 365 or Office 365 subscr
 impact: Low. Only Outlook for Android users who open a .eml attachment see the new options, and nothing is taken away.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: original sender; Risk assessment: Security & identity / behaviour: The reply option addresses the sender of the attached message, including a reported phishing message. | Found: Searched: 'Outlook Android "eml" "sender" reply attachment'; opened Outlook mobile FAQ, security documentation and release notes. No passage specifies the reply recipients for this Android attachment workflow; the roadmap names options only. | Fix: Replace the final sentence of Why it matters with 'Staff who triage reported messages should test the new reply option before using it in their process.' Replace the Security & identity bullet with 'Confirm in testing who a reply is addressed to before telling security staff to triage reported mail on Android.'
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: There is no autonomy change and every reply or forward is started by the user. | Found: Searched: 'Outlook Android EML attachments reply forward automatic user initiated existing behavior removed functionality'; opened Outlook mobile FAQ, app configuration and release notes. These do not state this feature's sending workflow or historical autonomy behaviour. | Fix: Replace 'No change: every reply or forward is started by the user.' with 'The roadmap describes reply, reply all and forward options shown when a user opens a .eml attachment; it does not describe autonomous sending.'
+- [unsupported, major] Why it matters: original sender; Risk assessment: Security & identity / behaviour: Replying to the attached message addresses its original sender, including when it is a reported phishing message. | Found: Searched: Outlook Android eml sender reply automatic removed; Outlook Android EML attachment reply reply all forward. Opened FAQ, security documentation and mobile release notes; no passage specifies recipients for this Android attachment workflow. | Fix: Replace the final sentence of Why it matters with 'Staff who triage reported messages should test the new reply option before using it in their process.' Replace the Security & identity bullet with 'Confirm in testing who a reply is addressed to before telling security staff to triage reported mail on Android.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: There is no autonomy change and every reply or forward is started by the user. | Found: Searched: Outlook Android eml sender reply automatic removed; Outlook Android EML attachment feature licensing pricing prerequisites rollout reply sender user initiated. Opened FAQ, app configuration and mobile release notes; no sending-workflow statement. | Fix: Replace 'No change: every reply or forward is started by the user.' with 'The roadmap describes reply, reply all and forward options shown when a user opens a .eml attachment; it does not describe autonomous sending.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: parenthetical definition of .eml / behaviour: A .eml attachment is an email message saved as a file and attached to another email. | Found: Many email applications create messages in MIME format and save them in files with the .EML extension. | Fix: Add https://learn.microsoft.com/graph/outlook-get-mime-message to sources for the .eml definition; its example shows an email containing an attachment named 'Attachment email.eml'. | Source: https://learn.microsoft.com/graph/outlook-get-mime-message
-- [unsupported, minor] rationale: impact / behaviour: No existing functionality is taken away. | Found: Searched: 'Outlook Android EML attachments reply forward automatic user initiated existing behavior removed functionality'; opened Outlook mobile release notes and FAQ. The roadmap announces options but makes no statement about preservation of all existing functionality. | Fix: Remove ', and nothing is taken away' from the impact rationale.
+- [supported, minor] What's changing: definition of .eml / behaviour: A .eml attachment is an email message saved as a file and attached to another email. | Found: Many email applications create messages in MIME format and save them in files with the .EML extension. | Fix: Add https://learn.microsoft.com/graph/outlook-get-mime-message to sources; its example also shows an email containing a file named 'Attachment email.eml'. | Source: https://learn.microsoft.com/graph/outlook-get-mime-message
+- [supported, minor] What's changing: separate iOS item; Scope; Governance guidance / record: Roadmap item 555233 describes the same attachment-reply options for iOS. | Found: "id": 555233; "platforms": ["iOS"]; "description": "Now, when opening a .eml attachment, users will see reply, reply all and forward options." | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=555233 to sources for the iOS roadmap facts.
+- [unsupported, minor] rationale: impact / behaviour: Nothing is taken away by this change. | Found: Searched: Outlook Android eml sender reply automatic removed. Opened Outlook mobile FAQ and release notes. The roadmap announces options but neither it nor the documentation guarantees preservation of all existing functionality. | Fix: Remove ', and nothing is taken away' from the impact rationale.
 -->

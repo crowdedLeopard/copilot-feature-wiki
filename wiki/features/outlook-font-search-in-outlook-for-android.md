@@ -65,15 +65,17 @@ changes:
     note: "New briefing on searching for a font by name while composing in Outlook for Android, with the existing Intune default font setting."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-22"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 41
+  claims: 45
+  confirmed: 45
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -163,8 +165,8 @@ cost: None. Font search is part of Outlook for Android, which the Outlook for iO
 impact: Low. Only Outlook for Android users who change fonts while composing will notice it.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: The Intune route to the existing font policy is Apps > App configuration policies > Add > Managed apps. | Found: Select Apps and then select App configuration policies. ... On the App Configuration policies blade, choose Add and select Managed apps. | Fix: The cited Exchange page supports the printed route, but it stops at policy creation. The Intune instructions use different labels. Replace the path with 'Apps > Configuration > Create > Managed apps > Select public apps > Outlook > Settings > General configuration settings' and add https://learn.microsoft.com/intune/intune-service/apps/app-configuration-policies-managed-app to sources and as the UI docs link. State in the note: 'Under General configuration settings, enter com.microsoft.outlook.Settings.defaultFontName as Name and the chosen supported font name as Value.' | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The cited Exchange page gives Microsoft Intune admin center > Apps > App configuration policies > Add > Managed apps for creating the existing font policy. | Found: Select **Apps** and then select **App configuration policies**. ... On the **App Configuration policies** blade, choose **Add** and select **Managed apps**. | Fix: The cited Exchange page supports the printed steps, but the route stops early and Intune's own instructions use different labels. Replace the path with 'Apps > Configuration > Create > Managed apps > Select public apps > Outlook > Settings > General configuration settings'. Set the UI docs link to https://learn.microsoft.com/intune/intune-service/apps/app-configuration-policies-managed-app and add that URL to sources. Add to the note: 'Under General configuration settings, enter com.microsoft.outlook.Settings.defaultFontName as Name and the chosen supported font name as Value.' | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune
 -->

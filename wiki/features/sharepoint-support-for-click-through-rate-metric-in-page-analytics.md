@@ -56,15 +56,17 @@ changes:
     note: "Corrected the summary to say Microsoft has not stated what happens on arrival, and noted that guest users cannot open page analytics."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 38 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 34 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 36
+  claims: 34
+  confirmed: 32
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -157,9 +159,11 @@ cost: Medium. Viewing this metric requires a Microsoft Viva suite or Viva Commun
 impact: Medium. The people who notice are those who read page analytics for news posts, typically communications teams and news authors, not most users.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The card takes no action on content or users. | Found: Searched: SharePoint news page analytics click through rate card actions content users automation. Read the roadmap description and Support usage article: they describe reporting engagement but do not state this absolute assurance. | Fix: Replace the Autonomy & actions bullet with 'The card reports engagement.'
-- [unsupported, major] Governance guidance: Before rollout; Why it matters / behaviour: The CTR card reports numbers and percentages, not the names of people who clicked. | Found: Searched: SharePoint page analytics names. Read the full Support usage article, especially Unique viewers who clicked a link: it states number and percentage but does not explicitly exclude a named-clicker view. | Fix: Remove ', not names' from the first Before rollout bullet. Replace 'even when it is shown only as a percentage' in Why it matters with 'even when discussing aggregate figures'. Retain the narrower statement that the roadmap describes a percentage rather than a list.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The card takes no action on content or users. | Found: Searched: SharePoint page analytics click through rate names clicked users actions content. Read roadmap and Support usage article; they describe reporting engagement but do not state an absolute absence of actions. | Fix: Replace the Autonomy & actions bullet with 'The card reports engagement.'
+- [unsupported, major] Why it matters; Governance guidance: Before rollout / behaviour: The CTR card shows aggregate figures rather than the names of people who clicked. | Found: Searched: SharePoint page analytics "names" "clicked". Read the full cited Support usage article; its CTR section documents number and percentage but does not explicitly exclude a named-clicker view. | Fix: Remove ', not names' from the first Before rollout bullet. Replace 'even when it is shown only as a percentage' in Why it matters with 'even when discussing aggregate figures'. Keep the narrower statement about what the roadmap describes.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.model; rationale: cost / licensing: The entitlement is an add-on, so readers without the required Viva licence need additional entitlement. | Found: Contact your Microsoft representative to add Viva to your existing enterprise subscription. | Fix: Add https://www.microsoft.com/en-us/microsoft-viva/pricing to sources to support the add-on classification. | Source: https://www.microsoft.com/en-us/microsoft-viva/pricing
 -->
