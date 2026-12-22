@@ -86,15 +86,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -193,8 +195,9 @@ cost: Low. Microsoft publishes no separate licence or meter for this feature, so
 impact: Medium. Copilot users creating presentations in PowerPoint on Mac notice it; admins see no new setting unless web search policy turns out to govern it.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: first table row / admin-path: Microsoft 365 admin center > Copilot > Settings > Data access > Web search for Microsoft Copilot and Microsoft Copilot Chat leads to the web-search policy. | Found: Follow the link from Copilot settings to create an Allow web search in Copilot cloud policy in the Microsoft 365 Apps admin center. | Fix: Keep the shortcut and append to controls[0].note and the rendered note: 'Follow this shortcut to Microsoft 365 Apps admin center: Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot.' Add https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy to sources; that page documents the remaining route. | Source: https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center
+- [supported, minor] controls[0].note; Scope; Governance controls / role: The Copilot settings article says creating Cloud Policy settings requires Office Apps admin. | Found: For example, creating Cloud Policy settings for Microsoft 365 apps requires the Office Apps admin role. | Fix: The cited article supports this wording, but https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy also supports Security Administrator and Global Administrator. Replace 'Cloud policy needs Office Apps admin' and the final 'Creating Cloud Policy settings requires' sentence with 'Cloud Policy recommends Office Apps Administrator; Security Administrator and Global Administrator are also supported.' Keep the attributed statement in Scope. Add the Cloud Policy overview to sources. | Source: https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center
+- [supported, minor] controls[0].ui; Governance controls: first table row / admin-path: Microsoft 365 admin center > Copilot > Settings > Data access > Web search for Microsoft Copilot and Microsoft Copilot Chat is the shortcut to the web-search policy. | Found: Follow the link from Copilot settings to create an Allow web search in Copilot cloud policy in the Microsoft 365 Apps admin center. | Fix: Keep the shortcut. Append to controls[0].note and the rendered note: 'Follow this shortcut to Microsoft 365 Apps admin center: Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot.' Add https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy to sources; that page documents the remaining route. | Source: https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center
 -->

@@ -17,7 +17,7 @@ impact: "low"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "mixed"
+  model: "included"
   notes: "Microsoft's service description lists Edit with Copilot in PowerPoint (previously marketed as Agent Mode) as a Premium feature requiring a Microsoft 365 Copilot licence; the overview lists presentation creation and editing under Basic. Microsoft does not explain that boundary for this Teams-reference option, and no price or meter for it is published."
 audiences: ["m365-admin","service-owner","security","change-adoption"]
 tags: ["powerpoint","m365-copilot","teams","meeting-transcripts","macos","licensing"]
@@ -112,19 +112,23 @@ changes:
     note: "Corrected: the licence statements now give the service description's listing of Edit with Copilot in PowerPoint (previously marketed as Agent Mode) as a Premium feature, and keep only the unexplained Basic/Premium boundary as open."
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 57 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-22"
+    note: "Corrected: the licensing model is now Included with the Microsoft 365 Copilot licence, which the service description requires for Edit with Copilot in PowerPoint; the unexplained Basic/Premium boundary stays open."
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-22"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 56
-  unconfirmed: 1
+  claims: 52
+  confirmed: 52
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "35f6519b38521d706ca4101fe33dd064"
+  attempts: 0
+  hash: "fd344e200f2b2345e0181158d189406a"
 ---
 
 ## What's changing
@@ -216,10 +220,4 @@ Microsoft's licence page says you must be at least a License or User Administrat
 risk: Medium. Teams meeting and chat content becomes a source for new decks, and Microsoft's release note names no setting for this option; existing Teams transcription and licence controls cover it only in part.
 cost: Low. The only cost the sources show is admin time; Microsoft's service description lists Edit with Copilot in PowerPoint as a Premium feature requiring a Microsoft 365 Copilot licence, the overview lists presentation creation under Basic, and no price or meter for this option is published.
 impact: Low. Only Mac users of Copilot in PowerPoint who build decks with Agent Mode will see the option; Windows and web are separate roadmap items.
--->
-
-<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: licensing.model / licensing: This Teams-reference option has a mixed licensing model. | Found: Searched: "PowerPoint" "Teams" "Agent Mode" "license"; "PowerPoint" "reference a Teams" licensing pricing. Read service description, overview, licensing options and editing support; none establishes mixed entitlement for this option. | Fix: Set licensing.model to "included": the service description lists Edit with Copilot in PowerPoint as requiring Microsoft 365 Copilot, and the support page identifies Agent Mode as its former name. Retain the existing notes reporting the overview's broader Basic listing and the unexplained option-specific boundary. Those differing descriptions do not establish a mixed licensing model.
 -->

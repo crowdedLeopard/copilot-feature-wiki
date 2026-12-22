@@ -78,15 +78,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 47
+  confirmed: 47
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -186,8 +188,9 @@ cost: Low. Microsoft has not published which Copilot licence tier gets the summa
 impact: Medium. Anyone who searches mail in Outlook on the web, Mac, iOS or Android could see the card, but Microsoft has not said which Copilot licence tiers get it or whether it is on by default.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Risk assessment: Change & support / applicability: Blocking through Integrated Apps blocks Copilot in the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: After the cross-client blocking statement, add: "Microsoft's general Integrated Apps guidance says blocking affects only Outlook and the Microsoft Copilot application, while Teams continues to honour Teams admin center settings; this differs from the Copilot-specific guidance." Cite https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app and retain the supported Copilot-specific statement. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
+- [supported, minor] What's changing: target has passed / date: The July CY2026 target has passed while the supplied record still says In development. | Found: "status": "In development", "targetDate": "July CY2026" | Fix: Remove '(today is November 2026)' from this paragraph. Retain the statement that the target has passed while the record remains In development; the verification run is dated 22 December 2026.
+- [supported, minor] controls[1].note; Risk assessment: Change & support / applicability: Copilot-specific guidance says blocking through Integrated Apps blocks Copilot in the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: After the cross-client blocking statement, add: "Microsoft's general Integrated Apps guidance says blocking affects only Outlook and the Microsoft Copilot application, while Teams continues to honour Teams admin center settings; this differs from the Copilot-specific guidance." Cite https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app and retain the supported Copilot-specific statement. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
 -->

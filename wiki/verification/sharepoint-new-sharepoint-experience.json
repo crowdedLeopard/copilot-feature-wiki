@@ -2,33 +2,27 @@
   "slug": "sharepoint-new-sharepoint-experience",
   "roadmapId": 547732,
   "title": "SharePoint: new SharePoint experience with Discover, Publish and Build in a redesigned app bar",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-22",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-22",
-    "reasons": [
-      "1 blocking finding (claim 38)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 64,
-    "confirmed": 63,
-    "unconfirmed": 1,
+    "claims": 57,
+    "confirmed": 57,
+    "unconfirmed": 0,
     "contradicted": 0,
-    "blocker": 1,
+    "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 0
   },
-  "summary": "Hold: the home-site control's documentation link now redirects to a planning article that does not contain the advertised admin steps. Microsoft documents the route elsewhere; replace the link and complete the path. The remaining substantive claims are supported, with a minor omission in the site-creation path.",
+  "summary": "The briefing passes. The corrected home-site and site-creation paths match Microsoft Learn, the PowerShell parameters are documented, and the briefing distinguishes the included interface redesign from chargeable AI site creation.",
   "claims": [
     {
       "n": 1,
@@ -37,7 +31,7 @@
       "claim": "The roadmap item is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
@@ -67,10 +61,10 @@
       "n": 4,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The release phases are General Availability, Preview and Targeted Release.",
+      "claim": "The record lists General Availability, Preview and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\", \"Targeted Release\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\", \"Targeted Release\" ]",
       "severity": null,
       "fix": null
     },
@@ -78,10 +72,10 @@
       "n": 5,
       "where": "front matter: clouds; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "claim": "The roadmap clouds are Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
       "severity": null,
       "fix": null
     },
@@ -92,26 +86,15 @@
       "claim": "The roadmap platforms are Android, Desktop, iOS and Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Web\"]",
+      "quote": "\"platforms\": [ \"Android\", \"Desktop\", \"iOS\", \"Web\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on 12 October 2026 at 23:01:05.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-12T23:01:05\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The 14 August 2026 update said rollout to some government tenants was continuing and expected completion by mid to late September 2026.",
+      "claim": "The 14 August 2026 update reported continuing government-tenant rollout and expected completion by mid to late September 2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Updated August 14, 2026: We are still rolling out to some gov tenants and expect to complete by mid to late September, 2026.",
@@ -119,21 +102,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The redesign is centered on discovering knowledge, publishing content and building solutions.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "centered on the core jobs of discovering knowledge, publishing content, and building solutions",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
+      "n": 8,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes the update as establishing the foundation for AI-assisted creation across the product.",
+      "claim": "The roadmap says the update establishes the foundation for AI-assisted creation across the product.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This update establishes the foundation for AI-assisted creation across the product.",
@@ -141,7 +113,18 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 9,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The redesigned experience centers on discovering knowledge, publishing content and building solutions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/enable-new-sharepoint-experience",
+      "quote": "SharePoint is redesigned for simplicity and clarity, centered on discovering, publishing, and building",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "summary; What's changing; Why it matters; Governance guidance; rationale: impact",
       "type": "behaviour",
       "claim": "Discover replaces the SharePoint home page.",
@@ -152,8 +135,8 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; rationale: impact",
+      "n": 11,
+      "where": "title; What's changing; rationale: impact",
       "type": "behaviour",
       "claim": "The SharePoint app bar is refreshed.",
       "status": "supported",
@@ -163,32 +146,21 @@
       "fix": null
     },
     {
+      "n": 12,
+      "where": "title; summary; What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Publish and Build are two new destinations in the app bar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/enable-new-sharepoint-experience",
+      "quote": "The new app bar has two new destinations, Publish and Build destinations.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 13,
-      "where": "title; summary; What's changing; Governance guidance",
-      "type": "behaviour",
-      "claim": "Publish is a new app bar destination.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/enable-new-sharepoint-experience",
-      "quote": "The new app bar has two new destinations, Publish and Build destinations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "title; summary; What's changing; Governance guidance",
-      "type": "behaviour",
-      "claim": "Build is a new app bar destination.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/enable-new-sharepoint-experience",
-      "quote": "The new app bar has two new destinations, Publish and Build destinations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "The app bar shows global navigation at the top with its logo and name when enabled and configured on the home site.",
+      "claim": "Global navigation appears at the top with its logo and name when enabled and configured on the home site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/enable-new-sharepoint-experience",
       "quote": "The new app bar will show global navigation at the top with the logo and name, if it is enabled and configured in your Home site.",
@@ -196,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 14,
       "where": "What's changing; rationale: risk",
       "type": "behaviour",
-      "claim": "Neutral app theming applies a neutral palette to SharePoint UI surfaces.",
+      "claim": "Neutral app theming applies a consistent neutral palette to SharePoint UI surfaces.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/enable-new-sharepoint-experience",
       "quote": "The visual updates include neutral app theming that applies a consistent, neutral palette to SharePoint UI surfaces",
@@ -207,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 15,
       "where": "What's changing; Why it matters; Risk assessment",
       "type": "behaviour",
-      "claim": "The redesign elevates content across key surfaces including SPFx placeholders.",
+      "claim": "Content is elevated across key surfaces including SPFx placeholders.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/enable-new-sharepoint-experience",
       "quote": "elevating content forward across key surfaces (including SPFx placeholders)",
@@ -218,18 +190,7 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft describes flexible workflows and AI-first capabilities as built into the redesigned experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/enable-new-sharepoint-experience",
-      "quote": "SharePoint is redesigned for simplicity and clarity, centered on discovering, publishing, and building—now with flexible workflows and AI-first capabilities built in.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Publish is for creating and sharing pages and communications.",
@@ -240,32 +201,21 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 17,
       "where": "What's changing; Why it matters; Risk assessment",
       "type": "behaviour",
-      "claim": "Build provides site creation and management.",
+      "claim": "Build provides site creation and management alongside Discover and OneDrive in the app bar.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-bar",
-      "quote": "Create and manage sites in Build",
+      "quote": "The SharePoint app bar brings together intranet resources and quick access to Discover, Publish, Build, and OneDrive. ... Create and manage sites in Build, and access your files in OneDrive.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The app bar includes Discover and OneDrive alongside Publish and Build.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-bar",
-      "quote": "The SharePoint app bar brings together intranet resources and quick access to Discover, Publish, Build, and OneDrive.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
+      "n": 18,
       "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
       "type": "default",
-      "claim": "The new interface replaces the existing experience on arrival rather than requiring users or administrators to opt in.",
+      "claim": "The redesign replaces the existing home experience on arrival rather than requiring users or administrators to opt in.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/enable-new-sharepoint-experience",
       "quote": "The SharePoint home page is replaced with a Discover experience.",
@@ -273,21 +223,21 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "controls[0]; summary; Why it matters; Governance controls; Open questions",
+      "n": 19,
+      "where": "controls[0]; summary; Why it matters; Governance controls",
       "type": "absence",
-      "claim": "Microsoft documents no current tenant UI or API switch to turn off or defer the launched redesign.",
+      "claim": "Microsoft Learn documents no tenant setting to turn off or defer the launched redesign.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'SharePoint new experience tenant disable defer Publish Build tabs hide PowerShell API'; opened New SharePoint Experience, SharePoint app bar and Set-SPOTenant; searched the tenant reference for NewSharePoint, NewExperience and AppBar. No current redesign switch found.",
+      "quote": "Searched: SharePoint new experience Discover Publish Build default enabled disable opt out license pricing; SharePoint DisableSpfxTopBottomPlaceholdersInElevatedContent admin center UI hide Publish Build tabs disable new experience. Opened enable-new-sharepoint-experience and sharepoint-app-bar.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "controls[1]; Risk assessment; Governance controls; Open questions",
+      "n": 20,
+      "where": "controls[1]; Risk assessment; Governance controls",
       "type": "absence",
-      "claim": "There is no documented UI or API control to disable individual app bar destinations such as Publish and Build.",
+      "claim": "Individual app bar tabs such as Publish and Build cannot be disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-bar",
       "quote": "Specific SharePoint app bar tabs can't be disabled.",
@@ -295,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 21,
       "where": "controls[1].note; Risk assessment; Governance controls",
       "type": "behaviour",
-      "claim": "The SharePoint app bar cannot be disabled on individual sites.",
+      "claim": "The app bar cannot be disabled on specific sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-bar",
       "quote": "The SharePoint app bar can't be disabled on specific sites.",
@@ -306,43 +256,76 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "controls[2].ui; Governance guidance",
-      "type": "admin-path",
-      "claim": "The site creation control is at SharePoint admin center > Settings > Site creation > Control site creation from tools.",
+      "n": 22,
+      "where": "Risk assessment; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "The app bar is unavailable on classic SharePoint sites.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-site-creation",
-      "quote": "Go to Settings in the SharePoint admin center ... Select Site creation. ... To allow users to create sites, select Allow under Control site creation from tools.",
-      "severity": "minor",
-      "fix": "Extend controls[2].ui.path to 'Settings > Site creation > Control site creation from tools > Allow' and use that completed path in the rendered table and corresponding guidance, as documented at https://learn.microsoft.com/sharepoint/manage-site-creation."
+      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-bar",
+      "quote": "The SharePoint app bar isn't available on classic SharePoint sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment; Scope",
+      "type": "availability",
+      "claim": "The app bar does not display for guests outside the organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-bar",
+      "quote": "The SharePoint app bar doesn't display in SharePoint for guests outside of your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "GCC High and DoD users might experience a degraded My sites panel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-bar",
+      "quote": "In GCC High and DoD environments, users might experience a degraded experience for the My sites panel in the app bar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Additional restrictions might apply to My News in GCC High and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-bar",
+      "quote": "Extra restrictions might apply to tenants within the GCC High and DoD environments when using My News in the SharePoint app bar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "The app bar might affect customizations on the left of the page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-bar",
+      "quote": "The SharePoint app bar might affect current page customizations, specifically customizations positioned to the left of your page.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 27,
-      "where": "controls[2].api",
-      "type": "command",
-      "claim": "Set-SPOTenant -SelfServiceSiteCreationDisabled $true disables user site creation through the listed tools.",
+      "where": "Risk assessment; Why it matters",
+      "type": "behaviour",
+      "claim": "The app bar covers parts of the header and footer page placeholders.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-      "quote": "When set to True, users cannot create sites from SharePoint, OneDrive, the PnP PowerShell cmdlet, and the REST API.",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-bar",
+      "quote": "For organizations using page placeholders, the SharePoint app bar covers parts of both the header and footer page placeholder.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "controls[2].governs; Governance guidance; rationale: risk",
+      "where": "controls[2].note; Risk assessment; rationale: risk",
       "type": "applicability",
-      "claim": "SharePoint self-service site creation settings govern users creating sites from Build.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/create-sites-with-ai",
-      "quote": "Users must be allowed to create SharePoint sites in your organization. To enable users create new sites, admins must enable self-service site creation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[2].note; Risk assessment",
-      "type": "applicability",
-      "claim": "Control site creation from tools covers SharePoint, OneDrive, PnP PowerShell and the REST API.",
+      "claim": "Control site creation from tools governs site creation through SharePoint, OneDrive, PnP PowerShell and the REST API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/manage-site-creation",
       "quote": "This setting controls whether users can create sites from SharePoint, OneDrive, the PnP PowerShell cmdlet, and the REST API.",
@@ -350,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 29,
       "where": "controls[2].note; Risk assessment; Governance controls",
       "type": "applicability",
-      "claim": "Disabling SharePoint site creation does not prevent Microsoft 365 group creation or group-dependent resources such as Teams.",
+      "claim": "Disabling site creation does not prevent Microsoft 365 group creation or group-backed resources such as Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/manage-site-creation",
       "quote": "Disabling site creation for users doesn't remove their ability to create Microsoft 365 groups or resources, such as Microsoft Teams, that rely on a group.",
@@ -361,7 +344,7 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 30,
       "where": "controls[2].note; Scope; Governance controls",
       "type": "role",
       "claim": "SharePoint Administrators and higher roles can manage site creation.",
@@ -372,65 +355,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[3].ui",
-      "type": "absence",
-      "claim": "Microsoft documents no admin UI for choosing whether SPFx top and bottom placeholders render inside elevated content.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'SharePoint DisableSpfxTopBottomPlaceholdersInElevatedContent admin center UI'; read the matching Set-SPOTenant parameter and New SharePoint Experience. No UI control found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[3].api; Risk assessment; Governance guidance",
-      "type": "command",
-      "claim": "Set-SPOTenant -DisableSpfxTopBottomPlaceholdersInElevatedContent $true configures the placement of SPFx top and bottom placeholders.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-      "quote": "This feature allows SharePoint Administrators to control where SPFx Top and Bottom placeholders are rendered in relation to elevated content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[3].note; Risk assessment",
-      "type": "behaviour",
-      "claim": "Setting DisableSpfxTopBottomPlaceholdersInElevatedContent to true places the placeholders outside elevated content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-      "quote": "Accepts a value of true to render the Top and Bottom placeholders outside the elevated content area",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[3].note; Risk assessment",
-      "type": "behaviour",
-      "claim": "Setting DisableSpfxTopBottomPlaceholdersInElevatedContent to false places the placeholders inside elevated content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-      "quote": "or false to render them inside the elevated content area",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[3].note",
-      "type": "default",
-      "claim": "DisableSpfxTopBottomPlaceholdersInElevatedContent defaults to false.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-      "quote": "By default, this feature is set to false.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
+      "n": 31,
       "where": "Scope; Governance controls",
       "type": "role",
-      "claim": "Set-SPOTenant must be run by a SharePoint Online administrator.",
+      "claim": "Set-SPOTenant requires a SharePoint Online administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
       "quote": "You must be a SharePoint Online administrator to run the cmdlet.",
@@ -438,54 +366,21 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[4].ui; Governance guidance",
-      "type": "admin-path",
-      "claim": "The home-site row's cited documentation supplies the SharePoint admin center > Settings > Home sites > Add route.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'SharePoint admin center Settings Home sites Add set home site'. Opened set-up-admin-center twice: it redirects to sharepoint-app-in-teams-plan, which lacks those steps. Opened home-sites-improvements, which documents the route. Search retains an older excerpt at the former URL.",
-      "severity": "blocker",
-      "fix": "Change controls[4].ui.docs and its rendered Learn link to 'https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements#create-and-designate-home-sites-directly-from-the-sharepoint-admin-center' and cite that page in sources. Set the path to 'Settings > SharePoint apps > Home sites > + Add > Use an existing communication site', updating the rendered row accordingly. That page documents the route; the existing link now redirects to a planning article without the control's steps."
-    },
-    {
-      "n": 39,
-      "where": "controls[4].api",
-      "type": "command",
-      "claim": "Set-SPOHomeSite -HomeSiteUrl <home site URL> designates a SharePoint home site.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohomesite",
-      "quote": "Use this cmdlet to set a SharePoint Site as a Home Site. ... -HomeSiteUrl ... Sets the URL of the site collection to be the home site.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[4].governs",
-      "type": "behaviour",
-      "claim": "A SharePoint home site is a communication site.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohomesite",
-      "quote": "A home site is a communication site that you create and set as the top landing page for all users in your intranet.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
+      "n": 32,
       "where": "controls[4].note; Scope",
       "type": "role",
-      "claim": "SharePoint admin permissions are required to designate a communication site as a home site.",
+      "claim": "A SharePoint administrator can designate a home site.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-bar",
-      "quote": "SharePoint admin credentials are required to transform a communication site into a SharePoint home site.",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements#create-and-designate-home-sites-directly-from-the-sharepoint-admin-center",
+      "quote": "You must be assigned the role of SharePoint admin to accomplish these steps.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[4].governs; Scope; Governance guidance",
+      "n": 33,
+      "where": "Scope; Governance guidance; controls[4].governs",
       "type": "applicability",
-      "claim": "A home site is needed to enable global navigation in the SharePoint app bar.",
+      "claim": "A SharePoint home site is required to enable global navigation in the app bar.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-bar",
       "quote": "You need a home site to enable and customize global navigation in the SharePoint app bar.",
@@ -493,29 +388,7 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[5].ui; Governance guidance; Governance controls",
-      "type": "admin-path",
-      "claim": "Global navigation is enabled on the SharePoint home site through Settings > Global navigation > Enable global navigation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-bar",
-      "quote": "Go to your organization’s SharePoint home site. ... Select Settings and then select Global navigation settings. ... Switch the Enable global navigation toggle to On.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[5].api",
-      "type": "absence",
-      "claim": "Microsoft documents no API or automation operation for the app bar's Enable global navigation toggle.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'SharePoint enable global navigation app bar PowerShell API EnableGlobalNavigation' and 'SharePoint global navigation enable REST API PowerShell Microsoft documentation'; read app bar guidance and searched Set-SPOTenant for GlobalNavigation. No matching operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
+      "n": 34,
       "where": "controls[5].note; Scope; Governance controls",
       "type": "role",
       "claim": "Enabling global navigation requires site owner permissions or higher on the home site.",
@@ -526,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 35,
       "where": "Scope",
       "type": "role",
-      "claim": "Users need read access or higher to the home site to see global navigation links.",
+      "claim": "Users need at least read access to the home site to see global navigation links.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-bar",
       "quote": "To view the global navigation links, users need read access (or higher) to the SharePoint home site.",
@@ -537,7 +410,7 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 36,
       "where": "controls[5].note; Scope; Governance guidance",
       "type": "behaviour",
       "claim": "Global navigation changes can take up to 24 hours to reach users.",
@@ -548,76 +421,120 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Risk assessment; Scope; Governance guidance",
-      "type": "availability",
-      "claim": "The SharePoint app bar is unavailable on classic SharePoint sites.",
+      "n": 37,
+      "where": "controls[2].ui; Governance guidance",
+      "type": "admin-path",
+      "claim": "The site-creation control is in SharePoint admin center > Settings > Site creation > Control site creation from tools > Allow.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-bar",
-      "quote": "The SharePoint app bar isn't available on classic SharePoint sites.",
+      "source": "https://learn.microsoft.com/sharepoint/manage-site-creation",
+      "quote": "Go to Settings in the SharePoint admin center ... Select Site creation. ... To allow users to create sites, select Allow under Control site creation from tools.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Risk assessment; Scope",
-      "type": "availability",
-      "claim": "The SharePoint app bar does not display for guests outside the organization.",
+      "n": 38,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-SPOTenant -SelfServiceSiteCreationDisabled $true disables site creation from SharePoint and the other documented tools.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-bar",
-      "quote": "The SharePoint app bar doesn't display in SharePoint for guests outside of your organization.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "When set to `True`, users cannot create sites from SharePoint, OneDrive, the PnP PowerShell cmdlet, and the REST API.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Risk assessment; Governance guidance",
-      "type": "availability",
-      "claim": "GCC High and DoD users might have a degraded My sites panel experience.",
+      "n": 39,
+      "where": "controls[3].api; Risk assessment; Governance guidance",
+      "type": "command",
+      "claim": "Set-SPOTenant -DisableSpfxTopBottomPlaceholdersInElevatedContent $true sets SPFx placeholder rendering relative to elevated content.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-bar",
-      "quote": "In GCC High and DoD environments, users might experience a degraded experience for the My sites panel in the app bar.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "-DisableSpfxTopBottomPlaceholdersInElevatedContent ... This feature allows SharePoint Administrators to control where SPFx Top and Bottom placeholders are rendered in relation to elevated content.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Risk assessment; Governance guidance",
-      "type": "availability",
-      "claim": "Additional restrictions might apply to My News in GCC High and DoD.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-bar",
-      "quote": "Extra restrictions might apply to tenants within the GCC High and DoD environments when using My News in the SharePoint app bar.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Risk assessment; Governance guidance",
+      "n": 40,
+      "where": "controls[3].note",
       "type": "behaviour",
-      "claim": "The app bar might affect customizations on the left side of pages.",
+      "claim": "True renders SPFx top and bottom placeholders outside the elevated content area.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-bar",
-      "quote": "The SharePoint app bar might affect current page customizations, specifically customizations positioned to the left of your page.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Accepts a value of true to render the Top and Bottom placeholders outside the elevated content area",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Risk assessment; Why it matters; Governance guidance",
-      "type": "behaviour",
-      "claim": "The app bar covers parts of the header and footer page placeholders used by customizations.",
+      "n": 41,
+      "where": "controls[3].note",
+      "type": "default",
+      "claim": "False is the default and renders SPFx top and bottom placeholders inside elevated content.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-bar",
-      "quote": "For organizations using page placeholders, the SharePoint app bar covers parts of both the header and footer page placeholder.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "or false to render them inside the elevated content area. By default, this feature is set to false.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
+      "n": 42,
+      "where": "controls[3].ui",
+      "type": "absence",
+      "claim": "An admin UI for SPFx placeholder placement relative to elevated content is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com \"DisableSpfxTopBottomPlaceholdersInElevatedContent\" \"admin center\"; SharePoint DisableSpfxTopBottomPlaceholdersInElevatedContent admin center UI hide Publish Build tabs disable new experience. Opened Set-SPOTenant and New SharePoint Experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[4].ui; Governance guidance",
+      "type": "admin-path",
+      "claim": "An existing communication site can be designated through Settings > SharePoint apps > Home sites > + Add > Use an existing communication site in SharePoint admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements#create-and-designate-home-sites-directly-from-the-sharepoint-admin-center",
+      "quote": "In the navigation pane, select Settings. ... Under SharePoint apps, select Home sites ... Select either + Add or Add a home site. ... Select Use an existing communication site, and then select Next.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "Set-SPOHomeSite -HomeSiteUrl <home site URL> designates a SharePoint home site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohomesite",
+      "quote": "Set-SPOHomeSite -HomeSiteUrl \"https://contoso.sharepoint.com/sites/homesite\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[5].ui; Governance guidance; Governance controls",
+      "type": "admin-path",
+      "claim": "Global navigation is enabled on the SharePoint home site through Settings > Global navigation > Enable global navigation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-bar",
+      "quote": "Go to your organization's SharePoint home site. ... Select Settings and then select Global navigation settings. ... Switch the Enable global navigation toggle to On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[5].api",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no automation call to enable the app bar's global navigation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint global navigation enable PowerShell API Set global navigation home site; site:learn.microsoft.com \"global navigation\" \"enable\" \"REST\" \"PowerShell\" SharePoint. Opened sharepoint-app-bar, Set-SPOHomeSite and Set-SPOTenant; no enablement call found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
       "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "The redesigned SharePoint interface falls under the product requirement for a license that includes SharePoint.",
+      "claim": "The interface redesign is included within SharePoint's existing entitlement, which requires a license that includes SharePoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
       "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
@@ -625,32 +542,32 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 48,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft publishes no separate license for the interface redesign, and the New SharePoint Experience page names no additional license.",
+      "claim": "Microsoft publishes no separate license for the interface redesign.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'SharePoint new experience Discover Publish Build disable opt out tenant license pricing meter'; read New SharePoint Experience, SharePoint service description, Create sites with AI and Get started with Copilot in SharePoint. No redesign-specific license found.",
+      "quote": "Searched: SharePoint new experience Discover Publish Build default enabled disable opt out license pricing; site:learn.microsoft.com \"new SharePoint experience\" \"license\" \"billing\". Opened New SharePoint Experience, SharePoint service description and Copilot in SharePoint prerequisites.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Cost and licensing; rationale: cost",
+      "n": 49,
+      "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
       "claim": "Microsoft publishes no meter for the interface redesign itself.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'SharePoint new experience Discover Publish Build disable opt out tenant license pricing meter'; read New SharePoint Experience, SharePoint service description and Copilot in SharePoint licensing. Credits are documented for advanced Copilot work, not the interface redesign.",
+      "quote": "Searched: site:learn.microsoft.com \"new SharePoint experience\" \"license\" \"billing\"; SharePoint new experience Discover Publish Build default enabled disable opt out license pricing. Opened New SharePoint Experience, SharePoint service description and Copilot in SharePoint licensing.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
+      "n": 50,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Users need an active Copilot license to create sites with AI.",
+      "claim": "Creating sites with AI requires an active Copilot license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/create-sites-with-ai",
       "quote": "Microsoft Copilot license. Users need an active Copilot license to create sites with AI.",
@@ -658,21 +575,21 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 51,
       "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "Users with the new experience can start the Copilot in SharePoint site-creation capability from Build.",
+      "claim": "Users with the new SharePoint experience can start creating a site with AI from Build.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/create-sites-with-ai",
-      "quote": "Alternatively, for users with the new SharePoint experience: 1. Select Build in the left navigation. 2. Describe what you want to build in the prompt box or select one of the suggested prompts.",
+      "quote": "Alternatively, for users with the new SharePoint experience: ... Select Build in the left navigation. ... Describe what you want to build in the prompt box or select one of the suggested prompts.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
+      "n": 52,
       "where": "Cost and licensing",
       "type": "availability",
-      "claim": "The Create sites with AI page marks that capability as preview.",
+      "claim": "The Create sites with AI documentation marks that capability as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/create-sites-with-ai",
       "quote": "Create sites with AI is still in preview.",
@@ -680,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 53,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Creating entire sites and solutions with Copilot in SharePoint is advanced work that consumes Copilot Credits.",
+      "claim": "Creating entire sites and solutions with Copilot in SharePoint is advanced work requiring Copilot Credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
       "quote": "Advanced work requires usage-based billing and consumes Copilot Credits. ... Requires Copilot Credits ... Create entire sites and solutions",
@@ -691,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 54,
       "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Advanced Copilot in SharePoint work requires usage-based billing enabled through a spending policy in the Microsoft 365 admin center.",
+      "type": "cost",
+      "claim": "Advanced Copilot in SharePoint work requires usage-based billing enabled through a spending policy in Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
       "quote": "To use advanced capabilities or to work at greater scale, users need usage-based billing enabled through a spending policy in the Microsoft 365 admin center and available Copilot Credits.",
@@ -702,41 +619,41 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 55,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The New SharePoint Experience page mentions built-in AI-first capabilities without listing the included AI features.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/sharepoint \"new SharePoint experience\" \"permissions\" \"data\" \"AI\". Read the complete New SharePoint Experience page: its introduction mentions AI-first capabilities, but the five listed changes do not enumerate AI features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "absence",
       "claim": "The New SharePoint Experience page names no new data source.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'SharePoint new experience Discover Publish Build disable opt out tenant license pricing meter'; read the complete New SharePoint Experience page and its five listed changes. It names navigation, destinations and visual changes, not a new data source.",
+      "quote": "Searched: site:learn.microsoft.com/sharepoint \"new SharePoint experience\" \"permissions\" \"data\" \"AI\". Read the complete New SharePoint Experience page, which lists home-page, app-bar, global-navigation and visual changes but names no new data source.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
+      "n": 57,
       "where": "Risk assessment: Security & identity; rationale: risk",
       "type": "absence",
-      "claim": "The New SharePoint Experience page describes no new permission or identity change.",
+      "claim": "The New SharePoint Experience page documents no new permission or security and identity change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'SharePoint new experience tenant disable defer Publish Build tabs hide PowerShell API'; read the complete New SharePoint Experience page and app bar guidance. The feature page names no new permission or identity change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The New SharePoint Experience page does not enumerate which AI features are included.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'SharePoint new experience Discover Publish Build disable opt out tenant license pricing meter'; read the entire New SharePoint Experience page. It says 'AI-first capabilities built in' but its five changes do not enumerate AI capabilities.",
+      "quote": "Searched: site:learn.microsoft.com/sharepoint \"new SharePoint experience\" \"permissions\" \"data\" \"AI\". Read the complete New SharePoint Experience page and the app-bar page; the redesign description introduces no new permission or identity requirement.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-22T12:08:28.708Z",
+    "at": "2026-12-22T13:11:09.155Z",
     "summary": {
       "links": 10,
       "unreachable": 0,
@@ -768,7 +685,7 @@
         "status": 200
       },
       {
-        "url": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+        "url": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements#create-and-designate-home-sites-directly-from-the-sharepoint-admin-center",
         "ok": true,
         "status": 200
       },
@@ -808,7 +725,8 @@
         "segments": [
           "Settings",
           "Site creation",
-          "Control site creation from tools"
+          "Control site creation from tools",
+          "Allow"
         ],
         "missing": []
       },
@@ -834,12 +752,14 @@
         "index": 4,
         "side": "ui",
         "governs": "Which communication site is a SharePoint home site, needed for global navigation",
-        "docs": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+        "docs": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements#create-and-designate-home-sites-directly-from-the-sharepoint-admin-center",
         "reachable": true,
         "segments": [
           "Settings",
+          "SharePoint apps",
           "Home sites",
-          "Add"
+          "+ Add",
+          "Use an existing communication site"
         ],
         "missing": []
       },
@@ -884,6 +804,12 @@
     {
       "date": "2026-12-17",
       "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-22",
+      "status": "held",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

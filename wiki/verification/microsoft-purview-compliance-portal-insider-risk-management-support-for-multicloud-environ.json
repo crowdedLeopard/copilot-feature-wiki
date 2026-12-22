@@ -3,7 +3,7 @@
   "roadmapId": 475858,
   "title": "Microsoft Purview Insider Risk Management: multicloud risk indicators",
   "status": "verified-with-gaps",
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 73,
-    "confirmed": 71,
+    "claims": 78,
+    "confirmed": 75,
     "unconfirmed": 0,
-    "contradicted": 2,
+    "contradicted": 3,
     "blocker": 0,
     "major": 0,
-    "minor": 3
+    "minor": 4
   },
-  "summary": "The roadmap facts, opt-in default, cloud-app prerequisites and usage-based billing are supported. Minor corrections would extend the indicator path to its controls and remove two checklist steps that have no corresponding controls-table row.",
+  "summary": "Pass with minor corrections. The documented controls, opt-in default and subscription-plus-usage billing are supported, including the two different Defender navigation routes. The indicator path stops early on the correct page, and three checklist instructions refer to controls missing from the table.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: title, roadmapId, products",
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "Roadmap item 475858 concerns Microsoft Purview Insider Risk Management support for multicloud environments.",
+      "claim": "This roadmap item concerns Microsoft Purview Insider Risk Management.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"id\": 475858, \"title\": \"Microsoft Purview compliance portal: Insider Risk Management - Support for multicloud environments\"",
+      "quote": "\"products\": [\"Microsoft Purview\"]; Microsoft Purview compliance portal: Insider Risk Management - Support for multicloud environments",
       "severity": null,
       "fix": null
     },
@@ -39,18 +39,40 @@
       "n": 2,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap plans ready-to-use risk indicators for Azure, AWS, Box, Dropbox, Google Drive and GitHub.",
+      "claim": "Microsoft plans to extend Insider Risk Management detection into multicloud environments with ready-to-use risk indicators.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Insider Risk Management extends its detection into multicloud environments by offering ready-to-use risk indicators in Azure, AWS, and SaaS apps including Box, Dropbox, Google Drive, and GitHub.",
+      "quote": "Insider Risk Management extends its detection into multicloud environments by offering ready-to-use risk indicators",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing; Scope",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap names data theft and data leaks policies as consumers of the indicators.",
+      "claim": "The roadmap names Azure and AWS as environments for the planned indicators.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "ready-to-use risk indicators in Azure, AWS, and SaaS apps",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap's SaaS app list includes Box, Dropbox, Google Drive and GitHub.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "SaaS apps including Box, Dropbox, Google Drive, and GitHub.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Scope: Who and what",
+      "type": "record",
+      "claim": "The roadmap says the new indicators can be used in data theft and data leaks policies.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Organizations can use these new indicators in data theft and data leaks policies.",
@@ -58,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 6,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap record still has status In development.",
+      "claim": "The record's status remains In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -69,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap target is June CY2026, not a committed availability date.",
+      "claim": "The roadmap target is June CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"June CY2026\"",
@@ -80,19 +102,8 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The record publishes no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: releasePhase; What's changing",
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Risk assessment",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
@@ -102,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists the Web platform.",
@@ -113,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap lists GCC, GCC High and DoD.",
@@ -124,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
       "claim": "The roadmap record was last modified on 11 July 2025.",
@@ -135,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "What's changing; Open questions",
       "type": "date",
-      "claim": "The June 2026 target month had passed by the stated writing date of 25 November 2026.",
+      "claim": "The June CY2026 target had passed by the stated writing date of 25 November 2026 and remains past on this run date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"June CY2026\", \"status\": \"In development\"",
@@ -146,10 +157,54 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap says users are pseudonymised by default.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Built with privacy by design, users are pseudonymized by default",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap says role-based access controls apply.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "role-based access controls and audit logs are in place to help ensure user-level privacy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap says audit logs are in place.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "role-based access controls and audit logs are in place to help ensure user-level privacy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "The roadmap record does not state a rollout default for the multicloud indicators.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: supplied roadmap record, including its complete description, for a multicloud rollout default; its only default statement concerns pseudonymization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "What's changing; Risk assessment: Change & support; Open questions",
       "type": "availability",
-      "claim": "Learn already documents the cloud indicators as preview, unlike the roadmap's planned General Availability phase.",
+      "claim": "Microsoft Learn documents the cloud indicators as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "Insider Risk Management includes the following cloud indicators (preview):",
@@ -157,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Why it matters",
+      "n": 18,
+      "where": "What's changing; Risk assessment; Open questions",
       "type": "behaviour",
-      "claim": "Cloud storage indicators cover Google Drive, Box and Dropbox.",
+      "claim": "The documented cloud storage indicators cover Google Drive, Box and Dropbox.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "These indicators include policy indicators for Google Drive, Box, and Dropbox",
@@ -168,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Why it matters",
+      "n": 19,
+      "where": "What's changing; Risk assessment; Open questions",
       "type": "behaviour",
-      "claim": "Cloud service indicators cover Amazon S3 and Azure Storage and SQL Server.",
+      "claim": "The documented cloud service indicators cover Amazon S3 and Azure Storage and SQL Server.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "Cloud service indicators, including Amazon S3 and Azure (Storage and SQL Server)",
@@ -179,43 +234,21 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 20,
       "where": "What's changing; Governance guidance: Before rollout; Open questions",
       "type": "absence",
-      "claim": "The cited Learn pages do not name a GitHub Insider Risk Management cloud indicator.",
+      "claim": "The Learn pages read do not name a GitHub cloud indicator for Insider Risk Management.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Insider Risk Management cloud GitHub indicators GCC High; searched configure, policy-indicators and policy-templates pages for GitHub; none names a GitHub IRM indicator. Defender's GitHub connector is not itself an IRM indicator.",
+      "quote": "Searched: 'Insider Risk Management GitHub cloud indicators'; read IRM configure, policy-indicators and policy-templates cloud sections. Results describe GitHub's Defender connector, not an IRM GitHub cloud indicator.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
-      "where": "Scope: Clouds and platform; Governance guidance: Before rollout",
-      "type": "absence",
-      "claim": "The cited Learn cloud-indicator pages do not specify GCC, GCC High or DoD applicability.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management cloud GitHub indicators GCC High; searched configure, policy-indicators and policy-templates pages for GCC and DoD; found no cloud-indicator government-cloud availability statement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "Scope: Clouds and platform",
-      "type": "absence",
-      "claim": "The GCC High deployment page's Insider Risk Management rows do not name cloud storage or cloud service indicators.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management cloud indicators GCC High; opened plan-for-microsoft-purview-gcc-high-deployments and read its Insider Risk Management rows; no cloud storage or cloud service indicator row is listed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: defaultState; summary; Why it matters; rationales: risk, impact",
+      "n": 21,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationales",
       "type": "default",
-      "claim": "The cloud indicators require administrative opt-in rather than taking effect automatically.",
+      "claim": "The cloud indicators require administrator opt-in and are not in use if nobody enables them.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "All global indicators are disabled by default; you must select one or more indicators to configure an Insider Risk Management policy.",
@@ -223,21 +256,21 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Scope: Prerequisites; Governance guidance: At rollout",
+      "n": 22,
+      "where": "What's changing; Scope: Prerequisites; Governance controls",
       "type": "behaviour",
-      "claim": "Indicators must be enabled in global settings before they can be used as policy indicators.",
+      "claim": "Global indicator selection determines which indicators are available to policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "You enable policy indicators from indicators defined in global settings.",
+      "quote": "Indicators enabled in global settings for Insider Risk Management define both the indicators available for configuration in policies and the types of events signals collected by Insider Risk Management.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; controls[0].note; controls[1].note; Scope: Prerequisites; rationale: risk",
+      "n": 23,
+      "where": "What's changing; controls[0].note; controls[1].note; Scope; Governance guidance; rationales",
       "type": "applicability",
-      "claim": "The relevant apps must first be connected in Microsoft Defender to select their cloud indicators in Insider Risk Management.",
+      "claim": "The relevant apps must first be connected in Microsoft Defender before their cloud indicators can be selected in Insider Risk Management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "To select from cloud indicators in Insider Risk Management settings and policies, you must first connect to the relevant cloud apps in Microsoft Defender, if you didn't already.",
@@ -245,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 24,
       "where": "summary; licensing.notes; What's changing; controls[0].note; Cost and licensing; Scope",
       "type": "licensing",
-      "claim": "Using the cloud storage and cloud service indicators requires pay-as-you-go billing.",
+      "claim": "Cloud storage and cloud service indicators require pay-as-you-go billing to be enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "Cloud storage indicators ... To use this indicator, enable pay-as-you-go billing in your organization. ... Cloud service indicators ... To use this indicator, enable pay-as-you-go billing in your organization.",
@@ -256,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 25,
       "where": "controls[0].note; Governance controls",
       "type": "behaviour",
       "claim": "Cloud storage and cloud service indicators are built-in indicators.",
@@ -267,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
+      "n": 26,
+      "where": "Risk assessment: Data exposure; Governance guidance: At rollout and After rollout",
       "type": "behaviour",
-      "claim": "Settings permit indicators to be turned off per app, including selecting Box and Google Drive but not Dropbox.",
+      "claim": "Cloud storage indicators can be disabled per app, including selecting Box and Google Drive but not Dropbox.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "After configuring the cloud storage indicators, you can turn off indicators for the apps you don't want to use in settings. For example, you can select a content download indicator for Box and Google Drive, but not Dropbox.",
@@ -278,106 +311,7 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Risk assessment: Data exposure; Cost and licensing: Meter",
-      "type": "behaviour",
-      "claim": "Insider Risk Management processes activities corresponding to selected non-Microsoft 365 indicators in data theft and data leak policies to generate insights, alerts and cases.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-billing-models",
-      "quote": "Insider Risk Management processes user activities corresponding to the non-Microsoft 365 indicators selected in data theft and data leak policies to generate insights, alerts, and cases.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Enabling the cloud indicators makes the corresponding apps' user activities available for investigation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "Indicators enabled in global settings for Insider Risk Management define both the indicators available for configuration in policies and the types of events signals collected by Insider Risk Management.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The roadmap states that users are pseudonymised by default.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Built with privacy by design, users are pseudonymized by default",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 27,
-      "where": "Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The roadmap states that role-based access controls protect user-level privacy.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "role-based access controls and audit logs are in place to help ensure user-level privacy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The roadmap states that audit logs are in place.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "role-based access controls and audit logs are in place to help ensure user-level privacy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Each connected cloud app has its own enablement process.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps",
-      "quote": "Each cloud app has its own enablement process based on the APIs it supports.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "App-specific connector instructions specify the required permissions and authentication steps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps",
-      "quote": "Follow the instructions in the corresponding app-specific API connector guide. These instructions include the required permissions and authentication steps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Policy indicators determine risk scores for in-scope users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "Policy indicators: Indicators included in Insider Risk Management policies determine a risk score for an in-scope user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "role",
-      "claim": "Insider Risk Management analysts can review the generated alerts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "Actions | Insider Risk Management | Insider Risk Management Admins | Insider Risk Management Analysts ... Access & investigate alerts | Yes | No | Yes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Cloud storage indicators detect discovery techniques.",
@@ -388,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 28,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Cloud storage indicators detect collection techniques.",
@@ -399,7 +333,7 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 29,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Cloud storage indicators detect exfiltration techniques.",
@@ -410,7 +344,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 30,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Cloud storage indicators detect deletion or impact techniques.",
@@ -421,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 31,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Cloud service indicators detect defence evasion in Amazon S3 and Azure.",
+      "claim": "Amazon S3 and Azure indicators detect defence evasion.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "Use cloud service indicators to detect the following activities in Amazon S3 and Azure: ... Defense evasion: Techniques used to avoid detection of risky activities by disabling trace logs or by updating or deleting SQL Server firewall rules",
@@ -432,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 32,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Cloud service indicators detect exfiltration in Amazon S3 and Azure.",
+      "claim": "Amazon S3 and Azure indicators detect exfiltration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "Cloud service indicators ... Exfiltration: Techniques used to steal data, such as sensitive documents",
@@ -443,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 33,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Cloud service indicators detect deletion or impact activities in Amazon S3 and Azure.",
+      "claim": "Amazon S3 and Azure indicators detect deletion or impact techniques.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "Cloud service indicators ... Deletion (impact): Techniques used to disrupt the availability or compromise the integrity of a system",
@@ -454,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 34,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Cloud service indicators detect privilege escalation in Amazon S3 and Azure.",
+      "claim": "Amazon S3 and Azure indicators detect privilege escalation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "Privilege escalation: Techniques used to gain higher-level permissions to systems and data",
@@ -465,40 +399,73 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "n": 35,
+      "where": "Why it matters; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Indicator thresholds affect risk scoring and alert volume.",
+      "claim": "Policy indicators determine risk scores for in-scope users and related activities can generate alerts for review.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "If there are 1-9 SharePoint events that take place after the triggering event, risk scores are minimally impacted and tend not to generate an alert.",
+      "quote": "Indicators included in Insider Risk Management policies determine a risk score for an in-scope user. ... Policies collect signals and trigger alerts when users perform activities related to the indicators.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[2].note; Why it matters; Risk assessment; Cost and licensing; Governance guidance",
-      "type": "cost",
-      "claim": "The Usage center lists Insider Risk Management as not pausable.",
+      "n": 36,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Insider Risk Management processes user activities corresponding to selected non-Microsoft 365 indicators in data theft and data leak policies to generate insights, alerts and cases.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-billing-usage",
-      "quote": "Feature name | Pausable | Detailed report available ... Insider Risk Management | No | Yes",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Insider Risk Management processes user activities corresponding to the non-Microsoft 365 indicators selected in data theft and data leak policies to generate insights, alerts, and cases.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[2].note; Risk assessment: Change & support",
-      "type": "availability",
-      "claim": "The Usage center is in preview.",
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Selecting the indicators makes associated detected user activities available for review.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-billing-usage",
-      "quote": "The Microsoft Purview Usage center feature is in preview.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-reports",
+      "quote": "After you configure indicators on the Insider Risk Management Settings page, the solution detects user activity for potentially risky activity associated with the selected indicators. This configuration makes all detected activity for users available for review",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Each cloud app has its own enablement process.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps",
+      "quote": "Each cloud app has its own enablement process based on the APIs it supports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "App-specific connector instructions include the required permissions and authentication steps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps",
+      "quote": "Follow the instructions in the corresponding app-specific API connector guide. These instructions include the required permissions and authentication steps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Indicator thresholds affect alert volume and can be tuned.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "This feature helps you efficiently adjust the selection of indicators and thresholds of activity occurrence so you don't have too few or too many policy alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
       "claim": "Administrators must verify that the organisation has a supported Insider Risk Management subscription.",
@@ -509,7 +476,7 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 42,
       "where": "licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
       "claim": "Appropriate licences must be assigned to users.",
@@ -520,10 +487,21 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "licensing.notes; Why it matters; Cost and licensing: Meter; rationale: cost",
+      "n": 43,
+      "where": "front matter: licensing.model; licensing.notes",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, combining user licensing with pay-as-you-go consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "The pay-as-you-go billing model builds on the per-user licensing model. The two are complementary, not mutually exclusive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "licensing.notes; Cost and licensing: Meter; Governance guidance: Before rollout",
       "type": "cost",
-      "claim": "Pay-as-you-go billing uses Azure billing mechanisms.",
+      "claim": "Pay-as-you-go billing is Azure based and requires associating the Microsoft 365 tenant with an active Azure subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "The billing mechanisms are Azure based, so you must associate your Microsoft 365 tenant with an active Azure subscription.",
@@ -531,21 +509,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Cost and licensing: Meter; Governance guidance: Before rollout",
-      "type": "licensing",
-      "claim": "The Microsoft 365 tenant must be associated with an active Azure subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-billing-models",
-      "quote": "you must associate your Microsoft 365 tenant with an active Azure subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
+      "n": 45,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "An Azure bill is generated at the end of the month.",
+      "claim": "An Azure bill for pay-as-you-go charges is generated at the end of the month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "An Azure bill is generated at the end of the month for the total number of pay-as-you-go charges across all Microsoft solutions.",
@@ -553,10 +520,21 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 46,
+      "where": "summary; Why it matters; Risk assessment: Change & support; Cost and licensing",
+      "type": "cost",
+      "claim": "Pay-as-you-go charges depend on usage rather than only the number of enabled indicators or alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "In the pay-as-you-go model, you're charged based on your usage of various pay-as-you-go features, based on the unit of consumption for the feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
       "where": "Cost and licensing: Meter; rationale: cost",
       "type": "cost",
-      "claim": "For Insider Risk Management, a processing unit represents the compute needed to process 10,000 relevant user activities.",
+      "claim": "For Insider Risk Management, one processing unit represents the compute required to process 10,000 relevant user activities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "For Insider Risk Management, a processing unit represents the compute required to process 10,000 such user activities.",
@@ -564,65 +542,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 48,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "The billing table gives the unit of measure as a Data Security processing unit measured daily.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-billing-models",
-      "quote": "Insider Risk Management ... Data Security processing unit as measured on a daily basis",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Cost and licensing: Meter; Risk assessment: Change & support",
-      "type": "cost",
-      "claim": "The cloud storage and cloud service indicators are billed on data security processing units utilised.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-billing-models",
-      "quote": "Billing is based on the number of processing units utilized. Insider Risk Management indicators that detect activity in cloud storage apps (Box, Dropbox, Google Drive), cloud services (AWS, Azure), and Microsoft Fabric (Power BI) are billed on data security processing units.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "licensing.notes; Cost and licensing: Not yet published; Open questions",
-      "type": "absence",
-      "claim": "The cited Learn billing pages do not state a processing-unit price; the billing models page instead links to Microsoft's pay-as-you-go pricing page.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview Insider Risk Management data security processing unit pricing price 10000 activities; read purview-billing-models and purview-billing-usage. Neither gives a unit price; billing-models links to azure.microsoft.com/pricing/details/purview/.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Cost and licensing: Not yet published; Open questions",
-      "type": "absence",
-      "claim": "The Usage center page describes no Insider Risk Management spending limit.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview Insider Risk Management Usage center pay-as-you-go spending limit cap; read purview-billing-usage and purview-billing-models. The Usage center page gives usage and pause availability, but no IRM spending limit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The mixed licensing model reflects user subscription requirements plus pay-as-you-go cloud indicators.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-      "quote": "verify their organization has a supported subscription and assign the appropriate licenses to users. ... Some indicators included in Insider Risk Management are only available if you enable the pay-as-you-go billing model",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The variable cost rating corresponds to usage-based processing-unit charges.",
+      "claim": "Insider Risk Management billing is based on the number of processing units utilised.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "Billing is based on the number of processing units utilized.",
@@ -630,10 +553,87 @@
       "fix": null
     },
     {
+      "n": 49,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The billing table gives Insider Risk Management's unit as a data security processing unit measured daily.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Insider Risk Management | Detect risky behavior for non-Microsoft 365 locations when using Cloud and generative AI policy indicators | Data Security processing unit as measured on a daily basis",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "Box, Dropbox, Google Drive, AWS and Azure cloud indicators are billed on data security processing units.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Insider Risk Management indicators that detect activity in cloud storage apps (Box, Dropbox, Google Drive), cloud services (AWS, Azure), and Microsoft Fabric (Power BI) are billed on data security processing units.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "licensing.notes; Cost and licensing: Not yet published; Open questions",
+      "type": "absence",
+      "claim": "The cited Learn pages, including the billing models page, do not state a price per Insider Risk Management processing unit.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Insider Risk Management data security processing unit price'; read purview-billing-models, purview-billing-usage and IRM configure billing sections. They give the meter and link to Azure pricing, but no unit price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Not yet published",
+      "type": "cost",
+      "claim": "The billing models page links to Microsoft's pay-as-you-go pricing page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Cost estimator tools ... Microsoft pay-as-you-go pricing (https://azure.microsoft.com/pricing/details/purview/)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing: Not yet published; Open questions",
+      "type": "absence",
+      "claim": "The Usage center page describes no spending limit for Insider Risk Management.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Insider Risk Management spending limit'; read the complete purview-billing-usage page and the billing-models and reports billing sections. The Usage center page documents units used and pausing, not an IRM spending limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[2].note; Why it matters; Risk assessment; Cost and licensing; Governance controls",
+      "type": "behaviour",
+      "claim": "Insider Risk Management cannot be paused from the Usage center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-usage",
+      "quote": "Feature name | Pausable | Detailed report available ... Insider Risk Management | No | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[2].note; Risk assessment: Change & support",
+      "type": "availability",
+      "claim": "The Microsoft Purview Usage center is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-usage",
+      "quote": "The Microsoft Purview Usage center feature is in preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 56,
       "where": "Scope: Who and what; Why it matters",
       "type": "applicability",
-      "claim": "The data theft by departing users template can include indicators for Box, Dropbox, Google Drive, Amazon S3 and Azure.",
+      "claim": "The Data theft by departing users template can include cloud indicators for Box, Dropbox, Google Drive, Amazon S3 and Azure.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-policy-templates",
       "quote": "This can include cloud indicators for services such as Box, Dropbox, Google Drive, Amazon S3, and Azure.",
@@ -642,6 +642,17 @@
     },
     {
       "n": 57,
+      "where": "Why it matters; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "The Data leaks template can include these cloud indicators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policy-templates",
+      "quote": "Data leaks ... This template can also include cloud indicators for services such as Box, Dropbox, Google Drive, Amazon S3, and Azure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
       "where": "Scope: Roles; controls[3]; Governance guidance: Before rollout",
       "type": "role",
       "claim": "The Insider Risk Management role group can configure policies and settings.",
@@ -652,7 +663,7 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 59,
       "where": "Scope: Roles; controls[3].note",
       "type": "role",
       "claim": "The Insider Risk Management Admins role group can also configure policies and settings.",
@@ -663,7 +674,29 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 60,
+      "where": "Scope: Clouds and platform; Governance guidance: Before rollout; Open questions",
+      "type": "absence",
+      "claim": "The cited Learn cloud indicator sections do not state which Microsoft 365 clouds support these indicators.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Insider Risk Management cloud indicators GCC GCC High DoD availability'; read configure and policy-indicators cloud sections and government deployment search results. The cited indicator sections give no cloud applicability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Scope: Clouds and platform; Open questions",
+      "type": "absence",
+      "claim": "The cited GCC High deployment page's Insider Risk Management rows do not name cloud storage or cloud service indicators.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Insider Risk Management cloud indicators GCC GCC High DoD availability'; read all Insider Risk Management rows in plan-for-microsoft-purview-gcc-high-deployments. No cloud storage or cloud service indicator row is present.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
       "where": "controls[0].ui; Governance controls; Governance guidance: At rollout",
       "type": "admin-path",
       "claim": "Microsoft Purview portal > Insider Risk Management > Settings > Policy indicators reaches the page holding cloud indicator controls.",
@@ -671,24 +704,24 @@
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "In the Microsoft Purview portal, go to Insider Risk Management > Settings > Policy indicators. ... Policy indicators are organized into two tabs: ... Built-in indicators",
       "severity": "minor",
-      "fix": "The path stops on the right page. Extend it to 'Insider Risk Management > Settings > Policy indicators > Built-in indicators > Cloud storage indicators' and name 'Insider Risk Management > Settings > Policy indicators > Built-in indicators > Cloud service indicators' as the corresponding service route, following https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators."
+      "fix": "Extend the indicator route to 'Insider Risk Management > Settings > Policy indicators > Built-in indicators > Cloud storage indicators'. In the row note, give 'Insider Risk Management > Settings > Policy indicators > Built-in indicators > Cloud service indicators' as the corresponding service route, following https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators. Keep repeated paths consistent."
     },
     {
-      "n": 60,
-      "where": "controls[0].api; Governance controls: automation",
+      "n": 63,
+      "where": "controls[0].api; Governance controls: automation absence",
       "type": "absence",
-      "claim": "Microsoft documents no API or PowerShell operation for selecting these global cloud indicators.",
+      "claim": "No automation is documented for selecting the built-in cloud indicators available to Insider Risk Management policies.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Insider Risk Management policy indicators cloud Set-InsiderRiskManagementPolicy indicators PowerShell API; InsiderRiskManagement policy indicators Set PowerShell module exchangepowershell. Read policy-indicators and configure; no operation for these settings found.",
+      "quote": "Searched: 'Set-InsiderRiskManagementPolicy global policy indicators PowerShell cloud indicators'; 'Security Compliance PowerShell InsiderRiskManagement policy indicators settings'. Read policy-indicators and configure; no applicable setting operation found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[1].ui; Risk assessment: Security & identity; Governance guidance",
+      "n": 64,
+      "where": "controls[1].ui; Governance controls; Risk assessment: Security & identity; Before rollout",
       "type": "admin-path",
-      "claim": "The cited connector guide gives Microsoft Defender portal > Cloud Apps > Connected apps > Connect an app.",
+      "claim": "Microsoft Defender portal > Cloud Apps > Connected apps > Connect an app is a documented route to connect an app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps",
       "quote": "Sign in to the Microsoft Defender portal. ... Go to Cloud Apps > Connected apps. ... Select Connect an app or Add a new connector.",
@@ -696,10 +729,21 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[1].note",
+      "n": 65,
+      "where": "controls[1].api; Governance controls: automation absence",
+      "type": "absence",
+      "claim": "No equivalent API or command is documented for creating the Defender app connections shown in this control.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Defender Cloud Apps REST API app connectors create connect apps'; read enable-instant-visibility-protection-and-governance-actions-for-your-apps and api-introduction. The REST resource list documents no connector-creation operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[1].note; Governance controls",
       "type": "admin-path",
-      "claim": "The Defender get-started page gives the alternate Settings > Cloud Apps > Connected Apps > App Connectors > +Connect an app route.",
+      "claim": "The Defender get-started guide gives Settings > Cloud Apps > Connected Apps > App Connectors > +Connect an app instead.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-cloud-apps/get-started",
       "quote": "In the Microsoft Defender Portal, select Settings. Then choose Cloud Apps. ... Under Connected Apps, select App Connectors. ... Select the +Connect an app to add an app and then select an app.",
@@ -707,43 +751,32 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[1].api; Governance controls: automation",
-      "type": "absence",
-      "claim": "No documented automation equivalent was found for connecting the apps in this control.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Defender Cloud Apps app connectors create connect API PowerShell; Defender for Cloud Apps API connectors create connector endpoint. Read connector guide and defender-cloud-apps/api-introduction; no create/enable app-connector operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[2].ui; Governance guidance: After rollout; Governance controls",
+      "n": 67,
+      "where": "controls[2].ui; Governance controls; Governance guidance: After rollout",
       "type": "admin-path",
-      "claim": "Microsoft Purview portal > Usage center > Pay-as-you-go displays usage for the metered capabilities.",
+      "claim": "Microsoft Purview portal > Usage center > Pay-as-you-go is the documented location for pay-as-you-go usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-usage",
-      "quote": "To access the Usage center > Pay-as-you-go ... The Usage center provides detailed information on Total Units Used about your pay-as-you-go billing usage by feature and by workload.",
+      "quote": "The Usage center in the Microsoft Purview portal helps you understand and manage your usage for both billing models. ... To access the Usage center > Pay-as-you-go and Usage center > Premium usage pages",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[2].api; Governance controls: automation",
+      "n": 68,
+      "where": "controls[2].api; Governance controls: automation absence",
       "type": "absence",
-      "claim": "No API or PowerShell equivalent was found for this Usage center view.",
+      "claim": "No equivalent automation is documented for the Insider Risk Management usage view in the Purview Usage center.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview Usage center pay-as-you-go usage API PowerShell Insider Risk; Purview Usage center API. Read purview-billing-usage, billing-models and reports; no Usage center operation found. Search results about Data Map APIs concern a different service.",
+      "quote": "Searched: 'Microsoft Purview Usage center API'; 'Microsoft Purview Insider Risk Management pay as you go usage report API PowerShell'. Read purview-billing-usage and insider-risk-management-reports; no equivalent Usage center operation found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
+      "n": 69,
       "where": "controls[3].ui; Governance controls",
       "type": "admin-path",
-      "claim": "The permissions guide gives Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users in the Microsoft Purview portal.",
+      "claim": "Microsoft Purview portal > Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users is the documented membership route.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
       "quote": "Select Settings ... select Roles and groups, then select Roles groups ... Select the Insider Risk Management role group, then select Edit. ... Select Choose users",
@@ -751,10 +784,10 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 70,
       "where": "controls[3].api; Governance controls",
       "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"Insider Risk Management\" -Member \"<user-UPN>\" adds the specified user to that role group.",
+      "claim": "Add-RoleGroupMember -Identity \"Insider Risk Management\" -Member \"<user-UPN>\" adds a user to that role group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
       "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... The Member parameter specifies who you want to add ... User ID or user principal name (UPN)",
@@ -762,21 +795,21 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 71,
       "where": "Governance guidance: After rollout",
       "type": "admin-path",
-      "claim": "Insider Risk Management Reports includes a pay-as-you-go usage report.",
+      "claim": "Insider Risk Management Reports contains a pay-as-you-go usage report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-reports",
-      "quote": "The following reports are available by navigating to Insider Risk Management > Reports in the Microsoft Purview portal: ... Pay-as-you-go: Review pay-as-you-go usage reports to identify cost-saving opportunities and fine-tune your policy configurations.",
+      "quote": "The following reports are available by navigating to Insider Risk Management > Reports in the Microsoft Purview portal: ... Pay-as-you-go: Review pay-as-you-go usage reports",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
+      "n": 72,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The pay-as-you-go report breaks down billed processing usage by data source category and activity indicator.",
+      "claim": "The pay-as-you-go report can identify which activity indicators drive billed usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-reports",
       "quote": "The reports let you explore granular breakdowns of billed processing usage across different data source categories and activity indicators over time.",
@@ -784,21 +817,21 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 73,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "No single documented switch turns the multicloud capability on or off.",
+      "claim": "No single documented switch turns the multicloud capability on or off across its app connections, indicators and usage management.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Insider Risk Management multicloud indicators single enable disable setting. Read configure, policy-indicators, connector guide and billing-usage. Found app connections and individual indicators, but no single multicloud enable/disable switch.",
+      "quote": "Searched: 'Insider Risk Management multicloud indicators disable enable single switch'; read configure, policy-indicators, Defender app connection guidance and billing-usage. They document separate controls, not a single multicloud switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Governance controls; Governance guidance: After rollout",
+      "n": 74,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Turning off app indicators or disabling an app connector is a route to reduce the corresponding processed activity.",
+      "claim": "Disabling an app connector is a route to reduce incoming activity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps",
       "quote": "Once disabled, the connector instance stops consuming data from the connector.",
@@ -806,7 +839,18 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 75,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The variable cost rating corresponds to the documented pay-as-you-go meter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Insider Risk Management ... Data Security processing unit as measured on a daily basis ... Billing is based on the number of processing units utilized.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
       "where": "Governance guidance: After rollout; Governance controls",
       "type": "consistency",
       "claim": "The checklist instruction to review the Insider Risk Management pay-as-you-go report has a corresponding controls-table row.",
@@ -814,22 +858,33 @@
       "source": "page",
       "quote": "Review the pay-as-you-go usage report in Insider Risk Management Reports ... [The table's usage row instead points to Usage center > Pay-as-you-go; no row covers the Reports control.]",
       "severity": "minor",
-      "fix": "Remove the checklist bullet beginning 'Review the pay-as-you-go usage report in Insider Risk Management Reports': that reporting control has no corresponding row in the controls table. Do not add a row as part of this correction."
+      "fix": "Remove the After rollout bullet beginning 'Review the pay-as-you-go usage report in Insider Risk Management Reports': that reporting control has no corresponding controls-table row. Do not add a row as part of this correction."
     },
     {
-      "n": 73,
+      "n": 77,
       "where": "Governance guidance: At rollout; Governance controls",
       "type": "consistency",
       "claim": "The checklist instruction to add indicators to a policy and set policy thresholds has a corresponding controls-table row.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Add the indicators to a data theft or data leaks policy and set thresholds deliberately to tune alert volume. [The table covers global indicators, app connections, usage and role membership, not policy-level indicator selection or thresholds.]",
+      "quote": "Add the indicators to a data theft or data leaks policy and set thresholds deliberately to tune alert volume. [The table covers global indicators, app connections, usage and roles, not policy-level selection or thresholds.]",
       "severity": "minor",
-      "fix": "Remove the At rollout checklist bullet 'Add the indicators to a data theft or data leaks policy and set thresholds deliberately to tune alert volume.': policy-level indicator selection and thresholds have no corresponding controls-table row. Do not add a row as part of this correction."
+      "fix": "Remove the At rollout bullet 'Add the indicators to a data theft or data leaks policy and set thresholds deliberately to tune alert volume.': these policy-level controls have no corresponding controls-table row. Do not add a row as part of this correction."
+    },
+    {
+      "n": 78,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist instruction to confirm the tenant's Azure subscription association has a corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "confirm the tenant is associated with it (billing models page). [The billing row is Usage center > Pay-as-you-go and says 'Shows usage'; no row covers configuring or checking the tenant's billing association.]",
+      "severity": "minor",
+      "fix": "Replace the first Before rollout bullet with 'Decide who owns the Azure subscription that the pay-as-you-go bill will go to.' This removes the instruction to check an association control absent from the table while retaining the ownership advice. Do not add a row."
     }
   ],
   "precheck": {
-    "at": "2026-12-21T04:00:50.839Z",
+    "at": "2026-12-22T13:11:15.769Z",
     "summary": {
       "links": 12,
       "unreachable": 0,
@@ -983,6 +1038,12 @@
     },
     {
       "date": "2026-12-06",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-21",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

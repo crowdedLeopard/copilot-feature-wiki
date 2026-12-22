@@ -87,18 +87,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 54 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 56 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 6 of 56 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-17"
+  status: "held"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 56
-  confirmed: 54
+  confirmed: 49
   unconfirmed: 1
-  contradicted: 1
-  attempts: 0
+  contradicted: 6
+  attempts: 1
   hash: "957a54f0801fa6ca3df09be1f2d226f9"
 ---
 
@@ -195,10 +197,16 @@ cost: Low. The Teams desktop client is available under all supported Teams subsc
 impact: Medium. Only people who run Teams in Omnissa Horizon virtual desktops from a Mac notice it: call and meeting quality and features change for them.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Change & support / behaviour: Missing network rules surface as failed screen sharing. | Found: Searched: Teams SlimCore Omnissa screen sharing fails virtual machine firewall ID 11 12. Opened learn.microsoft.com/microsoftteams/vdi-2 networking and screen-sharing sections and vdi-2-troubleshooting; the requirement is stated, but this symptom is not. | Fix: Remove 'Missing rules surface as failed screen sharing.' Retain the preceding documented requirement to allow IDs 11 and 12 on the virtual machine's network.
+- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn does not yet document the new optimisation for Omnissa on Mac. | Found: For Omnissa customers, Horizon Client 2609.1 bundles the Teams Plugin and can optimize users in Public Preview ring. | Fix: Replace the paragraph's claim that this combination is undocumented and its concluding sentence with: 'The roadmap still lists In development, but Microsoft Learn now documents Omnissa on Mac in public preview. Horizon Client 2609.1 bundles the Teams Plugin and can optimise users in the Public Preview ring.' Cite https://learn.microsoft.com/microsoftteams/vdi-2#mac-endpoints. | Source: https://learn.microsoft.com/microsoftteams/vdi-2#mac-endpoints
+- [contradicted, blocker] Risk assessment: Security & identity; Governance guidance: Before rollout; Open questions: first bullet / absence: How Horizon Client for Mac delivers the plugin and media engine is not yet documented. | Found: Horizon Client 2609.1 bundles the Teams Plugin and can optimize users in Public Preview ring. The Plugin is in charge of virtual channel establishment and automatic and silent media engine installation on the Mac device. | Fix: Replace the undocumented-delivery statement with: 'Horizon Client 2609.1 bundles the Teams Plugin for users in the Public Preview ring; the plugin installs the media engine automatically and silently on the Mac.' Cite https://learn.microsoft.com/microsoftteams/vdi-2#mac-endpoints. Remove the first Open questions bullet and the checklist request to ask how these components reach Macs. | Source: https://learn.microsoft.com/microsoftteams/vdi-2#mac-endpoints
+- [unsupported, major] Risk assessment: Change & support / behaviour: Missing network rules surface as failed screen sharing. | Found: Searched: Teams SlimCore Omnissa screen sharing fails virtual machine firewall ID 11 12. Read vdi-2 screen-sharing/networking and vdi-2-troubleshooting connection errors; the requirement is documented, but this specific diagnostic symptom is not. | Fix: Remove 'Missing rules surface as failed screen sharing.' Retain the documented requirement to allow IDs 11 and 12 on the virtual machine's network.
+- [contradicted, blocker] Scope: Prerequisites; Why it matters; Open questions: first bullet / absence: A minimum Horizon Client for Mac version is not yet published, and Learn lists only the Windows client. | Found: | Omnissa Horizon | Client for Windows 8.17 or higherClient for MAC 2609.1 | | Fix: Replace the unpublished-version statements with: 'Learn lists Horizon Client for Mac 2609.1 as the minimum and says it can optimise users in the Public Preview ring.' Cite https://learn.microsoft.com/microsoftteams/vdi-2#mac-endpoints. Remove the first Open questions bullet. | Source: https://learn.microsoft.com/microsoftteams/vdi-2#system-requirements
+- [contradicted, blocker] Open questions: Mac limitations / absence: Whether the documented Mac town hall attendee optimisation limitation applies to Omnissa remains unpublished. | Found: Mac is now rolled out 100% to General Availability for AVD/W365 and Citrix environments, and public preview for Omnissa. Unsupported Features in Mac - Townhall optimization as an attendee | Fix: Remove town hall attendee optimisation from the unanswered Mac-limitations question: the Mac endpoints section now includes Omnissa preview and lists this as an unsupported Mac feature without a vendor exception. Cite https://learn.microsoft.com/microsoftteams/vdi-2#mac-endpoints. | Source: https://learn.microsoft.com/microsoftteams/vdi-2#mac-endpoints
+- [contradicted, blocker] Open questions: Mac limitations / absence: Whether the documented Mac share-system-audio limitation applies to Omnissa remains unpublished. | Found: Unsupported Features in Mac - Townhall optimization as an attendee - For AVD/W365, Cross Cloud is currently not supported - Outgoing screen sharing in end-to-end encrypted meetings is disabled - Share system audio | Fix: Remove the unanswered Mac-limitations question: the Mac endpoints section now includes Omnissa preview and lists Share system audio among unsupported Mac features without a vendor exception. Cite https://learn.microsoft.com/microsoftteams/vdi-2#mac-endpoints. | Source: https://learn.microsoft.com/microsoftteams/vdi-2#mac-endpoints
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency: The prepare action rating fits the briefing's default-enabled, medium-risk change on the run date. | Found: action: "prepare"; risk: "medium"; defaultState: "on"; previewDate: "December CY2026"; targetDate: "February CY2027" | Fix: Set action to act-now: on 17 December 2026 the preview target is the current month and the February 2027 target, counted from 1 February, is within about 60 days; the page documents a default-enabled change, medium risk and a policy decision to take before it arrives.
+- [supported, minor] What's changing: quoted platform-support sentence / availability: The feature-list introduction says Windows supports AVD/W365, Citrix, Omnissa and Amazon, while Mac supports only AVD/W365 and Citrix. | Found: The new optimization supports Windows endpoints for AVD/W365, Citrix, Omnissa and Amazon. Mac is only supported on AVD/W365 and Citrix. | Fix: Remove this quoted platform-support sentence: the same page's Mac endpoints section now explicitly documents Omnissa public preview. Retain the roadmap status and report the documented public preview as specified in the rollout correction. | Source: https://learn.microsoft.com/microsoftteams/vdi-2#feature-list-with-the-new-optimization
+- [contradicted, minor] front matter: action / consistency: The prepare action rating fits this default-enabled, medium-risk change on 22 December 2026. | Found: action: "prepare"; risk: "medium"; defaultState: "on"; previewDate: "December CY2026"; targetDate: "February CY2027" | Fix: Set action to 'act-now': the preview target is the current month, Learn documents public preview, and the February 2027 target counted from 1 February is within about 60 days. The briefing documents medium risk and an available policy decision.
 -->

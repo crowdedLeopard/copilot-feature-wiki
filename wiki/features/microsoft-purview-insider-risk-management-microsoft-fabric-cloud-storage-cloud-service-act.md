@@ -135,15 +135,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 81
+  claims: 81
+  confirmed: 80
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -249,12 +251,12 @@ cost: Variable. These indicators are billed on the Microsoft Purview data securi
 impact: Low. Insider risk administrators and analysts are the people who see the new trigger options and the alerts they raise.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Watching spend / behaviour: Purview has a Usage center for billing usage. | Found: The Microsoft Purview Usage center feature is in preview. The Usage center in the Microsoft Purview portal helps you understand and manage your usage for both billing models. | Fix: Replace 'Purview has a Usage center' with 'Purview has a Usage center in preview' and cite https://learn.microsoft.com/purview/purview-billing-usage. | Source: https://learn.microsoft.com/purview/purview-billing-usage
-- [supported, minor] controls[1].ui / admin-path: The printed Data leaks creation route reaches the exfiltration triggering-event option. | Found: On the Users and groups page, select one of the following options: Include all users and groups; Include specific users and groups. On the Content to prioritize page, assign the sources to prioritize, if needed. | Fix: Complete the path as 'Insider Risk Management > Policies > Create policy > Policy template > policy category > Data leaks > Users and groups > Include specific users and groups > Content to prioritize > I don't want to specify priority content right now > Triggers for this policy > User performs an exfiltration activity triggering event'. The added user selection is scoping; the existing note already supplies the priority-content choice. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
-- [supported, minor] controls[2].ui / admin-path: Microsoft Purview portal > Settings > Account details starts subscription-based pay-as-you-go enablement. | Found: This can also be done from Settings > Account details. Select your active Azure subscription from the list. Select the resource group. | Fix: Complete the path as 'Settings > Account details > Azure subscription > resource group', preserving the Global Administrator and preview notes. | Source: https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement
-- [supported, minor] controls[3].ui / admin-path: Microsoft Defender portal > Settings > Cloud Apps > Connected apps > App Connectors > +Connect an app starts connector setup. | Found: In the Microsoft Defender Portal, select Settings. Then choose Cloud Apps. Under Connected apps, select App Connectors. In the App connectors page, select +Connect an app, followed by Dropbox. | Fix: Keep the generic path and append to the note: 'For Dropbox, select Dropbox, enter the connector name and admin email, then select Connect Dropbox on Follow the link and authorize access on the Dropbox sign-in page. Follow each other app's connector guide.' The general connector page also documents an alternate entry at Cloud Apps > Connected apps > Connect an app or Add a new connector. | Source: https://learn.microsoft.com/defender-cloud-apps/protect-dropbox
-- [contradicted, minor] Cost and licensing: Watching spend / consistency: The Usage center is represented in the controls table. | Found: Prose: 'Purview has a Usage center (controls table)'. The table lists 'Insider Risk Management > Reports > Pay-as-you-go', but contains no Usage center row. | Fix: Remove '(controls table)' after 'Usage center'; do not add a control row.
+- [supported, minor] Cost and licensing: Watching spend / behaviour: Purview has a Usage center for monitoring billing usage. | Found: The Microsoft Purview Usage center feature is in preview. The Usage center in the Microsoft Purview portal helps you understand and manage your usage for both billing models. | Fix: Replace 'Purview has a Usage center' with 'Purview has a Usage center in preview' and add https://learn.microsoft.com/purview/purview-billing-usage to sources. | Source: https://learn.microsoft.com/purview/purview-billing-usage
+- [supported, minor] controls[1].ui / admin-path: The printed Data leaks policy creation route reaches the exfiltration triggering-event option. | Found: On the Users and groups page, select one of the following options: Include all users and groups Include specific users and groups On the Content to prioritize page, assign the sources to prioritize, if needed. | Fix: Complete the path as 'Insider Risk Management > Policies > Create policy > Policy template > policy category > Data leaks > Users and groups > Include specific users and groups > Content to prioritize > I don't want to specify priority content right now > Triggers for this policy > User performs an exfiltration activity triggering event'. The omitted user choice sets scope; the existing note already supplies the priority-content choice. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
+- [supported, minor] controls[2].ui / admin-path: Microsoft Purview portal > Settings > Account details starts the documented subscription-based pay-as-you-go setup. | Found: This can also be done from Settings > Account details. Select your active Azure subscription from the list. Select the resource group. | Fix: Complete the path as 'Settings > Account details > Azure subscription > resource group', preserving the Global Administrator and preview notes. | Source: https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement
+- [supported, minor] controls[3].ui / admin-path: Settings > Cloud Apps > Connected apps > App Connectors > +Connect an app in Microsoft Defender starts app connector setup. | Found: In the Microsoft Defender Portal, select Settings. Then choose Cloud Apps. Under Connected apps, select App Connectors. In the App connectors page, select +Connect an app, followed by Dropbox. | Fix: Keep the generic path and append to the note: 'For Dropbox, select Dropbox, enter the connector name and admin email, then select Connect Dropbox on Follow the link and authorize access on the Dropbox sign-in page. Follow each other app's connector guide.' The cited general connector guide also gives 'Cloud Apps > Connected apps > Connect an app' or 'Add a new connector' as an entry route. | Source: https://learn.microsoft.com/defender-cloud-apps/protect-dropbox
+- [contradicted, minor] Cost and licensing: Watching spend / consistency: The Usage center mentioned in the prose is represented in the controls table. | Found: Prose: 'Purview has a Usage center (controls table)'. The table lists 'Insider Risk Management > Reports > Pay-as-you-go' but has no Usage center row. | Fix: Remove '(controls table)' after 'Usage center'; do not add a control row.
 -->

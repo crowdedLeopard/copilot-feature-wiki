@@ -34,8 +34,8 @@ sources:
   - title: "Manage site creation in SharePoint"
     url: "https://learn.microsoft.com/sharepoint/manage-site-creation"
     kind: "learn"
-  - title: "Set up Viva Connections"
-    url: "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center"
+  - title: "What's new for SharePoint home sites"
+    url: "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements#create-and-designate-home-sites-directly-from-the-sharepoint-admin-center"
     kind: "learn"
   - title: "Set-SPOTenant"
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant"
@@ -69,7 +69,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "SharePoint admin center"
-      path: "Settings > Site creation > Control site creation from tools"
+      path: "Settings > Site creation > Control site creation from tools > Allow"
       docs: "https://learn.microsoft.com/sharepoint/manage-site-creation"
     api:
       kind: "powershell"
@@ -88,8 +88,8 @@ controls:
     scope: "tenant"
     ui:
       surface: "SharePoint admin center"
-      path: "Settings > Home sites > Add"
-      docs: "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center"
+      path: "Settings > SharePoint apps > Home sites > + Add > Use an existing communication site"
+      docs: "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements#create-and-designate-home-sites-directly-from-the-sharepoint-admin-center"
     api:
       kind: "powershell"
       call: "Set-SPOHomeSite -HomeSiteUrl <home site URL>"
@@ -105,7 +105,7 @@ controls:
     note: "Needs site owner permission (or higher) on the home site; changes can take up to 24 hours to reach users."
 confidence: "medium"
 created: "2026-11-28"
-updated: "2026-11-28"
+updated: "2026-12-22"
 roadmapModified: "2026-10-12T23:01:05"
 changes:
   - date: "2026-11-28"
@@ -120,19 +120,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 64 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-22"
+    note: "Corrected the home site control: its path is now Settings > SharePoint apps > Home sites > + Add > Use an existing communication site, linked to What's new for SharePoint home sites; the site creation path now ends at Allow."
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-22"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
-  unconfirmed: 1
+  claims: 57
+  confirmed: 57
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "082bdc8191ed2698fd5183b23c6fcf23"
+  attempts: 0
+  hash: "c5e4201646d92892c24347005f3ab42b"
 ---
 
 ## What's changing
@@ -184,7 +188,7 @@ The support load is the main exposure. Build makes site creation prominent, whic
 ## Governance guidance
 
 ### Before rollout
-- Check in the SharePoint admin centre under **Settings > Home sites** whether the tenant has a home site; you need one to enable global navigation in the app bar.
+- Check in the SharePoint admin centre under **Settings > SharePoint apps > Home sites** whether the tenant has a home site; you need one to enable global navigation in the app bar.
 - Decide whether users should create sites from Build, and set **Control site creation from tools** under **Settings > Site creation** to match.
 - Test SPFx application customisers that use top or bottom placeholders on the home site and key intranet sites, and choose a value for `-DisableSpfxTopBottomPlaceholdersInElevatedContent`.
 - List the classic sites users depend on; the app bar will not appear on them.
@@ -207,9 +211,9 @@ The support load is the main exposure. Build makes site creation prominent, whic
 <tbody>
 <tr><td data-label="Control"><strong>Whether the new SharePoint experience is turned on or deferred for the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether individual app bar destinations such as Publish and Build can be hidden</strong><br><small>Tenant</small><br><small class="controls__note">The app bar page states that specific app bar tabs can't be disabled and the app bar can't be disabled on specific sites.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether users can create sites from SharePoint, including from Build</strong><br><small>Tenant</small><br><small class="controls__note">Covers sites created from SharePoint, OneDrive, PnP PowerShell and the REST API; does not stop Microsoft 365 group creation. SharePoint Administrator.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Settings › Site creation › Control site creation from tools <a href="https://learn.microsoft.com/sharepoint/manage-site-creation" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -SelfServiceSiteCreationDisabled $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create sites from SharePoint, including from Build</strong><br><small>Tenant</small><br><small class="controls__note">Covers sites created from SharePoint, OneDrive, PnP PowerShell and the REST API; does not stop Microsoft 365 group creation. SharePoint Administrator.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Settings › Site creation › Control site creation from tools › Allow <a href="https://learn.microsoft.com/sharepoint/manage-site-creation" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -SelfServiceSiteCreationDisabled $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Where SPFx top and bottom placeholders render in relation to elevated content</strong><br><small>Tenant</small><br><small class="controls__note">True renders the placeholders outside the elevated content area; false (the default) renders them inside it.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -DisableSpfxTopBottomPlaceholdersInElevatedContent $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which communication site is a SharePoint home site, needed for global navigation</strong><br><small>Tenant</small><br><small class="controls__note">SharePoint admin or higher.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Settings › Home sites › Add <a href="https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOHomeSite -HomeSiteUrl &lt;home site URL&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohomesite" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which communication site is a SharePoint home site, needed for global navigation</strong><br><small>Tenant</small><br><small class="controls__note">SharePoint admin or higher.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Settings › SharePoint apps › Home sites › + Add › Use an existing communication site <a href="https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements#create-and-designate-home-sites-directly-from-the-sharepoint-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOHomeSite -HomeSiteUrl &lt;home site URL&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohomesite" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the app bar shows the organisation's global navigation</strong><br><small>Site</small><br><small class="controls__note">Needs site owner permission (or higher) on the home site; changes can take up to 24 hours to reach users.</small></td><td data-label="Admin UI"><strong>SharePoint home site</strong><br>Settings › Global navigation › Enable global navigation <a href="https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-bar" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -232,12 +236,4 @@ Microsoft Learn documents no setting that turns the new experience off, and Micr
 risk: Low. The change is to SharePoint's home page, app bar and theming; Microsoft's page for it describes no new data source or permission, and site creation from SharePoint stays under the existing Site creation setting.
 cost: Low. Users need a licence that includes SharePoint, and Microsoft publishes no separate licence for the interface redesign; creating sites with AI from Build needs a Copilot licence, and creating entire sites with Copilot in SharePoint consumes Copilot Credits. The redesign's known cost is admin time for navigation, customisation testing and user communication.
 impact: High. SharePoint users see it as soon as it arrives: the SharePoint home page is replaced with Discover and the app bar is redesigned.
--->
-
-<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[4].ui; Governance guidance / admin-path: The home-site row's cited documentation supplies the SharePoint admin center > Settings > Home sites > Add route. | Found: Searched: 'SharePoint admin center Settings Home sites Add set home site'. Opened set-up-admin-center twice: it redirects to sharepoint-app-in-teams-plan, which lacks those steps. Opened home-sites-improvements, which documents the route. Search retains an older excerpt at the former URL. | Fix: Change controls[4].ui.docs and its rendered Learn link to 'https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements#create-and-designate-home-sites-directly-from-the-sharepoint-admin-center' and cite that page in sources. Set the path to 'Settings > SharePoint apps > Home sites > + Add > Use an existing communication site', updating the rendered row accordingly. That page documents the route; the existing link now redirects to a planning article without the control's steps.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance guidance / admin-path: The site creation control is at SharePoint admin center > Settings > Site creation > Control site creation from tools. | Found: Go to Settings in the SharePoint admin center ... Select Site creation. ... To allow users to create sites, select Allow under Control site creation from tools. | Fix: Extend controls[2].ui.path to 'Settings > Site creation > Control site creation from tools > Allow' and use that completed path in the rendered table and corresponding guidance, as documented at https://learn.microsoft.com/sharepoint/manage-site-creation. | Source: https://learn.microsoft.com/sharepoint/manage-site-creation
 -->
