@@ -88,15 +88,17 @@ changes:
     note: "Corrected the image-generation row: added its preview Microsoft Graph automation (Tenant Configuration Management applyOnce); named the Microsoft Copilot app; added the Create support guide's licence note."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -185,8 +187,8 @@ cost: Low. Microsoft publishes no separate licence or meter for the Scatter effe
 impact: Low. Only users who open the image editor in Copilot Chat or work in the Create module see the new effect, and they choose whether to use it.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the imagegeneration resource through an applyOnce baseline. | Found: Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode. | Fix: Append this sentence to controls[1].note and the matching rendered table note: 'The request body sets mode to applyOnce and baseline.resources[].properties.value to "1" (block) or "0" (retain), using resourceType microsoft.copilot.imagegeneration and resourceVersion 1.' These properties are already correctly explained below the table. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[1].api; rendered controls table; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the imagegeneration resource through an applyOnce baseline. | Found: Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode. | Fix: Append to controls[1].note and the matching rendered note: 'The request body sets mode to applyOnce and baseline.resources[].properties.value to "1" (block) or "0" (retain), using resourceType microsoft.copilot.imagegeneration and resourceVersion 1.' The prose below already explains these verified properties. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

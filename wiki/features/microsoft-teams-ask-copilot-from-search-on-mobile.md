@@ -87,10 +87,12 @@ changes:
     note: "Corrected the Teams admin center control note: organisations not yet migrated to unified app management must allow or block the app in both the Teams admin center and Integrated apps in the Microsoft 365 admin center."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-20"
+  date: "2026-12-22"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"

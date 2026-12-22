@@ -114,10 +114,12 @@ changes:
     note: "Corrected the DLP licensing: the Copilot DLP page requires an E5 licence to configure the sensitivity-label condition, now stated in Cost and licensing, the checklist and the cost rationale."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -227,8 +229,8 @@ cost: Low. Indirect work includes reviewing permissions and DLP; the recommended
 impact: Medium. Anyone using Copilot to create presentations in PowerPoint for the web can name a file in a prompt instead of attaching it, so the change reaches deck authors, not only admins.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Purview route through Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations reaches the Copilot policy location. | Found: Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**. 3. Select the **Custom** template, then **Custom policy**. 4. On the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on. | Fix: Extend controls[2].ui.path to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > Add condition > Content contains > Add > Sensitivity labels'. The wizard steps after selecting locations are documented at https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external; cite that page alongside the existing Copilot-specific source. Keep the note identifying the sensitivity-label condition. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed Purview route through Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations reaches the Copilot policy location. | Found: Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**. Select the **Custom** template, then **Custom policy**. On the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on. | Fix: The path reaches the right policy location but stops before its sensitivity-label condition. Extend controls[2].ui.path to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > Add condition > Content contains > Add > Sensitivity labels'. The wizard steps after Locations are documented at https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external; cite that page alongside the existing Copilot-specific source. Keep the note identifying the sensitivity-label condition. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

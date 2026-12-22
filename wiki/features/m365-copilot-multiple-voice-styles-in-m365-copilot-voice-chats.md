@@ -66,15 +66,17 @@ changes:
     note: "Corrected the Microsoft Copilot licence statement to the requirements page's wording (no qualifying Microsoft 365 subscription needed) and attributed the Copilot Chat (Basic) entitlement to the Copilot overview."
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-20"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -175,8 +177,8 @@ cost: Low. Plan for indirect admin and help-desk time for communication. No sepa
 impact: Low. Only users who start voice chats will notice a new choice of voice, and the roadmap lists no change to what voice chat can reach or do.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure; rationale: risk / behaviour: Microsoft's Windows page says no user or Copilot audio is stored. | Found: No user or Copilot audio is stored. | Fix: Keep the attribution to the Windows page, then add: 'Microsoft's voice FAQ qualifies this: if feedback is turned on, conversation audio is temporarily stored for feedback and deleted after 48 hours.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64. Qualify the rationale's 'store no audio' wording with 'apart from temporary feedback audio storage described in the voice FAQ'. The cited page supports the claim, but the second Microsoft page gives this exception. | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
+- [supported, minor] Risk assessment: Data exposure; rationale: risk / behaviour: Microsoft's Windows page says no user or Copilot audio is stored. | Found: No user or Copilot audio is stored. | Fix: Keep the Windows-page attribution, then add: 'Microsoft's voice FAQ qualifies this: if feedback is turned on, conversation audio is temporarily stored for feedback and deleted after 48 hours.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64. In rationale: risk, replace 'store no audio' with 'store no audio apart from temporary feedback audio storage described in Microsoft's voice FAQ'. | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
 -->

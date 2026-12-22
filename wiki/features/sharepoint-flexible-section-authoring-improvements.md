@@ -34,6 +34,9 @@ sources:
   - title: "Set-SPOTenant"
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant"
     kind: "learn"
+  - title: "Update settings"
+    url: "https://learn.microsoft.com/graph/api/sharepointsettings-update?view=graph-rest-1.0"
+    kind: "learn"
   - title: "SharePoint: Flexible Section Authoring Improvements"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=567889"
     kind: "roadmap"
@@ -51,11 +54,14 @@ controls:
       surface: "SharePoint admin center"
       path: "Settings > Pages > Allow users to create new modern pages"
       docs: "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages"
-    api: null
-    note: "Today's nearest control, not a control over Flexible Sections: it governs page creation, and users can still add pages from other modern pages. Requires at least SharePoint Administrator."
+    api:
+      kind: "graph"
+      call: "PATCH /v1.0/admin/sharepoint/settings"
+      docs: "https://learn.microsoft.com/graph/api/sharepointsettings-update?view=graph-rest-1.0"
+    note: "Today's nearest control, not a control over Flexible Sections: it governs page creation, and users can still add pages from other modern pages. Requires at least SharePoint Administrator. The request body sets isSitePagesCreationEnabled."
 confidence: "medium"
 created: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-22"
 roadmapModified: "2026-07-20T22:37:15"
 changes:
   - date: "2026-12-09"
@@ -68,19 +74,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 46 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-22"
+    note: "Corrected the modern page creation control: its automation is the Microsoft Graph call PATCH /v1.0/admin/sharepoint/settings, whose request body sets isSitePagesCreationEnabled."
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-21"
-  version: 2
+  status: "verified"
+  date: "2026-12-22"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 45
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "3932734544b3b24c80f9971d488b8178"
+  contradicted: 0
+  attempts: 0
+  hash: "c6897402466830a6e9276fcd84dbc351"
 ---
 
 ## What's changing
@@ -149,7 +159,7 @@ The SharePoint service description lists Pages and Web parts among the features 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant-wide switch for Flexible Sections or their new authoring tools</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft documents neither an admin centre setting nor a Set-SPOTenant parameter for Flexible Sections at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether users can create new modern pages from Site Pages, Site contents and the Settings menu</strong><br><small>Tenant</small><br><small class="controls__note">Today's nearest control, not a control over Flexible Sections: it governs page creation, and users can still add pages from other modern pages. Requires at least SharePoint Administrator.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Settings › Pages › Allow users to create new modern pages <a href="https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create new modern pages from Site Pages, Site contents and the Settings menu</strong><br><small>Tenant</small><br><small class="controls__note">Today's nearest control, not a control over Flexible Sections: it governs page creation, and users can still add pages from other modern pages. Requires at least SharePoint Administrator. The request body sets isSitePagesCreationEnabled.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Settings › Pages › Allow users to create new modern pages <a href="https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/admin/sharepoint/settings</code> <a href="https://learn.microsoft.com/graph/api/sharepointsettings-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -166,10 +176,4 @@ Microsoft documents no tenant or site setting that turns Flexible Sections or th
 risk: Low. These are page-editor tools for authors; Microsoft describes conversion to a Flexible Section as non-destructive.
 cost: Low. Pages are listed in the SharePoint service description as available in every plan that includes SharePoint; the only cost is the time to brief page authors.
 impact: Medium. Page and news authors notice the new guides and the conversion option.
--->
-
-<!-- verifier-findings (2026-12-21, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].api; Governance controls: table / absence: Automation for the tenant-wide modern-page creation setting is not yet documented. | Found: PATCH https://graph.microsoft.com/v1.0/admin/sharepoint/settings ... isSitePagesCreationEnabled | Boolean | Indicates whether creating new modern pages is allowed on SharePoint sites. | Fix: Replace controls[1].api null with kind 'graph', call 'PATCH /v1.0/admin/sharepoint/settings', and docs 'https://learn.microsoft.com/graph/api/sharepointsettings-update?view=graph-rest-1.0'. Append to the row note: 'The request body sets isSitePagesCreationEnabled.' Reflect the same call in the rendered table and cite this reference. | Source: https://learn.microsoft.com/graph/api/sharepointsettings-update?view=graph-rest-1.0
 -->

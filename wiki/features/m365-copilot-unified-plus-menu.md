@@ -115,15 +115,17 @@ changes:
     note: "Corrected the Microsoft Copilot licence statement (no qualifying Microsoft 365 subscription needed), cited the Copilot overview for Copilot Chat eligibility, added Policy configurations to the web search path, and removed two statements about what the menu shows."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-17"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0

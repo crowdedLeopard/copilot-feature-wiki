@@ -120,15 +120,17 @@ changes:
     note: "Qualified the EU Data Boundary statements: all processing stays in the boundary only when eligible customers select Models hosted within the EU and disable flex routing."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 69
+  claims: 75
+  confirmed: 74
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -232,9 +234,10 @@ cost: Low. Microsoft Learn ties the Word Agent to the paid Microsoft 365 Copilot
 impact: Medium. Users with a paid Microsoft 365 Copilot licence see the agent in the Microsoft Copilot app where Anthropic models are enabled; staff without that licence, and tenants with Anthropic switched off, do not.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: Microsoft-installed agents / behaviour: The Word, Excel and PowerPoint Agents are installed by Microsoft. | Found: Word, Excel, and PowerPoint Agents in the Microsoft Copilot app are installed by Microsoft. | Fix: After the installation statement, add: 'The feature page says these agents are installed by Microsoft, although the general installation page still says only Researcher and Analyst are deployed this way.' The differing page is https://learn.microsoft.com/copilot/manage/copilot-agent-install, which says 'Currently, only Researcher and Analyst are deployed this way.' | Source: https://learn.microsoft.com/copilot/manage/wordexcelppt-agents
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist's EU-hosted-model selection and flex-routing controls are represented in the governance controls table. | Found: Checklist: 'must select Models hosted within the EU and disable flex routing'; table: Anthropic user access, tenant provider disablement, agent blocking and license assignment only. | Fix: The checklist's 'Models hosted within the EU' selection and 'disable flex routing' instruction have no corresponding control rows. Remove that instruction from the Before rollout checklist; retain the verified explanation of both prerequisites in Why it matters and Risk assessment.
+- [supported, minor] What's changing: Microsoft-installed agents / behaviour: Microsoft installs the Word, Excel and PowerPoint Agents. | Found: Word, Excel, and PowerPoint Agents in the Microsoft Copilot app are installed by Microsoft. | Fix: After the installation statement, add: 'The feature page says these agents are installed by Microsoft, although the general installation page still says only Researcher and Analyst are deployed this way.' The differing page is https://learn.microsoft.com/copilot/manage/copilot-agent-install. | Source: https://learn.microsoft.com/copilot/manage/wordexcelppt-agents
+- [supported, minor] Cost and licensing: Meter / cost: The licence comparison names Copilot Cowork, Copilot Code and Autopilot under usage-based billing, but does not name the Word Agent. | Found: Includes access to Cowork, Code, Autopilot, and other agents that use web and work data ... Usage is billed based on consumption. | Fix: Replace the comparison sentence with: 'Microsoft's licence comparison names Cowork, Code, Autopilot and other agents that use web and work data under usage-based billing; it does not name the Word Agent or settle its billing.' Retain https://learn.microsoft.com/copilot/plan/copilot-overview as the source. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The governance checklist's EU-hosted-model selection and flex-routing controls are represented in the controls table. | Found: Checklist: 'must select Models hosted within the EU and disable flex routing'; table: Anthropic user access, tenant provider disablement, agent blocking and licence assignment only. | Fix: Remove the 'For all processing to remain within the EU Data Boundary' sentence and the following flex-routing sentence from the Before rollout checklist. Retain the verified explanation of both prerequisites in Why it matters and Risk assessment.
 -->

@@ -9,8 +9,8 @@ status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","Desktop","iOS","Mac","Web"]
-targetDate: "January CY2027"
-previewDate: "December CY2026"
+targetDate: "April CY2027"
+previewDate: "April CY2027"
 risk: "medium"
 cost: "low"
 impact: "medium"
@@ -72,8 +72,8 @@ controls:
     note: "Microsoft Learn documents no such control at the time of writing (December 2026); MC1574663 says no action is required."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-12-21"
-roadmapModified: "2026-11-20T23:20:27"
+updated: "2026-12-22"
+roadmapModified: "2026-12-22T00:09:31"
 changes:
   - date: "2026-11-22"
     note: "First briefing: roadmap describes Facilitator follow-up mode; Learn does not yet, so default, licence detail and controls specific to it are not stated."
@@ -99,19 +99,23 @@ changes:
     note: "Corrected after the independent check: replaced the claim that users must @mention Facilitator before it answers with what the setup page says, and fixed the checklist path; rollout updated to MC1574663's revised dates (Public Preview from early April 2027), so the action is now prepare."
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
-version: 5
+  - date: "2026-12-22"
+    note: "Roadmap record now targets April CY2027 for both preview and release, matching MC1574663's revised rollout; text updated to the new dates."
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+version: 6
 verification:
-  status: "verified"
-  date: "2026-12-21"
-  version: 5
+  status: "verified-with-gaps"
+  date: "2026-12-22"
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 79
+  claims: 75
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
-  hash: "d32879afe3eb22111fa6046b316f9104"
+  hash: "a8b23da157dc9b5f5b064835e33e5466"
 ---
 
 ## What's changing
@@ -120,13 +124,13 @@ Facilitator, the AI meeting agent in Microsoft Teams, will answer follow-up mess
 
 The notice says the experience will be available to Copilot-licensed users in meetings where Facilitator is enabled, and that no action is required. Microsoft Learn does not yet describe follow-up mode; the [Facilitator setup page](https://learn.microsoft.com/microsoftteams/facilitator-teams) still says licensed users interact with the agent by mentioning it in the chat. What follows about follow-up behaviour comes from the notice and the roadmap item.
 
-MC1574663, updated on 21 December 2026, gives the rollout as: Public Preview (Worldwide) begins early April 2027 (previously mid-December 2026) and is expected to complete by mid-April 2027; General Availability (Worldwide) begins mid-April 2027 (previously late January) and is expected to complete by late April 2027. The notice sets no act-by date. The roadmap record gives the status In development, a preview date of December CY2026 and a target date of January CY2027, with release phases General Availability and Preview, the Worldwide (Standard Multi-Tenant) cloud, and Android, Desktop, iOS, Mac and Web. The notice's dates are later than the record's.
+MC1574663, updated on 21 December 2026, gives the rollout as: Public Preview (Worldwide) begins early April 2027 (previously mid-December 2026) and is expected to complete by mid-April 2027; General Availability (Worldwide) begins mid-April 2027 (previously late January) and is expected to complete by late April 2027. The notice sets no act-by date. The roadmap record gives the status In development, with a preview date and a target date of April CY2027, release phases General Availability and Preview, the Worldwide (Standard Multi-Tenant) cloud, and Android, Desktop, iOS, Mac and Web.
 
 ## Why it matters
 
 The Facilitator setup page describes licensed users interacting with the agent by mentioning it in chat. With follow-up mode, Facilitator itself judges which messages are for it, and Learn says its responses appear in the meeting's conversation for everyone to see. Expect some replies that participants did not ask for, and some questions it stays silent on, and expect users to ask the help desk why.
 
-The notice describes the mode as arriving for Copilot-licensed users in meetings where Facilitator is enabled, with no action required, and Learn says Facilitator is allowed by default. If nobody acts, follow-up mode reaches those users during the rollout. The only documented way to keep it out of meetings is to restrict Facilitator itself.
+The notice describes the mode as arriving for Copilot-licensed users in meetings where Facilitator is enabled, with no action required, and Learn says Facilitator is allowed by default. If nobody acts, follow-up mode reaches those users during the rollout. Microsoft Learn documents no setting for follow-up mode alone, so the way to keep it out of meetings is to restrict Facilitator itself.
 
 ## Risk assessment
 
@@ -165,7 +169,7 @@ Microsoft publishes no separate price, meter or licence for follow-up mode. The 
 
 **Clouds and platforms:** the record lists Worldwide (Standard Multi-Tenant) and Android, Desktop, iOS, Mac and Web.
 
-**Rollout:** Public Preview from early April 2027, General Availability from mid-April 2027 (MC1574663).
+**Rollout:** Public Preview from early April 2027, General Availability from mid-April 2027 (MC1574663); the roadmap record targets April CY2027 for both.
 
 ## Governance guidance
 
@@ -212,6 +216,13 @@ The Facilitator setup page's section on managing Facilitator skills documents on
 
 <!-- rationale
 risk: Medium. Facilitator will decide for itself whether an untagged message is meant for it and reply for everyone in the chat to see, and Purview marks data loss prevention and sensitivity labels as not supported for Facilitator AI interactions.
-cost: Low. Learn says Facilitator is included with a Microsoft Copilot licence, so the known cost is admin and support time; nothing specific to follow-up mode is priced or metered.
+cost: Low. Learn says Facilitator is included with a Microsoft Copilot licence, so the known cost is admin and support time; Microsoft publishes no separate price or meter for follow-up mode.
 impact: Medium. Copilot-licensed users in meetings where Facilitator is enabled notice the change, and everyone in those meeting chats sees Facilitator's replies.
+-->
+
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance guidance: After rollout / record: The final checklist describes General Availability in late April 2027 as a settled milestone. | Found: General Availability (Worldwide): We will begin rolling out mid-April 2027 (previously late January) and expect to complete by late April 2027 (previously late January). | Fix: Replace the final checklist bullet with: 'Recheck the Facilitator setup page on Learn for a follow-up mode setting after General Availability rollout, which MC1574663 currently expects to complete by late April 2027.'
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: Impact is medium even though the verified change alters default conversational behaviour without administrator action. | Found: impact: "medium"; defaultState: "on". 'If nobody acts, follow-up mode reaches those users during the rollout.' The assessment scale assigns high to 'a change to default behaviour'. | Fix: Set impact to 'high' and replace the impact rationale with: 'High. This changes default conversational behaviour for Copilot-licensed users in meetings where Facilitator is enabled, and everyone in those meeting chats sees Facilitator's replies.'
 -->

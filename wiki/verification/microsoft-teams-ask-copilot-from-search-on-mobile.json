@@ -3,7 +3,7 @@
   "roadmapId": 571299,
   "title": "Microsoft Teams: Ask Copilot from search on mobile",
   "status": "verified",
-  "date": "2026-12-20",
+  "date": "2026-12-22",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,98 +22,54 @@
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing accurately reports Microsoft's automatic rollout notice and the roadmap's launched status. The app-management path, PowerShell call, licensing background and corrected requirement to manage non-migrated tenants in both admin centres are supported; the search-specific control and eligibility gaps remain appropriately qualified.",
+  "summary": "The briefing matches the launched roadmap record and Microsoft's automatic rollout notice. Current Microsoft Learn pages support the licensing background and app-management controls, including managing both admin centres before unified app management migration; searches did not resolve the narrowly stated search-entry control and eligibility gaps.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Teams mobile search adds an Ask Copilot suggestion and a search-results entry point.",
+      "claim": "Microsoft Teams adds Ask Copilot entry points to mobile search.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "As you type in the Teams search bar, you'll see an option to ask Copilot alongside search results. You can also select Ask Copilot from the search results page to turn your query into a Copilot conversation",
+      "quote": "Microsoft Teams: Ask Copilot from Search on Mobile",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing; Governance guidance: At rollout",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "A suggestion appears after the user types two or more words in the search box.",
+      "claim": "The roadmap product is Microsoft Teams.",
       "status": "supported",
-      "source": "Message Center post MC1523087",
-      "quote": "As users type two or more words in the search box, a suggestion to ask Copilot appears alongside usual search suggestions.",
+      "source": "roadmap record",
+      "quote": "\"products\": [\n    \"Microsoft Teams\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing",
+      "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "The Ask Copilot suggestion appears alongside usual search suggestions.",
+      "claim": "The listed platforms are Android and iOS.",
       "status": "supported",
-      "source": "Message Center post MC1523087",
-      "quote": "a suggestion to ask Copilot appears alongside usual search suggestions.",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Android\",\n    \"iOS\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "record",
-      "claim": "After users press Enter, an Ask Copilot button remains at the top of the search results page.",
-      "status": "supported",
-      "source": "Message Center post MC1523087",
-      "quote": "After users press Enter, an Ask Copilot button remains available at the top of the search results page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "summary; What's changing; Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "Selecting either entry opens Copilot with the user's typed query, making the search text a Copilot prompt.",
-      "status": "supported",
-      "source": "Message Center post MC1523087",
-      "quote": "Selecting either option opens Copilot with the user's query",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "Users can get answers without leaving the Teams mobile search flow.",
-      "status": "supported",
-      "source": "Message Center post MC1523087",
-      "quote": "Users can ask Copilot without leaving the Teams mobile search flow.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "Users can ask follow-up questions in the same flow with search context retained.",
-      "status": "supported",
-      "source": "Message Center post MC1523087",
-      "quote": "Users can also ask follow-up questions in the same flow, retaining the context of what they searched for.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
+      "n": 5,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is November CY2026.",
@@ -124,54 +80,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "Android is a platform for this change.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "iOS is a platform for this change.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
+      "n": 6,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap provides no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -179,7 +91,29 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as the cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-12-01T23:59:32.",
@@ -190,10 +124,87 @@
       "fix": null
     },
     {
+      "n": 10,
+      "where": "summary; What's changing; Risk assessment: Change & support",
+      "type": "record",
+      "claim": "There are two search entry points: a suggestion and an Ask Copilot button.",
+      "status": "supported",
+      "source": "Message Center post MC1523087",
+      "quote": "Microsoft Teams mobile is adding two ways to ask Copilot from search:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "The suggestion appears when users type two or more words in the search box.",
+      "status": "supported",
+      "source": "Message Center post MC1523087",
+      "quote": "As users type two or more words in the search box, a suggestion to ask Copilot appears alongside usual search suggestions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The Copilot suggestion appears alongside usual search suggestions.",
+      "status": "supported",
+      "source": "Message Center post MC1523087",
+      "quote": "a suggestion to ask Copilot appears alongside usual search suggestions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "After users press Enter, the Ask Copilot button remains at the top of the search results page.",
+      "status": "supported",
+      "source": "Message Center post MC1523087",
+      "quote": "After users press Enter, an Ask Copilot button remains available at the top of the search results page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "Selecting either entry opens Copilot with the user's query, turning search text into a prompt.",
+      "status": "supported",
+      "source": "Message Center post MC1523087",
+      "quote": "Selecting either option opens Copilot with the user's query",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Users can obtain answers without leaving the Teams mobile search flow.",
+      "status": "supported",
+      "source": "Message Center post MC1523087",
+      "quote": "Users can ask Copilot without leaving the Teams mobile search flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 16,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Users can ask follow-up questions in the same flow while retaining search context.",
+      "status": "supported",
+      "source": "Message Center post MC1523087",
+      "quote": "Users can also ask follow-up questions in the same flow, retaining the context of what they searched for.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "summary; What's changing; Scope; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Microsoft's notice gives mid-November 2026 as the rollout start.",
+      "claim": "Microsoft's notice says rollout begins in mid-November 2026.",
       "status": "supported",
       "source": "Message Center post MC1523087",
       "quote": "We will begin rolling out in mid-November 2026",
@@ -201,8 +212,8 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Risk assessment: Change & support; Scope; Governance guidance: After rollout",
+      "n": 18,
+      "where": "What's changing; Scope; Governance guidance: After rollout",
       "type": "record",
       "claim": "Microsoft expects rollout completion by late November 2026.",
       "status": "supported",
@@ -212,10 +223,21 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 19,
+      "where": "Scope",
+      "type": "record",
+      "claim": "The Message Center rollout is described as General Availability worldwide.",
+      "status": "supported",
+      "source": "Message Center post MC1523087",
+      "quote": "General Availability (Worldwide)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice sets no act-by date.",
+      "claim": "The supplied notice sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1523087",
       "quote": "Act by: none",
@@ -223,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 21,
       "where": "summary; What's changing",
       "type": "record",
       "claim": "Microsoft says no admin action is required.",
@@ -234,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 22,
       "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
       "type": "default",
-      "claim": "The default state is on: the entry appears automatically when rollout reaches the organisation.",
+      "claim": "The default state is on: the feature turns on automatically when rollout reaches the organisation.",
       "status": "supported",
       "source": "Message Center post MC1523087",
       "quote": "The feature turns on automatically when rollout reaches your organization",
@@ -245,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "front matter: licensing.notes; Why it matters; Cost and licensing; rationale: cost",
       "type": "record",
-      "claim": "The notice says the feature follows existing Copilot licensing.",
+      "claim": "The feature follows existing Copilot licensing.",
       "status": "supported",
       "source": "Message Center post MC1523087",
       "quote": "follows existing Copilot licensing and admin controls.",
@@ -256,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "Why it matters; Risk assessment: Security & identity; rationale: risk",
       "type": "record",
-      "claim": "The notice says existing Copilot admin controls apply.",
+      "claim": "The feature follows existing Copilot admin controls.",
       "status": "supported",
       "source": "Message Center post MC1523087",
       "quote": "follows existing Copilot licensing and admin controls.",
@@ -267,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
       "where": "Why it matters; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Microsoft suggests informing users.",
+      "claim": "Microsoft suggests informing users about the change.",
       "status": "supported",
       "source": "Message Center post MC1523087",
       "quote": "Admins may want to inform users",
@@ -278,7 +300,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 26,
       "where": "Why it matters; Governance guidance: Before rollout",
       "type": "record",
       "claim": "Microsoft suggests updating internal Teams mobile search guidance.",
@@ -289,43 +311,32 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 27,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn does not describe this particular Teams mobile search feature.",
+      "claim": "Microsoft Learn does not describe this specific Teams mobile search feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams mobile \"Ask Copilot\" search suggestion button licensing query context; \"Ask Copilot\" \"Teams\" \"search\" \"mobile\". Read search excerpts and Copilot requirements, overview and Manage Copilot Chat; results describe other search products, not this entry.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Why it matters; Risk assessment: Security & identity; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not specified whether the Copilot app or Integrated Apps block hides this search suggestion and button.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams mobile search Ask Copilot Integrated apps block Copilot app suggestion availability. Read Manage Copilot Chat and Teams manage-apps; MC1523087 names existing controls but none specifies whether the search entry disappears.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether data beyond the typed query is passed when this entry is selected.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams mobile \"Ask Copilot\" search suggestion button licensing query context; \"Ask Copilot\" \"Teams\" \"search\" \"mobile\". Read MC1523087, roadmap and search excerpts; they do not specify any additional transferred data.",
+      "quote": "Searched: \"571299\" \"Ask Copilot\"; \"Teams mobile search\" \"Copilot\". Read Learn results and opened copilot-overview, microsoft-copilot-requirements, manage-copilot-chat and microsoftteams/manage-apps; no description of this entry.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether selecting the search entry passes anything beyond the query text.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Ask Copilot\" \"search\" query data license pricing; \"Teams mobile search\" \"Copilot\". Read results, MC1523087, roadmap and copilot-overview; none specifies additional data passed by this entry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "Neither the roadmap nor the supplied notice describes Copilot taking actions on the user's behalf.",
+      "claim": "Neither the roadmap description nor the notice describes this feature taking actions on users' behalf.",
       "status": "supported",
       "source": "Message Center post MC1523087",
       "quote": "Selecting either option opens Copilot with the user's query, so users can get an answer and ask follow-up questions without leaving search.",
@@ -333,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 30,
       "where": "rationale: risk",
       "type": "record",
-      "claim": "The supplied notice describes no new data store.",
+      "claim": "The notice describes no new data store for this feature.",
       "status": "supported",
       "source": "Message Center post MC1523087",
       "quote": "Selecting either option opens Copilot with the user's query",
@@ -344,18 +355,139 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Scope",
-      "type": "record",
-      "claim": "The notice describes the rollout as General Availability (Worldwide).",
+      "n": 31,
+      "where": "controls[1].ui; controls[1].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No dedicated admin UI or API switch is documented for Ask Copilot in Teams mobile search.",
       "status": "supported",
-      "source": "Message Center post MC1523087",
-      "quote": "General Availability (Worldwide): We will begin rolling out in mid-November 2026 and expect to complete by late November 2026.",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Ask Copilot\" \"search\" \"mobile\" licensing control; \"Teams\" \"search\" \"Ask Copilot\" disable PowerShell Set-CsTeams. Opened manage-copilot-chat, microsoftteams/manage-apps and Update-M365TeamsApp; no search-only control.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 32,
+      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams apps > Manage apps > app > Allow or Block controls app availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Sign in to the Teams admin center and access **Teams apps** > **Manage apps**.\n2. Select the app on the **Manage apps** page and select **Allow** or **Block** option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "MicrosoftTeams PowerShell supports Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> to change app state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Update-M365TeamsApp\n    -Id <String>\n    [-IsBlocked <Boolean>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].note; Scope; Governance controls table",
+      "type": "role",
+      "claim": "The Teams admin center documentation requires the Teams Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "To use Teams admin center, you must have a Teams Administrator role. Some admins with a higher privilege role can accomplish agent and app governance tasks but we recommend using the lower privilege role where possible.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note; Governance controls table",
+      "type": "applicability",
+      "claim": "Before unified app management migration, administrators must allow or block the app in both Teams admin center and Microsoft 365 Integrated apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "If your organization isn't migrated to unified app management, allow or block the agent or app in Teams admin center and under the **Integrated apps** page in [Microsoft 365 admin center]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].governs; Governance controls",
+      "type": "applicability",
+      "claim": "Copilot Chat in Teams is managed through the Copilot app in Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "You can manage Copilot Chat in Teams through the Copilot app in the [Teams admin center]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "A single Copilot app is managed for all Teams users regardless of licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "As with other Teams apps, a single Copilot app is managed for all users, regardless of license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; Risk assessment: Security & identity; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether Teams app blocking or Integrated Apps blocking hides the mobile search suggestion and button.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Ask Copilot\" \"search\" \"mobile\" licensing control; \"Teams\" \"search\" \"Ask Copilot\" disable PowerShell Set-CsTeams. Opened manage-copilot-chat and microsoftteams/manage-apps; app access is documented, search-entry visibility is not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "Blocking Copilot through Integrated Apps is a tenant-wide control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "[Blocking Copilot through Integrated Apps](/en-us/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app) is a tenant-wide control",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The Integrated Apps Copilot block can be scoped to specific users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "you can scope to specific users or groups, including licensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "The Integrated Apps block covers Copilot in the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Manage Copilot Chat links to the Integrated Apps blocking instructions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "[Blocking Copilot through Integrated Apps](/en-us/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "The requirements page says users need a Microsoft Copilot licence for Microsoft Copilot.",
@@ -366,18 +498,7 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Users need licences for the Microsoft 365 apps and services where they plan to use Microsoft Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
+      "n": 44,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription.",
@@ -388,54 +509,76 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Users need licences for the Microsoft 365 apps and services where they plan to use Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Copilot Chat (Basic) is included with eligible Microsoft 365 licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "quote": "**Copilot Chat (Basic)** is the standalone baseline experience included with eligible Microsoft 365 licenses.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 47,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The mixed licensing model describes existing included Copilot Chat and licensed Copilot experiences, not a new feature-specific entitlement.",
+      "claim": "Mixed describes the existing Copilot licensing background without asserting which experience this search entry opens.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. Microsoft 365 Copilot (Premium) is the full add-on licensed experience",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot | Users need a Microsoft Copilot license. ... Microsoft Copilot Chat | A Microsoft Copilot license isn't required for Copilot Chat.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 48,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No separate licence requirement specific to this search entry is published.",
+      "claim": "Microsoft has not published a separate licence requirement specific to this search entry.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams mobile Ask Copilot search license price meter billing. Read Copilot requirements and overview, MC1523087 and search excerpts; existing Copilot licensing is stated, but no separate entitlement for this entry.",
+      "quote": "Searched: \"Teams\" \"Ask Copilot\" \"search\" \"mobile\" licensing control; \"Teams\" \"Ask Copilot\" \"search\" query data license pricing. Opened microsoft-copilot-requirements and copilot-overview; MC1523087 says existing licensing, not a separate licence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 49,
       "where": "Cost and licensing; Governance guidance: At rollout; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not stated which Copilot experience this entry opens for licensed and unlicensed users.",
+      "claim": "Microsoft has not stated which Copilot experience opens from Teams search for licensed and unlicensed users.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams mobile \"Ask Copilot\" search suggestion button licensing query context; Teams mobile Ask Copilot search license price meter billing. Read MC1523087, Copilot requirements and overview; none maps this entry to an experience by licence.",
+      "quote": "Searched: \"Teams\" \"Ask Copilot\" \"search\" query data license pricing; \"Teams mobile search\" \"Copilot\". Opened copilot-overview and microsoft-copilot-requirements; read MC1523087 and roadmap. None maps this entry to an experience by licence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 50,
+      "where": "Scope; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified which users see the suggestion or whether its visibility depends on a Copilot licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Ask Copilot\" \"search\" \"mobile\" licensing control; \"Teams mobile search\" \"Copilot\". Opened microsoft-copilot-requirements, copilot-overview and manage-copilot-chat; no search-suggestion eligibility rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
       "where": "Cost and licensing",
       "type": "record",
-      "claim": "Neither the roadmap record nor the notice states a meter.",
+      "claim": "Neither the roadmap record nor the notice states a meter for this feature.",
       "status": "supported",
       "source": "Message Center post MC1523087",
       "quote": "The feature turns on automatically when rollout reaches your organization and follows existing Copilot licensing and admin controls.",
@@ -443,29 +586,29 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "A meter specific to this Teams mobile search entry is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams mobile Ask Copilot search license price meter billing. Read requirements, overview, notice and excerpts from pay-as-you-go-meters and Copilot Search FAQ; agent meters and another search product do not specify a meter for this entry.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
+      "n": 52,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "A charge specific to this entry is not published.",
+      "claim": "Microsoft has not published a meter or charge specific to this mobile search entry.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams mobile Ask Copilot search license price meter billing. Read requirements, overview, notice and billing search excerpts; no price for this entry is stated, distinct from general Copilot and agent licensing.",
+      "quote": "Searched: \"Teams\" \"Ask Copilot\" \"search\" query data license pricing. Read Learn results including Copilot Search eligibility (a different app's search), and opened copilot-overview and microsoft-copilot-requirements; no search-entry-specific meter or charge.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 53,
+      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Low rates the known incremental communication and guidance effort, rather than asserting that Copilot itself has no licence cost.",
+      "status": "supported",
+      "source": "Message Center post MC1523087",
+      "quote": "follows existing Copilot licensing and admin controls. Admins may want to inform users and update internal Teams mobile search guidance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
       "where": "Scope",
       "type": "availability",
       "claim": "The requirements page lists supported Windows, Mac, web, Android and iOS clients for Copilot in Teams.",
@@ -476,162 +619,19 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 55,
       "where": "Scope",
-      "type": "behaviour",
-      "claim": "The requirements page says users must have a work or school account in Microsoft Entra ID.",
+      "type": "availability",
+      "claim": "The requirements page requires a work or school account in Microsoft Entra ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "Users must have a work or school account in Microsoft Entra ID.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Scope; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not specified which users see this suggestion or whether visibility requires a Copilot licence.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams mobile \"Ask Copilot\" search suggestion button licensing query context; Teams mobile Ask Copilot search license price meter billing. Read notice, requirements, overview and search excerpts; none specifies this entry's visibility by licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[0].note; Scope; Governance controls",
-      "type": "role",
-      "claim": "The Teams admin center page states the Teams Administrator role is needed to use that centre.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "To use Teams admin center, you must have a Teams Administrator role. Some admins with a higher privilege role can accomplish agent and app governance tasks",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[0].ui; Governance controls; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Teams admin center > Teams apps > Manage apps > app > Allow or Block controls app availability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. Select the app on the Manage apps page and select Allow or Block option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "MicrosoftTeams PowerShell documents Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> for changing app state.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Module: MicrosoftTeams PowerShell module. This cmdlet updates app state and app available values for the Microsoft Teams app. Update-M365TeamsApp -Id <String> [-IsBlocked <Boolean>]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Organisations not migrated to unified app management must allow or block the app in both admin centres.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "If your organization isn't migrated to unified app management, allow or block the agent or app in Teams admin center and under the Integrated apps page in Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[1].ui; controls[1].api; controls[1].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No dedicated tenant UI switch or automation for Ask Copilot in Teams mobile search is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams \"Ask Copilot\" mobile search disable admin control PowerShell MicrosoftTeams Graph; \"Ask Copilot\" \"search\" \"disable\". Read manage-apps, Manage Copilot Chat, Set-CsTeamsClientConfiguration and Set-CsTeamsMobilityPolicy; no dedicated switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Copilot Chat in Teams is managed through the Copilot app in the Teams admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
-      "quote": "You can manage Copilot Chat in Teams through the Copilot app in the Teams admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "A single Copilot app is managed for all users regardless of licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
-      "quote": "As with other Teams apps, a single Copilot app is managed for all users, regardless of license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "Blocking Copilot through Integrated Apps is a tenant-wide control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
-      "quote": "Blocking Copilot through Integrated Apps is a tenant-wide control",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The Integrated Apps control can be scoped to specific users or groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
-      "quote": "you can scope to specific users or groups, including licensed users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The Integrated Apps block covers the Microsoft Copilot app, Outlook and Copilot Chat on the web.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
-      "quote": "This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "The Integrated Apps block also blocks Copilot in Teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
-      "quote": "This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Manage Copilot Chat links to the Integrated Apps blocking instructions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
-      "quote": "[Blocking Copilot through Integrated Apps](/en-us/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app)",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-20T13:41:07.277Z",
+    "at": "2026-12-22T01:49:55.247Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -733,6 +733,12 @@
       "date": "2026-12-20",
       "status": "held",
       "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-20",
+      "status": "verified",
+      "version": 4,
       "model": "gpt-6.1-sol"
     }
   ]

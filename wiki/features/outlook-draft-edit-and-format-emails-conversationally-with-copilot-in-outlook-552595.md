@@ -99,15 +99,17 @@ changes:
     note: "Corrected after the independent check: the licensing model now reads Not yet published, as no Microsoft page names the tier for conversational drafting; added the Cloud Policy settings page that gives the admin route."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-17"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0

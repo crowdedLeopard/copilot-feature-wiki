@@ -119,15 +119,17 @@ changes:
     note: "Corrected: removed the unsupported earlier target from Scope (roadmap target is March CY2027); the Purview DLP Copy rule path now links to the Protected Clipboard page, whose Step 4 documents Activity = Copy > Enforcement = Block."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 81 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-17"
+  status: "verified-with-gaps"
+  date: "2026-12-22"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 81
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -234,4 +236,11 @@ The Graph call for Conditional Access needs the Security Administrator or Condit
 risk: Low. Left in its Not configured mode, Microsoft documents that data moves freely and no trusted boundary is enforced, so today's behaviour continues; the exposure only changes once an admin turns it on.
 cost: Medium. The Purview path needs Microsoft 365 E5 (or the E5 Compliance / E5 Security add-on), Defender for Cloud Apps and Entra ID P1+; the E3 path needs Microsoft 365 E3 with Intune MAM. No separate price is published.
 impact: Medium. Only the users and apps an admin puts in scope notice it: copy and paste outside the boundary fails, and screenshots are blocked where a Copy:Block rule applies.
+-->
+
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Change & support; Governance guidance: After rollout / behaviour: The Protected Clipboard page documents fallback to *.mcas.ms when a policy includes actions Edge cannot enforce in-browser. | Found: Edge tabs redirecting to `*.mcas.ms` URLs | Hybrid fallback engaged because the policy includes actions Edge can't enforce in-browser | Expected for unsupported actions; review policy if undesired | Fix: Replace the fallback sentence with: 'The Protected Clipboard troubleshooting page describes fallback to *.mcas.ms for unsupported policy actions; however, Microsoft's in-browser protection page says Purview policies are always served by in-browser protection.' Cite https://learn.microsoft.com/defender-cloud-apps/in-browser-protection alongside the existing source. In After rollout, replace the bullet with: 'If tabs redirect to *.mcas.ms, investigate the policy coverage; Microsoft's Protected Clipboard and in-browser protection pages give conflicting guidance about Purview proxy fallback.' | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard
+- [supported, minor] controls[0].scope; Governance guidance: At rollout / applicability: An Edge management service configuration policy can target a pilot user group. | Found: Assign the targeted policy to the Microsoft Entra groups that include the intended users: ... On the policy's Assignments tab, select Add group. | Fix: Add https://learn.microsoft.com/deployedge/configure-edge-with-edge-management-service to sources to support the group scope and pilot-group assignment advice. | Source: https://learn.microsoft.com/deployedge/configure-edge-with-edge-management-service#create-and-assign-a-cloud-configuration-policy
 -->

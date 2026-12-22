@@ -4,12 +4,12 @@ slug: "planner-custom-views-for-plans"
 roadmapId: 576275
 topic: "modern-work"
 products: ["Planner"]
-summary: "Planner on the web is to let users save a plan's filters, sorting and grouping as a custom view and reuse it. Planned for December CY2026; no admin setting is documented for it, so admins mainly need to tell Planner users."
+summary: "Planner on the web is to let users save a plan's filters, sorting and grouping as a custom view and reuse it. Planned for January CY2027; no admin setting is documented for it, so admins mainly need to tell Planner users."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Web"]
-targetDate: "December CY2026"
+targetDate: "January CY2027"
 previewDate: null
 risk: "low"
 cost: "low"
@@ -58,8 +58,8 @@ controls:
     note: "Global admin; Planner Tenant Admin PowerShell commands. Applies to basic plans in the Planner app in Teams and Web; premium plans are covered elsewhere."
 confidence: "low"
 created: "2026-12-05"
-updated: "2026-12-05"
-roadmapModified: "2026-10-23T21:59:27"
+updated: "2026-12-22"
+roadmapModified: "2026-12-22T00:03:32"
 changes:
   - date: "2026-12-05"
     note: "New briefing: planned custom views for Planner plans on the web, with licensing and the available Planner controls."
@@ -71,19 +71,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 38 statements not yet confirmed"
-version: 2
+  - date: "2026-12-22"
+    note: "Target moved to January CY2027 per the roadmap record; removed the unsupported claim from the impact rationale that other users see no change."
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-21"
-  version: 2
+  status: "verified"
+  date: "2026-12-22"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 37
-  unconfirmed: 1
+  claims: 41
+  confirmed: 41
+  unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "b76452c787a54c710cdd893944e18538"
+  hash: "a3c9c533e097532b0c659cdacf2e74bd"
 ---
 
 ## What's changing
@@ -92,7 +96,7 @@ Microsoft plans to let Planner users save a custom view of a plan and return to 
 
 Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. Microsoft has not said whether a saved view is personal or visible to everyone in the plan, how many views a plan can hold, or which plan types (basic, premium or unified) support it. Microsoft has not stated whether the feature is on for users when it arrives.
 
-The roadmap item (576275) is **In development**, with a target of **December CY2026** for General Availability on the **Web** platform, in Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.
+The roadmap item (576275) is **In development**, with a target of **January CY2027** for General Availability on the **Web** platform, in Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.
 
 ## Why it matters
 
@@ -127,7 +131,7 @@ The point to watch is licensing. Microsoft's Planner documentation says what eac
 - **Users:** Planner users on the web, per the roadmap item. Which licences and plan types are in scope is not yet published.
 - **Platforms:** Web, per the roadmap item.
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, per the roadmap item.
-- **Release phase:** General Availability, targeted for December CY2026; status In development.
+- **Release phase:** General Availability, targeted for January CY2027; status In development.
 - **Roles:** Planner's tenant-level PowerShell commands, including the organisation-wide switch, require a global admin. No role is documented for custom views themselves.
 
 ## Governance guidance
@@ -169,11 +173,5 @@ Microsoft Learn documents no setting specific to custom views at the time of wri
 <!-- rationale
 risk: Low. The roadmap describes saving view settings (filters, sorting, grouping) for a plan; nothing in it describes new data access, sharing outside the plan or automated actions.
 cost: Low. The only cost the sources show is admin and change-management time; which Planner licences include custom views is not yet published.
-impact: Medium. Team leads and project managers who run triage and tracking in Planner on the web are the ones who will notice; other users see no change unless they use saved views.
--->
-
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / default: Other users see no change unless they use saved views. | Found: Searched: "Planner" "custom views" "default" "role"; "Planner" "saved views" license personal shared limit default price. Read roadmap, Planner for admins, feature details and service description; none guarantees unchanged behaviour for users who do not use saved views. | Fix: Remove '; other users see no change unless they use saved views' from the impact rationale. Retain: 'Medium. Team leads and project managers who run triage and tracking in Planner on the web are the ones who will notice.' This removes the unsupported arrival-behaviour guarantee and agrees with defaultState: unknown.
+impact: Medium. Team leads and project managers who run triage and tracking in Planner on the web are the ones who will notice.
 -->

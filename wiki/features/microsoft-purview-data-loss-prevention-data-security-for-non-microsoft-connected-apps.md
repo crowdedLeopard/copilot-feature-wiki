@@ -148,15 +148,17 @@ changes:
     note: "Correction: MC1449180 update date set to 8 December 2026; added the preview pause (new preview 15 March 2027, GA 31 March 2027); file policy retirement for non-Microsoft workloads corrected to 30 April 2027; removed the Instances checklist step; added the app connector guide page to sources."
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
 version: 8
 verification:
-  status: "verified"
-  date: "2026-12-21"
+  status: "verified-with-gaps"
+  date: "2026-12-22"
   version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 95
+  claims: 92
+  confirmed: 92
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -272,4 +274,12 @@ The Purview roles that can create these policies are listed under Scope. Creatin
 risk: Medium. Policies can act on data in third-party services (the notice lists quarantine and access controls), simulation mode is not supported, and a policy that overlaps a Defender for Cloud Apps file policy can cause unexpected enforcement.
 cost: Variable. Microsoft's notice MC1449180 says usage is billed through the Microsoft Purview At Rest Protection pay-as-you-go meter, at 1,000 files = 1 data asset, on top of Enterprise tier Purview licensing.
 impact: Low. Administrators who create and run the policies notice it first; the roadmap and notice name no end-user experience, and Learn says policy tips and user overrides are not supported for these apps.
+-->
+
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; Governance controls: DLP policy row / admin-path: The DLP wizard path reaches Choose where to apply the policy, with instance-scoping steps supplied in the note. | Found: On Choose where to apply the policy, select one or more of the supported non-Microsoft apps | Fix: Move the existing instance-scoping continuation into controls[0].ui.path and the rendered path: Solutions > Data Loss Prevention > Policies > + Create policy > What info do you want to protect? > Enterprise applications & devices > Custom > Custom policy > Assign admin units > Full directory > Choose where to apply the policy > app > Edit > Specific instances > + Include instance. The cited Learn page documents this route. | Source: https://learn.microsoft.com/purview/dlp-non-microsoft-connected-applications
+- [supported, minor] controls[1].ui; Governance controls: Auto-labeling policy row / admin-path: The auto-labeling wizard path is correct through Custom policy, with label and location steps supplied in its note. | Found: On What type of auto-labeling policy do you want to create?, choose Automatically apply labels only. Select Custom > Custom policy > Next. | Fix: Complete controls[1].ui.path and the rendered path with its existing continuation: Solutions > Information protection > Policies > Auto-labeling policies > + Create auto-labeling policy > What type of auto-labeling policy do you want to create? > Automatically apply labels only > Custom > Custom policy > Choose a label to auto-apply > Choose a label > Choose a sensitivity label > Add > Assign admin units > Full directory > Choose locations where you want to apply the label > app. The cited Learn page documents these steps. | Source: https://learn.microsoft.com/purview/information-protection-non-microsoft-connected-apps
+- [supported, minor] controls[2].ui; Governance guidance: Before rollout; Governance controls: connectors row / admin-path: The cited get-started page gives Settings > Cloud Apps > Connected Apps > App Connectors > + Connect an app. | Found: In the Microsoft Defender Portal, select Settings. Then choose Cloud Apps. Under Connected Apps, select App Connectors. Select the +Connect an app to add an app and then select an app. | Fix: Keep the supported path and append to controls[2].note and the rendered note: 'The app connector guide also gives Microsoft Defender portal > Cloud Apps > Connected apps > Connect an app (or Add a new connector).' The alternative route appears at https://learn.microsoft.com/defender-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps, which is already cited. | Source: https://learn.microsoft.com/defender-cloud-apps/get-started
 -->

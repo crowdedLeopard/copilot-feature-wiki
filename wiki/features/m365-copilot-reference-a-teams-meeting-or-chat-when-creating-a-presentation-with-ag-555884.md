@@ -103,15 +103,17 @@ changes:
     note: "Corrected licensing: users without the Copilot add-on can use Copilot inside PowerPoint only with Microsoft 365 Copilot (Basic); standalone Copilot Chat (Basic) does not give that in-app access."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-22"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -205,8 +207,8 @@ cost: Low. The only cost the sources show is admin time and the Microsoft 365 Co
 impact: Medium. Users of Agent Mode in PowerPoint on desktop notice it, because they can now name a Teams meeting or chat in a prompt; the roadmap record gives Desktop as the platform for this item.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Open questions: meeting prerequisites / absence: The precise transcript, recap, recording and meeting-policy prerequisites specific to PowerPoint Teams references remain open. | Found: Searched: PowerPoint reference Teams meeting transcript recording prerequisite. Opened release notes and Copilot requirements. The latter says to configure transcription or recording for post-meeting references, but does not detail this PowerPoint workflow. | Fix: Replace the second open question with: 'Beyond the general requirement to configure transcription or recording for Copilot to reference meeting content after it ends, what additional prerequisites apply specifically to Teams references in PowerPoint?' The general requirement is documented at https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements under Microsoft 365 app and service requirements, Teams.
+- [supported, minor] Open questions: meeting prerequisites / absence: The transcript, recap, recording and meeting-policy prerequisites specific to Teams references in PowerPoint remain open. | Found: Searched: PowerPoint Teams meeting content reused generated presentation retention transcription recording prerequisites. Opened release notes and requirements: general post-meeting transcription or recording is documented; PowerPoint-specific prerequisites are not. | Fix: Replace the second open question with: 'Beyond the general requirement to configure transcription or recording for Copilot to reference meeting content after it ends, what additional prerequisites apply specifically to Teams references in PowerPoint?' The general requirement is documented at https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements.
 -->

@@ -87,15 +87,17 @@ changes:
     note: "Correction: removed an unsupported claim that text in embedded images is the least-reviewed content in a tenant; target date updated to January CY2027 to match the roadmap record."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -187,8 +189,8 @@ cost: Low. The only cost the sources show is admin time to review file access an
 impact: Medium. Anyone who searches work files through Copilot Chat on the web could see different matches, but the roadmap names no change to how the chat itself works.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Risk assessment: Data exposure; Governance controls / applicability: Restricted Content Discovery limits selected SharePoint sites in organization-wide search and Microsoft Copilot discovery scenarios. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses | Fix: Add: 'Microsoft's Restricted Content Discovery page includes recently interacted files in the restriction, while Manage Microsoft Copilot Search says content a user owns or recently interacted with can still appear; the Microsoft guidance differs.' Link the latter statement to https://learn.microsoft.com/copilot/manage/copilot-search-manage. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] controls[1].note; Risk assessment: Data exposure; Governance controls / applicability: Restricted Content Discovery limits discovery of selected SharePoint sites in organization-wide search and Microsoft Copilot discovery scenarios. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses | Fix: Add to Governance controls: 'Microsoft's Restricted Content Discovery page includes recently interacted files in the restriction, while Manage Microsoft Copilot Search says content a user owns or recently interacted with can still appear; the Microsoft guidance differs.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-manage alongside https://learn.microsoft.com/sharepoint/restricted-content-discovery. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->

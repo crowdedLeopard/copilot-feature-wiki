@@ -86,15 +86,17 @@ changes:
     note: "Correction: updated the Anthropic admin path label, replaced the blanket EU Data Boundary statement with the Opus 5.5 and Sonnet 5.5 coverage, and replaced the regional defaults with the 9 December 2026 retirement outcome."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-14"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
   contradicted: 0
   attempts: 0
