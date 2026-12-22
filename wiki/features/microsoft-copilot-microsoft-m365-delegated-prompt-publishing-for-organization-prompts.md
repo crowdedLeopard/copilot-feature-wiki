@@ -67,15 +67,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-22"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 42
+  claims: 44
+  confirmed: 44
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -156,10 +158,10 @@ cost: Low. Admin time to define the delegate list and a review process; no licen
 impact: Medium. Affects prompt authors and admins directly, and all users who see suggested organisation prompts indirectly.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Scope / record: Administrators can delegate organization-prompt publishing to individual users. | Found: Now, admins can delegate organization prompt publishing to users, AAD security groups, and distribution groups. | Fix: The record remains In development. Replace the summary with 'Microsoft plans to let admins delegate organisation prompt publishing to users and groups, who would manage tenant-wide prompts in the Prompt Lab without admin centre access.' In What's changing, replace 'This item adds delegation:' with 'The roadmap item describes planned delegation:', 'Delegates can' with 'Planned delegates would', and 'Admins keep oversight' with 'Admins would retain oversight'. In Scope, replace 'Delegates may be' with 'The planned delegates are'.
-- [supported, minor] controls[0].ui; Governance controls table; licensing.notes / admin-path: Microsoft 365 admin center > Copilot > Prompts is the location for creating, editing, importing and pinning organization prompts. | Found: Expand **Copilot** and select **Prompts** to display the list of organizational prompts. 3. Select **Create prompt**. | Fix: Keep the correct list-page path 'Copilot > Prompts'. Append to controls[0].note and the rendered row: 'From the prompt list, select Create prompt or Import prompts; to edit, select a prompt > Edit; to pin, select a prompt > Pin prompt from the more options menu.' These remaining actions are documented at https://learn.microsoft.com/copilot/manage/organizational-prompts. | Source: https://learn.microsoft.com/copilot/manage/organizational-prompts
-- [supported, minor] front matter: licensing.model and licensing.notes / licensing: The licensing model is unknown and not yet published. | Found: **Copilot Chat (Basic)** is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Set licensing.model to 'included' and licensing.notes to 'Copilot Chat (Basic) is included with eligible Microsoft 365 licenses. Licensing specific to delegated organisation-prompt publishing is not yet published.' Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources. Only product-level licensing was found, not a delegate-specific entitlement. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] front matter: licensing.model and licensing.notes / licensing: The licensing model is unknown and not yet published. | Found: **Copilot Chat (Basic)** is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Set licensing.model to 'included' and replace the first sentence of licensing.notes with 'Copilot Chat (Basic) is included with eligible Microsoft 365 licenses. Licensing specific to delegated organisation-prompt publishing is not yet published.' Retain the sentence about current admin-center management. Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources. Only product-level licensing was found, not a delegate-specific entitlement. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Microsoft 365 admin center > Copilot > Prompts is the location for creating, editing, importing and pinning organization prompts. | Found: Expand **Copilot** and select **Prompts** to display the list of organizational prompts. 3. Select **Create prompt**. | Fix: Keep the correct list-page path 'Copilot > Prompts'. Append to controls[0].note and the rendered row: 'From the prompt list, select Create prompt or Import prompts; to edit, select a prompt > Edit; to pin, select a prompt > Pin prompt from the more options menu.' These remaining actions are documented at https://learn.microsoft.com/copilot/manage/organizational-prompts. | Source: https://learn.microsoft.com/copilot/manage/organizational-prompts
+- [supported, minor] summary; What's changing; Scope; rationale: risk / record: Administrators can delegate organization-prompt publishing to individual users. | Found: Now, admins can delegate organization prompt publishing to users, AAD security groups, and distribution groups. | Fix: Describe roadmap-only delegation as planned while status remains In development. Replace the summary with 'Microsoft plans to let admins delegate organisation prompt publishing to users and groups, who would manage tenant-wide prompts in the Prompt Lab without admin centre access.' In What's changing, replace 'This item adds delegation:' with 'The roadmap item describes planned delegation:', 'Delegates can' with 'Planned delegates would', and 'Admins keep oversight' with 'Admins would retain oversight'. In Scope, replace 'Delegates may be' with 'The planned delegates are'. In the risk rationale, replace 'Delegates can publish' with 'Planned delegates would be able to publish'.
 -->

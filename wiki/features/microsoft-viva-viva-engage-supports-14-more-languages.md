@@ -89,15 +89,17 @@ changes:
     note: "Removed unsupported statements that the change reads no new data, is not tied to sign-in, roles or licence assignment, and that nothing acts on a user's behalf; narrowed the risk rationale."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 39
+  claims: 38
+  confirmed: 38
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -193,9 +195,9 @@ cost: Low. Engage comes with the Viva Engage Core service plan in Microsoft 365 
 impact: Medium. Staff who work in one of the 14 languages notice, usually whole offices in particular countries; everyone else sees only a longer language list.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Governance guidance: Before rollout / admin-path: In the Engage Teams app the user changes language through Settings > Preferences > Language. | Found: Select the three dots next to your profile, and then select Settings in the dropdown menu to open the Account settings tab. On the Preferences tab, to the right of Language, select the live link to switch to your desired language. | Fix: Expand the Teams instructions in What's changing and Before rollout to: 'In the Viva Engage Teams app, select the three dots next to your profile > Settings > Preferences, then select the live link to the right of Language.' | Source: https://support.microsoft.com/office/14dd5886-d48d-4d6d-a583-4273a2538540
-- [supported, minor] What's changing; Governance guidance: Before rollout / admin-path: On Engage web the language-setting route is Settings > Edit Settings > Preferences. | Found: Select the Settings button in the left navigation and select Edit Settings. On the Preferences tab, select your preferred language, and then select Edit Settings. | Fix: Complete the web instructions in What's changing and Before rollout to: 'On Viva Engage web, select Settings > Edit Settings > Preferences, then select your preferred language.' | Source: https://support.microsoft.com/office/14dd5886-d48d-4d6d-a583-4273a2538540
+- [supported, minor] What's changing; Governance guidance: Before rollout / admin-path: In the Viva Engage Teams app, users change language through Settings > Preferences > Language. | Found: Select the three dots next to your profile, and then select Settings in the dropdown menu to open the Account settings tab. On the Preferences tab, to the right of Language, select the live link to switch to your desired language. | Fix: In What's changing and Before rollout, replace the Teams instructions with: 'In the Viva Engage Teams app, select the three dots next to your profile > Settings > Preferences, then select the live link to the right of Language.' | Source: https://support.microsoft.com/office/14dd5886-d48d-4d6d-a583-4273a2538540
+- [supported, minor] What's changing; Governance guidance: Before rollout / admin-path: On Engage web, the language-setting route is Settings > Edit Settings > Preferences. | Found: Select the Settings button in the left navigation and select Edit Settings. On the Preferences tab, select your preferred language, and then select Edit Settings. | Fix: In What's changing and Before rollout, complete the web instructions as: 'On Viva Engage web, select Settings > Edit Settings > Preferences, then select your preferred language.' | Source: https://support.microsoft.com/office/14dd5886-d48d-4d6d-a583-4273a2538540
 -->

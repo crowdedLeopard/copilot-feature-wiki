@@ -59,18 +59,20 @@ changes:
     note: "Corrected: Why it matters no longer says Microsoft has not stated what happens on arrival; the gap is narrowed to how the smaller header and left App toolbar changes arrive and whether they can be deferred."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 38 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-10"
+  status: "held"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 40
+  claims: 38
+  confirmed: 37
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "bf4fd46d87b56d3bb893267246376763"
 ---
 
@@ -162,4 +164,10 @@ Microsoft Learn documents no setting that keeps the previous name, icon or layou
 risk: Low. The roadmap describes a change to the app's name, icon and layout and names no new data access, permission or automated action.
 cost: Low. App features follow the Microsoft 365 licences users already hold; Microsoft publishes no separate licence or meter for this redesign, so the cost is staff time to update guides and brief the help desk.
 impact: High. The app name and icon change, and the roadmap plans to consolidate app-level tools and settings into the left App toolbar, affecting recognition and navigation.
+-->
+
+<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: defaultState / default: The default state of the app update is unknown. | Found: ## Will existing users need to take any action? Existing users with a work/school and/or personal account can see these changes reflected on their web, mobile (iOS, Android) and Windows app. | Fix: Set defaultState to 'on' for the documented name and icon transition. Add: 'Microsoft's transition FAQ says existing users see the name and icon changes on web, mobile and Windows; users not seeing them should connect to the internet and restart the app.' Cite https://support.microsoft.com/office/the-microsoft-365-app-transition-to-the-microsoft-365-copilot-app-22eac811-08d6-4df3-92dd-77f193e354a5. Retain the narrower caveat that the smaller header and left App toolbar rollout mechanics are not stated. | Source: https://support.microsoft.com/office/the-microsoft-365-app-transition-to-the-microsoft-365-copilot-app-22eac811-08d6-4df3-92dd-77f193e354a5
 -->

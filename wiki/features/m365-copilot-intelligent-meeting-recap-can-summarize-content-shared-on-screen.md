@@ -88,15 +88,17 @@ changes:
     note: "Corrected the AllowIntelligentRecap notes: the cmdlet reference no longer says the parameter has no effect; it says Teams honours it for newly created meetings that save a transcript."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -198,10 +200,10 @@ cost: Low. Intelligent recap already needs a Teams Premium or Microsoft Copilot 
 impact: Medium. People who read intelligent recaps, which needs a Teams Premium or Microsoft Copilot licence, notice richer summaries; presenters whose screens feed them are affected too.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: AI-generated notes are stored in an Exchange folder in meeting participants' mailboxes. | Found: AI-generated notes are stored in an Exchange folder in the mailboxes of the meeting participants. | Fix: Narrow both occurrences to 'For transcript-based recaps, Learn's privacy page says AI-generated notes are stored in an Exchange folder in participants' mailboxes.' The separate experience at https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts instead stores the AI summary as a read-only Word document in the organizer's OneDrive; do not imply that the Exchange statement covers that experience. | Source: https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap
-- [supported, minor] Risk assessment: Data exposure; Governance guidance: At rollout / behaviour: AI-generated notes follow the meeting recording retention policy. | Found: All the features listed in the table follow the meeting recording retention policy. | Fix: Qualify both occurrences as 'Learn's privacy page says the AI-generated notes in its transcript-based recap table follow the meeting recording retention policy.' The cited management page separately says AI summary documents without a saved transcript expire after 120 days by default: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents. | Source: https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap
-- [supported, minor] Risk assessment: Data exposure: Recap tab sharing path / admin-path: The external-sharing route in the Recap tab is Share > Share via Outlook. | Found: To share the recap via Outlook with specified external attendees, after the meeting, in the Recap tab, users can select Share > Share via Outlook. | Fix: Replace the parenthesis with '(Learn labels the route Recap > Share > Share via Outlook; Microsoft's Support page labels it Recap > Share > Share to email)' and cite https://support.microsoft.com/office/c2e3a0fe-504f-4b2c-bf85-504938f110ef alongside the existing Learn source. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
+- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: AI-generated notes are stored in an Exchange folder in meeting participants' mailboxes. | Found: AI-generated notes are stored in an Exchange folder in the mailboxes of the meeting participants. | Fix: Qualify both occurrences: 'For transcript-based recaps, Learn's privacy page says AI-generated notes are stored in an Exchange folder in meeting participants' mailboxes.' Cite https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts alongside it: that page instead says the summary without a saved transcript is a read-only Word document in the organizer's OneDrive. Screen-summary applicability to that experience remains unstated. | Source: https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap
+- [supported, minor] Risk assessment: Data exposure; Governance guidance: At rollout / behaviour: AI-generated notes follow the meeting recording retention policy. | Found: All the features listed in the table follow the meeting recording retention policy. | Fix: Replace both unqualified statements with 'Learn's privacy page says the AI-generated notes in its transcript-based recap table follow the meeting recording retention policy.' The already cited https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents separately says documents without a saved transcript expire after 120 days by default; do not imply the privacy table describes that experience. | Source: https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap
+- [supported, minor] licensing.notes; Cost and licensing: Licence / licensing: The Microsoft Copilot licence is an add-on licence. | Found: An add-on Microsoft Copilot license for intended users. | Fix: Replace 'both add-ons' in licensing.notes with 'Teams Premium is an add-on; Microsoft Copilot is available with Microsoft 365 E7 or as an add-on'. Replace the matching body sentence with 'Teams Premium is an add-on licence; Microsoft Copilot is available with Microsoft 365 E7 or as an add-on.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options, which documents the bundled option missing from the Teams prerequisites page. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
 -->

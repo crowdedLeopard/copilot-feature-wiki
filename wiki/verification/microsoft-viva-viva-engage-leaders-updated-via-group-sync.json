@@ -3,7 +3,7 @@
   "roadmapId": 420946,
   "title": "Viva Engage: keep the list of leaders in step with a group's membership",
   "status": "verified-with-gaps",
-  "date": "2026-12-10",
+  "date": "2026-12-22",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,13 +22,13 @@
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing accurately distinguishes planned leader group sync from today's one-off group import, and its administrator paths and audience analytics requirements are supported. Minor corrections should acknowledge Microsoft's conflicting statements about administrator licensing and name the request-body property used for Graph role assignment.",
+  "summary": "The briefing passes: its roadmap facts and documented administrator controls are supported, and searches confirmed the stated gaps about group sync. Two minor corrections remain: disclose Microsoft's conflicting administrator licensing guidance and name the request-body property used for role assignment.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationale: risk",
+      "where": "summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "Microsoft plans a group whose members are designated as Viva Engage leaders.",
+      "claim": "Microsoft plans to let an administrator define a group whose users are designated as Viva Engage leaders.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature will allow you to define a group that includes users who should be designated as leaders.",
@@ -37,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Scope; rationale: impact",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "Adding people to the designated group will give them leader privileges.",
+      "claim": "Adding people to the configured group will give them leader privileges.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "As you add or remove people from that group, they will gain or lose privileges accordingly.",
@@ -48,9 +48,9 @@
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Risk assessment: Autonomy & actions; rationale: impact",
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "Removing people from the designated group will remove their leader privileges.",
+      "claim": "Removing people from the configured group will remove their leader privileges.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "As you add or remove people from that group, they will gain or lose privileges accordingly.",
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "summary; What's changing; Risk assessment: Change & support; rationale: risk",
       "type": "record",
-      "claim": "The manual method of managing leaders will remain available alongside group sync.",
+      "claim": "The manual leader-management method will remain available alongside group sync.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The manual method will continue to be available.",
@@ -70,17 +70,6 @@
     },
     {
       "n": 5,
-      "where": "What's changing; Why it matters",
-      "type": "record",
-      "claim": "The roadmap describes current leader management as manual.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Currently, leaders are managed in Viva Engage manually. If you wish to add or remove leaders, you need to go to Engage to do so.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: status; What's changing; Scope; controls[1].note; Open questions",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -91,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: targetDate; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap target is May CY2025, not a confirmed release date.",
+      "claim": "The roadmap target is May CY2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"May CY2025\"",
@@ -102,18 +91,18 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: previewDate",
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -124,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -135,13 +124,24 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "n": 10,
+      "where": "front matter: roadmapModified; What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The roadmap record was last modified in April 2025.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "\"modified\": \"2025-04-14T16:45:06\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
@@ -149,7 +149,7 @@
       "n": 12,
       "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap product is Microsoft Viva.",
+      "claim": "The roadmap identifies Microsoft Viva as the product.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Viva\"]",
@@ -158,17 +158,6 @@
     },
     {
       "n": 13,
-      "where": "front matter: roadmapModified; What's changing",
-      "type": "record",
-      "claim": "The roadmap record was last modified on April 14, 2025.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2025-04-14T16:45:06\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
       "where": "What's changing; Open questions",
       "type": "date",
       "claim": "The May CY2025 target has passed at the December 2026 run date.",
@@ -179,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; controls[0].governs",
+      "n": 14,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Today administrators can identify leaders individually in the Viva Engage admin center.",
+      "claim": "Today's leader-identification interface can identify users individually.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
       "quote": "Engage admins, corporate communicators, Engage verified admins, and Engage network admins can identify leaders, who can be identified individually or by importing groups of leaders.",
@@ -190,21 +179,21 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 15,
       "where": "What's changing; controls[0].governs",
       "type": "behaviour",
-      "claim": "Today administrators can import a group to identify its members as leaders.",
+      "claim": "Today's leader-identification interface can import a group of leaders.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
-      "quote": "If you're importing a group, select Continue to confirm your choice. The group members and individuals you selected are then added as leaders in the Manage leaders list.",
+      "quote": "The group members and individuals you selected are then added as leaders in the Manage leaders list.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 16,
       "where": "What's changing; controls[0].note; Governance controls table",
       "type": "behaviour",
-      "claim": "Subsequent membership changes to an imported group do not automatically update the current leader list.",
+      "claim": "Subsequent membership changes to an imported group do not automatically update the leader list in the currently documented method.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
       "quote": "Subsequent changes to group memberships don't automatically update who is identified as a leader in Viva Engage.",
@@ -212,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 17,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "An administrator can re-add an imported group to add new members as leaders.",
+      "claim": "Administrators can re-add an imported group to add new members or add and remove individual leaders manually.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
       "quote": "You can re-add the group to add new members, or to add and remove individual leaders.",
@@ -223,21 +212,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "An administrator can add and remove individual leaders by hand.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
-      "quote": "You can re-add the group to add new members, or to add and remove individual leaders.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Membership changes to a group added as a leader's audience automatically update the audience within 24 hours.",
+      "claim": "Membership changes to a group used as a leader's audience automatically update the audience within 24 hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
       "quote": "When you add a group, changes to the group's membership, including nested members, automatically update the audience within 24 hours.",
@@ -245,24 +223,46 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "controls[1].ui; controls[1].api; What's changing; Governance controls",
+      "n": 19,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Manual leader identification is at Viva Engage admin center > Feature management > Leadership identification and audiences > Manage leaders > Add leaders.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
+      "quote": "On the Feature management tab, select Leadership identification and audiences to go to the Manage leaders page. ... Select Add leaders and enter the name of the user or group you want to identify as leaders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].api; Governance controls table and closing paragraph",
       "type": "absence",
-      "claim": "Microsoft Learn has not documented the planned leader group-sync setting on either the administrator UI or API surface.",
+      "claim": "No API or automation operation for identifying leaders is documented at the time of writing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Engage\" \"group sync\" \"leaders\"; \"Viva Engage\" \"leader\" \"sync\" \"API\". Opened leadership-identification, Graph engagement-api-overview (beta and v1.0), employeeexperience-list-roles, and legacy Yammer Core APIs; no leader-sync setting or operation.",
+      "quote": "Searched: Viva Engage leader identification Microsoft Graph API PowerShell add remove leaders. Opened leadership-identification, Graph engagement-api-overview and employeeexperience-list-roles; the role list names admin roles, not leaders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].ui and .api; What's changing; Governance controls",
+      "type": "absence",
+      "claim": "The planned setting for syncing leader identification with group membership is not yet documented on either the administrator UI or automation surface.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage leaders group sync 420946 configuration default group types licensing. Opened https://learn.microsoft.com/viva/engage/leadership-identification and Graph engagement-api-overview; neither documents this setting.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "where": "front matter: defaultState; What's changing; Open questions",
       "type": "default",
-      "claim": "Microsoft has not stated the arrival default for leader group sync, so defaultState is unknown.",
+      "claim": "Microsoft has not stated whether leader group sync is enabled by default or requires enabling, so the default state is unknown.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Engage leaders group sync leadership identification setting default existing imported groups 420946. Read the roadmap description and leadership-identification; neither states an arrival default for leader sync.",
+      "quote": "Searched: \"Viva Engage\" \"leaders\" \"sync\" \"default\"; Viva Engage leaders group sync 420946 configuration default group types licensing. Read the roadmap record and leadership-identification; neither states the sync default.",
       "severity": null,
       "fix": null
     },
@@ -270,26 +270,15 @@
       "n": 23,
       "where": "Why it matters; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not stated that existing leaders or groups previously imported as leaders will change automatically on arrival.",
+      "claim": "Microsoft has not stated whether existing leaders or already imported groups change automatically when group sync arrives.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Engage leaders group sync leadership identification setting default existing imported groups 420946. Read roadmap record and leadership-identification; no migration or automatic conversion of previously imported groups is described.",
+      "quote": "Searched: \"Viva Engage\" \"leaders\" \"sync\" \"default\"; Viva Engage leaders group sync 420946 configuration default group types licensing. Read the roadmap and leadership-identification; no migration or automatic conversion behaviour is stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "Scope; controls[2].governs; Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "Engage admins, corporate communicators, verified admins and network admins can identify leaders.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
-      "quote": "Engage admins, corporate communicators, Engage verified admins, and Engage network admins can identify leaders",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Identified leaders can define audiences.",
@@ -300,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 25,
       "where": "Why it matters; rationale: risk",
       "type": "behaviour",
       "claim": "Identified leaders can send storyline announcements.",
@@ -311,7 +300,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 26,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Identified leaders can sponsor campaigns.",
@@ -322,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Why it matters",
+      "n": 27,
+      "where": "Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Identified leaders can see audience analytics, subject to the licensing and audience requirements stated elsewhere in the briefing.",
+      "claim": "Identified leaders can view audience analytics, subject to the licensing and audience prerequisites described elsewhere in the briefing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
       "quote": "Leaders can also send storyline announcements, sponsor campaigns, and see audience analytics.",
@@ -333,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 28,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "A leader posting a storyline announcement can notify audience members through Outlook, Teams or Viva Engage.",
@@ -344,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 29,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Audience analytics require a leader to have at least one primary assigned audience.",
+      "claim": "Audience analytics require the leader to have at least one primary assigned audience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/analytics",
       "quote": "Audience analytics are visible for leaders with one or more primary assigned audiences (minimum audience size of 5), and for their delegates.",
@@ -355,7 +344,7 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The minimum audience size for audience analytics is five.",
@@ -366,21 +355,32 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 31,
       "where": "Risk assessment: Data exposure",
       "type": "absence",
-      "claim": "Microsoft has not stated whether a synced leader automatically inherits any audience.",
+      "claim": "Microsoft has not stated whether a group-synced leader automatically inherits an audience.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Engage leaders group sync activity log audit API audiences inheritance removal delegates announcements. Read roadmap, leadership-identification and analytics; none states an audience-inheritance rule for synced leaders.",
+      "quote": "Searched: \"Viva Engage\" \"group sync\" \"audiences\" \"delegates\". Opened leadership-identification and analytics; they describe audience configuration after identification but not inheritance through the proposed leader sync.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Group owners can manage group membership, the factual premise for the advice about who would control group-driven leader privileges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/users/groups-self-service-management",
+      "quote": "The owner of the group can approve or deny membership requests and delegate control of group membership.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Risk assessment: Security & identity; Why it matters; rationale: risk",
-      "type": "role",
-      "claim": "Group owners can manage membership, the factual premise of the advice that group owners would influence synced leader status.",
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Group membership management can be delegated in Microsoft Entra ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/users/groups-self-service-management",
       "quote": "The owner of the group can approve or deny membership requests and delegate control of group membership.",
@@ -389,20 +389,9 @@
     },
     {
       "n": 34,
-      "where": "Risk assessment: Security & identity",
+      "where": "Risk assessment: Security & identity; controls[3].note; Governance controls table",
       "type": "role",
-      "claim": "Group membership management in Microsoft Entra ID can be delegated.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/users/groups-self-service-management",
-      "quote": "If the administrator grants the same permission to a manager in a different business group, that person can also manage access for their own group members.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Security & identity; controls[3].note",
-      "type": "role",
-      "claim": "Leaders and delegate managers cannot enable the Entire organization option.",
+      "claim": "Leaders and delegate managers cannot enable the Entire organization toggle.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
       "quote": "Leaders and delegate managers can't enable this option.",
@@ -410,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Security & identity; controls[3].note; Governance guidance: Before rollout",
+      "n": 35,
+      "where": "Risk assessment: Security & identity; controls[3].note; Governance guidance",
       "type": "role",
-      "claim": "Only Engage admins, verified admins, network admins and corporate communicators can allow leaders to reach the entire organization.",
+      "claim": "Only Engage admins, verified admins, network admins and corporate communicators can allow a leader to reach the entire organization.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
       "quote": "Only Engage admins, Viva Engage verified admins, Viva Engage network admins, and corporate communicators can allow leaders to reach the entire organization.",
@@ -421,54 +410,54 @@
       "fix": null
     },
     {
+      "n": 36,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated what happens to audiences when a leader loses status through removal from the synced group.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"group sync\" audiences removed leaders; \"Viva Engage\" \"group sync\" \"audiences\" \"delegates\". Read leadership-identification and roadmap; neither describes audience cleanup after sync removes a leader.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 37,
       "where": "Risk assessment: Autonomy & actions; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not stated what sync removal does to a former leader's audiences, delegates or scheduled announcements.",
+      "claim": "Microsoft has not stated what happens to delegates when a leader loses status through removal from the synced group.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Engage leaders group sync activity log audit API audiences inheritance removal delegates announcements. Read roadmap and leadership-identification, including delegation; neither describes the disposition of these objects after removal by leader sync.",
+      "quote": "Searched: \"Viva Engage\" \"group sync\" \"audiences\" \"delegates\". Read leadership-identification, including Set leader delegates and delegate managers, and roadmap; no group-sync removal behaviour is stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Risk assessment: Change & support; Open questions",
+      "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "Microsoft has not documented precedence when a leader is both manually added and a member of the synced group.",
+      "claim": "Microsoft has not stated what happens to scheduled announcements when group sync removes a leader.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Engage leader sync supported group types sync frequency manual leaders precedence inheritance audiences. Read roadmap and leadership-identification; manual management remains available but no conflict-resolution rule is stated.",
+      "quote": "Searched: \"Viva Engage\" \"group sync\" \"scheduled announcements\". Read leadership-identification and roadmap; neither describes scheduled announcements after loss of leader privileges, and the search returned no sync-specific explanation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "front matter: licensing.model; rationale: cost",
-      "type": "licensing",
-      "claim": "Included is the licensing model for a new leader-management option inside the licensed Viva Engage product, with feature-specific terms not yet published.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
-      "quote": "Any user with a license to Viva Engage, Viva Engage Core, or the Viva Engage Communities and Communications service plan can be identified as a leader.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The leadership page says administrators who identify leaders need the Viva Engage Communities and Communication service plan.",
+      "claim": "The leadership page says administrators identifying leaders need the Viva Engage Communities and Communication service plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
       "quote": "Verified admins, Network admins, Engage admins, and corporate communications managers with a license to the Viva Engage Communities and Communication service plan can identify leaders.",
       "severity": "minor",
-      "fix": "Keep the attribution, then add in both the licensing notes and Licence paragraph: 'Microsoft's administrator-roles page says a Viva Engage licence is not required to configure core or premium features, including for other Viva Engage admin roles; this differs from the leadership page's administrator licensing statement.' Cite https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions, which states: 'Other Viva Engage admin roles can also administer premium features without an assigned premium license.'"
+      "fix": "Keep the attribution, but append in licensing.notes and the Licence paragraph: \"Microsoft's administrator-roles page says a Viva Engage licence is not required for admins to configure core or premium features, and other Viva Engage admin roles can administer premium features without an assigned premium licence; this differs from the leadership page's administrator licensing statement.\" Cite https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions, which states \"A Viva Engage license isn't required for an admin to configure Viva Engage (core or premium)\" and \"Other Viva Engage admin roles can also administer premium features without an assigned premium license.\""
     },
     {
-      "n": 41,
+      "n": 40,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Any user licensed for Viva Engage, Viva Engage Core or the Viva Engage Communities and Communications service plan can be identified as a leader.",
+      "claim": "A user licensed for Viva Engage, Viva Engage Core or the Viva Engage Communities and Communications service plan can be identified as a leader.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
       "quote": "Any user with a license to Viva Engage, Viva Engage Core, or the Viva Engage Communities and Communications service plan can be identified as a leader.",
@@ -476,7 +465,7 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 41,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
       "claim": "Identified leaders without the Viva Engage Communities and Communications service plan only have access to their storyline and stories.",
@@ -487,54 +476,43 @@
       "fix": null
     },
     {
+      "n": 42,
+      "where": "front matter: licensing.model; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model rests on the published service-plan entitlement for existing leadership capabilities, not a separately published group-sync licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
+      "quote": "Identified leaders with a license to the Viva Engage Communities and Communications service plan have access to storyline announcements, leadership corner, campaigns, and AMAs.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 43,
-      "where": "front matter: licensing.notes; Cost and licensing: Not yet published; rationale: cost",
+      "where": "Cost and licensing: Meter",
       "type": "absence",
-      "claim": "Microsoft has not published a licensing requirement specific to leader group sync.",
+      "claim": "Microsoft documents no meter for leader identification at the time of writing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Engage leadership identification group sync licensing pricing meter service plan; \"Viva Engage\" \"group sync\" \"license\". Opened leadership-identification and setup; read service-description excerpts. Product and premium licences are described, but no leader-sync-specific requirement.",
+      "quote": "Searched: Viva Engage leader identification group sync licensing price meter. Read leadership-identification, administrator-roles licensing note and Viva Engage setup licensing search excerpt; none names a leader-identification meter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "Cost and licensing: Meter; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft documents no meter for leader identification at the December 2026 run date.",
+      "claim": "No licence or plan requirement specific to group sync has been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Engage\" \"leader identification\" \"meter\"; Viva Engage leadership identification group sync licensing pricing meter service plan. Opened leadership-identification and setup; read service-description excerpts. No meter for leader identification is stated.",
+      "quote": "Searched: Viva Engage leader identification group sync licensing price meter; Viva Engage leaders group sync 420946 configuration default group types licensing. Read leadership-identification and setup licensing excerpt; no sync-specific entitlement is stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "Scope: Group types; Governance guidance: At rollout; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented which group types the new leader sync accepts.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage leader sync supported group types sync frequency manual leaders precedence inheritance audiences; \"Viva Engage\" \"group sync\" \"leaders\". Read roadmap and leadership-identification; audience group types are stated, but no leader-sync group types.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Scope: Group types",
-      "type": "behaviour",
-      "claim": "Leader audiences can be defined using security, distribution and Microsoft 365 groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
-      "quote": "To define a leader's audience, add individual users or groups, such as security, distribution, or Microsoft 365 groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
       "where": "Scope: Who configures it",
       "type": "record",
-      "claim": "The roadmap does not specify a role that configures group sync.",
+      "claim": "The roadmap does not specify which administrator role configures group sync.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature will allow you to define a group that includes users who should be designated as leaders.",
@@ -542,29 +520,40 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The manual leader control is at Viva Engage admin center > Feature management > Leadership identification and audiences > Manage leaders > Add leaders.",
+      "n": 46,
+      "where": "Scope: Who configures it; controls[2].governs; Governance guidance",
+      "type": "role",
+      "claim": "Engage admins, corporate communicators, verified admins and network admins can currently identify leaders.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
-      "quote": "On the Feature management tab, select Leadership identification and audiences to go to the Manage leaders page. Here, search for users and groups to identify leaders. ... Select Add leaders and enter the name of the user or group you want to identify as leaders.",
+      "quote": "Engage admins, corporate communicators, Engage verified admins, and Engage network admins can identify leaders, who can be identified individually or by importing groups of leaders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope: Group types; Open questions",
+      "type": "absence",
+      "claim": "Accepted group types for the planned leader sync are not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"leader\" \"sync\" \"group types\"; Viva Engage leaders group sync 420946 configuration default group types licensing. Read leadership-identification and roadmap; types are given for audiences, not leader sync.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Group types",
+      "type": "behaviour",
+      "claim": "The documented audience configuration accepts security, distribution and Microsoft 365 groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
+      "quote": "To define a leader's audience, add individual users or groups, such as security, distribution, or Microsoft 365 groups.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "No Microsoft-documented API or automation operation identifies Viva Engage leaders.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage identify leaders API PowerShell Microsoft Graph leader audience entire organization; \"Viva Engage\" \"leader\" \"sync\" \"API\". Opened Graph engagement-api-overview (beta and v1.0), List roles and legacy Yammer Core APIs; none provides leader identification.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
       "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
       "claim": "Corporate Communicator assignment is at Viva Engage admin center > Setup and configuration > Admin roles > Corporate communicator > Add user.",
@@ -575,18 +564,18 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[2].api; controls[2].note; Governance controls table",
+      "n": 50,
+      "where": "controls[2].api; Governance controls table",
       "type": "command",
       "claim": "POST /v1.0/employeeExperience/roles/{engagementRoleId}/members assigns a Viva Engage role to a user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0",
-      "quote": "Create a new engagementRoleMember object that assigns a Viva Engage role to a user. ... POST https://graph.microsoft.com/v1.0/employeeExperience/roles/a40473a5-0fb4-a250-e029-f6fe33d07733/members ... \"user@odata.bind\": \"https://graph.microsoft.com/v1.0/users('e8d9f6a2-1c34-4b7a-9f11-2a4d8b7c9e01')\"",
+      "quote": "Create a new engagementRoleMember object that assigns a Viva Engage role to a user. ... POST https://graph.microsoft.com/v1.0/employeeExperience/roles/a40473a5-0fb4-a250-e029-f6fe33d07733/members",
       "severity": "minor",
-      "fix": "Keep the call unchanged. Append to controls[2].note and its rendered table note: 'The request body uses user@odata.bind to identify the user receiving the role.' The cited v1.0 reference's HTTP example supplies that property."
+      "fix": "Keep the call unchanged. Append to controls[2].note and the rendered table note: \"The request body uses user@odata.bind to identify the user receiving the role.\" The HTTP example at https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0 supplies that property."
     },
     {
-      "n": 52,
+      "n": 51,
       "where": "controls[2].note; Governance controls table",
       "type": "role",
       "claim": "Engage admins, network admins, verified admins and other corporate communicators can assign the Corporate Communicator role.",
@@ -597,32 +586,32 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[3].ui; controls[3].note; Governance controls table",
+      "n": 52,
+      "where": "controls[3].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Entire organization is reached through Feature management > Leadership identification and audiences > Manage leaders > leader > Manage audiences > Entire organization in the Viva Engage admin center.",
+      "claim": "The Entire organization control is reached through Feature management > Leadership identification and audiences > Manage leaders > leader > Manage audiences > Entire organization.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
-      "quote": "On the Manage leaders list, find the leader's row and select the pencil icon ... The Manage audiences page appears ... To enable a leader to share and reach the entire organization, enable the Entire organization toggle.",
+      "quote": "On the Manage leaders list, find the leader's row and select the pencil icon next in it to edit. ... The Manage audiences page appears ... To enable a leader to share and reach the entire organization, enable the Entire organization toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[3].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API or automation operation for the leader's Entire organization toggle is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage leader audiences entire organization toggle Microsoft Graph API. Opened leadership-identification and Graph engagement-api-overview; neither gives an operation to set this toggle. Network export exposes entire_org as data, not a setter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "controls[3].api; Governance controls table",
-      "type": "absence",
-      "claim": "Microsoft has not documented an API or automation call that enables a leader's Entire organization audience.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Engage\" \"Entire organization\" API PowerShell; Viva Engage identify leaders API PowerShell Microsoft Graph leader audience entire organization. Read leadership-identification, Graph engagement-api-overview (beta and v1.0), and legacy Yammer Core APIs; no audience-setting operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
       "where": "controls[4].ui; Governance controls table; Governance guidance",
       "type": "admin-path",
-      "claim": "The leader activity log is on the Manage leaders page reached through Feature management > Leadership identification and audiences in the Viva Engage admin center.",
+      "claim": "The leader and audience activity log is on the Manage leaders page reached through Feature management > Leadership identification and audiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
       "quote": "On the Feature management tab, select Leadership identification and audiences to go to the Manage leaders page. ... To track changes to leaders and their audiences over the past 30 days, use the activity log available on the Manage Leaders page.",
@@ -630,19 +619,19 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 55,
       "where": "controls[4].api; Governance controls table",
       "type": "absence",
-      "claim": "Microsoft has not documented an API or automation equivalent for the Manage leaders activity log.",
+      "claim": "No API for the Manage leaders activity log is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Engage Manage leaders activity log API PowerShell leader audience changes export; Viva Engage leaders group sync activity log audit API audiences inheritance removal delegates announcements. Read leadership-identification, Graph overview, Yammer Core APIs and Purview audit excerpts.",
+      "quote": "Searched: Viva Engage Manage leaders activity log API export; \"Viva Engage\" \"leadership\" \"activity log\" \"API\". Read leadership-identification, Graph overview, Network Data Export API and audit search excerpts; no equivalent activity-log endpoint found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[4].note; Governance guidance: After rollout; Governance controls",
+      "n": 56,
+      "where": "controls[4].note; Governance controls; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "The Manage leaders activity log covers the past 30 days.",
       "status": "supported",
@@ -652,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "controls[4].governs; Governance guidance: After rollout",
-      "type": "applicability",
-      "claim": "The activity log records leaders being added or removed, the event class the checklist advises reviewing after group-driven leader changes.",
+      "n": 57,
+      "where": "controls[4].governs; Governance controls table",
+      "type": "behaviour",
+      "claim": "The activity log records leaders being added or removed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
       "quote": "Logged events include: Adding or removing leaders",
@@ -663,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 58,
       "where": "controls[4].governs; Governance controls table",
       "type": "behaviour",
-      "claim": "The activity log records a leader's audience being added, edited or removed.",
+      "claim": "The activity log records leader audiences being added, edited or removed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
       "quote": "Logged events include: ... Adding, editing, or removing a leader's audience",
@@ -674,30 +663,41 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Governance controls",
+      "n": 59,
+      "where": "Governance controls: closing paragraph",
       "type": "admin-path",
-      "claim": "The Engage app in Microsoft Teams opens the Engage admin center through the ellipsis menu and Admin.",
+      "claim": "The Viva Engage admin center can be opened from the Engage Teams app through the ellipsis menu and Admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/leadership-identification",
-      "quote": "In the Engage app in Microsoft Teams, select the ellipsis (...) menu next to your profile picture in the upper-right corner. From the menu, select Admin to open the Engage admin center.",
+      "quote": "In the Engage app in Microsoft Teams, select the ellipsis ... menu next to your profile picture in the upper-right corner. From the menu, select Admin to open the Engage admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft Graph documents Viva Engage role management for Network Admin, Verified Admin and Corporate Communicator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/employeeexperience-list-roles?view=graph-rest-beta",
+      "quote": "\"displayName\": \"Network Admin\" ... \"displayName\": \"Verified Admin\" ... \"displayName\": \"Corporate Communicator\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 61,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The Microsoft Graph Viva Engage API documents assignable Network Admin, Verified Admin and Corporate Communicator roles.",
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented precedence when a leader is both manually identified and included in the synced group.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/employeeexperience-list-roles?view=graph-rest-beta",
-      "quote": "Get a list of all the roles that can be assigned in Viva Engage. ... \"displayName\": \"Network Admin\" ... \"displayName\": \"Verified Admin\" ... \"displayName\": \"Corporate Communicator\"",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"leaders\" \"manual\" \"sync\" precedence. Read leadership-identification and roadmap; the record preserves manual management but neither source explains conflicting manual and synced leader assignments.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-10T02:09:10.471Z",
+    "at": "2026-12-22T19:39:59.081Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -824,6 +824,12 @@
       "date": "2026-12-09",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-10",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

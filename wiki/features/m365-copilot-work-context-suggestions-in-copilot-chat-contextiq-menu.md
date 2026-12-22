@@ -94,15 +94,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 54 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 50 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
+  claims: 50
+  confirmed: 49
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -198,10 +200,10 @@ cost: Low. A Microsoft Copilot licence isn't required for Copilot Chat; users wi
 impact: Medium. Copilot Chat users on desktop and web who use the references menu see the suggestions, and what they see depends on whether they hold a Microsoft Copilot licence.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: second paragraph, tabs sentence / behaviour: Tabs cover people, files, meetings, Teams chats and channels, emails, SharePoint sites and lists, and enabled connectors. | Found: Searched: Copilot Context IQ tabs SharePoint sites lists. Opened the cited Context IQ support article: it documents these content types, named Chats and Channels tabs, and All and Other for connectors, but does not establish SharePoint sites or lists tabs. | Fix: Replace the sentence with: 'The references menu supports people, files, meetings, Teams chats and channels, emails, SharePoint sites and lists, and connectors enabled in Copilot.' The existing support-article citation supports this narrower statement.
+- [unsupported, major] What's changing: second paragraph, tabs sentence / behaviour: The references menu has tabs for SharePoint sites and lists. | Found: Searched: "Context IQ" "tabs" "lists"; "Copilot Chat" "Context IQ" "SharePoint sites" "tabs". Read the cited support article and searched Copilot release notes: sites and lists can be referenced, but separate tabs for them are not documented. | Fix: Replace the tabs sentence with: 'The references menu supports people, files, meetings, Teams chats and channels, emails, SharePoint sites and lists, and connectors enabled in Copilot.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure; controls[1].governs / applicability: Restricted Content Discovery limits discovery of site content, including recently interacted files, in Microsoft Copilot responses. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses | Fix: After this statement add: 'Microsoft's Copilot Search management page instead says that Restricted Content Discovery prevents sites from appearing in search results and Copilot answers unless a user owns or has recently interacted with their content.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-manage#manage-access-to-files-and-sites. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] Risk assessment: Data exposure; controls[1].governs / applicability: Restricted Content Discovery limits discovery of site content, including recently interacted files, in Microsoft Copilot responses. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses while those reviews are taking place. | Fix: After this statement add: 'Microsoft's Copilot Search management page instead says that Restricted Content Discovery prevents sites from appearing in search results and Copilot answers unless a user owns or has recently interacted with their content.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-manage#manage-access-to-files-and-sites. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->

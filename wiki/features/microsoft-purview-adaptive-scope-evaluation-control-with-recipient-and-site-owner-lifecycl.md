@@ -103,10 +103,12 @@ changes:
     note: "General availability moved from April to January 2027 per the roadmap and MC1450128 (updated 9 December 2026); added Learn's note that a WhenSoftDeleted filter alone does not bring deleted recipients into a scope, and the Set-AdaptiveScope check."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-22"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -218,9 +220,9 @@ cost: Low. The cost the sources show is administrator time to review scope defin
 impact: Low. Microsoft's notice names Purview administrators who create or manage adaptive scopes, and organisations that use them for policy targeting; it describes no end-user change.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / record: Roadmap item 572676 covers the same feature for GCC, GCC High and DoD. | Found: "id": 572676; "title": "Microsoft Purview: Adaptive Scope evaluation control with recipient and site owner lifecycle status"; "clouds": ["GCC", "GCC High", "DoD"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=572676 to sources as a roadmap source for the government-cloud statement; its supplied repository record lists GCC, GCC High and DoD.
-- [supported, minor] Cost and licensing / licensing: The Adaptive scopes page says users without a valid adaptive-scope licence do not have the policy settings applied. | Found: it might be because it includes users who don't have a valid license for adaptive scopes. These users don't have the policy settings applied to them. | Fix: After this sentence, add: "The Microsoft Purview service description separately states that inactive mailboxes do not require a usage licence." The qualification is at https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description under Which users need a license?: "Inactive mailboxes do not require a usage license." | Source: https://learn.microsoft.com/purview/purview-adaptive-scopes
+- [supported, minor] What's changing; Scope / record: Roadmap item 572676 covers the same feature for GCC, GCC High and DoD. | Found: "id": 572676; "title": "Microsoft Purview: Adaptive Scope evaluation control with recipient and site owner lifecycle status"; "clouds": ["GCC", "GCC High", "DoD"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=572676 to sources as the roadmap source for the government-cloud statement.
+- [supported, minor] Cost and licensing / licensing: The Adaptive scopes page says users without a valid adaptive-scope licence do not have policy settings applied. | Found: it might be because it includes users who don't have a valid license for adaptive scopes. These users don't have the policy settings applied to them. | Fix: After this sentence, add: "The Microsoft Purview service description separately states that inactive mailboxes do not require a usage licence." Its Which users need a license? section states: "Inactive mailboxes do not require a usage license." Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description | Source: https://learn.microsoft.com/purview/purview-adaptive-scopes
 -->

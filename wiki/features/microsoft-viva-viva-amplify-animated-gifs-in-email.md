@@ -63,15 +63,17 @@ changes:
     note: "Corrected: the campaign-creation control now says only that it restricts campaign creation; removed unsupported claims about communicators choosing each GIF, automatic sending, the only ways to limit use and GIF delivery faults; added the Amplify approvals page."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-10"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 49
+  confirmed: 49
   unconfirmed: 0
   contradicted: 0
   attempts: 0

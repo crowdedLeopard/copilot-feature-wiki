@@ -3,7 +3,7 @@
   "roadmapId": 565028,
   "title": "OneDrive on the web: send new shortcuts to a dedicated Shortcuts folder",
   "status": "verified",
-  "date": "2026-12-10",
+  "date": "2026-12-22",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 37,
-    "confirmed": 37,
+    "claims": 38,
+    "confirmed": 38,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing matches the roadmap and Microsoft's documentation for licensing and the existing shortcut-disable command. It appropriately leaves the command's effect on the new destination unconfirmed; independent searches found no separately documented destination switch.",
+  "summary": "The briefing matches the roadmap and Microsoft's documentation for the existing shortcut control and OneDrive licensing. Independent searches found no separately documented control or charge for the new destination; the briefing appropriately leaves its interaction with the existing switch unconfirmed.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; Scope; rationale: risk",
+      "where": "front matter: products; title; What's changing",
       "type": "record",
-      "claim": "OneDrive users adding shortcuts to files or folders can choose a dedicated Shortcuts folder instead of their OneDrive root.",
+      "claim": "This change belongs to OneDrive.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"OneDrive\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "Users adding shortcuts to files or folders can choose a dedicated Shortcuts folder instead of their OneDrive root.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "OneDrive makes it easy to add shortcuts to the files and folders you use most. Now you can choose to keep those shortcuts neatly together in one place instead of mixed in with everything else.",
@@ -36,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 3,
       "where": "summary; What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The Shortcuts folder is created automatically the first time a user uses that destination.",
+      "claim": "The Shortcuts folder is created automatically the first time the destination is used.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The folder is created automatically the first time you use it",
@@ -47,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "record",
       "claim": "The Shortcuts folder has a distinct colour.",
@@ -58,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "record",
       "claim": "The Shortcuts folder has a building icon.",
@@ -69,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "What's changing; Why it matters",
       "type": "record",
       "claim": "Users can move the Shortcuts folder.",
@@ -80,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What's changing; Why it matters; Risk assessment: Change & support",
+      "n": 7,
+      "where": "What's changing; Why it matters; Governance guidance: At rollout; rationale: cost",
       "type": "record",
-      "claim": "Users can rename the Shortcuts folder.",
+      "claim": "Users can rename the Shortcuts folder that holds their shortcuts.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The Shortcuts folder behaves like any other folder—move it, rename it, share it, or remove it whenever you like.",
@@ -91,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
       "claim": "The roadmap says users can share the Shortcuts folder like any other folder.",
@@ -102,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What's changing; Why it matters; Risk assessment: Change & support",
+      "n": 9,
+      "where": "What's changing; Why it matters; Governance guidance: At rollout; rationale: cost",
       "type": "record",
-      "claim": "Users can remove the Shortcuts folder.",
+      "claim": "Users can remove the Shortcuts folder that holds their shortcuts.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The Shortcuts folder behaves like any other folder—move it, rename it, share it, or remove it whenever you like.",
@@ -113,19 +124,19 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
+      "n": 10,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: impact",
       "type": "default",
-      "claim": "The destination is user-opt-in: each user chooses whether to use it when adding a shortcut.",
+      "claim": "The default state is user-opt-in: the destination is offered when adding a shortcut and is used only when the user chooses it.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "When you add a shortcut, you can send it to a dedicated \"Shortcuts\" folder rather than your OneDrive root.",
+      "quote": "When you add a shortcut, you can send it to a dedicated \"Shortcuts\" folder rather than your OneDrive root. The folder is created automatically the first time you use it",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: status; What's changing; Scope",
+      "n": 11,
+      "where": "front matter: status; What's changing; Scope: Release",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
@@ -135,8 +146,8 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "n": 12,
+      "where": "front matter: releasePhase; What's changing; Scope: Release",
       "type": "record",
       "claim": "The release phase is General Availability.",
       "status": "supported",
@@ -146,8 +157,8 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: targetDate; What's changing; Scope",
+      "n": 13,
+      "where": "front matter: targetDate; What's changing; Scope: Release",
       "type": "record",
       "claim": "The roadmap target is July CY2026.",
       "status": "supported",
@@ -157,21 +168,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 14,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
-      "claim": "The roadmap lists GCC.",
+      "claim": "The listed clouds are Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
@@ -180,31 +180,9 @@
     },
     {
       "n": 15,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: platforms; title; What's changing; Scope: Users; Open questions",
       "type": "record",
-      "claim": "The roadmap lists GCC High.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: platforms; title; Scope; Open questions",
-      "type": "record",
-      "claim": "Web is the only platform listed for this change; sync and mobile apps are not named.",
+      "claim": "The roadmap lists only Web, not the sync app or mobile apps, for this change.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -212,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 16,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap provides no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -223,18 +201,29 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the dedicated Shortcuts folder.",
+      "n": 17,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-08-10T22:43:02.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Shortcuts folder\" \"OneDrive\" destination' and 'site:learn.microsoft.com/sharepoint \"Shortcuts folder\"'; opened OneDrive service description, sync guidance and the shortcuts support article. No description of the new destination found.",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-08-10T22:43:02\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 18,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the dedicated Shortcuts folder, so its described behaviour rests on the roadmap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive \"dedicated\" \"Shortcuts\" folder destination. Opened Recommended sync app configuration, Sync in SharePoint and OneDrive, and Add shortcuts to shared folders in OneDrive; no dedicated destination described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "For existing shared-folder shortcuts, Add shortcut to My files adds a shortcut to the user's OneDrive.",
@@ -245,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Microsoft recommends shortcuts instead of the library Sync button.",
@@ -256,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "OneDrive shortcuts allow content to be accessed across a user's devices.",
+      "claim": "OneDrive shortcuts allow content to be accessed across the user's devices rather than being tied to one device.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/sharepoint-sync",
       "quote": "However, adding OneDrive shortcuts allows content to be accessed on all devices, whereas sync is related to a specific device.",
@@ -267,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 22,
       "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes a destination for users' chosen shortcuts, not new access to content.",
+      "claim": "The roadmap describes a different place for shortcuts, not new access to their target content.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Now you can choose to keep those shortcuts neatly together in one place instead of mixed in with everything else. When you add a shortcut, you can send it to a dedicated \"Shortcuts\" folder rather than your OneDrive root.",
@@ -278,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 23,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap places the destination in the user's OneDrive and describes no new permission or sign-in requirement.",
+      "claim": "The roadmap places the folder in the user's OneDrive and describes no new permission or sign-in requirement.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When you add a shortcut, you can send it to a dedicated \"Shortcuts\" folder rather than your OneDrive root. The folder is created automatically the first time you use it",
@@ -289,41 +278,41 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[0].api; Why it matters; Governance guidance; Governance controls",
+      "n": 24,
+      "where": "controls[0].api; Governance guidance: Before rollout; Governance controls",
       "type": "command",
-      "claim": "Set-SPOTenant -DisableAddShortcutsToOneDrive $true is the tenant PowerShell command that removes Add shortcut to My files.",
+      "claim": "Set-SPOTenant -DisableAddShortcutsToOneDrive $true is the tenant PowerShell command for disabling the existing Add shortcut to My files option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-      "quote": "When the feature is disabled ($true), the option Add shortcut to My files will be removed; any folders that have already been added will remain on the user's computer.",
+      "quote": "### -DisableAddShortcutsToOneDrive\nWhen the feature is disabled ($true), the option [Add shortcut to My files]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].note; Why it matters; Governance guidance: Before rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Setting DisableAddShortcutsToOneDrive to true removes the Add shortcut to My files option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "When the feature is disabled ($true), the option [Add shortcut to My files](https://support.microsoft.com/office/add-shortcuts-to-shared-folders-in-onedrive-for-work-or-school-d66b1347-99b7-4470-9360-ffc048d35a33) will be removed",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "controls[0].ui; Governance controls",
-      "type": "absence",
-      "claim": "No SharePoint admin center UI setting is documented for disabling Add shortcut to My files.",
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Folders already added remain on users' computers when the existing shortcut feature is disabled.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"OneDrive\" \"shortcuts\" \"admin center\" disable'; read returned OneDrive overview and sync configuration excerpts, Set-SPOTenant and the shortcuts support article. Found the disable command, not an admin-center shortcut switch.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "any folders that have already been added will remain on the user's computer.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Disabling Add shortcut to My files leaves folders already added on users' computers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-      "quote": "When the feature is disabled ($true), the option Add shortcut to My files will be removed; any folders that have already been added will remain on the user's computer.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[0].note; Scope: Roles; Governance guidance; Governance controls",
+      "where": "controls[0].note; Scope: Roles; Governance guidance: Before rollout; Governance controls",
       "type": "role",
       "claim": "Running Set-SPOTenant requires a SharePoint Online administrator.",
       "status": "supported",
@@ -333,32 +322,43 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[0].note; Why it matters; Governance controls",
+      "n": 28,
+      "where": "controls[0].ui; Governance controls",
       "type": "absence",
-      "claim": "Microsoft has not documented the shortcut-disable command's effect on the new Shortcuts folder destination.",
+      "claim": "No SharePoint admin center path is documented for disabling Add shortcut to My files.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"DisableAddShortcutsToOneDrive\" \"folder\"'; searched fetched Set-SPOTenant text for shortcut and opened the shortcuts support article. Neither describes the new destination's handling.",
+      "quote": "Searched: OneDrive disable Add shortcut My files SharePoint admin center setting. Opened Set-SPOTenant and Add shortcuts to shared folders in OneDrive; both document PowerShell, not an admin-center path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].ui; controls[1].api; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No separate tenant UI or automation switch is documented to hide the Shortcuts folder destination while keeping shortcuts available.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive \"Shortcuts folder\" destination admin setting DisableAddShortcutsToOneDrive; \"Set-SPOTenant\" \"Shortcuts\" \"folder\" destination. Opened and searched Set-SPOTenant; opened the shortcuts support article and sync guidance. No separate destination switch found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "controls[1]; Why it matters; Governance controls",
+      "where": "controls[0].note; Why it matters; Governance controls",
       "type": "absence",
-      "claim": "No separate tenant UI or automation switch is documented to hide only the Shortcuts folder destination while keeping shortcuts available.",
+      "claim": "Microsoft has not documented the existing DisableAddShortcutsToOneDrive switch's effect on the new Shortcuts folder destination.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Shortcuts folder\" \"OneDrive\" \"destination\" \"tenant\"'; checked Set-SPOTenant shortcut matches and the shortcuts support article. No destination-only UI or automation switch found.",
+      "quote": "Searched: \"Set-SPOTenant\" \"Shortcuts\" \"folder\" destination. Opened Set-SPOTenant and Add shortcuts to shared folders in OneDrive; these describe disabling Add shortcut to My files but do not describe the dedicated Shortcuts folder destination.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "front matter: licensing.model and notes; Cost and licensing: Licence",
+      "where": "front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The included licensing model follows OneDrive's product entitlement in Microsoft 365, Office 365 and SharePoint plans.",
+      "claim": "The licensing model is included as a new OneDrive web option, under OneDrive's existing Microsoft 365, Office 365 and SharePoint plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
       "quote": "OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan.",
@@ -367,7 +367,7 @@
     },
     {
       "n": 32,
-      "where": "Cost and licensing: Licence",
+      "where": "Cost and licensing",
       "type": "licensing",
       "claim": "OneDrive can also be purchased as a standalone plan.",
       "status": "supported",
@@ -378,9 +378,9 @@
     },
     {
       "n": 33,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The OneDrive service description marks web features available across every listed plan category.",
+      "claim": "The OneDrive service description marks web features as available across every plan type in its table.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
       "quote": "| Feature | Stand-alone plans | Small business | Enterprise | Education | Government | Nonprofits |\n| Web features | Yes | Yes | Yes | Yes | Yes | Yes |",
@@ -389,12 +389,12 @@
     },
     {
       "n": 34,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "No licence specific to the Shortcuts folder option is published.",
+      "claim": "Nothing specific to the Shortcuts folder is published in the OneDrive service description's licensing information.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'OneDrive \"Shortcuts folder\" license pricing meter' and '\"Shortcuts folder\" \"OneDrive\" \"license\"'; opened the OneDrive service description and shortcuts support article. Found product-level licensing, not a licence specific to the new destination.",
+      "quote": "Searched: OneDrive \"Shortcuts folder\" licensing price meter. Opened the complete OneDrive service description and the shortcuts support article; neither states a licence specific to the dedicated Shortcuts folder.",
       "severity": null,
       "fix": null
     },
@@ -402,38 +402,49 @@
       "n": 35,
       "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "No meter or charge specific to this feature is published.",
+      "claim": "No meter is published for this Shortcuts folder feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'OneDrive \"Shortcuts folder\" license pricing meter' and '\"Shortcuts folder\" \"OneDrive\" \"charge\"'; read OneDrive service description, support article and returned Microsoft storage-pricing excerpt. No meter or charge for the destination found.",
+      "quote": "Searched: OneDrive \"Shortcuts folder\" licensing price meter. Opened the OneDrive service description and shortcuts support article; read search excerpts of Storage services pricing. No meter for the Shortcuts folder destination found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "The same SharePoint document library cannot use both Sync and Add shortcut to My files.",
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No charge specific to the Shortcuts folder feature is published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/sharepoint/sync/cannot-sync-shortcut-folder",
-      "quote": "For a SharePoint document library, you can't use both the Sync and Add shortcut to My files features.",
+      "source": null,
+      "quote": "Searched: OneDrive \"Shortcuts folder\" licensing price meter. Opened the OneDrive service description and shortcuts support article; read search excerpts of Storage services pricing. No separate charge for the new destination found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Governance guidance: At rollout; Why it matters; rationale: impact",
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The same SharePoint document library cannot use both Sync and Add shortcut to My files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/sharepoint/sync/cannot-sync-shortcut-folder",
+      "quote": "For a SharePoint document library, you can't use both the **Sync** and **Add shortcut to My files** features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; Risk assessment: Change & support",
       "type": "record",
-      "claim": "Choosing the destination places new shortcuts inside an ordinary folder that users can subsequently rename or remove.",
+      "claim": "A shortcut sent to the dedicated folder sits inside that folder instead of at the OneDrive root.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "When you add a shortcut, you can send it to a dedicated \"Shortcuts\" folder rather than your OneDrive root. The Shortcuts folder behaves like any other folder—move it, rename it, share it, or remove it whenever you like.",
+      "quote": "When you add a shortcut, you can send it to a dedicated \"Shortcuts\" folder rather than your OneDrive root.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-10T05:57:26.812Z",
+    "at": "2026-12-22T19:40:01.400Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -498,6 +509,12 @@
       "date": "2026-12-10",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-10",
+      "status": "verified",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

@@ -62,15 +62,17 @@ changes:
     note: "New briefing: Apple Pencil annotation in the OneDrive apps for iOS and iPadOS, with its target date passed and no admin switch documented."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 38 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 39 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-22"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 37
+  claims: 39
+  confirmed: 38
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -161,11 +163,11 @@ cost: Low. Microsoft lists OneDrive's PDF annotation and markup tools as free fo
 impact: Low. Only people who annotate PDFs in the OneDrive app on iPhone or iPad, mostly Apple Pencil owners, will notice.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: The Apple Pencil experience is not a change to data access. | Found: Searched: 'OneDrive Apple Pencil annotation data access permissions sign-in changes'; read the roadmap and /sharepoint/onedrive-pdf-features. They describe drawing and existing annotation, but do not affirm unchanged data access for the new experience. | Fix: Replace 'This is a user-facing change to an editing tool, not a change to data access.' with 'The roadmap describes a user-facing change to annotation tools and does not mention changes to data access.'
+- [unsupported, major] Why it matters / behaviour: The new Apple Pencil experience is not a change to data access. | Found: Searched: OneDrive Apple Pencil annotation data access permissions saved PDF shared annotations visible. Read the roadmap record and learn.microsoft.com/sharepoint/onedrive-pdf-features; neither affirms unchanged data access for the new experience. | Fix: Replace 'This is a user-facing change to an editing tool, not a change to data access.' with 'The roadmap describes a user-facing change to annotation tools and does not mention changes to data access.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support / applicability: A policy targeting OneDrive continues to apply its data protection settings to the app. | Found: These policy settings are enforced only when using apps in the work context. When end users use the app to do a personal task, they aren't affected by these policies. | Fix: Replace the sentence with: 'On devices with an Intune app protection policy for OneDrive, the policy's data protection settings apply when the app is used in the work context; personal tasks are not affected.' | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
-- [supported, minor] Governance guidance: Before rollout / admin-path: Microsoft Intune admin center > Apps > Protection is where an administrator checks the apps targeted by an existing policy. | Found: In the Protection pane, select the policy you want to change. ... select Properties. ... Next to the section titled Apps, select Edit. | Fix: Complete the existing-policy route in the checklist as 'Microsoft Intune admin center > Apps > Protection > policy > Properties > Apps > Edit > Target policy to', following https://learn.microsoft.com/intune/app-management/protection/create-policy. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
+- [supported, minor] Risk assessment: Change & support; controls[1].note; Governance controls / applicability: An Intune app protection policy targeting OneDrive applies its data protection settings to the app, not an annotation-specific switch. | Found: These policy settings are enforced only when using apps in the work context. When end users use the app to do a personal task, they aren't affected by these policies. | Fix: Replace 'On devices with an Intune app protection policy for OneDrive, the policy's data protection settings still apply to the OneDrive app.' with 'On devices with an Intune app protection policy for OneDrive, the policy's data protection settings apply when the app is used in the work context; personal tasks are not affected.' | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
+- [supported, minor] Governance guidance: Before rollout / admin-path: Apps > Protection in the Microsoft Intune admin center is the starting page for checking whether an existing iOS/iPadOS policy targets OneDrive. | Found: In the Protection pane, select the policy you want to change. ... select Properties. ... Next to the section titled Apps, select Edit. | Fix: Complete the checklist path as 'Microsoft Intune admin center > Apps > Protection > policy > Properties > Apps > Edit > Target policy to', following https://learn.microsoft.com/intune/app-management/protection/create-policy. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
 -->

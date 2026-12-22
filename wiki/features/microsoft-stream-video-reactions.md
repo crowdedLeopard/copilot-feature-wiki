@@ -64,15 +64,17 @@ changes:
     note: "Corrected: the tenant media reactions parameter is no longer presented as a confirmed switch for this feature, the timeline wording now matches the roadmap, and the per-video reactions switch in Video settings is now cited from Microsoft Support."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 57 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 55
+  claims: 58
+  confirmed: 56
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -167,10 +169,10 @@ cost: Low. Stream (on SharePoint) comes with Microsoft 365 plans that include Sh
 impact: Medium. People who watch or own recorded videos in the Stream web app or embedded players would see reactions on the timeline; owners of announcement and training videos notice most.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts on its own. | Found: Searched: Stream video reactions automatic autonomous actions; "video reactions" "Stream". Read roadmap, current features and Support settings; they describe user actions but do not state this unrestricted assurance. | Fix: Replace 'No change: reactions are a manual viewer action and nothing acts on its own.' with 'The roadmap describes viewers adding or removing reactions; it describes no autonomous actions.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts on its own. | Found: Searched: Stream reactions automatic; Clipchamp video reactions automatic autonomous actions. Read roadmap, current features, Support video settings and returned Clipchamp overview excerpts; they do not state this unrestricted assurance. | Fix: Replace 'No change: reactions are a manual viewer action and nothing acts on its own.' with 'The roadmap describes viewers adding or removing reactions; it describes no autonomous actions.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action; Why it matters / consistency: The prepare action rating fits a capability whose default and effect on existing videos are not stated. | Found: action: "prepare" [...] Microsoft has not stated what happens on arrival, so plan on the basis that no source yet says existing videos change. | Fix: Set action to 'review'. The assessment scale assigns review to a new optional capability with an unstated default when no source says existing behaviour changes.
+- [contradicted, minor] front matter: action; Why it matters / consistency: The prepare action rating fits a new capability with unstated arrival behaviour and no documented change to existing videos. | Found: action: "prepare" [...] Microsoft has not stated what happens on arrival, so plan on the basis that no source yet says existing videos change. | Fix: Set action to 'review'. The assessment scale assigns review to a new capability whose default is not stated when no source says existing behaviour will change.
 -->

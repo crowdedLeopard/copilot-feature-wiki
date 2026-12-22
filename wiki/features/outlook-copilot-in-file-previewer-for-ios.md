@@ -107,15 +107,17 @@ changes:
     note: "New briefing: Copilot button in the Outlook for iOS file previewer, rolling out; Copilot-wide block, DLP label and audit controls, with no previewer-specific switch documented."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 52 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 59 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-22"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 49
+  claims: 59
+  confirmed: 56
   unconfirmed: 2
   contradicted: 1
   attempts: 0
@@ -215,12 +217,12 @@ cost: Low. The only cost the sources show is admin time. Whether the button need
 impact: Medium. Outlook for iOS users who preview attachments see a new Copilot button. The roadmap item names iOS only.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; rationale: risk / behaviour: Copilot is available for every file or any attachment a user previews. | Found: Searched: Outlook Copilot previewer file types; Outlook file previewer Copilot. Read the roadmap and Outlook mobile release notes. The roadmap describes previewing files, but never says every file or any attachment is supported. | Fix: Replace 'every file a user previews on an iPhone or iPad' with 'files previewed in Outlook for iOS'. Replace 'any attachment they preview' in the risk rationale with 'attachments in the previewer'.
-- [unsupported, major] Why it matters / behaviour: Previously, users had to open Copilot Chat and point it at a file. | Found: Searched: Outlook file previewer Copilot. Opened Outlook mobile release notes and 2025 Microsoft 365 Copilot release notes. Earlier attachment summaries are documented, but no passage establishes this claimed prerequisite for the former iOS workflow. | Fix: Remove 'than when users had to open Copilot Chat and point it at a file'.
+- [unsupported, major] Why it matters; rationale: risk / behaviour: Copilot can be used with every file or any attachment a user previews. | Found: Searched: Outlook iOS Copilot file previewer button 560340 license default enabled file types; "Copilot" "file previewer" "Outlook". Read roadmap and mobile release notes; searched 2026 Copilot notes. No source establishes support for every previewed file or attachment. | Fix: In Why it matters, replace 'every file a user previews on an iPhone or iPad' with 'files previewed in Outlook for iOS'. In the risk rationale, replace 'any attachment they preview' with 'attachments in the previewer'.
+- [unsupported, major] Why it matters / behaviour: Previously, users had to open Copilot Chat and point it at a file. | Found: Searched: Outlook iOS Copilot attachments previously open Copilot Chat file summarize. Read search excerpts of 2025 Copilot release notes and Outlook mobile notes; searched 2026 notes. Earlier attachment summaries exist, but no passage establishes this former iOS prerequisite. | Fix: Remove 'than when users had to open Copilot Chat and point it at a file' from Why it matters.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The DLP route goes through Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. 3. Select the Custom template, then Custom policy. 4. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: The route correctly reaches the policy location but stops before the label condition. Extend it to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist's instruction about the user privacy control is represented in the controls table. | Found: Checklist: 'Tell iOS users that the Connected experiences that analyze your content privacy control in Outlook's Settings > Privacy also disables Copilot features.' The controls table has app block, app availability, DLP, audit and previewer-switch rows only. | Fix: Remove the 'Tell iOS users' bullet from Governance guidance > At rollout; the user-side control can remain described in the Governance controls prose.
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The DLP route is Purview > Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: The path reaches the correct policy location but stops before its label condition. Extend it to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels', retaining the existing docs URL. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: Every control the governance checklist tells readers to use is represented in the controls table. | Found: Checklist: 'Tell iOS users that the Connected experiences that analyze your content privacy control in Outlook's Settings > Privacy also disables Copilot features.' Table: app block, app availability, DLP, audit and previewer-specific switch; no user privacy control. | Fix: Remove the 'Tell iOS users' bullet from Governance guidance > At rollout. The documented user-side privacy control can remain in the Governance controls prose; no new row is required.
 -->

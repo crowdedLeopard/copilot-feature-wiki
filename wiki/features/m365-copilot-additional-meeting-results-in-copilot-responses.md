@@ -88,15 +88,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-10"
+  status: "verified-with-gaps"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 40
+  claims: 41
+  confirmed: 41
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -188,4 +190,10 @@ The licence row governs access to Microsoft Copilot as a whole, not this change 
 risk: Low. Copilot lists more of the meetings it can already find; Microsoft states Copilot only surfaces organisational data the user has at least view permissions to, so nothing newly reachable is described.
 cost: Low. The change sits inside Microsoft Copilot, which needs the Microsoft Copilot licence (in Microsoft 365 E7 or an add-on); no separate licence or meter for it is published, so the cost is user communication.
 impact: Medium. Copilot users with busy calendars notice longer meeting lists in responses; no feature-specific control is documented.
+-->
+
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Open questions / behaviour: The briefing refers to the app by its former name, Microsoft 365 Copilot app. | Found: The Microsoft 365 Copilot app is now called Microsoft Copilot. | Fix: Replace 'Microsoft 365 Copilot app' with 'Microsoft Copilot app' in What's changing and Open questions. Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources for the current app name. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps
 -->
