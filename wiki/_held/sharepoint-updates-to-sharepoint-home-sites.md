@@ -43,6 +43,15 @@ sources:
   - title: "Microsoft.Online.SharePoint.PowerShell Module"
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/"
     kind: "learn"
+  - title: "Manage site admins"
+    url: "https://learn.microsoft.com/sharepoint/manage-site-collection-administrators"
+    kind: "learn"
+  - title: "Use setup policies to manage, install and pin agents and apps for users"
+    url: "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies"
+    kind: "learn"
+  - title: "Add-SPOUser"
+    url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spouser"
+    kind: "learn"
   - title: "Which communication sites are designated as home sites (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohomesite"
     kind: "learn"
@@ -71,28 +80,12 @@ controls:
     ui:
       surface: "SharePoint admin center"
       path: "Sites > Active sites > home site > Membership"
-      docs: "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center"
+      docs: "https://learn.microsoft.com/sharepoint/manage-site-collection-administrators"
     api:
       kind: "powershell"
       call: "Add-SPOUser -Site <site URL> -LoginName <user> -Group <SharePoint group>"
       docs: "https://learn.microsoft.com/microsoft-365/migration/create-sharepoint-sites-and-add-users-with-powershell"
     note: "Announcement authors need edit permissions or higher on the home site. Add-SPOUser adds a user or security group to a SharePoint group."
-  - governs: "Which groups see each home site by default"
-    scope: "site"
-    ui:
-      surface: "SharePoint admin center"
-      path: "Settings > Home sites > home site > … > Edit audience > Scope down the audience for this home site"
-      docs: "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center"
-    api: null
-    note: "Audience does not grant access; site permissions do. Changes can take up to 24 hours to reach users."
-  - governs: "Which home site a person in several audiences lands on"
-    scope: "tenant"
-    ui:
-      surface: "SharePoint admin center"
-      path: "Settings > Home sites > Change order"
-      docs: "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center"
-    api: null
-    note: "The highest-ordered home site that matches a person's audience is shown. Drag home sites into the required order, then select Save."
   - governs: "Whether the SharePoint app in Teams desktop opens on the home site"
     scope: "site"
     ui:
@@ -117,7 +110,7 @@ controls:
     ui:
       surface: "Teams admin center"
       path: "Teams apps > Setup policies > Global (Org-wide default) > Pinned apps > + Add apps"
-      docs: "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center"
+      docs: "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies"
     api:
       kind: "powershell"
       call: "Set-CsTeamsAppSetupPolicy -Identity <XdsIdentity> -PinnedAppBarApps <PinnedApp[]>"
@@ -125,7 +118,7 @@ controls:
     note: "Teams administrator or higher. Search for the app, select Add, then drag it into position. The cmdlet reference says not to use it to modify app setup policies; use the Teams admin center."
 confidence: "high"
 created: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-22"
 roadmapModified: "2026-07-13T23:07:14"
 changes:
   - date: "2026-12-06"
@@ -140,19 +133,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 85 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-22"
+    note: "Corrected: the Membership and Teams pinning rows now link to the Learn pages that give those paths; removed the audience and order rows, whose cited page no longer documents them, and kept that guidance in the notes."
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 78 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-12-22"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 81
+  claims: 78
+  confirmed: 76
   unconfirmed: 0
-  contradicted: 4
-  attempts: 1
-  hash: "5f9fae1a0dcfba02ba072aead5cc1e57"
+  contradicted: 2
+  attempts: 2
+  hash: "770f2328d9f7dcf6d9b7e1d854aa9a78"
 ---
 
 ## What's changing
@@ -229,17 +226,16 @@ The What's new for SharePoint home sites page says Microsoft removed the extra V
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which communication sites are designated as home sites</strong><br><small>Tenant</small><br><small class="controls__note">SharePoint admin role. The cmdlet initially continues to support a single home site setup, per the Set up Viva Connections page. Enter and validate the communication site URL, then select Save.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Settings › SharePoint apps › Home sites › + Add › Use an existing communication site <a href="https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOHomeSite -HomeSiteUrl &lt;String&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohomesite" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Who owns, edits and visits a home site, and so who can send announcements</strong><br><small>Site</small><br><small class="controls__note">Announcement authors need edit permissions or higher on the home site. Add-SPOUser adds a user or security group to a SharePoint group.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Sites › Active sites › home site › Membership <a href="https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-SPOUser -Site &lt;site URL&gt; -LoginName &lt;user&gt; -Group &lt;SharePoint group&gt;</code> <a href="https://learn.microsoft.com/microsoft-365/migration/create-sharepoint-sites-and-add-users-with-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which groups see each home site by default</strong><br><small>Site</small><br><small class="controls__note">Audience does not grant access; site permissions do. Changes can take up to 24 hours to reach users.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Settings › Home sites › home site › … › Edit audience › Scope down the audience for this home site <a href="https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which home site a person in several audiences lands on</strong><br><small>Tenant</small><br><small class="controls__note">The highest-ordered home site that matches a person's audience is shown. Drag home sites into the required order, then select Save.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Settings › Home sites › Change order <a href="https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Who owns, edits and visits a home site, and so who can send announcements</strong><br><small>Site</small><br><small class="controls__note">Announcement authors need edit permissions or higher on the home site. Add-SPOUser adds a user or security group to a SharePoint group.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Sites › Active sites › home site › Membership <a href="https://learn.microsoft.com/sharepoint/manage-site-collection-administrators" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-SPOUser -Site &lt;site URL&gt; -LoginName &lt;user&gt; -Group &lt;SharePoint group&gt;</code> <a href="https://learn.microsoft.com/microsoft-365/migration/create-sharepoint-sites-and-add-users-with-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the SharePoint app in Teams desktop opens on the home site</strong><br><small>Site</small><br><small class="controls__note">Needs a home site owner; applies to all users associated with the home site. Custom layout opens on the home site; Fixed layout uses the predefined landing experience. The cmdlet sets the Viva Connections default landing destination.</small></td><td data-label="Admin UI"><strong>SharePoint home site</strong><br>Settings cog › Manage home site › SharePoint app for Teams <a href="https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOHomeSite -HomeSiteUrl &lt;String&gt; -VivaConnectionsDefaultStart $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohomesite" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which tabs the SharePoint app in Teams shows on mobile, and their order</strong><br><small>Site</small><br><small class="controls__note">Custom layout: Home, Dashboard and News, dragged into the desired order. Fixed layout preserves the original tabs and order: Dashboard, News and Resources.</small></td><td data-label="Admin UI"><strong>SharePoint home site</strong><br>Settings cog › Manage home site › SharePoint app for Teams <a href="https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Where the app is pinned in the Teams app bar for users of a setup policy</strong><br><small>User</small><br><small class="controls__note">Teams administrator or higher. Search for the app, select Add, then drag it into position. The cmdlet reference says not to use it to modify app setup policies; use the Teams admin center.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Setup policies › Global (Org-wide default) › Pinned apps › + Add apps <a href="https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsAppSetupPolicy -Identity &lt;XdsIdentity&gt; -PinnedAppBarApps &lt;PinnedApp[]&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Where the app is pinned in the Teams app bar for users of a setup policy</strong><br><small>User</small><br><small class="controls__note">Teams administrator or higher. Search for the app, select Add, then drag it into position. The cmdlet reference says not to use it to modify app setup policies; use the Teams admin center.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Setup policies › Global (Org-wide default) › Pinned apps › + Add apps <a href="https://learn.microsoft.com/microsoftteams/teams-app-setup-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsAppSetupPolicy -Identity &lt;XdsIdentity&gt; -PinnedAppBarApps &lt;PinnedApp[]&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 - Home site creation, audience and order need the SharePoint admin role; the SharePoint app for Teams configuration flow needs a home site owner, and pinning needs Teams administrator or higher.
 - An audience only decides which home site a person sees by default. Site permissions decide access, so set Membership on the site as well.
+- Each home site's audience and the order of home sites are also set in the SharePoint admin center. With several home sites, the order decides which one a person lands on, and audience changes can take up to 24 hours to reach users.
 - The SharePoint Online PowerShell module lists Get-SPOHomeSite, Set-SPOHomeSite and Remove-SPOHomeSite at the time of writing (December 2026); Set-SPOHomeSite has no audience or order parameter, and the Set up Viva Connections page says it initially continues to support a single home site setup.
 - The Set-CsTeamsAppSetupPolicy reference tells administrators not to use the cmdlet to create or modify app setup policies and to use the Teams admin center instead.
 - Frontline users who see the tailored apps experience have the app pinned first in Teams; the Set up Viva Connections page links to the tailored apps admin controls.
@@ -260,11 +256,10 @@ impact: Medium. Users of noncustomised Viva Connections experiences see SharePoi
 <!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui; Governance controls / admin-path: The cited Set up Viva Connections link opens the instructions for SharePoint admin center > Sites > Active sites > home site > Membership. | Found: redirected from https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center ... canonicalUrl: https://learn.microsoft.com/en-us/sharepoint/homesites/sharepoint-app-in-teams-plan | Fix: Keep the path, which Learn search excerpts support, but replace controls[1].ui.docs and its rendered Learn link with https://learn.microsoft.com/sharepoint/manage-site-collection-administrators and add that page to sources. The opened replacement documents Active sites, selecting a site, Membership, and adding or removing site owners, members and visitors. The old link now opens a planning article without those instructions. | Source: https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center
-- [contradicted, blocker] controls[2].ui; Governance controls / admin-path: The cited link opens instructions for Settings > Home sites > home site > ... > Edit audience > Scope down the audience for this home site. | Found: Plan, build, and launch a SharePoint home site for your organization | Fix: Remove controls[2] and its rendered table row, retaining the audience control's name and guidance in the governance notes without an exact path; do not replace the UI side with null, which would wrongly assert that no UI is documented. Learn search excerpts give the printed route, but the live docs URL redirects to https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-plan, which has neither Edit audience nor Scope down the audience for this home site. No working replacement page containing that control was established in this run. | Source: https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center
-- [contradicted, blocker] controls[3].ui; Governance controls / admin-path: The cited link opens instructions for SharePoint admin center > Settings > Home sites > Change order. | Found: Plan, build, and launch a SharePoint home site for your organization | Fix: Remove controls[3] and its rendered table row, retaining the ordering control's name and guidance in the governance notes without an exact path; do not replace the UI side with null. Learn search excerpts support the path, but the live URL redirects to https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-plan, which contains no Change order control. No working replacement page containing that control was established in this run. | Source: https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center
-- [contradicted, blocker] controls[6].ui; Governance controls / admin-path: The cited setup link opens the Teams admin center route Teams apps > Setup policies > Global (Org-wide default) > Pinned apps > + Add apps. | Found: redirected from https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center ... canonicalUrl: https://learn.microsoft.com/en-us/sharepoint/homesites/sharepoint-app-in-teams-plan | Fix: Replace controls[6].ui.docs and its rendered Learn link with https://learn.microsoft.com/microsoftteams/teams-app-setup-policies and add it to sources. That opened page documents editing Global (Org-wide default) under Teams apps > Setup policies and adding apps under Pinned apps. Keep the existing route, which is also supported by Learn search excerpts; its present link opens a planning article without the pinning control. | Source: https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center
+- [contradicted, blocker] controls[4].ui; Governance controls table / admin-path: The pinning path goes directly from selecting Global (Org-wide default) to Pinned apps > + Add apps. | Found: Choose the policy you want to edit and then select Edit. | Fix: Replace controls[4].ui.path and the rendered path with 'Teams apps > Setup policies > Global (Org-wide default) > Edit > Pinned apps > Add apps', including the documented Edit action before changing the policy, per https://learn.microsoft.com/microsoftteams/teams-app-setup-policies. | Source: https://learn.microsoft.com/microsoftteams/teams-app-setup-policies
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: clouds; Scope / record: The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High. | Found: "clouds": ["Worldwide (Standard Multi-Tenant)", "GCC", "GCC High"] | Fix: Keep the roadmap cloud list. Add to Scope: 'The roadmap lists GCC and GCC High, but the Office 365 Government service description excludes Announcements from Viva Connections on mobile and tablet in GCC, GCC High and DoD.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/office-365-us-government#platform-features. Its footnote 24 says 'with the exception of Announcements and Analytics features'.
-- [supported, minor] controls[1].note; Governance controls / behaviour: Add-SPOUser can add an existing user or security group to a SharePoint group. | Found: Adds an existing Office 365 user or an Office 365 security group to a SharePoint group. | Fix: Add https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spouser to sources; that reference explicitly states the security-group capability, unlike the cited migration walkthrough. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spouser
+- [supported, minor] What's changing; Open questions: Announcements scope / behaviour: Learn describes managing announcements from the home site, while wider site support remains a question. | Found: This web part is available only in SharePoint home sites. | Fix: After the roadmap's all-sites statement, add: 'The Overview of the SharePoint app in Teams page instead says the Announcements web part is available only in SharePoint home sites.' Cite https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview and retain the discrepancy as an open question. | Source: https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview#primary-components-of-the-sharepoint-app-in-teams
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Settings cog > Manage home site > SharePoint app for Teams reaches desktop landing configuration. | Found: Select the Settings cog on the home site. ... Select Manage home site. ... Select SharePoint app for Teams. This opens the configuration panel where you can set preferences for both the mobile and desktop experiences. | Fix: The path stops at the right panel. Extend controls[2].ui.path to 'Settings cog > Manage home site > SharePoint app for Teams > Custom layout' and clarify in its note that this is the desktop layout choice, per https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config. | Source: https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: Settings cog > Manage home site > SharePoint app for Teams reaches mobile tab configuration. | Found: Select SharePoint app for Teams. This opens the configuration panel where you can set preferences for both the mobile and desktop experiences. | Fix: The path stops at the right panel. Extend controls[3].ui.path to 'Settings cog > Manage home site > SharePoint app for Teams > Custom layout' and clarify in its note that this is the mobile layout choice, where tabs are reordered by drag and drop, per https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config. | Source: https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config
+- [contradicted, minor] Governance guidance: audience and order checklist; controls / consistency: The checklist asks readers to check audiences and set home site order, but neither control has a table row. | Found: confirm each audience matches the groups intended to see it ... Set the home site order from the most specific audience to the broadest ... controls: designation, membership, desktop landing, mobile tabs, Teams pinning. | Fix: The Before rollout audience-check step and At rollout home-site-order step have no corresponding controls-table rows. Remove those two checklist instructions; do not add control rows as part of this correction.
 -->

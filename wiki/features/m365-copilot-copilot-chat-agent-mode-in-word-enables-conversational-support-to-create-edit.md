@@ -96,17 +96,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-13"
+  status: "verified-with-gaps"
+  date: "2026-12-22"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 60
+  confirmed: 59
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "618d45cd692b6969c177a07cbb80b684"
 ---
@@ -200,4 +202,10 @@ The Integrated Apps controls are described as available to Global Administrators
 risk: Medium. Copilot would change document content directly from chat, with review controls in the document canvas; Microsoft Support says Copilot opens in Word's chat pane with Edit mode turned on, and Microsoft Learn documents no switch for this feature.
 cost: Low. The roadmap says it is for users without a Microsoft 365 Copilot licence and Learn places in-app Word capabilities under Microsoft 365 Copilot (Basic) for users without the Copilot add-on; no meter for this feature is documented, so the known cost is admin time.
 impact: Medium. It is aimed at users who have no Microsoft 365 Copilot licence, which can be a large share of a tenant, and it changes how they work in Word on the web.
+-->
+
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: An impact rating of medium fits a change to Word's default editing behaviour. | Found: impact: "medium"; Microsoft Support says Copilot opens in Word's chat pane with Edit mode turned on. The assessment scale defines high impact as 'most users, or a change to default behaviour'. | Fix: Set impact to "high" and replace its rationale with: "High. Copilot opens in Word's chat pane with Edit mode turned on, changing the default editing experience for eligible users."
 -->

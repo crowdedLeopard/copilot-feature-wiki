@@ -4,10 +4,10 @@
   "title": "SharePoint home sites: admin centre setup, Resources and Announcements web parts, and SharePoint app in Teams configuration",
   "status": "held",
   "date": "2026-12-22",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
@@ -16,28 +16,28 @@
     "reason": "failed",
     "since": "2026-12-22",
     "reasons": [
-      "4 blocking findings (claims 28, 33, 38, 54)"
+      "1 blocking finding (claim 67)"
     ]
   },
   "counts": {
-    "claims": 85,
-    "confirmed": 81,
+    "claims": 78,
+    "confirmed": 76,
     "unconfirmed": 0,
-    "contradicted": 4,
-    "blocker": 4,
+    "contradicted": 2,
+    "blocker": 1,
     "major": 0,
-    "minor": 2
+    "minor": 4
   },
-  "summary": "Hold: four governance links now redirect to a planning article that does not contain the controls they promise. Learn search excerpts support the printed routes, but administrators opening their reference links cannot find the membership, audience, ordering or Teams pinning instructions there. The roadmap facts and licensing statements are supported.",
+  "summary": "Hold: the Teams pinning path omits the documented Edit step needed to change the selected setup policy. The roadmap facts, licensing and SharePoint commands are supported; smaller corrections concern incomplete configuration paths and checklist controls missing from the table.",
   "claims": [
     {
       "n": 1,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap item is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
@@ -56,7 +56,7 @@
       "n": 3,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record gives no preview date.",
+      "claim": "The record publishes no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -65,31 +65,9 @@
     },
     {
       "n": 4,
-      "where": "front matter: clouds; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
-      "severity": "minor",
-      "fix": "Keep the roadmap cloud list. Add to Scope: 'The roadmap lists GCC and GCC High, but the Office 365 Government service description excludes Announcements from Viva Connections on mobile and tablet in GCC, GCC High and DoD.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/office-365-us-government#platform-features. Its footnote 24 says 'with the exception of Announcements and Analytics features'."
-    },
-    {
-      "n": 5,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phases are General Availability and Targeted Release.",
+      "claim": "The release phases are General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -97,43 +75,32 @@
       "fix": null
     },
     {
+      "n": 5,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant), GCC and GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Web is the platform listed by the roadmap.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 7,
-      "where": "title; What's changing",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The planned home site updates include a Resources web part.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "SharePoint home sites are getting the following new updates - A resources web part",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "title; What's changing; Scope",
-      "type": "record",
-      "claim": "The updates include a configuration experience for the SharePoint app in Teams desktop and mobile.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "a new UX to customize the SharePoint app (Viva Connections) experience for Teams desktop and mobile",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "The updates add home site setup in the SharePoint admin center.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "ability to set up a new home site in the SharePoint admin center",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap says the Announcements web part and new News layout will be available in all sites.",
+      "claim": "The roadmap says the Announcements web part will be available in all sites.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Additionally, the Announcements web part and a new layout for News web part will be available in all sites.",
@@ -141,10 +108,21 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 8,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says the new News layout will be available in all sites.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Additionally, the Announcements web part and a new layout for News web part will be available in all sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Home sites are special communication sites powering the Connections experience in Teams.",
+      "claim": "Home sites are communication sites powering the Teams experience formerly called Viva Connections.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
       "quote": "SharePoint home site technology fully powers the Connections experience in Teams, now branded as the SharePoint app in Teams.",
@@ -152,21 +130,21 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing",
+      "n": 10,
+      "where": "summary; What's changing; rationale: risk",
       "type": "behaviour",
-      "claim": "The What's new documentation ties these changes to this roadmap item.",
+      "claim": "SharePoint administrators can create or designate home sites directly in the SharePoint admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
-      "quote": "You can track progress on the related Microsoft 365 public roadmap: ID 557983.",
+      "quote": "SharePoint administrators can now create and designate home sites directly from the SharePoint admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Why it matters",
+      "n": 11,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Creating and designating home sites previously required the Viva Connections management console in the Microsoft 365 admin center.",
+      "claim": "Previously home site setup required the Viva Connections management console in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
       "quote": "Previously, you needed to go to the Viva Connections management console within Microsoft 365 admin center.",
@@ -174,7 +152,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 12,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The Resources web part displays centrally managed links across pages of a home site.",
@@ -185,194 +163,18 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 13,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The News web part gets new filmstrip layout options.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
-      "quote": "New filmstrip layout options are available for the News web part.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: impact",
-      "type": "behaviour",
-      "claim": "Noncustomised Teams desktop and mobile experiences change from Viva Connections to SharePoint branding.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
-      "quote": "The Teams desktop and mobile branding change from the default Viva Connections to SharePoint for noncustomized experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing; Risk assessment",
-      "type": "behaviour",
-      "claim": "The default experience removes Viva-specific content, including Go to Connections.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
-      "quote": "The default app experience aligns with SharePoint branding and removes Viva-specific default content, including the \"Go to Connections\" UX in the default app experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Existing home sites, content and branding stay the same.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
-      "quote": "Existing home sites, site content, branding, and overall look and feel stay the same.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Existing customised app names, logos and other Viva Connections configurations continue working.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
-      "quote": "Existing Viva Connections configurations, including customized app names and logos, keep working as configured.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "Learn planned Targeted Release for early May 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
-      "quote": "Targeted Release rollout of all these updates is planned for early May 2026 with GA by end of June 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "Learn planned general availability by the end of June 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
-      "quote": "Targeted Release rollout of all these updates is planned for early May 2026 with GA by end of June 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; Open questions",
-      "type": "behaviour",
-      "claim": "The Announcements documentation describes managing announcements from the home site.",
+      "claim": "Announcements supports time-sensitive messages for the SharePoint app in Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/announcements-web-part",
-      "quote": "You can view, create, and manage all announcements (active, scheduled, drafts, and expired) from the Announcements web part on your SharePoint home site.",
+      "quote": "Announcements allow you to create, manage, and schedule time-sensitive messages for the SharePoint app in Teams to users in your organization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "controls[0].ui; What's changing; Governance controls",
-      "type": "admin-path",
-      "claim": "An existing communication site can be designated through SharePoint admin center > Settings > SharePoint apps > Home sites > + Add > Use an existing communication site.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
-      "quote": "In the navigation pane, select Settings. Under SharePoint apps, select Home sites ... Select either + Add or Add a home site. ... Select Use an existing communication site, and then select Next.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "Set-SPOHomeSite -HomeSiteUrl <String> designates a home site using SharePoint Online PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohomesite",
-      "quote": "Sets a SharePoint Site as a Home Site. ... Set-SPOHomeSite -HomeSiteUrl <String>",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[0].note; What's changing; Risk assessment; Scope; Governance controls",
-      "type": "role",
-      "claim": "Creating and designating home sites requires the SharePoint admin role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
-      "quote": "You must be assigned the role of SharePoint admin to accomplish these steps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The Set up Viva Connections documentation says Set-SPOHomeSite initially continues to support a single home site setup.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center#create-a-new-connections-experience",
-      "quote": "Initially it will continue supporting a single SharePoint home site setup. Setting up more SharePoint home sites can be done in the MAC.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[0].note",
-      "type": "admin-path",
-      "claim": "Designation of an existing site entails entering its URL, validating it and selecting Save.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
-      "quote": "Specify the site URL of the existing communication site you want to set as your home site. ... Validate that this site can be set as your home site. ... Select Save.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[1].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The cited Set up Viva Connections link opens the instructions for SharePoint admin center > Sites > Active sites > home site > Membership.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "redirected from https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center ... canonicalUrl: https://learn.microsoft.com/en-us/sharepoint/homesites/sharepoint-app-in-teams-plan",
-      "severity": "blocker",
-      "fix": "Keep the path, which Learn search excerpts support, but replace controls[1].ui.docs and its rendered Learn link with https://learn.microsoft.com/sharepoint/manage-site-collection-administrators and add that page to sources. The opened replacement documents Active sites, selecting a site, Membership, and adding or removing site owners, members and visitors. The old link now opens a planning article without those instructions."
-    },
-    {
-      "n": 29,
-      "where": "controls[1].api; Governance controls",
-      "type": "command",
-      "claim": "Add-SPOUser -Site <site URL> -LoginName <user> -Group <SharePoint group> adds a user to a SharePoint group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/migration/create-sharepoint-sites-and-add-users-with-powershell",
-      "quote": "Import-Csv C:\\users\\MyAlias\\desktop\\Users.csv | where {Add-SPOUser -Group $_.Group -LoginName $_.LoginName -Site $_.Site}",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Add-SPOUser can add an existing user or security group to a SharePoint group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spouser",
-      "quote": "Adds an existing Office 365 user or an Office 365 security group to a SharePoint group.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spouser to sources; that reference explicitly states the security-group capability, unlike the cited migration walkthrough."
-    },
-    {
-      "n": 31,
-      "where": "controls[1].note; Why it matters; Risk assessment; Scope; Governance guidance",
-      "type": "role",
-      "claim": "Announcement authors need edit permissions or higher on the home site.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/announcements-web-part",
-      "quote": "You must have edit permissions or higher for your organization's SharePoint home site to author and manage announcements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
+      "n": 14,
       "where": "What's changing; Risk assessment; Governance guidance",
       "type": "behaviour",
       "claim": "An announcement can target up to 10 audiences.",
@@ -383,87 +185,142 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[2].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The cited link opens instructions for Settings > Home sites > home site > ... > Edit audience > Scope down the audience for this home site.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "Plan, build, and launch a SharePoint home site for your organization",
-      "severity": "blocker",
-      "fix": "Remove controls[2] and its rendered table row, retaining the audience control's name and guidance in the governance notes without an exact path; do not replace the UI side with null, which would wrongly assert that no UI is documented. Learn search excerpts give the printed route, but the live docs URL redirects to https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-plan, which has neither Edit audience nor Scope down the audience for this home site. No working replacement page containing that control was established in this run."
-    },
-    {
-      "n": 34,
-      "where": "controls[2].api; Open questions",
-      "type": "absence",
-      "claim": "An automation equivalent for assigning home site audiences is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"home site\" \"audience\" \"Graph\" \"PowerShell\"'; opened the SharePoint Online module index, Set-SPOHomeSite reference and home site setup documentation; no audience-setting operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[2].note; Risk assessment; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "Assigning a home site audience does not grant access; site permissions control access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center#manage-home-sites-in-the-sharepoint-admin-center",
-      "quote": "Assigning an audience doesn't grant access to a home site. Site permissions control who can access the site.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment; Governance guidance",
-      "type": "applicability",
-      "claim": "People targeted by a home site audience also need at least visitor permissions to the site.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center#manage-home-sites-in-the-sharepoint-admin-center",
-      "quote": "Make sure the people you target with an audience also have at least visitor permissions to the site.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[2].note; Why it matters; Governance guidance",
+      "n": 15,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Audience and order changes can take up to 24 hours to reach users.",
+      "claim": "The News web part has new filmstrip layout options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
+      "quote": "New filmstrip layout options are available for the News web part.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "The configuration flow controls mobile tabs and their order.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config",
+      "quote": "Control which tabs appear in the SharePoint app in Teams on mobile and in what order.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "The configuration flow chooses between the home site and preset desktop landing experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config",
+      "quote": "Choose whether the SharePoint app in Teams on desktop opens with your home site as the landing page or defaults to the preset railed experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: impact",
+      "type": "behaviour",
+      "claim": "Noncustomised experiences change from Viva Connections to SharePoint branding on Teams desktop and mobile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
+      "quote": "The Teams desktop and mobile branding change from the default Viva Connections to SharePoint for noncustomized experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Viva-specific default content, including Go to Connections, is removed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
+      "quote": "The default app experience aligns with SharePoint branding and removes Viva-specific default content, including the \"Go to Connections\" UX in the default app experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Existing home sites, content and branding stay the same.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
+      "quote": "Existing home sites, site content, branding, and overall look and feel stay the same.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Existing customised app names and logos keep working as configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
+      "quote": "Existing Viva Connections configurations, including customized app names and logos, keep working as configured.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Learn planned Targeted Release for early May 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
+      "quote": "Targeted Release rollout of all these updates is planned for early May 2026 with GA by end of June 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Learn planned general availability by the end of June 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
+      "quote": "Targeted Release rollout of all these updates is planned for early May 2026 with GA by end of June 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Open questions: Announcements scope",
+      "type": "behaviour",
+      "claim": "Learn describes managing announcements from the home site, while wider site support remains a question.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview#primary-components-of-the-sharepoint-app-in-teams",
+      "quote": "This web part is available only in SharePoint home sites.",
+      "severity": "minor",
+      "fix": "After the roadmap's all-sites statement, add: 'The Overview of the SharePoint app in Teams page instead says the Announcements web part is available only in SharePoint home sites.' Cite https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview and retain the discrepancy as an open question."
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Risk assessment; Scope; Governance controls",
+      "type": "role",
+      "claim": "SharePoint administrator permissions cover home site creation and management, including audiences and order.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "SharePoint administrator permissions to manage home sites and Viva Connection experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "An audience determines which home site people see by default in Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center#manage-home-sites-in-the-sharepoint-admin-center",
-      "quote": "Changes to audiences, order, and home sites can take up to 24 hours to take effect for users.",
+      "quote": "The audience determines which home site people see by default when they open Viva Connections in Teams.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[3].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The cited link opens instructions for SharePoint admin center > Settings > Home sites > Change order.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "Plan, build, and launch a SharePoint home site for your organization",
-      "severity": "blocker",
-      "fix": "Remove controls[3] and its rendered table row, retaining the ordering control's name and guidance in the governance notes without an exact path; do not replace the UI side with null. Learn search excerpts support the path, but the live URL redirects to https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-plan, which contains no Change order control. No working replacement page containing that control was established in this run."
-    },
-    {
-      "n": 39,
-      "where": "controls[3].api; Open questions",
-      "type": "absence",
-      "claim": "An automation equivalent for ordering home sites is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"home sites\" \"order\" \"PowerShell\"' and 'SharePoint home sites PowerShell Graph audience order mobile tabs configuration'; opened the module index, Set-SPOHomeSite and setup documentation; no ordering operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[3].note; Why it matters; Governance controls",
+      "n": 27,
+      "where": "Why it matters; Governance controls",
       "type": "behaviour",
-      "claim": "A person in several audiences sees the highest-ordered matching home site by default.",
+      "claim": "Where audiences overlap, priority order decides the default home site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center#manage-home-sites-in-the-sharepoint-admin-center",
       "quote": "The order determines which home site they see by default: the highest-ordered home site that matches their audience.",
@@ -471,43 +328,98 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Governance guidance: At rollout",
+      "n": 28,
+      "where": "Why it matters; Governance guidance; Governance controls",
       "type": "behaviour",
-      "claim": "Ordering from the most specific audience to the broadest prioritises the tailored home site.",
+      "claim": "Audience and order changes can take up to 24 hours to affect users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center#manage-home-sites-in-the-sharepoint-admin-center",
-      "quote": "Order home sites from the most specific audience to the broadest. This way, smaller audiences see their tailored home site instead of the one meant for everyone.",
+      "quote": "Changes to audiences, order, and home sites can take up to 24 hours to take effect for users.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[4].ui; What's changing; Governance controls",
-      "type": "admin-path",
-      "claim": "The desktop configuration panel is at home site > Settings cog > Manage home site > SharePoint app for Teams.",
+      "n": 29,
+      "where": "Risk assessment; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Assigning a home site audience does not grant access.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config",
-      "quote": "Select the Settings cog on the home site. ... Select Manage home site. ... Select SharePoint app for Teams. This opens the configuration panel where you can set preferences for both the mobile and desktop experiences.",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center#manage-home-sites-in-the-sharepoint-admin-center",
+      "quote": "Assigning an audience doesn't grant access to a home site.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[4].api; Governance controls; Open questions",
-      "type": "command",
-      "claim": "Set-SPOHomeSite -HomeSiteUrl <String> -VivaConnectionsDefaultStart $true sets the desktop landing destination to the home site.",
+      "n": 30,
+      "where": "Risk assessment; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Site permissions control access to the home site.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohomesite",
-      "quote": "When set to $true, the VivaConnectionsDefaultStart parameter will keep the Viva Connections landing experience to the SharePoint home site for the desktop experience.",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center#manage-home-sites-in-the-sharepoint-admin-center",
+      "quote": "Site permissions control who can access the site.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[4].note; Risk assessment; Scope; Governance controls",
+      "n": 31,
+      "where": "Risk assessment; Governance guidance: After rollout",
       "type": "role",
-      "claim": "The SharePoint app configuration flow requires a home site owner.",
+      "claim": "Targeted users need at least visitor permissions to the home site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center#manage-home-sites-in-the-sharepoint-admin-center",
+      "quote": "Make sure the people you target with an audience also have at least visitor permissions to the site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Risk assessment; Scope; controls[1].note",
+      "type": "role",
+      "claim": "Home site edit permissions or higher permit announcement authoring and management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/announcements-web-part",
+      "quote": "You must have edit permissions or higher for your organization’s SharePoint home site to author and manage announcements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Announcements appear in the Teams Activity tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/announcements-web-part",
+      "quote": "Users can also see the announcement appear under the Activity tab in Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Mobile lock-screen notifications are delivered when the user has enabled Teams notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/announcements-web-part",
+      "quote": "Users get a Teams notification displayed on the lock screen of their mobile device alerting them of a new announcement. (Teams notifications must be enabled by the user).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Announcements can be scheduled for an author-specified date and time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/announcements-web-part",
+      "quote": "To schedule the message, enable Scheduling and enter the date and time the announcement should be set.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment; Scope; Governance controls; controls[2].note",
+      "type": "role",
+      "claim": "A home site owner is required to access the Teams app configuration flow.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config",
       "quote": "You must be a home site owner to access the configuration flow.",
@@ -515,10 +427,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[4].note; Risk assessment",
+      "n": 37,
+      "where": "Risk assessment; controls[2].note",
       "type": "behaviour",
-      "claim": "The saved app configuration applies to all users associated with the home site.",
+      "claim": "Saved configuration applies to all users associated with the home site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config",
       "quote": "Once a home site owner saves a configuration, it takes effect for all users associated with that home site.",
@@ -526,10 +438,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 38,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "No per-user app configuration is required.",
+      "claim": "No per-user configuration is required for the saved home site configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config",
       "quote": "No per-user configuration is required.",
@@ -537,172 +449,29 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "controls[4].note; Governance controls",
+      "n": 39,
+      "where": "Risk assessment; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The desktop Custom layout opens on the SharePoint home site.",
+      "claim": "Announcement delivery to 100,000 users can take several hours.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config",
-      "quote": "The custom layout sets your SharePoint home site as the landing experience when users open the SharePoint app in Teams on desktop.",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/announcements-web-part",
+      "quote": "sending one to 100,000 users can take several hours.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[4].note; Governance controls",
+      "n": 40,
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The desktop Fixed layout uses the predefined landing experience.",
+      "claim": "Microsoft says announcements are not designed for life-threatening emergencies.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config",
-      "quote": "The fixed layout uses the predefined structured view that includes a Spotlight, Dashboard, News, and Resources panels as the default landing experience in Teams desktop.",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/announcements-web-part",
+      "quote": "Announcements aren't designed for life-threatening emergencies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[5].ui; What's changing; Governance controls",
-      "type": "admin-path",
-      "claim": "The mobile tab configuration is in home site > Settings cog > Manage home site > SharePoint app for Teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config",
-      "quote": "Select the Settings cog on the home site. ... Select Manage home site. ... Select SharePoint app for Teams. This opens the configuration panel where you can set preferences for both the mobile and desktop experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[5].api",
-      "type": "absence",
-      "claim": "An automation equivalent for the mobile tab configuration is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"SharePoint\" \"home sites\" \"mobile\" \"PowerShell\" tabs'; opened the configuration flow page, SharePoint Online module index and Set-SPOHomeSite reference, which says its landing parameter does not impact mobile; no tab-setting operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[5].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The mobile Custom layout includes Home, Dashboard and News tabs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config",
-      "quote": "Tabs included: Home, Dashboard, and News — in any order you choose.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[5].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Custom mobile tabs can be reordered by dragging them.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config",
-      "quote": "Reorder tabs: Use drag and drop to arrange the tabs in your preferred order.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[5].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The mobile Fixed layout preserves Dashboard, News and Resources in that order.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config",
-      "quote": "Tabs included: Dashboard, News, and Resources — in the original order. No reordering or tab visibility options are available in this mode.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[6].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The cited setup link opens the Teams admin center route Teams apps > Setup policies > Global (Org-wide default) > Pinned apps > + Add apps.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "redirected from https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center ... canonicalUrl: https://learn.microsoft.com/en-us/sharepoint/homesites/sharepoint-app-in-teams-plan",
-      "severity": "blocker",
-      "fix": "Replace controls[6].ui.docs and its rendered Learn link with https://learn.microsoft.com/microsoftteams/teams-app-setup-policies and add it to sources. That opened page documents editing Global (Org-wide default) under Teams apps > Setup policies and adding apps under Pinned apps. Keep the existing route, which is also supported by Learn search excerpts; its present link opens a planning article without the pinning control."
-    },
-    {
-      "n": 55,
-      "where": "controls[6].api; Governance controls",
-      "type": "command",
-      "claim": "Set-CsTeamsAppSetupPolicy -Identity <XdsIdentity> -PinnedAppBarApps <PinnedApp[]> is documented for setting pinned app bar apps, subject to the printed do-not-use warning.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
-      "quote": "Set-CsTeamsAppSetupPolicy -Identity 'Set-Test' -PinnedAppBarApps $PinnedAppBarApps ... Settings to pin these apps to the app bar in Teams client.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[6].note; Scope; Governance controls",
-      "type": "role",
-      "claim": "Pinning the app requires Teams administrator or higher permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center#create-a-new-connections-experience",
-      "quote": "Teams administrator (or higher) permissions are required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[6].note; Governance controls",
-      "type": "admin-path",
-      "claim": "App pinning involves searching for the app, selecting Add and arranging its position.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center#create-a-new-connections-experience",
-      "quote": "In the search field, search for the Viva Connections app ... Select Add next to the app name ... Use the two horizontal lines next to the app to drag it to the top of the app list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[6].note; Governance controls",
-      "type": "command",
-      "claim": "The cmdlet reference tells administrators not to create or modify app setup policies with the cmdlet and to use the admin center instead.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
-      "quote": "The existence of this cmdlet is being documented for completeness, but do not use this cmdlet. We require that all creation and modification of app setup polices ... happens in the Microsoft Teams & Skype for Business Admin Center",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Frontline users who receive the tailored apps experience have the app pinned first in Teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center#create-a-new-connections-experience",
-      "quote": "Frontline users who see the tailored app experience have Viva Connections pinned in the first position in the Teams app bar on both mobile and desktop.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The setup documentation advises revisiting the pinning policy whenever an experience is added.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center#create-a-new-connections-experience",
-      "quote": "When pinning by a policy, revisit your pinning policy to make sure the Viva Connections app is pinned correctly for intended users every time you add a new experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The mixed licensing model reflects a base subscription for one experience and Viva licensing for multiple experiences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "Users with a Microsoft 365 subscription (E, F, or A license) are limited to creating and using one experience. If you want to create or use two or more experiences (up to 50), then every user in your organization must have a Microsoft Viva Suite or Viva Communications and Communities license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
+      "n": 41,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "An Enterprise, Frontline or Academic licence type is required to create an experience.",
@@ -713,10 +482,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 42,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Users with those base subscriptions are limited to creating and using one experience.",
+      "claim": "Microsoft 365 E, F and A subscriptions are limited to creating and using one experience without the additional Viva entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
       "quote": "Users with a Microsoft 365 subscription (E, F, or A license) are limited to creating and using one experience.",
@@ -724,10 +493,10 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
+      "n": 43,
+      "where": "Cost and licensing; Governance guidance; rationale: cost",
       "type": "licensing",
-      "claim": "Creating or using two or more experiences requires Viva Suite or Viva Communications and Communities licensing for every user in the tenant.",
+      "claim": "Creating or using two or more experiences requires Viva Suite or Viva Communications and Communities licences for every tenant user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
       "quote": "If you want to create or use two or more experiences (up to 50), then every user in your organization must have a Microsoft Viva Suite or Viva Communications and Communities license.",
@@ -735,29 +504,18 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 44,
       "where": "front matter: licensing.notes; Cost and licensing; Scope",
       "type": "licensing",
       "claim": "The documented multiple-experience limit is 50.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "If you want to create or use two or more experiences (up to 50)",
+      "quote": "two or more experiences (up to 50)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The What's new page says organisations requiring multiple home sites still need appropriate licensing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
-      "quote": "Organizations that require multiple home sites still need the appropriate licensing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
+      "n": 45,
       "where": "Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "Microsoft removed the extra Viva licence requirement for Announcements.",
@@ -768,87 +526,21 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 46,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft's pages for these updates publish no meter for the web parts.",
+      "claim": "Microsoft's pages for these updates publish no meter or separate web-part price.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Announcements\" \"Resources\" \"web part\" \"meter\" price'; opened What's new for SharePoint home sites, Announcements, Resources and setup pages; these pages name no web-part meter.",
+      "quote": "Searched: SharePoint home sites Resources Announcements web parts pricing meter. Opened home-sites-improvements, announcements-web-part, edit-resources and set-up-admin-center; reviewed licensing prerequisites. No separate web-part meter or price found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft's pages for these updates publish no separate price for the web parts.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Announcements\" \"Resources\" \"web part\" \"meter\" price'; opened What's new for SharePoint home sites, Announcements, Resources and setup pages; these pages publish no separate web-part price.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Why it matters; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Announcements generate mobile lock-screen Teams notifications when users enable Teams notifications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/announcements-web-part",
-      "quote": "Users get a Teams notification displayed on the lock screen of their mobile device alerting them of a new announcement. (Teams notifications must be enabled by the user).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Announcements also appear in the Teams Activity tab.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/announcements-web-part",
-      "quote": "Users can also see the announcement appear under the Activity tab in Microsoft Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Authors can schedule announcements for a chosen date and time.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/announcements-web-part",
-      "quote": "To schedule the message, enable Scheduling and enter the date and time the announcement should be set.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "Risk assessment: Change & support; Governance guidance",
-      "type": "behaviour",
-      "claim": "Delivering an announcement to 100,000 users can take several hours.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/announcements-web-part",
-      "quote": "Sending an announcement to a group of 50 users might take a few minutes but sending one to 100,000 users can take several hours.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Microsoft says Announcements are not designed for life-threatening emergencies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/announcements-web-part",
-      "quote": "Announcements aren't designed for life-threatening emergencies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
+      "n": 47,
       "where": "Scope: Multi-Geo",
       "type": "behaviour",
-      "claim": "Home sites outside the main geo of a multi-geo tenant manage permissions in the SharePoint admin center.",
+      "claim": "Home sites outside a multi-geo tenant's main geo manage permissions in the SharePoint admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
       "quote": "SharePoint home sites that are part of a multi-geo tenant outside of the main geo need to manage their permissions in the SharePoint admin center.",
@@ -856,76 +548,43 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 48,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Administrators can use an existing communication site or create one with the Home site template.",
+      "claim": "Home site setup can use an existing communication site or create a site with the Home site template.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
-      "quote": "On the Preview and use 'Home site' template page, select Use template. ... To use an existing communication site: ... Select Use an existing communication site",
+      "quote": "On the Preview and use 'Home site' template page, select Use template.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 77,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "The SharePoint Online PowerShell module lists Get-SPOHomeSite.",
+      "n": 49,
+      "where": "Scope; Governance controls; controls[4].note",
+      "type": "role",
+      "claim": "Teams administrator or higher can manage app setup policies and pinning.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/",
-      "quote": "Get-SPOHomeSite ... Returns the home site url for your tenant.",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
+      "quote": "A Teams Administrator or an admin with a higher role can manage these policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 78,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "The SharePoint Online PowerShell module lists Set-SPOHomeSite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/",
-      "quote": "Set-SPOHomeSite ... Sets a SharePoint Site as a Home Site.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "The SharePoint Online PowerShell module lists Remove-SPOHomeSite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/",
-      "quote": "Remove-SPOHomeSite ... Removes the current SharePoint Online Home site setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "Set-SPOHomeSite has no audience parameter in its current reference.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: audience in the opened Set-SPOHomeSite reference; its full syntax and parameters list HomeSiteUrl, VivaConnectionsDefaultStart, Force and DraftMode, with no audience parameter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "Set-SPOHomeSite has no order parameter in its current reference.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: order in the opened Set-SPOHomeSite reference; its full syntax and parameters list HomeSiteUrl, VivaConnectionsDefaultStart, Force and DraftMode, with no order parameter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "Open questions",
+      "n": 50,
+      "where": "Governance controls: frontline users",
       "type": "behaviour",
-      "claim": "Microsoft identifies MC1457839 as further information about retiring Viva Connections management in the Microsoft 365 admin center.",
+      "claim": "Frontline users receiving the tailored apps experience have the app pinned first in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center#create-a-new-connections-experience",
+      "quote": "Frontline users who see the tailored app experience have Viva Connections pinned in the first position in the Teams app bar on both mobile and desktop.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Open questions: retirement",
+      "type": "behaviour",
+      "claim": "Microsoft's setup guidance references MC1457839 for retirement of Microsoft 365 admin center experience management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
       "quote": "Managing Viva Connections experiences in the Microsoft 365 admin center will be retired, so we recommend using the SharePoint admin center going forward. For more information, see Message center post MC1457839.",
@@ -933,10 +592,208 @@
       "fix": null
     },
     {
-      "n": 83,
+      "n": 52,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The setup page says Set-SPOHomeSite initially continues to support a single home site setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center#create-a-new-connections-experience",
+      "quote": "Initially it will continue supporting a single SharePoint home site setup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls: PowerShell module",
+      "type": "command",
+      "claim": "The SharePoint Online module lists Get-SPOHomeSite, Set-SPOHomeSite and Remove-SPOHomeSite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/",
+      "quote": "Get-SPOHomeSite | Returns the home site url for your tenant. ... Remove-SPOHomeSite | Removes the current SharePoint Online Home site setting. ... Set-SPOHomeSite | Sets a SharePoint Site as a Home Site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls: PowerShell parameters",
+      "type": "absence",
+      "claim": "Set-SPOHomeSite has no audience or order parameter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint home sites audience PowerShell order. Read the complete Set-SPOHomeSite syntax and parameter reference and searched the module for SPOHomeSite. Parameters are HomeSiteUrl, VivaConnectionsDefaultStart, Force and DraftMode; no audience or order parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].ui; What's changing; Governance controls table",
+      "type": "admin-path",
+      "claim": "Existing sites are designated through Settings > SharePoint apps > Home sites > + Add > Use an existing communication site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
+      "quote": "In the navigation pane, select Settings. ... Under SharePoint apps, select Home sites ... Select either + Add or Add a home site. ... Select Use an existing communication site",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-SPOHomeSite -HomeSiteUrl <String> designates a home site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohomesite",
+      "quote": "Set-SPOHomeSite -HomeSiteUrl <String> ... Sets a SharePoint Site as a Home Site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[1].ui; Risk assessment; Governance controls table",
+      "type": "admin-path",
+      "claim": "Home site membership is managed through SharePoint admin center > Sites > Active sites > home site > Membership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-site-collection-administrators",
+      "quote": "Go to Active sites in the SharePoint admin center ... In the left column, select a site. ... Select Membership on the command bar to open the details panel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-SPOUser -Site <site URL> -LoginName <user> -Group <SharePoint group> adds a user to the chosen SharePoint group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/migration/create-sharepoint-sites-and-add-users-with-powershell",
+      "quote": "Import-Csv C:\\users\\MyAlias\\desktop\\Users.csv | where {Add-SPOUser -Group $_.Group -LoginName $_.LoginName -Site $_.Site}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Settings cog > Manage home site > SharePoint app for Teams reaches desktop landing configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config",
+      "quote": "Select the Settings cog on the home site. ... Select Manage home site. ... Select SharePoint app for Teams. This opens the configuration panel where you can set preferences for both the mobile and desktop experiences.",
+      "severity": "minor",
+      "fix": "The path stops at the right panel. Extend controls[2].ui.path to 'Settings cog > Manage home site > SharePoint app for Teams > Custom layout' and clarify in its note that this is the desktop layout choice, per https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config."
+    },
+    {
+      "n": 60,
+      "where": "controls[2].api; Governance controls table; Open questions",
+      "type": "command",
+      "claim": "Set-SPOHomeSite -HomeSiteUrl <String> -VivaConnectionsDefaultStart $true sets the desktop landing experience to the home site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohomesite",
+      "quote": "When set to $true, the VivaConnectionsDefaultStart parameter will keep the Viva Connections landing experience to the SharePoint home site for the desktop experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Settings cog > Manage home site > SharePoint app for Teams reaches mobile tab configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config",
+      "quote": "Select SharePoint app for Teams. This opens the configuration panel where you can set preferences for both the mobile and desktop experiences.",
+      "severity": "minor",
+      "fix": "The path stops at the right panel. Extend controls[3].ui.path to 'Settings cog > Manage home site > SharePoint app for Teams > Custom layout' and clarify in its note that this is the mobile layout choice, where tabs are reordered by drag and drop, per https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config."
+    },
+    {
+      "n": 62,
+      "where": "controls[3].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API or PowerShell operation is documented for configuring these mobile tabs and their order.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint app Teams mobile configuration tabs order PowerShell Graph API; SharePoint mobile tabs Set-SPOHomeSite; Viva Connections mobile Graph configuration tabs. Read configuration flow, Set-SPOHomeSite and module reference; no mobile-layout operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "Mobile Custom layout includes Home, Dashboard and News, reorderable by dragging.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config",
+      "quote": "Tabs included: Home, Dashboard, and News — in any order you choose. Reorder tabs: Use drag and drop to arrange the tabs in your preferred order.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "Mobile Fixed layout preserves Dashboard, News and Resources in that order.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config",
+      "quote": "Tabs included: Dashboard, News, and Resources — in the original order.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "Desktop Custom layout opens on the home site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config",
+      "quote": "The custom layout sets your SharePoint home site as the landing experience when users open the SharePoint app in Teams on desktop.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "Desktop Fixed layout uses the predefined landing experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config",
+      "quote": "The fixed layout uses the predefined structured view that includes a Spotlight, Dashboard, News, and Resources panels as the default landing experience in Teams desktop.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The pinning path goes directly from selecting Global (Org-wide default) to Pinned apps > + Add apps.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
+      "quote": "Choose the policy you want to edit and then select Edit.",
+      "severity": "blocker",
+      "fix": "Replace controls[4].ui.path and the rendered path with 'Teams apps > Setup policies > Global (Org-wide default) > Edit > Pinned apps > Add apps', including the documented Edit action before changing the policy, per https://learn.microsoft.com/microsoftteams/teams-app-setup-policies."
+    },
+    {
+      "n": 68,
+      "where": "controls[4].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsAppSetupPolicy -Identity <XdsIdentity> -PinnedAppBarApps <PinnedApp[]> is a documented pinning operation, subject to the row's do-not-use warning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
+      "quote": "Set-CsTeamsAppSetupPolicy -Identity 'Set-Test' -PinnedAppBarApps $PinnedAppBarApps",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[4].note; Governance controls",
+      "type": "command",
+      "claim": "Microsoft's cmdlet reference tells administrators not to use it for creating or modifying setup policies and requires the admin center instead.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
+      "quote": "The existence of this cmdlet is being documented for completeness, but do not use this cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
       "where": "front matter: defaultState; Why it matters",
       "type": "default",
-      "claim": "The update reaches existing noncustomised experiences as a branding change rather than requiring administrators to opt in.",
+      "claim": "The branding change reaches existing noncustomised experiences without an administrator opting in.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
       "quote": "The Teams desktop and mobile branding change from the default Viva Connections to SharePoint for noncustomized experiences.",
@@ -944,35 +801,101 @@
       "fix": null
     },
     {
-      "n": 84,
-      "where": "Why it matters; Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "SharePoint administrators manage home site audiences and order.",
+      "n": 71,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Licensing is mixed: one experience under the existing Microsoft 365 entitlement and additional experiences under Viva licensing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center#manage-home-sites-in-the-sharepoint-admin-center",
-      "quote": "Sign in to the SharePoint admin center as a SharePoint admin or higher. ... Select Settings, and then select Home sites.",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "Users with a Microsoft 365 subscription (E, F, or A license) are limited to creating and using one experience. ... every user in your organization must have a Microsoft Viva Suite or Viva Communications and Communities license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 85,
-      "where": "controls[3].note; Governance controls",
+      "n": 72,
+      "where": "Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Administrators reorder home sites by dragging them and selecting Save.",
+      "claim": "Settings > Home sites in the SharePoint admin center reaches the list of home sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center#manage-home-sites-in-the-sharepoint-admin-center",
-      "quote": "In Settings > Home sites, select Change order. ... Drag home sites into the order you want. ... Select Save.",
+      "quote": "Select Settings, and then select Home sites. The home sites list shows each home site, numbered in priority order, with its URL.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends ordering home sites from the most specific audience to the broadest.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center#manage-home-sites-in-the-sharepoint-admin-center",
+      "quote": "Order home sites from the most specific audience to the broadest.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance guidance: audience and order checklist; controls",
+      "type": "consistency",
+      "claim": "The checklist asks readers to check audiences and set home site order, but neither control has a table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "confirm each audience matches the groups intended to see it ... Set the home site order from the most specific audience to the broadest ... controls: designation, membership, desktop landing, mobile tabs, Teams pinning.",
+      "severity": "minor",
+      "fix": "The Before rollout audience-check step and At rollout home-site-order step have no corresponding controls-table rows. Remove those two checklist instructions; do not add control rows as part of this correction."
+    },
+    {
+      "n": 75,
+      "where": "controls[0].note",
+      "type": "behaviour",
+      "claim": "Designating an existing communication site entails entering its URL, validating eligibility and selecting Save.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
+      "quote": "Specify the site URL of the existing communication site you want to set as your home site. ... Validate that this site can be set as your home site. ... Select Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[4].note",
+      "type": "behaviour",
+      "claim": "Pinned apps are found with search, added and arranged into their desired order.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
+      "quote": "In the Add pinned apps pane, search for the agents and apps you want to add, and then select Add. ... Arrange the agents and apps in the order that you want them to appear in the Teams client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft advises revisiting the pinning policy whenever an experience is added.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center#create-a-new-connections-experience",
+      "quote": "When pinning by a policy, revisit your pinning policy to make sure the Viva Connections app is pinned correctly for intended users every time you add a new experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "Add-SPOUser can add an existing user or security group to a SharePoint group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spouser",
+      "quote": "Adds an existing Office 365 user or an Office 365 security group to a SharePoint group.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-22T10:01:17.956Z",
+    "at": "2026-12-22T11:05:39.998Z",
     "summary": {
-      "links": 10,
+      "links": 13,
       "unreachable": 0,
-      "uiPaths": 7,
-      "uiPathsWithMissingWords": 4,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 4,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -1010,6 +933,21 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/manage-site-collection-administrators",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spouser",
         "ok": true,
         "status": 200
       },
@@ -1058,7 +996,7 @@
         "index": 1,
         "side": "ui",
         "governs": "Who owns, edits and visits a home site, and so who can send announcements",
-        "docs": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+        "docs": "https://learn.microsoft.com/sharepoint/manage-site-collection-administrators",
         "reachable": true,
         "segments": [
           "Sites",
@@ -1067,8 +1005,7 @@
           "Membership"
         ],
         "missing": [
-          "Active sites",
-          "Membership"
+          "home site"
         ]
       },
       {
@@ -1083,39 +1020,6 @@
       {
         "index": 2,
         "side": "ui",
-        "governs": "Which groups see each home site by default",
-        "docs": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-        "reachable": true,
-        "segments": [
-          "Settings",
-          "Home sites",
-          "home site",
-          "Edit audience",
-          "Scope down the audience for this home site"
-        ],
-        "missing": [
-          "Edit audience",
-          "Scope down the audience for this home site"
-        ]
-      },
-      {
-        "index": 3,
-        "side": "ui",
-        "governs": "Which home site a person in several audiences lands on",
-        "docs": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-        "reachable": true,
-        "segments": [
-          "Settings",
-          "Home sites",
-          "Change order"
-        ],
-        "missing": [
-          "Change order"
-        ]
-      },
-      {
-        "index": 4,
-        "side": "ui",
         "governs": "Whether the SharePoint app in Teams desktop opens on the home site",
         "docs": "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config",
         "reachable": true,
@@ -1127,7 +1031,7 @@
         "missing": []
       },
       {
-        "index": 4,
+        "index": 2,
         "side": "api",
         "governs": "Whether the SharePoint app in Teams desktop opens on the home site",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohomesite",
@@ -1136,7 +1040,7 @@
         "found": true
       },
       {
-        "index": 5,
+        "index": 3,
         "side": "ui",
         "governs": "Which tabs the SharePoint app in Teams shows on mobile, and their order",
         "docs": "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config",
@@ -1149,10 +1053,10 @@
         "missing": []
       },
       {
-        "index": 6,
+        "index": 4,
         "side": "ui",
         "governs": "Where the app is pinned in the Teams app bar for users of a setup policy",
-        "docs": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+        "docs": "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies",
         "reachable": true,
         "segments": [
           "Teams apps",
@@ -1162,14 +1066,11 @@
           "+ Add apps"
         ],
         "missing": [
-          "Teams apps",
-          "Setup policies",
-          "Pinned apps",
           "+ Add apps"
         ]
       },
       {
-        "index": 6,
+        "index": 4,
         "side": "api",
         "governs": "Where the app is pinned in the Teams app bar for users of a setup policy",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy",
@@ -1196,6 +1097,12 @@
     {
       "date": "2026-12-16",
       "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-22",
+      "status": "held",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

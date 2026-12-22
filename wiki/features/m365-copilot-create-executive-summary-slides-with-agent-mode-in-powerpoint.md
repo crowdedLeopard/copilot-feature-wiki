@@ -85,10 +85,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-17"
+  status: "verified-with-gaps"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -193,4 +195,10 @@ Microsoft Learn's Copilot settings page lists settings for user access, data acc
 risk: Low. The roadmap describes a draft slide generated for the user's presentation, and Microsoft Learn describes no new data access, connection or autonomous action for it.
 cost: Low. Microsoft's service description lists Edit with Copilot in PowerPoint as a Premium feature that needs a Microsoft 365 Copilot licence; no separate charge for executive summary slides is published, so for licensed users the known cost is admin and review time.
 impact: Low. People who build decks with Copilot in PowerPoint on desktop notice it; the roadmap item names no change for other users and no administrator step.
+-->
+
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing / licensing: The service description describes Microsoft 365 Copilot as an add-on plan with licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Retain the service-description attribution and add to licensing.notes and the licence paragraph: 'The Copilot overview also says Copilot is available as a standalone SKU that does not require an existing qualifying Microsoft 365 subscription; available experiences depend on Microsoft 365 app and service licences.' Source: https://learn.microsoft.com/copilot/plan/copilot-overview. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

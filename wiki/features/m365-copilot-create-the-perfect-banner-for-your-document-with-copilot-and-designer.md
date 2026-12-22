@@ -88,15 +88,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 62
+  claims: 49
+  confirmed: 48
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -192,8 +194,8 @@ cost: Low. Copilot Chat in Word is listed for Microsoft 365 Copilot (Basic) and 
 impact: Medium. Document authors who use Copilot chat in Word notice a new way to add page-width images; administrators notice only if they restrict image generation.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls table / consistency: The governance checklist names personal image-watermark settings and policy-configuration priority, but neither has a controls-table row. | Found: Checklist: "visible watermarks ... a personal setting in My Account"; "Review the Cloud Policy configuration's priority order". Table: Designer image-generation access and a separate banner-only switch. | Fix: Remove the At rollout bullet beginning 'Tell users that visible watermarks' and the After rollout bullet beginning 'Review the Cloud Policy configuration's priority order'; those checklist controls have no table rows. Retain the supported explanatory text elsewhere.
+- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls table / consistency: The governance checklist and controls table cover the same controls. | Found: Checklist: 'visible watermarks ... a personal setting in My Account'; 'Review the Cloud Policy configuration's priority order'. Table: Designer image-generation access and a separate banner-only switch. | Fix: Remove the At rollout bullet beginning 'Tell users that visible watermarks' and the After rollout bullet beginning 'Review the Cloud Policy configuration's priority order'. These checklist controls have no table rows; retain the supported explanatory text elsewhere.
 -->

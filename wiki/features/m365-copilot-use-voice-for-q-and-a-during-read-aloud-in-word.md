@@ -103,15 +103,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -203,8 +205,8 @@ cost: Low. The only cost the sources show is admin and help-desk time; which Cop
 impact: Medium. Word users on Windows who use Read Aloud and have Copilot in Word will notice; others see no change.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Roles; Governance controls: role / role: The Copilot settings page specifies the Office Apps admin role. | Found: To manage Copilot settings in the Microsoft 365 admin center, use an appropriate admin role, such as **AI Administrator**. ... For example, creating Cloud Policy settings for Microsoft 365 apps requires the **Office Apps admin** role. | Fix: In Scope and Governance controls, replace 'The Copilot settings page specifies the Office Apps admin role' with 'The Copilot settings page specifies Office Apps admin for creating Cloud Policy settings for Microsoft 365 apps.' Keep the following Cloud Policy supported-role statement. | Source: https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center
+- [supported, minor] Scope: Roles; Governance controls / role: The Copilot settings page specifies the Office Apps admin role. | Found: To manage Copilot settings in the Microsoft 365 admin center, use an appropriate admin role, such as **AI Administrator**. ... For example, creating Cloud Policy settings for Microsoft 365 apps requires the **Office Apps admin** role. | Fix: In Scope and Governance controls, replace 'The Copilot settings page specifies the Office Apps admin role' with 'The Copilot settings page specifies Office Apps admin for creating Cloud Policy settings for Microsoft 365 apps.' Keep the following Cloud Policy supported-role statement. | Source: https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center
 -->

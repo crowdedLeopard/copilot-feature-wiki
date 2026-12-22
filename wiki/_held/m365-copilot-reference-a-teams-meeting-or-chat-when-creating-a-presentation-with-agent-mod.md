@@ -100,18 +100,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 55 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-13"
+  status: "held"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
+  claims: 55
   confirmed: 54
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "7334ce2d137421ef9cf404e56b9a14e9"
 ---
 
@@ -204,4 +206,10 @@ Microsoft's licence page says you must be at least a License or User Administrat
 risk: Medium. Teams meeting and chat content becomes a source for new decks, and Microsoft's release note names no setting for this option; existing Teams transcription and licence controls cover it only in part.
 cost: Low. The only cost the sources show is admin time; Microsoft's overview splits Copilot in PowerPoint into Microsoft 365 Copilot (Basic) and Premium (add-on licence) experiences, and which covers this option, or any price or meter for it, is not yet published.
 impact: Low. Only Mac users of Copilot in PowerPoint who build decks with Agent Mode will see the option; Windows and web are separate roadmap items.
+-->
+
+<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] licensing.notes; summary; controls[0].note; Cost and licensing; Scope; Open questions; rationale: cost / licensing: Which licence experience covers this Agent Mode option has not been published. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote ... ^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Replace the repeated unqualified statements that licence coverage is unpublished with: 'Microsoft's service description lists Edit with Copilot in PowerPoint as a Premium feature requiring a Microsoft 365 Copilot licence, while the overview lists general presentation creation and editing under Basic. Microsoft does not explain that boundary for this Teams-reference option.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot and https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office; the latter explicitly says editing with Copilot was previously marketed as Agent Mode. Retain the narrower open question about the conflicting Basic/Premium boundary, rather than implying Microsoft has published no covering licence requirement. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

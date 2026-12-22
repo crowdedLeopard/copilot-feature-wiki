@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "none"
 licensing:
   model: "included"
-  notes: "Microsoft Learn says Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription, and that Microsoft Copilot needs a Microsoft Copilot licence and a qualifying prerequisite licence. No licensing specific to copying tables is published."
+  notes: "Microsoft Learn says Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription. Microsoft Copilot users need a Microsoft Copilot licence, which can be purchased without a qualifying Microsoft 365 subscription. No licensing specific to copying tables is published."
 audiences: ["m365-admin","change-adoption"]
 tags: ["m365-copilot","copilot-chat","user-experience"]
 sources:
@@ -27,6 +27,9 @@ sources:
     kind: "roadmap"
   - title: "Microsoft Copilot requirements"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements"
+    kind: "learn"
+  - title: "Microsoft Copilot overview"
+    url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
     kind: "learn"
   - title: "Configure Microsoft Copilot settings in the Microsoft 365 admin center"
     url: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
@@ -47,7 +50,7 @@ controls:
     note: "The roadmap describes copying as available to users. No admin centre or Graph policy setting for it is documented at the time of writing."
 confidence: "low"
 created: "2026-12-03"
-updated: "2026-12-04"
+updated: "2026-12-22"
 roadmapModified: "2026-06-09T20:46:16"
 changes:
   - date: "2026-12-03"
@@ -62,19 +65,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 31 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 32 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-22"
+    note: "Corrected the Microsoft Copilot licence statement: it can be bought without a qualifying Microsoft 365 subscription; added the Microsoft Copilot overview as a source for Copilot Chat's inclusion with eligible licences."
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 32 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-22"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 32
-  confirmed: 31
+  confirmed: 32
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "46639b9e7f405d5d45d16c8f1a56b708"
+  contradicted: 0
+  attempts: 0
+  hash: "8032842587cbf42ce511c8a0425b16fd"
 ---
 
 ## What's changing
@@ -108,7 +115,7 @@ The practical effect is on user guidance rather than settings. If your AI use gu
 
 ## Cost and licensing
 
-The [Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements) page says Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription, and that for Microsoft Copilot users need a Microsoft Copilot licence and a qualifying prerequisite licence. Copying tables is part of Copilot Chat, so it comes under those requirements.
+The [Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements) page says Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription. Microsoft Copilot users need a Microsoft Copilot licence. It can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot. Copying tables is part of Copilot Chat, so it comes under those requirements.
 
 No licence, meter or price specific to copying tables is published, and the roadmap item names none. The indirect cost is a line in user guidance.
 
@@ -156,12 +163,4 @@ Microsoft Learn documents no admin centre setting and no Microsoft Graph policy 
 risk: Low. Copying a table moves Copilot output the user can already see into other apps; the roadmap describes no new data access or actions for Copilot.
 cost: Low. Copilot Chat is available to users with an eligible Microsoft 365 subscription, and no licence or meter specific to copying tables is published. The only known cost is a line of user guidance.
 impact: Low. A small addition to Copilot Chat that users notice only when Copilot returns a table; no feature-specific configuration is documented.
--->
-
-<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: Microsoft Copilot users need a qualifying prerequisite licence. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: In licensing.notes and Cost and licensing, replace the statement that Microsoft Copilot requires a Microsoft Copilot licence and a qualifying prerequisite licence with: 'Microsoft Copilot users need a Microsoft Copilot licence. It can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Keep the citation to https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost / licensing: Copying tables inside Copilot Chat falls under the product's included licensing, available with eligible Microsoft 365 licences. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Keep licensing.model as included. Add 'Microsoft Copilot overview' at https://learn.microsoft.com/copilot/plan/copilot-overview to sources and cite it for the statement that Copilot Chat is included with eligible Microsoft 365 licences. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->

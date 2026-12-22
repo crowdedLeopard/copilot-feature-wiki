@@ -1,5 +1,5 @@
 ---
-title: "Viva Connections and SharePoint: AI audio overviews for news and pages, in more languages"
+title: "SharePoint app in Teams and SharePoint: AI audio overviews for news and pages, in more languages"
 slug: "microsoft-viva-ai-audio-overview-support-for-pages-and-additional-languages"
 roadmapId: 535423
 topic: "modern-work"
@@ -28,11 +28,17 @@ sources:
   - title: "Get started with Copilot in SharePoint"
     url: "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started"
     kind: "learn"
-  - title: "The news reader in Viva Connections"
+  - title: "The news reader in the SharePoint app in Teams"
     url: "https://learn.microsoft.com/sharepoint/homesites/news-reader"
+    kind: "learn"
+  - title: "Overview of the SharePoint app in Teams"
+    url: "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview"
     kind: "learn"
   - title: "Restrict discovery of SharePoint sites and content"
     url: "https://learn.microsoft.com/sharepoint/restricted-content-discovery"
+    kind: "learn"
+  - title: "Get ready for Microsoft 365 Copilot and agents with SharePoint Advanced Management"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing"
     kind: "learn"
   - title: "Microsoft Viva Feature access management"
     url: "https://learn.microsoft.com/viva/feature-access-management"
@@ -78,7 +84,7 @@ controls:
     note: "Viva Feature Access Management lists no Viva Connections feature; the preview KnowledgeAgentScope setting is retiring."
 confidence: "medium"
 created: "2026-12-07"
-updated: "2026-12-07"
+updated: "2026-12-22"
 roadmapModified: "2026-03-09T23:15:17"
 changes:
   - date: "2026-12-07"
@@ -89,32 +95,36 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 55 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-22"
+    note: "Corrected: no longer implies Restricted Content Discovery is documented to remove the audio summary; noted Copilot in SharePoint's public preview label; renamed Viva Connections to the SharePoint app in Teams."
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-22"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 54
-  unconfirmed: 1
+  claims: 58
+  confirmed: 58
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "727024255a37be587c5f0ddacf00a2b7"
+  attempts: 0
+  hash: "cfd1208e894058de145e3cb78bb1cb20"
 ---
 
 ## What's changing
 
 Microsoft has extended AI-generated audio in two places. The roadmap item states that the AI audio overview of the top 10 news items in the Viva Connections news reader now supports additional languages, and that site pages and news posts "will now have the AI audio summary experience" on any site where the SharePoint Knowledge Agent is available. It describes no admin step for either. Microsoft Learn does not describe either audio experience at the time of writing (December 2026), so what follows about their behaviour is the roadmap's description.
 
-Microsoft Learn now describes the Knowledge Agent as Copilot in SharePoint, keeping the old name only in its PowerShell parameters such as `KnowledgeAgentScope`. The [Get started with Copilot in SharePoint](https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started) page says general availability begins rolling out on September 30, 2026. The news reader is the **News** tab in Viva Connections. Its documented Copilot feature is a text **Summarize top news** button, which [Learn](https://learn.microsoft.com/sharepoint/homesites/news-reader) says is currently only available through the desktop version of Microsoft Teams and is rolling out to users with a Microsoft 365 Copilot license.
+Microsoft Learn now describes the Knowledge Agent as Copilot in SharePoint, keeping the old name only in its PowerShell parameters such as `KnowledgeAgentScope`. The [Get started with Copilot in SharePoint](https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started) page still labels Copilot in SharePoint public preview and says general availability begins rolling out on September 30, 2026; capabilities might appear later as rollout progresses. The news reader is the **News** tab in the [SharePoint app in Teams](https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview) (formerly Viva Connections). Its documented Copilot feature is a text **Summarize top news** button, which [Learn](https://learn.microsoft.com/sharepoint/homesites/news-reader) says is currently only available through the desktop version of Microsoft Teams and is rolling out to users with a Microsoft 365 Copilot license.
 
 The roadmap item is Launched, with a target of February CY2026, for General Availability and Targeted Release on Desktop and Web. It lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD. The Copilot in SharePoint page says GCC, GCC High and DoD don't currently support Copilot in SharePoint, so the two sources disagree for the page audio summary in government clouds. The roadmap does not name the added languages.
 
 ## Why it matters
 
-This is a new way to consume news and pages rather than a new place where content is published. Because the roadmap ties the page audio summary to Copilot in SharePoint being available on the site, the decision that governs it is where Copilot in SharePoint appears. The PowerShell switch used during the preview no longer serves for that: the Learn page says existing `KnowledgeAgentScope` settings remain in effect until November 1, 2026, and after that availability is managed with Site AI settings and Restricted Content Discovery. Tenants that kept Copilot in SharePoint off some sites with the preview cmdlets should expect those sites to need Restricted Content Discovery instead.
+This is a new way to consume news and pages rather than a new place where content is published. The roadmap ties page audio summaries to sites where Copilot in SharePoint is available. Restricted Content Discovery manages Copilot in SharePoint availability; Microsoft does not explicitly document its effect on the audio summary. The PowerShell switch used during the preview no longer serves for that: the Learn page says existing `KnowledgeAgentScope` settings remain in effect until November 1, 2026, and after that availability is managed with Site AI settings and Restricted Content Discovery. Tenants that kept Copilot in SharePoint off some sites with the preview cmdlets should expect those sites to need Restricted Content Discovery instead.
 
 An audio summary is a generated rendition of the author's text. Corporate communicators who publish legally reviewed or sensitive news should know that readers may hear a summary instead of reading the post, and helpdesks should expect questions about which languages are supported, which Microsoft has not listed.
 
@@ -154,7 +164,7 @@ An audio summary is a generated rendition of the author's text. Corporate commun
 ## Governance guidance
 
 ### Before rollout
-- List the sites where Copilot entry points, and so the page audio summary, should not appear, and apply Restricted Content Discovery to them in the SharePoint admin center (row 1), bearing in mind it also limits those sites in organisation-wide search and Copilot responses.
+- List the sites where Copilot entry points should not appear, and apply Restricted Content Discovery to them in the SharePoint admin center (row 1), bearing in mind it also limits those sites in organisation-wide search and Copilot responses.
 - Check whether your tenant used `KnowledgeAgentScope` site lists during the preview, and reproduce any exclusions with Restricted Content Discovery, since those settings remain in effect only until November 1, 2026.
 - Brief corporate communicators that news posts and pages can be heard as AI audio summaries on sites where Copilot in SharePoint is available.
 
@@ -198,12 +208,8 @@ cost: Low. Copilot in SharePoint, which the page audio summary depends on, needs
 impact: Medium. Microsoft 365 Copilot users who read SharePoint news and pages see a new audio option, and corporate communicators' posts can be heard as AI summaries.
 -->
 
-<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters; Governance guidance: Before rollout / applicability: Applying Restricted Content Discovery to sites where Copilot entry points should not appear also suppresses the page audio summary. | Found: Searched: 'SharePoint AI audio overview summary Copilot Credits licensing languages Restricted Content Discovery Site AI'; opened restricted-content-discovery and Copilot in SharePoint get-started. Neither identifies audio summaries among the removed entry points. | Fix: In the first Before rollout bullet, remove ', and so the page audio summary'. Replace the second sentence of Why it matters with: 'The roadmap ties page audio summaries to sites where Copilot in SharePoint is available. Restricted Content Discovery manages Copilot in SharePoint availability; Microsoft does not explicitly document its effect on the audio summary.' Keep the existing documented general control and the audio-specific caveats.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: Copilot in SharePoint rollout date / date: The Copilot in SharePoint page says general availability begins rolling out on September 30, 2026. | Found: Copilot in SharePoint is currently in public preview. General availability begins rolling out on September 30, 2026. Capabilities might appear in your tenant after that date as the rollout progresses. | Fix: Replace the rollout-date sentence with: 'The Get started with Copilot in SharePoint page still labels Copilot in SharePoint public preview and says general availability begins rolling out on September 30, 2026; capabilities might appear later as rollout progresses.' Keep the existing citation. | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
-- [supported, minor] title; What's changing: news reader location; sources / behaviour: The news reader is the News tab in Viva Connections. | Found: Users can access the news reader by selecting the News tab in their SharePoint app in Teams experience. | Fix: Use 'SharePoint app in Teams (formerly Viva Connections)' for the current experience: change the title to 'SharePoint app in Teams and SharePoint: AI audio overviews for news and pages, in more languages' and the location sentence to 'The news reader is the News tab in the SharePoint app in Teams (formerly Viva Connections).' Update the source title to 'The news reader in the SharePoint app in Teams'. Keep Viva Connections when quoting or attributing the roadmap's wording. Cite https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview, which states 'The SharePoint app in Teams, formerly Viva Connections'. | Source: https://learn.microsoft.com/sharepoint/homesites/news-reader
-- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: Restricted Content Discovery is reached through SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: In the SharePoint admin center, expand Sites and select Active sites. 2. Select the site you want to configure. 3. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on. | Fix: Keep the cited path. Add to its note: 'Microsoft's readiness guide uses the label Restrict content discovery > On for the same site setting.' Cite https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing, which says to select the site, open Settings and set Restrict content discovery to On. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] controls[0].ui; Governance controls: row 1 / admin-path: Restricted Content Discovery is reached in the SharePoint admin center through Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: In the SharePoint admin center, expand **Sites** and select **Active sites**. Select the site you want to configure. Open the **Settings** tab, and then turn **Restrict content from Microsoft Copilot** on. | Fix: Keep the path. Add to row 1's note: "Microsoft's readiness guide calls the same setting 'Restrict content discovery > On'." Cite https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing, which uses that label after Sites > Active sites > site > Settings. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->
