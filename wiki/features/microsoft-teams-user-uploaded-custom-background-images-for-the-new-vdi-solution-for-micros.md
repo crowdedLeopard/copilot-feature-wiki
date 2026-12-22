@@ -84,15 +84,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-15"
+  status: "verified-with-gaps"
+  date: "2026-12-22"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -185,4 +187,10 @@ If nobody acts, VDI users whose meeting policy is left at **All video effects** 
 risk: Low. The user chooses a background for their own video, the image is stored in their own OneDrive, and the per-user Participants can use video effects policy already governs it, though Teams doesn't screen uploaded images.
 cost: Low. Microsoft says users can upload their own backgrounds without a Teams Premium licence; the costs are OneDrive storage, network allow-listing for graph.microsoft.com and telling VDI users.
 impact: Medium. Only users on the new VDI optimisation notice, because the older WebRTC-based optimisation does not support user-uploaded backgrounds.
+-->
+
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Scope: Users / availability: Mac is supported only on Azure Virtual Desktop/Windows 365 and Citrix. | Found: Mac is only supported on AVD/W365 and Citrix. / Mac is now rolled out 100% to General Availability for AVD/W365 and Citrix environments, and public preview for Omnissa. | Fix: The cited page disagrees with itself: its feature-list introduction supports the sentence, but its Mac endpoints section and system requirements now include Omnissa preview. Replace the clause with: 'Mac support is generally available on Azure Virtual Desktop/Windows 365 and Citrix; Omnissa Mac is in public preview.' Cite https://learn.microsoft.com/microsoftteams/vdi-2#mac-endpoints. | Source: https://learn.microsoft.com/microsoftteams/vdi-2
 -->

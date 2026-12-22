@@ -3,7 +3,7 @@
   "roadmapId": 577745,
   "title": "Excel for the web: Copilot get data skill builds Power Query queries from a description",
   "status": "verified-with-gaps",
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,96 +14,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 43,
-    "confirmed": 41,
+    "claims": 44,
+    "confirmed": 42,
     "unconfirmed": 1,
     "contradicted": 1,
     "blocker": 0,
     "major": 1,
     "minor": 4
   },
-  "summary": "The briefing passes: its roadmap facts and audit controls are supported. The claim that a workbook keeps pulling data after the conversation ends is not established by the documented ability to refresh a query; the licensing classification and conflicting Microsoft guidance about web privacy controls also need clarification.",
+  "summary": "Pass with a descriptive gap: Microsoft documents refreshable queries, but not continuing retrieval after the Copilot conversation ends. The rollout facts and audit controls are supported. Minor corrections should acknowledge product-level licensing and conflicting Microsoft guidance about web privacy controls, cite workbook-viewing permissions, and change the action rating to review.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; Why it matters",
-      "type": "record",
-      "claim": "The get data skill can connect to a data source described by the user.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Describe the data you need and how you want it prepared, and the new get data skill handles the rest. It can connect and transform your data",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "The skill transforms the data according to the user's description.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Describe the data you need and how you want it prepared, and the new get data skill handles the rest. It can connect and transform your data",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "summary; What's changing; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "Copilot loads the results into the workbook using Power Query.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "then load the results into your workbook using Power Query",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The generated query can be inspected by the user.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "giving you a query you can inspect, edit, and refresh without having to build it yourself",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The generated query can be edited by the user.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "giving you a query you can inspect, edit, and refresh without having to build it yourself",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "summary; What's changing; Why it matters; Risk assessment",
-      "type": "record",
-      "claim": "The user can refresh the generated query without building it by hand.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "giving you a query you can inspect, edit, and refresh without having to build it yourself",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing; Risk assessment: Data exposure; Scope: Prerequisites",
-      "type": "record",
-      "claim": "Authentication may be required depending on the data source.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Depending on the data source, authentication may be required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: status; summary; What's changing; Scope: Rollout",
+      "where": "front matter: status; summary; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
       "status": "supported",
@@ -113,19 +36,8 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: targetDate; What's changing; Scope: Rollout",
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is October CY2026.",
       "status": "supported",
@@ -135,29 +47,7 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "title; front matter: platforms; What's changing; Scope: Platforms",
-      "type": "record",
-      "claim": "The roadmap lists the Web platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: clouds; What's changing; Scope: Clouds",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
+      "n": 3,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -168,43 +58,65 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Scope: Platforms",
-      "type": "availability",
-      "claim": "Microsoft's October 2026 Excel round-up lists get data under Excel for web and says it is available to web users.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/excelblog/whats-new-in-excel-october-2026/4549758",
-      "quote": "Excel for web ... Copilot in Excel: get data skill ... This skill is currently available to web users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "Microsoft's Excel blog dated 12 October 2026 targeted general availability rollout for mid-October.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/excelblog/beyond-analysis-copilot-gets-to-work-in-excel/4517581",
-      "quote": "Oct 12, 2026 ... Get data will roll out to general availability mid-October.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "The October announcement says get data can be accessed via the web app.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/excelblog/beyond-analysis-copilot-gets-to-work-in-excel/4517581",
-      "quote": "Get data will roll out to general availability mid-October. This can be accessed via the web app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing; Why it matters; rationale: impact",
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "Users invoke this capability by describing the data they want to Copilot.",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; title; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "The feature belongs to Excel.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Excel: Get and transform data with Copilot in Excel\", \"products\": [\"Excel\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap was modified at 2026-10-26T23:15:50.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-10-26T23:15:50\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; What's changing; Why it matters; rationale: impact",
+      "type": "record",
+      "claim": "Users invoke get data by describing to Copilot the data they need and how it should be prepared.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Get your data ready, just by asking. Describe the data you need and how you want it prepared, and the new get data skill handles the rest.",
@@ -212,10 +124,142 @@
       "fix": null
     },
     {
+      "n": 10,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The get data skill can connect to a data source.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "It can connect and transform your data, then load the results into your workbook using Power Query",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The skill can transform the requested data.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "It can connect and transform your data",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Risk assessment; Governance guidance: At rollout; rationale: risk",
+      "type": "record",
+      "claim": "The skill loads the resulting data into the workbook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "then load the results into your workbook using Power Query",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "The skill uses Power Query to build and load the query rather than requiring users to build it themselves.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "using Power Query, giving you a query you can inspect, edit, and refresh without having to build it yourself",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Users can inspect the generated query.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "giving you a query you can inspect, edit, and refresh",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Users can edit the generated query.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "giving you a query you can inspect, edit, and refresh",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; What's changing; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Users can refresh the generated query.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "giving you a query you can inspect, edit, and refresh",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment: Data exposure; Scope: Prerequisites; Change & support",
+      "type": "record",
+      "claim": "Authentication may be required depending on the data source.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Depending on the data source, authentication may be required.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 18,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this Excel get data skill.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Excel get data skill' and '\"Copilot\" \"get data\" Excel skill license admin disable data sources authentication credentials audit pricing'. Read Learn results, Copilot overview and both cited Excel blogs; results describe other Excel skills or Fabric, not this skill.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope: Platforms",
+      "type": "availability",
+      "claim": "The October 2026 Excel round-up lists get data under Excel for web and says it is available to web users.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/excelblog/whats-new-in-excel-october-2026/4549758",
+      "quote": "Excel for web ... Copilot in Excel: get data skill ... This skill is currently available to web users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Microsoft's 12 October 2026 Excel blog announced a mid-October general availability rollout accessible through the web app.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/excelblog/beyond-analysis-copilot-gets-to-work-in-excel/4517581",
+      "quote": "Oct 12, 2026 ... Get data will roll out to general availability mid-October. This can be accessed via the web app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0]; summary; What's changing; Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "No tenant or per-user UI switch or API specific to the get data skill is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Excel\" \"get data skill\" admin control disable policy PowerShell'; read Learn results, Copilot overview controls section, both Excel blogs and Office web privacy guidance. No skill-specific UI or automation was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "front matter: defaultState; Why it matters; rationale: impact",
       "type": "default",
-      "claim": "The skill is user-opt-in: it becomes available to web users, who choose whether to request its use.",
+      "claim": "The skill is user-opt-in: available web users choose to use it by asking Copilot, with no documented skill-specific admin enablement.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/excelblog/whats-new-in-excel-october-2026/4549758",
       "quote": "Get your data ready, just by asking. Describe the data you need and how you want it prepared ... This skill is currently available to web users.",
@@ -223,43 +267,21 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the Excel get data skill itself.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"get data skill\" \"Excel\"'; 'Excel Copilot \"get data\" skill licensing data sources credentials admin control'. Read results and Microsoft Support's built-in skills page; results describe custom Excel skills or Fabric Dataflow Gen2, not this skill.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[0]; summary; What's changing; Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "No tenant or per-user UI switch or automation specifically for the get data skill is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Copilot\" \"get data\" Excel skill admin switch Cloud Policy Graph license pricing'; '\"get data\" \"Excel\" \"Copilot\" \"Graph\" \"PowerShell\"'. Read Copilot admin settings and built-in Excel skills; neither documents this skill's switch or API.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
+      "n": 23,
       "where": "controls[1]; Why it matters; Governance controls; rationale: risk",
       "type": "absence",
-      "claim": "The platform-specific privacy documentation leaves the analyze-content control for Excel for the web undocumented.",
+      "claim": "The platform-specific privacy documentation leaves the analyze-content control over Copilot in Excel for the web undocumented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls",
-      "quote": "For those Office apps in web browsers, the following privacy controls are available: ... Allow the use of additional optional connected experiences in Office",
+      "source": null,
+      "quote": "Searched: 'Copilot Excel web connected experiences analyze content Cloud Policy control disable'. Read products-versions-privacy-controls, office-web-privacy-controls, Copilot privacy and compliance/anz/blueprint-copilot-reqconfig; the platform list and ANZ guidance disagree.",
       "severity": "minor",
       "fix": "Qualify controls[1].note and the matching prose and risk rationale: 'The platform-specific privacy list documents only optional connected experiences for Office for the web. Microsoft's ANZ configuration guide instead says Analyze Content must be enabled for Copilot and web experiences are controlled exclusively by Cloud Policy; confirm this discrepancy before relying on the absence of a web control.' Add https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig#connected-experiences to sources."
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "controls[1].note; Why it matters; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Turning off connected experiences that analyze content removes Copilot from Excel on Windows, Mac, iOS and Android.",
+      "claim": "Turning off connected experiences that analyze content removes Copilot from Excel on current Windows, Mac, iOS and Android apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "If you turn off connected experiences that analyze your content ... Microsoft Copilot features won't be available ... Excel ... This applies to ... Windows, Mac, iOS, or Android devices.",
@@ -267,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
       "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The Office for the web platform list names only Allow the use of additional optional connected experiences in Office.",
+      "type": "behaviour",
+      "claim": "Microsoft's Office privacy platform list names only Allow the use of additional optional connected experiences in Office for Office for the web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls",
       "quote": "For those Office apps in web browsers, the following privacy controls are available: ... Allow the use of additional optional connected experiences in Office",
@@ -278,7 +300,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 26,
       "where": "Governance controls",
       "type": "applicability",
       "claim": "The sensitivity-label capability Prevent some connected experiences that analyze content is not available for the web.",
@@ -289,142 +311,21 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "The licensing model is unknown because a licence tier specific to get data is not published.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience ... You can access Microsoft 365 Copilot (Premium) through: ... Microsoft 365 apps (Word, Excel, PowerPoint, and OneNote)",
-      "severity": "minor",
-      "fix": "Set licensing.model to 'included'. Replace licensing.notes with 'Microsoft 365 Copilot (Premium) is the full add-on licensed Copilot experience in Excel, with some features subject to fair use limits. A requirement specific to the get data skill, including whether Basic includes it, is not yet published.' Align Cost and licensing, Scope and the cost rationale with that narrower gap; retain cost 'low' for known indirect costs."
-    },
-    {
-      "n": 26,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 27,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Basic provides Copilot capabilities in Word, Excel, PowerPoint and OneNote.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "You can access Microsoft 365 Copilot (Basic) through: ... Microsoft 365 apps (Word, Excel, PowerPoint, and OneNote)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The Copilot add-on provides the full Copilot experience in the named Microsoft 365 apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience ... which includes everything in Microsoft 365 Copilot (Basic) and: ... Deep integration and advanced AI capabilities with Microsoft 365 apps and services.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Some Copilot features are subject to fair use limits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience (some features are subject to fair use limits)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Cost and licensing: Licence; Scope: Users; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated specifically whether get data is included in Basic or requires the full experience.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Excel Copilot \"get data\" skill licensing data sources credentials admin control'; '\"Copilot\" \"get data\" Excel skill admin switch Cloud Policy Graph license pricing'. Read Copilot overview, both Excel blogs and built-in skills; none assigns get data to a tier.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "No meter or charge specific to this skill is published as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Copilot\" \"get data\" Excel skill admin switch Cloud Policy Graph license pricing'; 'Excel Copilot \"get data\" skill licensing data sources credentials admin control'. Read Copilot overview and both Excel blogs; none gives a get data meter or charge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "The data sources supported specifically by the get data skill are not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Copilot\" \"get data\" Excel skill credentials supported sources audit refresh'; 'Excel Copilot \"get data\" skill licensing data sources credentials admin control'. Read results, both Excel blogs and built-in skills; no source list for this skill.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not specified whose source credentials this skill uses.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Copilot\" \"get data\" Excel skill credentials supported sources audit refresh'. Read both Excel blogs and results: authentication details concern Office Online Server or Fabric Dataflow Gen2, not the Excel skill.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not specified where this skill's source credentials are kept.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Copilot\" \"get data\" Excel skill credentials supported sources audit refresh'. Read both Excel blogs and results; credential-storage descriptions apply to Office Online Server, not this skill.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether this skill's audit record identifies the connected data source.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Copilot\" \"get data\" Excel skill credentials supported sources audit refresh'. Read audit-copilot common properties, scenarios and both blogs. AccessedResources describes resources generally but does not specify this skill's source-connection logging.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Copilot user interactions in Excel are audited as CopilotInteraction events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "The system automatically generates audit logs when a user interacts with Copilot ... For user interactions with Copilot or Cowork, this property contains CopilotInteraction.",
+      "quote": "For user interactions with Copilot or Cowork, this property contains CopilotInteraction. ... Excel | Copilot in Microsoft Excel. The user is using Copilot inside an Excel spreadsheet.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 28,
       "where": "controls[2].note; Risk assessment: Autonomy & actions; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "AppHost Excel identifies Copilot interactions inside Excel.",
+      "claim": "An AppHost value of Excel identifies interactions with Copilot inside Excel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
       "quote": "Excel | Copilot in Microsoft Excel. The user is using Copilot inside an Excel spreadsheet.",
@@ -432,21 +333,21 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 29,
       "where": "controls[2].note; Governance controls",
       "type": "role",
-      "claim": "Searching audit logs requires a suitable role, such as Audit Reader.",
+      "claim": "Searching Copilot audit logs requires an audit-search role, such as Audit Reader.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
-      "quote": "Sign in to the Microsoft Purview portal with a role that can search audit logs, like Audit Reader.",
+      "quote": "Sign in to the Microsoft Purview portal with a role that can search audit logs, like Audit Reader. Other roles can also search the audit logs.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[2].ui; Governance guidance: Before rollout; Governance controls table",
+      "n": 30,
+      "where": "controls[2].ui; Governance controls table; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Copilot audit records can be searched at Microsoft Purview portal > Solutions > Audit > Search > Workloads > Copilot.",
+      "claim": "Copilot audit records can be searched in the Microsoft Purview portal at Solutions > Audit > Search > Workloads > Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
       "quote": "Select Solutions > Audit. ... In Search > Workloads, select AIApp and Copilot. Select Search.",
@@ -454,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[2].api; Governance guidance: After rollout; Governance controls table",
+      "n": 31,
+      "where": "controls[2].api; Governance controls table; Governance guidance: After rollout",
       "type": "command",
-      "claim": "Search-UnifiedAuditLog -StartDate <date> -EndDate <date> -Operations CopilotInteraction searches for Copilot interaction records.",
+      "claim": "Search-UnifiedAuditLog -StartDate <date> -EndDate <date> -Operations CopilotInteraction searches the relevant operation within a date range.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
       "quote": "Search-UnifiedAuditLog -EndDate <ExDateTime> -StartDate <ExDateTime> ... [-Operations <String[]>] ... The Operations parameter filters the log entries by operation.",
@@ -465,7 +366,117 @@
       "fix": null
     },
     {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Basic) users do not have the Copilot add-on license but can use Copilot in Word, Excel, PowerPoint and OneNote.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You don't have the Microsoft 365 Copilot add-on license but can use Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot add-on license holders have access to the full Copilot experience in Word, Excel, PowerPoint and OneNote.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You have the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Some Copilot features are subject to fair use limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Some features are subject to fair use limits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is unknown because a license tier specific to get data is not published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience ... You can access Microsoft 365 Copilot (Premium) through: ... Microsoft 365 apps (Word, Excel, PowerPoint, and OneNote)",
+      "severity": "minor",
+      "fix": "Set licensing.model to 'included'. Replace licensing.notes with 'Microsoft 365 Copilot (Premium) is the full add-on licensed Copilot experience in Excel, with some features subject to fair use limits. A requirement specific to the get data skill, including whether Basic includes it, is not yet published.' Align Cost and licensing, Scope and the cost rationale with that narrower gap; retain cost 'low' for known indirect costs."
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether the get data skill belongs to the Basic or full Copilot experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Excel\" \"get data\" \"Copilot\" licensing pricing meter Basic Premium'. Read Copilot overview in full, license-options and service-description search excerpts, and both Excel blogs; none assigns get data to a tier.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter or charge specific to the get data skill has been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Excel\" \"get data\" \"Copilot\" licensing pricing meter Basic Premium'. Read Copilot overview, license-options and service-description search excerpts, and both Excel blogs; no get data meter or charge was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "The data sources reachable by this get data skill and any skill-specific administrator restrictions are not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Excel\" \"get data skill\" sources credentials authentication refresh audit' and '\"Excel\" \"get data skill\" admin control disable policy PowerShell'. Read results, both Excel blogs and roadmap; no source list or skill-specific restrictions found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described whose credentials this skill uses for a source requiring authentication.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Excel\" \"get data skill\" sources credentials authentication refresh audit'. Read results, roadmap and both Excel blogs; authentication results concern Office Online Server or SharePoint Server, not this Copilot skill.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described where credentials used by this skill are stored.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Excel\" \"get data skill\" sources credentials authentication refresh audit'. Read results, roadmap and both Excel blogs; no credential storage description for this skill was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 41,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether this skill's audit record identifies the connected data source.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'CopilotInteraction Excel get data source audit record'. Read audit-copilot, Copilot schema and data-protection search excerpts; they describe app hosts and accessed Microsoft 365 resources, not how get data connections appear.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "People who can view the workbook can see the data loaded into it.",
@@ -476,18 +487,18 @@
       "fix": "Add https://learn.microsoft.com/sharepoint/understanding-permission-levels to sources for the workbook-viewing premise; the roadmap already supports loading results into the workbook."
     },
     {
-      "n": 42,
+      "n": 43,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Because queries can be refreshed, a workbook keeps pulling data after the conversation ends.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: '\"Copilot\" \"get data\" Excel skill credentials supported sources audit refresh'. Read roadmap, both Excel blogs and search results. They establish that users can refresh queries, not that this skill causes continuing retrieval after a conversation.",
+      "quote": "Searched: '\"Excel\" \"get data skill\" sources credentials authentication refresh audit'. Read roadmap, both Excel blogs and Learn results. They establish user-refreshable queries, not continued retrieval after a conversation.",
       "severity": "major",
       "fix": "Replace 'Queries can be refreshed, so a workbook keeps pulling data after the conversation ends' with 'The roadmap says users can refresh the generated query.'"
     },
     {
-      "n": 43,
+      "n": 44,
       "where": "front matter: action",
       "type": "consistency",
       "claim": "The act-now rating fits this optional, user-requested capability.",
@@ -495,11 +506,11 @@
       "source": "page",
       "quote": "action: \"act-now\"; defaultState: \"user-opt-in\"; 'each user decides whether to use it'. The standard assigns review to 'an optional capability ... that changes nothing until an admin or maker chooses it'.",
       "severity": "minor",
-      "fix": "Set action to 'review': users request the skill, no verified source says it replaces existing behaviour, and no Message Center act-by deadline was supplied."
+      "fix": "Set action to 'review': users request this optional skill, no verified source says it replaces existing behaviour, and no Message Center act-by deadline was supplied."
     }
   ],
   "precheck": {
-    "at": "2026-12-21T21:46:20.439Z",
+    "at": "2026-12-22T07:43:37.252Z",
     "summary": {
       "links": 10,
       "unreachable": 0,
@@ -598,6 +609,12 @@
     },
     {
       "date": "2026-12-10",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-21",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

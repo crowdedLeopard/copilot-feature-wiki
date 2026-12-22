@@ -92,15 +92,17 @@ changes:
     note: "Corrected the release channel statements (the 2025 release notes cover Current Channel) and narrowed the claim about Copilot eligibility and content access to what the sources describe; added the Mac roadmap item and archived release notes as sources."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-10"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 45
+  confirmed: 45
   unconfirmed: 0
   contradicted: 0
   attempts: 0

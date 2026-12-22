@@ -111,15 +111,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 75 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 70 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 74 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 68
+  claims: 74
+  confirmed: 72
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -221,9 +223,9 @@ cost: None. Microsoft describes Copilot Chat, including Copilot Chat in Edge, as
 impact: High. Page-content access is enabled by default outside the EU when the policy is unconfigured, while existing user settings continue to be respected.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first paragraph; Risk assessment: Data exposure / behaviour: One prompt can combine a SharePoint intranet page, an Outlook Web App message and a PDF open in separate tabs. | Found: Searched: Copilot Chat Edge multiple tabs SharePoint Outlook PDF single prompt; Copilot Edge multiple tabs PDF; Copilot multi-tab SharePoint Outlook. Read Stable release notes, page-content support guide and Using Microsoft Copilot in Edge at work; no passage confirms this combination. | Fix: Replace the first two sentences of Why it matters with 'This extends contextual questions beyond the currently viewed page to multiple open tabs.' In Risk assessment: Data exposure, replace 'including SharePoint intranet pages, Outlook Web App and PDFs' with 'where page-content access is supported'.
-- [unsupported, major] Risk assessment: Change & support / behaviour: Setting the page-context policy as mandatory removes the user toggle. | Found: Searched: EdgeEntraCopilotPageContext toggle mandatory; EdgeEntraCopilotPageContext mandatory user toggle removed disabled settings. Read the policy reference and Configure Microsoft Edge policy settings on Windows devices; they establish enforcement, not toggle removal. | Fix: Replace 'setting the policy as mandatory removes the user toggle' with 'setting the policy as mandatory prevents users from changing the setting'. The cited https://learn.microsoft.com/deployedge/configure-microsoft-edge says mandatory policies override user preferences and prevent users from changing policy settings.
+- [unsupported, major] Why it matters: first paragraph; Risk assessment: Data exposure / behaviour: One prompt can combine a SharePoint intranet page, an Outlook Web App message and a PDF open in separate tabs. | Found: Searched: Copilot Chat Edge multiple tabs SharePoint Outlook PDF single prompt. Read Stable release notes, page-content support guide and Zero Trust search excerpt; they document multi-tab support and individual types, not this mixed-type single-prompt combination. | Fix: Replace the first two sentences of Why it matters with 'This extends contextual questions beyond the currently viewed page to multiple open tabs.' In Risk assessment: Data exposure, replace 'including SharePoint intranet pages, Outlook Web App and PDFs' with 'where page-content access is supported'.
+- [unsupported, major] Risk assessment: Change & support / behaviour: Setting the page-context policy as mandatory removes the user toggle. | Found: Searched: EdgeEntraCopilotPageContext mandatory user toggle removed hidden. Read the policy reference and Configure Microsoft Edge policy settings on Windows devices. Mandatory policies prevent changes; neither says the toggle is removed. | Fix: Replace 'setting the policy as mandatory removes the user toggle' with 'setting the policy as mandatory prevents users from changing the setting', as documented at https://learn.microsoft.com/deployedge/configure-microsoft-edge.
 -->

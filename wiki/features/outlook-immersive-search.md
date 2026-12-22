@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "unknown"
-  notes: "Not yet published for this feature. Microsoft's Copilot overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licences and can't use organisational data via Microsoft Graph, while Microsoft 365 Copilot (Premium) grounds responses in emails and files; it does not list Outlook search summaries."
+  notes: "Not yet published for this feature. Microsoft's Copilot overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licences and can't use organisational data via Microsoft Graph, while Microsoft 365 Copilot (Premium) grounds responses in organisational data through Microsoft Graph and Work IQ when Work IQ is on; it does not list Outlook search summaries."
 audiences: ["m365-admin","compliance","change-adoption"]
 tags: ["outlook","copilot-chat","m365-copilot","dlp","sensitivity-labels","auditing","app-management","oversharing"]
 sources:
@@ -80,7 +80,7 @@ controls:
       kind: "powershell"
       call: "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
-    note: "Rule condition Content contains > Sensitivity labels, action Prevent Copilot and Cowork from processing content. Requires E5 in the tenant. Applies to Microsoft 365 Copilot, Copilot Chat and Cowork."
+    note: "This path selects the policy location. Add a rule with Content contains > Sensitivity labels and set Prevent Copilot and Cowork from processing content. Requires E5 in the tenant. Applies to Microsoft 365 Copilot, Copilot Chat and Cowork."
   - governs: "Audit search for Copilot interactions, Outlook included"
     scope: "tenant"
     ui:
@@ -94,7 +94,7 @@ controls:
     note: "Logged under Audit (Standard). AppHost values include Outlook and OutlookSidepane; which one this feature's summaries carry is not stated."
 confidence: "low"
 created: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-22"
 roadmapModified: "2025-10-07T23:00:08"
 changes:
   - date: "2026-12-12"
@@ -103,19 +103,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-22"
+    note: "Corrected the Microsoft 365 Copilot (Premium) grounding statement: it applies when Work IQ is on. Reworded the DLP row note and the first controls note to state each control's documented reach."
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-22"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 57
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "efd48c502c5ae3c34a37f28f13eb0e1a"
+  contradicted: 0
+  attempts: 0
+  hash: "69f403ecec4328a5ccc8883140457de9"
 ---
 
 ## What's changing
@@ -150,7 +154,7 @@ Microsoft has not stated what happens on arrival or whether an administrator has
 
 ## Cost and licensing
 
-**Licence.** Not yet published for this feature. Microsoft's [Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) describes Copilot Chat (Basic) as the baseline experience included with eligible Microsoft 365 licences, and says Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) can't use organisational data via Microsoft Graph. Microsoft 365 Copilot (Premium), the add-on, grounds responses in organisational data such as emails, files and meetings. The page does not say which of these tiers gets Outlook search summaries. A summary across emails, Teams messages and documents may therefore behave differently, or not appear, for users without the add-on; confirm before promising it to them.
+**Licence.** Not yet published for this feature. Microsoft's [Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) describes Copilot Chat (Basic) as the baseline experience included with eligible Microsoft 365 licences, and says Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) can't use organisational data via Microsoft Graph. Microsoft 365 Copilot (Premium), the add-on, grounds responses in organisational data through Microsoft Graph and Work IQ when Work IQ is on; when Work IQ is off, responses are not grounded in Microsoft Graph and Work IQ. The page does not say which of these tiers gets Outlook search summaries. A summary across emails, Teams messages and documents may therefore behave differently, or not appear, for users without the add-on; confirm before promising it to them.
 
 **Meter.** No meter is documented for this feature at the time of writing.
 
@@ -190,12 +194,12 @@ Microsoft has not stated what happens on arrival or whether an administrator has
 <tr><td data-label="Control"><strong>Whether the Copilot entry point after an Outlook search is shown, as a setting of its own</strong><br><small>Tenant</small><br><small class="controls__note">No setting for this entry point is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether anyone in the organisation can use the Copilot app, which provides Copilot Chat in Outlook</strong><br><small>Tenant</small><br><small class="controls__note">Global Administrator. Blocks Copilot in the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web, licensed users included. Effect on the search entry point alone not stated.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Integrated Apps › Available Apps › app › Block app <a href="https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users or groups can install and use the Copilot app in Outlook</strong><br><small>Group</small><br><small class="controls__note">Global Administrator. Does not affect admin-deployed apps. Microsoft suggests a group of licensed users to keep the app from unlicensed users.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Integrated Apps › Available Apps › app › Users › Specific users/group in the organization can install <a href="https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot may use files and emails with chosen sensitivity labels in its responses</strong><br><small>Tenant</small><br><small class="controls__note">Rule condition Content contains &gt; Sensitivity labels, action Prevent Copilot and Cowork from processing content. Requires E5 in the tenant. Applies to Microsoft 365 Copilot, Copilot Chat and Cowork.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot may use files and emails with chosen sensitivity labels in its responses</strong><br><small>Tenant</small><br><small class="controls__note">This path selects the policy location. Add a rule with Content contains &gt; Sensitivity labels and set Prevent Copilot and Cowork from processing content. Requires E5 in the tenant. Applies to Microsoft 365 Copilot, Copilot Chat and Cowork.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Audit search for Copilot interactions, Outlook included</strong><br><small>Tenant</small><br><small class="controls__note">Logged under Audit (Standard). AppHost values include Outlook and OutlookSidepane; which one this feature's summaries carry is not stated.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Activities – operation names <a href="https://learn.microsoft.com/purview/audit-copilot" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog -StartDate &lt;ExDateTime&gt; -EndDate &lt;ExDateTime&gt; -Operations CopilotInteraction</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-- No control for the Outlook search entry point itself is documented; every row below governs Copilot in Outlook more broadly, and none is documented as applying to this entry point specifically.
+- No separate switch for the Outlook search entry point is documented. The app rows govern Copilot Chat availability; the DLP rule applies to Microsoft 365 Copilot, Copilot Chat and Cowork, and the audit row covers Copilot interactions.
 - The Integrated Apps controls are available only to Global Admins. On the Integrated Apps page, the CoPilot app settings apply to both the Microsoft Copilot and Copilot Chat apps. The availability setting does not affect apps an admin has deployed, so a user with an admin deployment keeps the app whatever the availability setting says.
 - The DLP location also offers an **Email is received from > External users** condition, in preview, which Microsoft says applies to Microsoft 365 Copilot and Copilot Chat, including email summarisation experiences. The sensitivity-label rule covers emails sent on or after January 1, 2025.
 - Copilot interactions are logged as part of Audit (Standard) with no extra setup if auditing is enabled.
@@ -214,12 +218,8 @@ cost: Low. The only cost the sources show is admin and help desk time. Which Cop
 impact: Medium. Users who search in Outlook will see a new Copilot entry point after their search; who sees it depends on a licence tier Microsoft has not published.
 -->
 
-<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence / licensing: Microsoft 365 Copilot (Premium) grounds responses in organisational emails, files and meetings without a configuration qualification. | Found: When Work IQ is off, Copilot responses aren't grounded in Microsoft Graph and Work IQ. Users can still receive responses, but those responses aren't enriched with work-specific context such as emails, files, meetings, calendars, teams, or organizational relationships. | Fix: In licensing.notes and the Licence paragraph, replace the Premium grounding statement with: 'Microsoft 365 Copilot (Premium) grounds responses in organisational data through Microsoft Graph and Work IQ when Work IQ is on; when Work IQ is off, responses are not grounded in Microsoft Graph and Work IQ.' Keep the separate statement that this overview does not assign Outlook search summaries a licence tier. Source: https://learn.microsoft.com/copilot/plan/copilot-overview. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Risk assessment: Change & support; Governance guidance: At rollout / applicability: Blocking Copilot in Integrated Apps blocks it in the Copilot app, Teams, Outlook and the web for all users, including licensed users. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: Add beside the blocking-scope statement: 'The Integrated Apps documentation instead says the app is blocked only in the Microsoft Copilot application and Outlook, with Teams continuing to honour Teams admin center settings; Microsoft's pages disagree.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
-- [supported, minor] controls[3].ui; Governance controls: table row 4 / admin-path: The Purview route through Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations reaches the Copilot policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Clarify controls[3].note and the matching table note: 'This path selects the policy location. Add a rule with Content contains > Sensitivity labels, select the labels, and set Prevent Copilot and Cowork from processing content.' Retain the existing licensing and applicability qualifiers. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] Governance controls: first bullet; controls[1].note; Why it matters / applicability: The documented rows govern Copilot broadly rather than naming this particular Outlook search entry point. | Found: A rule configured to protect items with sensitivity labels applies to Microsoft 365 Copilot, Copilot Chat, and Cowork | Fix: Replace the first Governance controls bullet with: 'No separate switch for the Outlook search entry point is documented. The app rows govern Copilot Chat availability; the DLP rule applies to Microsoft 365 Copilot, Copilot Chat and Cowork, and the audit row covers Copilot interactions.' This states the documented general reach without suggesting those controls require separate confirmation for each entry point. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[1].note; Risk assessment: Change & support; Governance guidance / applicability: Blocking Copilot through Integrated Apps blocks it in the Copilot app, Teams, Outlook and web, including licensed users. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: Add to the blocking-control note: 'The Copilot-specific Manage Copilot Chat page says blocking also covers Teams and the web; the general cross-application apps page says its block affects only Outlook and the Microsoft Copilot application and leaves Teams settings unchanged.' Both pages are already cited. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
 -->

@@ -73,18 +73,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 42 statements not yet confirmed"
   - date: "2026-12-20"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 43 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-20"
+  status: "held"
+  date: "2026-12-22"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 46
+  claims: 43
+  confirmed: 41
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "1ee2f636c3bb777c059bfb5a767dc7e5"
 ---
 
@@ -172,11 +174,12 @@ cost: Low. It ships as a feature update to the Access desktop app in Microsoft 3
 impact: Low. Only Access database designers who choose to build wider forms or reports, and the people who use those databases, will notice.
 -->
 
-<!-- verifier-findings (2026-12-20, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Governance guidance: At rollout, first bullet / behaviour: Wider forms and reports will not display as intended for colleagues on older builds until testing shows otherwise. | Found: Searched: Access 22-inch Runtime older builds compatibility Current Channel Monthly Enterprise; Microsoft Access forms reports wider 22 inches feature licensing compatibility runtime maximum width. Read preview feature entry and Report.Width; neither states incorrect display on older builds. | Fix: Replace the first At rollout bullet with: Tell Access designers that compatibility of wider forms and reports with older builds is not yet documented and should be tested before sharing wider objects.
+- [unsupported, major] Governance guidance: At rollout, first bullet / behaviour: Wider forms and reports will not display as intended for colleagues on older builds until testing shows otherwise. | Found: Searched: Access 22-inch Runtime; site:learn.microsoft.com/office Access 22-inch compatibility; site:learn.microsoft.com/officeupdates Access 22-inch Runtime older. Read Preview and Beta feature entries and Report.Width; none states incorrect display on older builds. | Fix: Replace the first At rollout bullet with: Tell Access designers that compatibility of wider forms and reports with older builds is not yet documented and should be tested before sharing wider objects.
+- [contradicted, blocker] Scope: Rollout / absence: Microsoft has not published which builds of other channels include the change. | Found: Version 2606: May 07 Version 2606 (Build 20105.20000) Feature updates Access Design Access forms and reports without 22-inch size constraints | Fix: In Scope: Rollout, delete the clause ', and Microsoft has not published which builds of other channels include it'. Beta Channel already documents the feature in Version 2606, Build 20105.20000. | Source: https://learn.microsoft.com/officeupdates/beta-channel#version-2606-may-07
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: defaultState; What's changing; Why it matters; Risk assessment; rationale: impact / default: The capability is user-opt-in because designers choose to widen their form or report, with no documented admin enablement switch. | Found: Microsoft Access automatically sets the Width property when you create or size a control or when you size a window in form Design view or report Design view. | Fix: Add https://learn.microsoft.com/office/vba/api/access.report.width to sources for the designer-controlled width premise; the independent search found no tenant or device switch for this feature. | Source: https://learn.microsoft.com/office/vba/api/access.report.width
-- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: At rollout / admin-path: The printed Microsoft Intune admin center path reaches Microsoft Office 2016 (Machine) > Updates > Update Channel. | Found: go to Devices > Configuration, and create a new policy. Select Windows 10 and later as the platform and Settings catalog as the profile type. In the Settings picker, select Microsoft Office 2016 (Machine) > Updates | Fix: Set controls[1].ui.path and the rendered path to: Devices > Configuration > new policy > Windows 10 and later > Settings catalog > Settings picker > Microsoft Office 2016 (Machine) > Updates > Update Channel. | Source: https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels
+- [supported, minor] front matter: defaultState; What's changing; Why it matters; Risk assessment; rationale: impact / default: The capability is user-opt-in because designers choose to use the extra width rather than administrators enabling it. | Found: Microsoft Access automatically sets the Width property when you create or size a control or when you size a window in form Design view or report Design view. | Fix: Add https://learn.microsoft.com/office/vba/api/access.report.width to sources for the designer-controlled width premise; the independent search found no feature-specific admin switch. | Source: https://learn.microsoft.com/office/vba/api/access.report.width
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: At rollout / admin-path: The printed Microsoft Intune admin center path reaches the Update Channel setting. | Found: go to Devices > Configuration, and create a new policy. Select Windows 10 and later as the platform and Settings catalog as the profile type. In the Settings picker, select Microsoft Office 2016 (Machine) > Updates Update Channel = target udpate channel | Fix: Set controls[1].ui.path and the rendered path to: Devices > Configuration > new policy > Windows 10 and later > Settings catalog > Settings picker > Microsoft Office 2016 (Machine) > Updates > Update Channel. | Source: https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels
 -->

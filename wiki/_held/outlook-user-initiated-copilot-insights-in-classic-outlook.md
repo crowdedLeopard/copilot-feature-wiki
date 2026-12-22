@@ -95,18 +95,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 52 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 54 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 58 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-10"
+  status: "held"
+  date: "2026-12-22"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 53
-  unconfirmed: 1
+  claims: 58
+  confirmed: 56
+  unconfirmed: 2
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "5839c972675fdb354621b00279fdfae2"
 ---
 
@@ -199,8 +201,10 @@ cost: Low. The only cost the sources show is helpdesk briefing and user communic
 impact: Medium. Every eligible classic Outlook for Windows user sees a new Explain This button when they highlight email text, and helpdesks will get questions about it.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] front matter: licensing.model / licensing: The licensing model for Explain This is included. | Found: Searched: Outlook user initiated insights Copilot licensing pricing policy Explain This. Read MC1311978, Copilot overview, requirements and release notes. The notice names Copilot capabilities, not a license; Basic and licensed Copilot differ, with no tier established for Explain This. | Fix: Set licensing.model to 'unknown'. Retain the existing notes that MC1311978 identifies users with Microsoft 365 Copilot capabilities and that the tier covering Explain This is not yet published; do not imply that inclusion in a particular existing license has been established.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: Copilot processes only the email text a user selects. | Found: Searched: Explain This Outlook only content; classic Outlook Explain This Copilot policy disable license selected text. Read MC1311978, the roadmap and Copilot overview. Selected-content processing is stated; exclusive processing of that content is not. | Fix: Replace the risk rationale with: 'Low. Users invoke Copilot on selected email text, and Microsoft's notice says existing Microsoft 365 security, compliance and data protection policies continue to apply.'
+- [unsupported, minor] rationale: risk / behaviour: Copilot processes only the email text a user selects. | Found: Searched: Outlook Explain This Copilot processes only selected text; "classic Outlook" "Explain This" Copilot license policy disable meter selected text. Read MC1311978, roadmap, Copilot overview and requirements. Processing selected content is stated; processing only that content is not. | Fix: Replace the risk rationale with: 'Low. Users invoke Copilot on selected email text, and Microsoft's notice says existing Microsoft 365 security, compliance and data protection policies continue to apply.'
 -->
