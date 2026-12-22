@@ -89,15 +89,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -196,8 +198,9 @@ cost: Low. Microsoft's Copilot overview lists Outlook email drafting among the i
 impact: Medium. Users who compose email in Outlook on the web with Copilot in GCC, GCC High and DoD tenants would notice a changed drafting experience; the roadmap item names no other audience.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].scope and governs; Governance controls: all-user blocking and hosts / applicability: The cited Block app instructions describe tenant-wide blocking for all users on Outlook and the Microsoft Copilot application. | Found: When you choose to block an app, it is blocked for all users in your organization. ... The app is only be blocked in the Microsoft Copilot application and Outlook. | Fix: After the all-user blocking sentence, add: "Microsoft's separate Manage Copilot Chat page describes Integrated Apps blocking as scopeable to specific users or groups and says it also blocks Copilot Chat on the web and in Teams; this differs from the all-user Block app instructions cited here." Cite https://learn.microsoft.com/copilot/manage/manage-copilot-chat#block-users-from-using-copilot-chat. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
+- [supported, minor] Risk assessment: Data exposure / behaviour: Microsoft's government overview says prompts, responses and generated content stay in the government cloud. | Found: Prompts, responses, and generated content stay in the government cloud. | Fix: Replace that sentence with: "Microsoft's government cloud overview says prompts, responses and generated content stay in the government cloud; separate guidance documents an optional exception for non-federal GCC customers using Anthropic models in Copilot Chat in the Microsoft Copilot app and on the web." Cite https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc, which says enabled Anthropic models process Customer Data outside Microsoft's FedRAMP-authorized U.S. Government cloud. This exception is not documented there for Outlook. | Source: https://learn.microsoft.com/copilot/plan/gov-overview
+- [supported, minor] controls[0].scope and governs; Governance controls: blocking reach / applicability: The cited Block app instructions describe blocking for all users in Outlook and the Microsoft Copilot application. | Found: When you choose to block an app, it is blocked for all users in your organization. ... The app is only be blocked in the Microsoft Copilot application and Outlook. | Fix: After the all-user blocking sentence, add: "Microsoft's separate Manage Copilot Chat page describes Integrated Apps blocking as scopeable to specific users or groups and says it also blocks Copilot Chat on the web and in Teams; this differs from the all-user Block app instructions cited here." Cite https://learn.microsoft.com/copilot/manage/manage-copilot-chat#block-users-from-using-copilot-chat. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
 -->

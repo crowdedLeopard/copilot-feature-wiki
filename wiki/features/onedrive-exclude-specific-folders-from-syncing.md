@@ -111,15 +111,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -222,8 +224,8 @@ cost: Low. The OneDrive service description lists sync and IT admin features in 
 impact: Low. Only users who exclude folders, or devices given a folder rule, notice a change; developers with tool folders inside OneDrive are the main group.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Open questions: Windows lock setting / behaviour: The Windows reference describes users adding file extensions, presented as leaving the lock's reach over folder exclusions in doubt. | Found: By default, users can add file extensions to exclude from upload in OneDrive settings, and remove entries from Microsoft's default list. Users can't add or remove exclusions in OneDrive settings. | Fix: Remove the open-question bullet beginning 'Does the Windows lock setting block user-added folder exclusions'. The cited Windows reference states that enabling the setting prevents users from adding or removing exclusions, without limiting that restriction to file extensions. | Source: https://learn.microsoft.com/sharepoint/use-group-policy
+- [supported, minor] Open questions: Windows lock setting / applicability: The Windows reference describes users adding file extensions, presented as leaving the lock's reach over folder exclusions in doubt. | Found: By default, users can add file extensions to exclude from upload in OneDrive settings ... If you enable this setting: Users can't add or remove exclusions in OneDrive settings. | Fix: Remove the open-question bullet beginning 'Does the Windows lock setting block user-added folder exclusions'. The cited Windows reference states that enabling the setting prevents users from adding or removing exclusions without limiting that restriction to file extensions. | Source: https://learn.microsoft.com/sharepoint/use-group-policy
 -->

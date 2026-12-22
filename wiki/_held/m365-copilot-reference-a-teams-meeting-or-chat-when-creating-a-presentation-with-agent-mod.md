@@ -4,7 +4,7 @@ slug: "m365-copilot-reference-a-teams-meeting-or-chat-when-creating-a-presentati
 roadmapId: 555885
 topic: "m365-copilot"
 products: ["PowerPoint","Microsoft Copilot (Microsoft 365)"]
-summary: "Copilot Agent Mode in PowerPoint on Mac can now use a Teams meeting or chat as source material for a new deck. Launched for Worldwide; Microsoft has not stated a default or the licence for this option, so review fit."
+summary: "Copilot Agent Mode in PowerPoint on Mac can now use a Teams meeting or chat as source material for a new deck. Launched for Worldwide; Microsoft has not stated a default or explained its Basic/Premium licence boundary for this option, so review fit."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "Microsoft's overview gives the full (Premium) Copilot in PowerPoint experience with the Microsoft 365 Copilot add-on licence; without it, Microsoft 365 Copilot (Basic) users get in-app Copilot but Copilot Chat (Basic) users do not. Which covers this option is not yet published, nor is a price or meter for it."
+  notes: "Microsoft's service description lists Edit with Copilot in PowerPoint (previously marketed as Agent Mode) as a Premium feature requiring a Microsoft 365 Copilot licence; the overview lists presentation creation and editing under Basic. Microsoft does not explain that boundary for this Teams-reference option, and no price or meter for it is published."
 audiences: ["m365-admin","service-owner","security","change-adoption"]
 tags: ["powerpoint","m365-copilot","teams","meeting-transcripts","macos","licensing"]
 sources:
@@ -28,6 +28,12 @@ sources:
   - title: "Microsoft Copilot overview"
     url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
     kind: "learn"
+  - title: "Microsoft Copilot"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"
+    kind: "learn"
+  - title: "Get started editing with Copilot in Office"
+    url: "https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office"
+    kind: "docs"
   - title: "Microsoft Copilot requirements"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements"
     kind: "learn"
@@ -65,7 +71,7 @@ controls:
       kind: "powershell"
       call: "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()"
       docs: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
-    note: "Existing route, not a switch for this option. The overview ties the full experience of Copilot in PowerPoint to the add-on licence; whether this option needs it is not yet published. Needs at least License or User Administrator."
+    note: "Existing route, not a switch for this option. The service description lists Edit with Copilot in PowerPoint as a Premium feature requiring a Microsoft 365 Copilot licence. Needs at least License or User Administrator."
   - governs: "Whether users with a meeting policy can transcribe meetings and group calls"
     scope: "user"
     ui:
@@ -79,7 +85,7 @@ controls:
     note: "Existing Teams control, not a switch for this option. Microsoft says Copilot needs transcription or recording to reference meeting content after a meeting ends; whether this option reads transcripts is not yet published."
 confidence: "medium"
 created: "2026-11-24"
-updated: "2026-12-01"
+updated: "2026-12-22"
 roadmapModified: "2026-06-03T23:00:57"
 changes:
   - date: "2026-11-24"
@@ -102,19 +108,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 55 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-22"
+    note: "Corrected: the licence statements now give the service description's listing of Edit with Copilot in PowerPoint (previously marketed as Agent Mode) as a Premium feature, and keep only the unexplained Basic/Premium boundary as open."
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 57 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 4
 verification:
   status: "held"
   date: "2026-12-22"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 54
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "7334ce2d137421ef9cf404e56b9a14e9"
+  claims: 57
+  confirmed: 56
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 2
+  hash: "35f6519b38521d706ca4101fe33dd064"
 ---
 
 ## What's changing
@@ -148,13 +158,13 @@ Microsoft has not stated what happens on arrival, so no source says existing beh
 
 **Change & support**
 - Expect questions from Windows and web users, because this item lists Mac only and those platforms are separate roadmap items (555884 and 555883), although the release-note entry lists all three.
-- Expect questions about why some users see the option and others do not, because which Copilot experience covers it is not yet published.
+- Expect questions about why some users see the option and others do not, because Microsoft does not explain how its Basic/Premium boundary applies to this option.
 
 ## Cost and licensing
 
 Microsoft's Microsoft Copilot overview says users with the Microsoft 365 Copilot add-on licence have access to the full experience of Copilot in Word, Excel, PowerPoint and OneNote. Users with Microsoft 365 Copilot (Basic) can use Copilot in those apps without the add-on licence, subject to fair use limits; Copilot Chat (Basic) does not include that in-app access. Availability depends on tenant configuration and licence. Its list of Microsoft 365 Copilot (Basic) PowerPoint features reads "Create presentations from prompts or existing content, summarize presentations or edit presentations", and the Premium experience includes everything in Basic.
 
-Which of the two experiences covers referencing a Teams meeting or chat in Agent Mode is not yet published, and the release-note entry names no licence. A price, meter or credit rate for this option is not yet published. The indirect cost is admin time to brief users and to review Teams transcription settings and deck sharing.
+Microsoft's service description lists Edit with Copilot in PowerPoint as a Premium feature requiring a Microsoft 365 Copilot licence, while the overview lists general presentation creation and editing under Basic. Microsoft's support page on editing with Copilot says that in previous releases this was marketed as "Agent Mode". Microsoft does not explain that boundary for this Teams-reference option, and the release-note entry names no licence. A price, meter or credit rate for this option is not yet published. The indirect cost is admin time to brief users and to review Teams transcription settings and deck sharing.
 
 To see or change who holds the add-on licence, use the licence row in the controls table.
 
@@ -162,7 +172,7 @@ To see or change who holds the add-on licence, use the licence row in the contro
 
 The roadmap record lists the Mac platform, the Worldwide (Standard Multi-Tenant) cloud and General Availability, with status Launched and a target of March CY2026. Other clouds are not listed on this item. Web (555883) and Desktop (555884) are separate roadmap items.
 
-The feature is part of Copilot in PowerPoint. The Microsoft Copilot overview describes the full experience as needing the Microsoft 365 Copilot add-on licence; without it, users with Microsoft 365 Copilot (Basic) can use Copilot in the apps, while Copilot Chat (Basic) does not include that in-app access. Prerequisites specific to this option, such as whether a Teams transcript must exist, are not yet published.
+The feature is part of Copilot in PowerPoint. The Microsoft Copilot overview describes the full experience as needing the Microsoft 365 Copilot add-on licence; without it, users with Microsoft 365 Copilot (Basic) can use Copilot in the apps, while Copilot Chat (Basic) does not include that in-app access. The service description lists Edit with Copilot in PowerPoint as a Premium feature requiring a Microsoft 365 Copilot licence. Other prerequisites specific to this option, such as whether a Teams transcript must exist, are not yet published.
 
 ## Governance guidance
 
@@ -172,7 +182,7 @@ The feature is part of Copilot in PowerPoint. The Microsoft Copilot overview des
 
 ### At rollout
 - Test with a Mac user who is an attendee of a meeting and one who is not, to validate the documented user-permission boundary.
-- Test with and without the add-on licence to see whether the option appears, since Microsoft has not published which experience covers it.
+- Test with and without the add-on licence to see whether the option appears, since Microsoft does not explain how its Basic/Premium boundary applies to it.
 - Tell Windows and web users that their platforms have separate roadmap items, even though the release-note entry lists them.
 
 ### After rollout
@@ -186,7 +196,7 @@ The feature is part of Copilot in PowerPoint. The Microsoft Copilot overview des
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users hold the Microsoft 365 Copilot add-on licence for Copilot in PowerPoint</strong><br><small>User</small><br><small class="controls__note">Existing route, not a switch for this option. The overview ties the full experience of Copilot in PowerPoint to the add-on licence; whether this option needs it is not yet published. Needs at least License or User Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users hold the Microsoft 365 Copilot add-on licence for Copilot in PowerPoint</strong><br><small>User</small><br><small class="controls__note">Existing route, not a switch for this option. The service description lists Edit with Copilot in PowerPoint as a Premium feature requiring a Microsoft 365 Copilot licence. Needs at least License or User Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users with a meeting policy can transcribe meetings and group calls</strong><br><small>User</small><br><small class="controls__note">Existing Teams control, not a switch for this option. Microsoft says Copilot needs transcription or recording to reference meeting content after a meeting ends; whether this option reads transcripts is not yet published.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Transcription <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &quot;Your Policy Name&quot; -AllowTranscription $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -199,17 +209,17 @@ Microsoft's licence page says you must be at least a License or User Administrat
 
 - Does referencing a meeting need a saved transcript or recording? Watch the Microsoft 365 Copilot release notes and the Microsoft Copilot requirements page.
 - Is the option on by default for users who already have Agent Mode in PowerPoint on Mac, or does an administrator have to turn something on? Watch Message center and the release notes.
-- Which Copilot experience, Basic or the Premium add-on, includes referencing a Teams meeting or chat in Agent Mode? Watch the Microsoft Copilot overview.
+- Does referencing a Teams meeting or chat in Agent Mode fall under Edit with Copilot, which the service description lists as Premium, or under the presentation creation the overview lists for Basic? Watch the Microsoft Copilot service description and overview.
 - Does an admin setting exist to limit this option for some users without removing Copilot in PowerPoint entirely? Watch the release notes and the Copilot admin documentation.
 
 <!-- rationale
 risk: Medium. Teams meeting and chat content becomes a source for new decks, and Microsoft's release note names no setting for this option; existing Teams transcription and licence controls cover it only in part.
-cost: Low. The only cost the sources show is admin time; Microsoft's overview splits Copilot in PowerPoint into Microsoft 365 Copilot (Basic) and Premium (add-on licence) experiences, and which covers this option, or any price or meter for it, is not yet published.
+cost: Low. The only cost the sources show is admin time; Microsoft's service description lists Edit with Copilot in PowerPoint as a Premium feature requiring a Microsoft 365 Copilot licence, the overview lists presentation creation under Basic, and no price or meter for this option is published.
 impact: Low. Only Mac users of Copilot in PowerPoint who build decks with Agent Mode will see the option; Windows and web are separate roadmap items.
 -->
 
 <!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] licensing.notes; summary; controls[0].note; Cost and licensing; Scope; Open questions; rationale: cost / licensing: Which licence experience covers this Agent Mode option has not been published. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote ... ^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Replace the repeated unqualified statements that licence coverage is unpublished with: 'Microsoft's service description lists Edit with Copilot in PowerPoint as a Premium feature requiring a Microsoft 365 Copilot licence, while the overview lists general presentation creation and editing under Basic. Microsoft does not explain that boundary for this Teams-reference option.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot and https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office; the latter explicitly says editing with Copilot was previously marketed as Agent Mode. Retain the narrower open question about the conflicting Basic/Premium boundary, rather than implying Microsoft has published no covering licence requirement. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [unsupported, blocker] front matter: licensing.model / licensing: This Teams-reference option has a mixed licensing model. | Found: Searched: "PowerPoint" "Teams" "Agent Mode" "license"; "PowerPoint" "reference a Teams" licensing pricing. Read service description, overview, licensing options and editing support; none establishes mixed entitlement for this option. | Fix: Set licensing.model to "included": the service description lists Edit with Copilot in PowerPoint as requiring Microsoft 365 Copilot, and the support page identifies Agent Mode as its former name. Retain the existing notes reporting the overview's broader Basic listing and the unexplained option-specific boundary. Those differing descriptions do not establish a mixed licensing model.
 -->

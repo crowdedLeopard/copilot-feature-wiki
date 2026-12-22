@@ -85,15 +85,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 73
+  claims: 70
+  confirmed: 69
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -190,10 +192,10 @@ cost: Low. The only cost the sources show is admin time to rework policy configu
 impact: Medium. Security and compliance administrators who run managed-app DLP policies see the new configuration; users may notice policy actions and work-profile prompts in Edge for Business.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / role: Creating and deploying Purview DLP policies is governed by DLP permissions documented on the deployment page. | Found: The account you use to create and deploy policies must be a member of one of these role groups: Compliance administrator; Compliance data administrator; Information Protection; Information Protection Admin; Security administrator | Fix: Add https://learn.microsoft.com/purview/dlp-create-deploy-policy to sources with the title 'Create and deploy data loss prevention policies', and link the DLP permissions sentence to its #permissions section. | Source: https://learn.microsoft.com/purview/dlp-create-deploy-policy
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Purview path through the Enterprise apps and Devices custom policy wizard reaches Managed cloud apps. | Found: Select Data loss prevention > Policies > + Create policy. Select Enterprise apps and Devices. Select Custom from the Categories list and then Custom policy from the Regulations list. Accept the default Full directory on the Assign admin units page. Select Managed cloud apps | Fix: Extend controls[0].ui.path and the rendered path to 'Data loss prevention > Policies > + Create policy > Enterprise apps and Devices > Categories > Custom > Regulations > Custom policy > Assign admin units > Full directory > Managed cloud apps > Specific users and groups > + Include > Include groups > group > + Include managed apps > app', as documented at https://learn.microsoft.com/purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz. The current path reaches the right wizard page but stops before the selectors that set coverage. | Source: https://learn.microsoft.com/purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz
-- [contradicted, minor] Governance guidance: At rollout / consistency: Every control the governance checklist tells readers to configure has a controls-table row. | Found: Checklist: 'Use simulation mode, once documented, before turning block actions on.' Table rows: 'Which managed apps and users a DLP policy covers in Edge for Business' and 'Whether access to business apps is enforced from Edge for Business'. | Fix: Remove the checklist bullet 'Use simulation mode, once documented, before turning block actions on.' It names policy mode and block actions that have no controls-table row; do not add a new row as part of this correction.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Purview path through the Enterprise apps and Devices custom policy wizard reaches the Managed cloud apps coverage page. | Found: Select Data loss prevention > Policies > + Create policy. ... Select Enterprise apps and Devices. ... Accept the default Full directory on the Assign admin units page. ... Select Managed cloud apps | Fix: Replace controls[0].ui.path and the rendered path with 'Data loss prevention > Policies > + Create policy > Enterprise apps and Devices > Categories > Custom > Regulations > Custom policy > Assign admin units > Full directory > Managed cloud apps > Specific users and groups > + Include > Include groups > group > + Include managed apps > app'. The cited page gives these steps; the existing path stops on the right page before its coverage selectors. | Source: https://learn.microsoft.com/purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz
+- [supported, minor] Governance controls / role: Creating and deploying Purview DLP policies is governed by the permissions documented on the DLP deployment page. | Found: The account you use to create and deploy policies must be a member of one of these role groups: Compliance administrator; Compliance data administrator; Information Protection; Information Protection Admin; Security administrator | Fix: Add https://learn.microsoft.com/purview/dlp-create-deploy-policy to sources with the title 'Create and deploy data loss prevention policies', and link the DLP permissions sentence to its #permissions section. | Source: https://learn.microsoft.com/purview/dlp-create-deploy-policy
+- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist's instruction to use simulation mode and then enable block actions is represented in the controls table. | Found: Checklist: 'Use simulation mode, once documented, before turning block actions on.' Table rows cover managed-app/user scope and enforcement of Edge access, not policy mode or block actions. | Fix: Remove the checklist bullet 'Use simulation mode, once documented, before turning block actions on.' It names controls with no corresponding table row; do not add a row as part of this correction.
 -->

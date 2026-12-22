@@ -82,15 +82,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 47 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 49 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 44 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-22"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 47
+  claims: 44
+  confirmed: 42
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -183,11 +185,11 @@ cost: Medium. Microsoft Copilot comes with Microsoft 365 E7 or as an add-on, and
 impact: Medium. Presentation authors who use Copilot in PowerPoint on the web notice it when they choose to reference an email in a prompt.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: A thread forwarded to a user can be turned into a deck with this capability. | Found: Searched: 'PowerPoint Copilot reference forwarded email subject senders time frame date web'; read email-reference release notes and privacy page. Neither states support for forwarded threads. | Fix: Remove 'including one forwarded to them' from the first paragraph of Why it matters.
-- [unsupported, major] Governance guidance: At rollout / behaviour: PowerPoint users on the web can identify a referenced email in a Copilot prompt by subject, senders and time frame or date. | Found: Searched: 'PowerPoint Copilot reference forwarded email subject senders time frame date web'; read roadmap 555891 and release notes. The web capability is confirmed, but these identification instructions are documented only for Windows and Mac. | Fix: Replace the first At rollout bullet with: 'Confirm whether PowerPoint on the web accepts email references by subject, senders and time frame or date before giving web users those instructions; Microsoft documents them for Windows and Mac.'
+- [unsupported, major] Why it matters / behaviour: A thread forwarded to a user can be turned into a deck with this capability. | Found: Searched: '"PowerPoint" "forwarded" "Copilot"' and 'Copilot PowerPoint reference email Work IQ web create presentation'; read release notes and privacy text. Neither documents forwarded-thread support. | Fix: Remove 'including one forwarded to them' from the first paragraph of Why it matters.
+- [unsupported, major] Governance guidance: At rollout / behaviour: Web users can identify a referenced email by its subject, senders and time frame or date. | Found: Searched: 'Copilot PowerPoint reference email Work IQ web create presentation'; read roadmap 555891 and release notes. Web email references are confirmed, but the identification instructions are labelled Windows and Mac only. | Fix: Replace the first At rollout bullet with: 'Confirm whether PowerPoint on the web accepts email references by subject, senders and time frame or date before giving web users those instructions; Microsoft documents them for Windows and Mac.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] licensing.notes; Cost and licensing; rationale: cost / licensing: Microsoft Copilot is available as an add-on for eligible commercial, US Government and education Microsoft 365 subscription plans. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. | Fix: Append to the first Cost and licensing paragraph: 'Microsoft also allows purchasing Microsoft 365 Copilot without a qualifying Microsoft 365 subscription; users still need licences for the Microsoft 365 apps and services where they plan to use Copilot.' | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
+- [supported, minor] licensing.notes; Cost and licensing; rationale: cost / licensing: Microsoft Copilot is available as an add-on for eligible commercial, US Government and education subscription plans. | Found: You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. The Copilot experiences available to each user depend on the Microsoft 365 apps and services license. | Fix: Append to the first Cost and licensing paragraph: 'Microsoft also allows purchasing Microsoft 365 Copilot without a qualifying Microsoft 365 subscription; users still need licences for the Microsoft 365 apps and services where they plan to use Copilot.' | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
 -->

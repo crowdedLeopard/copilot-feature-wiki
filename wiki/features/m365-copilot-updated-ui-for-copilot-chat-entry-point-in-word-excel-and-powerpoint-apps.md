@@ -87,10 +87,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -189,9 +191,9 @@ cost: Low. The only cost the sources show is help desk and communication time; C
 impact: High. Every user eligible for Copilot Chat in Word, Excel and PowerPoint, on web, mobile and desktop, sees the button in a new place.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: After rollout / applicability: The Copilot Chat usage report covers Word, Excel and PowerPoint activity for users without a Microsoft Copilot licence. | Found: The report currently supports only users without a Microsoft Copilot license who interact with Copilot Chat in Teams, Outlook, m365.cloud.microsoft/chat, Microsoft Copilot (app), Microsoft Edge, Word, Excel, PowerPoint, and OneNote. | Fix: Remove the After rollout bullet beginning 'Compare Copilot Chat activity in Word, Excel and PowerPoint'. This also avoids presenting the report's scope without acknowledging that https://learn.microsoft.com/copilot/plan/copilot-overview#track-and-increase-copilot-adoption instead says '(applies to all licenses)'. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist recommends reviewing a usage report that has no corresponding row in the controls table. | Found: 'Compare Copilot Chat activity in Word, Excel and PowerPoint ... in the Microsoft Copilot Chat usage report ... before and after the change.' The table contains only connected-experiences availability and ribbon-versus-canvas placement. | Fix: Remove the After rollout bullet beginning 'Compare Copilot Chat activity in Word, Excel and PowerPoint'; do not add a controls row.
+- [supported, minor] Governance guidance: After rollout / applicability: The Copilot Chat usage report is scoped to users without a Microsoft Copilot licence. | Found: Does this report include only the Copilot Chat usage for users without a Microsoft Copilot license in the organization? Yes. | Fix: Remove the After rollout bullet beginning 'Compare Copilot Chat activity in Word, Excel and PowerPoint'. Its cited report supports the unlicensed-user scope, but the also-cited https://learn.microsoft.com/copilot/plan/copilot-overview#track-and-increase-copilot-adoption says the report '(applies to all licenses)'. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist recommends a usage report that has no corresponding row in the controls table. | Found: 'Compare Copilot Chat activity in Word, Excel and PowerPoint ... in the Microsoft Copilot Chat usage report ... before and after the change.' The controls table has only connected-experiences availability and ribbon-versus-canvas placement. | Fix: Remove the After rollout bullet beginning 'Compare Copilot Chat activity in Word, Excel and PowerPoint'; do not add a controls row.
 -->

@@ -118,18 +118,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 64 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-17"
+  status: "held"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
-  unconfirmed: 0
+  claims: 64
+  confirmed: 63
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "082bdc8191ed2698fd5183b23c6fcf23"
 ---
 
@@ -232,9 +234,10 @@ cost: Low. Users need a licence that includes SharePoint, and Microsoft publishe
 impact: High. SharePoint users see it as soon as it arrives: the SharePoint home page is replaced with Discover and the app bar is redesigned.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] controls[4].ui; Governance guidance / admin-path: The home-site row's cited documentation supplies the SharePoint admin center > Settings > Home sites > Add route. | Found: Searched: 'SharePoint admin center Settings Home sites Add set home site'. Opened set-up-admin-center twice: it redirects to sharepoint-app-in-teams-plan, which lacks those steps. Opened home-sites-improvements, which documents the route. Search retains an older excerpt at the former URL. | Fix: Change controls[4].ui.docs and its rendered Learn link to 'https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements#create-and-designate-home-sites-directly-from-the-sharepoint-admin-center' and cite that page in sources. Set the path to 'Settings > SharePoint apps > Home sites > + Add > Use an existing communication site', updating the rendered row accordingly. That page documents the route; the existing link now redirects to a planning article without the control's steps.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance guidance / admin-path: Site creation is controlled at SharePoint admin center > Settings > Site creation > Control site creation from tools. | Found: Go to Settings in the SharePoint admin center ... Select Site creation. ... To allow users to create sites, select Allow under Control site creation from tools. | Fix: Extend controls[2].ui.path to 'Settings > Site creation > Control site creation from tools > Allow', as documented at https://learn.microsoft.com/sharepoint/manage-site-creation. Carry that final option into the rendered table. | Source: https://learn.microsoft.com/sharepoint/manage-site-creation
-- [supported, minor] controls[4].ui; Governance guidance / admin-path: A home site can be designated through SharePoint admin center > Settings > Home sites > Add. | Found: Select Settings, and then select Home sites. ... Option 2: Use an existing communication site ... Select Add, and then select Use an existing communication site. | Fix: Extend controls[4].ui.path to 'Settings > Home sites > Add > Use an existing communication site', as documented at https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center. Carry that final option into the rendered table. | Source: https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center
+- [supported, minor] controls[2].ui; Governance guidance / admin-path: The site creation control is at SharePoint admin center > Settings > Site creation > Control site creation from tools. | Found: Go to Settings in the SharePoint admin center ... Select Site creation. ... To allow users to create sites, select Allow under Control site creation from tools. | Fix: Extend controls[2].ui.path to 'Settings > Site creation > Control site creation from tools > Allow' and use that completed path in the rendered table and corresponding guidance, as documented at https://learn.microsoft.com/sharepoint/manage-site-creation. | Source: https://learn.microsoft.com/sharepoint/manage-site-creation
 -->

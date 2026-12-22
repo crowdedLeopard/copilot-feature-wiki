@@ -115,15 +115,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-22"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -217,9 +219,9 @@ cost: Medium. The Forms FAQ requires a valid Microsoft Copilot licence, offered 
 impact: Medium. Form owners, such as survey owners, HR and communications teams, are the potential audience for the new options; Microsoft has not stated the government-cloud eligibility or arrival default.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions; Cost and licensing / record: The separate Forms item 553136 concerns the commercial cloud rather than this government-cloud rollout. | Found: "id": 553136; "clouds": ["Worldwide (Standard Multi-Tenant)"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=553136 to sources for the commercial-cloud scope of the separate item; its roadmap record was read in this run.
-- [supported, minor] Cost and licensing: service-description sentence; Scope: prerequisite plans / licensing: The service description describes Microsoft 365 Copilot as an add-on with specific licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: After this sentence add: 'The current License options page also permits purchase of Microsoft 365 Copilot without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they use Copilot.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. In Scope, replace the prerequisite-plan-list sentence with: 'License options describes Copilot as an add-on for eligible US Government plans and also permits purchase without a qualifying Microsoft 365 subscription; the government-cloud Forms feature-by-feature licence split is not specified.' Indexed Learn excerpts support the listed plans, but the currently fetched page supplies the standalone-purchase qualification instead. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] Cost and licensing: service-description sentence; Scope: prerequisite plans / licensing: The service description describes Microsoft 365 Copilot as an add-on with specific licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: After the service-description sentence add: 'The current License options page also permits purchase of Microsoft 365 Copilot without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they use Copilot.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. In Scope replace the prerequisite-plan-list sentence with: 'License options describes Copilot as an add-on for eligible US Government plans and also permits purchase without a qualifying Microsoft 365 subscription; the government-cloud Forms feature-by-feature licence split is not specified.' The indexed licence page supports the listed eligible plans, but the currently fetched page and the changed Copilot overview explicitly qualify the prerequisite wording with standalone purchase. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] Risk assessment: Autonomy & actions; Cost and licensing / record: The separate roadmap item 553136 concerns the commercial cloud rather than this government-cloud rollout. | Found: "id": 553136; "clouds": ["Worldwide (Standard Multi-Tenant)"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=553136 to sources for the commercial-cloud scope of the separate item; its local roadmap record was read in this run.
 -->

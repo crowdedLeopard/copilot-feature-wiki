@@ -123,15 +123,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -226,8 +228,8 @@ cost: Low. No new licence or meter is documented for this entry point; the only 
 impact: Medium. It appears by default on PowerPoint Home for eligible PowerPoint for Mac users, a defined group rather than the whole organisation.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].api; controls[2].note; Governance controls table and prose / command: PATCH /beta/deviceManagement/deviceConfigurations/{deviceConfigurationId} updates an existing macOSCustomAppConfiguration. | Found: Update the properties of a macOSCustomAppConfiguration object. PATCH https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations/{deviceConfigurationId} bundleId | String | Bundle id for targeting. configurationXml | Binary | Configuration xml. (UTF8 encoded byte array) | Fix: Append to controls[2].note and the rendered row note: 'The Graph request body sets bundleId to com.microsoft.office and configurationXml to the UTF-8 encoded preference XML containing OfficeExperiencesAnalyzingContentPreference with Boolean FALSE.' Keep the existing prose and call unchanged. | Source: https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta
+- [supported, minor] controls[2].api; controls[2].note; Governance controls table and prose / command: PATCH /beta/deviceManagement/deviceConfigurations/{deviceConfigurationId} updates an existing macOSCustomAppConfiguration. | Found: Update the properties of a macOSCustomAppConfiguration object. ... PATCH https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations/{deviceConfigurationId} | Fix: Append to controls[2].note and the rendered row note: 'The Graph request body sets bundleId to com.microsoft.office and configurationXml to the UTF-8 encoded preference XML containing OfficeExperiencesAnalyzingContentPreference with Boolean FALSE.' Keep the existing call and prose. | Source: https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta
 -->

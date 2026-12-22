@@ -73,15 +73,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 55
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -176,9 +178,9 @@ cost: Low. Access comes with Microsoft 365 Apps, which needs an assigned licence
 impact: Low. Only Access desktop users who open continuous or pop-up forms and choose to zoom notice it, plus the owners of Access databases whose VBA code reacts to the mouse.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The cited overview says a user must have a Microsoft 365 account to use Microsoft 365 Apps. | Found: To use Microsoft 365 Apps, a user must have a Microsoft 365 account and assigned a license. | Fix: Qualify the account requirement in licensing.notes and Cost and licensing: 'Under subscription user-based licensing, users sign in with a Microsoft Entra account.' Cite https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps#licensing-modes, whose Device Based Licensing section says a Microsoft Entra account is not required. | Source: https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps
-- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The cited overview says each user needs an assigned licence to use Microsoft 365 Apps. | Found: To use Microsoft 365 Apps, a user must have a Microsoft 365 account and assigned a license. | Fix: Limit the assigned-user-licence requirement in licensing.notes, Cost and licensing and the cost rationale to subscription user-based licensing. Use 'Under subscription user-based licensing, each user needs an assigned licence.' Cite https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps#licensing-modes, which also documents device-based licensing without user-level activation. Keep licensing.model as included. | Source: https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The cited Microsoft 365 Apps overview says a user must have a Microsoft 365 account to use the apps. | Found: To use Microsoft 365 Apps, a user must have a Microsoft 365 account and assigned a license. | Fix: Replace the account requirement in licensing.notes and Cost and licensing with 'Under subscription user-based licensing, users sign in with a Microsoft Entra account.' Cite https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps#licensing-modes; its Device Based Licensing section says no Microsoft Entra account is required. | Source: https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps
+- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The cited overview says a user needs an assigned licence to use Microsoft 365 Apps. | Found: To use Microsoft 365 Apps, a user must have a Microsoft 365 account and assigned a license. | Fix: Qualify the assigned-user-licence requirement in licensing.notes, Cost and licensing and the cost rationale: 'Under subscription user-based licensing, each user needs an assigned licence.' Cite https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps#licensing-modes, which also documents device-based licensing without user-level activation. Keep licensing.model as included. | Source: https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps
 -->

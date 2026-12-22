@@ -37,6 +37,9 @@ sources:
   - title: "Use the Announcements web part in the SharePoint app in Teams"
     url: "https://learn.microsoft.com/sharepoint/homesites/announcements-web-part"
     kind: "learn"
+  - title: "Overview of the SharePoint app in Teams"
+    url: "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview"
+    kind: "learn"
   - title: "Edit the Resources web part"
     url: "https://learn.microsoft.com/sharepoint/homesites/edit-resources"
     kind: "learn"
@@ -90,26 +93,26 @@ controls:
     scope: "site"
     ui:
       surface: "SharePoint home site"
-      path: "Settings cog > Manage home site > SharePoint app for Teams"
+      path: "Settings cog > Manage home site > SharePoint app for Teams > Custom layout"
       docs: "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config"
     api:
       kind: "powershell"
       call: "Set-SPOHomeSite -HomeSiteUrl <String> -VivaConnectionsDefaultStart $true"
       docs: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohomesite"
-    note: "Needs a home site owner; applies to all users associated with the home site. Custom layout opens on the home site; Fixed layout uses the predefined landing experience. The cmdlet sets the Viva Connections default landing destination."
+    note: "Desktop layout. Needs a home site owner; applies to all users of the home site. Custom layout opens on the home site; Fixed layout uses the predefined landing experience. The cmdlet sets the Viva Connections default landing destination."
   - governs: "Which tabs the SharePoint app in Teams shows on mobile, and their order"
     scope: "site"
     ui:
       surface: "SharePoint home site"
-      path: "Settings cog > Manage home site > SharePoint app for Teams"
+      path: "Settings cog > Manage home site > SharePoint app for Teams > Custom layout"
       docs: "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config"
     api: null
-    note: "Custom layout: Home, Dashboard and News, dragged into the desired order. Fixed layout preserves the original tabs and order: Dashboard, News and Resources."
+    note: "Mobile layout choice. Custom layout: Home, Dashboard and News, reordered by drag and drop. Fixed layout preserves the original tabs and order: Dashboard, News and Resources."
   - governs: "Where the app is pinned in the Teams app bar for users of a setup policy"
     scope: "user"
     ui:
       surface: "Teams admin center"
-      path: "Teams apps > Setup policies > Global (Org-wide default) > Pinned apps > + Add apps"
+      path: "Teams apps > Setup policies > Global (Org-wide default) > Edit > Pinned apps > Add apps"
       docs: "https://learn.microsoft.com/microsoftteams/teams-app-setup-policies"
     api:
       kind: "powershell"
@@ -137,19 +140,23 @@ changes:
     note: "Corrected: the Membership and Teams pinning rows now link to the Learn pages that give those paths; removed the audience and order rows, whose cited page no longer documents them, and kept that guidance in the notes."
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 78 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-22"
+    note: "Corrected the Teams pinning path to include Edit on the setup policy; extended the configuration flow paths to Custom layout; noted the Learn page saying Announcements is home-site only; removed the audience and order checklist steps."
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-22"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 76
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "770f2328d9f7dcf6d9b7e1d854aa9a78"
+  contradicted: 0
+  attempts: 0
+  hash: "a528c75889e9730edc5d9d5cfb932a79"
 ---
 
 ## What's changing
@@ -160,7 +167,7 @@ For authors, a **Resources** web part shows a centrally managed set of links acr
 
 For users, Microsoft's page says the Teams desktop and mobile branding changes from Viva Connections to SharePoint for noncustomised experiences, and Viva-specific default content, including "Go to Connections", is removed. Existing home sites, content, branding, and customised app names and logos keep working as configured.
 
-The roadmap item is **Launched**, with a target of April CY2026, for General Availability and Targeted Release, on the web. The Learn page planned Targeted Release for early May 2026 and general availability by the end of June 2026. The roadmap says the Announcements web part and the new News layout will be available in all sites; the Announcements page on Learn describes managing announcements from the home site.
+The roadmap item is **Launched**, with a target of April CY2026, for General Availability and Targeted Release, on the web. The Learn page planned Targeted Release for early May 2026 and general availability by the end of June 2026. The roadmap says the Announcements web part and the new News layout will be available in all sites; the Announcements page on Learn describes managing announcements from the home site. The [Overview of the SharePoint app in Teams](https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview) page instead says the Announcements web part is available only in SharePoint home sites.
 
 ## Why it matters
 
@@ -204,12 +211,10 @@ The What's new for SharePoint home sites page says Microsoft removed the extra V
 ## Governance guidance
 
 ### Before rollout
-- List the existing home sites in SharePoint admin center > Settings > Home sites and confirm each audience matches the groups intended to see it.
 - Check that tenants with two or more home sites hold Viva Suite or Viva Communications and Communities licences for every user.
 - Review the owners and members on each home site's Membership tab, since anyone with edit permissions can send announcements to up to 10 audiences.
 
 ### At rollout
-- Set the home site order from the most specific audience to the broadest, allowing up to 24 hours for changes to reach users.
 - Ask each home site owner to choose the mobile tab layout and desktop landing in the SharePoint app for Teams configuration.
 - Check the Teams app setup policy so the app is pinned for the intended users, and revisit it whenever a home site is added.
 - Tell users that the Viva Connections app in Teams now shows SharePoint branding unless your organisation customised it.
@@ -227,9 +232,9 @@ The What's new for SharePoint home sites page says Microsoft removed the extra V
 <tbody>
 <tr><td data-label="Control"><strong>Which communication sites are designated as home sites</strong><br><small>Tenant</small><br><small class="controls__note">SharePoint admin role. The cmdlet initially continues to support a single home site setup, per the Set up Viva Connections page. Enter and validate the communication site URL, then select Save.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Settings › SharePoint apps › Home sites › + Add › Use an existing communication site <a href="https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOHomeSite -HomeSiteUrl &lt;String&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohomesite" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Who owns, edits and visits a home site, and so who can send announcements</strong><br><small>Site</small><br><small class="controls__note">Announcement authors need edit permissions or higher on the home site. Add-SPOUser adds a user or security group to a SharePoint group.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Sites › Active sites › home site › Membership <a href="https://learn.microsoft.com/sharepoint/manage-site-collection-administrators" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-SPOUser -Site &lt;site URL&gt; -LoginName &lt;user&gt; -Group &lt;SharePoint group&gt;</code> <a href="https://learn.microsoft.com/microsoft-365/migration/create-sharepoint-sites-and-add-users-with-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether the SharePoint app in Teams desktop opens on the home site</strong><br><small>Site</small><br><small class="controls__note">Needs a home site owner; applies to all users associated with the home site. Custom layout opens on the home site; Fixed layout uses the predefined landing experience. The cmdlet sets the Viva Connections default landing destination.</small></td><td data-label="Admin UI"><strong>SharePoint home site</strong><br>Settings cog › Manage home site › SharePoint app for Teams <a href="https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOHomeSite -HomeSiteUrl &lt;String&gt; -VivaConnectionsDefaultStart $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohomesite" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which tabs the SharePoint app in Teams shows on mobile, and their order</strong><br><small>Site</small><br><small class="controls__note">Custom layout: Home, Dashboard and News, dragged into the desired order. Fixed layout preserves the original tabs and order: Dashboard, News and Resources.</small></td><td data-label="Admin UI"><strong>SharePoint home site</strong><br>Settings cog › Manage home site › SharePoint app for Teams <a href="https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Where the app is pinned in the Teams app bar for users of a setup policy</strong><br><small>User</small><br><small class="controls__note">Teams administrator or higher. Search for the app, select Add, then drag it into position. The cmdlet reference says not to use it to modify app setup policies; use the Teams admin center.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Setup policies › Global (Org-wide default) › Pinned apps › + Add apps <a href="https://learn.microsoft.com/microsoftteams/teams-app-setup-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsAppSetupPolicy -Identity &lt;XdsIdentity&gt; -PinnedAppBarApps &lt;PinnedApp[]&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the SharePoint app in Teams desktop opens on the home site</strong><br><small>Site</small><br><small class="controls__note">Desktop layout. Needs a home site owner; applies to all users of the home site. Custom layout opens on the home site; Fixed layout uses the predefined landing experience. The cmdlet sets the Viva Connections default landing destination.</small></td><td data-label="Admin UI"><strong>SharePoint home site</strong><br>Settings cog › Manage home site › SharePoint app for Teams › Custom layout <a href="https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOHomeSite -HomeSiteUrl &lt;String&gt; -VivaConnectionsDefaultStart $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohomesite" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which tabs the SharePoint app in Teams shows on mobile, and their order</strong><br><small>Site</small><br><small class="controls__note">Mobile layout choice. Custom layout: Home, Dashboard and News, reordered by drag and drop. Fixed layout preserves the original tabs and order: Dashboard, News and Resources.</small></td><td data-label="Admin UI"><strong>SharePoint home site</strong><br>Settings cog › Manage home site › SharePoint app for Teams › Custom layout <a href="https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Where the app is pinned in the Teams app bar for users of a setup policy</strong><br><small>User</small><br><small class="controls__note">Teams administrator or higher. Search for the app, select Add, then drag it into position. The cmdlet reference says not to use it to modify app setup policies; use the Teams admin center.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Setup policies › Global (Org-wide default) › Edit › Pinned apps › Add apps <a href="https://learn.microsoft.com/microsoftteams/teams-app-setup-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsAppSetupPolicy -Identity &lt;XdsIdentity&gt; -PinnedAppBarApps &lt;PinnedApp[]&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -251,15 +256,4 @@ The What's new for SharePoint home sites page says Microsoft removed the extra V
 risk: Low. The updates add web parts and move home site setup into the SharePoint admin center; site permissions still decide who can open a home site, and audiences do not grant access.
 cost: Low. Microsoft removed the extra Viva licence requirement for Announcements; a second home site still needs a Viva Suite or Viva Communications and Communities licence for every user in the tenant.
 impact: Medium. Users of noncustomised Viva Connections experiences see SharePoint branding in Teams desktop and mobile, and home site authors get new web parts and a new configuration flow.
--->
-
-<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[4].ui; Governance controls table / admin-path: The pinning path goes directly from selecting Global (Org-wide default) to Pinned apps > + Add apps. | Found: Choose the policy you want to edit and then select Edit. | Fix: Replace controls[4].ui.path and the rendered path with 'Teams apps > Setup policies > Global (Org-wide default) > Edit > Pinned apps > Add apps', including the documented Edit action before changing the policy, per https://learn.microsoft.com/microsoftteams/teams-app-setup-policies. | Source: https://learn.microsoft.com/microsoftteams/teams-app-setup-policies
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Open questions: Announcements scope / behaviour: Learn describes managing announcements from the home site, while wider site support remains a question. | Found: This web part is available only in SharePoint home sites. | Fix: After the roadmap's all-sites statement, add: 'The Overview of the SharePoint app in Teams page instead says the Announcements web part is available only in SharePoint home sites.' Cite https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview and retain the discrepancy as an open question. | Source: https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview#primary-components-of-the-sharepoint-app-in-teams
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Settings cog > Manage home site > SharePoint app for Teams reaches desktop landing configuration. | Found: Select the Settings cog on the home site. ... Select Manage home site. ... Select SharePoint app for Teams. This opens the configuration panel where you can set preferences for both the mobile and desktop experiences. | Fix: The path stops at the right panel. Extend controls[2].ui.path to 'Settings cog > Manage home site > SharePoint app for Teams > Custom layout' and clarify in its note that this is the desktop layout choice, per https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config. | Source: https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: Settings cog > Manage home site > SharePoint app for Teams reaches mobile tab configuration. | Found: Select SharePoint app for Teams. This opens the configuration panel where you can set preferences for both the mobile and desktop experiences. | Fix: The path stops at the right panel. Extend controls[3].ui.path to 'Settings cog > Manage home site > SharePoint app for Teams > Custom layout' and clarify in its note that this is the mobile layout choice, where tabs are reordered by drag and drop, per https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config. | Source: https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config
-- [contradicted, minor] Governance guidance: audience and order checklist; controls / consistency: The checklist asks readers to check audiences and set home site order, but neither control has a table row. | Found: confirm each audience matches the groups intended to see it ... Set the home site order from the most specific audience to the broadest ... controls: designation, membership, desktop landing, mobile tabs, Teams pinning. | Fix: The Before rollout audience-check step and At rollout home-site-order step have no corresponding controls-table rows. Remove those two checklist instructions; do not add control rows as part of this correction.
 -->
