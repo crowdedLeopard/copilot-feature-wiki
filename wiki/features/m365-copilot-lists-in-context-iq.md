@@ -101,15 +101,17 @@ changes:
     note: "Corrected the licence prerequisite: Microsoft says Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the apps where they use Copilot."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -207,8 +209,8 @@ cost: Low. List references come with the Microsoft Copilot licence and Microsoft
 impact: Medium. Users with a Microsoft Copilot licence on the web notice a new list option in the references menu; users without the licence can reference only files.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance guidance: At rollout; Governance controls table / admin-path: Restricted Content Discovery is at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: In the SharePoint admin center, expand Sites and select Active sites. Select the site you want to configure. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on. | Fix: Keep the cited path. Add to its note: 'Microsoft's deployment guide instead calls this setting Restrict content discovery (https://learn.microsoft.com/sharepoint/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing).' Add that URL to sources. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] controls[1].ui; Governance guidance: At rollout; Governance controls table / admin-path: The setting is at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: In the SharePoint admin center, expand Sites and select Active sites. Select the site you want to configure. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on. | Fix: Keep the cited path. Add to the row note: "Microsoft's deployment guide instead calls this setting Restrict content discovery (https://learn.microsoft.com/sharepoint/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing)." Add that URL to sources. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->

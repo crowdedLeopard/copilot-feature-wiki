@@ -162,15 +162,17 @@ changes:
     note: "Corrected after verification: the Can use path adds Add people > Access level, the per-user licence and trial prerequisites are removed and the licensing model is now consumption, the Can edit wording and environment-group Rules path are fixed, and two paths are completed."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 98 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
 version: 8
 verification:
   status: "verified"
-  date: "2026-12-19"
+  date: "2026-12-22"
   version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 98
+  claims: 95
+  confirmed: 95
   unconfirmed: 0
   contradicted: 0
   attempts: 0

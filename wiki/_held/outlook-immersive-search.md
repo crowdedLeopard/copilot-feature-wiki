@@ -101,18 +101,20 @@ changes:
     note: "New briefing: Copilot entry point and side-pane summary after Outlook searches, rolling out more than a year past its October CY2025 target; no feature-specific switch documented."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-12"
+  status: "held"
+  date: "2026-12-22"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 58
-  confirmed: 58
+  confirmed: 57
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "efd48c502c5ae3c34a37f28f13eb0e1a"
 ---
 
@@ -212,10 +214,12 @@ cost: Low. The only cost the sources show is admin and help desk time. Which Cop
 impact: Medium. Users who search in Outlook will see a new Copilot entry point after their search; who sees it depends on a licence tier Microsoft has not published.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence / licensing: Microsoft 365 Copilot (Premium) grounds responses in organisational emails, files and meetings without a configuration qualification. | Found: When Work IQ is off, Copilot responses aren't grounded in Microsoft Graph and Work IQ. Users can still receive responses, but those responses aren't enriched with work-specific context such as emails, files, meetings, calendars, teams, or organizational relationships. | Fix: In licensing.notes and the Licence paragraph, replace the Premium grounding statement with: 'Microsoft 365 Copilot (Premium) grounds responses in organisational data through Microsoft Graph and Work IQ when Work IQ is on; when Work IQ is off, responses are not grounded in Microsoft Graph and Work IQ.' Keep the separate statement that this overview does not assign Outlook search summaries a licence tier. Source: https://learn.microsoft.com/copilot/plan/copilot-overview. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Risk assessment: Change & support; Governance guidance: At rollout / applicability: Blocking the Copilot app through Integrated Apps blocks Copilot in the Microsoft Copilot app, Teams, Outlook and the web for all users. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: Add: 'Microsoft's Integrated Apps documentation says the app is blocked only in the Microsoft Copilot application and Outlook, with Teams continuing to honour Teams admin center settings; this conflicts with Manage Copilot Chat.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
-- [supported, minor] controls[3].ui / admin-path: The Purview path through Data Loss Prevention, Policies, Create policy, Custom, Custom policy and Locations reaches the Copilot DLP location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the documented route, but state in controls[3].note: 'This path selects the policy location. Add a rule with Content contains > Sensitivity labels, select the labels, and set Prevent Copilot and Cowork from processing content.' The cited page documents these remaining rule settings. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] Governance controls: first bullet / applicability: The general control rows are not documented as applying to this entry point specifically. | Found: A rule configured to protect items with sensitivity labels applies to Microsoft 365 Copilot, Copilot Chat, and Cowork | Fix: Replace the first governance-controls bullet with: 'No separate switch for the Outlook search entry point is documented. The app rows govern Copilot Chat availability; the DLP rule applies to Microsoft 365 Copilot, Copilot Chat and Cowork, and the audit row covers Copilot interactions.' This states the documented reach without implying that each general control needs a feature-specific confirmation. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[1].note; Risk assessment: Change & support; Governance guidance: At rollout / applicability: Blocking Copilot in Integrated Apps blocks it in the Copilot app, Teams, Outlook and the web for all users, including licensed users. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: Add beside the blocking-scope statement: 'The Integrated Apps documentation instead says the app is blocked only in the Microsoft Copilot application and Outlook, with Teams continuing to honour Teams admin center settings; Microsoft's pages disagree.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
+- [supported, minor] controls[3].ui; Governance controls: table row 4 / admin-path: The Purview route through Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations reaches the Copilot policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Clarify controls[3].note and the matching table note: 'This path selects the policy location. Add a rule with Content contains > Sensitivity labels, select the labels, and set Prevent Copilot and Cowork from processing content.' Retain the existing licensing and applicability qualifiers. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] Governance controls: first bullet; controls[1].note; Why it matters / applicability: The documented rows govern Copilot broadly rather than naming this particular Outlook search entry point. | Found: A rule configured to protect items with sensitivity labels applies to Microsoft 365 Copilot, Copilot Chat, and Cowork | Fix: Replace the first Governance controls bullet with: 'No separate switch for the Outlook search entry point is documented. The app rows govern Copilot Chat availability; the DLP rule applies to Microsoft 365 Copilot, Copilot Chat and Cowork, and the audit row covers Copilot interactions.' This states the documented general reach without suggesting those controls require separate confirmation for each entry point. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

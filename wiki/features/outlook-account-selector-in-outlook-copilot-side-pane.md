@@ -94,15 +94,17 @@ changes:
     note: "Corrected the licensing model to Not yet published and reworded the cost rationale: Microsoft does not say which licences make an account Copilot-enabled for the selector."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 49
+  confirmed: 49
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -200,8 +202,8 @@ cost: Low. Microsoft publishes no licence or charge specific to the selector; th
 impact: Low. Only users who have more than one Copilot-enabled account added to new Outlook see the dropdown, and only in the Copilot side pane in Calendar.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown because no selector-specific entitlement is published. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Set licensing.model to included under the standard's product-level entitlement rule. Keep the existing licensing notes identifying Copilot Chat (Basic) and Microsoft 365 Copilot (Premium), including the qualification that Microsoft has not defined which accounts qualify for this selector. This does not establish that every Basic account qualifies. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown because no selector-specific entitlement is published. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Set licensing.model to included under the standard's product-level entitlement rule. Keep the existing notes naming Copilot Chat (Basic) and Microsoft 365 Copilot (Premium), and the qualification that Microsoft has not defined which accounts qualify for this selector; do not imply that every Basic account qualifies. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->

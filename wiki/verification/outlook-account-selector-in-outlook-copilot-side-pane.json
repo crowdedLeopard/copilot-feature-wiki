@@ -3,7 +3,7 @@
   "roadmapId": 559991,
   "title": "Outlook: account selector in the Copilot side pane in Calendar for users with several Copilot-enabled accounts",
   "status": "verified-with-gaps",
-  "date": "2026-12-10",
+  "date": "2026-12-22",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,43 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 46,
-    "confirmed": 46,
+    "claims": 49,
+    "confirmed": 49,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The selector's behavior, rollout facts, mailbox-policy commands and audit controls are supported by Microsoft's documentation. The licensing field understates the published product-level entitlement; the narrower question of which accounts qualify for this selector remains undocumented.",
+  "summary": "The briefing's rollout facts, account-policy commands and audit controls are supported by the roadmap and Microsoft documentation. The licensing label needs a minor correction: the product-level entitlement is published, although Microsoft does not specify which accounts qualify for the selector.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title",
+      "where": "summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "This roadmap change is an Outlook feature.",
+      "claim": "The selector is for users with more than one Copilot-enabled account added to new Outlook.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Outlook\"]",
+      "quote": "When users have more than one Copilot-enabled account added to new Outlook",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Scope; rationale: impact",
+      "where": "title; summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "The selector targets users with more than one Copilot-enabled account added to new Outlook.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When users have more than one Copilot-enabled account added to new Outlook, the Copilot side pane in Calendar will include an account dropdown",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "summary; What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "The documented location of the account dropdown is the Copilot side pane in Calendar.",
+      "claim": "The account dropdown appears in the Copilot side pane in Calendar.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "the Copilot side pane in Calendar will include an account dropdown",
@@ -58,51 +47,40 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "summary; What's changing; Why it matters; rationale: risk",
-      "type": "behaviour",
-      "claim": "The selector identifies the active Copilot-enabled account.",
+      "n": 3,
+      "where": "summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "The dropdown identifies which Copilot-enabled account Copilot is using.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/release-notes",
-      "quote": "The new selector clearly identifies the active Copilot-enabled account",
+      "source": "roadmap record",
+      "quote": "makes it clear which Copilot-enabled account you’re using",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Why it matters; Risk assessment",
+      "type": "record",
+      "claim": "The dropdown lets users switch the account used by Copilot.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "lets you switch accounts without relying on Outlook UI’s account context",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "summary; What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Users can switch account directly in the Copilot side pane rather than through the broader Outlook account context.",
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Account switching in the pane does not rely on the broader Outlook interface's account context.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/release-notes",
-      "quote": "allows account switching directly from the Copilot side pane.",
+      "source": "roadmap record",
+      "quote": "lets you switch accounts without relying on Outlook UI’s account context",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Previously, Copilot's account context depended on the broader Outlook user interface context.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/release-notes",
-      "quote": "Previously, account context depended on the broader Outlook user interface context.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft's release notes describe the selector as shipped.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/release-notes",
-      "quote": "Users who have more than one Copilot-enabled account in new Outlook now see an account dropdown in the Copilot side pane within Calendar.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -113,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 7,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap target is May CY2026.",
+      "claim": "The roadmap target date is May CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"May CY2026\"",
@@ -124,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 8,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is April CY2026.",
@@ -135,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 9,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "claim": "The roadmap lists General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -146,7 +124,18 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 10,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -157,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -168,21 +157,43 @@
       "fix": null
     },
     {
+      "n": 13,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-06-26T22:01:51.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-26T22:01:51\"",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 14,
-      "where": "What's changing; Open questions",
-      "type": "date",
-      "claim": "The release notes place this feature in their November 4, 2026 entry, later than the roadmap target.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Before this change, account context depended on the broader Outlook user interface context.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/release-notes",
-      "quote": "November 4, 2026",
+      "quote": "Previously, account context depended on the broader Outlook user interface context.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
+      "where": "What's changing; Open questions",
+      "type": "date",
+      "claim": "The release notes list the selector in the November 4, 2026 entry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/release-notes",
+      "quote": "## November 4, 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "What's changing",
       "type": "date",
-      "claim": "The November 4 entry covers updates released between October 28, 2026 and November 3, 2026.",
+      "claim": "That release-notes entry covers updates released between October 28, 2026 and November 3, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/release-notes",
       "quote": "Updates released between October 28, 2026 and November 3, 2026.",
@@ -190,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "front matter: defaultState; summary; Why it matters; Governance guidance",
+      "n": 17,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters",
       "type": "default",
-      "claim": "The dropdown appears for its target users without administrators enabling it.",
+      "claim": "The selector reaches its intended multi-account users without an administrator enabling it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/release-notes",
       "quote": "Users who have more than one Copilot-enabled account in new Outlook now see an account dropdown in the Copilot side pane within Calendar.",
@@ -201,32 +212,32 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
       "where": "controls[0]; What's changing; Governance controls",
       "type": "absence",
-      "claim": "Microsoft documents no selector-specific administrative UI setting or API at the time of writing.",
+      "claim": "Microsoft documents no selector-specific administrative UI setting or automation operation as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook Copilot Calendar account selector dropdown admin disable policy PowerShell Microsoft Graph; Outlook account selector Graph policy. Opened release notes, Policy Management in new Outlook for Windows and Set-OwaMailboxPolicy; no selector-specific control found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Copilot Chat (Basic) is a baseline experience included with eligible Microsoft 365 licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "quote": "Searched: Outlook Copilot Calendar account selector dropdown admin disable policy PowerShell; \"Outlook\" \"account selector\" \"policy\". Opened Copilot release notes, Outlook policy-management and Set-OwaMailboxPolicy; none documents a selector-specific switch.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "where": "licensing.notes; What's changing; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not define which accounts count as Copilot-enabled for this selector.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook\" \"account selector\" \"license\"; Outlook Calendar Copilot account selector license pricing meter personal accounts eligible. Read the selector release notes and Copilot overview; neither defines selector eligibility.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The overview lists Copilot Chat in Outlook as an access point for Copilot Chat (Basic).",
+      "claim": "The overview lists Copilot Chat in Outlook as an entry point to Copilot Chat (Basic).",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "You can access Copilot Chat (Basic) through: ... Copilot Chat in Outlook and Teams",
@@ -234,35 +245,24 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 21,
+      "where": "licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience.",
+      "claim": "Copilot Chat (Basic) is included with eligible Microsoft 365 licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: licensing.notes; What's changing; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not define which licences make an account Copilot-enabled for this selector.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook Copilot Calendar account selector Copilot-enabled account license pricing personal accounts; Outlook Copilot Calendar side pane account dropdown licensing enabled account. Opened release notes, Copilot overview and license options; no selector eligibility definition found.",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No licence specific to the account selector is published.",
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook account selector Calendar Copilot license meter price Microsoft 365 Copilot licensing requirements. Opened release notes, Copilot overview and What you need to use Microsoft Copilot; found product-level licensing but no selector-specific licence.",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience",
       "severity": null,
       "fix": null
     },
@@ -275,38 +275,38 @@
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
       "severity": "minor",
-      "fix": "Set licensing.model to included under the standard's product-level entitlement rule. Keep the existing licensing notes identifying Copilot Chat (Basic) and Microsoft 365 Copilot (Premium), including the qualification that Microsoft has not defined which accounts qualify for this selector. This does not establish that every Basic account qualifies."
+      "fix": "Set licensing.model to included under the standard's product-level entitlement rule. Keep the existing notes naming Copilot Chat (Basic) and Microsoft 365 Copilot (Premium), and the qualification that Microsoft has not defined which accounts qualify for this selector; do not imply that every Basic account qualifies."
     },
     {
       "n": 24,
-      "where": "Cost and licensing; rationale: cost",
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft publishes no meter, charge or price specific to the account selector as of December 2026.",
+      "claim": "Microsoft publishes no licence specific to the account selector.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook account selector Calendar Copilot license meter price Microsoft 365 Copilot licensing requirements; Outlook Copilot Calendar account selector Copilot-enabled account license pricing personal accounts. Opened release notes, Copilot overview and license options; no selector meter found.",
+      "quote": "Searched: \"Outlook\" \"account selector\" \"license\"; Outlook Calendar Copilot account selector license pricing meter personal accounts eligible. Opened Copilot overview and release notes; found product entitlements but no separate selector licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "Microsoft states that most mailbox policies apply to both Outlook on the web and new Outlook for Windows.",
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no selector-specific meter, charge or price as of December 2026.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
-      "quote": "Most of the mailbox policies apply to both Outlook on the web and new Outlook for Windows, so you can't enable them on one client but not the other.",
+      "source": null,
+      "quote": "Searched: \"Outlook\" \"account selector\" \"meter\"; Outlook Calendar Copilot account selector license pricing meter personal accounts eligible. Read Copilot overview, including usage-based billing, and selector release notes; neither names a selector charge.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "controls[1].api; Risk assessment; Governance guidance; Governance controls",
-      "type": "command",
-      "claim": "Set-OwaMailboxPolicy -Identity <MailboxPolicyIdParameter> -PersonalAccountsEnabled $false blocks adding personal accounts to new Outlook.",
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not state whether a personal account can qualify for this dropdown.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
-      "quote": "[-Identity] <MailboxPolicyIdParameter>; [-PersonalAccountsEnabled <System.Boolean>]; $false: Users can't add their personal accounts in Outlook.",
+      "source": null,
+      "quote": "Searched: \"Outlook\" \"Copilot-enabled\" \"personal\"; Outlook Calendar Copilot account selector license pricing meter personal accounts eligible. Read the selector release notes and Copilot overview; neither addresses personal-account selector eligibility.",
       "severity": null,
       "fix": null
     },
@@ -317,12 +317,23 @@
       "claim": "An administrative UI for PersonalAccountsEnabled is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: PersonalAccountsEnabled admin center; PersonalAccountsEnabled AllowedOrganizationAccountDomains Exchange admin center UI new Outlook policy. Opened Policy Management and View or modify policy properties; neither documents this setting's UI.",
+      "quote": "Searched: \"PersonalAccountsEnabled\" \"admin center\"; PersonalAccountsEnabled AllowedOrganizationAccountDomains Exchange admin center UI. Opened Outlook policy-management, Exchange policy-properties and Set-OwaMailboxPolicy; the setting is documented through PowerShell.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
+      "where": "controls[1].api; Governance guidance; Governance controls",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity <MailboxPolicyIdParameter> -PersonalAccountsEnabled $false blocks personal accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "The Identity parameter specifies the Outlook on the web mailbox policy that you want to modify. ... $false: Users can't add their personal accounts in Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
       "where": "controls[1].note",
       "type": "availability",
       "claim": "PersonalAccountsEnabled is available only in Exchange Online.",
@@ -333,7 +344,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 30,
       "where": "controls[1].note; Governance controls",
       "type": "default",
       "claim": "PersonalAccountsEnabled defaults to $true.",
@@ -344,24 +355,13 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 31,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "Previously added personal accounts are disabled when the blocking policy is detected.",
+      "claim": "Previously added personal accounts are disabled when the policy blocking them is detected.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
       "quote": "If the user already added their personal accounts before this policy was enabled, the personal accounts are disabled when this policy is detected.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[2].api; Risk assessment; Governance guidance; Governance controls",
-      "type": "command",
-      "claim": "Set-OwaMailboxPolicy -Identity <MailboxPolicyIdParameter> -AllowedOrganizationAccountDomains <String[]> controls the domains of work or school accounts users can add.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
-      "quote": "[-AllowedOrganizationAccountDomains <String[]>] ... The AllowedOrganizationAccountDomains parameter specifies domains where users can add work or school email accounts in Outlook (formerly known as the new Outlook for Windows).",
       "severity": null,
       "fix": null
     },
@@ -372,12 +372,23 @@
       "claim": "An administrative UI for AllowedOrganizationAccountDomains is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: AllowedOrganizationAccountDomains admin center; PersonalAccountsEnabled AllowedOrganizationAccountDomains Exchange admin center UI new Outlook policy. Opened Policy Management and View or modify policy properties; neither documents this setting's UI.",
+      "quote": "Searched: \"AllowedOrganizationAccountDomains\" \"admin center\"; PersonalAccountsEnabled AllowedOrganizationAccountDomains Exchange admin center UI. Opened Outlook policy-management, Exchange policy-properties and Set-OwaMailboxPolicy; found no UI for this parameter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
+      "where": "controls[2].api; Governance guidance; Governance controls",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity <MailboxPolicyIdParameter> -AllowedOrganizationAccountDomains <String[]> sets allowed work or school account domains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "The AllowedOrganizationAccountDomains parameter specifies domains where users can add work or school email accounts in Outlook (formerly known as the new Outlook for Windows). ... Type: | String[]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "controls[2].note",
       "type": "availability",
       "claim": "AllowedOrganizationAccountDomains is available only in Exchange Online.",
@@ -388,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 35,
       "where": "Governance controls",
       "type": "default",
       "claim": "AllowedOrganizationAccountDomains defaults to blank ($null).",
@@ -399,7 +410,7 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 36,
       "where": "controls[2].note; Governance guidance; Governance controls",
       "type": "behaviour",
       "claim": "A blank AllowedOrganizationAccountDomains value allows work or school accounts from any domain.",
@@ -410,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 37,
       "where": "controls[2].note; Governance controls",
       "type": "behaviour",
-      "claim": "An empty AllowedOrganizationAccountDomains list prevents any work or school accounts from being added.",
+      "claim": "An empty AllowedOrganizationAccountDomains list prevents any work or school accounts being added.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
       "quote": "Setting this parameter to an empty list ([]) prevents any work or school accounts from being added.",
@@ -421,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[1].note; controls[2].note; Why it matters; Governance guidance; rationale: risk",
+      "n": 38,
+      "where": "Why it matters; Risk assessment; Governance guidance; controls[1..2].note; rationale: risk",
       "type": "applicability",
-      "claim": "The account-addition settings are existing mailbox-policy controls over new Outlook accounts, not controls specific to the selector.",
+      "claim": "The two mailbox-policy parameters are general new Outlook account-addition controls rather than selector-specific controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
       "quote": "Admins should use the following parameters on the Set-OwaMailboxPolicy cmdlet to allow only corporate mailboxes to be added to the new Outlook: ... AllowedOrganizationAccountDomains ... PersonalAccountsEnabled",
@@ -432,10 +443,21 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 39,
+      "where": "Scope: Platform",
+      "type": "applicability",
+      "claim": "Most mailbox policies apply to both Outlook on the web and new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Most of the mailbox policies apply to both Outlook on the web and new Outlook for Windows, so you can't enable them on one client but not the other.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
       "where": "controls[3].ui; Governance guidance",
       "type": "admin-path",
-      "claim": "Copilot audit searches are reached through Microsoft Purview portal > Audit > Activities – operation names.",
+      "claim": "Copilot audit searches are available at Microsoft Purview portal > Audit > Activities – operation names.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
       "quote": "Access Copilot audit logs by using the Microsoft Purview portal and selecting Audit. ... use the Activities – operation names field in the Microsoft Purview portal to filter audit logs",
@@ -443,21 +465,32 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[3].api; Governance guidance",
+      "n": 41,
+      "where": "controls[3].api",
       "type": "command",
-      "claim": "Search-UnifiedAuditLog -StartDate <ExDateTime> -EndDate <ExDateTime> -Operations CopilotInteraction searches Copilot interaction events.",
+      "claim": "Search-UnifiedAuditLog -StartDate <ExDateTime> -EndDate <ExDateTime> -Operations CopilotInteraction searches for Copilot interactions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
-      "quote": "Search-UnifiedAuditLog -EndDate <ExDateTime> -StartDate <ExDateTime> ... [-Operations <String[]>] ... The Operations parameter filters the log entries by operation.",
+      "quote": "Search-UnifiedAuditLog ... -EndDate <ExDateTime> ... -StartDate <ExDateTime> ... [-Operations <String[]>] ... The Operations parameter filters the log entries by operation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 42,
+      "where": "controls[3]; Governance guidance",
+      "type": "behaviour",
+      "claim": "Copilot user interactions have the operation name CopilotInteraction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "For user interactions with Copilot or Cowork, this property contains CopilotInteraction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "controls[3].note; Governance controls",
       "type": "applicability",
-      "claim": "Copilot user interactions are logged as part of Audit (Standard).",
+      "claim": "Copilot interactions are logged as part of Audit (Standard).",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
       "quote": "The system automatically logs these activities as part of Audit (Standard).",
@@ -465,21 +498,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[3].note; Governance guidance",
-      "type": "behaviour",
-      "claim": "The audit AppHost value Outlook identifies Copilot use in Outlook.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "| Outlook | Copilot in Microsoft Outlook. The user in engaging Copilot while using Outlook (desktop, web, or mobile).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
+      "n": 44,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Where auditing is enabled, no extra configuration is needed for Copilot auditing support.",
+      "claim": "No extra configuration is needed for Copilot auditing where the organization enables auditing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
       "quote": "If your organization enables auditing, you don't need to take extra steps to configure auditing support for Copilot and AI applications.",
@@ -487,52 +509,63 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "The selector description does not describe new data access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/release-notes",
-      "quote": "The new selector clearly identifies the active Copilot-enabled account and allows account switching directly from the Copilot side pane.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The release notes do not describe a change to sign-in for this selector.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/release-notes",
-      "quote": "When users have more than one Copilot-enabled account added to new Outlook, the Copilot side pane in Calendar will include an account dropdown",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 45,
-      "where": "Risk assessment: Autonomy & actions; Why it matters",
+      "where": "controls[3].note; Governance guidance",
       "type": "behaviour",
-      "claim": "Microsoft describes intended-account selection, not new Copilot actions, as the selector's benefit.",
+      "claim": "The AppHost value Outlook identifies Copilot use in Outlook and can be used to distinguish those audit records.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/release-notes",
-      "quote": "Direct account selection reduces confusion and helps ensure actions are performed in the intended account context.",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "| Outlook | Copilot in Microsoft Outlook. The user in engaging Copilot while using Outlook (desktop, web, or mobile).",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Governance controls; Open questions",
+      "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "absence",
-      "claim": "Microsoft has not stated whether a personal account can be Copilot-enabled for this dropdown.",
+      "claim": "The selector's documentation describes no new data access.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot-enabled account personal selector; Outlook Copilot Calendar account selector Copilot-enabled account license pricing personal accounts. Opened release notes, Copilot overview and licensing requirements search excerpts; no statement about personal-account selector eligibility found.",
+      "quote": "Searched: \"559991\" \"account\" \"data access\" \"sign-in\" \"actions\". Read roadmap description and Account Selector in Outlook Copilot Side Pane in Copilot release notes; they describe account visibility and switching, not new data access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The selector's documentation describes no change to sign-in.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"559991\" \"account\" \"data access\" \"sign-in\" \"actions\". Read roadmap description and selector release notes; the account dropdown is described for accounts already added to new Outlook, without a new sign-in mechanism.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The selector's documentation describes no new Copilot actions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"559991\" \"account\" \"data access\" \"sign-in\" \"actions\". Read selector release notes: \"Direct account selection reduces confusion and helps ensure actions are performed in the intended account context.\" No new action is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Why it matters; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Microsoft says direct account selection helps ensure actions are performed in the intended account context.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/release-notes",
+      "quote": "Direct account selection reduces confusion and helps ensure actions are performed in the intended account context.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-10T14:14:45.469Z",
+    "at": "2026-12-22T05:42:33.340Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -632,6 +665,12 @@
       "date": "2026-12-10",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-10",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

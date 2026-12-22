@@ -103,15 +103,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-22"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -217,9 +219,9 @@ cost: Low. Learn requires a Teams Premium licence for every Queues app user, and
 impact: Medium. Only representatives and supervisors in call queues with shared call history see the change, but they can edit missed-call statuses that every queue member with access then sees.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: platforms; What's changing; Scope: Platforms / record: The mobile rollout covers Android and iOS. | Found: "platforms": ["Android", "iOS"] | Fix: Add to Scope: Platforms: 'The supported-configurations reference still marks Shared Call History as unsupported on Teams Mobile App, while MC1556098 announces the mobile rollout.' Cite https://learn.microsoft.com/microsoftteams/aa-cq-reference-limits-supported-configurations#call-queues; the device compatibility table lists Shared Call History as N for Teams Mobile App.
-- [supported, minor] controls[1].note; Scope: Prerequisites from Learn; Governance controls / applicability: The Set-CsCallQueue reference says shared call history is unavailable when ChannelId and ChannelUserObjectId are set for Teams channel membership. | Found: Shared call history is not availble when using a Teams channel for queue membership - `-ChannelId` and `-ChannelUserObjectId` are set. | Fix: Add after the channel-membership restriction in Scope: 'Microsoft documentation disagrees here: the supported-configurations table marks Shared Call History as supported for Channel Based Call Queues, while the Set-CsCallQueue reference says it is unavailable when ChannelId and ChannelUserObjectId are set.' Cite https://learn.microsoft.com/microsoftteams/aa-cq-reference-limits-supported-configurations#call-queues. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue?view=teams-ps
+- [supported, minor] front matter: platforms; What's changing; Scope: Platforms / record: The roadmap lists Android and iOS for the mobile rollout. | Found: "platforms": ["Android", "iOS"] | Fix: Add to Scope: Platforms: 'Microsoft documentation disagrees: the supported-configurations device table still marks Shared Call History unsupported on Teams Mobile App, and the Teams Premium overview marks Queues app unsupported on mobile, while MC1556098 announces the mobile rollout and Manage Queues app lists iOS and Android clients.' Cite https://learn.microsoft.com/microsoftteams/aa-cq-reference-limits-supported-configurations#call-queues and https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#calls.
+- [supported, minor] controls[1].note; Scope: Prerequisites from Learn; Governance controls / applicability: The Set-CsCallQueue reference says shared call history is unavailable with Teams channel queue membership when ChannelId and ChannelUserObjectId are set. | Found: Shared call history is not availble when using a Teams channel for queue membership - `-ChannelId` and `-ChannelUserObjectId` are set. | Fix: Add after the restriction in Scope: 'Microsoft documentation disagrees here: the supported-configurations table marks Shared Call History as supported for Channel Based Call Queues, while the Set-CsCallQueue reference says it is unavailable when ChannelId and ChannelUserObjectId are set.' Cite https://learn.microsoft.com/microsoftteams/aa-cq-reference-limits-supported-configurations#call-queues. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue?view=teams-ps
 -->

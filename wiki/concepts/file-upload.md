@@ -90,14 +90,16 @@ changes:
     note: "Corrected the Governance controls note so it no longer claims the two upload controls never interact, reworded the custom engine agent link, added the Policy configurations step to the Cloud Policy path and cited the billing and other-product pages."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -181,8 +183,8 @@ With Purview auditing on, changes to Cloud Policy configurations and their setti
 - Do uploaded Copilot Chat files count towards the user's OneDrive quota?
 - Will Purview DLP scan the contents of files uploaded into Copilot prompts?
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: opening paragraph / behaviour: Users can upload files from their device without first storing them in SharePoint or OneDrive. | Found: Upload images and files to open your device's file app and select files to upload to Copilot Chat. | Fix: Add https://support.microsoft.com/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts to sources; it documents direct device uploads separately from attaching OneDrive files. | Source: https://support.microsoft.com/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts
+- [supported, minor] What it is: opening paragraph / behaviour: Users can upload a file from their device without first storing it in SharePoint or OneDrive. | Found: Upload images and files to open your device's file app and select files to upload to Copilot Chat. | Fix: Add https://support.microsoft.com/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts to sources; it documents uploading directly from the device separately from attaching OneDrive files. | Source: https://support.microsoft.com/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts
 -->

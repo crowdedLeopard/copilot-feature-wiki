@@ -127,15 +127,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-18"
+  status: "verified-with-gaps"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -232,4 +234,10 @@ The feature has launched and reaches users with the right permissions without an
 risk: Medium. Copilot can use content a user is permitted to access in shared and delegate mailboxes, so broad or stale Full Access grants become easier to search and summarise; no new access is granted.
 cost: Low. Copilot Chat needs no Microsoft Copilot licence for eligible users; organisational data through Microsoft Graph needs the licensed experience. The direct cost here is admin time to review delegation.
 impact: Medium. Shared mailbox members and delegates who use new Outlook on the web notice it: service desks, assistants and team inboxes.
+-->
+
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing: Licence; front matter: licensing.notes / behaviour: Microsoft 365 Copilot (Premium) uses both web and organizational data, whereas Basic lacks direct Microsoft Graph grounding. | Found: **Microsoft 365 Copilot (Premium)** uses **both** web and organizational data via Microsoft Graph and Work IQ ... When Work IQ is **off**, Copilot responses aren't grounded in Microsoft Graph and Work IQ. | Fix: Qualify the Premium sentence with: 'When Work IQ is off, Copilot responses are not grounded in Microsoft Graph or Work IQ.' The overview still states the licensing distinction, but now explicitly qualifies the grounding behavior: https://learn.microsoft.com/copilot/plan/copilot-overview. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->

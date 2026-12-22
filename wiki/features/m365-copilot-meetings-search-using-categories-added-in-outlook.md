@@ -96,15 +96,17 @@ changes:
     note: "Corrected: licence assignment is now described as governing Premium entitlement, with meeting and calendar grounding also depending on Work IQ being on; added the current release notes as a source."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 37 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 36 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-10"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 37
+  claims: 36
+  confirmed: 36
   unconfirmed: 0
   contradicted: 0
   attempts: 0

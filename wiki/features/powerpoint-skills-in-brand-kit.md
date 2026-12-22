@@ -97,10 +97,12 @@ changes:
     note: "Status updated to Launched from the roadmap record; the two brand kit policy notes now state what each policy controls; removed two checklist steps that named controls absent from the table."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-10"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
