@@ -89,15 +89,17 @@ changes:
     note: "Corrected: added the tenant E5 licence requirement for the sensitivity-label Copilot DLP control to the control note, the licence paragraph and the before-rollout checklist."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
+  claims: 51
+  confirmed: 50
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -193,9 +195,10 @@ cost: Low. The only cost the sources show for export itself is admin and support
 impact: Medium. Copilot chat users who export responses notice new formats and model-written files; administrators and compliance teams notice more Copilot-generated documents.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Purview route is Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**. Select the **Custom** template, then **Custom policy**. On the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on. | Fix: Continue controls[1].ui.path to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. The existing path reaches the correct location but stops before its label condition. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [contradicted, minor] front matter: action / consistency: The act-now rating is not reconciled with the briefing's optional, user-chosen export capability and absence of an administrative deadline. | Found: action: "act-now"; defaultState: "user-opt-in"; "The roadmap describes export as something users do ... so this briefing treats it as a user choice." | Fix: Set action to 'review': the standard assigns review to an optional capability that users choose to use, and no supplied Message Center post sets an administrative deadline.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Purview route is Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**. Select the **Custom** template, then **Custom policy**. On the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on. | Fix: Extend controls[1].ui.path and the rendered table path to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. The existing route reaches the correct location but stops before the label condition. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] Why it matters / behaviour: A Copilot chat response may summarize the user's emails, chats and files. | Found: Copilot Chat in Outlook can access user data to provide relevant responses. The accessible user data includes their emails, calendar, meetings, chats, and files limited to the following boundaries: | Fix: Add https://learn.microsoft.com/copilot/plan/privacy-and-protections to sources and cite its Organizational data section for the statement that a chat response may summarize mail, chats and files. | Source: https://learn.microsoft.com/copilot/plan/privacy-and-protections
+- [contradicted, minor] front matter: action / consistency: The act-now rating fits the briefing's optional, user-chosen export capability. | Found: action: "act-now"; defaultState: "user-opt-in"; "The roadmap describes export as something users do ... so this briefing treats it as a user choice." | Fix: Set action to 'review': this is an optional new export capability, no verified source says existing behavior changes without someone choosing to export, and no supplied Message Center notice sets an administrative deadline.
 -->

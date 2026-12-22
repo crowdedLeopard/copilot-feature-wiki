@@ -94,10 +94,12 @@ changes:
     note: "Corrected: the Copilot DLP sensitivity-label rule now carries Microsoft's requirement of an E5 licence on the tenant; the Purview path now ends at the rule condition; licensing model set to mixed."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-12"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"

@@ -83,15 +83,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 45
+  claims: 43
+  confirmed: 42
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -181,10 +183,10 @@ cost: Low. AI-powered Create features require a Microsoft 365 Copilot licence; t
 impact: Medium. Anyone who uses Create in the Microsoft Copilot app on iPhone or iPad sees a different, prompt-first way to start a document.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The Microsoft Copilot service description says AI-powered Search and Create features require a Microsoft 365 Copilot licence. | Found: Microsoft Copilot App: AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license. | Fix: Keep the requirement explicitly attributed to the service description. Add to Cost and licensing: 'Microsoft's Create support page gives different guidance: work or school accounts without a Microsoft Copilot licence can still use Create, but quality and performance might vary with service availability.' Cite and add to sources https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-- [supported, minor] Governance guidance: Before rollout / admin-path: Microsoft Intune admin center > Apps > Protection is the place to check an existing policy's app targeting. | Found: Select Apps > Protection. ... In the Protection pane, select the policy you want to change. ... select Properties. ... Next to the section titled Apps, select Edit. | Fix: Complete the checklist route: 'Confirm with the mobile team whether an Intune app protection policy targets Microsoft Copilot on iOS (Microsoft Intune admin center > Apps > Protection > policy > Properties > Apps > Edit > Target policy to).' Keep the existing source https://learn.microsoft.com/intune/app-management/protection/create-policy. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
-- [contradicted, minor] front matter: action; summary; Why it matters; Governance guidance / consistency: The action rating none is consistent with the briefing's recommendation to communicate an automatically arriving interface change. | Found: action: "none"; summary: "user communication is the main task"; Governance guidance: "Tell iPhone and iPad users" and "Update mobile how-to guides". The standard assigns prepare to low-risk, low-cost changes that arrive anyway and need communication. | Fix: Set action to 'prepare'. Retain the existing user communication and mobile how-to guidance.
+- [supported, minor] front matter: licensing.model, licensing.notes; Cost and licensing; rationale: cost / licensing: The service description requires a Microsoft 365 Copilot licence for AI-powered Search and Create features, supporting the add-on licensing model. | Found: Microsoft Copilot App: AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license. | Fix: Keep the requirement explicitly attributed to the service description. Add to Cost and licensing: "Microsoft's Create support page gives different guidance: work or school accounts without a Microsoft Copilot licence can still use Create, but quality and performance might vary with service availability." Cite and add to sources https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app. That page states: "Work or school accounts without a Microsoft Copilot license can still use Create, but quality and performance might vary with service availability." | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] Governance guidance: Before rollout / admin-path: Microsoft Intune admin center > Apps > Protection is the page from which to check an existing policy's app targeting. | Found: Select Apps > Protection. ... In the Protection pane, select the policy you want to change. ... select Properties. ... Next to the section titled Apps, select Edit. | Fix: Complete the checklist route: "Confirm with the mobile team whether an Intune app protection policy targets Microsoft Copilot on iOS (Microsoft Intune admin center > Apps > Protection > policy > Properties > Apps > Edit > Target policy to)." Keep the existing source https://learn.microsoft.com/intune/app-management/protection/create-policy. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
+- [contradicted, minor] front matter: action; summary; Why it matters; Governance guidance / consistency: The action rating none is consistent with the recommendation to communicate this automatically arriving interface change. | Found: action: "none"; summary: "user communication is the main task"; Governance guidance: "Tell iPhone and iPad users" and "Update mobile how-to guides". The standard assigns prepare to low-risk, low-cost changes that arrive anyway and need communication. | Fix: Set action to "prepare". Retain the existing user communication and mobile how-to guidance.
 -->

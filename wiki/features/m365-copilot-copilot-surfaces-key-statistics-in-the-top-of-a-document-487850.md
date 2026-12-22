@@ -89,10 +89,12 @@ changes:
     note: "Corrected: the Cloud Policy path now follows the documented creation route (Policy configurations > Create > Start with the basics); added a source for Cloud Policy taking precedence over Group Policy."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-12"
+  date: "2026-12-22"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

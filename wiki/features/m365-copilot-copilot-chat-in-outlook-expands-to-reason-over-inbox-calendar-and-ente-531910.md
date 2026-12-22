@@ -112,10 +112,12 @@ changes:
     note: "Corrected: the Copilot DLP sensitivity-label condition needs an E5 licence in the tenant; narrowed the impact rationale; removed two checklist items that had no control rows."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -231,8 +233,8 @@ cost: Low. Microsoft's requirements page says a Microsoft Copilot licence is not
 impact: High. It changes what Copilot Chat in Outlook answers from for affected Copilot Chat users without a Microsoft 365 Copilot licence, on desktop, web and mobile.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance guidance: After rollout; Governance controls / applicability: Block app blocks the Copilot app for the whole tenant in Outlook and the Microsoft Copilot app. | Found: When you choose to block an app, it is blocked for all users in your organization. Blocking an app overrides any previous admin deployment or user installation in Microsoft 365 and Outlook so that no one in your organization can use the app. | Fix: After the tenant-wide blocking sentence in Governance controls, add: "Manage Copilot Chat also calls Integrated Apps blocking a tenant-wide control that can be scoped to specific users or groups, although its removal note and the Integrated Apps article say it blocks all users; confirm the scope before using it." The conflicting wording is at https://learn.microsoft.com/copilot/manage/manage-copilot-chat#block-users-from-using-copilot-chat. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
+- [supported, minor] controls[1].note; Governance guidance: After rollout; Governance controls / applicability: Block app blocks the Copilot app tenant-wide, including licensed users, in Outlook and the Microsoft Copilot app. | Found: When you choose to block an app, it is blocked for all users in your organization. Blocking an app overrides any previous admin deployment or user installation in Microsoft 365 and Outlook so that no one in your organization can use the app. | Fix: After the tenant-wide blocking sentence in Governance controls, add: "Manage Copilot Chat also describes Integrated Apps blocking as a tenant-wide control that can be scoped to specific users or groups, although its removal note and the Integrated Apps article say it blocks all users; confirm the scope before using it." Cite https://learn.microsoft.com/copilot/manage/manage-copilot-chat#block-users-from-using-copilot-chat. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
 -->

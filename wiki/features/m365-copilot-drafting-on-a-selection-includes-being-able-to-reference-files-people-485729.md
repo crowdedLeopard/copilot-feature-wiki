@@ -111,17 +111,19 @@ changes:
     note: "Corrected: the sensitivity-label DLP control needs an E5 licence in the tenant; narrowed the meter statement; completed the Purview and Cloud Policy paths; added the restart and blocking qualifications."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-12"
+  status: "verified-with-gaps"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 64
+  confirmed: 63
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "dd35901a4f9d96cf0c587dd77d774243"
 ---
@@ -212,4 +214,10 @@ Microsoft Learn documents no setting that turns referencing on a selection on or
 risk: Low. Microsoft says Copilot only surfaces organisational data the user can already view, and a Purview DLP rule can keep files and emails with chosen sensitivity labels out of Copilot in Word.
 cost: Low. No meter specific to this selection-referencing option is published; the known cost is admin time and user guidance. Which Copilot licence tier this option needs is not yet published.
 impact: Medium. People who draft with Copilot in Word for Mac get a new way to add context to a rewrite; nobody else sees a change.
+-->
+
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist directs readers to review DLP alerts, but no controls-table row covers alert monitoring. | Found: Review DLP alerts for the Copilot location to see whether labelled content is being referenced. The table covers licence assignment, processing exclusions, Mac connected experiences and the absent dedicated switch, not DLP alerts. | Fix: Remove the After rollout bullet 'Review DLP alerts for the Copilot location to see whether labelled content is being referenced.' It names a monitoring control that has no row in the controls table.
 -->

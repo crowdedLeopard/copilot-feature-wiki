@@ -99,10 +99,12 @@ changes:
     note: "Corrected: configuring the sensitivity-label DLP control for Copilot needs an E5 tenant licence; removed two checklist steps whose controls are not in the table."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -203,8 +205,8 @@ cost: Low. Copilot Chat needs an eligible Microsoft 365 licence, and Microsoft s
 impact: Medium. iPhone users of the Microsoft Copilot app who open Office files see the new preview with chat; other platforms are not part of this item.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: Copilot Chat is included with eligible Microsoft 365 licences, supporting the included licensing model. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources. In licensing.notes and Cost and licensing, replace the attribution that the requirements page specifies an eligible subscription or base licence with: 'Microsoft's Copilot overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licences.' Keep the separately supported Entra ID and no-Copilot-add-on requirements. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: Copilot Chat is included with eligible Microsoft 365 licences, supporting the included licensing model. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources. In licensing.notes and Cost and licensing, replace the attribution that the requirements page specifies an eligible subscription or base licence with: "Microsoft's Copilot overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licences." Keep the separately supported Entra ID and no-Copilot-add-on requirements and the feature-specific licensing uncertainty. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->

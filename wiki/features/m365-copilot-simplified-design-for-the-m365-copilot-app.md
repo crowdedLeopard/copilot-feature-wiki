@@ -72,15 +72,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-22"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-22"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -171,9 +173,9 @@ cost: Low. The redesign comes with the app users already have under Copilot Chat
 impact: High. Users who open the Copilot app on the web or desktop see a rearranged home screen, navigation pane and answer layout.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / applicability: The admin center's controls over this app include Chat pinning. | Found: Control whether Copilot Chat is pinned across experiences, such as in the Microsoft 365 app and other Copilot surfaces, based on licensing. | Fix: Remove 'Chat pinning' from the examples said to control this app. The more specific https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar says: 'The Pin Copilot Chat in Microsoft 365 apps setting no longer applies to the Microsoft Copilot app.' | Source: https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-controls
-- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. | Fix: Keep the requirements-page statement, but add: 'Microsoft's service description still describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot, whose Available plan section states this. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: The requirements page says Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. | Fix: Keep the requirements-page statement, but add to licensing.notes and the Licence paragraph: "Microsoft's service description still describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites." Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot, whose Available plan section states this. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
+- [supported, minor] Governance controls: examples of existing controls / applicability: The admin center's controls over this app include Chat pinning. | Found: Control whether Copilot Chat is pinned across experiences, such as in the Microsoft 365 app and other Copilot surfaces, based on licensing. | Fix: Remove "Chat pinning" from the examples said to control this app. The more specific https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar states: "The Pin Copilot Chat in Microsoft 365 apps setting no longer applies to the Microsoft Copilot app." | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->
