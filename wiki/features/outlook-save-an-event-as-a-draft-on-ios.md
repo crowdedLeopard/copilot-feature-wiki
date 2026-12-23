@@ -51,15 +51,17 @@ changes:
     note: "New briefing: Outlook for iOS can save a meeting as a draft and send it later, listed in the February 13, 2026 release notes, with no documented admin setting."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 39 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 38 statements confirmed"
 version: 1
 verification:
   status: "verified"
-  date: "2026-12-11"
+  date: "2026-12-23"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 39
+  claims: 38
+  confirmed: 38
   unconfirmed: 0
   contradicted: 0
   attempts: 0

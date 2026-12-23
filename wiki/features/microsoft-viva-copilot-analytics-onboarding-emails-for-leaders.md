@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "medium"
-defaultState: "unknown"
+defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap: Microsoft Viva: Copilot Analytics - Onboarding emails for Leaders"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=511801"
     kind: "roadmap"
+  - title: "Release Notes for Microsoft 365 Copilot"
+    url: "https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026"
+    kind: "learn"
   - title: "Connect to the Microsoft Copilot Dashboard for Microsoft 365 customers"
     url: "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard"
     kind: "learn"
@@ -39,6 +42,9 @@ sources:
     kind: "learn"
   - title: "Control who can access features in Microsoft Viva using the Microsoft 365 admin center"
     url: "https://learn.microsoft.com/viva/control-access-admin-center"
+    kind: "learn"
+  - title: "Add-VivaModuleFeaturePolicy"
+    url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy"
     kind: "learn"
 videos: []
 related: ["microsoft-viva-access-management-for-copilot-analytics","viva-feature-access-management","m365-admin-center-new-feature-access-management-ui-in-admin-center"]
@@ -70,9 +76,9 @@ controls:
       call: "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId AutoCxoIdentification -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone"
       docs: "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard"
     note: "Listed as Copilot Dashboard Auto Enablement. Enabled by default; tenant-level policies only. Governs access, not the emails."
-confidence: "low"
+confidence: "medium"
 created: "2026-12-11"
-updated: "2026-12-11"
+updated: "2026-12-23"
 roadmapModified: "2026-06-09T20:46:16"
 changes:
   - date: "2026-12-11"
@@ -81,26 +87,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 63 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-23"
+    note: "Corrected: Microsoft Learn's December 15, 2026 release notes now describe the emails, so the default state is on; removed the unsupported organisational-data upload claim and checklist step."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-23"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 59
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "3075f25cc2f7a699f77ace7e3c9623da"
+  claims: 61
+  confirmed: 60
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "953dd00c52ad9da9ee89d98d1813e5f2"
 ---
 
 ## What's changing
 
-The roadmap item describes automated, role-targeted onboarding emails for leaders, intended to drive discovery of the Copilot Dashboard in Viva Insights (the dashboard of Copilot readiness, adoption, impact and sentiment metrics in the Viva Insights web app). Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description.
+The roadmap item describes automated, role-targeted onboarding emails for leaders, intended to drive discovery of the Copilot Dashboard in Viva Insights (the dashboard of Copilot readiness, adoption, impact and sentiment metrics in the Viva Insights web app). Microsoft Learn's December 15, 2026 release notes also describe leaders receiving automated onboarding emails tailored to their role, with a link to the Copilot Dashboard.
 
-The roadmap item does not say which leaders receive the emails, how often they are sent, what they contain, or whether they are on by default. Microsoft has not stated what happens on arrival. The Viva Insights general settings page documents three other notification emails (analyst, admin and delegate notifications) and does not mention leader onboarding emails at the time of writing (December 2026).
+The roadmap item does not say which leaders receive the emails, how often they are sent, what they contain, or whether they are on by default. Microsoft Learn now says leaders receive automated onboarding emails tailored to their role. The Viva Insights general settings page documents three other notification emails (analyst, admin and delegate notifications) and does not mention leader onboarding emails at the time of writing (December 2026).
 
 The roadmap item lists the feature as **Launched**, General Availability, with a target of May CY2026, for Worldwide (Standard Multi-Tenant) on the web.
 
@@ -122,7 +132,7 @@ No source describes the emails granting access. Which leaders can open the dashb
 - No change described: the roadmap item describes emails only, and no source describes them acting in the tenant.
 
 **Change & support**
-- Leaders may click through to a dashboard they cannot open, or that shows little data if organisational data (manager hierarchy) has not been uploaded. Microsoft Learn documents no setting that turns these emails off at the time of writing (December 2026), so communication is the main lever.
+- Leaders may click through to a dashboard they cannot open. Microsoft Learn documents no setting that turns these emails off at the time of writing (December 2026), so communication is the main lever.
 
 ## Cost and licensing
 
@@ -145,7 +155,6 @@ The Copilot Dashboard in Viva Insights is available to customers with a Microsof
 
 ### At rollout
 - Confirm that the leaders you expect to use the dashboard can open the Viva Insights web app, and grant access where needed.
-- Check that organisational data with manager hierarchy is uploaded, so leaders who click through see group-level data.
 
 ### After rollout
 - Review the Viva Feature Access Management change logs in Microsoft Purview after changing any access policy.
@@ -169,7 +178,7 @@ Microsoft Learn documents no tenant or user setting for the leader onboarding em
 ## Open questions
 
 - Which leaders receive the onboarding emails: those given automatic dashboard access, those with any dashboard access, or another group? Watch the Copilot Dashboard page on Microsoft Learn.
-- Are the emails on by default, and is there a tenant setting or a Viva Feature Access Management feature to turn them off? Watch Message center and the feature access management feature table.
+- Is there a tenant setting or a Viva Feature Access Management feature to turn these automated emails off? Watch Message center and the feature access management feature table.
 - Can a recipient unsubscribe, as with the delegate and admin notification emails in Viva Insights general settings?
 - Are the emails sent to leaders who cannot open the dashboard, for example where the Viva Insights web app is turned off for them?
 
@@ -179,17 +188,11 @@ cost: Low. The Copilot Dashboard comes with a Microsoft 365 or Office 365 busine
 impact: Medium. The roadmap item targets leaders, a specific group; most employees will not notice, but leaders receiving unexpected Microsoft emails will.
 -->
 
-<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: first paragraph / absence: Microsoft Learn does not describe the leader onboarding email feature yet. | Found: Leaders now receive automated onboarding emails tailored to their role to encourage use of the Copilot Dashboard in Viva Insights. | Fix: Replace 'Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description.' with 'Microsoft Learn's December 15, 2026 release notes also describe leaders receiving automated onboarding emails tailored to their role, with a link to the Copilot Dashboard.' Add https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026 to sources. | Source: https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026
-- [contradicted, blocker] front matter: defaultState; What's changing; Open questions / default: The email feature's arrival behaviour is unknown because Microsoft has not stated what happens on arrival. | Found: Leaders now receive automated onboarding emails tailored to their role to encourage use of the Copilot Dashboard in Viva Insights. | Fix: Set defaultState to 'on'. Replace 'Microsoft has not stated what happens on arrival.' with 'Microsoft Learn now says leaders receive automated onboarding emails tailored to their role.' In Open questions, replace 'Are the emails on by default, and is there a tenant setting or a Viva Feature Access Management feature to turn them off?' with 'Is there a tenant setting or a Viva Feature Access Management feature to turn these automated emails off?' Cite https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026. | Source: https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026
-- [unsupported, major] Risk assessment: Change & support; Governance guidance: At rollout / behaviour: Not uploading organizational data with manager hierarchy can leave leaders with little group-level dashboard data. | Found: Searched: 'organizational data' and 'hierarchy' in the fetched Copilot Dashboard page; read dashboard settings. Neither states this consequence of not uploading data; the dashboard page instead describes Entra ID as its default organizational-data source. | Fix: In Risk assessment: Change & support, replace 'Leaders may click through to a dashboard they cannot open, or that shows little data if organisational data (manager hierarchy) has not been uploaded.' with 'Leaders may click through to a dashboard they cannot open.' Remove the At rollout bullet requiring an organizational-data upload; the documented dashboard can use Entra ID data by default.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The dashboard is available to customers with a Microsoft 365 or Office 365 business or enterprise subscription. | Found: The Microsoft Copilot Dashboard in Viva Insights is available to customers with a Microsoft 365 or Office 365 business or enterprise subscription and an active Exchange Online account | Fix: Add after the entitlement statement: 'Microsoft's environment requirements page separately states that at least 50 assigned Viva Insights licenses are required for dashboard access, whereas the dashboard page describes broader access and a data-processing threshold of 50 Viva Insights licenses or one Copilot license.' Cite https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements, which states 'At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard.' | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard
-- [supported, minor] Scope: Roles / role: The dashboard settings page names AI Administrator for managing the web app control. | Found: Enable or disable the Viva Insights web app ... Applies to: AI Administrator | Fix: After the Roles bullet add: 'The feature access management table instead lists Global admin for the Viva Insights web app and Copilot Dashboard Auto Enablement controls.' Cite https://learn.microsoft.com/viva/feature-access-management alongside the dashboard settings page. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
-- [supported, minor] Scope: Roles / role: The dashboard settings page names AI Administrator for managing auto-enablement. | Found: Turn off Viva Insights web app auto-enablement with PowerShell ... Applies to: AI Administrator | Fix: Use the same single qualification requested for the web app role: 'The feature access management table instead lists Global admin for the Viva Insights web app and Copilot Dashboard Auto Enablement controls.' Cite https://learn.microsoft.com/viva/feature-access-management. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
-- [supported, minor] controls[1].api; Governance controls: web app row / command: Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId "Viva Insights web app" -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone creates a tenant-wide policy disabling the web app. | Found: Example: Turn off the Viva Insights web app for all users in your tenant ... ModuleId : VivaInsights ... FeatureId : Viva Insights web app ... Name : DisableFeatureForAll ... IsFeatureEnabled : false ... Everyone | Fix: Add https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy to sources. Its syntax confirms -FeatureId, -IsFeatureEnabled, -ModuleId, -Name and -Everyone; retain the settings page for the feature ID and disable-for-all example. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
-- [supported, minor] controls[2].api; Governance controls: automatic access row / command: Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId AutoCxoIdentification -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone disables automatic dashboard access tenant-wide. | Found: you can manage access for your tenant using the Add-VivaModuleFeaturePolicy cmdlet ... ModuleId : VivaInsights ... FeatureId : AutoCxoIdentification ... Name : DisableFeatureForAll ... IsFeatureEnabled : false ... Everyone | Fix: Add https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy to sources for the parameter syntax, including -Everyone and -IsFeatureEnabled $false. Retain the settings page for the AutoCxoIdentification ID and tenant-level example. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist asks administrators to check an organizational-data upload without a corresponding controls-table row. | Found: Check that organisational data with manager hierarchy is uploaded, so leaders who click through see group-level data. / The table covers only email delivery, web app access and automatic dashboard access. | Fix: Remove the At rollout bullet 'Check that organisational data with manager hierarchy is uploaded, so leaders who click through see group-level data.' It has no matching controls-table entry; do not add another row.
+- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The dashboard page says the dashboard is available to Microsoft 365 or Office 365 business or enterprise subscribers. | Found: The Microsoft Copilot Dashboard in Viva Insights is available to customers with a Microsoft 365 or Office 365 business or enterprise subscription and an active Exchange Online account | Fix: After the subscription requirement, add: 'Microsoft's environment requirements page separately says at least 50 assigned Viva Insights licenses are required to access the Copilot Dashboard, a threshold it allows to be met through combined Copilot and Viva Insights licenses; this differs from the dashboard page.' Cite https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements#manager-leader-and-advanced-analysis. Retain the dashboard page's attributed requirement rather than silently choosing between the pages. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard
+- [supported, minor] Scope: Roles / role: The dashboard settings page names AI Administrator as the role for the web app control. | Found: ## Enable or disable the Viva Insights web app Applies to: AI Administrator | Fix: Keep the attribution to the dashboard settings page, but add: 'The feature access management table instead lists Global admin for Viva Insights web app.' Cite https://learn.microsoft.com/viva/feature-access-management#viva-features-management. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] Scope: Roles / role: The dashboard settings page names AI Administrator as the role for the auto-enablement control. | Found: ## Turn off Viva Insights web app auto-enablement with PowerShell Applies to: AI Administrator | Fix: Keep the attribution to the dashboard settings page, but add: 'The feature access management table instead lists Global admin for Copilot Dashboard Auto Enablement.' Cite https://learn.microsoft.com/viva/feature-access-management#viva-features-management. This can share a sentence with the equivalent web app role caveat. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks the reader to review VFAM change logs, but this audit control has no controls-table row. | Found: Checklist: 'Review the Viva Feature Access Management change logs in Microsoft Purview after changing any access policy.' The controls table lists only email sending, web app access and senior-leader auto-enablement. | Fix: Remove the checklist bullet 'Review the Viva Feature Access Management change logs in Microsoft Purview after changing any access policy.' It names a control with no table row; this correction does not require adding a row.
 -->

@@ -28,6 +28,9 @@ sources:
   - title: "Measure Microsoft Copilot impact with Viva Pulse"
     url: "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization"
     kind: "learn"
+  - title: "Archived Microsoft 365 Copilot release notes"
+    url: "https://learn.microsoft.com/copilot/improve/release-notes-archive"
+    kind: "learn"
   - title: "Granular access controls for Viva Pulse"
     url: "https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls"
     kind: "learn"
@@ -118,7 +121,7 @@ controls:
     note: "Value from 3 to 25; Viva Pulse admin. Changing it does not affect pulses already deployed."
 confidence: "medium"
 created: "2026-12-09"
-updated: "2026-12-11"
+updated: "2026-12-23"
 roadmapModified: "2026-02-26T23:45:10"
 changes:
   - date: "2026-12-09"
@@ -137,26 +140,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 94 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 100 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-23"
+    note: "Corrected What's changing: the archived Microsoft 365 Copilot release notes already list Viva Pulse templates for Copilot readiness, adoption and impact (December 17, 2024); the page no longer says Learn does not describe them."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 106 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-23"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 100
-  confirmed: 98
+  claims: 106
+  confirmed: 106
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "b334b9579b39a97a70d228b79d96679d"
+  contradicted: 0
+  attempts: 0
+  hash: "d313d1a958681aa256db43e9bf266dda"
 ---
 
 ## What's changing
 
 Microsoft plans to add Viva Pulse survey templates for Copilot readiness, adoption and business value, with entry points and reporting in the Microsoft Copilot Dashboard. The roadmap item states that all the Copilot templates will be fully customisable in Pulse, with questions added or edited through Copilot authoring and the question library, and that organisations will be able to upload pilot group users into Pulse by CSV to target surveys.
 
-Microsoft Learn already documents one Copilot template, **Microsoft Copilot impact**, which leaders send from the Copilot Dashboard or from Viva Pulse. Its results are automatically shared to the Copilot Dashboard. On that template four core questions can't be deleted, which differs from the roadmap's "fully customizable"; Learn does not yet describe the readiness, adoption and business value templates, the CSV upload or Copilot authoring, so what follows about them is the roadmap's description. The Copilot in Viva Pulse setup page describes Copilot authoring of Pulse questions as a future capability.
+Microsoft Learn documents the **Microsoft Copilot impact** template, which leaders send from the Copilot Dashboard or from Viva Pulse. Its results are automatically shared to the Copilot Dashboard. On that template four core questions can't be deleted, which differs from the roadmap's "fully customizable". The [archived Microsoft 365 Copilot release notes](https://learn.microsoft.com/copilot/improve/release-notes-archive) already list templates for Copilot readiness, adoption and impact under December 17, 2024, while the roadmap record still describes this item as In development. The Measure Microsoft Copilot impact page documents the impact template, not the specific business value template or pilot-user CSV upload described in this roadmap item; the Copilot setup page describes question authoring as future work.
 
 Sending from the dashboard to pre-built audiences of Copilot users is documented as a Public Preview. The roadmap record lists the item as **In development**, with a preview target of March CY2026 and a general availability target of April CY2026. Both months have passed and the status has not moved. Microsoft has not stated whether the new templates appear without admin action.
 
@@ -244,11 +251,4 @@ The Copilot Dashboard's own minimum group size (default 10) also decides which s
 risk: Medium. Leaders can survey staff about Copilot and see the results in the Copilot Dashboard; existing Viva Pulse privacy minimums and feature access policies cover most of this, but the planned CSV upload of pilot users is not yet documented.
 cost: Low. Premium Viva Pulse comes with Viva Suite, Viva Workplace Analytics and Employee Feedback or Viva Glint, and Microsoft Copilot licence holders get full Viva Pulse functionality; the known cost is admin and communication time. No price for these templates is published.
 impact: Medium. Leaders, their delegates and managers send the surveys, and the employees in Copilot pilot or user groups receive them.
--->
-
-<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn does not yet describe Copilot readiness templates. | Found: Templates for Copilot readiness, adoption and impact ... Use new templates to measure employee sentiment and assess your organization's Copilot adoption-all within your Viva Pulse subscription. | Fix: Replace the sentence beginning 'Learn does not yet describe' with: 'The archived Microsoft 365 Copilot release notes already list templates for Copilot readiness, adoption and impact under December 17, 2024, while the supplied roadmap record still describes this item as In development. The Measure Microsoft Copilot impact page documents the impact template, not the specific business value template or pilot-user CSV upload described in this roadmap item; the Copilot setup page describes question authoring as future work.' Cite https://learn.microsoft.com/copilot/improve/release-notes-archive and do not infer that the older release-note entry confirms this entire roadmap item's launch. | Source: https://learn.microsoft.com/copilot/improve/release-notes-archive
-- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn does not yet describe Copilot adoption templates. | Found: Templates for Copilot readiness, adoption and impact ... Use new templates to measure employee sentiment and assess your organization's Copilot adoption-all within your Viva Pulse subscription. | Fix: Use the same replacement for the shared sentence: 'The archived Microsoft 365 Copilot release notes already list templates for Copilot readiness, adoption and impact under December 17, 2024, while the supplied roadmap record still describes this item as In development. The Measure Microsoft Copilot impact page documents the impact template, not the specific business value template or pilot-user CSV upload described in this roadmap item; the Copilot setup page describes question authoring as future work.' Cite https://learn.microsoft.com/copilot/improve/release-notes-archive without asserting that the older entry is this roadmap item's release. | Source: https://learn.microsoft.com/copilot/improve/release-notes-archive
 -->

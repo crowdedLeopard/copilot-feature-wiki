@@ -93,15 +93,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 49 statements not yet confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 51 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 54 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-23"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 49
+  claims: 54
+  confirmed: 52
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -197,12 +199,13 @@ cost: Low. The roadmap item makes it available for Teams Rooms Pro; rooms alread
 impact: Low. Noticed only by people who attend webinars or structured meetings from an Android meeting room; other meetings are not affected.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature acts only when someone in the room joins an event. | Found: Searched: Teams Rooms on Android webinars join automatically. Read roadmap, Android release notes, feature comparison and QR-join search excerpts; none establishes an exclusive requirement for a person physically in the room to initiate event join. | Fix: Remove 'No change: the feature acts only when someone in the room joins an event.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature acts only when someone in the room joins an event. | Found: Searched: "Teams Rooms" "Android" "webinars" "automatically". Read Android release notes, device comparison and portal settings; none establishes that event join must exclusively be initiated by someone physically in the room. | Fix: Remove 'No change: the feature acts only when someone in the room joins an event.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: Commercial device feature comparison / availability: The Commercial device comparison marks webinar presenter and attendee roles Available on Android. | Found: |  | Teams event up to 1,000 attendees (webinar) (Presenter & Attendee) | Available | Available | | Fix: Append: 'Microsoft documentation also conflicts on platform support: the Meetings and events feature and capacity comparison says only Teams Rooms on Windows with Pro are officially supported as presenters or attendees.' Cite https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison#meetings-and-events-feature-comparison, whose footnote 3 states: 'Only Microsoft Teams Rooms on Windows with a Pro license are officially supported to join meetings and events as a presenter or as an attendee.' | Source: https://learn.microsoft.com/microsoftteams/rooms/teams-devices-feature-comparison
-- [supported, minor] controls[1].api; Governance controls table / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled prevents assigned organisers creating webinars. | Found: To prevent organizers with this policy from creating events with up to 1,000 attendees, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled | Fix: Append to controls[1].note: 'The Set-CsTeamsEventsPolicy reference still labels this policy preview, although the events administration article documents its use without that qualification.' The cited reference https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy states: 'Note that this policy is currently still in preview.' | Source: https://learn.microsoft.com/microsoftteams/set-up-events
-- [unsupported, minor] rationale: impact / behaviour: Other meetings are not affected. | Found: Searched: Teams Rooms Android attend webinars structured meetings minimum version enabled by default existing meetings. Read roadmap, Android release notes and device comparison; none states that this capability leaves all other meetings unaffected. | Fix: Remove '; other meetings are not affected' from the impact rationale.
+- [supported, minor] What's changing: Commercial device feature comparison / availability: The Commercial device comparison marks webinar presenter and attendee roles Available on Android. | Found: |  | Teams event up to 1,000 attendees (webinar) (Presenter & Attendee) | Available | Available | | Fix: Append: 'The Meetings and events feature and capacity comparison also lists Android support, but its footnote 3 still says only Teams Rooms on Windows with Pro are officially supported as presenters or attendees.' Cite https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison. | Source: https://learn.microsoft.com/microsoftteams/rooms/teams-devices-feature-comparison
+- [supported, minor] controls[0].note; Governance controls; Governance guidance: At rollout / licensing: Assign the Teams Rooms licence to the room's resource account. | Found: Follow these steps to purchase a Teams Rooms Basic or Teams Rooms Pro license that you can assign to a resource account in a later step. | Fix: Add https://learn.microsoft.com/microsoftteams/rooms/create-resource-account to sources for assigning the Rooms licence to the room resource account. | Source: https://learn.microsoft.com/microsoftteams/rooms/create-resource-account
+- [supported, minor] controls[1].api; Governance controls table / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled prevents assigned organisers creating webinars. | Found: To prevent organizers with this policy from creating events with up to 1,000 attendees, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled | Fix: Append to controls[1].note: 'The Set-CsTeamsEventsPolicy reference still labels this policy preview, although the events administration article documents its use without that qualification.' The reference is https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
+- [unsupported, minor] rationale: impact / behaviour: Other meetings are not affected. | Found: Searched: "Teams Rooms" "Android" "webinars" "minimum" "existing meetings". Read roadmap, Android release notes and device comparison; none states that this capability leaves all other meetings unaffected. | Fix: Remove '; other meetings are not affected' from the impact rationale.
 -->

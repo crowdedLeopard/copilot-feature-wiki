@@ -135,14 +135,16 @@ changes:
     note: "Removed the unsupported statement that administrative units have no meter; Microsoft's licensing pages list prerequisites but do not say whether a meter exists."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 120 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 115 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-23"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 120
-  confirmed: 120
+  claims: 115
+  confirmed: 115
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -226,8 +228,8 @@ Creating restricted management units, changing their members and changing roles 
 - Will Microsoft document a PowerShell or Graph operation for assigning units to Purview role-group members, or for SharePoint site queries? Not yet documented at the time of writing (December 2026).
 - When does administrative unit support for the Microsoft Copilot, Copilot Chat, and Copilot Cowork DLP location leave preview?
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: In Microsoft Purview / applicability: In the supporting Purview solutions, visibility and management permissions are restricted to members of assigned units. | Found: Microsoft Purview solutions that support administrative units restrict visibility and management permissions to members of the assigned unit. | Fix: Qualify the general sentence, which the cited overview supports, with: 'In Insider Risk Management, administrative units do not scope Content explorer access, global settings or notice templates.' The task-by-role table at https://learn.microsoft.com/purview/insider-risk-management-permissions#effect-of-admin-unit-scoping-on-insider-risk-management-roles marks those capabilities Unrestricted; this more specific qualification prevents the overview being read as a boundary around every permission. | Source: https://learn.microsoft.com/purview/purview-admin-units
+- [supported, minor] summary; What it is: In Microsoft Purview / applicability: Supporting Purview solutions restrict role-group members' visibility and management permissions to members of their assigned units. | Found: Microsoft Purview solutions that support administrative units restrict visibility and management permissions to members of the assigned unit. | Fix: After the general scoping description in 'In Microsoft Purview', add: 'In Insider Risk Management, administrative units do not scope Content explorer access, global settings or notice templates.' The task-by-role table at https://learn.microsoft.com/purview/insider-risk-management-permissions#effect-of-admin-unit-scoping-on-insider-risk-management-roles marks those capabilities Unrestricted. That page is already in sources. | Source: https://learn.microsoft.com/purview/purview-admin-units
 -->

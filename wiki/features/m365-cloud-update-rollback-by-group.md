@@ -114,15 +114,17 @@ changes:
     note: "Corrected: audit records of rollback and resume are generated when auditing is enabled for Microsoft 365; removed the unsupported statement that rollback reads no new data."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -223,9 +225,9 @@ cost: Low. Cloud update needs users on one of the Microsoft 365 or Office 365 pl
 impact: Low. Only users and devices in the groups an administrator targets see their Microsoft 365 Apps version change, and only during an incident.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance controls table / admin-path: The Manage rolled back devices pane has a Resume updates for all rolled back devices option for resuming every device. | Found: To resume all devices, turn on Resume updates for all rolled back devices, and then select Resume for All devices. | Fix: Replace the note with: 'To resume every device, turn on Resume updates for all rolled back devices, then select Resume for All devices on the same pane.' | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback
-- [supported, minor] controls[3].api; Governance controls table; controls[3].note / command: POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra role. | Found: Use the Create unifiedRoleAssignment API to assign the role. ... POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments ... "principalId" ... "roleDefinitionId" ... "directoryScopeId": "/" | Fix: Append to controls[3].note: 'The Graph request body sets roleDefinitionId to the Office Apps Administrator role definition, principalId to the assignee, and directoryScopeId to / for tenant scope.' | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
+- [supported, minor] controls[3].api; controls[3].note; Governance controls table / command: POST /v1.0/roleManagement/directory/roleAssignments assigns the cloud update administrator role. | Found: Use the Create unifiedRoleAssignment API to assign the role. ... POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments ... "principalId": "<Object ID of user or group>", "roleDefinitionId": "<ID of role definition>", "directoryScopeId": "/" | Fix: Append to controls[3].note: 'The Graph request body sets roleDefinitionId to the Office Apps Administrator role definition, principalId to the assignee, and directoryScopeId to / for tenant scope.' Keep the method and path unchanged. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
+- [supported, minor] controls[1].note; Governance controls table / admin-path: Resume updates for all rolled back devices is the option for resuming every device on the Manage rolled back devices pane. | Found: To resume all devices, turn on Resume updates for all rolled back devices, and then select Resume for All devices. | Fix: Replace controls[1].note and its rendered copy with: 'To resume every device, turn on Resume updates for all rolled back devices, then select Resume for All devices on the same pane.' | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback
 -->

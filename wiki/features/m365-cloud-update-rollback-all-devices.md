@@ -110,15 +110,17 @@ changes:
     note: "New briefing: tenant-wide rollback in cloud update, its admin centre paths, roles, licensing and audit, and how it now differs from the roadmap on resuming devices."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 55 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 60 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-23"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 53
+  claims: 60
+  confirmed: 58
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -220,11 +222,11 @@ cost: Low. Rollback is part of cloud update, which needs one of the plans on its
 impact: Low. Only cloud update administrators see the option. When one of them uses it, every eligible Monthly Enterprise Channel user gets an older version of their Office apps.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Rollback reads no new data and makes no change to data exposure. | Found: Searched: '"cloud update" "rollback" "data"'; '"cloud update" "rollback" "no new data"'. Opened cloud-update-pause-rollback and cloud-update-prepare; read overview results. None states that rollback reads no new data. | Fix: Replace 'No change: rollback changes the installed Office version and reads no new data.' with 'Rollback changes the installed Office version.' Keep the following documented Inventory-matching sentence.
-- [unsupported, major] Risk assessment: Change & support; Governance guidance: At rollout / behaviour: Users may see Office features disappear after this rollback. | Found: Searched: '"rollback" "features" "Monthly Enterprise"'; '"Microsoft 365 Apps" "rollback" "lose" "features"'. Read Pause and rollback and update-channel results. Feature loss is documented for channel changes, not this rollback. | Fix: Remove 'Users may see Office features disappear after rollback, and' from Risk assessment, capitalising the remaining sentence. Remove 'and that recent Office features may disappear' from Governance guidance.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: Rollback reads no new data, so data exposure does not change. | Found: Searched: '"cloud update" "rollback" "no new data"'. Read Pause and rollback, Prepare to use cloud update, and cloud update overview search excerpts; none states that rollback reads no new data. | Fix: Replace 'No change: rollback changes the installed Office version and reads no new data.' with 'Rollback changes the installed Office version.' Keep the following Inventory-matching sentence.
+- [unsupported, major] Risk assessment: Change & support; Governance guidance: At rollout / behaviour: Users may see Office features disappear after this rollback. | Found: Searched: '"Monthly Enterprise" "rollback" "features"'. Read Pause and rollback, cloud-update-enhancements, and update-channel overview excerpts. They describe rollback and feature releases but do not state that this rollback removes features. | Fix: Replace 'Users may see Office features disappear after rollback, and rollback can take up to 24 hours to reach devices.' with 'Rollback can take up to 24 hours to reach devices.' Remove 'and that recent Office features may disappear' from Governance guidance.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].api; Governance controls / command: POST /v1.0/roleManagement/directory/roleAssignments assigns the directory role governing cloud update access. | Found: Use the Create unifiedRoleAssignment API to assign the role. ... POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments ... "roleDefinitionId": "<ID of role definition>" | Fix: Keep the call unchanged. Add to controls[3].note: 'The request body sets roleDefinitionId to the Office Apps Administrator role definition ID.' The cited role-assignment page documents this property. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
+- [supported, minor] controls[3].api; controls[3].note; Governance controls / command: POST /v1.0/roleManagement/directory/roleAssignments assigns the directory role governing access to cloud update. | Found: Use the [Create unifiedRoleAssignment] ... API to assign the role. ... POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments ... "roleDefinitionId": "<ID of role definition>" | Fix: Keep the call unchanged. Add to controls[3].note: 'The request body sets roleDefinitionId to the Office Apps Administrator role definition ID.' Mirror the note in the rendered table. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
 -->

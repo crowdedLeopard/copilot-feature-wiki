@@ -89,15 +89,17 @@ changes:
     note: "Corrected the launch wording to the roadmap's current status and target, narrowed the risk rationale, and gave the full Exchange admin center path to the Contacts policy setting."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-11"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 44
+  confirmed: 44
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -97,17 +97,19 @@ changes:
     note: "Added Message Center notice MC1588807: Site Builder is on by default for eligible users with no separate admin setting, GA rollout from mid-December 2026; added the readiness guide's label for Restricted Content Discovery; removed an unsupported checklist item."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 100 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-12"
+  status: "verified-with-gaps"
+  date: "2026-12-23"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 100
-  confirmed: 100
+  claims: 97
+  confirmed: 96
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "351e4e0028b98d42e21c6c2e91eb9411"
 ---
@@ -217,4 +219,10 @@ Three controls apply today to Copilot in SharePoint. MC1588807 says there is no 
 risk: Medium. After a user selects Confirm, Copilot creates the site, lists, libraries, pages and sample content itself; permission and sharing set-up are unsupported in preview, so new sites need review before sharing.
 cost: Variable. Learn lists creating entire sites and solutions as advanced work that consumes Copilot Credits, while the Create sites with AI page names a Microsoft Copilot licence as its licence prerequisite; a rate for this feature is not yet published.
 impact: Medium. The preview page requires a Copilot licence, permission to create sites and tenant preview enablement using All Sites or Exclude Selected Sites; the Get started page lists creating entire sites under capabilities requiring Copilot Credits.
+-->
+
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist asks readers to check automatic service coverage, but the controls table covers spending-policy limits and billing method rather than that option. | Found: check whether Allow new agents and services as they become available is on for existing policies ... Copilot Credits limits and billing method for the spending policy covering advanced work in SharePoint | Fix: The automatic-service-coverage checklist step has no corresponding table control. Replace the first At rollout bullet with: "Create or review the spending policy in the Microsoft 365 admin center." Keep the documented automatic-coverage explanation in Cost and licensing.
 -->

@@ -34,6 +34,9 @@ sources:
   - title: "Manage Microsoft feedback for your organization"
     url: "https://learn.microsoft.com/privacy/microsoft-365/feedback/feedback-manage"
     kind: "learn"
+  - title: "Add-VivaModuleFeaturePolicy"
+    url: "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 496655"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=496655"
     kind: "roadmap"
@@ -66,7 +69,7 @@ controls:
     note: "Not in the Viva feature access management feature list at the time of writing (December 2026); dashboard access is the nearest control."
 confidence: "high"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-23"
 roadmapModified: "2026-03-27T22:15:31"
 changes:
   - date: "2026-12-04"
@@ -77,19 +80,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 67 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-23"
+    note: "Corrected the risk assessment: the card's figures are described as Learn gives them, and unsupported no-change statements on identity and actions were removed; added the cmdlet reference to sources."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-23"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 64
-  unconfirmed: 3
+  claims: 65
+  confirmed: 65
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "8632362ca8a680f885d2aa1596d71c34"
+  attempts: 0
+  hash: "cc9bed001e590a71136531a98f78b3f8"
 ---
 
 ## What's changing
@@ -109,13 +116,13 @@ If nobody acts, the card appears for everyone who already has dashboard access. 
 ## Risk assessment
 
 **Data exposure**
-- The card shows aggregated counts and percentages of thumbs up and thumbs down reactions. Group breakdowns are hidden for groups smaller than the minimum group size (default 10, settable down to five), which is the control for re-identification risk.
+- The card shows the aggregated percentage and count of positive reactions (thumbs up) out of all reactions (thumbs up and thumbs down). Group breakdowns are hidden for groups smaller than the minimum group size (default 10, settable down to five), which is the control for re-identification risk.
 
 **Security & identity**
-- No change to identity or permissions. Who sees the card is decided by Copilot Dashboard access, which is granted automatically to eligible leaders and can be changed by an admin.
+- Who sees the card is decided by Copilot Dashboard access, which is granted automatically to eligible leaders and can be changed by an admin.
 
 **Autonomy & actions**
-- No change: the feature is a report and takes no action.
+- Microsoft documents the feature as a Satisfaction rate card reporting user reactions to Copilot responses.
 
 **Change & support**
 - Leaders may read a low rate as a product failure. The rate depends on how many users press thumbs up or down at all, so a small, self-selected sample can swing it; expect questions to the Copilot service owner.
@@ -181,13 +188,8 @@ cost: None. Microsoft Learn states the Copilot Dashboard is available with a Mic
 impact: Low. Only people with Copilot Dashboard access, such as leaders enabled automatically and those an admin adds, see the new card.
 -->
 
-<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The card shows aggregated counts and percentages of both thumbs-up and thumbs-down reactions. | Found: Searched: '"Satisfaction rate" "Copilot" "thumbs down" count percentage identity permissions actions'; read the dashboard Impact definition and interpretation guidance. They specify the positive-reaction count and percentage, not separate negative-reaction figures. | Fix: Replace the first Data exposure sentence with: 'The card shows the aggregated percentage and count of positive reactions (thumbs up) out of all reactions (thumbs up and thumbs down).' See https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard#impact.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The feature makes no change to identity or permissions. | Found: Searched: '"Copilot Dashboard" "satisfaction rate" "permissions"'; read the dashboard Impact section, automatic-access documentation and settings page. They describe dashboard access but do not state that this feature changes no identity or permissions. | Fix: Remove 'No change to identity or permissions.' Keep the following sentence about Copilot Dashboard access, which the cited documentation supports.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action and introduces no change in actions. | Found: Searched: '"Copilot Dashboard" "satisfaction rate" "actions"'; read the dashboard Impact description and settings page. They describe a reporting card, but do not give the categorical no-action or unchanged-behavior assurance. | Fix: Replace the bullet with: 'Microsoft documents the feature as a Satisfaction rate card reporting user reactions to Copilot responses.' See https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard#impact.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls table / command: Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId "Viva Insights web app" -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone disables the web app tenant-wide. | Found: The Everyone switch specifies that the policy applies to all users in the organization. You don't need to specify a value with this switch. | Fix: Add https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy to sources. The existing settings page supplies the feature identifier and policy values; this reference confirms the cmdlet and parameters. Keep the command unchanged. | Source: https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy
-- [supported, minor] controls[0].note; Scope: Roles; Governance controls table / role: The dashboard settings page assigns access management to the AI Administrator. | Found: ## Enable or disable the Viva Insights web app *Applies to: AI Administrator* | Fix: Append to controls[0].note: 'The settings page names AI Administrator; the feature-access table lists Global admin for the Viva Insights web app.' The differing table is at https://learn.microsoft.com/viva/feature-access-management#viva-features-management. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] controls[0].note; Governance controls table / role: An AI Administrator can manage the Viva Insights web app feature access control. | Found: The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level | Fix: Add to controls[0].note: 'The dashboard settings article names AI Administrator for this control; the feature access management table lists Global admin for Viva Insights web app (https://learn.microsoft.com/viva/feature-access-management).' | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

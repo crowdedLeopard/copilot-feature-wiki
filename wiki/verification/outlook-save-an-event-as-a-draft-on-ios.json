@@ -3,7 +3,7 @@
   "roadmapId": 545895,
   "title": "Outlook for iOS: save a calendar event as a draft and send it later",
   "status": "verified",
-  "date": "2026-12-11",
+  "date": "2026-12-23",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 39,
-    "confirmed": 39,
+    "claims": 38,
+    "confirmed": 38,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: its release details match the roadmap, and Microsoft's release notes confirm saving an event as a draft on iOS. The licensing description matches the Outlook mobile FAQ; independent searches found no documented feature-specific admin switch, charge or details about draft storage and visibility.",
+  "summary": "The briefing agrees with the roadmap record and Microsoft's Outlook mobile documentation. The licensing statements are supported, and targeted searches found no documented administrator control for saving event drafts or answers to the draft-storage and visibility questions.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Why it matters; Governance guidance; changes",
+      "where": "title; summary; What's changing; Governance guidance",
       "type": "behaviour",
-      "claim": "Outlook for iOS lets users save an event invitation as a draft, return to edit it and send it later.",
+      "claim": "Outlook for iOS lets users save a calendar event as a draft.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
       "quote": "You can now save an event as a draft so you can make edits and send it when you are ready.",
@@ -37,6 +37,28 @@
     },
     {
       "n": 2,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "The roadmap describes beginning a meeting invitation and returning to it later without sending it immediately.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature allows users to begin composing a meeting and return to it later without sending the invite immediately",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions; rationale: impact",
+      "type": "behaviour",
+      "claim": "The user edits the draft and chooses when to send the invitation rather than the draft sending itself.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "You can now save an event as a draft so you can make edits and send it when you are ready.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "front matter: status; summary; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -47,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 5,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -58,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 6,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is January CY2026.",
@@ -69,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -80,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -91,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists iOS only, without listing Android, Windows, Mac or the web.",
+      "claim": "The roadmap lists iOS as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"iOS\"]",
@@ -102,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 10,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-03-16T23:00:10.",
+      "claim": "The roadmap record was modified on March 16, 2026 at 23:00:10.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-03-16T23:00:10\"",
@@ -113,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 11,
       "where": "What's changing",
       "type": "record",
       "claim": "The description contains a February 13, 2026 update saying rollout had not completed.",
@@ -124,32 +146,32 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing; Governance guidance; changes",
-      "type": "date",
-      "claim": "The release notes entry introducing event drafts is dated February 13, 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
-      "quote": "## February 13, 2026\n\n*Build 5.2605.0*\n\n### Feature updates\n\n### iOS",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The release notes associate the feature with Build 5.2605.0.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
-      "quote": "## February 13, 2026\n\n*Build 5.2605.0*\n\n### Feature updates\n\n### iOS",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 12,
-      "where": "What's changing; Scope",
+      "where": "What's changing; changes; Governance guidance: Before rollout",
+      "type": "date",
+      "claim": "The Outlook mobile release notes announce event drafts under February 13, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "## February 13, 2026\n\n*Build 5.2605.0*\n\n### Feature updates\n\n### iOS\n\n- Improved keyboard support in action sheet customization.\n- You can now save an event as a draft so you can make edits and send it when you are ready.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
       "type": "availability",
-      "claim": "The release notes list saving an event as a draft under iOS, not Android.",
+      "claim": "The release-notes entry identifying event drafts is Build 5.2605.0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "## February 13, 2026\n\n*Build 5.2605.0*\n\n### Feature updates\n\n### iOS\n\n- Improved keyboard support in action sheet customization.\n- You can now save an event as a draft so you can make edits and send it when you are ready.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope: Platforms",
+      "type": "availability",
+      "claim": "The release notes list the event-draft update under iOS, not Android.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
       "quote": "### iOS\n\n- Improved keyboard support in action sheet customization.\n- You can now save an event as a draft so you can make edits and send it when you are ready.",
@@ -157,9 +179,9 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "Scope",
-      "type": "behaviour",
+      "n": 15,
+      "where": "Scope: Rollout",
+      "type": "availability",
       "claim": "Microsoft makes Outlook mobile updates available weekly.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
@@ -168,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Risk assessment: Change & support; Scope",
-      "type": "behaviour",
-      "claim": "Features can roll out gradually, so release-note publication does not mean every user immediately has the feature.",
+      "n": 16,
+      "where": "What's changing; Risk assessment: Change & support; Scope: Rollout",
+      "type": "availability",
+      "claim": "Outlook mobile features often roll out gradually, so an announced feature may reach users after the app update.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
       "quote": "We often roll out features (and sometimes fixes) over a period of time. This allows us to ensure that things are working smoothly before releasing the feature to a wider audience.",
@@ -179,43 +201,109 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: defaultState; summary; Why it matters; Governance controls; rationale: impact",
+      "n": 17,
+      "where": "front matter: defaultState; Why it matters; Governance controls",
       "type": "default",
-      "claim": "The feature is user-opt-in: users choose to save drafts, with no documented administrator enablement prerequisite.",
+      "claim": "The default state is user-opt-in: users choose whether to save an event as a draft.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
-      "quote": "You can now save an event as a draft so you can make edits and send it when you are ready.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "controls[0]: ui and api; summary; Risk assessment; Governance controls",
-      "type": "absence",
-      "claim": "As of December 2026, no admin UI setting or app configuration key governing event drafts on iOS is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Outlook\" \"iOS\" \"draft\" \"event\" \"disable\". Read Outlook mobile app configuration reference, including configuration keys, and release notes; no admin UI setting or app configuration key for event drafts found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "The included licensing model uses the Outlook mobile app's existing licence requirement, with nothing separately published for this option.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
-      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "quote": "You can now save an event as a draft so you can make edits and send it when you are ready. Searched: Outlook iOS draft meeting admin; Outlook draft events disable PowerShell configuration. Opened app configuration and Set-OrganizationConfig; no feature switch found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
+      "where": "controls[0] (ui and api null); summary; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "As of December 2026 Microsoft documents no admin UI setting or automation control for enabling or disabling this draft option, so no feature-specific admin configuration is required.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS draft meeting admin; Outlook draft events disable PowerShell configuration. Opened Outlook mobile release notes, Outlook mobile app configuration, and Exchange PowerShell Set-OrganizationConfig; no control for the draft option found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented where this iOS draft event is kept or appears.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS draft event mailbox sync delegates; Outlook iOS draft event. Opened Outlook mobile release notes and FAQ; results described mail drafts, other clients, or general calendar sync, not storage or location of this iOS event draft.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether this iOS draft event synchronizes to other Outlook clients.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS draft event mailbox sync delegates; Outlook iOS draft event. Opened Outlook mobile release notes and FAQ; hybrid-authentication results discuss Draft messages, not this event-draft feature's cross-client synchronization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether attendees can see this draft before it is sent.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS save event draft calendar admin disable configuration Exchange PowerShell draft meetings sync mailbox delegates; Outlook iOS draft event mailbox sync delegates. Read release-notes entry and FAQ; no attendee-visibility statement for this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether calendar delegates can see this iOS draft event.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS draft event mailbox sync delegates. Opened Outlook mobile release notes and FAQ; results about delegate mailboxes, protected email, and reminder issues did not establish delegate visibility of this event-draft feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft describes no new data reach for this option beyond the meeting the user is composing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS save event draft calendar admin disable configuration Exchange PowerShell draft meetings sync mailbox delegates. Read roadmap, release-notes feature entry and Outlook mobile FAQ; no new data-access mechanism described for event drafts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft describes no new sign-in, permission, or identity requirement for this option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook save an event as a draft license subscription permissions; Outlook iOS draft meeting admin. Opened release notes and Outlook mobile FAQ; no additional authentication or permission requirement for event drafts found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.model and notes; cost; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The draft option is included as an Outlook mobile app feature under the app's qualifying licence rather than a separately licensed product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Outlook for iOS and Android is free for consumer usage.",
+      "claim": "Outlook for iOS and Android is free for consumer use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
       "quote": "Outlook for iOS and Android is free for consumer usage from the iOS App store and from Google Play.",
@@ -223,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 27,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The FAQ generally requires commercial users to have an Office 365 or Microsoft 365 subscription including desktop applications, subject to its smaller-screen allowance.",
+      "claim": "The FAQ generally requires commercial users to have an Office 365 or Microsoft 365 subscription including the Office desktop applications, subject to its smaller-screen exception.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
       "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
@@ -234,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 28,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The FAQ names Apps for Business, Business Standard, Apps for enterprise, Enterprise E3 and Enterprise E5 as qualifying subscriptions.",
+      "claim": "The FAQ names Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3 and Office 365 Enterprise E5.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
       "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3, Office 365 Enterprise E5",
@@ -245,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 29,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Corresponding Government and Education versions of the listed plans also qualify.",
+      "claim": "Corresponding Government and Education versions of those plans qualify.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
       "quote": "or the corresponding versions of those plans for Government or Education.",
@@ -256,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 30,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The FAQ permits E1, F1, A1, Business Basic and Exchange Online-only subscribers to use the app on integrated screens measuring 10.1 inches diagonally or less.",
+      "claim": "The FAQ permits E1, F1, A1, Business Basic and Exchange Online-only licences on devices with integrated screens measuring 10.1 inches diagonally or less.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
       "quote": "devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
@@ -267,145 +355,57 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 31,
       "where": "front matter: licensing.notes; Cost and licensing: Meter",
       "type": "absence",
-      "claim": "No separate licence specific to saving events as drafts is published.",
+      "claim": "Microsoft publishes no licence requirement specific to saving event drafts.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Outlook\" \"iOS\" \"draft\" \"event\" license price charge. Read Outlook mobile FAQ licensing section and release notes; found the app-level licence requirement, not a separate event-draft licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "The FAQ and release notes publish no meter for saving events as drafts.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Outlook\" \"iOS\" \"draft\" \"event\" license price charge. Read Outlook mobile FAQ and release notes; no event-draft meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "No separate charge for saving events as drafts is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Outlook\" \"iOS\" \"draft\" \"event\" license price charge. Read Outlook mobile FAQ and release notes; neither names a separate draft-event charge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "Cost is rated none because this is an option inside the already licensed Outlook mobile app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
-      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented where this iOS draft event is kept or appears.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Outlook\" \"iOS\" \"draft\" \"event\" storage sync delegates attendees. Read Outlook mobile release notes and FAQ; results about mail drafts, Windows meetings and hybrid mail sync do not establish this iOS event-draft storage behaviour.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether this iOS draft event syncs to other Outlook clients.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Outlook\" \"iOS\" \"draft\" \"event\" storage sync delegates attendees. Read Outlook mobile release notes and FAQ; mail-draft and hybrid-authentication results do not state whether this iOS meeting draft syncs across Outlook clients.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether attendees can see this draft before it is sent.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Outlook\" \"iOS\" \"draft\" \"event\" storage sync delegates attendees. Read Outlook mobile release notes and FAQ; no passage establishes attendee visibility of an unsent iOS event draft.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether delegates or calendar-access holders can see an unsent iOS draft meeting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Outlook\" \"iOS\" \"draft\" \"event\" storage sync delegates attendees. Read Outlook mobile release notes and FAQ; delegate reminders and Windows meeting-draft results do not establish visibility of this iOS event draft.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft describes no new data access for this option.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Outlook\" \"iOS\" \"draft\" \"event\" storage sync delegates attendees; Outlook iOS draft meeting event saved draft automatic send permissions sign-in. Read Outlook mobile release notes and FAQ; no new feature-specific data access described.",
+      "quote": "Searched: Outlook save an event as a draft license subscription permissions. Opened Outlook mobile FAQ licensing section and release-notes entry; they give the app's general entitlement and announce drafts without a separate draft-event licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Risk assessment: Security & identity",
+      "where": "Cost and licensing: Meter",
       "type": "absence",
-      "claim": "Microsoft describes no new sign-in requirement for this option.",
+      "claim": "The FAQ and release notes publish no separate meter for saving events as drafts.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook iOS draft meeting event saved draft automatic send permissions sign-in. Read Outlook mobile release notes and FAQ; no new sign-in requirement for event drafts found.",
+      "quote": "Searched: Outlook save an event as a draft license subscription permissions. Opened Outlook mobile FAQ and release notes, including the draft-event entry; searched their text for licensing, draft, meter, charge and price; no draft-event meter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Risk assessment: Security & identity; rationale: risk",
+      "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft describes no new permission requirement for this option.",
+      "claim": "The FAQ and release notes publish no separate charge for saving events as drafts.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook iOS draft meeting event saved draft automatic send permissions sign-in. Read Outlook mobile release notes and FAQ; no new permission requirement for event drafts found.",
+      "quote": "Searched: Outlook save an event as a draft license subscription permissions. Opened Outlook mobile FAQ and release notes, including the draft-event entry; searched their text for licensing, draft, meter, charge and price; no separate draft-event charge found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft describes no new identity for this option.",
+      "where": "Scope: Other Outlook clients; Open questions",
+      "type": "record",
+      "claim": "The roadmap item does not list Android, Windows, Mac, or the web.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook iOS draft meeting event saved draft automatic send permissions sign-in. Read Outlook mobile release notes and FAQ; no new identity associated with event drafts found.",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"iOS\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Risk assessment: Autonomy & actions; Why it matters; rationale: risk and impact",
-      "type": "behaviour",
-      "claim": "Saving the meeting as a draft defers sending until the user chooses to send it, rather than automatically sending the invitation.",
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The Outlook mobile app configuration reference describes app settings administrators can deliver through Microsoft Intune.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "This feature allows users to begin composing a meeting and return to it later without sending the invite immediately",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "Outlook for iOS and Android supports app settings that allow unified endpoint management (UEM) administrators (using tools such as Microsoft Intune) and Microsoft 365 or Office 365 administrators to customize the behavior of the app.",
       "severity": null,
       "fix": null
     },
@@ -413,18 +413,7 @@
       "n": 36,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The app configuration reference documents Outlook mobile settings administrators can deliver through Microsoft Intune.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
-      "quote": "If you're using Microsoft Intune as your mobile app management provider, the following steps allow you to create a managed apps app configuration policy. After the configuration is created, you can assign its settings to groups of users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The app configuration reference lists Sync Calendars.",
+      "claim": "The app configuration reference includes a setting called Sync Calendars.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
       "quote": "For **Sync Calendars**, choose from the available options: **Not configured** (default), **On** (app default), and **Off**.",
@@ -432,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 37,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The app configuration reference lists Calendar Notifications.",
+      "claim": "The app configuration reference includes a setting called Calendar Notifications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
       "quote": "For **Calendar Notifications**, choose from the available options: **Not configured** (default) and **Allowed**.",
@@ -443,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 38,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The app configuration reference lists Allow Calendar Sync.",
+      "claim": "The app configuration reference includes a setting called Allow Calendar Sync.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
       "quote": "For **Allow Calendar Sync**, choose from the available options: **Not configured** (default), **Yes** (app default), and **No**.",
@@ -455,7 +444,7 @@
     }
   ],
   "precheck": {
-    "at": "2026-12-11T20:10:18.454Z",
+    "at": "2026-12-23T08:27:06.585Z",
     "summary": {
       "links": 4,
       "unreachable": 0,
@@ -490,5 +479,12 @@
     "controlChecks": [],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-11",
+      "status": "verified",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

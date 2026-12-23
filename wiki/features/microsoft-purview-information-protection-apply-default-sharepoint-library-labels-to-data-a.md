@@ -151,15 +151,17 @@ changes:
     note: "Corrected after verification: removed the After rollout step to edit the site selection, which had no control row; added the encryption page as a source; status text now says Rolling out, as the roadmap record does."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
 version: 8
 verification:
   status: "verified"
-  date: "2026-12-12"
+  date: "2026-12-23"
   version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 79
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
   contradicted: 0
   attempts: 0

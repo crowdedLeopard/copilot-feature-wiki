@@ -88,15 +88,17 @@ changes:
     note: "New briefing: launched switch from the Clipchamp camera to the video editor, with Clipchamp licence inclusion and the service plan and label controls that apply."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-23"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -194,8 +196,10 @@ cost: Low. Clipchamp Standard, which covers webcam recording and the editor's tr
 impact: Low. Noticed by people who record with the Clipchamp camera; the roadmap item describes no change for anyone else.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / applicability: Existing OneDrive and SharePoint file governance applies to Clipchamp video files and editing projects. | Found: Video files and editing projects you own are stored in your OneDrive/SharePoint and can get managed like any other file type. | Fix: Add https://learn.microsoft.com/clipchamp/ to sources and cite it for the statement that existing OneDrive and SharePoint file governance applies to video files and editing projects. | Source: https://learn.microsoft.com/clipchamp/
+- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / applicability: Existing OneDrive and SharePoint file governance, including sharing and retention, applies to video files and editing projects. | Found: Video files and editing projects you own are stored in your OneDrive/SharePoint and can get managed like any other file type. | Fix: Add https://learn.microsoft.com/clipchamp/ to sources and cite it for the statement that existing OneDrive and SharePoint file governance applies to video files and editing projects. | Source: https://learn.microsoft.com/clipchamp/
+- [supported, minor] controls[2].note; Why it matters; Risk assessment: Data exposure; Governance controls / applicability: EnableSensitivityLabelForVideoFiles controls whether Clipchamp applies or changes project sensitivity labels. | Found: `EnableSensitivityLabelForVideoFiles` controls whether Clipchamp applies or changes project labels and whether MP4 exports inherit the project's label. | Fix: Qualify project-label statements with 'After the update announced in MC1454399 reaches the tenant'. The already-cited https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant says: 'Before the change reaches your tenant, EnableSensitivityLabelForVideoFiles doesn't control project labeling in the Clipchamp editor.' Add: 'The published rollout schedule does not confirm availability for an individual tenant.' | Source: https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files
+- [supported, minor] controls[2].note; Risk assessment: Data exposure; Governance controls / applicability: EnableSensitivityLabelForVideoFiles controls whether MP4 exports inherit the Clipchamp project's label. | Found: `EnableSensitivityLabelForVideoFiles` controls whether Clipchamp applies or changes project labels and whether MP4 exports inherit the project's label. | Fix: Qualify export-inheritance statements with 'After the update announced in MC1454399 reaches the tenant'. The already-cited https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant states that before the update, 'Even when the value is $false, Clipchamp can apply your organization's default sensitivity label to a project, and MP4 exports can inherit the project's label.' | Source: https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files
 -->
