@@ -112,15 +112,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-23"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 91
+  claims: 79
+  confirmed: 78
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -227,10 +229,10 @@ cost: Variable. No separate charge for the view is published, but the credits it
 impact: Medium. Makers notice it: it puts credit figures beside their agents, and those figures will not match every admin report.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Licensing > Products > Copilot Studio > Summary > Manage Agents reaches the agent limit management page. | Found: On the **Summary** tab, select **Manage Agents**. The **Agents** page appears ... You can set a monthly limit for any agent directly from this page. | Fix: Extend controls[0].ui.path and its rendered counterpart to 'Licensing > Products > Copilot Studio > Summary > Manage Agents > agent > Set limit'. The already-cited https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness gives the final agent selection and Set limit steps. | Source: https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Licensing > Products > Copilot Studio > Summary > Copilot Studio > Manage Copilot Credits reaches environment allocations. | Found: Under the **Copilot Studio** heading, select **Manage Copilot Credits** or **Manage sessions**. ... In the allocation panel, select an environment and specify the number of Copilot Credits to allocate in the **Copilot Credits** textbox. | Fix: Extend controls[1].ui.path and its rendered counterpart to 'Licensing > Products > Copilot Studio > Summary > Copilot Studio > Manage Copilot Credits > environment > Copilot Credits'. Add to its note: 'In the same pane, under Capacity overages, Draw from the available capacity in my tenant controls tenant-capacity draw.' Both are documented at https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity. | Source: https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist recommends checking the Power Platform consumption report, but the controls table has no reporting row. | Found: Compare a maker's Monitor figure with the Power Platform admin center consumption report for the same agent and period. The table lists only Monthly Copilot Credit limit and Credits allocated to an environment. | Fix: The first After rollout checklist bullet's Power Platform admin center consumption report has no corresponding controls-table row. Remove that checklist bullet without adding a row; retain the supported billed-versus-non-billed explanation in Risk assessment.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Power Platform admin center > Licensing > Products > Copilot Studio > Summary > Manage Agents reaches agent monthly-limit management. | Found: On the Summary tab, select Manage Agents. The Agents page appears ... You can set a monthly limit for any agent directly from this page. | Fix: Extend controls[0].ui.path and the rendered path to 'Licensing > Products > Copilot Studio > Summary > Manage Agents > agent > Set limit'. The already-cited https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness documents selecting the agent and Set limit. | Source: https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Power Platform admin center > Licensing > Products > Copilot Studio > Summary > Copilot Studio > Manage Copilot Credits reaches environment allocations and overage settings. | Found: Under the Copilot Studio heading, select Manage Copilot Credits or Manage sessions. In the allocation panel, select an environment and specify the number of Copilot Credits to allocate in the Copilot Credits textbox. | Fix: Extend controls[1].ui.path and the rendered path to 'Licensing > Products > Copilot Studio > Summary > Copilot Studio > Manage Copilot Credits > environment > Copilot Credits'. Add to its note: 'In the same pane, under Capacity overages, Draw from the available capacity in my tenant controls tenant-capacity draw.' Source: https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity. | Source: https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks readers to check a Power Platform consumption report that has no corresponding controls-table row. | Found: Compare a maker's Monitor figure with the Power Platform admin center consumption report for the same agent and period. The table contains only monthly agent limits and environment credit allocations. | Fix: Remove the first After rollout checklist bullet, which asks readers to compare Monitor with the Power Platform admin center consumption report, without adding a row. Retain the supported billed-versus-non-billed explanation in Risk assessment.
 -->

@@ -89,7 +89,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Defender portal"
-      path: "Cloud apps > Policies > Policy management > All policies"
+      path: "Cloud apps > Policies > Policy management > All policies > file policy > Disabled"
       docs: "https://learn.microsoft.com/defender-cloud-apps/migrate-file-policies-to-purview"
     api: null
     note: "Retiring: non-Microsoft workloads 30 April 2027. Set each to Disabled after its Purview replacement is validated. Migration tool not available in government clouds."
@@ -110,19 +110,23 @@ changes:
     note: "First briefing for the GCC, GCC High and DoD roadmap item: dedicated DLP and auto-labeling locations, pay-as-you-go billing and the file policy retirements without a government migration tool."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 82 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-23"
+    note: "Corrected: Why it matters now says Microsoft 365 and non-Microsoft locations need separate DLP and auto-labeling policies; extended the Defender file policy path to the Disabled state; removed checklist steps that had no control row."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-23"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 80
+  claims: 91
+  confirmed: 90
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "7bd24e9939ff209160da4e7c7b8daa9d"
+  contradicted: 1
+  attempts: 0
+  hash: "1010fa5223d35cf948fd9c0ce1c51417"
 ---
 
 ## What's changing
@@ -135,7 +139,7 @@ The roadmap item is In development, with a General Availability target of March 
 
 ## Why it matters
 
-This puts sensitive files in Box, Google Workspace and the other listed apps under the same Purview policy framework as Microsoft 365 locations, so a government tenant can run one set of DLP and labeling rules across both. Nothing applies until an administrator connects an app and creates a policy. The pressure comes from the retirements: government tenants that protect these apps today with Defender for Cloud Apps file policies or the Instances location face retirement dates of 6 January 2027 and 30 April 2027, while this item targets March CY2027 and the migration tool does not cover their clouds.
+This puts sensitive files in Box, Google Workspace and the other listed apps under the same Purview policy framework as Microsoft 365 locations, but non-Microsoft and Microsoft 365 locations require separate DLP and auto-labeling policies. Nothing applies until an administrator connects an app and creates a policy. The pressure comes from the retirements: government tenants that protect these apps today with Defender for Cloud Apps file policies or the Instances location face retirement dates of 6 January 2027 and 30 April 2027, while this item targets March CY2027 and the migration tool does not cover their clouds.
 
 It also brings a consumption bill. Purview bills non-Microsoft 365 data sources pay-as-you-go through an Azure subscription, and an asset is counted when it sits in a policy's scope whether or not it matches, so a broadly scoped policy on a large Box or Google Workspace estate carries a cost.
 
@@ -192,14 +196,12 @@ It also brings a consumption bill. Purview bills non-Microsoft 365 data sources 
 
 - Connect each app through its Defender for Cloud Apps connector before creating a policy (row: app connectors).
 - Create DLP policies with the Custom template, scoped to specific instances first (row: DLP policy).
-- Publish the sensitivity labels, then create auto-labeling policies for Box or Google Workspace (row: auto-labeling policy).
+- Create auto-labeling policies for Box or Google Workspace (row: auto-labeling policy).
 - Leave a new policy turned off or narrowly scoped at first, because simulation mode isn't supported.
 
 ### After rollout
 
-- Review policy matches in Activity explorer and the DLP alerts dashboard.
 - Disable each overlapping Defender file policy once its Purview replacement is on and validated, then delete it (row: Defender for Cloud Apps file policies).
-- Compare the Azure bill with the number of files in each policy's scope.
 
 ## Governance controls
 
@@ -211,7 +213,7 @@ It also brings a consumption bill. Purview bills non-Microsoft 365 data sources 
 <tr><td data-label="Control"><strong>DLP policy that applies to non-Microsoft connected apps</strong><br><small>Tenant</small><br><small class="controls__note">Preview page. Custom template and advanced rules only; no simulation mode. Role groups listed under Scope.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Loss Prevention › Policies › + Create policy › Enterprise applications &amp; devices › Custom › Custom policy › Choose where to apply the policy › app › Edit › Specific instances › + Include instance <a href="https://learn.microsoft.com/purview/dlp-non-microsoft-connected-applications" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Auto-labeling policy that applies labels in Box and Google Workspace</strong><br><small>Tenant</small><br><small class="controls__note">Preview page. Labels must be published first. No simulation mode.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information protection › Policies › Auto-labeling policies › + Create auto-labeling policy › Automatically apply labels only › Custom › Custom policy › Choose a label › Add › Choose locations where you want to apply the label <a href="https://learn.microsoft.com/purview/information-protection-non-microsoft-connected-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which non-Microsoft apps are connected to Defender for Cloud Apps, and so reachable by Purview</strong><br><small>Tenant</small><br><small class="controls__note">Prerequisite for every policy on these apps. Disabling a connector stops the instance consuming data. Each app has its own connector guide.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Cloud Apps › Connected apps › Connect an app <a href="https://learn.microsoft.com/defender-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Defender for Cloud Apps file policies that overlap the Purview policies</strong><br><small>Tenant</small><br><small class="controls__note">Retiring: non-Microsoft workloads 30 April 2027. Set each to Disabled after its Purview replacement is validated. Migration tool not available in government clouds.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Cloud apps › Policies › Policy management › All policies <a href="https://learn.microsoft.com/defender-cloud-apps/migrate-file-policies-to-purview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Defender for Cloud Apps file policies that overlap the Purview policies</strong><br><small>Tenant</small><br><small class="controls__note">Retiring: non-Microsoft workloads 30 April 2027. Set each to Disabled after its Purview replacement is validated. Migration tool not available in government clouds.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Cloud apps › Policies › Policy management › All policies › file policy › Disabled <a href="https://learn.microsoft.com/defender-cloud-apps/migrate-file-policies-to-purview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which Azure subscription Purview pay-as-you-go features bill to</strong><br><small>Tenant</small><br><small class="controls__note">Select the Azure subscription and resource group there. Global Administrator only. Page marked preview; government-cloud availability not stated.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Account details <a href="https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -236,13 +238,11 @@ cost: Variable. Microsoft's Purview billing models page puts non-Microsoft 365 d
 impact: Low. Compliance and security administrators who connect apps and build policies notice it; Learn says policy tips and user overrides are not supported, so users see no prompt in the apps.
 -->
 
-<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: first paragraph / applicability: A government tenant can run one set of DLP and labeling rules across both Microsoft 365 and non-Microsoft locations. | Found: Non-Microsoft app locations can be selected together, but they can't be combined with other locations like SharePoint, Exchange, SQL Server, Azure Storage or OneDrive in the same policy. | Fix: Replace the first sentence of Why it matters with: 'This puts sensitive files in Box, Google Workspace and the other listed apps under the same Purview policy framework as Microsoft 365 locations, but non-Microsoft and Microsoft 365 locations require separate DLP and auto-labeling policies.' Both dedicated-app preview pages explicitly prohibit combining these locations in one policy. | Source: https://learn.microsoft.com/purview/information-protection-non-microsoft-connected-apps
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Purview DLP route reaches the dedicated-app instance selector through Enterprise applications & devices and Custom policy. | Found: On What info do you want to protect?, choose the Enterprise applications & devices option. Select Custom > Custom policy, and then select Next. | Fix: Include the omitted wizard headings: 'Solutions > Data Loss Prevention > Policies > + Create policy > What info do you want to protect? > Enterprise applications & devices > Custom > Custom policy > Assign admin units > Choose where to apply the policy > app > Edit > Specific instances > + Include instance'. The printed choices are correct and no required branching choice is missing. | Source: https://learn.microsoft.com/purview/dlp-non-microsoft-connected-applications
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Purview auto-labeling route follows Automatically apply labels only and Custom policy to the location-selection page. | Found: On What type of auto-labeling policy do you want to create?, choose Automatically apply labels only. Select Custom > Custom policy > Next. | Fix: Include the omitted wizard headings: 'Solutions > Information protection > Policies > Auto-labeling policies > + Create auto-labeling policy > What type of auto-labeling policy do you want to create? > Automatically apply labels only > Custom > Custom policy > Choose a label to auto-apply > Choose a label > Choose a sensitivity label > label > Add > Assign admin units > Choose locations where you want to apply the label'. The existing choices and their order are supported. | Source: https://learn.microsoft.com/purview/information-protection-non-microsoft-connected-apps
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: Microsoft Defender portal > Cloud apps > Policies > Policy management > All policies reaches the policies to inventory and disable. | Found: In the Microsoft Defender portal, go to Cloud apps > Policies > Policy management. Select the All policies tab. | Fix: The route correctly reaches the policy list but stops before the Disabled setting described by the row. Extend it to 'Cloud apps > Policies > Policy management > All policies > file policy > Disabled'; retain the note that the policy is edited only after validating and turning on its Purview replacement. | Source: https://learn.microsoft.com/defender-cloud-apps/migrate-file-policies-to-purview
-- [contradicted, minor] Governance guidance: At rollout and After rollout / consistency: The governance checklist asks readers to publish labels, inspect monitoring dashboards and compare the Azure bill without corresponding control rows. | Found: Publish the sensitivity labels, then create auto-labeling policies for Box or Google Workspace Review policy matches in Activity explorer and the DLP alerts dashboard. Compare the Azure bill with the number of files in each policy's scope. | Fix: Remove 'Publish the sensitivity labels, then' from the At rollout bullet, retaining label publication as the prerequisite already stated in Scope and controls[1].note. Remove the After rollout bullets about Activity explorer/DLP alerts and comparing the Azure bill; these checklist controls have no rows. Do not add rows.
+- [supported, minor] What's changing; Scope / record: Roadmap item 568075 covers the corresponding feature for Worldwide. | Found: "id": 568075; "title": "Microsoft Purview: Data Loss Prevention - Data Security for non-Microsoft connected apps"; "clouds": ["Worldwide (Standard Multi-Tenant)"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=568075 to sources and cite it for the Worldwide statement; the linked wiki briefing is not primary evidence.
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance / admin-path: The printed Purview DLP wizard path reaches Specific instances and + Include instance. | Found: Go to Solutions > Data Loss Prevention > Policies > + Create policy. On What info do you want to protect?, choose the Enterprise applications & devices option. To apply the policy to specific instances, select Specific instances > + Include instance. | Fix: Include the omitted wizard headings in controls[0].ui.path and the rendered row: 'Solutions > Data Loss Prevention > Policies > + Create policy > What info do you want to protect? > Enterprise applications & devices > Custom > Custom policy > Assign admin units > Choose where to apply the policy > app > Edit > Specific instances > + Include instance'. The current selections are correct; only pass-through headings are omitted. | Source: https://learn.microsoft.com/purview/dlp-non-microsoft-connected-applications
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance / admin-path: The printed Purview auto-labeling wizard path reaches the dedicated location-selection page. | Found: On Choose a label to auto-apply, choose Choose a label. On Choose a sensitivity label, select all labels to include in the policy, and then select Add > Next. | Fix: Complete the pass-through headings and location selection in controls[1].ui.path and the rendered row: 'Solutions > Information protection > Policies > Auto-labeling policies > + Create auto-labeling policy > What type of auto-labeling policy do you want to create? > Automatically apply labels only > Custom > Custom policy > Choose a label to auto-apply > Choose a label > Choose a sensitivity label > label > Add > Assign admin units > Choose locations where you want to apply the label > app'. The existing path is correct but abbreviated and stops on the right page. | Source: https://learn.microsoft.com/purview/information-protection-non-microsoft-connected-apps
+- [contradicted, minor] Governance guidance: Before rollout, second bullet / consistency: The checklist's instruction to inventory Instances-scoped DLP policies is represented by its referenced control row. | Found: Inventory Defender for Cloud Apps file policies and any Instances-scoped DLP policies on these apps Referenced row: Defender for Cloud Apps file policies that overlap the Purview policies | Fix: Remove 'and any Instances-scoped DLP policies' from the second Before rollout bullet. The table covers Defender file policies and the new dedicated locations, not the retiring Instances policy control; do not add a control row as part of this correction.
 -->

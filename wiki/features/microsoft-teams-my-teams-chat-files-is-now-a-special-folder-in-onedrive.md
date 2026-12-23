@@ -43,6 +43,9 @@ sources:
   - title: "Set-CsTeamsFilesPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsfilespolicy?view=teams-ps"
     kind: "learn"
+  - title: "Get-CsTeamsFilesPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsfilespolicy?view=teams-ps"
+    kind: "learn"
 videos: []
 related: ["microsoft-teams-share-file-in-chat-with-external-users","ediscovery","sharing"]
 controls:
@@ -68,19 +71,23 @@ changes:
     note: "New briefing: the Microsoft Teams chat files folder in OneDrive becomes a special folder users can rename, targeted for February CY2027."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 34 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-23"
+    note: "Corrected the pre-rollout Teams Files policy check: Get-CsTeamsFilesPolicy lists the configured policies, not which users are assigned them."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 38 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-23"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 34
-  confirmed: 33
+  claims: 38
+  confirmed: 38
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "de169c76e9598d6f0b8f237428a78114"
+  contradicted: 0
+  attempts: 0
+  hash: "c53878ef273a642075a1868470f69edf"
 ---
 
 ## What's changing
@@ -131,7 +138,7 @@ Microsoft has not stated what happens on arrival, so plan on the assumption that
 ### Before rollout
 - Find helpdesk articles, user guides and runbooks that tell people to look in the Microsoft Teams chat files folder, and reword them so they still work after a rename.
 - List scripts and tools that locate chat attachments by the folder name in OneDrive, and have their owners plan for a renamed folder.
-- Check whether any users are on a Teams Files policy with NativeFileEntryPoints disabled (Get-CsTeamsFilesPolicy); those users do not see OneDrive and SharePoint upload points in Teams, so this change matters less to them.
+- Review the configured Teams Files policies with Get-CsTeamsFilesPolicy and note those with NativeFileEntryPoints disabled; these policies hide OneDrive and SharePoint upload points in Teams.
 
 ### At rollout
 - Confirm with a pilot account that, after renaming the folder, files shared in a new chat still land in it, before telling users they may rename it.
@@ -166,10 +173,4 @@ Microsoft Learn documents no tenant or user setting for renaming this folder at 
 risk: Low. The files stay in the sharer's OneDrive, where Microsoft says chat files are stored; the change lets users rename the folder that holds them, which affects findability rather than access.
 cost: Low. The only cost the sources show is helpdesk and communication time; Microsoft publishes no licence or meter specific to this change.
 impact: Low. Only users who choose to rename the folder, and the helpdesk staff who later look for their chat files, are likely to notice.
--->
-
-<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: Before rollout, third bullet / command: Get-CsTeamsFilesPolicy checks whether users are on a policy with NativeFileEntryPoints disabled. | Found: In Example 1, the Get-CsTeamsFilesPolicy cmdlet is called without any additional parameters; this returns a collection of all the teams files policies configured for use in your organization. | Fix: Replace the third Before rollout bullet with: 'Review the configured Teams Files policies with Get-CsTeamsFilesPolicy and note those with NativeFileEntryPoints disabled; these policies hide OneDrive and SharePoint upload points in Teams.' The cmdlet lists policy configurations, not user assignments; the existing cited Native File Upload policy page supports this narrower instruction. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsfilespolicy?view=teams-ps
 -->

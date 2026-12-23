@@ -94,15 +94,17 @@ changes:
     note: "Corrected the Change & support risk: it now says Microsoft Learn does not document a setting that restricts signers to typing or drawing, rather than that no such setting exists."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-11"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 57
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
   contradicted: 0
   attempts: 0

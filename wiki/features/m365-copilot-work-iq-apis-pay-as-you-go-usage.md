@@ -125,15 +125,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 117 statements confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 112 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-23"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 112
-  confirmed: 112
+  claims: 110
+  confirmed: 110
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -237,8 +239,8 @@ cost: Variable. Work IQ API use is metered in Copilot Credits, with no separate 
 impact: Low. Developers who build against the endpoints and the billing administrators who fund them notice it. The roadmap description describes no end-user change. Microsoft says customers using Work IQ API through custom or third-party agents need administrators to configure billing and access to continue using those solutions.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: defaultState; Why it matters: billing enablement / default: Work IQ API requires administrator billing opt-in before usage can begin. | Found: Before Work IQ usage can begin at GA on June 16, an administrator must enable consumptive billing. | Fix: Keep admin-opt-in for the documented manual setup, but replace the unqualified enablement sentence with: 'The June GA announcement requires administrator enablement of consumption-based billing. Newer guidance says eligible new Microsoft 365 Copilot Business purchases may instead have pay-as-you-go billing configured by default, with Microsoft creating the required Azure resources and a spending policy.' Add https://learn.microsoft.com/microsoft-365/commerce/usage-based-billing-faq-microsoft-365-copilot-business to sources; that page explicitly lists Work IQ APIs among eligible experiences. | Source: https://learn.microsoft.com/partner-center/announcements/2026-june#work-iq-api-and-consumptive-pricing-update
+- [supported, minor] front matter: defaultState; Why it matters: billing enablement / default: Work IQ API requires administrator billing opt-in before usage can begin. | Found: Before Work IQ usage can begin at GA on June 16, an administrator must enable consumptive billing. | Fix: Retain admin-opt-in for the documented manual setup, but replace the unqualified enablement sentence with: 'The June GA announcement requires administrator enablement of consumption-based billing. Newer guidance says eligible new Microsoft 365 Copilot Business purchases may instead have pay-as-you-go billing configured by default, with Microsoft creating the required Azure resources and applying a spending policy with default limits.' Cite https://learn.microsoft.com/microsoft-365/commerce/usage-based-billing-faq-microsoft-365-copilot-business, whose setup section states this exception and whose eligible services include Work IQ APIs. | Source: https://learn.microsoft.com/partner-center/announcements/2026-june#work-iq-api-and-consumptive-pricing-update
 -->

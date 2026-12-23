@@ -46,6 +46,9 @@ sources:
   - title: "Microsoft 365 Roadmap 583635"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=583635"
     kind: "roadmap"
+  - title: "Whether Copilot, including Cowork, can search the web (Microsoft 365 Apps admin center)"
+    url: "https://learn.microsoft.com/copilot/plan/manage-public-web-access#controls-available-to-manage-web-search"
+    kind: "learn"
   - title: "Whether Copilot, including Cowork, can search the web (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
     kind: "learn"
@@ -68,7 +71,7 @@ controls:
     ui:
       surface: "Microsoft 365 Apps admin center"
       path: "Customization > Policy Management > Policy configurations > Create > Configure Settings > Allow web search in Copilot"
-      docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+      docs: "https://learn.microsoft.com/copilot/plan/manage-public-web-access#controls-available-to-manage-web-search"
     api:
       kind: "graph"
       call: "POST /beta/admin/configurationManagement/configurationMonitors"
@@ -83,19 +86,23 @@ changes:
     note: "New briefing: Purview DLP for Cowork in GCC High, targeted for January CY2027, with the shared Copilot location, its licensing and the government web-search default."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 79 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-23"
+    note: "Corrected the docs link for the Allow web search in Copilot path to the web search controls page, and removed the simulation-mode and DLP-alert checklist steps that had no control row."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-23"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
+  claims: 77
   confirmed: 77
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "3a4abcfedfe9af1dc05f4e7918e5fa0b"
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "bdc5265c1e860ec5863b664d40b9287c"
 ---
 
 ## What's changing
@@ -160,12 +167,10 @@ Microsoft publishes no meter or separate charge for this DLP coverage at the tim
 - Decide whether to turn on **Allow web search in Copilot** (row 2), since the web-search DLP action only has work to do once web search is on.
 
 ### At rollout
-- Test new or changed rules in policy simulation mode, which Learn says is available for Cowork.
 - Keep SIT conditions and sensitivity-label conditions in separate rules.
 - Wait up to four hours after editing a policy before testing it in Cowork.
 
 ### After rollout
-- Review DLP alerts for the location and tune SITs that block ordinary Cowork prompts.
 - Tell Cowork users that files they upload into prompts are not checked by DLP.
 - Recheck the Learn page for when external-email blocking and the custom Policy Tips link reach Cowork.
 
@@ -177,7 +182,7 @@ Microsoft publishes no meter or separate charge for this DLP coverage at the tim
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>DLP policy at the Microsoft Copilot, Copilot Chat, and Copilot Cowork location</strong><br><small>Tenant</small><br><small class="controls__note">Role such as Purview Data Security AI Admin. The reference page's example is for the Microsoft 365 Copilot location and does not mention Cowork.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpCompliancePolicy -Name &quot;&lt;policy name&gt;&quot; -Locations $loc -EnforcementPlanes @(&quot;CopilotExperiences&quot;)</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot, including Cowork, can search the web</strong><br><small>Tenant</small><br><small class="controls__note">Preview TCM: mode applyOnce with resource microsoft.copilot.allowwebsearch; value 0 enables, 1 disables. Tenant-level policies only. GCC High uses config.office365.us.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Configure Settings › Allow web search in Copilot <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot, including Cowork, can search the web</strong><br><small>Tenant</small><br><small class="controls__note">Preview TCM: mode applyOnce with resource microsoft.copilot.allowwebsearch; value 0 enables, 1 disables. Tenant-level policies only. GCC High uses config.office365.us.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Configure Settings › Allow web search in Copilot <a href="https://learn.microsoft.com/copilot/plan/manage-public-web-access#controls-available-to-manage-web-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -198,10 +203,8 @@ cost: Low. Microsoft publishes no meter for this coverage; the known cost is adm
 impact: Medium. Security and compliance admins review the shared policies, and Cowork users whose prompts match a rule get no response or lose web search for that prompt.
 -->
 
-<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[1].ui / admin-path: The linked Cloud Policy overview documents the printed route through Configure Settings to Allow web search in Copilot. | Found: Searched: 'Allow web search in Copilot Configure Settings'. Opened overview-cloud-policy and manage-public-web-access. The overview documents the wizard but never names the setting; only manage-public-web-access documents the setting itself. | Fix: Keep the route, but change controls[1].ui.docs and its rendered Learn link to https://learn.microsoft.com/copilot/plan/manage-public-web-access#controls-available-to-manage-web-search. Keep the Cloud Policy overview in sources for the route into Configure Settings. The two pages together support the path.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls / consistency: Every control the governance checklist tells readers to configure or inspect is represented in the controls table. | Found: Checklist: 'Test new or changed rules in policy simulation mode' and 'Review DLP alerts for the location'. Table: DLP policy location and whether Copilot can search the web; neither side reaches policy mode or alert review. | Fix: The simulation-mode testing step and DLP-alert review step lack corresponding controls-table rows. Remove those two control-specific checklist instructions rather than adding unverified rows; retain the supported statements in Scope that simulation mode and alerts are available.
+- [supported, minor] controls[1].ui / admin-path: The Apps admin center route goes through Customization > Policy Management > Policy configurations > Create > Configure Settings > Allow web search in Copilot. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web. | Fix: Include the omitted scope-selection page: 'Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Allow web search in Copilot'. Keep the existing docs link: it documents the final control, while the already-cited Cloud Policy overview documents the route. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

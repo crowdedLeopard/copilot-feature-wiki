@@ -88,10 +88,12 @@ changes:
     note: "Role-group unit assignment path now includes the Role groups for Microsoft Purview solutions step; status text now matches the roadmap's Launched status, with Learn still marking the feature as preview."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-23"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -199,8 +201,8 @@ cost: Low. Learn lists Microsoft Entra ID P1 or P2 and a qualifying Purview subs
 impact: Low. Only Purview and Entra administrators see the change; users notice only if a newly scoped policy blocks or restricts their Copilot or Cowork interactions.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: first paragraph / absence: No licence of its own is named for the administrative-unit extension. | Found: Searched: Purview Copilot DLP administrative units licensing price meter; opened Copilot DLP Licensing and Admin units, Purview administrative-units prerequisites, and Purview service description. No separate AU-extension licence stated; Copilot DLP Licensing explicitly requires E5 for two controls. | Fix: Replace the first sentence with: 'No separate licence specific to administrative-unit scoping is stated. The Copilot DLP page requires an E5 tenant licence to configure sensitivity-label controls and the Performing Web Searches action.' Keep the existing links and administrative-unit prerequisites. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing
+- [supported, minor] Cost and licensing: first sentence; Open questions: licensing / absence: The feature page does not name a licence of its own for the administrative-unit extension. | Found: Searched: Purview Copilot DLP administrative units licensing price meter scoping; Purview administrative units price licensing. Read Copilot DLP Licensing and Admin units, Purview administrative-units prerequisites and service-description excerpts. No separate AU-extension licence stated. | Fix: Replace the first sentence with: 'No separate licence specific to administrative-unit scoping is stated. The Copilot DLP page requires an E5 tenant licence to configure sensitivity-label controls and the Performing Web Searches action.' Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing
 -->

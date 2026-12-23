@@ -79,15 +79,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-23"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 39
+  claims: 40
+  confirmed: 40
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -177,8 +179,9 @@ cost: Low. The only cost the sources show is admin time to choose a policy value
 impact: Medium. Users on managed Windows devices are periodically shown an opt-in banner, so many people may notice it, but Edge's default launch behaviour does not change unless a user or admin enables it.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: Stable release notes / version 158 / date: The Stable release notes list this item in version 158 on 19 November 2026. | Found: Version 158.0.4370.33: November 19, 2026 (Stable) - Main Release Autolaunch opt-in experience for managed devices | Fix: Add https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel to sources with the title 'Archived release notes for Microsoft Edge Stable Channel'; the version 158 entry is on that page. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel
+- [supported, minor] What's changing: Stable release notes / version 158 / date / date: The Stable release notes list the feature in version 158 dated 19 November 2026. | Found: Version 158.0.4370.33: November 19, 2026 (Stable) - Main Release Autolaunch opt-in experience for managed devices | Fix: Add https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel to sources with the title 'Archived release notes for Microsoft Edge Stable Channel'; that page contains the version 158 entry. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel
+- [supported, minor] Risk assessment: Change & support / behaviour: Users on the same Edge version may not receive the banner on the same day because feature availability is controlled separately. | Found: Controlled Feature Rollout (CFR) is a procedure for slowly increasing the size of the user group that receives a feature. By distributing a new feature to a randomly selected subset of the user population | Fix: Add https://learn.microsoft.com/deployedge/edge-configuration-and-experiments to sources with the title 'Microsoft Edge configurations and experimentation' to support the explanation of staggered feature availability. | Source: https://learn.microsoft.com/deployedge/edge-configuration-and-experiments
 -->

@@ -50,7 +50,7 @@ sources:
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/mamwithdevicedlpenabled"
     kind: "learn"
 videos: []
-related: ["microsoft-edge-watermarking-protection","conditional-access","endpoint-dlp"]
+related: ["conditional-access","endpoint-dlp"]
 controls:
   - governs: "Whether browser access on Windows requires app protection, which triggers MAM enrolment of the Edge work profile"
     scope: "group"
@@ -103,7 +103,7 @@ controls:
     note: "Set by the tenant that manages the device, not the tenant applying MAM. Configurable through Intune from Edge 148. Requires a browser restart."
 confidence: "high"
 created: "2026-12-01"
-updated: "2026-12-09"
+updated: "2026-12-23"
 roadmapModified: "2026-04-27T23:15:13"
 changes:
   - date: "2026-12-01"
@@ -134,19 +134,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 79 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-23"
+    note: "Corrected the Microsoft Graph role statement for creating Conditional Access policies (supported built-in roles, or a custom role with the required permissions) and narrowed the upload warning to the Selected apps setting."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-23"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 78
+  claims: 81
+  confirmed: 81
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "ece3a92f2b61a72222d883309635c1ba"
+  contradicted: 0
+  attempts: 0
+  hash: "0b63a22e745ebb5d0cd56f3e52b9f5b1"
 ---
 
 ## What's changing
@@ -167,7 +171,7 @@ Nothing changes unless an administrator builds the Conditional Access and app pr
 
 **Data exposure**
 - Downloads made in the protected work profile are redirected to a OneDrive for Business folder that Microsoft says is managed by your tenant, so files stay in your tenant rather than on the other organisation's device. Set through **Send org data to** in the app protection policy.
-- Uploads can break: Microsoft notes that setting **Receive data from** to **Selected apps** or **No destination or source** currently blocks uploads, and only **All sources** allows them. Support for uploads from OneDrive for Business is planned for early 2027.
+- Uploads can break: Microsoft notes that setting **Receive data from** to **Selected apps** currently blocks uploads; only **All sources** allows them. Support for uploads from OneDrive for Business is planned for early 2027.
 
 **Security & identity**
 - Enforcement depends on a Conditional Access policy whose grant is **Require App Protection policy**. Microsoft lists **Require compliant device** as not supported: users are blocked from MAM enrolment.
@@ -228,7 +232,7 @@ The Edge page publishes no price or meter specific to this feature. The page doe
 </tbody>
 </table>
 
-The Conditional Access policy and the app protection policy work together: the first forces MAM enrolment of the Edge work profile and the second decides what is enforced, so both must target the same users. Watermarking needs both an Intune app protection policy and the Edge management service watermarking setting before it appears. Screenshot prevention and Developer Tools protection have no setting of their own on the page: they are enforced when the cut, copy and paste setting is any blocking value. `MAMWithDeviceDLPEnabled` is a device policy controlled by the tenant that manages the device. Creating Conditional Access policies through Microsoft Graph requires the Security Administrator or Conditional Access Administrator role for delegated calls; the Edge management service requires the Microsoft Edge Administrator role. The Intune Windows app protection API is in Microsoft Graph beta, and Microsoft warns that Intune beta APIs are subject to more frequent change.
+The Conditional Access policy and the app protection policy work together: the first forces MAM enrolment of the Edge work profile and the second decides what is enforced, so both must target the same users. Watermarking needs both an Intune app protection policy and the Edge management service watermarking setting before it appears. Screenshot prevention and Developer Tools protection have no setting of their own on the page: they are enforced when the cut, copy and paste setting is any blocking value. `MAMWithDeviceDLPEnabled` is a device policy controlled by the tenant that manages the device. For delegated Microsoft Graph calls that create a Conditional Access policy, Security Administrator and Conditional Access Administrator are supported built-in roles; a custom role that grants the permissions required for the operation is also supported. The Edge management service requires the Microsoft Edge Administrator role. The Intune Windows app protection API is in Microsoft Graph beta, and Microsoft warns that Intune beta APIs are subject to more frequent change.
 
 ## Open questions
 
@@ -243,14 +247,11 @@ cost: Low. Microsoft lists Microsoft Intune and Microsoft Entra ID P1 or P2 as t
 impact: Low. Only the users an administrator targets notice it: their Edge work profile gets clipboard limits, downloads redirected to OneDrive for Business, screenshot and DevTools restrictions, and optionally a watermark.
 -->
 
-<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: closing prose / role: Creating Conditional Access policies through Microsoft Graph requires the Security Administrator or Conditional Access Administrator role for delegated calls. | Found: they must be assigned a supported Microsoft Entra role or a custom role that grants the permissions required for this operation. | Fix: Replace the Graph role sentence with: 'For delegated Microsoft Graph calls, Security Administrator and Conditional Access Administrator are supported built-in roles; a custom role that grants the permissions required for the operation is also supported.' Keep the existing citation to https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-1.0
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; summary; What's changing; Why it matters; Scope: Devices / availability: Edge work profiles on Windows devices managed by another tenant can receive your tenant's Intune MAM policies. | Found: Edge for Business supports Intune App Protection (MAM) policies on Windows, including for users working on devices managed by a different tenant. | Fix: Keep the feature guide's support statement, but append to Scope's Devices bullet: 'The Intune settings reference separately says devices must not be Microsoft Entra ID Joined or MDM enrolled to any tenant, whereas the Edge feature guide explicitly supports cross-tenant managed devices.' Cite https://learn.microsoft.com/intune/app-management/protection/ref-settings-windows. That reference states: 'The device must not be Microsoft Entra ID Joined or Mobile Device Management (MDM) enrolled to any tenant, including the tenant of your MAM user.' | Source: https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam
-- [supported, minor] What's changing; Scope: Browser / availability: The feature guide lists Microsoft Edge for Business version 147 or later. | Found: Microsoft Edge for Business version 147 or later | Fix: Keep the feature guide's minimum, but append to Scope's Browser bullet: 'The Intune settings reference separately requires Microsoft Edge version 158 or later for OneDrive for Business as an allowed data destination.' Cite https://learn.microsoft.com/intune/app-management/protection/ref-settings-windows, which states 'This setting requires Microsoft Edge version 158 or later.' | Source: https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam
-- [supported, minor] Risk assessment: Data exposure / behaviour: The Edge DLP guide says setting Receive data from to No destination or source currently blocks uploads. | Found: Setting Receive data from to Selected apps (including when OneDrive for Business is selected), or to No destination or source, currently blocks uploads. | Fix: Replace the upload warning's first sentence with: 'Microsoft notes that setting Receive data from to Selected apps currently blocks uploads; only All sources allows them.' The cited Edge guide supports the existing wording, but https://learn.microsoft.com/intune/app-management/protection/ref-settings-windows calls the other restrictive Receive data from option 'No sources', not 'No destination or source'. Removing that disputed label is sufficient. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features
-- [supported, minor] controls[1].ui; Governance controls: row 2 / admin-path: Intune > Apps > App Protection Policies > Windows > policy > Data Protection reaches the clipboard configuration page. | Found: Go to Apps → App Protection Policies → Windows. 2. Modify the App Protection Policy you've configured for users receiving MAM policies. 3. Under Data Protection, configure: | Fix: Extend controls[1].ui.path and the rendered row to 'Apps > App Protection Policies > Windows > policy > Data Protection > Allow cut, copy, and paste for'. Cite https://learn.microsoft.com/intune/app-management/protection/ref-settings-windows for the final setting label. The existing path stops on the correct configuration page. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features
-- [supported, minor] controls[3].note; Governance controls: closing prose / applicability: Watermarking requires both an Intune app protection policy and the Edge watermarking setting. | Found: users need at least one Intune app protection policy and this watermarking policy for the watermark to be enabled | Fix: Keep the MAM-specific prerequisites, but append to controls[3].note and the watermarking prose: 'The separate Watermarking Protection guide is marked In Preview, requires Targeted Release, and says watermarking appears only when a policy applies a restriction action, not audit alone.' Cite https://learn.microsoft.com/deployedge/microsoft-edge-management-watermark-protection. This reports the additional qualifications in the separate Microsoft guide without replacing the cited MAM guide. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features
+- [supported, minor] title; summary; What's changing; Why it matters; Scope: Devices / availability: Edge for Business supports Intune MAM protection of work profiles on devices managed by another tenant. | Found: Edge for Business supports Intune App Protection (MAM) policies on Windows, including for users working on devices managed by a different tenant. | Fix: Keep the feature-specific statement, but add: 'Microsoft's general Windows app-protection reference still says the device must not be Microsoft Entra ID joined or MDM-enrolled to any tenant, which conflicts with the Edge cross-tenant article.' Cite https://learn.microsoft.com/intune/app-management/protection/ref-settings-windows alongside the existing Edge source. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam
+- [supported, minor] What's changing; Risk assessment: Data exposure; controls[2]; rationale: impact / behaviour: Configured protected downloads redirect files to OneDrive for Business rather than local storage. | Found: When users download files in Edge with this policy configured, the files are redirected to a OneDrive for Business folder | Fix: Retain the documented redirection, but add: 'The Intune Windows app-protection reference specifies Edge version 158 or later for Allowed data destinations > OneDrive for Business, while the Edge cross-tenant article gives version 147 or later for the feature overall.' Cite https://learn.microsoft.com/intune/app-management/protection/ref-settings-windows#data-protection. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features
+- [supported, minor] controls[3].note; Governance controls / applicability: Watermarking needs at least one Intune app protection policy and the Edge watermarking policy. | Found: users need at least one Intune app protection policy and this watermarking policy for the watermark to be enabled | Fix: Keep that prerequisite and add: 'The separate Watermarking Protection guide still labels watermarking as preview, lists Targeted Release as a prerequisite, and says a restriction action, not audit alone, must apply for the watermark to appear.' Cite https://learn.microsoft.com/deployedge/microsoft-edge-management-watermark-protection. This reports the additional qualifications in Microsoft's other guide without replacing the cited MAM instructions. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features
+- [supported, minor] controls[1].ui / admin-path: Apps > App Protection Policies > Windows > policy > Data Protection reaches the Intune page holding clipboard restrictions. | Found: Go to Apps → App Protection Policies → Windows. ... Modify the App Protection Policy ... Under Data Protection, configure: ... Option 1: Allow cut/copy/paste between org destinations and org sources. | Fix: The path stops on the right page but before the setting. Extend controls[1].ui.path to 'Apps > App Protection Policies > Windows > policy > Data Protection > Allow cut, copy, and paste for', using the setting label in https://learn.microsoft.com/intune/app-management/protection/ref-settings-windows#data-protection, and cite that page. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features
 -->
