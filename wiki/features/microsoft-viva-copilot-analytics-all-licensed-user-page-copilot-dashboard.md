@@ -72,15 +72,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 61 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 61 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 63 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-23"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 58
+  claims: 63
+  confirmed: 60
   unconfirmed: 1
   contradicted: 2
   attempts: 0
@@ -190,13 +192,13 @@ cost: Low. The only cost the sources show is admin and communication time; no se
 impact: Medium. Leaders and managers who read the dashboard see different adoption totals on the landing page; Learn describes the dashboard as aimed at leaders, decision makers and managers, not end users.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: The adoption page is the page leaders and managers open first. | Found: Searched: Copilot Dashboard adoption landing page leaders managers open first. Read the dashboard overview, access, adoption and FAQ passages and the release-note entry; they describe the audience and landing page, not which page readers open first. | Fix: Replace 'The adoption page is the one leaders and managers open first, and its totals now stand for a wider population than before:' with 'The adoption landing page now covers a wider population than before:'.
+- [unsupported, major] Why it matters / behaviour: The adoption page is the page leaders and managers open first. | Found: Searched: Copilot Dashboard adoption landing page leaders managers open first. Read the dashboard overview, access, adoption and FAQ passages and the release-note entry; they identify audiences and a landing page, not which page readers open first. | Fix: Replace 'The adoption page is the one leaders and managers open first, and its totals now stand for a wider population than before:' with 'The adoption landing page now covers a wider population than before:'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance controls table; Governance guidance: At rollout / role: An AI Administrator can enable or disable the Viva Insights web app. | Found: Enable or disable the Viva Insights web app *Applies to: AI Administrator* | Fix: Append to the existing control note: 'The settings page names AI Administrator, while the VFAM feature table lists Global admin for Viva Insights web app.' The conflicting table is at https://learn.microsoft.com/viva/feature-access-management. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Microsoft 365 admin center > Viva > Settings > Manage feature access > Create a policy reaches the access-policy wizard. | Found: select **Viva** from the settings menu. 2. Select the **Settings** tab and select **Manage feature access**. 3. Select **Create a policy**. | Fix: Extend the front-matter and rendered route to 'Viva > Settings > Manage feature access > Create a policy > app > Viva Insights web app > Access setting'. Add 'Choose On or Off.' to the existing note; the printed route stops before the setting. | Source: https://learn.microsoft.com/viva/control-access-admin-center
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The governance checklist asks administrators to review the exclusion list, but the controls table has no exclusion-list row. | Found: Review the dashboard exclusion list and decide whether any users should be left out of the Copilot Chat analysis ... Whether the Viva Insights web app, which hosts the Copilot Dashboard, is available | Fix: Remove the 'Review the dashboard exclusion list' bullet from Before rollout. Keep the exclusion-list explanation in the prose; do not add a control row.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The governance checklist asks administrators to check minimum group size, but the controls table has no minimum-group-size row. | Found: Check the minimum group size (10 employees by default) so group-level views do not expose small teams. ... Whether the Viva Insights web app, which hosts the Copilot Dashboard, is available | Fix: Remove the 'Check the minimum group size' bullet from At rollout. Keep the documented threshold in the prose; do not add a control row.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Microsoft 365 admin center > Viva > Settings > Manage feature access > Create a policy reaches the access-policy wizard. | Found: select Viva from the settings menu. ... Select the Settings tab and select Manage feature access. ... Select Create a policy. | Fix: Extend both printed routes to 'Viva > Settings > Manage feature access > Create a policy > app > Viva Insights web app > Access setting'. Append 'Choose On or Off.' to the existing note; the current route stops in the correct wizard before the control. | Source: https://learn.microsoft.com/viva/control-access-admin-center
+- [supported, minor] controls[0].note; Governance controls table; Governance guidance: At rollout / role: An AI Administrator can turn the Viva Insights web app on or off. | Found: Enable or disable the Viva Insights web app Applies to: AI Administrator | Fix: Append to the existing control note: 'The settings page names AI Administrator, while the VFAM feature table lists Global admin for Viva Insights web app.' The conflicting table is at https://learn.microsoft.com/viva/feature-access-management. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist asks administrators to review the exclusion list, but the controls table contains no exclusion-list row. | Found: Review the dashboard exclusion list and decide whether any users should be left out of the Copilot Chat analysis ... Whether the Viva Insights web app, which hosts the Copilot Dashboard, is available | Fix: Remove the 'Review the dashboard exclusion list' bullet from Before rollout. Keep the exclusion-list explanation in the prose; do not add a control row.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist asks administrators to check minimum group size, but the controls table contains no minimum-group-size row. | Found: Check the minimum group size (10 employees by default) so group-level views do not expose small teams. ... Whether the Viva Insights web app, which hosts the Copilot Dashboard, is available | Fix: Remove the 'Check the minimum group size' bullet from At rollout. Keep the documented threshold in the prose; do not add a control row.
 -->

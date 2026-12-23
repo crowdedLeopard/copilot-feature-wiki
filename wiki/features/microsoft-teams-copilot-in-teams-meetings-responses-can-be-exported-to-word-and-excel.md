@@ -115,15 +115,17 @@ changes:
     note: "Corrected the licensing note: Microsoft lists the organiser copy restriction itself as a Teams Premium feature. Removed 'and admins' from the impact rationale and added the Copilot in Teams meetings support page to sources."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-23"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -229,8 +231,9 @@ cost: Low. Copilot in Teams meetings already needs the add-on Microsoft Copilot 
 impact: Medium. Copilot-licensed meeting participants on Teams desktop and Mac see the new option on qualifying responses; people without the licence see nothing new.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support / behaviour: Depending on Purview retention policies, Copilot meeting prompts and responses might be retained for compliance. | Found: Depending on your organization's Microsoft Purview retention policies, Copilot prompts and responses during meetings might be retained for compliance purposes, even if recording and transcription are turned off. | Fix: After the retention sentence, add: 'Microsoft's Purview considerations page instead says that auditing, eDiscovery and retention for Copilot in Teams are not supported if transcripts are turned off.' Cite https://learn.microsoft.com/purview/ai-m365-copilot-considerations#compliance-management-considerations-for-microsoft-365-copilot. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
+- [supported, minor] controls[1].api / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot Disabled sets the organiser's default Copilot option to Off without enforcing it. | Found: To set the organizer's default Copilot option to Off and allow them to change it, use the following script: Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot Disabled | Fix: Keep the command. Add: 'The Teams Copilot administration guide documents Disabled, although the Set-CsTeamsMeetingPolicy reference currently lists only Enabled and EnabledWithTranscript under -Copilot.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
+- [supported, minor] Risk assessment: Change & support / behaviour: Copilot meeting prompts and responses might be retained for compliance depending on Purview retention policies. | Found: Depending on your organization's Microsoft Purview retention policies, Copilot prompts and responses during meetings might be retained for compliance purposes, even if recording and transcription are turned off. | Fix: After the retention sentence, add: 'Microsoft's Purview considerations page instead says that auditing, eDiscovery and retention for Copilot in Teams are not supported if transcripts are turned off.' Cite https://learn.microsoft.com/purview/ai-m365-copilot-considerations#compliance-management-considerations-for-microsoft-365-copilot. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
 -->

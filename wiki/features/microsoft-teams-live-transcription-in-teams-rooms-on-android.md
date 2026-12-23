@@ -118,15 +118,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 56 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 56 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-23"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 55
+  claims: 53
+  confirmed: 52
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -227,8 +229,8 @@ cost: Medium. Basic rooms need Teams Rooms Pro to use this feature; rooms alread
 impact: Medium. People meeting in Teams Rooms on Android with a Pro licence see a new transcript panel and language options; other users and rooms on Basic are not affected.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; Governance guidance: At rollout / behaviour: Anyone at the room console can change the transcript's languages. | Found: Searched: Teams Rooms Android transcription console language controls anyone touch console. Read release notes, resource-account guidance and returned home-screen excerpts; they document language changes from the room device, not unrestricted access by anyone at the console. | Fix: In Why it matters, replace 'lets anyone at the console change its language' with 'lets room users adjust transcript languages from the Teams Rooms on Android device'. In At rollout, replace 'anyone at the console can change its languages' with 'room users can adjust its languages from the Teams Rooms on Android device'.
+- [unsupported, major] Why it matters; Governance guidance: At rollout / behaviour: Anyone at the room console can change the transcript's languages. | Found: Searched: Teams Rooms Android live transcription anyone console change spoken translated language. Read Android release notes, resource-account guidance and returned home-screen excerpts; they describe device language controls, not unrestricted access by anyone at the console. | Fix: In Why it matters, replace 'lets anyone at the console change its language' with 'lets room users adjust transcript languages from the Teams Rooms on Android device'. In Governance guidance: At rollout, replace 'anyone at the console can change its languages' with 'room users can adjust its languages from the Teams Rooms on Android device'.
 -->

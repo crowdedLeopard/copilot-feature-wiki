@@ -65,15 +65,17 @@ changes:
     note: "Default state changed to not stated; removed claims that popular content shows notebook titles and that nothing can be configured; noted that the support article still lists .one as excluded and that guest site owners cannot see site usage."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 40 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-23"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 38
+  claims: 45
+  confirmed: 43
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -163,10 +165,10 @@ cost: None. The SharePoint service description lists site and hub analytics amon
 impact: Low. Only people who read a site's Site usage page notice, mainly site owners and intranet teams tracking traffic, whose figures may rise.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: The popular content list is the one place a new item becomes visible. | Found: Searched: "OneNote" "site usage" "popular content"; "OneNote" "site analytics". Read roadmap, site usage support and monitor-agent-usage. They identify popular content as a display surface but do not establish that it is the only place a new item becomes visible. | Fix: Replace the sentence with: 'The roadmap says heavily used OneNote files can appear in the popular content list.'
+- [unsupported, major] Why it matters: The popular content list is the one place / behaviour: The popular content list is the one place a new item becomes visible. | Found: Searched: "OneNote" "site usage" "popular content"; "OneNote" "site analytics" "setting". Read roadmap, site-usage support, monitor-agent-usage and itemAnalytics. None establishes popular content as the only display surface affected. | Fix: Remove the sentence 'The popular content list is the one place a new item becomes visible.' The following sentence already states the supported roadmap claim.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist tells readers to check the popular content report, but the controls table has no row for accessing that monitoring surface. | Found: Check the popular content list on a few sites that hold notebooks about sensitive projects, from a visitor's account, to see what is shown. / The sole controls row is: Whether OneNote file usage is counted in a site's usage analytics. | Fix: The 'Check the popular content list' checklist step has no corresponding controls-table row. No additional row is requested by this correction.
+- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The checklist asks readers to check popular content, but the controls table has no row for that monitoring surface. | Found: Check the popular content list on a few sites that hold notebooks about sensitive projects, from a visitor's account, to see what is shown. Sole control: Whether OneNote file usage is counted in a site's usage analytics. | Fix: Remove the 'Check the popular content list on a few sites' checklist bullet. No new controls-table row is requested; the Data exposure advice already describes the test.
 -->

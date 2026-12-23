@@ -126,18 +126,20 @@ changes:
     note: "Corrected: removed the claim that the Set-CsTeamsMeetingPolicy reference says AllowIntelligentRecap has no effect; the reference confirms Teams honours the policy for newly created meetings that save a transcript."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 59 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-13"
+  status: "held"
+  date: "2026-12-23"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 59
-  confirmed: 59
+  confirmed: 57
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "ed2d326a9039a31f7f9996d5d3318985"
 ---
 
@@ -230,4 +232,11 @@ Microsoft Learn documents no switch for audio recap alone at the time of writing
 risk: Medium. Each recap is a new AI-generated audio copy of meeting content in the user's OneDrive, kept for 60 days, which records, legal and privacy teams have to account for in their OneDrive retention and eDiscovery practice.
 cost: Low. Audio recap needs the Microsoft Copilot licence and no separate charge for it is published; the known extra costs are OneDrive storage for the audio files and time spent on communication.
 impact: Medium. Users with a Microsoft Copilot licence who attend transcribed scheduled meetings see the option; other users do not.
+-->
+
+<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Scope: Users; Cost and licensing / licensing: The licensing notes and user scope require a Microsoft 365 subscription that includes Teams, although Cost and licensing also gives the separately licensed Teams alternative. | Found: You must assign your users a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams license. | Fix: Replace the first sentence of licensing.notes with 'Microsoft Learn states that audio recap requires a Microsoft Copilot licence, plus either a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams licence.' Replace Scope's Users bullet with 'Users: those assigned a Microsoft Copilot licence and either a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams licence.' Keep the correctly qualified Cost and licensing paragraph. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
+- [contradicted, blocker] Open questions: retention policy, label or eDiscovery hold beyond 60 days / absence: Whether OneDrive retention policies, labels or eDiscovery holds preserve audio recap files beyond their 60-day storage period remains undocumented. | Found: When a user ... deletes any item subject to retention, the original content is copied to the Preservation Hold library. This behavior lets the user change or delete the content in their app, while keeping a copy of the original for compliance reasons. | Fix: Remove the first Open questions bullet, beginning 'Does a retention policy, retention label or eDiscovery hold'. The Risk assessment already correctly states that retention covers all OneDrive files and that an eDiscovery hold can preserve all content in the account; the cited retention page explains preservation when files are deleted. | Source: https://learn.microsoft.com/purview/retention-policies-sharepoint
 -->

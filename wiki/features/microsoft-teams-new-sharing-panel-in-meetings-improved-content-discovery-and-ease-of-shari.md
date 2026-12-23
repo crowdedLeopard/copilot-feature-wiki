@@ -87,15 +87,17 @@ changes:
     note: "Corrected the first Before rollout step: it now says MC1317197 scheduled sharing controls to begin rolling out in September 2026, rather than that all of the notice's sharing rollout dates have passed."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
 version: 6
 verification:
   status: "verified"
-  date: "2026-12-13"
+  date: "2026-12-23"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0

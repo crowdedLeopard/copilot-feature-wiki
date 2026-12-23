@@ -143,15 +143,17 @@ changes:
     note: "Corrected after verification: Microsoft Support says organisers and co-organisers can delete recap content, and that deletion is permanent and includes meeting memory; the open questions on recovery and memory are removed."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-23"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -248,8 +250,9 @@ cost: Low. No licence or meter is documented for the delete button; the cost sho
 impact: Medium. Meeting organisers who use Teams recap see the button.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].note; Governance controls: AI summary expiry row / behaviour: Learn gives a range of 1 to 9999 days for AI summary document expiry. | Found: You can specify a value from **1** to **9999** days, or **-1** for no expiration. | Fix: Replace 'Learn gives 1 to 9999 days, or -1 for no expiration' with 'The Teams admin center instructions give 1 to 9999 days, or -1 for no expiration; the Set-CsTeamsMeetingPolicy PowerShell reference instead lists 1 to 99999 days, or -1.' The differing PowerShell range is at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps#-intelligentrecapdocxfileexpirationdays. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents
+- [supported, minor] controls[3].note; Governance controls: AI summary expiry row / behaviour: Learn gives a range of 1 to 9999 days for AI summary document expiry. | Found: You can specify a value from **1** to **9999** days, or **-1** for no expiration. | Fix: Replace 'Learn gives 1 to 9999 days' with 'The Teams admin center instructions give 1 to 9999 days; the Set-CsTeamsMeetingPolicy PowerShell reference gives 1 to 99999 days'. Cite the differing reference at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps#-intelligentrecapdocxfileexpirationdays. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents
+- [supported, minor] controls[3].note; Governance controls: AI summary expiry row / behaviour: The management instructions list -1 for no expiration of AI summary documents. | Found: You can specify a value from **1** to **9999** days, or **-1** for no expiration. | Fix: Replace 'or -1 for no expiration' with this separate sentence: 'Both pages list -1 for no expiration, but the PowerShell reference warns that support for -1 is rolling out; until it is available in your tenant, setting -1 falls back to the 120-day default.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps#-intelligentrecapdocxfileexpirationdays. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents
 -->

@@ -123,7 +123,21 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 85 statements contradicted, 0 unconfirmed; taken offline until corrected"
   - date: "2026-12-23"
     note: "Corrected licensing: accounts must also have a SharePoint or OneDrive licence (service plan) to create notebooks, now in the licensing notes, Licence paragraph and Scope; notebook policy UI scope now reads All users or a selected group."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 89 statements confirmed"
 version: 5
+verification:
+  status: "verified"
+  date: "2026-12-23"
+  version: 5
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 89
+  confirmed: 89
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "6282f19342a9950a573cfcc036543aab"
 ---
 
 ## What's changing

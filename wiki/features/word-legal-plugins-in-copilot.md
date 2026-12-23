@@ -49,14 +49,17 @@ sources:
   - title: "Update Copilot package"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update"
     kind: "learn"
-  - title: "MC1509799: Microsoft 365 Copilot: Legal plugins in Word and Cowork"
+  - title: "MC1509799: (Updated) Microsoft 365 Copilot: Legal plugins in Word and Cowork"
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1509799"
     kind: "message-center"
   - title: "Word: Legal plugins in Copilot (Microsoft 365 Roadmap 571884)"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=571884"
     kind: "roadmap"
+  - title: "Word: legal plugin (Microsoft 365 Roadmap 571885)"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=571885"
+    kind: "roadmap"
 videos: []
-related: ["word-legal-plugin","cloud-policy","m365-copilot-copilot-cowork-for-government-clouds","app-management"]
+related: ["word-legal-plugin","cloud-policy","plugins","app-management"]
 controls:
   - governs: "Whether the legal plugin is available in Copilot in Word desktop, per user group"
     scope: "group"
@@ -90,7 +93,7 @@ controls:
     note: "Body sets allowedUsersAndGroups and required availableTo (allowedForSome for a selected audience). Preview API: needs a Microsoft Agent 365 licence and delegated CopilotPackages.ReadWrite.All; beta not supported in production."
 confidence: "high"
 created: "2026-11-22"
-updated: "2026-11-23"
+updated: "2026-12-23"
 roadmapModified: "2026-10-20T23:00:34"
 changes:
   - date: "2026-11-22"
@@ -109,19 +112,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
-version: 2
+  - date: "2026-12-23"
+    note: "Corrected: general availability now expected to complete by mid-January 2027 per updated MC1509799; removed the unsupported data-boundary caveat, the Cowork deploy step and the licence checklist step; cited the GCC roadmap item."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-19"
-  version: 2
+  status: "verified"
+  date: "2026-12-23"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 82
-  confirmed: 80
+  confirmed: 82
   unconfirmed: 0
-  contradicted: 2
+  contradicted: 0
   attempts: 0
-  hash: "9faa408de94bb907d94640f8869c48f9"
+  hash: "e3633c67a9489b854940af166ad7dce2"
 ---
 
 ## What's changing
@@ -130,19 +137,19 @@ Microsoft 365 Copilot is getting legal plugins in Word and Cowork. The roadmap i
 
 The two plugins arrive differently. Microsoft Learn says that within Word desktop the legal plugin is enabled for all Microsoft 365 Copilot commercial subscribers by default, and that Copilot can then use legal skills to complete legal tasks in Word. In Cowork, Learn says end users must add the legal plugin themselves before Copilot can use its skills; Learn names it "Legal for Cowork", while Microsoft's notice MC1509799 calls it the "Cowork for Legal plugin". MC1509799 lists the uses as reviewing contracts against playbooks, drafting contracts from templates and precedent agreements, comparing contracts with precedents, templates and policies, and explaining tracked changes.
 
-MC1509799 also says the Legal Agent is being retired and that existing Legal Agent users will lose access to the product. The notice gives a rollout window: public preview began in late April 2026 and is expected to finish by mid-December 2026, and general availability (Worldwide) begins in mid-October 2026 and is expected to finish by mid-December 2026. The roadmap item shows status Rolling out, a target of October CY2026, a preview date of April CY2026, Worldwide (Standard Multi-Tenant) and Desktop. The notice sets no act-by date and says no admin setup is required. A separate roadmap item covers the GCC version: [Word: legal plugin for Copilot](/features/word-legal-plugin/).
+MC1509799 also says the Legal Agent is being retired and that existing Legal Agent users will lose access to the product. The notice gives a rollout window: public preview began in late April 2026 and is expected to finish by mid-December 2026, and general availability (Worldwide) began rolling out in mid-October 2026 and is expected to finish by mid-January 2027 (previously mid-December 2026), following the notice's update of December 23, 2026. The roadmap item shows status Rolling out, a target of October CY2026, a preview date of April CY2026, Worldwide (Standard Multi-Tenant) and Desktop. The notice sets no act-by date and says no admin setup is required. A separate roadmap item covers the GCC version: [Word: legal plugin for Copilot](/features/word-legal-plugin/).
 
 ## Why it matters
 
 If nobody acts, the Word plugin is available to Microsoft 365 Copilot commercial subscribers in Word desktop, because Learn says it is enabled by default. The Cowork plugin does not appear for users on its own: Learn says users must add it, although an administrator can also deploy it. Legal teams handle privileged and confidential material, so the decision is whether you want AI legal skills available to every licensed Word user, or only to selected groups.
 
-The two plugins sit in two different admin centres and need two separate decisions. Microsoft's notice names both controls and says each can be turned off for all users, so settle the answer with your legal and compliance leads before the rollout is expected to complete by mid-December 2026.
+The two plugins sit in two different admin centres and need two separate decisions. Microsoft's notice names both controls and says each can be turned off for all users, so settle the answer with your legal and compliance leads before the rollout is expected to complete by mid-January 2027.
 
 ## Risk assessment
 
 **Data exposure**
 
-- Microsoft's notice MC1509799 says the plugins can use work context from Microsoft 365 and connect to supported third-party legal sources. The notice does not identify specific third-party products and does not specify changes to data storage or caching, so treat the data boundary as unconfirmed until Microsoft says more.
+- Microsoft's notice MC1509799 says the plugins can use work context from Microsoft 365 and connect to supported third-party legal sources. The notice does not identify specific third-party products and does not specify changes to data storage or caching.
 - The notice's compliance table says the change alters how existing customer data is processed, stored or accessed. Include legal and privacy owners in the decision to allow it.
 
 **Security & identity**
@@ -178,7 +185,7 @@ Indirect costs are admin time to decide and configure the two controls, communic
 
 **Roles.** Learn says Cloud Policy can be managed with the Office Apps Administrator role (recommended), Security Administrator or Global Administrator. Managing Cowork plugins needs a tenant administrator or the Copilot administrator role.
 
-**Rollout.** Public preview began in late April 2026 and MC1509799 scheduled general availability (Worldwide) to begin rolling out in mid-October 2026; MC1509799 expects both to complete by mid-December 2026.
+**Rollout.** Public preview began in late April 2026 and is expected to complete by mid-December 2026. MC1509799 scheduled general availability (Worldwide) to begin rolling out in mid-October 2026 and now expects it to complete by mid-January 2027 (previously mid-December 2026).
 
 ## Governance guidance
 
@@ -186,7 +193,6 @@ Indirect costs are admin time to decide and configure the two controls, communic
 
 - Decide with legal, privacy and compliance leads whether the Word plugin and the Cowork plugin are wanted, and for which groups, since the Word plugin is on by default for Microsoft 365 Copilot commercial subscribers.
 - Create or choose Microsoft Entra security groups for the legal teams, because the Cloud Policy configuration and the Cowork plugin's availability setting can both target groups.
-- Confirm which legal-team users hold Microsoft 365 Copilot licences, as MC1509799 asks and Learn requires for Cowork plugins.
 - Ask legal teams which third-party legal sources they expect to connect, and have security review them before use.
 
 ### At rollout
@@ -194,12 +200,12 @@ Indirect costs are admin time to decide and configure the two controls, communic
 - To keep the Word plugin away from some users, create a policy configuration in the Microsoft 365 Apps admin center that includes "Legal Skills in M365 Copilot in Word" and scope it to the groups concerned.
 - To control the Cowork plugin, open Agents > Tools in the Microsoft 365 admin center and block it, or limit it to specific users or groups.
 - Tell users that a Word restart is needed before a Cloud Policy change takes effect.
-- Tell legal-team users to add the legal plugin in Cowork, or deploy it to them from the same page.
+- Tell legal-team users to add the legal plugin in Cowork.
 
 ### After rollout
 
 - Update help desk guidance for the retirement of the Legal Agent.
-- Check MC1509799 and the Manage Copilot for legal page for changes before mid-December 2026.
+- Check MC1509799 and the Manage Copilot for legal page for changes before mid-January 2027.
 
 ## Governance controls
 
@@ -231,13 +237,4 @@ A Cowork block takes effect for new conversations; conversations already in prog
 risk: Medium. The Word plugin is on by default for Microsoft 365 Copilot commercial subscribers, and Microsoft says the plugins can use work context from Microsoft 365 and connect to third-party legal sources; a control exists for each plugin.
 cost: Variable. Cowork consumes Copilot Credits, including for skill calls; legal-plugin rollout also needs admin and communication time.
 impact: Medium. Legal teams are the intended users, but the Word plugin is enabled for all Microsoft 365 Copilot commercial subscribers in Word desktop, so any licensed user can meet it.
--->
-
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope: Clouds and platforms / record: A separate roadmap item covers the GCC Word legal plugin. | Found: "id": 571885, "title": "Word: legal plugin"; "clouds": ["GCC"]; "platforms": ["Desktop"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=571885 to sources for the separate GCC roadmap claim; its local roadmap record confirms it.
-- [supported, minor] Risk assessment: Data exposure, first bullet / record: The notice does not specify changes to data storage or caching, which the briefing uses to advise treating the data boundary as unconfirmed. | Found: The legal plugins can use work context from Microsoft 365 to support legal tasks. The supplied source does not specify changes to data storage or caching. | Fix: Remove ', so treat the data boundary as unconfirmed until Microsoft says more' from the first Data exposure bullet. The notice's silence is accurately reported, but the cited https://learn.microsoft.com/copilot/cowork/cowork-admin-governance now states that Cowork processes task files in a temporary, isolated environment inside the Microsoft 365 service boundary and removes that environment when the task finishes; this does not establish third-party processing boundaries.
-- [contradicted, minor] Governance guidance: At rollout, deployment bullet; Governance controls / consistency: The checklist's deployment instruction is represented by a controls-table row. | Found: Tell legal-team users to add the legal plugin in Cowork, or deploy it to them from the same page. The table covers Word availability, Cowork blocking and Cowork visibility, not deployment. | Fix: Remove ', or deploy it to them from the same page' from the At rollout checklist bullet.
-- [contradicted, minor] Governance guidance: Before rollout, licence bullet; Governance controls / consistency: The checklist's license-assignment check is represented by a controls-table row. | Found: Confirm which legal-team users hold Microsoft 365 Copilot licences, as MC1509799 asks and Learn requires for Cowork plugins. The table contains no license-assignment control. | Fix: Remove the Before rollout bullet 'Confirm which legal-team users hold Microsoft 365 Copilot licences, as MC1509799 asks and Learn requires for Cowork plugins.' Retain the license requirement in Cost and licensing.
 -->

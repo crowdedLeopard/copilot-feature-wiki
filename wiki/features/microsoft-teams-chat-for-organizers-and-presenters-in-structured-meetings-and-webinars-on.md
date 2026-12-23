@@ -103,15 +103,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-23"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -214,10 +216,10 @@ cost: Low. The feature is included for Teams Rooms Pro-licensed Android rooms; t
 impact: Low. Only people in a Teams Rooms on Android Pro room who join a green-room-enabled webinar or structured meeting as organiser, co-organiser or presenter will notice the extra chat tab.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / record: The Public Preview in Worldwide began in late August 2025. | Found: Public Preview (Worldwide): We will begin rolling out in late August 2025 and expect to complete by mid November 2026. | Fix: Replace 'a Public Preview (Worldwide) that began in late August 2025 and is expected to complete by mid November 2026' with 'a Public Preview (Worldwide) scheduled to begin in late August 2025 and expected to complete by mid November 2026'. The notice gives a planned window, not confirmation of the actual start.
-- [supported, minor] Risk assessment: Data exposure / behaviour: Learn says Windows Rooms with Pro cannot use chat when joining meetings as presenters. | Found: Microsoft Teams Rooms on Windows with a Pro license can't use chat when they join meetings as a presenter. | Fix: Replace the final sentence of this bullet with: "Learn's Manage chat in Microsoft Teams meetings page says Windows Rooms with Pro can't use chat as presenters, whereas its Plan for Teams meetings page says they can see but can't send chat messages (https://learn.microsoft.com/microsoftteams/plan-meetings)." | Source: https://learn.microsoft.com/microsoftteams/manage-meeting-chat
-- [supported, minor] controls[1].ui and api; Governance controls table / absence: No administrator UI or API is documented for enforcing whether a meeting or event uses green room; the row identifies organisers as the people who choose. | Found: Searched: 'Teams green room enable organizer meeting options admin policy PowerShell'; '"green room" "Graph" "enableGreenRoom"'. Read meeting/event planning, Set-CsTeamsMeetingPolicy and green room Support: no administrator enforcement control; organiser UI exists. | Fix: Narrow controls[1].governs to 'Administrator-enforced green room setting' and retain the null UI/API sides and the note that organisers choose per meeting. This distinguishes the absent administrator control from the documented organiser setting at https://support.microsoft.com/office/green-room-for-teams-meetings-5b744652-789f-42da-ad56-78a68e8460d5.
+- [supported, minor] What's changing / record: The Worldwide Public Preview began in late August 2025. | Found: Public Preview (Worldwide): We will begin rolling out in late August 2025 and expect to complete by mid November 2026. | Fix: Replace 'a Public Preview (Worldwide) that began in late August 2025 and is expected to complete by mid November 2026' with 'a Public Preview (Worldwide) scheduled to begin in late August 2025 and expected to complete by mid November 2026'. The notice states a planned start, not confirmation that rollout began.
+- [supported, minor] Risk assessment: Data exposure / behaviour: Learn says Windows Teams Rooms with Pro cannot use chat when they join meetings as presenters. | Found: Microsoft Teams Rooms on Windows with a Pro license can't use chat when they join meetings as a presenter. | Fix: Replace the final sentence of this bullet with: "Learn's Manage chat in Microsoft Teams meetings page says Windows Rooms with Pro can't use chat as presenters, whereas its Plan for Teams meetings page says they can see but can't send chat messages (https://learn.microsoft.com/microsoftteams/plan-meetings)." The latter page states: "Microsoft Teams Rooms see, but can't send chat messages." | Source: https://learn.microsoft.com/microsoftteams/manage-meeting-chat
+- [supported, minor] controls[1].ui and controls[1].api; Governance controls table / absence: No administrator UI or API is documented to enforce green room; organisers choose it per meeting. | Found: Searched: '"green room" "policy" "PowerShell" Teams enable administrator'; '"Teams" "green room" "enableGreenRoom"'. Read Plan for Teams meetings, Set-CsTeamsMeetingPolicy and Using the green room: organiser UI exists; no administrator enforcement control found. | Fix: Change controls[1].governs and its rendered table label to 'Administrator-enforced green room setting'. Retain the null UI/API sides and the note that organisers choose per meeting. The current broader label could be read as denying the organiser setting documented at https://support.microsoft.com/office/green-room-for-teams-meetings-5b744652-789f-42da-ad56-78a68e8460d5.
 -->

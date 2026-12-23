@@ -93,15 +93,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -195,9 +197,9 @@ cost: Low. The Copilot Dashboard comes with Microsoft 365 or Office 365 business
 impact: Medium. Dashboard viewers (senior leaders, delegates, analysts) see the new view, and employees whose Engage posts are showcased are affected.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Viewers; Why it matters / availability: Some senior leaders in tenants with at least 2,500 Entra ID users receive automatic dashboard access. | Found: Tenants must meet both of the following criteria to qualify: The majority of users in the tenant are part of a single reporting line; The tenant has at least 2,500 users with an Entra ID | Fix: Replace the senior-leader clause with 'some senior leaders in tenants with at least 2,500 Entra ID users where the majority share a single reporting line; eligible leaders are in the top three organisational levels and have a significant portion of the organisation reporting to them', as documented at https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard. Keep the separate analyst, delegate, manager and PIM statements. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard
-- [supported, minor] controls[1].ui; Governance guidance: Before rollout; Governance controls: table / admin-path: Dashboard access is managed at Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard. | Found: go to the Set up and management tab. ... Under Microsoft Copilot Dashboard, select Manage access settings for Microsoft Copilot Dashboard. ... select Users. ... Select Remove selected users or Remove selected groups. | Fix: For removing individual access, extend controls[1].ui.path to 'Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > user > Remove selected users', as documented at https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard. Retain the existing Before rollout review path, which reaches the correct access page. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] Scope: Viewers; Why it matters / availability: Some senior leaders in tenants with at least 2,500 Entra ID users automatically receive dashboard access. | Found: Tenants must meet both of the following criteria to qualify: - The majority of users in the tenant are part of a single reporting line; for example, they report to the same CEO - The tenant has at least 2,500 users with an Entra ID | Fix: Replace the senior-leader clause in Scope with 'some senior leaders in tenants with at least 2,500 Entra ID users where the majority of users share a single reporting line; eligible leaders are in the top three organisational levels and have a significant portion of the organisation in their reporting line', as documented at https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard. Retain the separate analyst, delegate, manager and PIM statements. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard
+- [supported, minor] controls[1].ui; Governance guidance: Before rollout; Governance controls: table / admin-path: Dashboard access management is reached at Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard. | Found: Under Microsoft Copilot Dashboard, select Manage access settings for Microsoft Copilot Dashboard. To disable access for existing report users: 1. To remove access for individual users, at the top, select Users. | Fix: Extend controls[1].ui.path and its rendered table path to 'Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > user > Remove selected users', as documented at https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard. Keep the existing Before rollout review path, which already reaches the access-management page. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

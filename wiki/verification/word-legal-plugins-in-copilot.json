@@ -2,9 +2,9 @@
   "slug": "word-legal-plugins-in-copilot",
   "roadmapId": 571884,
   "title": "Word and Cowork: legal plugins for Microsoft 365 Copilot add legal skills",
-  "status": "verified-with-gaps",
-  "date": "2026-12-19",
-  "version": 2,
+  "status": "verified",
+  "date": "2026-12-23",
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
   "attempts": 0,
@@ -15,20 +15,20 @@
   "hold": null,
   "counts": {
     "claims": 82,
-    "confirmed": 80,
+    "confirmed": 82,
     "unconfirmed": 0,
-    "contradicted": 2,
+    "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 4
+    "minor": 0
   },
-  "summary": "The controls, licensing, defaults and attributed rollout facts are supported. Minor corrections should narrow the data-boundary wording, cite the separate GCC roadmap item, and remove checklist instructions not represented in the controls table.",
+  "summary": "The briefing passes: the rollout dates match Microsoft's updated notice, and the default, licensing and separate Word and Cowork controls are supported. The documented beta API operations and their licensing and permission requirements also match the references.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products",
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "The roadmap products are Word and Microsoft Copilot (Microsoft 365).",
+      "claim": "The roadmap item concerns Word and Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Word\", \"Microsoft Copilot (Microsoft 365)\"]",
@@ -48,39 +48,6 @@
     },
     {
       "n": 3,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Desktop.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is October CY2026.",
@@ -91,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 4,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is April CY2026.",
@@ -102,32 +69,65 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: roadmapModified",
+      "n": 5,
+      "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-10-20T23:00:34.",
+      "claim": "The roadmap lists General Availability as a release phase.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-20T23:00:34\"",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap also lists Preview as a release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "title; summary; What's changing; Scope",
+      "where": "What's changing; rationale: impact",
       "type": "record",
-      "claim": "Microsoft 365 Copilot is introducing legal plugins in Word and Cowork.",
+      "claim": "The roadmap describes skills that help legal professionals summarise legal documents.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Available in Word and Cowork, these plugins can use work context from Microsoft 365 and connect to supported third-party legal sources.",
+      "quote": "Legal plugins in Copilot provide purpose-built skills to help legal professionals summarize, draft, review, and redline legal documents.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing",
+      "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap describes purpose-built skills to help legal professionals summarize legal documents.",
+      "claim": "The roadmap describes skills that help draft legal documents.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Legal plugins in Copilot provide purpose-built skills to help legal professionals summarize, draft, review, and redline legal documents.",
@@ -138,7 +138,7 @@
       "n": 11,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The legal skills help draft legal documents.",
+      "claim": "The roadmap describes skills that help review legal documents.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Legal plugins in Copilot provide purpose-built skills to help legal professionals summarize, draft, review, and redline legal documents.",
@@ -149,7 +149,7 @@
       "n": 12,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The legal skills help review legal documents.",
+      "claim": "The roadmap describes skills that help redline legal documents.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Legal plugins in Copilot provide purpose-built skills to help legal professionals summarize, draft, review, and redline legal documents.",
@@ -158,12 +158,12 @@
     },
     {
       "n": 13,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The legal skills help redline legal documents.",
+      "claim": "Microsoft plans legal plugins in Word and Cowork.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Legal plugins in Copilot provide purpose-built skills to help legal professionals summarize, draft, review, and redline legal documents.",
+      "quote": "Available in Word and Cowork, these plugins can use work context from Microsoft 365 and connect to supported third-party legal sources.",
       "severity": null,
       "fix": null
     },
@@ -173,8 +173,8 @@
       "type": "record",
       "claim": "The plugins can use work context from Microsoft 365.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Available in Word and Cowork, these plugins can use work context from Microsoft 365",
+      "source": "Message Center post MC1509799",
+      "quote": "They can use work context from Microsoft 365 and connect to supported third-party legal sources",
       "severity": null,
       "fix": null
     },
@@ -184,8 +184,8 @@
       "type": "record",
       "claim": "The plugins can connect to supported third-party legal sources.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "connect to supported third-party legal sources.",
+      "source": "Message Center post MC1509799",
+      "quote": "The plugins can use work context from Microsoft 365 and connect to supported third-party legal sources.",
       "severity": null,
       "fix": null
     },
@@ -193,7 +193,7 @@
       "n": 16,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; Governance guidance; rationales",
       "type": "default",
-      "claim": "Default state on describes the Word desktop legal plugin being enabled by default for all Copilot commercial subscribers.",
+      "claim": "The Word desktop legal plugin is enabled by default for all Microsoft 365 Copilot commercial subscribers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-copilot-for-legal",
       "quote": "Within Word desktop, the legal plugin is enabled for all M365 Copilot commercial subscribers by default",
@@ -202,20 +202,9 @@
     },
     {
       "n": 17,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
       "type": "licensing",
-      "claim": "The mixed licensing model reflects licensed Microsoft 365 Copilot access together with Cowork usage-based consumption.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/cost-considerations",
-      "quote": "User and administrator licenses for the target Microsoft experiences. ... Copilot Cowork uses usage-based billing. Access comes only from a spending policy that includes the user and selects Cowork.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "licensing.notes; What's changing; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "The Word legal plugin is enabled for Microsoft 365 Copilot commercial subscribers.",
+      "claim": "Microsoft 365 Copilot commercial subscribers are entitled to the Word legal plugin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-copilot-for-legal",
       "quote": "Within Word desktop, the legal plugin is enabled for all M365 Copilot commercial subscribers by default",
@@ -223,10 +212,21 @@
       "fix": null
     },
     {
+      "n": 18,
+      "where": "summary; What's changing; Why it matters; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Cowork users must add the legal plugin before using its skills, with administrator deployment noted as an alternative.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-copilot-for-legal",
+      "quote": "Within Cowork, end users must add the legal plugin in Cowork; when added, Copilot can use legal skills to complete legal tasks in Cowork.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 19,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "When the Word legal plugin is enabled, Copilot can use legal skills to complete legal tasks in Word.",
+      "claim": "When the Word plugin is enabled, Copilot can use legal skills to complete legal tasks in Word.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-copilot-for-legal",
       "quote": "when enabled Copilot can use legal skills to complete legal tasks in Word.",
@@ -235,20 +235,9 @@
     },
     {
       "n": 20,
-      "where": "summary; What's changing; Why it matters; Governance guidance: At rollout",
+      "where": "What's changing; Scope",
       "type": "behaviour",
-      "claim": "Manage Copilot for legal says end users must add the legal plugin in Cowork.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-copilot-for-legal",
-      "quote": "Within Cowork, end users must add the legal plugin in Cowork",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Adding the Cowork legal plugin lets Copilot use its legal skills in Cowork.",
+      "claim": "After the Cowork plugin is added, Copilot can use its legal skills in Cowork.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-copilot-for-legal",
       "quote": "when added, Copilot can use legal skills to complete legal tasks in Cowork.",
@@ -256,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 21,
       "where": "What's changing; Risk assessment: Change & support; controls[1]; controls[2]; Open questions",
       "type": "behaviour",
-      "claim": "Learn names the Cowork legal plugin Legal for Cowork.",
+      "claim": "Learn names the plugin Legal for Cowork.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-copilot-for-legal",
       "quote": "The plugin name is \"Legal for Cowork\".",
@@ -267,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 22,
       "where": "What's changing; Risk assessment: Change & support; Open questions",
       "type": "record",
       "claim": "MC1509799 calls it the Cowork for Legal plugin.",
@@ -278,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 23,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1509799 lists reviewing contracts against playbooks as a use.",
+      "claim": "The notice lists reviewing contracts against playbooks as a use.",
       "status": "supported",
       "source": "Message Center post MC1509799",
       "quote": "The legal skills can help users review contracts against playbooks",
@@ -289,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 24,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1509799 lists drafting contracts using templates and precedent agreements.",
+      "claim": "The notice lists drafting contracts from templates and precedent agreements as a use.",
       "status": "supported",
       "source": "Message Center post MC1509799",
       "quote": "draft contracts using templates and precedent agreements",
@@ -300,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 25,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1509799 lists comparing contracts with precedents, templates and policies.",
+      "claim": "The notice lists comparing contracts with precedents, templates and policies as a use.",
       "status": "supported",
       "source": "Message Center post MC1509799",
       "quote": "compare contracts with precedents, templates, and policies",
@@ -311,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 26,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1509799 lists explaining tracked changes.",
+      "claim": "The notice lists explaining tracked changes as a use.",
       "status": "supported",
       "source": "Message Center post MC1509799",
       "quote": "and explain tracked changes.",
@@ -322,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance: After rollout",
+      "n": 27,
+      "where": "What's changing; Governance guidance: After rollout",
       "type": "record",
-      "claim": "MC1509799 says the Legal Agent is being retired.",
+      "claim": "The Legal Agent is being retired.",
       "status": "supported",
       "source": "Message Center post MC1509799",
       "quote": "The Legal Agent is being retired.",
@@ -333,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 28,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
       "claim": "Existing Legal Agent users will lose access to that product.",
@@ -344,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 29,
       "where": "What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "MC1509799 says Worldwide public preview rollout began in late April 2026.",
+      "claim": "The notice says Worldwide public preview rollout began in late April 2026.",
       "status": "supported",
       "source": "Message Center post MC1509799",
       "quote": "Public Preview (Worldwide): Rollout began in late April 2026",
@@ -355,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing; Why it matters; Scope: Rollout",
+      "n": 30,
+      "where": "What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "MC1509799 expects public preview rollout to complete by mid-December 2026.",
+      "claim": "The notice gives mid-December 2026 as the expected completion of public preview rollout.",
       "status": "supported",
       "source": "Message Center post MC1509799",
       "quote": "Public Preview (Worldwide): Rollout began in late April 2026 and is expected to complete by mid-December 2026",
@@ -366,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 31,
       "where": "What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "MC1509799 schedules Worldwide general availability rollout to begin in mid-October 2026.",
+      "claim": "MC1509799 scheduled Worldwide general availability rollout to begin in mid-October 2026.",
       "status": "supported",
       "source": "Message Center post MC1509799",
       "quote": "General Availability (Worldwide): We will begin rolling out in mid-October 2026",
@@ -377,13 +366,24 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 32,
       "where": "What's changing; Why it matters; Scope: Rollout; Governance guidance: After rollout",
       "type": "record",
-      "claim": "MC1509799 expects general availability rollout to complete by mid-December 2026.",
+      "claim": "The updated expected completion of Worldwide general availability rollout is mid-January 2027.",
       "status": "supported",
       "source": "Message Center post MC1509799",
-      "quote": "General Availability (Worldwide): We will begin rolling out in mid-October 2026 and expect to complete by mid-December 2026",
+      "quote": "expect to complete by mid-January 2027 (previously mid-December 2026)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The previous expected completion of general availability rollout was mid-December 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1509799",
+      "quote": "expect to complete by mid-January 2027 (previously mid-December 2026)",
       "severity": null,
       "fix": null
     },
@@ -391,7 +391,18 @@
       "n": 34,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1509799 sets no act-by date.",
+      "claim": "The notice's timeline update is dated December 23, 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1509799",
+      "quote": "Updated December 23, 2026: We have updated the timeline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The supplied notice sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1509799",
       "quote": "Act by: none",
@@ -399,7 +410,7 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 36,
       "where": "summary; What's changing",
       "type": "record",
       "claim": "Microsoft's notice says no admin setup is required.",
@@ -410,21 +421,21 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 37,
       "where": "What's changing; Scope: Clouds and platforms",
       "type": "record",
       "claim": "A separate roadmap item covers the GCC Word legal plugin.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"id\": 571885, \"title\": \"Word: legal plugin\"; \"clouds\": [\"GCC\"]; \"platforms\": [\"Desktop\"]",
-      "severity": "minor",
-      "fix": "Add https://www.microsoft.com/microsoft-365/roadmap?id=571885 to sources for the separate GCC roadmap claim; its local roadmap record confirms it."
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 37,
-      "where": "Why it matters; Governance guidance: At rollout",
+      "n": 38,
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "An administrator can deploy the Cowork plugin to users.",
+      "claim": "Administrators can also deploy the Cowork plugin to users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
       "quote": "You can deploy plugins to your entire organization or to specific users and groups, the same way you deploy other Microsoft 365 apps.",
@@ -432,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "summary; Why it matters; controls[0].note; controls[1].note; Governance controls; rationale: risk",
+      "n": 39,
+      "where": "summary; Why it matters; Governance controls; controls[0].note; controls[1].note; rationale: risk",
       "type": "applicability",
-      "claim": "The Word and Cowork plugins have separate access controls in different admin centers, rather than one plugin's control governing the other.",
+      "claim": "Word and Cowork have separate plugin controls in different admin centres rather than one plugin's setting governing both.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-copilot-for-legal",
       "quote": "Two legal plugins are available: one for Copilot in Word and one for Copilot Cowork. Each is managed differently.",
@@ -443,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 40,
       "where": "Why it matters; Governance guidance: At rollout",
       "type": "record",
-      "claim": "MC1509799 says administrators can disable the Word legal plugin for all users using Legal Skills in M365 Copilot in Word.",
+      "claim": "Microsoft's notice says administrators can disable the Word legal plugin for all users through Legal Skills in M365 Copilot in Word.",
       "status": "supported",
       "source": "Message Center post MC1509799",
       "quote": "Turn off Legal Skills in M365 Copilot in Word in the Microsoft 365 Apps admin center to disable the legal plugin in Word for all users.",
@@ -454,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Why it matters",
+      "n": 41,
+      "where": "Why it matters; Governance guidance: At rollout",
       "type": "record",
-      "claim": "MC1509799 says administrators can disable the Cowork legal plugin for all users in the Microsoft 365 admin center.",
+      "claim": "Microsoft's notice says administrators can disable the Cowork legal plugin for all users in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "Message Center post MC1509799",
       "quote": "Turn off the Cowork for Legal plugin in the Microsoft 365 admin center to disable the plugin in Cowork for all users.",
@@ -465,32 +476,32 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 42,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "record",
       "claim": "MC1509799 does not identify specific third-party legal products.",
       "status": "supported",
       "source": "Message Center post MC1509799",
-      "quote": "The legal plugins can connect to supported third-party legal sources. The supplied sources do not identify specific third-party products.",
+      "quote": "The supplied sources do not identify specific third-party products.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment: Data exposure, first bullet",
+      "n": 43,
+      "where": "Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The notice does not specify changes to data storage or caching, which the briefing uses to advise treating the data boundary as unconfirmed.",
+      "claim": "MC1509799 does not specify changes to data storage or caching.",
       "status": "supported",
       "source": "Message Center post MC1509799",
-      "quote": "The legal plugins can use work context from Microsoft 365 to support legal tasks. The supplied source does not specify changes to data storage or caching.",
-      "severity": "minor",
-      "fix": "Remove ', so treat the data boundary as unconfirmed until Microsoft says more' from the first Data exposure bullet. The notice's silence is accurately reported, but the cited https://learn.microsoft.com/copilot/cowork/cowork-admin-governance now states that Cowork processes task files in a temporary, isolated environment inside the Microsoft 365 service boundary and removes that environment when the task finishes; this does not establish third-party processing boundaries."
+      "quote": "The supplied source does not specify changes to data storage or caching.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 43,
-      "where": "Risk assessment: Data exposure, second bullet",
+      "n": 44,
+      "where": "Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The notice's compliance table says the change alters how existing customer data is processed, stored or accessed.",
+      "claim": "The notice answers yes to whether the change alters how existing customer data is processed, stored or accessed.",
       "status": "supported",
       "source": "Message Center post MC1509799",
       "quote": "Does the change alter how existing customer data is processed, stored, or accessed?Yes. The legal plugins can use work context from Microsoft 365 to support legal tasks.",
@@ -498,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[0].scope; Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "n": 45,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout; controls[0].governs",
       "type": "applicability",
-      "claim": "Cloud Policy configurations can target all users or specific Microsoft Entra groups.",
+      "claim": "The Word plugin's Cloud Policy configuration can target all users or specific Microsoft Entra groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
@@ -509,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[0].note; Risk assessment: Security & identity; Governance guidance: At rollout",
+      "n": 46,
+      "where": "Risk assessment: Security & identity; Governance guidance: At rollout; controls[0].note",
       "type": "behaviour",
-      "claim": "Cloud Policy applies policies when the Office app is restarted rather than restricting an already-open Word session immediately.",
+      "claim": "Cloud Policy changes take effect when the Office app is restarted rather than in the existing Word session.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "Policies from Cloud Policy are applied only when the Office app is restarted.",
@@ -520,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[2].scope; Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "n": 47,
+      "where": "Risk assessment: Security & identity; Governance guidance; controls[2].governs",
       "type": "applicability",
-      "claim": "Cowork plugin availability can be restricted to selected users or security groups.",
+      "claim": "Cowork plugin availability can be restricted to specific users or security groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
       "quote": "Available to specific users or groups: Only the users or security groups you specify can view the plugin.",
@@ -531,7 +542,18 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 48,
+      "where": "Risk assessment: Security & identity; Governance guidance; controls[1].governs",
+      "type": "applicability",
+      "claim": "Blocking a Cowork plugin prevents access for everyone in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+      "quote": "Select Block: No users in your tenant can access the plugin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
       "claim": "Microsoft Purview Information Barriers are not currently supported for Cowork plugin or skill management and sharing.",
@@ -542,32 +564,32 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Copilot does not provide legal advice.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
-      "quote": "Copilot doesn't provide legal advice or professional determinations and isn't a substitute for the judgment of a qualified legal professional.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Copilot does not provide professional determinations or substitute for qualified legal judgment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
-      "quote": "Copilot doesn't provide legal advice or professional determinations and isn't a substitute for the judgment of a qualified legal professional.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 50,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "AI-generated legal output might be inaccurate and should be reviewed before reliance or action.",
+      "claim": "The Legal for Cowork documentation says Copilot does not provide legal advice.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
+      "quote": "Copilot doesn't provide legal advice or professional determinations and isn't a substitute for the judgment of a qualified legal professional.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The Legal for Cowork documentation says Copilot does not provide professional determinations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
+      "quote": "Copilot doesn't provide legal advice or professional determinations and isn't a substitute for the judgment of a qualified legal professional.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The Legal for Cowork documentation warns that AI-generated content might be inaccurate and should be reviewed before reliance or action.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
       "quote": "AI-generated content might be inaccurate. Review and verify all output before you rely on it or take action.",
@@ -575,76 +597,98 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Cost and licensing; Scope; Governance guidance: Before rollout",
+      "n": 53,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Cowork plugin users must have Microsoft 365 Copilot licenses assigned.",
+      "claim": "Users of Cowork plugins must have Microsoft 365 Copilot licences assigned.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "Microsoft 365 Copilot licenses: Users who use Cowork plugins must have Microsoft 365 Copilot licenses assigned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Cowork uses usage-based billing through Copilot Credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/cost-considerations",
-      "quote": "Copilot Cowork, Copilot Studio agents, and Work IQ API can consume Copilot credits from a shared tenant pool.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Cowork skill calls contribute to usage-based consumption.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
-      "quote": "Cowork uses a usage-based billing model. Activities such as model responses, tool and skill calls, image generation, and browser tasks count toward your organization's consumption.",
+      "quote": "Users who use Cowork plugins must have Microsoft 365 Copilot licenses assigned.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Cowork access requires a spending policy that includes the user and selects Cowork.",
+      "where": "Cost and licensing; Scope: Users and licences",
+      "type": "record",
+      "claim": "MC1509799 identifies users with Microsoft 365 Copilot commercial licences as affected.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
-      "quote": "At general availability, access is granted by the presence of a spending policy that includes the user and selects Cowork as a service.",
+      "source": "Message Center post MC1509799",
+      "quote": "Who is affected\n\n- Users with Microsoft 365 Copilot commercial licenses",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "Manage Copilot for legal names no separate legal-plugin price or meter.",
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "MC1509799 asks organisations planning to use the plugins to ensure licences are assigned to eligible users.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"legal\" \"plugin\" \"price\" \"third-party\"; read Manage Copilot for legal in full and Plan licensing and cost. The legal page states subscriber eligibility and controls, not a separate price or meter.",
+      "source": "Message Center post MC1509799",
+      "quote": "If your organization plans to use the legal plugins:\n\n- Ensure Microsoft 365 Copilot licenses are assigned to eligible users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "The cited pages do not specify provider subscription requirements or prices for the third-party legal sources.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Cowork uses usage-based billing through Copilot Credits.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"legal\" \"plugin\" \"price\" \"third-party\"; read Manage Copilot for legal, Plan licensing and cost, and the Cowork plugin pages. External-service costs are discussed generally, without a legal-source provider subscription or price.",
+      "source": "https://learn.microsoft.com/plugins/cost-considerations",
+      "quote": "Copilot Cowork uses usage-based billing. Access comes only from a spending policy that includes the user and selects Cowork.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Cowork skill calls contribute to the organisation's consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
+      "quote": "Activities such as model responses, tool and skill calls, image generation, and browser tasks count toward your organization's consumption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Cowork access requires a spending policy that includes the user and selects Cowork.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/cost-considerations",
+      "quote": "Access comes only from a spending policy that includes the user and selects Cowork.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Manage Copilot for legal names no separate legal-plugin price or meter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"legal plugin\" \"price\" \"meter\" \"subscription\" Cowork Word; opened Manage Copilot for legal, Manage plugins for Copilot Cowork, Manage Copilot Cowork for your organization and Plan licensing and cost; no separate legal-plugin price or meter on the legal page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "The cited pages do not establish a provider-specific charge for connecting the supported third-party legal sources.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"legal plugin\" \"price\" \"meter\" \"subscription\" Cowork Word; opened Manage Copilot for legal, Available plugins for Copilot Cowork and Plan licensing and cost; these give no price for the unnamed third-party legal sources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Audit Standard provides Cowork plugin activity logs at no extra cost.",
+      "claim": "Audit Standard provides the described Cowork plugin activity logs at no extra cost.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
       "quote": "Microsoft Purview audit logs capture Copilot activities for your organization, including interactions with Cowork and its plugins. Audit entries appear under Copilot activities in Microsoft Purview. Audit Standard provides these logs at no extra cost.",
@@ -652,7 +696,7 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 62,
       "where": "Scope: Roles",
       "type": "role",
       "claim": "Office Apps Administrator is a supported and recommended role for managing Cloud Policy.",
@@ -663,7 +707,7 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 63,
       "where": "Scope: Roles",
       "type": "role",
       "claim": "Security Administrator is a supported role for managing Cloud Policy.",
@@ -674,21 +718,21 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 64,
       "where": "Scope: Roles",
       "type": "role",
       "claim": "Global Administrator is a supported role for managing Cloud Policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Global Administrator | This role can manage all aspects of Microsoft Entra ID and Microsoft services that use Microsoft Entra identities.",
+      "quote": "You can use the following built-in Microsoft Entra roles for accessing and managing the feature: ... Global Administrator",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[1].note; Scope: Roles",
+      "n": 65,
+      "where": "Scope: Roles; controls[1].note",
       "type": "role",
-      "claim": "Managing Cowork plugins requires a tenant administrator or the Copilot administrator role.",
+      "claim": "Cowork plugin management requires a tenant administrator or the Copilot administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
       "quote": "Microsoft 365 admin center access: You must be a tenant administrator, or have the Copilot administrator role.",
@@ -696,41 +740,41 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[0].ui; Governance controls; Governance guidance: At rollout",
+      "n": 66,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "The Word policy path is Microsoft 365 Apps admin center > Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Legal Skills in M365 Copilot in Word.",
+      "claim": "The Word policy is reached in Microsoft 365 Apps admin center through Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Legal Skills in M365 Copilot in Word.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Configure Settings page, select the policies that you want to include in the policy configuration.",
+      "quote": "Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... Start with the basics ... Choose the scope ... Configure Settings ... You can search for the policy by name",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
+      "n": 67,
       "where": "controls[0].api; Governance controls",
       "type": "absence",
-      "claim": "No PowerShell or Graph operation is documented for setting this Cloud Policy configuration.",
+      "claim": "Microsoft Learn documents no PowerShell or Graph operation for this Cloud Policy configuration.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Cloud Policy\" \"API\" \"PowerShell\"; \"Legal Skills in M365 Copilot in Word\" Graph PowerShell. Read Cloud Policy overview and Manage Copilot for legal; results show UI configuration and audit retrieval, not a configuration-writing operation.",
+      "quote": "Searched: Cloud Policy service Microsoft 365 policy configurations PowerShell Microsoft Graph API create update Legal Skills Word; \"Cloud Policy\" \"PowerShell\" \"Graph\" configuration API. Opened Cloud Policy overview and Manage Copilot for legal; no configuration operation found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
-      "where": "controls[1].ui; Governance controls; Governance guidance: At rollout",
+      "n": 68,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: At rollout",
       "type": "admin-path",
       "claim": "The tenant-wide Cowork plugin block is at Microsoft 365 admin center > Agents > Tools > plugin > Users > Block.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "select Agents > Tools. ... Find the plugin you want to manage and go to the Users tab. ... Select Block: No users in your tenant can access the plugin.",
+      "quote": "In the Microsoft 365 admin center, select Agents > Tools. ... Find the plugin you want to manage and go to the Users tab. ... Select Block: No users in your tenant can access the plugin.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[1].api; Governance controls",
+      "n": 69,
+      "where": "controls[1].api; Governance controls table",
       "type": "command",
       "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks the Cowork plugin package.",
       "status": "supported",
@@ -740,21 +784,21 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "controls[2].ui; Governance controls; Governance guidance: At rollout",
+      "n": 70,
+      "where": "controls[2].ui; Governance controls table; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "Cowork plugin visibility is controlled at Microsoft 365 admin center > Agents > Tools > plugin > Users > Available to specific users or groups.",
+      "claim": "Cowork plugin audience selection is at Microsoft 365 admin center > Agents > Tools > plugin > Users > Available to specific users or groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "select Agents > Tools. ... go to the Users tab. ... Available to specific users or groups: Only the users or security groups you specify can view the plugin.",
+      "quote": "select Agents > Tools. ... Find the plugin you want to manage and go to the Users tab. ... Available to specific users or groups: Only the users or security groups you specify can view the plugin.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[2].api; Governance controls",
+      "n": 71,
+      "where": "controls[2].api; Governance controls table",
       "type": "command",
-      "claim": "PATCH /beta/copilot/admin/catalog/packages/{id} updates package availability.",
+      "claim": "PATCH /beta/copilot/admin/catalog/packages/{id} can update the package's allowed users and groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
       "quote": "PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id} ... allowedUsersAndGroups ... Users/groups for whom the package is available.",
@@ -762,10 +806,10 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "controls[2].note; Governance controls",
+      "n": 72,
+      "where": "controls[2].note; Governance controls table",
       "type": "command",
-      "claim": "Updating allowedUsersAndGroups requires the availableTo body property.",
+      "claim": "Updating allowedUsersAndGroups requires the availableTo request-body property.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
       "quote": "availableTo ... Enum value specifying which users or groups within the tenant can access this package. Required if updating allowedUsersAndGroups.",
@@ -773,21 +817,32 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "controls[2].note; Governance controls",
+      "n": 73,
+      "where": "controls[2].note; Governance controls table",
       "type": "command",
-      "claim": "allowedForSome is the availableTo value used for a selected package audience.",
+      "claim": "The availability value for a selected package audience is allowedForSome.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
-      "quote": "\"allowedUsersAndGroups\": [ ... { \"resourceType\": \"user\", ... }, { \"resourceType\": \"group\", ... } ], ... \"availableTo\": \"allowedForSome\"",
+      "quote": "\"allowedUsersAndGroups\": [ ... { \"resourceType\": \"user\", ... }, { \"resourceType\": \"group\", ... } ... ], ... \"availableTo\": \"allowedForSome\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
+      "n": 74,
+      "where": "Governance controls; controls[1].api; controls[2].api",
+      "type": "applicability",
+      "claim": "The Package Management API covers plugins in the organisation catalog.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
+      "quote": "A package represents an agent or a tool, such as a plugin, MCP server, or skill, in the organization catalog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
       "where": "controls[1].note; controls[2].note; Governance controls",
       "type": "availability",
-      "claim": "The package block and update operations are preview APIs.",
+      "claim": "The package block and update operations are preview operations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
       "quote": "Update package (preview) | PATCH /copilot/admin/catalog/packages/{id} ... Block (preview) | POST /copilot/admin/catalog/packages/{id}/block",
@@ -795,10 +850,10 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 76,
       "where": "controls[1].note; controls[2].note; Governance controls",
       "type": "licensing",
-      "claim": "The Package Management API requires a Microsoft Agent 365 license.",
+      "claim": "Access to these Package Management APIs requires a Microsoft Agent 365 licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
       "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
@@ -806,10 +861,10 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "controls[1].note; controls[2].note; Governance controls",
+      "n": 77,
+      "where": "controls[1].note; controls[2].note",
       "type": "command",
-      "claim": "Both package operations require delegated CopilotPackages.ReadWrite.All.",
+      "claim": "The block and update operations require delegated CopilotPackages.ReadWrite.All permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
       "quote": "Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available. ... Application | Not available. | Not available.",
@@ -817,10 +872,10 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 78,
       "where": "controls[1].note; controls[2].note; Governance controls",
       "type": "availability",
-      "claim": "Production use of these beta APIs is not supported.",
+      "claim": "Production use of the documented beta APIs is not supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
@@ -828,10 +883,10 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 79,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "Blocking a Cowork plugin takes effect for new conversations.",
+      "claim": "A Cowork plugin block takes effect for new conversations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
       "quote": "Blocking takes effect for new conversations.",
@@ -839,10 +894,10 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 80,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Conversations already using a blocked plugin continue until they end.",
+      "claim": "Conversations already using a blocked Cowork plugin continue until they end.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
       "quote": "Conversations already in progress that use the plugin continue until they end.",
@@ -850,87 +905,32 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "Governance controls",
-      "type": "record",
-      "claim": "The roadmap record and MC1509799 describe no single switch controlling both legal plugins.",
-      "status": "supported",
-      "source": "Message Center post MC1509799",
-      "quote": "Turn off Legal Skills in M365 Copilot in Word in the Microsoft 365 Apps admin center ... Turn off the Cowork for Legal plugin in the Microsoft 365 admin center",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The variable cost rating reflects metered Cowork consumption.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
-      "quote": "Cowork uses a usage-based billing model. Activities such as model responses, tool and skill calls, image generation, and browser tasks count toward your organization's consumption.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "Governance guidance: At rollout, deployment bullet; Governance controls",
-      "type": "consistency",
-      "claim": "The checklist's deployment instruction is represented by a controls-table row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Tell legal-team users to add the legal plugin in Cowork, or deploy it to them from the same page. The table covers Word availability, Cowork blocking and Cowork visibility, not deployment.",
-      "severity": "minor",
-      "fix": "Remove ', or deploy it to them from the same page' from the At rollout checklist bullet."
-    },
-    {
-      "n": 79,
-      "where": "Governance guidance: Before rollout, licence bullet; Governance controls",
-      "type": "consistency",
-      "claim": "The checklist's license-assignment check is represented by a controls-table row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Confirm which legal-team users hold Microsoft 365 Copilot licences, as MC1509799 asks and Learn requires for Cowork plugins. The table contains no license-assignment control.",
-      "severity": "minor",
-      "fix": "Remove the Before rollout bullet 'Confirm which legal-team users hold Microsoft 365 Copilot licences, as MC1509799 asks and Learn requires for Cowork plugins.' Retain the license requirement in Cost and licensing."
-    },
-    {
-      "n": 80,
-      "where": "Cost and licensing; Scope: Users and licences",
-      "type": "record",
-      "claim": "MC1509799 identifies users with Microsoft 365 Copilot commercial licenses as affected.",
-      "status": "supported",
-      "source": "Message Center post MC1509799",
-      "quote": "Who is affected ... Users with Microsoft 365 Copilot commercial licenses",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 81,
-      "where": "Cost and licensing; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "MC1509799 asks administrators to ensure Microsoft 365 Copilot licenses are assigned to eligible users.",
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The roadmap item and MC1509799 describe no single switch controlling both legal plugins.",
       "status": "supported",
-      "source": "Message Center post MC1509799",
-      "quote": "Ensure Microsoft 365 Copilot licenses are assigned to eligible users.",
+      "source": null,
+      "quote": "Searched: \"legal\" \"Word\" \"Cowork\" \"single\" \"policy\" control; read the roadmap record and MC1509799 in full and opened Manage Copilot for legal. The record names no switch; the notice and Learn give separate Word and Cowork controls.",
       "severity": null,
       "fix": null
     },
     {
       "n": 82,
-      "where": "controls[0].ui; controls[0].note; Governance guidance: At rollout; Governance controls",
-      "type": "admin-path",
-      "claim": "Manage Copilot for legal supplies Legal Skills in M365 Copilot in Word as the policy name used at the end of the Cloud Policy creation path.",
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects the published Microsoft 365 Copilot subscription requirement alongside Cowork consumption billing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-copilot-for-legal",
-      "quote": "Tenant admins can control access by creating a policy configuration in the Policy Management tool. The policy name is \"Legal Skills in M365 Copilot in Word\".",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+      "quote": "Users who use Cowork plugins must have Microsoft 365 Copilot licenses assigned.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-19T06:53:30.737Z",
+    "at": "2026-12-23T19:40:31.477Z",
     "summary": {
-      "links": 11,
+      "links": 12,
       "unreachable": 0,
       "uiPaths": 3,
       "uiPathsWithMissingWords": 1,
@@ -991,6 +991,11 @@
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=571884",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=571885",
         "ok": true,
         "status": 200
       }
@@ -1094,6 +1099,12 @@
     },
     {
       "date": "2026-12-18",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-19",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"
