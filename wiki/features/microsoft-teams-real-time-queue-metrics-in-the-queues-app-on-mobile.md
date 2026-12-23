@@ -4,8 +4,8 @@ slug: "microsoft-teams-real-time-queue-metrics-in-the-queues-app-on-mobile"
 roadmapId: 579859
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Calling representatives and supervisor leads get real-time call queue metrics in the Queues app on Teams mobile, targeted for December 2026. No admin action is required; existing licences and voice applications policies decide who sees what."
-status: "rolling-out"
+summary: "Calling representatives and supervisor leads get real-time call queue metrics in the Queues app on Teams mobile, launched with a December CY2026 target. No admin action is required; existing licences and voice applications policies decide who sees what."
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","iOS"]
@@ -46,6 +46,9 @@ sources:
   - title: "Update-MgTeamworkTeamAppSetting"
     url: "https://learn.microsoft.com/powershell/module/microsoft.graph.teams/update-mgteamworkteamappsetting?view=graph-powershell-1.0"
     kind: "learn"
+  - title: "Use app centric management to manage access to apps"
+    url: "https://learn.microsoft.com/microsoftteams/app-centric-management#default-settings-for-app-availability"
+    kind: "learn"
 videos: []
 related: ["microsoft-teams-copilot-in-the-queues-app-on-mobile","microsoft-teams-automatic-recording-indicator-for-call-queue-calls-on-mobile","microsoft-teams-automatic-recording-and-transcription-for-teams-call-queues"]
 controls:
@@ -67,11 +70,11 @@ controls:
       path: "Teams apps > Manage apps > Actions > Org-wide app settings > Microsoft apps"
       docs: "https://learn.microsoft.com/microsoftteams/manage-queues-app"
     api: null
-    note: "Switching Microsoft apps off also turns off Insights and Tasks. Not a control over mobile metrics alone."
+    note: "Switching Microsoft apps off also turns off Insights and Tasks. Not a control over mobile metrics alone. Org-wide settings do not override individually saved app assignments in app-centric management."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-12-08"
-roadmapModified: "2026-12-08T00:19:29"
+updated: "2026-12-23"
+roadmapModified: "2026-12-23T00:11:31"
 changes:
   - date: "2026-11-19"
     note: "New briefing: real-time call queue metrics reach the Queues app on Teams mobile from December 2026; no admin action required, licences and voice applications policies decide access."
@@ -89,19 +92,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
-version: 2
+  - date: "2026-12-23"
+    note: "Status moved to Launched; clarified that the org-wide Microsoft apps switch does not override individually saved app assignments in app-centric management, and added that page as a source."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-18"
-  version: 2
+  status: "verified"
+  date: "2026-12-23"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "2afb29275149e68c16d5817f68f8e598"
+  hash: "dd140e5980b058ef23e1c812b292242c"
 ---
 
 ## What's changing
@@ -110,7 +117,7 @@ Microsoft is adding real-time call queue metrics to the Queues app on Teams mobi
 
 The notice states that this extends the existing real-time queue metrics experience to mobile and does not change how call queues are configured or managed. The Queues app itself is already documented as supported on iOS and Android mobile clients, and on Teams desktop, Mac, Virtualized Desktop Infrastructure clients and touch-device Teams phones; it is not supported on web clients.
 
-The roadmap item is Rolling out, General Availability, with a target of December CY2026, for Worldwide (Standard Multi-Tenant) on Android and iOS. MC1559637 (published 18 November 2026) says Microsoft expects to begin rolling out in early December 2026 and complete by mid-December 2026, and sets no act-by date.
+The roadmap item is Launched, General Availability, with a target of December CY2026, for Worldwide (Standard Multi-Tenant) on Android and iOS. MC1559637 (published 18 November 2026) says Microsoft expects to begin rolling out in early December 2026 and complete by mid-December 2026, and sets no act-by date.
 
 The sources differ on timing. The Teams admin release notes dated June 03, 2026 already describe the Queues app on Teams mobile as letting users "access real-time metrics", while the roadmap item and MC1559637 describe mobile real-time metrics as arriving in December 2026. Treat the roadmap item and the notice as the plan for this capability.
 
@@ -184,7 +191,7 @@ The remaining cost is indirect: admin time to check licences and permissions, an
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which authorised users can access real-time call queue metrics in the Queues app</strong><br><small>User</small><br><small class="controls__note">Setting is Real-time call queue metrics. The policy page lists None and AuthorizedOnly; the PowerShell reference uses Disabled rather than None. All is no longer supported. Needs Teams Premium. Existing policy for authorised users.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Voice applications policies › policy › Edit › Real-time call queue metrics <a href="https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsVoiceApplicationsPolicy -Identity &lt;policy name&gt; -RealTimeCallQueueMetricsPermission AuthorizedOnly</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether the Queues app is available in the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Switching Microsoft apps off also turns off Insights and Tasks. Not a control over mobile metrics alone.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Actions › Org-wide app settings › Microsoft apps <a href="https://learn.microsoft.com/microsoftteams/manage-queues-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether the Queues app is available in the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Switching Microsoft apps off also turns off Insights and Tasks. Not a control over mobile metrics alone. Org-wide settings do not override individually saved app assignments in app-centric management.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Actions › Org-wide app settings › Microsoft apps <a href="https://learn.microsoft.com/microsoftteams/manage-queues-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -192,7 +199,7 @@ Microsoft's notice says the feature does not change how call queues are configur
 
 The voice applications policy only reaches users who are authorised users of at least one call queue or auto attendant and have a policy assigned; Learn says the global policy disables all configuration change capabilities and should not be changed. The setting name differs between pages: the policy page lists the parameter as RealTimeQueueMetricsPermission, while the cmdlet reference spells it RealTimeCallQueueMetricsPermission.
 
-Turning off Microsoft apps in the org-wide app settings switches off the Queues app for all users, and also Insights and Tasks, so it is not a targeted control over mobile metrics.
+Manage Queues app says the org-wide Microsoft apps switch turns off Queues and also Insights and Tasks, not just mobile metrics. However, Microsoft's app-centric management guidance says org-wide settings do not override individually saved app assignments.
 
 ## Open questions
 
@@ -205,10 +212,4 @@ Turning off Microsoft apps in the org-wide app settings switches off the Queues 
 risk: Low. The feature extends real-time queue metrics that already exist in the Queues app to iOS and Android, and Microsoft's notice says the metrics shown depend on each user's role and existing permissions.
 cost: Low. Queues app needs Teams Phone and Teams Premium licences; no separate charge or licence for the mobile metrics is published, so the cost is admin time to check licences and brief users.
 impact: Medium. Only calling representatives and supervisor leads who use the Queues app see the change, and the help desk may field questions about it on their phones.
--->
-
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].governs and note; Governance controls table and final paragraph / applicability: Turning off the org-wide Microsoft apps setting turns off the Queues app for all users. | Found: You can turn off the Queues app via the Teams admin center. However, doing so also turns off other Microsoft apps like Insights and Tasks. | Fix: Replace the final Governance controls paragraph with: 'Manage Queues app says the org-wide Microsoft apps switch turns off Queues and also Insights and Tasks, not just mobile metrics. However, Microsoft's app-centric management guidance says org-wide settings do not override individually saved app assignments.' Add https://learn.microsoft.com/microsoftteams/app-centric-management#default-settings-for-app-availability to sources. Add 'Org-wide settings do not override individually saved app assignments in app-centric management.' to controls[1].note and its rendered note. That page states: 'The Org-wide app settings don’t apply to: All apps that have user assignment set to Specific users and groups and saved by you. All apps that were assigned to Everyone or to No one and saved individually.' | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
 -->

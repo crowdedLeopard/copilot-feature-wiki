@@ -5,7 +5,7 @@ roadmapId: 578871
 topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Teams plans to show AI notes, key points and follow-up tasks for recorded call queue calls in the Queues app on Android and iOS from December 2026. No admin action is required; check recording and licences."
-status: "rolling-out"
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","iOS"]
@@ -39,6 +39,9 @@ sources:
     kind: "learn"
   - title: "Reference - Voice applications prerequisites and licensing"
     url: "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing"
+    kind: "learn"
+  - title: "Reference - Supported Configurations - Microsoft Teams"
+    url: "https://learn.microsoft.com/microsoftteams/aa-cq-reference-limits-supported-configurations"
     kind: "learn"
   - title: "Microsoft Teams Premium - Overview for admins"
     url: "https://learn.microsoft.com/microsoftteams/enhanced-teams-experience"
@@ -76,8 +79,8 @@ controls:
     note: "The Set-CsCallQueue reference says this parameter is for Voice Applications private preview customers only, and that saving a queue in Teams admin center removes it; the admin centre page describes assignment as generally available."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-12-08"
-roadmapModified: "2026-12-08T00:19:29"
+updated: "2026-12-23"
+roadmapModified: "2026-12-23T00:11:45"
 changes:
   - date: "2026-11-19"
     note: "New briefing on intelligent call recap for call queue calls in the Queues app on mobile, covering MC1558032 and the recording template controls."
@@ -101,28 +104,32 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
-version: 3
+  - date: "2026-12-23"
+    note: "Correction: notes that Learn's supported-configurations table marks Shared Call History unsupported on Teams mobile and that the Teams Premium platform table lists the Queues app as No on mobile; roadmap status updated to Launched."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-22"
-  version: 3
+  status: "verified"
+  date: "2026-12-23"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "25e2a9fe9d99048b1aec4962cd013e04"
+  hash: "7d40f7b7e1d1df002b58125733b7df51"
 ---
 
 ## What's changing
 
 Microsoft plans to add intelligent call recap to the Queues app on Microsoft Teams mobile for call queue calls. The roadmap item describes AI-generated notes, key discussion points and recommended follow-up tasks that calling representatives and supervisor leads can read after a call, without replaying the recording or reading the full transcript.
 
-Microsoft's notice MC1558032 (published 17 November 2026) says the update extends an experience already available on desktop. After rollout, a user opens a recorded call from shared call history and selects **View recap**. The notice says recap is available only for recorded and transcribed call queue calls and only to users who already have access to the recording, and that the feature does not change how call recordings are created, stored or accessed.
+Microsoft's notice MC1558032 (published 17 November 2026) says the update extends an experience already available on desktop. After rollout, a user opens a recorded call from shared call history and selects **View recap**. The Learn supported-configurations reference still marks Shared Call History as unsupported on the Teams Mobile App ([call queue feature compatibility by device type](https://learn.microsoft.com/microsoftteams/aa-cq-reference-limits-supported-configurations#call-queue-feature-compatibility-by-device-type)); MC1558032 specifically describes this mobile workflow. The notice says recap is available only for recorded and transcribed call queue calls and only to users who already have access to the recording, and that the feature does not change how call recordings are created, stored or accessed.
 
-The roadmap record lists the item as Rolling out, for Android and iOS, in Worldwide (Standard Multi-Tenant), with a General Availability target of December CY2026. MC1558032 gives a rollout window of early December 2026, expected to complete by mid-December 2026, and says no admin action is required before rollout. Microsoft Learn's intelligent recap page lists the supported call types as PSTN, 1:1 and group peer-to-peer calls and does not name call queue calls, so the behaviour above comes from the roadmap item and the notice.
+The roadmap record lists the item as Launched, for Android and iOS, in Worldwide (Standard Multi-Tenant), with a General Availability target of December CY2026. MC1558032 gives a rollout window of early December 2026, expected to complete by mid-December 2026, and says no admin action is required before rollout. Microsoft Learn's intelligent recap page lists the supported call types as PSTN, 1:1 and group peer-to-peer calls and does not name call queue calls, so the behaviour above comes from the roadmap item and the notice.
 
 ## Why it matters
 
@@ -160,7 +167,7 @@ The Auto Attendant and Call Queue licensing page lists no extra Teams Phone lice
 
 **Who:** calling representatives and supervisors who use the Queues app on Teams mobile and have access to recorded and transcribed call queue calls (MC1558032).
 
-**Platforms and clouds:** the roadmap record lists Android and iOS and Worldwide (Standard Multi-Tenant). Learn says the Queues app is supported on iOS and Android mobile clients.
+**Platforms and clouds:** the roadmap record lists Android and iOS and Worldwide (Standard Multi-Tenant). Learn says the Queues app is supported on iOS and Android mobile clients. The Teams Premium overview's platform table still lists Mobile as No for the Queues app, in conflict with the Queues app management page (https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#platform-support-for-queues-app).
 
 **Rollout:** early December 2026 to mid-December 2026 per MC1558032; the roadmap target is December CY2026.
 
@@ -209,11 +216,4 @@ The Queues app can be turned off org-wide in the Teams admin center, but Learn s
 risk: Low. Microsoft's notice MC1558032 says recap is only for recorded and transcribed calls and for users who already have access to the recording, and that recording creation, storage and access do not change.
 cost: Low. The only cost the sources show is admin time to review licences; Queues app users already need Teams Phone and Teams Premium, and a licence specific to recap on call queue calls is not yet published.
 impact: Medium. Calling representatives and supervisors who use the Queues app on Teams mobile are the people who see the new View recap option; other users do not.
--->
-
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Governance guidance: At rollout / record: The notice says mobile users open a recorded call from shared call history after rollout. | Found: Users can open a recorded call from shared call history and select View recap to review AI-generated notes, key discussion points, and recommended follow-up tasks. | Fix: After the mobile workflow sentence, add: 'The Learn supported-configurations reference still marks Shared Call History as unsupported on Teams Mobile App; MC1558032 specifically describes this mobile workflow.' Cite https://learn.microsoft.com/microsoftteams/aa-cq-reference-limits-supported-configurations#call-queue-feature-compatibility-by-device-type, whose device table says 'Shared Call History | Y | N | N | N | N | N | See Note 15'.
-- [supported, minor] Scope: Platforms and clouds / availability: The Queues app management page says iOS and Android mobile clients are supported. | Found: The Queues app is currently supported on Teams desktop, Mac, and Virtualized Desktop Infrastructure (VDI) clients, Teams phones (touch devices only), and iOS and Android mobile clients. | Fix: After the sentence about Queues app support on iOS and Android, add: 'The Teams Premium overview's platform table still lists Mobile as No for the Queues app, in conflict with the Queues app management page.' Cite https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#platform-support-for-queues-app. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
 -->

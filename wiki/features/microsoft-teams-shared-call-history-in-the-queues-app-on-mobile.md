@@ -4,8 +4,8 @@ slug: "microsoft-teams-shared-call-history-in-the-queues-app-on-mobile"
 roadmapId: 578858
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Shared call history for call queues is rolling out to the Queues app on Teams mobile from early December 2026. It needs Teams Premium; Microsoft asks for no admin action, but queue staff should be told."
-status: "rolling-out"
+summary: "Shared call history for call queues has launched in the Queues app on Teams mobile, with rollout from early December 2026. It needs Teams Premium; Microsoft asks for no admin action, but queue staff should be told."
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","iOS"]
@@ -76,8 +76,8 @@ controls:
     note: "Conference mode must be on. Not available when using a Teams channel for queue membership (ChannelId and ChannelUserObjectId are set). The setup steps say General info, but the August 17, 2026 change log says assignment moved to Templates."
 confidence: "high"
 created: "2026-11-19"
-updated: "2026-12-16"
-roadmapModified: "2026-12-08T00:18:46"
+updated: "2026-12-23"
+roadmapModified: "2026-12-23T00:13:09"
 changes:
   - date: "2026-11-19"
     note: "First briefing for this roadmap item, covering MC1556098 and the Learn pages for shared call history templates and the Queues app."
@@ -105,19 +105,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
-version: 4
+  - date: "2026-12-23"
+    note: "Roadmap status moved from Rolling out to Launched; the summary, What's changing and Scope now say Launched. The rest of the page is unchanged."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
-  version: 4
+  date: "2026-12-23"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "1cd6d5e68bf34e6b29831c03d7d17283"
+  hash: "9fd2f34ece51a22213efe2422e53cd4e"
 ---
 
 ## What's changing
@@ -126,7 +130,7 @@ Shared call history is coming to the Queues app on Teams mobile (Android and iOS
 
 Per that notice, users can filter by resolution status and tap a call to see the caller, call type, time, voicemail or forwarding information and a timeline of the call's progress through the queue. The system marks missed calls as Unresolved. Users can change a missed call to In progress or Resolved, and all queue members with access to shared call history can see the new status, who changed it and when. Users without shared call history enabled continue to see only their personal call history.
 
-The roadmap item is now Rolling out, with a target of December CY2026, release phase General Availability, on Android and iOS, and lists Worldwide (Standard Multi-Tenant) only. MC1556098 says Worldwide rollout begins in early December 2026 and is expected to complete by mid-December 2026. The notice says no new administrative action is required and that shared call history on mobile uses the same administrative settings as the desktop experience; it sets no act-by date.
+The roadmap item is now Launched, with a target of December CY2026, release phase General Availability, on Android and iOS, and lists Worldwide (Standard Multi-Tenant) only. MC1556098 says Worldwide rollout begins in early December 2026 and is expected to complete by mid-December 2026. The notice says no new administrative action is required and that shared call history on mobile uses the same administrative settings as the desktop experience; it sets no act-by date.
 
 ## Why it matters
 
@@ -170,7 +174,7 @@ Neither the roadmap record nor MC1556098 names a separate licence or charge for 
 
 **Prerequisites from Learn:** conference mode must be enabled on the call queue for shared call history, and users must be in at least one call queue to use the Queues app. Shared call history is not available when using a Teams channel for queue membership (ChannelId and ChannelUserObjectId are set), per the Set-CsCallQueue reference. The planning page says shared call history shows the last 3,000 entries, or 6 months of calls, per voice application.
 
-**Rollout:** early December 2026 to mid-December 2026 per MC1556098; the roadmap status is Rolling out with a target of December CY2026.
+**Rollout:** early December 2026 to mid-December 2026 per MC1556098; the roadmap status is Launched with a target of December CY2026.
 
 ## Governance guidance
 
@@ -219,9 +223,8 @@ cost: Low. Learn requires a Teams Premium licence for every Queues app user, and
 impact: Medium. Only representatives and supervisors in call queues with shared call history see the change, but they can edit missed-call statuses that every queue member with access then sees.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: platforms; What's changing; Scope: Platforms / record: The roadmap lists Android and iOS for the mobile rollout. | Found: "platforms": ["Android", "iOS"] | Fix: Add to Scope: Platforms: 'Microsoft documentation disagrees: the supported-configurations device table still marks Shared Call History unsupported on Teams Mobile App, and the Teams Premium overview marks Queues app unsupported on mobile, while MC1556098 announces the mobile rollout and Manage Queues app lists iOS and Android clients.' Cite https://learn.microsoft.com/microsoftteams/aa-cq-reference-limits-supported-configurations#call-queues and https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#calls.
-- [supported, minor] controls[1].note; Scope: Prerequisites from Learn; Governance controls / applicability: The Set-CsCallQueue reference says shared call history is unavailable with Teams channel queue membership when ChannelId and ChannelUserObjectId are set. | Found: Shared call history is not availble when using a Teams channel for queue membership - `-ChannelId` and `-ChannelUserObjectId` are set. | Fix: Add after the restriction in Scope: 'Microsoft documentation disagrees here: the supported-configurations table marks Shared Call History as supported for Channel Based Call Queues, while the Set-CsCallQueue reference says it is unavailable when ChannelId and ChannelUserObjectId are set.' Cite https://learn.microsoft.com/microsoftteams/aa-cq-reference-limits-supported-configurations#call-queues. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue?view=teams-ps
+- [supported, minor] What's changing: first paragraph / record: Microsoft's notice describes shared call history as extending the desktop experience to mobile. | Found: By extending the existing desktop experience to mobile, we are helping teams coordinate customer follow-ups, avoid duplicate callbacks, and manage calls more efficiently while working away from their desks. | Fix: Add: 'Microsoft's supported-configurations table still marks Shared Call History unsupported on Teams Mobile App, while MC1556098 describes its December mobile rollout.' Cite https://learn.microsoft.com/microsoftteams/aa-cq-reference-limits-supported-configurations#call-queues, whose row reads '| Shared Call History | Y | N | N | N | N | N | See Note 15 |' under Teams Desktop, Teams Web, Teams Mobile App and the remaining device columns.
 -->

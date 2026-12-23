@@ -4,8 +4,8 @@ slug: "microsoft-teams-copilot-in-the-queues-app-on-mobile"
 roadmapId: 578859
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Copilot will answer questions about recorded call queue calls in the Queues app on Teams for Android and iOS. Needs Teams Premium and Microsoft 365 Copilot licences; Microsoft says no admin action is required."
-status: "rolling-out"
+summary: "Copilot answers questions about recorded call queue calls in the Queues app on Teams for Android and iOS. Users need Teams Premium and Microsoft 365 Copilot licences; Microsoft says no admin action is required."
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","iOS"]
@@ -18,9 +18,9 @@ defaultState: "on"
 action: "act-now"
 licensing:
   model: "add-on"
-  notes: "Microsoft's notice MC1552391 says users need a Teams Premium licence to use the Queues app and a Microsoft 365 Copilot licence to use Copilot. The Queues app also requires Teams Phone. No separate price or meter is stated for this feature."
+  notes: "Microsoft's notice MC1552391 says users need a Teams Premium licence to use the Queues app and a Microsoft 365 Copilot licence to use Copilot. The Queues app also requires Teams Phone. Microsoft publishes no separate price or meter for this feature."
 audiences: ["m365-admin","service-owner","change-adoption"]
-tags: ["teams","m365-copilot","mobile","licensing","transcripts","auditing","retention"]
+tags: ["teams","m365-copilot","mobile","queues-app","call-queues","teams-premium","teams-phone","shared-call-history","transcripts","auditing","retention"]
 sources:
   - title: "Microsoft 365 Roadmap 578859"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=578859"
@@ -31,23 +31,17 @@ sources:
   - title: "Manage Queues app for Microsoft Teams in your organization"
     url: "https://learn.microsoft.com/microsoftteams/manage-queues-app"
     kind: "learn"
+  - title: "Microsoft 365 Copilot release notes"
+    url: "https://learn.microsoft.com/copilot/improve/release-notes"
+    kind: "learn"
+  - title: "Microsoft Teams Premium licensing"
+    url: "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams"
+    kind: "learn"
   - title: "Manage Microsoft Copilot in Teams calls"
     url: "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription"
     kind: "learn"
   - title: "Setup - Automatic Recording template for Call Queue"
     url: "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic"
-    kind: "learn"
-  - title: "Set-CsCallQueue"
-    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue"
-    kind: "learn"
-  - title: "Microsoft Teams add-on licenses"
-    url: "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing"
-    kind: "learn"
-  - title: "Assign or unassign licenses for users in the Microsoft 365 admin center"
-    url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
-    kind: "learn"
-  - title: "user: assignLicense"
-    url: "https://learn.microsoft.com/graph/api/user-assignlicense"
     kind: "learn"
   - title: "Audit logs for Copilot and AI applications"
     url: "https://learn.microsoft.com/purview/audit-copilot"
@@ -55,20 +49,17 @@ sources:
   - title: "Learn about retention for Copilot & AI apps"
     url: "https://learn.microsoft.com/purview/retention-policies-copilot"
     kind: "learn"
-  - title: "Microsoft 365 Copilot release notes"
-    url: "https://learn.microsoft.com/microsoft-365/copilot/release-notes"
+  - title: "Which users hold the Teams Premium, Teams Phone and Microsoft 365 Copilot licences the feature needs (Microsoft 365 admin center)"
+    url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
-  - title: "License options for Microsoft Copilot"
-    url: "https://learn.microsoft.com/copilot/plan/copilot-license-options"
+  - title: "Which users hold the Teams Premium, Teams Phone and Microsoft 365 Copilot licences the feature needs (Microsoft Graph)"
+    url: "https://learn.microsoft.com/graph/api/user-assignlicense"
     kind: "learn"
-  - title: "Use app centric management to manage access to apps"
-    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
-    kind: "learn"
-  - title: "Update-M365TeamsApp"
-    url: "https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp"
+  - title: "Which call queues record calls, and which recordings representatives can access (PowerShell)"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue"
     kind: "learn"
 videos: []
-related: ["microsoft-teams-automatic-recording-indicator-for-call-queue-calls-on-mobile","microsoft-teams-intelligent-call-recap-for-call-queue-calls-on-mobile"]
+related: ["microsoft-teams-use-copilot-chat-after-a-call-in-queues-app","microsoft-teams-automatic-recording-and-transcription-for-teams-call-queues","shared-call-history","teams-premium","microsoft-teams-queues-app-on-teams-mobile"]
 controls:
   - governs: "Which users hold the Teams Premium, Teams Phone and Microsoft 365 Copilot licences the feature needs"
     scope: "user"
@@ -80,8 +71,8 @@ controls:
       kind: "graph"
       call: "POST /v1.0/users/{id | userPrincipalName}/assignLicense"
       docs: "https://learn.microsoft.com/graph/api/user-assignlicense"
-    note: "General licence assignment. The request body sets addLicenses and removeLicenses (required, can be empty). Delegated: a Microsoft Entra role such as License Administrator or User Administrator. Application: LicenseAssignment.ReadWrite.All."
-  - governs: "Which call queues record calls, and who can access the recordings"
+    note: "General licence assignment. The request body sets addLicenses and removeLicenses. Admin centre: at least License or User Administrator. Graph delegated: License Administrator, User Administrator or Directory Writers."
+  - governs: "Which call queues record calls, and which recordings representatives can access"
     scope: "other"
     ui:
       surface: "Teams admin center"
@@ -91,7 +82,7 @@ controls:
       kind: "powershell"
       call: "Set-CsCallQueue -Identity <Guid> -AutoRecordingTemplateId <String>"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue"
-    note: "Not Copilot-specific. Teams admin must also be SharePoint site admin for the template's site. Reference: -AutoRecordingTemplateId is for Voice applications private preview customers only; saving the queue in Teams admin center removes it."
+    note: "Not Copilot-specific. Teams admin must also be SharePoint site admin for the template's site. -AutoRecordingTemplateId is for Voice applications private preview customers only."
   - governs: "Whether Copilot can be used in Teams calls (documented for one-to-one and group calls)"
     scope: "user"
     ui:
@@ -102,24 +93,24 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsCallingPolicy -Identity <policy name> -Copilot Disabled"
       docs: "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription"
-    note: "General control: its page covers 1:1 and PSTN calls; Microsoft has not confirmed it applies to Copilot in the Queues app."
-  - governs: "Org-wide default availability of Microsoft apps, including the Queues app"
+    note: "General control: its page applies to 1:1 Teams calls and PSTN calls; whether it covers Copilot in the Queues app is not stated."
+  - governs: "Org-wide availability of Microsoft apps, including the Queues app"
     scope: "tenant"
     ui:
       surface: "Teams admin center"
       path: "Teams apps > Manage apps > Actions > Org-wide app settings > Microsoft apps"
       docs: "https://learn.microsoft.com/microsoftteams/manage-queues-app"
     api: null
-    note: "Off also turns off Insights and Tasks, not Copilot alone. Per-app availability is scriptable with Update-M365TeamsApp -Id <app id> -AppAssignmentType Noone; this does not set the org-wide Microsoft apps toggle."
+    note: "Off also turns off other Microsoft apps like Insights and Tasks, not Copilot alone."
   - governs: "A separate switch for Copilot in the Queues app on mobile"
     scope: "tenant"
     ui: null
     api: null
-    note: "No such control is documented at the time of writing (November 2026)."
+    note: "No such control is documented at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-12-08"
-roadmapModified: "2026-12-08T00:18:46"
+updated: "2026-12-23"
+roadmapModified: "2026-12-23T00:12:27"
 changes:
   - date: "2026-11-16"
     note: "First briefing for roadmap item 578859, using Message Center post MC1552391 and the Queues app, call queue recording and Copilot in Teams calls pages on Microsoft Learn."
@@ -159,88 +150,91 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
-version: 7
+  - date: "2026-12-23"
+    note: "Status moved to Launched; re-checked the licence, recording and calling policy controls, cited the Teams Premium licensing page for the add-on licence, and dropped the app-centric management note."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
+version: 8
 verification:
   status: "verified"
-  date: "2026-12-18"
-  version: 7
+  date: "2026-12-23"
+  version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "02064fdc9abee5bc6c286cedd0548dbd"
+  hash: "42b5282f0b2eff37994c85a1eec187ed"
 ---
 
 ## What's changing
 
-Microsoft plans to bring Copilot to the Queues app on Teams for Android and iOS. From shared call history, calling reps and supervisor leads can open Copilot on a recorded call, ask questions about it and get information and insights from the conversation without reviewing the whole call.
+Copilot is now in the Queues app on Teams for Android and iOS. From shared call history, calling reps and supervisor leads can open Copilot on a recorded call, ask questions about it and get information and insights from the conversation without reviewing the whole call.
 
-Microsoft's notice MC1552391 (published 2026-11-13) says Copilot is available for recorded call queue calls, as it is on desktop, and that the feature does not change how call recordings are created, stored or accessed. Microsoft Learn's Microsoft 365 Copilot release notes for October 27, 2026 describe the same flow in the Queues app: open a recorded call from unified call history, select the **Recap** tab and launch the Copilot Chat sidecar. Microsoft Learn has no page for the mobile feature itself at the time of writing (November 2026).
+Microsoft's notice MC1552391 (published 2026-11-13) says Copilot is available for recorded call queue calls, as it is on desktop, and that the feature does not change how call recordings are created, stored or accessed. Microsoft Learn's Microsoft 365 Copilot release notes for October 27, 2026 describe the desktop version (Windows, Mac): open a recorded call from unified call history in the Queues app, select the **Recap** tab and launch the Copilot Chat sidecar. Microsoft Learn has no page for the mobile feature itself at the time of writing (December 2026).
 
-The roadmap record shows status Rolling out, a target of December CY2026, release phase General Availability, Worldwide (Standard Multi-Tenant) only, on Android and iOS. The notice gives the rollout window: Targeted Release begins late November 2026 and is expected to complete by early December 2026; General Availability begins early December 2026 and is expected to complete by mid December 2026. The notice sets no act-by date and says no admin action is required before rollout.
+The roadmap record shows status Launched, a target of December CY2026, release phase General Availability, Worldwide (Standard Multi-Tenant) only, on Android and iOS. The notice gave the rollout window: Targeted Release beginning late November 2026 and expected to complete by early December 2026; General Availability beginning early December 2026 and expected to complete by mid December 2026. The notice sets no act-by date and says no admin action is required before rollout.
 
 ## Why it matters
 
-This puts an AI assistant in front of customer call content on phones, for the people who handle and supervise those calls. The notice describes the feature as arriving for eligible users without an admin switch, so licensed users start seeing Copilot on recorded calls as the rollout reaches them, and unlicensed users will not. Expect licence requests and support questions.
+This puts an AI assistant in front of customer call content on phones, for the people who handle and supervise those calls. The notice says that once available, eligible users will be able to use Copilot on calls in shared call history, with no admin action required, so licensed users see Copilot on recorded calls as the rollout reaches them and unlicensed users do not. With the item now Launched, expect licence requests and support questions from queue teams.
 
-The work is licensing and recording coverage, and it falls in the weeks before the Targeted Release window opens in late November 2026. Copilot only has a call to work with where the call queue records calls, so the recording setup decides who benefits, and the licence assignments decide who can use it.
+The work is licensing and recording coverage. Copilot has a call to work with only where the call queue records calls, so the recording setup decides which calls can be queried, and the licence assignments decide who can query them.
 
 ## Risk assessment
 
 **Data exposure**
 
-- Copilot answers questions from recorded call queue calls opened from shared call history. Users with the required Copilot licence who can already open a recording there can query it on mobile as rollout reaches them, so check who the automatic recording template lets representatives access (a control row below). That choice cannot be changed once the template is created.
-- Microsoft's notice says the feature does not change how recordings are created, stored or accessed. Where the recordings and any transcripts sit is set by the template's SharePoint site.
-- Microsoft's general Copilot documentation says prompts and responses can be audited and retained: with auditing enabled, Copilot interactions are logged and searchable under **Audit** in the Microsoft Purview portal, and retention policies cover Microsoft 365 Copilot prompts and responses, stored in a hidden mailbox folder that eDiscovery tools can search. The general Copilot audit rules cover these interactions when auditing is enabled. Microsoft 365 Copilot retention policies cover its prompts and responses, including this experience.
+- Copilot answers questions from recorded call queue calls opened from shared call history. Licensed users who can already open a recording there can now query it on their phone, so check which recordings the automatic recording template lets representatives access (recording row below). That setting can't be modified once the template is created.
+- Microsoft's notice says the feature does not change how recordings are created, stored or accessed. The template's SharePoint site is where recordings and transcripts are stored.
+- Microsoft's general Copilot documentation applies: audit logs are generated when a user interacts with Copilot, and retention policies for AI apps include user prompts and responses for Microsoft 365 Copilot, stored in a hidden folder in the user's mailbox that compliance administrators can search with eDiscovery tools.
 
 **Security & identity**
 
-- Eligibility is set by licence: the notice names calling reps and supervisor leads, with Teams Premium and Microsoft 365 Copilot assigned. Microsoft Learn does not describe a separate permission for Copilot in the Queues app.
+- Eligibility follows licences: the notice names calling reps and supervisor leads with Teams Premium and Microsoft 365 Copilot. Microsoft Learn documents no separate permission for Copilot in the Queues app at the time of writing (December 2026).
 
 **Autonomy & actions**
 
-- The roadmap and notice describe Copilot answering questions and surfacing insights for a person to act on. Neither describes Copilot taking actions on its own.
+- The roadmap and the notice describe Copilot answering questions and surfacing insights for a person to act on. Neither describes Copilot taking actions on its own.
 
 **Change & support**
 
-- A new Copilot entry appears on mobile for licensed users, and only for calls that were recorded. Expect questions from agents whose queue does not record, or who lack a licence.
-- No tenant switch for Copilot in the Queues app is documented. Turning off the Queues app removes it entirely, along with Insights and Tasks.
+- A Copilot entry appears on mobile for licensed users on recorded calls. Expect questions from agents whose queue does not record, or who lack a licence.
+- Turning off the Queues app through the org-wide Microsoft apps setting also turns off other Microsoft apps like Insights and Tasks.
 
 ## Cost and licensing
 
-Microsoft's notice MC1552391 says users need a Teams Premium licence to use the Queues app and a Microsoft 365 Copilot licence to use Copilot. The Queues app page on Microsoft Learn adds that users must also have a Teams Phone licence (see [Manage Queues app for Microsoft Teams in your organization](https://learn.microsoft.com/microsoftteams/manage-queues-app)). Microsoft's Teams add-on licence page describes Teams Premium as an add-on license to Teams.
+Microsoft's notice MC1552391 says users need a Teams Premium licence to use the Queues app and a Microsoft 365 Copilot licence to use Copilot. The [Queues app page](https://learn.microsoft.com/microsoftteams/manage-queues-app) says users must have a Teams Phone and a Teams Premium licence to use the Queues app. Microsoft's [Teams Premium licensing page](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams) describes Teams Premium as an add-on licence to Teams.
 
-No price, meter or Copilot Credits charge is stated for this feature in the roadmap record, the notice or the Learn pages at the time of writing (November 2026). Budget for any missing Teams Premium and Microsoft 365 Copilot entitlements per user plus admin time to assign them and to confirm recording is on. Once a user is licensed for Teams Premium, the Queues app page says it can take up to 48 hours for the Queues app to appear in the Teams client.
+Microsoft publishes no separate price, meter or Copilot Credits charge for this feature at the time of writing (December 2026). The cost is any missing Teams Premium, Teams Phone and Microsoft 365 Copilot licences for the intended users, plus admin time to assign them and to set up recording. Once a user is licensed for Teams Premium, the Queues app page says it can take up to 48 hours for the Queues app to be available in the Teams client.
 
 ## Scope
 
-**Users:** calling reps and supervisor leads in call queues, per Microsoft's notice, who hold Teams Premium and Microsoft 365 Copilot licences. The Queues app is enabled by default for Teams users with both a Teams Premium and a Teams Phone licence who are voice enabled.
+**Users:** calling reps and supervisor leads in call queues, per Microsoft's notice, who hold Teams Premium and Microsoft 365 Copilot licences. The Queues app is enabled by default for Teams users assigned both a Teams Premium and a Teams Phone licence who are voice enabled, and users must be in at least one call queue.
 
-**Platforms and cloud:** Android and iOS; Worldwide (Standard Multi-Tenant) as the roadmap record lists it. The Queues app page lists iOS and Android mobile clients among the supported clients.
+**Platforms and cloud:** Android and iOS; Worldwide (Standard Multi-Tenant) as the roadmap record lists it. The Queues app page lists iOS and Android mobile clients among its supported clients.
 
-**Prerequisites:** the call must be recorded, and the notice recommends automatic recording on the call queues where users should use Copilot. The automatic recording setup page lists Shared Call History enabled on the call queue as a prerequisite and says explicit recording consent must be Off. Copilot in the Queues app is already available on desktop, per the notice.
+**Prerequisites:** the call must be recorded; the notice recommends confirming that automatic recording is turned on for the call queues where users should use Copilot. The automatic recording setup page lists Shared Call History enabled on the call queue among its prerequisites and says explicit recording consent must be Off.
 
 ## Governance guidance
 
 ### Before rollout
 
-- Review Microsoft 365 Copilot and Teams Premium licence assignments for intended users, as Microsoft's notice recommends. Assign missing licences where appropriate and confirm users also hold Teams Phone (licence assignment row).
-- Confirm that automatic recording is turned on for the call queues where users should use Copilot, as the notice recommends (Teams admin center > Voice > Call queue > call queue > Templates > Automatic recording template; automatic recording row). To assign an automatic recording template to a call queue, the Teams administrator must also be a SharePoint site administrator for the site used by the template.
-- Review who the automatic recording template lets representatives access, because that choice cannot be modified once the template is created.
-- Tell queue teams that Copilot works only on recorded calls.
+- Review Microsoft 365 Copilot and Teams Premium licence assignments for the intended users, as Microsoft's notice recommends, and confirm they also hold Teams Phone (licence assignment row).
+- Confirm that automatic recording is turned on for the call queues where users should use Copilot, as the notice recommends (automatic recording row). The Teams administrator assigning the template must also be a SharePoint site administrator for the template's site.
+- Check which recordings each automatic recording template lets representatives access, because that setting can't be modified once the template is created.
 
 ### At rollout
 
-- Test with a licensed agent and a lead on Android and iOS: open a recorded call in shared call history and ask Copilot a question.
-- Watch Message center for updates to MC1552391, since Targeted Release comes before General Availability.
+- Test with a licensed agent and a supervisor lead on Android and iOS: open a recorded call in shared call history and ask Copilot a question.
+- Tell queue teams that Copilot works only on recorded calls and needs a Microsoft 365 Copilot licence.
 
 ### After rollout
 
 - Handle licence requests from users who see the Queues app but not Copilot.
-- Re-check Microsoft Learn for a setting specific to Copilot in the Queues app, as none is documented at the time of writing (November 2026).
+- Check the Microsoft Learn page on Copilot in Teams calls for a setting that covers call queue calls in the Queues app.
 
 ## Governance controls
 
@@ -249,26 +243,26 @@ No price, meter or Copilot Credits charge is stated for this feature in the road
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users hold the Teams Premium, Teams Phone and Microsoft 365 Copilot licences the feature needs</strong><br><small>User</small><br><small class="controls__note">General licence assignment. The request body sets addLicenses and removeLicenses (required, can be empty). Delegated: a Microsoft Entra role such as License Administrator or User Administrator. Application: LicenseAssignment.ReadWrite.All.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/users/{id | userPrincipalName}/assignLicense</code> <a href="https://learn.microsoft.com/graph/api/user-assignlicense" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which call queues record calls, and who can access the recordings</strong><br><small class="controls__note">Not Copilot-specific. Teams admin must also be SharePoint site admin for the template's site. Reference: -AutoRecordingTemplateId is for Voice applications private preview customers only; saving the queue in Teams admin center removes it.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Call queue › call queue › Templates › Automatic recording template <a href="https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsCallQueue -Identity &lt;Guid&gt; -AutoRecordingTemplateId &lt;String&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot can be used in Teams calls (documented for one-to-one and group calls)</strong><br><small>User</small><br><small class="controls__note">General control: its page covers 1:1 and PSTN calls; Microsoft has not confirmed it applies to Copilot in the Queues app.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Calling policies › policy › Copilot <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity &lt;policy name&gt; -Copilot Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Org-wide default availability of Microsoft apps, including the Queues app</strong><br><small>Tenant</small><br><small class="controls__note">Off also turns off Insights and Tasks, not Copilot alone. Per-app availability is scriptable with Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType Noone; this does not set the org-wide Microsoft apps toggle.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Actions › Org-wide app settings › Microsoft apps <a href="https://learn.microsoft.com/microsoftteams/manage-queues-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>A separate switch for Copilot in the Queues app on mobile</strong><br><small>Tenant</small><br><small class="controls__note">No such control is documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users hold the Teams Premium, Teams Phone and Microsoft 365 Copilot licences the feature needs</strong><br><small>User</small><br><small class="controls__note">General licence assignment. The request body sets addLicenses and removeLicenses. Admin centre: at least License or User Administrator. Graph delegated: License Administrator, User Administrator or Directory Writers.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/users/{id | userPrincipalName}/assignLicense</code> <a href="https://learn.microsoft.com/graph/api/user-assignlicense" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which call queues record calls, and which recordings representatives can access</strong><br><small class="controls__note">Not Copilot-specific. Teams admin must also be SharePoint site admin for the template's site. -AutoRecordingTemplateId is for Voice applications private preview customers only.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Call queue › call queue › Templates › Automatic recording template <a href="https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsCallQueue -Identity &lt;Guid&gt; -AutoRecordingTemplateId &lt;String&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot can be used in Teams calls (documented for one-to-one and group calls)</strong><br><small>User</small><br><small class="controls__note">General control: its page applies to 1:1 Teams calls and PSTN calls; whether it covers Copilot in the Queues app is not stated.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Calling policies › policy › Copilot <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity &lt;policy name&gt; -Copilot Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Org-wide availability of Microsoft apps, including the Queues app</strong><br><small>Tenant</small><br><small class="controls__note">Off also turns off other Microsoft apps like Insights and Tasks, not Copilot alone.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Actions › Org-wide app settings › Microsoft apps <a href="https://learn.microsoft.com/microsoftteams/manage-queues-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>A separate switch for Copilot in the Queues app on mobile</strong><br><small>Tenant</small><br><small class="controls__note">No such control is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-The recording template decides which calls exist for Copilot to use; it does not switch Copilot on or off. The template is created under Voice > Templates and resources > Templates > Automatic Recording > Add. Its PowerShell parameter is restricted: the Set-CsCallQueue reference says -AutoRecordingTemplateId is for Voice applications private preview customers only and that saving a call queue through Teams admin center removes the setting, while the call queue setup page says automatic recording can be configured via PowerShell (August 13, 2026). Treat the Teams admin center path as the documented route until Microsoft reconciles the two.
+The recording template decides which calls exist for Copilot to use; it does not switch Copilot on or off. The template itself is created in Teams admin center under Voice > Templates and resources > Templates, with Automatic Recording as the template type. Its PowerShell parameter is restricted: the Set-CsCallQueue reference marks -AutoRecordingTemplateId as for Voice applications private preview customers only and says saving the call queue in Teams admin center removes it, so treat the Teams admin center path as the route to use.
 
-The Teams calling policy **Copilot** setting is documented for one-to-one and group calls. Microsoft has not confirmed that it governs Copilot on call queue calls in the Queues app, so do not rely on it as a switch for this feature. Turning off the Queues app at org level is blunt and also turns off Insights and Tasks. Under [app-centric management](https://learn.microsoft.com/microsoftteams/app-centric-management#default-settings-for-app-availability), org-wide app settings do not apply to apps whose user assignment was set to specific users and groups, or that were assigned to Everyone or to No one and saved individually. Users need a Microsoft 365 Copilot licence to use Copilot there, according to MC1552391.
+The Teams calling policy **Copilot** setting is documented for one-to-one and group calls, and its page applies to 1:1 Teams calls and PSTN calls. Whether it governs Copilot on recorded call queue calls opened in the Queues app is not stated, so do not rely on it as a switch for this feature. Turning off Microsoft apps at org level is blunt and also turns off Insights and Tasks.
 
 ## Open questions
 
-- Does the Teams calling policy **Copilot** setting, or any other policy, turn off Copilot on call queue calls in the Queues app? Watch the Learn page on managing Copilot in Teams calls and MC1552391.
-- Is a Copilot Credits meter or any other charge involved beyond the two licences? Watch the Microsoft 365 Copilot and Teams Premium licensing pages.
-- Will the mobile feature match desktop for queue types and call types? Watch Message center and the Teams Phone Copilot pages.
+- Does the Teams calling policy **Copilot** setting, or any other policy, turn off Copilot on call queue calls in the Queues app? Watch the Learn page on managing Copilot in Teams calls.
+- Will Microsoft add a separate admin switch for Copilot in the Queues app, on mobile or desktop? Watch Message center and the Queues app page.
+- Does mobile match desktop for which queue and call types Copilot works on? Watch the Microsoft 365 Copilot release notes and the Queues app page.
 
 <!-- rationale
-risk: Low. Copilot works on call recordings that users can already open in shared call history, and Microsoft's notice says recording creation, storage and access do not change.
-cost: Medium. Users need a Teams Premium licence for the Queues app and a Microsoft 365 Copilot licence for Copilot, so each agent or supervisor who wants the feature needs both entitlements.
-impact: Low. Only calling reps and supervisor leads in call queues, with the right licences and recorded calls, will see it; most Teams users are unaffected.
+risk: Low. Copilot works on call recordings that users can already open in shared call history, and Microsoft's notice says how recordings are created, stored and accessed does not change.
+cost: Medium. Microsoft's notice says users need a Teams Premium licence for the Queues app and a Microsoft 365 Copilot licence for Copilot, so each agent or supervisor who wants it needs both.
+impact: Low. Only calling reps and supervisor leads in call queues, with both licences and recorded calls, see it; most Teams users are unaffected.
 -->

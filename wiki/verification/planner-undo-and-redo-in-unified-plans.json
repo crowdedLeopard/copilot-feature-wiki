@@ -1,0 +1,661 @@
+{
+  "slug": "planner-undo-and-redo-in-unified-plans",
+  "roadmapId": 583108,
+  "title": "Planner: undo and redo for edits in unified plans",
+  "status": "held",
+  "date": "2026-12-23",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-23",
+    "reasons": [
+      "2 blocking findings (claims 33, 42)"
+    ]
+  },
+  "counts": {
+    "claims": 49,
+    "confirmed": 47,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Hold: the Planner shutdown control is presented as covering the whole product, but its documentation directs administrators elsewhere for premium plans. The deleted-plan recovery guidance also omits Microsoft's instruction to restore the parent group instead when deleting that group caused the plan deletion.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "Microsoft plans undo and redo for changes in Planner unified plans.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now undo and redo changes in unified plans in Microsoft Planner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes undo reversing a user's mistaken change to a task's details.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "If you make an edit by mistake, such as changing a task's details, moving a task, or deleting something, you can quickly reverse it with undo.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap describes undo reversing a mistaken task move.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "If you make an edit by mistake, such as changing a task's details, moving a task, or deleting something, you can quickly reverse it with undo.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes undo reversing a deletion.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "If you make an edit by mistake, such as changing a task's details, moving a task, or deleting something, you can quickly reverse it with undo.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap describes redo applying the change again.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "If you change your mind, use redo to apply the change again.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: targetDate; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is January CY2027, not a committed release date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Web as the platforms.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "Scope: Platforms",
+      "type": "record",
+      "claim": "Mobile is not listed on the roadmap item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this undo-and-redo feature for unified plans.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner undo redo unified plans admin settings licensing default audit history'; read planner-for-admins and the Planner service description. Results describe surrounding Planner capabilities, not this unified-plan feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Planner admin page says basic plans are now unified plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Basic plans are now unified plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "licensing",
+      "claim": "Members of one unified plan do not need to hold the same licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "A unified plan doesn't require every member of the plan to have the same license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "licensing",
+      "claim": "Capabilities available to each user in a unified plan depend on the user's assigned licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Users can collaborate in the same plan, while the capabilities available to each user depend on their assigned license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Scope: Plans",
+      "type": "licensing",
+      "claim": "Users with an eligible Microsoft 365 licence can create and work with unified plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Users with an eligible Microsoft 365 license can create and work with unified plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included model reflects unified-plan access through eligible Microsoft 365, Planner Plan 1, Planner and Project Plan 3 or Microsoft 365 Copilot licences, with feature-specific entitlements left unconfirmed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "All users with Microsoft 365, Planner Plan 1, Planner and Project Plan 3, or Microsoft 365 Copilot can use unified plans. The features available to each user in a unified plan depend on their license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "The service-description table does not list undo and redo, and their feature-specific licence entitlements are not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner \"undo\" \"redo\" unified plans license meter price'; read the full Planner service description, including Feature availability and Entitlements, and planner-for-admins. No unified-plan undo/redo entitlement was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft has published no meter or charge specific to undo and redo as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner \"undo\" \"redo\" unified plans license meter price'; read the Planner service description and licensing search results. The service description mentions metered Graph APIs but no undo/redo meter or charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The feature's default state on arrival is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner undo redo unified plans admin settings licensing default audit history'; read the roadmap record, planner-for-admins, Planner service description and disable-planner. No feature-specific arrival default was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that this feature changes existing behaviour on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner undo redo unified plans admin settings licensing default audit history'; read the roadmap record, planner-for-admins and Planner service description. No automatic alteration of existing edits or recovery procedures was described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published how many steps, or how far back, unified-plan undo reaches.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner undo redo unified plans admin settings licensing default audit history'; read the roadmap record, planner-for-admins and Planner service description. No undo-history depth was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published whether unified-plan undo survives closing or refreshing the plan.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner undo redo unified plans default automatic enable admin switch roles history refresh other members deleted plans premium plans'; read planner-for-admins and restore-deleted-plan results and the roadmap. No undo persistence rule was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Risk assessment: Security & identity, Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether a unified-plan member can undo another member's changes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner undo redo unified plans default automatic enable admin switch roles history refresh other members deleted plans premium plans'; read the roadmap and planner-for-admins. No cross-member undo permission rule was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether this undo feature can restore an entire deleted plan.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner undo redo unified plans default automatic enable admin switch roles history refresh other members deleted plans premium plans'; read the roadmap and restore-deleted-plan. The restoration page does not describe unified-plan undo.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Scope: Plans",
+      "type": "absence",
+      "claim": "Whether this unified-plan roadmap feature also reaches premium plans is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner undo redo unified plans default automatic enable admin switch roles history refresh other members deleted plans premium plans'; read planner-for-admins, the roadmap and premium-plan search results. None extends this roadmap feature to premium plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes reversing or reapplying a user's edits and names no new data access, storage, sharing or autonomous action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "If you make an edit by mistake, such as changing a task's details, moving a task, or deleting something, you can quickly reverse it with undo. If you change your mind, use redo to apply the change again.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0]; summary; Governance controls",
+      "type": "absence",
+      "claim": "No separate admin UI setting or Set-PlannerConfiguration parameter for unified-plan undo and redo is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner undo redo admin setting Set-PlannerConfiguration parameters'; read disable-planner, planner-for-admins, prerequisites-for-powershell and returned Planner configuration excerpts. No undo/redo switch was found on either surface.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Scope: Admin roles",
+      "type": "absence",
+      "claim": "No administrator role is documented for configuring this undo-and-redo feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner undo redo unified plans default automatic enable admin switch roles history refresh other members deleted plans premium plans'; read planner-for-admins and disable-planner. No undo/redo setting or feature-specific configuring role was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "Set-PlannerConfiguration -IsPlannerAllowed $false is the documented PowerShell call for the Planner shutdown setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "## Turn off Planner for your organization using PowerShell\nSet-PlannerConfiguration -IsPlannerAllowed $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "The documented Planner shutdown command is for a global admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "If you're a global admin and you want to turn off Microsoft Planner for your organization, you can use Windows PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].governs; controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The shutdown control decides whether Planner is available to the organisation at all and removes Planner itself without a plan-type qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "Basic plans in the Planner app in Teams and Web\nAll plans in other Planner endpoints (including Planner mobile, and Planner connectors). For\npremium plans, see Disable Project for the web or Roadmap from Microsoft 365.",
+      "severity": "blocker",
+      "fix": "Narrow controls[1].governs to 'Availability of basic (now unified) plans in Planner for Teams and web'. Replace its note with 'Global admin. This is not an undo/redo-only switch; premium plans in Teams and web require separate controls.' Replace the blanket shutdown description in Governance controls with 'The documented PowerShell switch covers basic (now unified) plans in Teams and web, not premium plans on those surfaces.' Keep the existing command and cite https://learn.microsoft.com/planner/disable-planner and the already-cited planner-for-admins page for the unified-plan terminology."
+    },
+    {
+      "n": 34,
+      "where": "controls[1].ui",
+      "type": "absence",
+      "claim": "No admin UI equivalent of the documented Planner tenant shutdown switch is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 admin center turn off Planner organization UI IsPlannerAllowed'; read disable-planner and returned Planner FAQ and Teams app-management excerpts. Teams app blocking is documented, but not a UI equivalent of IsPlannerAllowed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Autonomy & actions; controls[2].note; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "The Planner audit activity Modified a task has operation name TaskModified.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Modified a task | TaskModified | A task was modified by a user or an app. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Autonomy & actions; controls[2].note; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "The Planner audit activity Deleted a task has operation name TaskDeleted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Deleted a task | TaskDeleted | A task was deleted by a user or an app. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The Microsoft Purview portal provides audit search through Audit > Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Select the Audit solution card. If the Audit solution card isn't displayed, select View all solutions and then select Audit from the Core section.\nOn the Search page, configure the following search criteria as applicable",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog accepts StartDate and EndDate as ExDateTime and a comma-separated Operations filter containing TaskModified and TaskDeleted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+      "quote": "Search-UnifiedAuditLog\n    -EndDate <ExDateTime>\n    -StartDate <ExDateTime>\n    [-Operations <String[]>]\nThe Operations parameter filters the log entries by operation.\nYou can enter multiple values separated by commas.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].note; Risk assessment: Autonomy & actions; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "How unified-plan undo or redo is recorded in the audit log is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner undo redo audit log TaskModified TaskDeleted history'; read the Planner audit activities table and searched the full reference for undo/redo. Project task-history Undo/Redo entries do not document this unified-plan feature's audit events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog runs in Exchange Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+      "quote": "The Search-UnifiedAuditLog cmdlet is available in Exchange Online PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "A Microsoft 365 admin can open a support request for restoration of an eligible deleted plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/restore-deleted-plan",
+      "quote": "If a plan is deleted, a Microsoft 365 admin can contact Microsoft Support to request restoration.\nYou must be a Microsoft 365 admin to open a support request.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "A deleted plan goes through a Microsoft Support restoration request without an exception for deletion of its parent group.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/planner/restore-deleted-plan",
+      "quote": "If the plan was deleted because its parent Microsoft 365 group was deleted, restore the group instead of requesting plan restoration.",
+      "severity": "blocker",
+      "fix": "Qualify the recovery guidance in Why it matters, Risk assessment and Before rollout with: 'If the plan was deleted because its parent Microsoft 365 group was deleted, restore the group instead of requesting plan restoration.' Replace the Before rollout recovery bullet with: 'For a supported plan type not deleted with its parent group, a Microsoft 365 admin should request restoration through Help & support as soon as possible; a plan cannot be restored more than 30 days after deletion. If deleting the parent Microsoft 365 group caused the deletion, restore the group instead.' Cite https://learn.microsoft.com/planner/restore-deleted-plan."
+    },
+    {
+      "n": 43,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "A deleted plan cannot be restored more than 30 days after deletion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/restore-deleted-plan",
+      "quote": "Submit the support request as soon as possible. A plan can't be restored more than 30 days after it was deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Only some plan types are eligible for the documented support restoration procedure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/restore-deleted-plan",
+      "quote": "The following plan types are eligible for restoration:\n- Basic plans associated with a Microsoft 365 group.\n- Meeting plans.\nPremium plans, personal plans, and other plan types aren't eligible for restoration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The documented plan-restoration request is opened through Help & support in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/restore-deleted-plan",
+      "quote": "Sign in to the Microsoft 365 admin center.\nSelect Help & support.\nExplain that a Planner plan was deleted and that you want to request restoration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Set-PlannerConfiguration has a documented parameter controlling Outlook calendar sync.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/turn-off-outlook-calendar-sync",
+      "quote": "Set-PlannerConfiguration -AllowCalendarSharing $false",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/planner/turn-off-outlook-calendar-sync to sources to support the calendar-sync example in Governance controls."
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Set-PlannerConfiguration has a documented parameter controlling Roster creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-roster-containers",
+      "quote": "Set-PlannerConfiguration -AllowRosterCreation $false",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/planner/disable-roster-containers to sources to support the Roster-creation example in Governance controls."
+    },
+    {
+      "n": 48,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Set-PlannerConfiguration has a documented parameter controlling Planner Agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
+      "quote": "To turn off Planner Agent and Planner Agent chat for all users:\nSet-PlannerConfiguration -AllowPlannerCopilot $false",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/planner/turn-off-planner-agent to sources to support the Planner Agent example in Governance controls."
+    },
+    {
+      "n": 49,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-12-23T00:10:49.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-23T00:10:49\"",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-23T02:07:21.631Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=583108",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/planner-for-admins",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/restore-deleted-plan",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-log-activities",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/disable-planner",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-search",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether Planner is available to the organisation at all",
+        "docs": "https://learn.microsoft.com/planner/disable-planner",
+        "reachable": true,
+        "token": "Set-PlannerConfiguration",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Searching audit records of task changes and deletions in Planner",
+        "docs": "https://learn.microsoft.com/purview/audit-search",
+        "reachable": true,
+        "segments": [
+          "Audit",
+          "Search"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Searching audit records of task changes and deletions in Planner",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+        "reachable": true,
+        "token": "Search-UnifiedAuditLog",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

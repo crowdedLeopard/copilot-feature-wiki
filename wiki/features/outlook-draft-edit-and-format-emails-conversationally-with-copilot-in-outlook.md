@@ -4,12 +4,12 @@ slug: "outlook-draft-edit-and-format-emails-conversationally-with-copilot-in-out
 roadmapId: 573280
 topic: "modern-work"
 products: ["Outlook"]
-summary: "Microsoft plans conversational drafting, editing and formatting of emails with Copilot in Outlook on the web for GCC, GCC High and DoD (target November CY2026). Its default and admin switch are not yet documented."
+summary: "Microsoft plans conversational drafting, editing and formatting of emails with Copilot in Outlook on the web for GCC, GCC High and DoD (target January CY2026). Its default and admin switch are not yet documented."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["GCC","GCC High","DoD"]
 platforms: ["Web"]
-targetDate: "November CY2026"
+targetDate: "January CY2026"
 previewDate: null
 risk: "low"
 cost: "low"
@@ -30,6 +30,12 @@ sources:
     kind: "learn"
   - title: "Understand Microsoft U.S. government cloud environments for Microsoft 365 and Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/plan/gov-overview"
+    kind: "learn"
+  - title: "Anthropic operated models for non-federal customers in GCC"
+    url: "https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc"
+    kind: "learn"
+  - title: "Manage Copilot Chat"
+    url: "https://learn.microsoft.com/copilot/manage/manage-copilot-chat"
     kind: "learn"
   - title: "Apps for Microsoft 365 that work across application hosts"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365"
@@ -68,8 +74,8 @@ controls:
     note: "Global Administrator only. Learn says the CoPilot entry's settings apply to the Microsoft Copilot and Copilot Chat apps; it does not say they govern drafting in Outlook."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-30"
-roadmapModified: "2026-10-02T22:01:21"
+updated: "2026-12-23"
+roadmapModified: "2026-12-23T00:13:49"
 changes:
   - date: "2026-11-23"
     note: "First briefing for the GCC, GCC High and DoD web item; the Mac and Worldwide item 552595 is listed separately."
@@ -91,24 +97,28 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
-version: 2
+  - date: "2026-12-23"
+    note: "Corrected: the government-cloud data sentence now notes the optional Anthropic exception for non-federal GCC, the controls notes add the user-scoped blocking described on Manage Copilot Chat, and the target follows the record's January CY2026."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-22"
-  version: 2
+  status: "verified"
+  date: "2026-12-23"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "60cae6845670d50820919092499279a3"
+  hash: "bf60549db4f13a52821a8f464ba0ad05"
 ---
 
 ## What's changing
 
-The roadmap item says that in Outlook, Copilot works side by side with users to draft, refine and format emails conversationally, powered by the same agentic capabilities available in Word, Excel and PowerPoint. This item (573280) covers the Web platform in GCC, GCC High and DoD. Its status is In development, the release phase is General Availability and the target is November CY2026. That is a target, not a shipped date.
+The roadmap item says that in Outlook, Copilot works side by side with users to draft, refine and format emails conversationally, powered by the same agentic capabilities available in Word, Excel and PowerPoint. This item (573280) covers the Web platform in GCC, GCC High and DoD. Its status is In development, the release phase is General Availability and the target is January CY2026. That is a target, not a shipped date.
 
 Microsoft lists the same feature under a second roadmap item, 552595, for Worldwide (Standard Multi-Tenant) on Mac. That item shows Rolling out, a May CY2026 target and a February CY2026 preview date. Treat the two as separate entries with separate clouds and platforms.
 
@@ -116,14 +126,14 @@ Microsoft Learn has no page for this feature at the time of writing (November 20
 
 ## Why it matters
 
-This changes how users compose mail in government-cloud tenants that already have Copilot in Outlook. Microsoft has not stated what happens on arrival, and no source says existing behaviour is switched off, so plan on users meeting a more conversational drafting experience in Outlook on the web from about the November CY2026 target.
+This changes how users compose mail in government-cloud tenants that already have Copilot in Outlook. Microsoft has not stated what happens on arrival, and no source says existing behaviour is switched off, so plan on users meeting a more conversational drafting experience in Outlook on the web; the record's January CY2026 target has already passed while the status is In development.
 
 The practical decisions are small but real: confirm which users hold a Microsoft 365 Copilot licence, decide whether you want the Copilot app available to everyone, and tell users that they remain responsible for anything they send. Microsoft says sovereign cloud requirements can delay Copilot capabilities compared with commercial environments, so expect the date to move and watch the roadmap item rather than the calendar.
 
 ## Risk assessment
 
 **Data exposure**
-- The roadmap does not describe the data used by this government-cloud item. Microsoft's [Copilot in Outlook FAQ](https://support.microsoft.com/office/frequently-asked-questions-about-copilot-in-outlook-07420c70-099e-4552-8522-7d426712917b) says Draft with Copilot generates full-length email drafts from prompts based on thread context and organizational information. Microsoft's government cloud page says prompts, responses and generated content stay in the government cloud. Confirm in a pilot what the conversation can draw on before widening access.
+- The roadmap does not describe the data used by this government-cloud item. Microsoft's [Copilot in Outlook FAQ](https://support.microsoft.com/office/frequently-asked-questions-about-copilot-in-outlook-07420c70-099e-4552-8522-7d426712917b) says Draft with Copilot generates full-length email drafts from prompts based on thread context and organizational information. Microsoft's government cloud overview says prompts, responses and generated content stay in the government cloud; [separate guidance](https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc) documents an optional exception for non-federal GCC customers using Anthropic models in Copilot Chat in the Microsoft Copilot app and on the web. Confirm in a pilot what the conversation can draw on before widening access.
 
 **Security & identity**
 - The roadmap item describes no new connector, agent or permission. The only documented admin lever found is blocking the Copilot app in Integrated Apps, which needs the Global Administrator role and has not been shown to govern this feature.
@@ -145,7 +155,7 @@ The practical decisions are small but real: confirm which users hold a Microsoft
 
 ## Scope
 
-**Who and where.** The roadmap lists Outlook on the Web platform, in GCC, GCC High and DoD, status In development, General Availability, target November CY2026. Microsoft lists the Mac and Worldwide variant under roadmap item 552595.
+**Who and where.** The roadmap lists Outlook on the Web platform, in GCC, GCC High and DoD, status In development, General Availability, target January CY2026. Microsoft lists the Mac and Worldwide variant under roadmap item 552595.
 
 **Licences.** See Cost and licensing: the overview places Outlook email drafting in Copilot (Basic) and says Premium includes everything in Basic. The cited overview does not distinguish this government-cloud roadmap item from existing Outlook drafting.
 
@@ -181,7 +191,7 @@ The practical decisions are small but real: confirm which users hold a Microsoft
 </tbody>
 </table>
 
-The Copilot entry in Integrated Apps is the only admin lever found, and Microsoft's page does not say it governs drafting in Outlook, so treat it as a broad block and test it. Blocking applies to all users, overrides earlier deployments and installations in Outlook and the Microsoft Copilot application, and needs the Global Administrator role.
+The Copilot entry in Integrated Apps is the only admin lever found, and Microsoft's page does not say it governs drafting in Outlook, so treat it as a broad block and test it. Blocking applies to all users, overrides earlier deployments and installations in Outlook and the Microsoft Copilot application, and needs the Global Administrator role. Microsoft's separate [Manage Copilot Chat](https://learn.microsoft.com/copilot/manage/manage-copilot-chat#block-users-from-using-copilot-chat) page describes Integrated Apps blocking as scopeable to specific users or groups and says it also blocks Copilot Chat on the web and in Teams; this differs from the all-user Block app instructions cited here.
 
 The Microsoft 365 admin center Copilot > Settings page lists no entry specific to drafting in Outlook at the time of writing (November 2026). Microsoft Graph documents a beta call that blocks a Copilot package, but it needs a Microsoft Agent 365 licence, its page marks US Government L4 and L5 (DOD) as not supported, and Learn does not say it covers the Copilot app entry, so it is not listed as the API side.
 
@@ -196,11 +206,4 @@ The Microsoft 365 admin center Copilot > Settings page lists no entry specific t
 risk: Low. The roadmap describes Copilot helping users draft, refine and format their own emails and names no new connector, agent or permission, though the roadmap does not describe the data used by this government-cloud item.
 cost: Low. Microsoft's Copilot overview lists Outlook email drafting among the in-app features of Microsoft 365 Copilot (Basic); the only cost shown is admin time, and no licence or meter specific to this feature is published.
 impact: Medium. Users who compose email in Outlook on the web with Copilot in GCC, GCC High and DoD tenants would notice a changed drafting experience; the roadmap item names no other audience.
--->
-
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: Microsoft's government overview says prompts, responses and generated content stay in the government cloud. | Found: Prompts, responses, and generated content stay in the government cloud. | Fix: Replace that sentence with: "Microsoft's government cloud overview says prompts, responses and generated content stay in the government cloud; separate guidance documents an optional exception for non-federal GCC customers using Anthropic models in Copilot Chat in the Microsoft Copilot app and on the web." Cite https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc, which says enabled Anthropic models process Customer Data outside Microsoft's FedRAMP-authorized U.S. Government cloud. This exception is not documented there for Outlook. | Source: https://learn.microsoft.com/copilot/plan/gov-overview
-- [supported, minor] controls[0].scope and governs; Governance controls: blocking reach / applicability: The cited Block app instructions describe blocking for all users in Outlook and the Microsoft Copilot application. | Found: When you choose to block an app, it is blocked for all users in your organization. ... The app is only be blocked in the Microsoft Copilot application and Outlook. | Fix: After the all-user blocking sentence, add: "Microsoft's separate Manage Copilot Chat page describes Integrated Apps blocking as scopeable to specific users or groups and says it also blocks Copilot Chat on the web and in Teams; this differs from the all-user Block app instructions cited here." Cite https://learn.microsoft.com/copilot/manage/manage-copilot-chat#block-users-from-using-copilot-chat. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
 -->

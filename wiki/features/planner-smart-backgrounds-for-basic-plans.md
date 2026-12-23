@@ -28,6 +28,9 @@ sources:
   - title: "Microsoft Planner service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description"
     kind: "learn"
+  - title: "Microsoft Planner feature details"
+    url: "https://learn.microsoft.com/planner/microsoft-planner-feature-details"
+    kind: "learn"
   - title: "Microsoft Planner for admins"
     url: "https://learn.microsoft.com/planner/planner-for-admins"
     kind: "learn"
@@ -64,7 +67,7 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-23"
 roadmapModified: "2025-01-17T23:15:23"
 changes:
   - date: "2026-12-10"
@@ -81,26 +84,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 44 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-23"
+    note: "Corrected: Microsoft Learn does describe smart backgrounds (themed backgrounds with suggestions based on the plan's name or content); replaced the Data exposure bullet and the risk rationale to match."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+version: 4
 verification:
-  status: "held"
-  date: "2026-12-22"
-  version: 3
+  status: "verified"
+  date: "2026-12-23"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 42
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "ce59dddc1a4c2829bc96124ed00ed2e4"
+  contradicted: 0
+  attempts: 0
+  hash: "53ee7f0f49ffad7dac664991cb41a1eb"
 ---
 
 ## What's changing
 
 Microsoft plans to bring smart backgrounds to basic plans in the new Planner. The roadmap item describes smart backgrounds as a way to customise plans so that people can spot the right plan quickly, and states that the feature was part of the legacy Planner experience and is now being enabled for basic plans in the new Planner.
 
-Microsoft Learn has no page for this feature itself. The [Planner service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description) lists **Smart backgrounds** under Customization as available with every Planner licence it compares, with the footnote that it is "currently available only in unified plans". The [Planner for admins](https://learn.microsoft.com/planner/planner-for-admins) page states that "Basic plans are now unified plans", so the two sources describe the same plans. Microsoft has not stated whether existing plans acquire backgrounds automatically on arrival.
+Microsoft Learn describes smart backgrounds as themed visual backgrounds, with suggestions based on the plan's name or content ([Microsoft Planner feature details](https://learn.microsoft.com/planner/microsoft-planner-feature-details)). The [Planner service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description) lists **Smart backgrounds** under Customization as available with every Planner licence it compares, with the footnote that it is "currently available only in unified plans". The [Planner for admins](https://learn.microsoft.com/planner/planner-for-admins) page states that "Basic plans are now unified plans", so the two sources describe the same plans. Microsoft has not stated whether existing plans acquire backgrounds automatically on arrival.
 
 The roadmap item is **In development**, with a target of **February CY2025**, for general availability on the web and in Teams, in the Worldwide (Standard Multi-Tenant) cloud. That target is long past at the time of writing (December 2026) while the record still says In development, and the service description already lists the feature as available in unified plans: the two disagree on whether it has shipped.
 
@@ -113,7 +120,7 @@ Microsoft has not stated whether backgrounds are applied to plans automatically 
 ## Risk assessment
 
 **Data exposure**
-- No change documented: the service description lists smart backgrounds as a customisation, and Microsoft Learn does not describe the feature reading or sharing any plan content.
+- Microsoft describes background suggestions as based on the plan's name or content ([Microsoft Planner feature details](https://learn.microsoft.com/planner/microsoft-planner-feature-details)).
 
 **Security & identity**
 - No change: no new permission, role or sign-in is described for this feature.
@@ -174,14 +181,7 @@ Microsoft Learn documents no setting specific to smart backgrounds at the time o
 - Will premium plans get smart backgrounds too, or only basic (unified) plans?
 
 <!-- rationale
-risk: Low. Smart backgrounds are a visual customisation of a plan, listed under Customization in the Planner service description, and nothing Microsoft publishes describes new data access or actions.
+risk: Low. Smart backgrounds are a visual customisation of a plan, listed under Customization in the Planner service description.
 cost: None. The Planner service description marks Smart backgrounds as available with Microsoft Planner included in Microsoft 365, as well as with Planner Plan 1, Planner and Project Plan 3 and Microsoft 365 Copilot.
 impact: Low. People who use Planner see a new way to customise how a plan looks.
--->
-
-<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing / absence: Microsoft Learn has no page describing this feature itself. | Found: Smart backgrounds apply themed visual backgrounds to a plan, with suggestions based on the plan's name or content, to personalize and distinguish plans. | Fix: Replace 'Microsoft Learn has no page for this feature itself.' with 'Microsoft Learn describes smart backgrounds as themed visual backgrounds, with suggestions based on the plan's name or content.' Cite https://learn.microsoft.com/planner/microsoft-planner-feature-details. | Source: https://learn.microsoft.com/planner/microsoft-planner-feature-details
-- [contradicted, blocker] Risk assessment: Data exposure; rationale: risk / absence: Microsoft does not describe smart backgrounds reading any plan content or introducing data access. | Found: Smart backgrounds apply themed visual backgrounds to a plan, with suggestions based on the plan's name or content, to personalize and distinguish plans. | Fix: Replace the Data exposure bullet with 'Microsoft describes background suggestions as based on the plan's name or content.' Cite https://learn.microsoft.com/planner/microsoft-planner-feature-details. Replace the risk rationale with 'Low. Smart backgrounds are a visual customisation of a plan, listed under Customization in the Planner service description.' | Source: https://learn.microsoft.com/planner/microsoft-planner-feature-details
 -->

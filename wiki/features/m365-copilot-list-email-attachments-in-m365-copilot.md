@@ -58,7 +58,7 @@ controls:
     note: "Rule condition Content contains > Sensitivity labels. Covers email sent on or after January 1, 2025; excluded items can still appear in citations. Security & Compliance PowerShell."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-11"
+updated: "2026-12-23"
 roadmapModified: "2026-05-19T22:45:25"
 changes:
   - date: "2026-12-04"
@@ -77,19 +77,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-23"
+    note: "Corrected the external-email DLP statement: the preview control applies to Microsoft 365 Copilot and Copilot Chat email experiences; removed the related open question."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+version: 4
 verification:
-  status: "held"
-  date: "2026-12-22"
-  version: 3
+  status: "verified"
+  date: "2026-12-23"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 64
-  confirmed: 63
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "bd4e076010e4d81831aa71cef7b36021"
+  contradicted: 0
+  attempts: 0
+  hash: "3cd5928069171b9d6d6d10d266860181"
 ---
 
 ## What's changing
@@ -113,7 +117,7 @@ Users can ask Microsoft 365 Copilot chat to list email attachments from a specif
 - A DLP policy on the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location can stop Copilot processing email with chosen sensitivity labels, but Microsoft says identified items still appear in the citations of the response. Treat such a policy as stopping Copilot using an email's content, not as hiding that the email or its attachments exist, until Microsoft says how the list treats them.
 
 **Security & identity**
-- Attachments from outside senders are untrusted content. Microsoft documents a preview DLP condition, **Email is received from** > **External users**, that excludes external email from grounding, summarisation and citation in Microsoft 365 Copilot and Copilot Chat. How it affects this list is not stated.
+- Attachments from outside senders are untrusted content. Microsoft documents a preview DLP condition, **Email is received from** > **External users**, that excludes external email from grounding, summarisation and citation in Microsoft 365 Copilot and Copilot Chat. This preview control applies to Microsoft 365 Copilot and Copilot Chat, including email summarization and reasoning experiences that use email data.
 
 **Autonomy & actions**
 - No change: the release note describes a list the user asks for and reviews, and describes no action Copilot takes on the files.
@@ -170,17 +174,10 @@ Microsoft Learn documents no setting that switches attachment listing off on its
 - Do Copilot Chat users without a Microsoft Copilot licence get attachment listing? Microsoft Copilot requires a Microsoft Copilot licence, and no licence requirement specific to attachment listing is published. Watch the release notes and the Microsoft Copilot requirements page.
 - Does the list include attachments on email that a DLP policy excludes by sensitivity label, given that excluded items can still appear in citations?
 - Does the list draw on shared, delegate and archive mailboxes the user can access, or only the primary mailbox?
-- Does the preview DLP condition for external email remove external attachments from the list?
 - Will Microsoft add a tenant setting or a Message center notice for this capability?
 
 <!-- rationale
 risk: Low. Copilot lists attachments from mail the user sent or received, and Microsoft states that Copilot prompts run in the security context of the user who initiates the prompt, so nothing new becomes reachable.
 cost: Low. Microsoft Copilot requires a Microsoft Copilot licence. Users need licences for the Microsoft 365 apps and services where they plan to use Copilot. No licence requirement specific to attachment listing is published, and no meter for it; the known cost is admin time to check Copilot DLP coverage and brief users and the help desk.
 impact: Medium. Copilot users who ask for attachments by sender or date get a new kind of answer; administrators get no new setting to manage.
--->
-
-<!-- verifier-findings (2026-12-22, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Security & identity; Open questions: external-email DLP / absence: The external-email control's effect on this Copilot email-listing experience is not stated. | Found: It applies to Microsoft 365 Copilot and Copilot Chat, including email summarization and reasoning experiences that use email data. | Fix: Replace 'How it affects this list is not stated.' with 'This preview control applies to Microsoft 365 Copilot and Copilot Chat, including email summarization and reasoning experiences that use email data.' Remove the Open questions bullet asking whether the external-email condition removes external attachments from the list. Retain the preceding documented exclusion from grounding, summarisation and citation; do not infer an attachment-specific rendering mechanism. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#block-external-email-from-being-processed-preview. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

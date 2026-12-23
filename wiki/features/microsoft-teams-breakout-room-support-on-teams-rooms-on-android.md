@@ -4,8 +4,8 @@ slug: "microsoft-teams-breakout-room-support-on-teams-rooms-on-android"
 roadmapId: 569447
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Meeting organisers can now assign Teams Rooms on Android devices to breakout rooms. Rollout is under way, Microsoft says it is on by default and no action is required; tell organisers and room admins."
-status: "rolling-out"
+summary: "Meeting organisers can now assign Teams Rooms on Android devices to breakout rooms. The roadmap lists it as Launched, Microsoft says it is on by default and no action is required; tell organisers and room admins."
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC"]
 platforms: ["Android"]
@@ -59,8 +59,8 @@ controls:
     note: "Default value is True. Learn lists AllowBreakoutRooms as a PowerShell-only meeting policy setting that enables the Breakout Rooms functionality."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-12-02"
-roadmapModified: "2026-12-01T23:59:32"
+updated: "2026-12-23"
+roadmapModified: "2026-12-23T00:14:19"
 changes:
   - date: "2026-11-19"
     note: "New briefing: breakout room support for Teams Rooms on Android, with the December 2026 target and the AllowBreakoutRooms meeting policy parameter."
@@ -96,19 +96,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 50 statements not yet confirmed"
-version: 6
+  - date: "2026-12-23"
+    note: "Corrected: the risk rationale now says devices are moved by meeting organisers, without 'only'; the status text now matches the roadmap record (Launched)."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
+version: 7
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-13"
-  version: 6
+  status: "verified"
+  date: "2026-12-23"
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 49
-  unconfirmed: 1
+  claims: 52
+  confirmed: 52
+  unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "c5e9e027a93f98e03d185fc0cfff5f9a"
+  hash: "6f4522066e9fd69e02d0c186eb63629d"
 ---
 
 ## What's changing
@@ -117,13 +121,13 @@ Meeting organisers can assign Microsoft Teams Rooms on Android devices to breako
 
 Microsoft's notice MC1488847 says the feature will be available by default when rollout is complete, that no action is required, and that it brings Teams Rooms on Android closer to feature parity with Teams Rooms on Windows. Microsoft Learn's device feature comparison lists Participate in breakout rooms as Available on both Windows and Android, and the Teams Rooms release notes describe breakout room support in the November 2026 Android update 1449/1.0.96.2026344105: devices can join a breakout room, allowing in-room participants to stay with their group.
 
-The roadmap record now shows the item as Rolling out, with a target of December CY2026, for Worldwide (Standard Multi-Tenant) and GCC, on Android. MC1488847, updated on 2 November 2026, gives general availability (Worldwide) beginning in early December 2026 (previously mid-November) and expected to be complete by mid-December 2026 (previously late November). The notice gives no GCC schedule and sets no act-by date.
+The roadmap record shows the item as Launched, with a target of December CY2026, for Worldwide (Standard Multi-Tenant) and GCC, on Android. MC1488847, updated on 2 November 2026, gives general availability (Worldwide) beginning in early December 2026 (previously mid-November) and expected to be complete by mid-December 2026 (previously late November). The notice gives no GCC schedule and sets no act-by date.
 
 ## Why it matters
 
 Organisers who run breakout sessions in rooms equipped with Teams Rooms on Android devices gain a way to include the room device in those sessions. Because Microsoft says the capability is available by default when rollout completes, organisers will find it without any admin step, so the first questions will go to room administrators and the helpdesk.
 
-The wiki's view: the change is low risk and low cost, but it changes what a shared room device does in a meeting, and rollout has started. Microsoft recommends informing organisers and room administrators about the capability; the wiki recommends doing so now, and testing one room so support staff know what a room looks like when it is moved between sessions.
+The wiki's view: the change is low risk and low cost, but it changes what a shared room device does in a meeting, and the roadmap record lists it as Launched. Microsoft recommends informing organisers and room administrators about the capability; the wiki recommends doing so now, and testing one room so support staff know what a room looks like when it is moved between sessions.
 
 ## Risk assessment
 
@@ -187,13 +191,7 @@ The documented control is the AllowBreakoutRooms parameter of the Teams meeting 
 - When will the November 2026 Android app update reach each certified device make and model? Check with the device manufacturer and the Teams Rooms release notes.
 
 <!-- rationale
-risk: Low. The change brings an existing Teams meeting feature to Teams Rooms on Android devices, moved only by meeting organisers; the AllowBreakoutRooms meeting policy parameter is the documented control for breakout rooms.
+risk: Low. The change brings an existing Teams meeting feature to Teams Rooms on Android devices, moved by meeting organisers; the AllowBreakoutRooms meeting policy parameter is the documented control for breakout rooms.
 cost: Low. Teams Rooms on Android devices already need a Teams Rooms Basic or Pro licence, and the release notes do not mark breakout room support as Pro-only; the known cost is admin time and organiser communication.
 impact: Medium. Meeting organisers who use breakout rooms and people in rooms with Teams Rooms on Android devices notice it; Microsoft says the feature is available by default when rollout completes.
--->
-
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / role: Teams Rooms on Android devices are moved only by meeting organisers. | Found: Searched: "breakout rooms" "Only" "organizer" "manager"; breakout rooms managers assign reassign participants rooms organizers co-organizers. Read MC1488847 and Learn calling-sdk/breakoutrooms excerpts; neither states exclusive organiser authority for Android rooms. | Fix: In the risk rationale, replace 'moved only by meeting organisers' with 'moved by meeting organisers'. MC1488847 supports organiser movement, not an exclusive role restriction.
 -->

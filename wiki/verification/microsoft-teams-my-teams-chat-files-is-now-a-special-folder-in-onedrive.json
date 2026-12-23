@@ -1,0 +1,470 @@
+{
+  "slug": "microsoft-teams-my-teams-chat-files-is-now-a-special-folder-in-onedrive",
+  "roadmapId": 582563,
+  "title": "Microsoft Teams: users can rename the Microsoft Teams chat files folder in OneDrive",
+  "status": "held",
+  "date": "2026-12-23",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-23",
+    "reasons": [
+      "1 blocking finding (claim 34)"
+    ]
+  },
+  "counts": {
+    "claims": 34,
+    "confirmed": 33,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "The roadmap details, existing licensing requirement and Teams Files policy command are supported. One checklist instruction needs correcting: Get-CsTeamsFilesPolicy lists policy configurations, not which users have those policies, so it cannot establish the affected users as described.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What's changing; Why it matters; Scope",
+      "type": "record",
+      "claim": "The roadmap places files shared in Teams chats in the Microsoft Teams chat files folder under My Files in OneDrive.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Files shared by users in Teams chats are stored in the Microsoft Teams chat files folder under My Files in OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; changes; Governance guidance",
+      "type": "record",
+      "claim": "Microsoft plans to make that folder a special folder that users can rename.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This is now a special folder in OneDrive, which means users can rename the folder as they want.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; summary; What's changing; Scope; changes",
+      "type": "record",
+      "claim": "The roadmap target is February CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: defaultState; What's changing; Why it matters; Scope",
+      "type": "default",
+      "claim": "The change's default state is unknown: Microsoft has not stated whether it arrives automatically or requires admin enablement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive Teams chat files special folder rename automatically rollout default enabled February 2027. Read roadmap, Teams Files policy and Graph special-folder references; none states this change's rollout default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Sharing files in private chats requires OneDrive for Business.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/limits-specifications-teams",
+      "quote": "Users in private chat also can't share files because OneDrive for Business (which is tied to the SharePoint license) is required for that functionality.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Teams limits page ties OneDrive for Business to the SharePoint licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/limits-specifications-teams",
+      "quote": "OneDrive for Business (which is tied to the SharePoint license)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included under the existing OneDrive for Business and SharePoint entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/limits-specifications-teams",
+      "quote": "Users in private chat also can't share files because OneDrive for Business (which is tied to the SharePoint license) is required for that functionality.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence specific to this folder change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams chat files\" \"special\" \"license\"; OneDrive Teams chat files folder rename pricing meter billing. Read Teams limits Storage and OneDrive service-description search excerpt; no folder-change-specific licence was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented specifically for this folder change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive Teams chat files folder rename pricing meter billing. Read Teams limits Storage, OneDrive service-description and document-processing pricing excerpts; found storage meters, not a meter for this rename change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this planned folder change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Microsoft Teams chat files special folder rename OneDrive admin policy licensing rollout; \"Teams chat files\" \"rename\" \"policy\". Read cited Learn pages and search results; none documents this planned change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Scope; Governance guidance: After rollout; rationale: risk",
+      "type": "behaviour",
+      "claim": "Files shared in one-to-one chats are stored in the sharer's OneDrive account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-teams",
+      "quote": "Files shared in a 1:1 chat are stored in the OneDrive account of the person who shared the file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Scope; Governance guidance: After rollout; rationale: risk",
+      "type": "behaviour",
+      "claim": "Files shared in group chats are stored in the sharer's OneDrive account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-teams",
+      "quote": "Files shared in group chats are stored in the OneDrive account of the person who shared the file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Attaching a file to a chat automatically uploads it to the user's OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/intro-to-file-collaboration",
+      "quote": "When a user attaches a file to a chat, it's automatically uploaded to the user's OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft Graph special-folder aliases continue finding a folder after a rename or move within its drive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/drive-get-specialfolder?view=graph-rest-1.0",
+      "quote": "If a special folder is renamed or moved to another location within the drive, this syntax will continue to find that folder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "The documented Microsoft Graph special-folder names do not include a Teams chat files folder.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/graph/api/drive-get-specialfolder special folder renamed moved names. Opened v1.0 and beta references: both list Documents, Photos, Camera Roll, App Root, Music and Recordings, not Teams chat files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].ui and .api; summary; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI or API setting is documented to govern whether users may rename this folder or to enforce its original name.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams chat files\" \"rename\" \"policy\"; \"Teams chat files\" \"Set-SPOTenant\" rename. Opened Set-SPOTenant, Set-CsTeamsFilesPolicy, Native File Upload policy and Graph special-folder references; no switch to block renaming or enforce this folder's name.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].ui; controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "The Teams Files policy cannot currently be changed in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy",
+      "quote": "Currently, this policy can't be changed in the Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-CsTeamsFilesPolicy -Identity Global -NativeFileEntryPoints Disabled disables the native file entry points at tenant level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy",
+      "quote": "The following sample PowerShell command sets the NativeFileEntryPoints parameter to Disabled for your entire tenant:\nSet-CsTeamsFilesPolicy -Identity Global -NativeFileEntryPoints Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note",
+      "type": "default",
+      "claim": "NativeFileEntryPoints is enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy",
+      "quote": "This parameter is enabled by default, which shows the option to upload content from OneDrive or SharePoint to Teams chats or channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; controls[1].scope",
+      "type": "command",
+      "claim": "A named Teams Files policy can be assigned to specific users with Grant-CsTeamsFilesPolicy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy",
+      "quote": "Once you create the new policy, you can assign that policy to users using the Grant-CsTeamsFilesPolicy cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].governs; Governance guidance: Before rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Disabling NativeFileEntryPoints hides OneDrive and SharePoint entry points in Teams chats and channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsfilespolicy?view=teams-ps",
+      "quote": "This parameter is enabled by default, which shows option to attach OneDrive / SharePoint content from Teams chats or channels. When this parameter is disabled, users won't see access points for OneDrive and SharePoint in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "The existing Teams Files policy is not documented as a control over this folder's name.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams chat files\" \"rename\" \"policy\". Read Native File Upload policy and Set-CsTeamsFilesPolicy in full; their documented settings govern entry points, channel files tabs, upload apps and external-chat sharing, not this folder name.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Teams Files policy changes can take up to 12 hours to appear in users' Teams clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy",
+      "quote": "Once you've made changes to the policy, allow up to 12 hours for the changes to show in users' Teams clients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off the Teams Files policy does not affect the OneDrive app in Teams' left navigation pane.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy",
+      "quote": "The OneDrive app in the left navigation pane in Teams isn't affected by the Files policy being turned off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether new chat uploads continue into the renamed folder.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams chat files\" \"renamed\" upload automatically. Read roadmap, file-collaboration, eDiscovery and Graph special-folder pages; none describes Teams' upload destination after this planned rename.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope: Platforms; Open questions",
+      "type": "absence",
+      "claim": "Availability of this change in OneDrive on the web or mobile is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive Teams chat files special folder rename automatically rollout default enabled February 2027. Read roadmap (Desktop only), Graph special-folder and file-collaboration pages; no web/mobile availability statement for this change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Risk assessment: Data exposure and Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes a rename of the existing OneDrive folder, not a relocation of its files or a change to sharing, permissions or identity.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Files shared by users in Teams chats are stored in the Microsoft Teams chat files folder under My Files in OneDrive. This is now a special folder in OneDrive, which means users can rename the folder as they want.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Autonomy & actions; rationale: impact",
+      "type": "record",
+      "claim": "The described folder rename is a user's choice.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "users can rename the folder as they want",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance guidance: Before rollout, third bullet",
+      "type": "command",
+      "claim": "Get-CsTeamsFilesPolicy checks whether users are on a policy with NativeFileEntryPoints disabled.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsfilespolicy?view=teams-ps",
+      "quote": "In Example 1, the Get-CsTeamsFilesPolicy cmdlet is called without any additional parameters; this returns a collection of all the teams files policies configured for use in your organization.",
+      "severity": "blocker",
+      "fix": "Replace the third Before rollout bullet with: 'Review the configured Teams Files policies with Get-CsTeamsFilesPolicy and note those with NativeFileEntryPoints disabled; these policies hide OneDrive and SharePoint upload points in Teams.' The cmdlet lists policy configurations, not user assignments; the existing cited Native File Upload policy page supports this narrower instruction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-23T02:07:20.116Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582563",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/edisc-search-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/intro-to-file-collaboration",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/limits-specifications-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/drive-get-specialfolder?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsfilespolicy?view=teams-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users see OneDrive and SharePoint upload points in Teams chats and channels (Teams Files policy)",
+        "docs": "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy",
+        "reachable": true,
+        "token": "Set-CsTeamsFilesPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

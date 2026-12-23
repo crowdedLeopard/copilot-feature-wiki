@@ -120,15 +120,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-23"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 57
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -224,8 +226,8 @@ cost: Low. Summaries run in Microsoft 365 Copilot Chat, which Microsoft describe
 impact: Medium. Users browsing in Edge for Business with a work profile see a new prompt in the address bar; Microsoft has not stated whether it shows by default or how often.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Group Policy path is Administrative Templates > Microsoft Edge > Enable Copilot address bar suggestions. | Found: GP name: Enable Copilot address bar suggestions; GP path (Mandatory): Administrative Templates/Microsoft Edge | Fix: In controls[0].ui.path and the rendered table, use 'User Configuration > Policies > Administrative Templates > Microsoft Edge > Enable Copilot address bar suggestions'. The initial branch is documented at the already-cited https://learn.microsoft.com/deployedge/configure-microsoft-edge. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Group Policy route is Administrative Templates > Microsoft Edge > Enable Copilot address bar suggestions. | Found: GP name: Enable Copilot address bar suggestions; GP path (Mandatory): Administrative Templates/Microsoft Edge | Fix: In controls[0].ui.path and the rendered table, use 'User Configuration > Policies > Administrative Templates > Microsoft Edge > Enable Copilot address bar suggestions'. The initial branch is documented at the already-cited https://learn.microsoft.com/deployedge/configure-microsoft-edge. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled
 -->

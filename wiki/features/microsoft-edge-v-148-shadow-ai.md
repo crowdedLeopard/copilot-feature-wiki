@@ -112,15 +112,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-23"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -218,9 +220,9 @@ cost: Low. Microsoft publishes no separate charge for the redirect; browser DLP 
 impact: Medium. Only users who are in scope of a Purview DLP policy for AI apps in Edge for Business, and who hit a block, see the new option.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: unmanaged AI apps row / admin-path: The printed Microsoft Purview portal path reaches the unmanaged-AI rule's Restrict browser and network activities action. | Found: On the **Customize advanced DLP rules** page, select **+ Create rule**. Under **Actions**, add an action with these values: **Restrict browser and network activities** **Text sent to or shared with cloud or AI apps** > **Block** | Fix: Use the full Microsoft Purview portal path: Data loss prevention > Policies > + Create policy > Inline web traffic > Custom > Custom policy > + Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Edge for Business > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > + Create rule > Actions > Restrict browser and network activities > Text sent to or shared with cloud or AI apps > Block. The omitted wizard headings/default-selected option and early endpoint are minor; the existing note already supplies the final setting. | Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge
-- [supported, minor] controls[2].ui; Governance controls: Copilot prompts row / admin-path: The printed Microsoft Purview portal path reaches the Copilot-location rule's Content contains > Sensitive information types condition. | Found: Select the **Custom** template, then **Custom policy**. On the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on. Add a rule with the **Content contains** > **Sensitive information types** condition | Fix: Extend the Microsoft Purview portal path to the prompt-blocking action already given in the note: Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitive information types > Restrict Copilot from processing content > Processing prompts. The cited page's Block SITs in prompts example gives this action. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[1].ui; Governance controls: unmanaged AI apps row / admin-path: The printed Microsoft Purview portal path reaches the unmanaged-AI rule's Restrict browser and network activities control. | Found: On the **Customize advanced DLP rules** page, select **+ Create rule**. Under **Actions**, add an action with these values: **Restrict browser and network activities** **Text sent to or shared with cloud or AI apps** > **Block** | Fix: Use the full Microsoft Purview portal path: Data loss prevention > Policies > + Create policy > Inline web traffic > Custom > Custom policy > + Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Edge for Business > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > + Create rule > Actions > Restrict browser and network activities > Text sent to or shared with cloud or AI apps > Block. The omitted headings, default-selected option and early endpoint are minor; the note already supplies the final setting. | Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge
+- [supported, minor] controls[2].ui; Governance controls: Copilot prompts row / admin-path: The printed Microsoft Purview portal path reaches the Copilot-location rule's Content contains > Sensitive information types condition. | Found: Select the **Custom** template, then **Custom policy**. On the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on. Add a rule with the **Content contains** > **Sensitive information types** condition | Fix: Extend the Microsoft Purview portal path to the prompt-blocking action already named in the note: Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitive information types > Restrict Copilot from processing content > Processing prompts. The cited page's Block SITs in prompts example gives the action. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

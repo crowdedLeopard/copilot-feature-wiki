@@ -5,7 +5,7 @@ roadmapId: 578867
 topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Teams on Android and iOS will tell call queue representatives that an automatically recorded call was recorded and transcribed automatically and cannot be stopped. No admin action is required; brief your representatives."
-status: "rolling-out"
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","iOS"]
@@ -75,8 +75,8 @@ controls:
     note: "Not yet documented at the time of writing (November 2026); MC1552392 says no admin action is required."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-12-08"
-roadmapModified: "2026-12-08T00:19:29"
+updated: "2026-12-23"
+roadmapModified: "2026-12-23T00:12:09"
 changes:
   - date: "2026-11-16"
     note: "First briefing for this item, based on roadmap record 578867, Message Center post MC1552392 and Microsoft Learn's call queue recording pages."
@@ -94,19 +94,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
-version: 2
+  - date: "2026-12-23"
+    note: "Corrected: the admin routes in the risk assessment and the Before rollout checklist now give the full Teams admin center paths; status updated to Launched to match the roadmap record."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-18"
-  version: 2
+  status: "verified"
+  date: "2026-12-23"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "8237e3795d179a5cfb993fecaad252b0"
+  hash: "ad74aa4ba7f04470b18daa649c9246df"
 ---
 
 ## What's changing
@@ -115,7 +119,7 @@ Teams on mobile will show a clearer recording banner on call queue calls that yo
 
 Microsoft's notice MC1552392 (published 2026-11-13) says the change is to the banner text only. The banner will state that recording started automatically and cannot be stopped, and the earlier wording, which implied the user had started the recording, will no longer appear on these calls. Existing consent text, the privacy link and the AI notice in the banner stay the same. Other calls, and recordings that users start manually, are not affected.
 
-The roadmap record lists the item as Rolling out, targeted for December CY2026, for Worldwide (Standard Multi-Tenant) on Android and iOS, as General Availability. The notice gives a rollout window: it begins early December 2026 and is expected to complete by mid-December 2026. The notice names no act-by date and says no admin action is required before rollout.
+The roadmap record lists the item as Launched, targeted for December CY2026, for Worldwide (Standard Multi-Tenant) on Android and iOS, as General Availability. The notice gives a rollout window: it begins early December 2026 and is expected to complete by mid-December 2026. The notice names no act-by date and says no admin action is required before rollout.
 
 Microsoft Learn does not describe the mobile banner at the time of writing (November 2026). The Learn pages cover the recording feature it reflects: Automatic Recording for Call Queue, which records inbound call queue calls when a representative answers.
 
@@ -134,7 +138,7 @@ It also removes a misleading cue. The notice says the previous wording implied t
 - No change to access. Authorised users and, where granted, representatives still reach recordings through the Queues App; the banner does not alter who can see them.
 
 **Autonomy & actions**
-- Recording starts automatically when a representative answers, and the banner now says recording and transcription started automatically and representatives cannot stop them. The template (Voice > Templates and resources > Templates) is the control over whether recording and transcription are on; the banner only reports it.
+- Recording starts automatically when a representative answers, and the banner now says recording and transcription started automatically and representatives cannot stop them. The template (Teams admin center > Voice > Templates and resources > Templates > Automatic Recording > Add) is the control over whether recording and transcription are on; the banner only reports it.
 
 **Change & support**
 - Microsoft expects rollout on Android and iOS to begin early December 2026 and complete by mid-December 2026. Update scripts, onboarding material and any call-handling guidance that told reps they started or could stop a recording on queue calls.
@@ -159,7 +163,7 @@ Prerequisites for the underlying recording feature, as Microsoft Learn lists the
 ## Governance guidance
 
 ### Before rollout
-- List the call queues that have an Automatic recording template assigned (Voice > Call queue > queue > Templates tab) so you know which representatives will see the banner.
+- List the call queues that have an Automatic recording template assigned (Teams admin center > Voice > Call queue > queue > Templates tab > Automatic recording template) so you know which representatives will see the banner.
 - Draft a short note for those representatives, covering Android and iOS, that recording and transcription start automatically and cannot be stopped by them.
 - Check that your recording announcement and privacy guidance match the banner wording, including the template's caller announcement, whose default is "This call will be recorded."
 
@@ -199,11 +203,4 @@ In Teams admin center, the recording toggle is on by default when creating a tem
 risk: Low. Microsoft's notice says only the banner wording changes on automatically recorded call queue calls; how recordings are started, stored and accessed does not change.
 cost: Low. The only cost the sources show is admin time to brief representatives; no licence or meter is published for the banner change itself.
 impact: Medium. Calling reps who answer automatically recorded call queue calls in Teams on Android or iOS will see new banner wording; other users and other calls are not affected.
--->
-
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / admin-path: Voice > Templates and resources > Templates locates the recording template controls. | Found: go to Voice > Templates and resources. Select Templates. Select Automatic Recording as the template type. Select Add to create a new Automatic Recording template. | Fix: Replace the parenthetical route with 'Teams admin center > Voice > Templates and resources > Templates > Automatic Recording > Add', matching controls[1].ui. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic
-- [supported, minor] Governance guidance: Before rollout / admin-path: Voice > Call queue > queue > Templates tab locates the assigned automatic recording template. | Found: go to Voice > Call queue. Select the call queue you want to have automatic recording for. On the Templates tab, scroll to find the Automatic recording template section. | Fix: Replace the checklist route with 'Teams admin center > Voice > Call queue > queue > Templates tab > Automatic recording template', matching controls[0].ui. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic
 -->
