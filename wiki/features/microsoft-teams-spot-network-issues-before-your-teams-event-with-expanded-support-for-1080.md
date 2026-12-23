@@ -18,7 +18,7 @@ defaultState: "admin-opt-in"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "The Teams Silent Testing page says private preview customers need at least one Teams Premium licence to run Silent Test Town halls, which are expected to become available to Teams Enterprise customers in early 2027. No licence specific to the 1080p option is published."
+  notes: "The Teams Silent Testing page says private preview customers need at least one Teams Premium licence for Silent Test Town halls, expected for Teams Enterprise customers in early 2027. The Teams events licensing overview lists Silent Test under Advanced event features (Enterprise and faculty plans, Teams Premium Legacy). No licence specific to the 1080p option is published."
 audiences: ["m365-admin","service-owner"]
 tags: ["teams","teams-events","silent-testing","ecdn","teams-premium"]
 sources:
@@ -39,6 +39,12 @@ sources:
     kind: "learn"
   - title: "Manage who can schedule and attend events in Microsoft Teams"
     url: "https://learn.microsoft.com/microsoftteams/set-up-events"
+    kind: "learn"
+  - title: "Teams events licensing overview"
+    url: "https://learn.microsoft.com/microsoftteams/events-licensing"
+    kind: "learn"
+  - title: "Frequently Asked Questions"
+    url: "https://learn.microsoft.com/ecdn/troubleshooting/faq"
     kind: "learn"
   - title: "Microsoft 365 Roadmap item 582565"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=582565"
@@ -64,10 +70,10 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsEventsPolicy -TownhallMaxResolution Max1080p"
       docs: "https://learn.microsoft.com/microsoftteams/enable-1080p-video-resolution"
-    note: "Governs events, not silent tests. Parameter default is MicrosoftManaged; changes can take up to 24 hours. Name the policy with -Identity."
+    note: "Governs events, not silent tests. Parameter default is MicrosoftManaged; changes can take up to 24 hours. Name the policy with -Identity. The Set-CsTeamsEventsPolicy reference still labels this policy as preview."
 confidence: "medium"
 created: "2026-12-08"
-updated: "2026-12-08"
+updated: "2026-12-23"
 roadmapModified: "2026-12-08T00:19:29"
 changes:
   - date: "2026-12-08"
@@ -80,19 +86,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
-version: 2
+  - date: "2026-12-23"
+    note: "Corrected: added the Teams events licensing overview's Advanced event features listing, the Plan for Teams events 3 Mbps estimate for 1080p, the cmdlet's preview label and the eCDN FAQ source."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
-  version: 2
+  date: "2026-12-23"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 55
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "d9de2b0bc80dcf5bd02fd240591ed8cf"
+  hash: "a3ac91530cdc93bfb96c26e7182c3e07"
 ---
 
 ## What's changing
@@ -105,7 +115,7 @@ The roadmap item is **In development**, targeted for **January CY2027** as Gener
 
 ## Why it matters
 
-Microsoft's 1080p events page says 1080p needs about 4 Mbps per stream, and that events downshift to 720p or 540p when the network cannot sustain 1080p, which interrupts the stream for attendees. Microsoft recommends testing the network ahead of time. A test at the resolution the event will actually use is the direct way to do that, rather than inferring 1080p headroom from a lower-resolution test.
+Microsoft's 1080p events page says 1080p needs about 4 Mbps per stream, and that events downshift to 720p or 540p when the network cannot sustain 1080p, which interrupts the stream for attendees. The [Plan for Teams events](https://learn.microsoft.com/microsoftteams/plan-events) page instead estimates 3 Mbps per viewer for 1080p without an eCDN; Microsoft's pages differ. Microsoft recommends testing the network ahead of time. A test at the resolution the event will actually use is the direct way to do that, rather than inferring 1080p headroom from a lower-resolution test.
 
 Nothing changes for users unless an admin schedules a test: tests run at scheduled times and only Teams Admin or Global Admin can schedule them. The trade-off is that a 1080p test puts a heavier stream on the targeted subnets, so when and where tests run becomes a network operations decision.
 
@@ -127,6 +137,7 @@ Nothing changes for users unless an admin schedules a test: tests run at schedul
 ## Cost and licensing
 
 - **Licence:** the [Teams Silent Testing](https://learn.microsoft.com/microsoftteams/teams-silent-testing) page says Silent Test Town halls are in private preview, that customers in the preview must have at least one Teams Premium licence to start testing, and that they are expected to become available to Teams Enterprise customers in early 2027. Silent Test Calls require Teams Premium.
+- **Licensing overview:** the [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) already lists Silent Test under Advanced event features and says event features previously in Teams Premium moved to Teams Enterprise in April 2026. Its current table names eligible Enterprise and faculty plans and Teams Premium Legacy, and requires the Microsoft Teams Events service plan to be enabled; this differs from the Silent Testing page's private-preview and early-2027 wording.
 - **Meter:** Microsoft publishes no separate charge or meter for the 720p or 1080p option.
 - **Indirect costs:** network capacity on targeted subnets during tests, and admin time to plan subnets and read eCDN analytics.
 - **Not yet published:** whether the 1080p option needs anything beyond the licence that Silent Test Town halls need at general availability.
@@ -163,7 +174,7 @@ Nothing changes for users unless an admin schedules a test: tests run at schedul
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Scheduling a silent test town hall, where the roadmap places the 720p or 1080p choice</strong><br><small class="controls__note">Global Admin or Teams Admin role. Tests target IPv4 subnets in CIDR format. The Learn form does not yet list a resolution field.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Analytics &amp; reports › Silent Tests › Schedule Test › Town hall <a href="https://learn.microsoft.com/microsoftteams/teams-silent-testing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether organisers' town halls can stream at 1080p, set per events policy</strong><br><small>User</small><br><small class="controls__note">Governs events, not silent tests. Parameter default is MicrosoftManaged; changes can take up to 24 hours. Name the policy with -Identity.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Max resolution for events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/settings-policies-reference" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -TownhallMaxResolution Max1080p</code> <a href="https://learn.microsoft.com/microsoftteams/enable-1080p-video-resolution" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether organisers' town halls can stream at 1080p, set per events policy</strong><br><small>User</small><br><small class="controls__note">Governs events, not silent tests. Parameter default is MicrosoftManaged; changes can take up to 24 hours. Name the policy with -Identity. The Set-CsTeamsEventsPolicy reference still labels this policy as preview.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Max resolution for events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/settings-policies-reference" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -TownhallMaxResolution Max1080p</code> <a href="https://learn.microsoft.com/microsoftteams/enable-1080p-video-resolution" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -184,11 +195,9 @@ cost: Low. Silent Test Town halls need at least one Teams Premium licence in the
 impact: Low. Only Teams admins see the option. Users on targeted subnets run tests in the background, which Microsoft says brings no notifications, sounds or visible changes.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: The mixed licensing description reflects the Silent Testing page's Premium private-preview requirement and expected Enterprise availability. | Found: Customers participating in private preview must have at least one Teams Premium license to start testing. Expected to become available to Teams Enterprise customers in early 2027. | Fix: Keep the attributed private-preview requirement and expected availability, but add to licensing.notes and Cost and licensing: 'The Teams events licensing overview already lists Silent Test under Advanced event features and says event features previously in Teams Premium moved to Teams Enterprise in April 2026. Its current table names eligible Enterprise and faculty plans and Teams Premium Legacy, and requires the Microsoft Teams Events service plan to be enabled; this differs from the Silent Testing page's private-preview and early-2027 wording.' Add https://learn.microsoft.com/microsoftteams/events-licensing to sources. | Source: https://learn.microsoft.com/microsoftteams/teams-silent-testing
-- [supported, minor] Why it matters; Risk assessment: Change & support / behaviour: Microsoft's 1080p events page gives about 4 Mbps per stream as the 1080p bandwidth requirement. | Found: 1080p requires about 4 Mbps per stream. | Fix: After the attributed event-bandwidth statement add: 'The Plan for Teams events page instead estimates 3 Mbps for 1080p without an eCDN; Microsoft's pages differ.' Cite https://learn.microsoft.com/microsoftteams/plan-events. Keep the roadmap's 4 Mbps silent-test figure. | Source: https://learn.microsoft.com/microsoftteams/enable-1080p-video-resolution
-- [supported, minor] controls[1].api; Governance guidance: Before rollout; Governance controls / command: Set-CsTeamsEventsPolicy -TownhallMaxResolution Max1080p enables a maximum event resolution of 1080p. | Found: In SetCsTeamsEventsPolicy, set the -TownhallMaxResolution parameter to Max1080p. | Fix: Add to controls[1].note: 'The Set-CsTeamsEventsPolicy reference still labels this policy as preview.' The reference at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy says: 'Note that this policy is currently still in preview.' The linked command and its parameter/value exist; the pre-check's literal-name mismatch is not a missing command. | Source: https://learn.microsoft.com/microsoftteams/enable-1080p-video-resolution
-- [supported, minor] Open questions: eCDN peering / behaviour: Microsoft eCDN uses peering to reduce network traffic for real town halls. | Found: With P2P, viewers source the video stream not only from the original source but also from other viewers within the same local network, alleviating most of the bandwidth load from the physical internet connection. Microsoft eCDN supports Town Hall, Teams Live Events and Viva Engage. | Fix: Add https://learn.microsoft.com/ecdn/troubleshooting/faq to sources for the peering premise in Open questions. | Source: https://learn.microsoft.com/ecdn/troubleshooting/faq
+- [supported, minor] title; summary; What's changing / record: Admins can choose 720p or 1080p when scheduling a Teams Town Hall silent test. | Found: IT administrators can now select 720p or 1080p (4 Mbps) when scheduling a Microsoft Teams Town Hall silent test through the Teams Admin Center (TAC). | Fix: Retain the roadmap's January CY2027 target and add: "Microsoft's notice MC1603751 says Worldwide General Availability will begin rolling out in mid January 2027 and is expected to complete by late January 2027. No action is required." Add source kind "message-center", title "MC1603751", URL https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1603751.
+- [supported, minor] Governance controls / behaviour: HLS is expanded as HTTPS Live Streaming. | Found: 1080p resolution is supported for both Ultra-Low Latency (ULL) streaming and HTTPS Live Streaming (HLS). | Fix: Replace "HLS (HTTPS Live Streaming)" with "HLS". The cited 1080p page uses HTTPS, but the already-cited https://learn.microsoft.com/ecdn/troubleshooting/faq instead says "HLS-based (HTTP Live Streaming)". | Source: https://learn.microsoft.com/microsoftteams/enable-1080p-video-resolution
 -->

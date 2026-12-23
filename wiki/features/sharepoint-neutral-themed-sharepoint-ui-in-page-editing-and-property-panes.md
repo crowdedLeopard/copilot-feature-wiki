@@ -61,7 +61,7 @@ controls:
       path: "Settings > Org settings > Organization profile > Release preferences > Deferred release"
       docs: "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options"
     api: null
-    note: "Needs Office Apps Admin, Security Admin or AI Admin. Delays only deferred-eligible major updates. Not available in GCC, GCC High or DoD."
+    note: "Needs Office Apps Admin, Security Admin or AI Admin. Delays only deferred-eligible major updates. Not yet configurable in GCC, GCC High or DoD as of December 2026; government-cloud configuration is documented from February 2027."
   - governs: "Which users in government clouds receive Targeted release features first"
     scope: "user"
     ui:
@@ -69,10 +69,10 @@ controls:
       path: "Settings > Org settings > Organization profile > Release preferences > Targeted release for selected users"
       docs: "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365"
     api: null
-    note: "Government clouds can modify Targeted release assignments until it is retired in January 2027; commercial clouds can no longer modify them from November 2026."
+    note: "Government-cloud enrollment changes freeze in January 2027; existing enrollments remain effective until retirement in February 2027. Commercial clouds can no longer modify assignments from November 2026."
 confidence: "medium"
 created: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-23"
 roadmapModified: "2026-06-26T22:01:51"
 changes:
   - date: "2026-12-09"
@@ -87,19 +87,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 59 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 59 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-23"
+    note: "Corrected Targeted release dates: retirement is January 2027 for commercial and February 2027 for government clouds, with government enrollment changes frozen from January 2027; Deferred release in government clouds time-bound to February 2027; 'toolbars' narrowed to editing surfaces."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-23"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 56
+  claims: 53
+  confirmed: 52
   unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "7afa3aa1c6048155c92b99455ad118aa"
+  contradicted: 0
+  attempts: 0
+  hash: "67f84a9c814d9b71a226113e4790f87d"
 ---
 
 ## What's changing
@@ -114,7 +118,7 @@ The roadmap item is In development with a target of July CY2026, for General Ava
 
 ## Why it matters
 
-This is a change to a tool page authors use every day, so the cost of leaving it alone is support load rather than exposure: authors who open edit mode will find toolbars and property panes that look different, and training material and screenshots go out of date. Microsoft has not stated whether it arrives on by default; plan as if it reaches editors when the item reaches general availability, because it redesigns an editing surface they already use.
+This is a change to a tool page authors use every day, so the cost of leaving it alone is support load rather than exposure: the roadmap describes changed page editing surfaces and property panes, and training material and screenshots go out of date. Microsoft has not stated whether it arrives on by default; plan as if it reaches editors when the item reaches general availability, because it redesigns an editing surface they already use.
 
 The part an administrator can act on is custom code. Check whether your custom web parts include their own property pane controls. Microsoft's guidance says those built on Fluent UI v8 or legacy v8 colour tokens take the site theme rather than the property pane theme, so expect them to stand out against a neutral pane and check them for contrast before authors report it.
 
@@ -146,8 +150,8 @@ The part an administrator can act on is custom code. Check whether your custom w
 
 - **Who notices:** people who edit SharePoint pages and configure web parts on the web, per the roadmap item. Platform: Web.
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, as the record lists them.
-- **Release phase:** General Availability and Targeted Release. Microsoft is retiring Targeted release: from November 2026 commercial clouds can no longer add, remove or modify Targeted release assignments, and it is retired in January 2027. Government clouds can continue to modify assignments until then.
-- **Release preferences:** Deferred release and Frontier are not available in GCC, GCC High and DoD. Configuring Standard and Deferred release needs the Office Apps Admin, Security Admin or AI Admin role.
+- **Release phase:** General Availability and Targeted Release. Microsoft is retiring Targeted release: from November 2026 commercial clouds can no longer add, remove or modify Targeted release assignments. Targeted release retires in January 2027 for commercial clouds and February 2027 for government clouds. Government-cloud enrollment changes freeze in January 2027; existing enrollments remain effective until retirement in February 2027.
+- **Release preferences:** Deferred release is not yet configurable in GCC, GCC High or DoD as of December 2026; Microsoft documents government-cloud configuration beginning in February 2027. Frontier is not available in GCC, GCC High and DoD. Configuring Standard and Deferred release needs the Office Apps Admin, Security Admin or AI Admin role.
 - **Developers affected:** owners of SPFx web parts that ship custom property pane controls.
 - **Prerequisites:** none stated beyond a SharePoint licence.
 
@@ -155,7 +159,7 @@ The part an administrator can act on is custom code. Check whether your custom w
 
 ### Before rollout
 - Identify SPFx web parts in your app catalogue that ship custom property pane controls, and ask their developers or vendors to check them against Microsoft's [property pane theming guidance](https://learn.microsoft.com/sharepoint/dev/spfx/web-parts/guidance/property-pane-theme-principles).
-- Decide whether key page authors should receive deferred-eligible major updates later, and set Deferred release or exceptions under Release preferences in the Microsoft 365 admin center (not available in GCC, GCC High or DoD).
+- Decide whether key page authors should receive deferred-eligible major updates later, and set Deferred release or exceptions under Release preferences in the Microsoft 365 admin center (Deferred release is not yet configurable in GCC, GCC High or DoD as of December 2026; Microsoft documents government-cloud configuration beginning in February 2027).
 - Check, in government clouds, which users are on Targeted release for selected users.
 - Watch Message center for this item's rollout notice and whether it is tagged **Major update** and **Deferred feature**.
 
@@ -166,7 +170,7 @@ The part an administrator can act on is custom code. Check whether your custom w
 
 ### After rollout
 - Log contrast or alignment issues in custom property pane controls with their owners and track the move to Fluent UI v9 design tokens.
-- Review Release preferences assignments again after Targeted release retires in January 2027.
+- Review Release preferences assignments again after Targeted release retires in the applicable cloud.
 
 ## Governance controls
 
@@ -176,8 +180,8 @@ The part an administrator can act on is custom code. Check whether your custom w
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant or site switch to turn off or postpone neutral theming in page editing and property panes</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents neither at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether users get deferred-eligible major updates at general availability or about 30 days later</strong><br><small>User</small><br><small class="controls__note">Needs Office Apps Admin, Security Admin or AI Admin. Delays only deferred-eligible major updates. Not available in GCC, GCC High or DoD.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org settings › Organization profile › Release preferences › Deferred release <a href="https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users in government clouds receive Targeted release features first</strong><br><small>User</small><br><small class="controls__note">Government clouds can modify Targeted release assignments until it is retired in January 2027; commercial clouds can no longer modify them from November 2026.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org settings › Organization profile › Release preferences › Targeted release for selected users <a href="https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether users get deferred-eligible major updates at general availability or about 30 days later</strong><br><small>User</small><br><small class="controls__note">Needs Office Apps Admin, Security Admin or AI Admin. Delays only deferred-eligible major updates. Not yet configurable in GCC, GCC High or DoD as of December 2026; government-cloud configuration is documented from February 2027.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org settings › Organization profile › Release preferences › Deferred release <a href="https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users in government clouds receive Targeted release features first</strong><br><small>User</small><br><small class="controls__note">Government-cloud enrollment changes freeze in January 2027; existing enrollments remain effective until retirement in February 2027. Commercial clouds can no longer modify assignments from November 2026.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org settings › Organization profile › Release preferences › Targeted release for selected users <a href="https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -193,15 +197,11 @@ Microsoft Learn documents no tenant-wide or site-level setting to turn off or po
 <!-- rationale
 risk: Low. The roadmap item describes a visual change to editing surfaces with no new data access; the documented exposure is custom property pane controls that may look misaligned or raise accessibility issues.
 cost: Low. It sits inside the SharePoint licence users already need; the only costs shown are developer time to update custom controls and refreshing author training.
-impact: Medium. Everyone who edits SharePoint pages on the web notices the changed editing toolbars and property panes; readers of published pages are not the target.
+impact: Medium. Everyone who edits SharePoint pages on the web notices the changed editing surfaces and property panes; readers of published pages are not the target.
 -->
 
-<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].note; Scope; Governance guidance: After rollout; Governance controls / date: Targeted release retires in January 2027 in government clouds as well as commercial clouds. | Found: Microsoft is retiring Targeted release for Microsoft 365 services in January 2027 for commercial clouds and February 2027 for government clouds. | Fix: Replace the unqualified retirement date in Scope and both copies of controls[2].note with 'Targeted release retires in January 2027 for commercial clouds and February 2027 for government clouds.' Change the After rollout bullet to 'Review Release preferences assignments again after Targeted release retires in the applicable cloud.' | Source: https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365
-- [contradicted, blocker] controls[2].note; Scope; Governance controls / date: Government clouds can continue modifying Targeted release enrollment until retirement. | Found: This enrollment restriction takes effect in government clouds in January 2027. Existing Targeted release enrollments remain in effect until retirement. | Fix: Replace 'Government clouds can modify Targeted release assignments until it is retired' and 'Government clouds can continue to modify assignments until then' with 'Government-cloud enrollment changes freeze in January 2027; existing enrollments remain effective until retirement in February 2027.' Apply this to front matter, Scope and the rendered table. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365
-- [unsupported, major] Why it matters; rationale: impact / behaviour: This specific update changes the appearance of editing toolbars. | Found: Searched: SharePoint neutral-themed page editing property panes licensing price meter add-on prerequisites deferred eligible toolbar. Read roadmap, New SharePoint Experience, property pane theming and authoring-pages excerpts; none identifies toolbar changes for this update. | Fix: In Why it matters, replace 'authors who open edit mode will find toolbars and property panes that look different' with 'the roadmap describes changed page editing surfaces and property panes'. In the impact rationale, replace 'changed editing toolbars and property panes' with 'changed editing surfaces and property panes'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Scope; Governance guidance: Before rollout; Governance controls / availability: Deferred release is not available in GCC, GCC High or DoD. | Found: In February 2027, release preferences for Standard release and Deferred release can be managed by admins of goverment clouds through a similar unified release preferences experience. | Fix: Time-bound the currently true exclusion everywhere it appears: 'Deferred release is not yet configurable in GCC, GCC High or DoD as of December 2026; Microsoft documents government-cloud configuration beginning in February 2027.' Keep Frontier's exclusion separate. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options
+- [unsupported, minor] rationale: risk / behaviour: The visual change introduces no new data access. | Found: Searched: SharePoint neutral theme page editing data access permissions unchanged. Read roadmap, New SharePoint Experience and property pane theming guidance; these describe visual changes without affirmatively stating that data access is unchanged. | Fix: Replace 'The roadmap item describes a visual change to editing surfaces with no new data access' with 'The roadmap item describes a visual change to editing surfaces and names no new data access'.
 -->

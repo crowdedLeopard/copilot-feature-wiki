@@ -114,15 +114,17 @@ changes:
     note: "Corrected licensing: Learn also requires tenants in ten listed countries to begin an Agent 365 trial or buy a licence and accept its Terms of Use to see Agent 365 Dashboard data; web app path and role notes refined."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 81 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 85 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-11"
+  date: "2026-12-23"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 81
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
   contradicted: 0
   attempts: 0

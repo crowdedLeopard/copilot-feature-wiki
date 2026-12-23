@@ -73,15 +73,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-19"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -177,11 +179,11 @@ cost: Low. Lists is a SharePoint feature available in plans that include SharePo
 impact: High. The roadmap describes a redesign of the screen every SharePoint Lists user on the web works in; Microsoft has not stated whether it arrives on by default.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: Lists support tracking and request-process scenarios. | Found: Issue tracker: 'C147E310-FFB3-0CDF-B9A3-F427EE0FF1CE' ... Travel requests: 'C51CF376-87CF-0E8F-97FF-546BC60FF1CE' ... Work progress tracker: 'B117A022-9F8B-002D-BDA8-FA266F0FF1CE' | Fix: Add 'Control settings for Microsoft Lists' at https://learn.microsoft.com/sharepoint/control-lists to sources for the background statement about tracking and request processes. | Source: https://learn.microsoft.com/sharepoint/control-lists
-- [supported, minor] controls[1].note; Governance guidance: Before rollout; Governance controls table / date: The unified release preferences experience started rolling out gradually in mid-November 2026. | Found: The unified release preferences experience is rolling out gradually in mid-November 2026, so it might not be available in your organization yet. | Fix: Add 'Get started with the Microsoft Frontier Program' at https://learn.microsoft.com/microsoft-365/change-management/get-started-frontier?view=o365-worldwide to sources for the mid-November 2026 unified-experience rollout statement, which the cited configure-release-options page no longer states. | Source: https://learn.microsoft.com/microsoft-365/change-management/get-started-frontier?view=o365-worldwide#enroll-users-in-frontier
-- [supported, minor] controls[1].note; Governance controls table note; Governance guidance: Before rollout / admin-path: Before the unified experience is available, the release-preferences route is Copilot > Settings > View all > Copilot Release Preferences: General Availability. | Found: Review and configure Standard release or Deferred release preferences under Copilot > Settings > View all > Copilot Release preferences: General availability. | Fix: In controls[1].note and the rendered table note, complete the fallback route as 'Copilot > Settings > View all > Copilot Release Preferences: General Availability > Deferred release', matching the complete fallback route already printed in Governance guidance. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement
+- [supported, minor] Why it matters / behaviour: Lists support tracking and request-process scenarios. | Found: Issue tracker: 'C147E310-FFB3-0CDF-B9A3-F427EE0FF1CE' ... Travel requests: 'C51CF376-87CF-0E8F-97FF-546BC60FF1CE' ... Work progress tracker: 'B117A022-9F8B-002D-BDA8-FA266F0FF1CE' | Fix: Add 'Control settings for Microsoft Lists' at https://learn.microsoft.com/sharepoint/control-lists to sources for the tracking and request-process background statement. | Source: https://learn.microsoft.com/sharepoint/control-lists
+- [supported, minor] controls[1].note; Governance guidance: Before rollout; Governance controls table / date: The unified release preferences experience started rolling out gradually in mid-November 2026. | Found: The unified release preferences experience is rolling out gradually in mid-November 2026, so it might not be available in your organization yet. | Fix: Add 'Get started with the Microsoft Frontier Program' at https://learn.microsoft.com/microsoft-365/change-management/get-started-frontier?view=o365-worldwide to sources for the mid-November 2026 rollout statement. | Source: https://learn.microsoft.com/microsoft-365/change-management/get-started-frontier?view=o365-worldwide#enroll-users-in-frontier
+- [supported, minor] controls[1].note; Governance controls table note / admin-path: Before the unified experience is available, the fallback route ends at Copilot > Settings > View all > Copilot Release Preferences: General Availability. | Found: Review and configure Standard release or Deferred release preferences under Copilot > Settings > View all > Copilot Release preferences: General availability. | Fix: In controls[1].note and the rendered table note, complete the fallback route as 'Copilot > Settings > View all > Copilot Release Preferences: General Availability > Deferred release', matching the complete fallback route already in Governance guidance. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement
 - [supported, minor] Governance guidance: Before rollout / admin-path: The main governance-guidance route for choosing Deferred release stops at Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences. | Found: Under the Organization profile tab, select Release preferences. ... From the Release preferences panel, choose either Standard release or Deferred release. | Fix: Complete the main route in the Before rollout bullet as 'Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences > Deferred release'. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options
 -->

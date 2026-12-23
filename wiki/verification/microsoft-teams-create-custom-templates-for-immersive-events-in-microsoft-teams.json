@@ -3,7 +3,7 @@
   "roadmapId": 542794,
   "title": "Microsoft Teams: save immersive event templates to shared Immersive Collections",
   "status": "verified-with-gaps",
-  "date": "2026-12-11",
+  "date": "2026-12-23",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,18 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 71,
-    "confirmed": 71,
+    "claims": 74,
+    "confirmed": 74,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 2
   },
-  "summary": "The briefing's rollout facts, licensing, controls and retirement date are supported. It appropriately flags the conflicting Microsoft documentation about saving templates. The group-creation control note should include the Education licensing alternative already stated in the body.",
+  "summary": "The briefing passes: the roadmap facts, controls, commercial Teams licensing and April 2, 2027 retirement are supported. Two minor clarifications remain: the group-creation licensing note omits an Education alternative, and another cited Learn page still uses Meet rather than Events for Collections.",
   "claims": [
     {
       "n": 1,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "This feature belongs to Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
       "where": "front matter: status; summary; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists the feature as Launched.",
@@ -36,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 3,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -47,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is February CY2026.",
@@ -58,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -69,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -80,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Desktop and Mac.",
+      "claim": "The roadmap lists Desktop.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
@@ -91,24 +102,13 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: products; title",
-      "type": "record",
-      "claim": "The feature belongs to Microsoft Teams.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 8,
-      "where": "front matter: roadmapModified",
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-05-18T22:30:51.",
+      "claim": "The roadmap lists Mac.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-05-18T22:30:51\"",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
       "severity": null,
       "fix": null
     },
@@ -125,9 +125,20 @@
     },
     {
       "n": 10,
-      "where": "title; summary; What's changing; Risk assessment: Autonomy & actions",
+      "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "Organisers can save customised immersive events as reusable templates in Collections.",
+      "claim": "The roadmap record was modified on May 18, 2026 at 22:30:51.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-05-18T22:30:51\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "record",
+      "claim": "Organisers can save customised immersive events as reusable templates in Collections and share them through owners and members.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can save customized immersive events as reusable templates to an immersive collection, and share them with others by adding co-owners and members to collections.",
@@ -135,8 +146,19 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Immersive events are 3D event spaces in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
+      "quote": "Teams Immersive lets your users create, customize, and host immersive 3D events in Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters",
       "type": "behaviour",
       "claim": "A Collection is a shared workspace where owners and members store and manage immersive event templates.",
       "status": "supported",
@@ -146,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 14,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "A template combines an environment with objects such as images, videos and 3D models.",
@@ -157,32 +179,32 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "An environment is a .glb 3D space and can be prebuilt or uploaded.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-collections",
-      "quote": "A `.glb` file representing a 3D space. You can use a prebuilt environment or upload your own.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft documents two ways to create an immersive template.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-collections",
-      "quote": "There are two ways to create a template: ... Option 1: Via the Schedule form ... Option 2: Via Collections > Environments",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 15,
-      "where": "What's changing: schedule form path",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "An environment is a .glb file representing a 3D space.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-collections",
+      "quote": "A `.glb` file representing a 3D space.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "An environment can be prebuilt or uploaded.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-collections",
+      "quote": "You can use a prebuilt environment or upload your own.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: schedule-form template route",
       "type": "admin-path",
-      "claim": "The schedule form offers Immersive experience template > ... > Save as template.",
+      "claim": "From an immersive event's schedule form, Immersive experience template > ... > Save as template saves a template.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-collections",
       "quote": "To save the template, go back to the schedule form, navigate to **Immersive experience template**, and then select \"**...**\" > **Save as template**.",
@@ -190,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing: custom environment template creation",
+      "n": 18,
+      "where": "What's changing: second template creation method",
       "type": "behaviour",
-      "claim": "An uploaded custom environment in a Collection can be turned into a template using Create template.",
+      "claim": "A template can also be created from a custom environment uploaded to a Collection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-collections",
       "quote": "Once uploaded, your environments appear in **Environments** under the Collection. Select \"**...**\" under **Actions**, then select **Create template**.",
@@ -201,41 +223,41 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
-      "type": "behaviour",
-      "claim": "A created template, including its customisations, is visible to every owner and member of its Collection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-collections",
-      "quote": "Once created, a template is visible to all owners and members of the Collection and appears as an option when scheduling a new immersive event.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "A created template appears as an option when scheduling a new immersive event.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-collections",
-      "quote": "Once created, a template is visible to all owners and members of the Collection and appears as an option when scheduling a new immersive event.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 19,
-      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: risk",
-      "type": "default",
-      "claim": "Collections are private by default.",
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "A created template is visible to every owner and member of its Collection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-collections",
-      "quote": "Collections are **Private** by default. People must be explicitly added to view or use the Collection.",
+      "quote": "Once created, a template is visible to all owners and members of the Collection",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A created template appears as an option when scheduling a new immersive event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-collections",
+      "quote": "and appears as an option when scheduling a new immersive event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "type": "default",
+      "claim": "Collections are private by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-collections",
+      "quote": "Collections are **Private** by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Risk assessment; rationale: risk",
       "type": "behaviour",
       "claim": "People must be explicitly added to view or use a private Collection.",
       "status": "supported",
@@ -245,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "What's changing; Why it matters; Governance controls",
       "type": "role",
-      "claim": "Collection Owners have full control, including members and settings.",
+      "claim": "Collection Owners have full control, including managing members and Collection settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-collections",
       "quote": "**Owner** | Full control. Create and delete environments, create and edit templates, manage members, and configure Collection settings.",
@@ -256,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "What's changing",
       "type": "role",
       "claim": "Collection Members can use templates to schedule events.",
@@ -267,8 +289,8 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Why it matters; Risk assessment: Security & identity; Governance guidance",
+      "n": 25,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "role",
       "claim": "Collection Members can edit existing templates.",
       "status": "supported",
@@ -278,7 +300,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 26,
       "where": "What's changing; Why it matters",
       "type": "role",
       "claim": "Collection Members can add new templates.",
@@ -289,21 +311,21 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Risk assessment: Change & support; Scope",
-      "type": "availability",
-      "claim": "The Collections Learn page says Collections are created and managed in the Events app on Teams desktop.",
+      "n": 27,
+      "where": "What's changing; Scope: Platforms",
+      "type": "behaviour",
+      "claim": "The Collections page says Collections are created and managed in the Events app on Teams desktop.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-collections",
       "quote": "**Teams desktop app**: Collections are created and managed in the Events app on Teams desktop.",
-      "severity": null,
-      "fix": null
+      "severity": "minor",
+      "fix": "After the Events-versus-Meet comparison, add: 'The custom environments page also still routes uploads through Teams desktop > Meet > Manage > Immersive Collections.' See https://learn.microsoft.com/microsoftteams/teams-immersive-custom-environments#upload-the-environment-to-teams."
     },
     {
-      "n": 26,
+      "n": 28,
       "where": "What's changing; Risk assessment: Change & support; Open questions",
       "type": "behaviour",
-      "claim": "The Plan page still lists saving immersive templates for reuse as coming soon, contrary to the Collections page.",
+      "claim": "The Plan page still lists saving immersive templates for reuse as a coming-soon limitation, contrary to the Collections page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
       "quote": "Immersive templates can't be saved for reuse across events (coming soon).",
@@ -311,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Cost and licensing; Governance; rationale: cost",
+      "n": 29,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Cost and licensing; rationale: cost",
       "type": "date",
-      "claim": "Immersive events retire on April 2, 2027, less than four months after the run date.",
+      "claim": "Immersive events retire on April 2, 2027.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
       "quote": "Immersive events will retire on April 2, 2027. Immersive events will remain available and supported until that date, including security updates and necessary fixes.",
@@ -322,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 30,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft says more information about retirement will be shared as it becomes available.",
+      "claim": "Microsoft says more retirement information will be shared as it becomes available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
       "quote": "More information will be shared as it becomes available.",
@@ -333,128 +355,18 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "front matter: defaultState; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "Templates and Collections are user-opt-in capabilities that organisers choose to create and use.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-collections",
-      "quote": "Collections let you save that work once and reuse it across events, so each event organizer starts from a ready-made experience rather than building from scratch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "summary: no admin action is required",
-      "type": "absence",
-      "claim": "No feature-specific administrator enablement is required for templates and Collections.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"immersive\" \"Collections\" admin policy disable templates licensing; \"Teams\" \"immersive collections\" disable PowerShell API. Read Collections prerequisites and creation steps, Plan for immersive events, and Set-CsTeamsEventsPolicy; no template-specific enablement step found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 31,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The included licensing model names the commercial Teams licence already required for immersive events.",
+      "where": "Why it matters",
+      "type": "date",
+      "claim": "The April 2, 2027 retirement is under four months away on the December 23, 2026 run date.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
-      "quote": "Organizers, co-organizers, and attendees must have a commercial Teams license, such as **Microsoft Teams Enterprise** or **any Microsoft 365/Office 365 plan that includes Teams**",
+      "quote": "Immersive events will retire on April 2, 2027.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence specific to immersive templates or Collections.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"immersive collections\" \"license\"; \"immersive\" \"Collections\" admin policy disable templates licensing. Read Collections prerequisites, Plan for immersive events licensing, and custom environments; no template- or Collection-specific licence found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "Immersive event organisers need a commercial Teams licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
-      "quote": "Organizers, co-organizers, and attendees must have a commercial Teams license",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Immersive event co-organisers need a commercial Teams licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
-      "quote": "Organizers, co-organizers, and attendees must have a commercial Teams license",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Immersive event attendees need a commercial Teams licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
-      "quote": "Organizers, co-organizers, and attendees must have a commercial Teams license",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The listed examples are Teams Enterprise and Teams-inclusive Business Basic, Standard, Premium, Microsoft 365 E3/E5 and Office 365 E1/E3/E5 plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
-      "quote": "**Microsoft Teams Enterprise** or **any Microsoft 365/Office 365 plan that includes Teams** (Business Basic, Business Standard, Business Premium, Microsoft 365 E3/E5, or Office 365 E1/E3/E5).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "licensing",
-      "claim": "The administrator configuring restricted group creation needs Entra ID P1, P2 or Basic Education licensing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/solutions/manage-creation-of-groups",
-      "quote": "To manage who creates groups, the following people need Microsoft Entra ID P1 or P2 licenses or Microsoft Entra Basic Education (EDU) licenses assigned to them: ... The admin who configures these group creation settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "licensing",
-      "claim": "Members allowed to create groups under the restriction need Entra ID P1, P2 or Basic Education licensing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/solutions/manage-creation-of-groups",
-      "quote": "To manage who creates groups, the following people need Microsoft Entra ID P1 or P2 licenses or Microsoft Entra Basic Education (EDU) licenses assigned to them: ... The members of the group who are allowed to create groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[1].note; Governance controls: row 2 note",
-      "type": "licensing",
-      "claim": "The group-creation control note gives Entra ID P1 or P2 as the licensing requirement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/solutions/manage-creation-of-groups",
-      "quote": "To manage who creates groups, the following people need Microsoft Entra ID P1 or P2 licenses or Microsoft Entra Basic Education (EDU) licenses assigned to them:",
-      "severity": "minor",
-      "fix": "Replace 'Needs Microsoft Entra ID P1 or P2.' in both copies of the row note with 'The configuring admin and allowed creators need Microsoft Entra ID P1 or P2 or Microsoft Entra Basic Education licences.' This matches the body and https://learn.microsoft.com/microsoft-365/solutions/manage-creation-of-groups; the omitted Education alternative does not change licensing for this feature's commercial-only audience."
-    },
-    {
-      "n": 40,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Event customisations often reference files stored in Microsoft 365.",
@@ -465,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 33,
       "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Collection creation offers a sensitivity label when the organisation uses Purview sensitivity labels.",
+      "type": "behaviour",
+      "claim": "Creating a Collection offers a sensitivity label when the organisation uses Microsoft Purview sensitivity labels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-collections",
       "quote": "**Sensitivity label** | If your organization uses Microsoft Purview sensitivity labels, select the appropriate label.",
@@ -476,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 34,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Available Collection sensitivity labels depend on the organisation's configuration.",
+      "claim": "The available sensitivity labels depend on the organisation's configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-collections",
       "quote": "Available labels depend on your organization's configuration.",
@@ -487,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 35,
       "where": "Risk assessment: Security & identity",
       "type": "availability",
       "claim": "Guests can be invited as immersive event attendees.",
@@ -498,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 36,
       "where": "Risk assessment: Security & identity; Open questions",
       "type": "role",
-      "claim": "Guests cannot organise immersive events.",
+      "claim": "Guests cannot be immersive event organisers or co-organisers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
       "quote": "Guests can't be organizers or co-organizers of immersive events.",
@@ -509,21 +421,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "Guests cannot co-organise immersive events.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
-      "quote": "Guests can't be organizers or co-organizers of immersive events.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "n": 37,
+      "where": "Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "The custom environments page specifies uploads under 250 MB.",
+      "claim": "Custom environment uploads must be under 250 MB.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-custom-environments",
       "quote": "File size | 100 MB or less | Uploads must be under 250 MB",
@@ -531,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 38,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Environment files over 100 MB might degrade event performance.",
+      "claim": "Environment files larger than 100 MB might degrade event performance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-custom-environments",
       "quote": "Files larger than 100 MB aren't blocked at upload time, but might cause degraded event performance.",
@@ -542,7 +443,7 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 39,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Environment files approaching 250 MB might fail to upload.",
@@ -553,19 +454,52 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 40,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "The recommended custom environment file size is 100 MB or less.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-custom-environments",
-      "quote": "| Attribute | Recommended | Limit | ... | File size | 100 MB or less | Uploads must be under 250 MB |",
+      "quote": "Attribute | Recommended | Limit\nFile size | 100 MB or less | Uploads must be under 250 MB",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Scope: Users; controls[1].governs",
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Organisers, co-organisers and attendees require a commercial Teams licence, including the Teams Enterprise and Teams-inclusive Microsoft 365/Office 365 plans listed in the briefing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
+      "quote": "Organizers, co-organizers, and attendees must have a commercial Teams license, such as **Microsoft Teams Enterprise** or **any Microsoft 365/Office 365 plan that includes Teams** (Business Basic, Business Standard, Business Premium, Microsoft 365 E3/E5, or Office 365 E1/E3/E5).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included: templates and Collections are an option within immersive events covered by the commercial Teams requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
+      "quote": "Organizers, co-organizers, and attendees must have a commercial Teams license, such as **Microsoft Teams Enterprise** or **any Microsoft 365/Office 365 plan that includes Teams**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence specific to immersive templates or Collections.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams immersive Collections templates separate admin switch policy disable license pricing; \"immersive\" \"Collections\" \"license\". Read teams-immersive-collections, immersive-events and teams-immersive-custom-environments on Learn; no template-specific licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].governs; Scope: Users; Governance guidance",
       "type": "applicability",
       "claim": "Creating a Collection requires permission to create Microsoft 365 groups.",
       "status": "supported",
@@ -575,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Scope: Users; Governance guidance: Before rollout",
+      "n": 45,
+      "where": "Scope: Users; Governance guidance",
       "type": "behaviour",
-      "claim": "A user lacking group-creation permission can ask IT to create a Collection and add them as a member.",
+      "claim": "A user lacking group creation permission can ask IT to create a Collection and add them as a member.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-collections",
       "quote": "If you don't have this permission, ask your IT admin to either grant it or create a Collection for you and add you as a member.",
@@ -586,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 46,
       "where": "Scope: Platforms",
       "type": "availability",
-      "claim": "The Plan page lists Teams on web, mobile, VDI, Teams Rooms and dial-in as unsupported endpoints for immersive events.",
+      "claim": "The Plan page lists Teams on the web as unsupported for immersive events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
       "quote": "Not supported: Teams on Web, Teams on Mobile, VDI (Virtual Machine) support, Microsoft Teams Rooms, Dial-In",
@@ -597,10 +531,76 @@
       "fix": null
     },
     {
+      "n": 47,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "The Plan page lists Teams on mobile as unsupported for immersive events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
+      "quote": "Not supported: Teams on Web, Teams on Mobile, VDI (Virtual Machine) support, Microsoft Teams Rooms, Dial-In",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "The Plan page lists VDI as unsupported for immersive events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
+      "quote": "Not supported: Teams on Web, Teams on Mobile, VDI (Virtual Machine) support, Microsoft Teams Rooms, Dial-In",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "The Plan page lists Microsoft Teams Rooms as unsupported for immersive events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
+      "quote": "Not supported: Teams on Web, Teams on Mobile, VDI (Virtual Machine) support, Microsoft Teams Rooms, Dial-In",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "The Plan page lists dial-in as unsupported for immersive events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
+      "quote": "Dial-in info might appear for immersive events, but calling the number doesn't allow event join.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "Immersive events are unsupported in GCC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
+      "quote": "Immersive events aren't supported in GCC, GCCH, sovereign clouds, or EDU environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "Immersive events are unsupported in GCCH.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
+      "quote": "Immersive events aren't supported in GCC, GCCH, sovereign clouds, or EDU environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 53,
       "where": "Scope: Clouds",
       "type": "availability",
-      "claim": "The Plan page excludes GCC, GCCH, sovereign clouds and EDU environments.",
+      "claim": "Immersive events are unsupported in sovereign clouds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
       "quote": "Immersive events aren't supported in GCC, GCCH, sovereign clouds, or EDU environments.",
@@ -609,20 +609,42 @@
     },
     {
       "n": 54,
-      "where": "Scope: Admin roles",
-      "type": "role",
-      "claim": "The Plan page names Global Administrator or Billing Administrator for assigning Teams licences.",
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "Immersive events are unsupported in EDU environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
-      "quote": "Admins must have access as a Global Administrator or Billing Administrator to assign Teams licenses.",
+      "quote": "Immersive events aren't supported in GCC, GCCH, sovereign clouds, or EDU environments.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "controls[0].ui; Governance controls: row 1; Governance guidance: Before rollout",
+      "where": "Scope: Admin roles",
+      "type": "role",
+      "claim": "The Plan page names Global Administrator as a role for assigning Teams licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
+      "quote": "Admins must have access as a [Global Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference) or [Billing Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference) to assign Teams licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Scope: Admin roles",
+      "type": "role",
+      "claim": "The Plan page names Billing Administrator as a role for assigning Teams licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
+      "quote": "Admins must have access as a [Global Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference) or [Billing Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference) to assign Teams licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].ui; Governance controls: row 1; Governance guidance",
       "type": "admin-path",
-      "claim": "The scheduling control is in Teams admin center > Meetings > Events policies > policy > Immersive events.",
+      "claim": "Teams admin center > Meetings > Events policies > policy > Immersive events controls who can schedule immersive events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
       "quote": "Via Teams admin center: Navigate to Event Policies, create a new policy, specify the users and groups to apply the policy to, then toggle \"Immersive events\" on or off.",
@@ -630,54 +652,43 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 58,
       "where": "controls[0].api; Governance controls: row 1",
       "type": "command",
-      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -ImmersiveEvents Disabled prevents organisers with that policy from creating immersive events.",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -ImmersiveEvents Disabled disables immersive event creation for organisers with the policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
-      "quote": "To prevent organizers with this policy from creating immersive, use the following script: ... Set-CsTeamsEventsPolicy -Identity <policy name> -ImmersiveEvents Disabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[0].scope; controls[0].governs; Governance controls",
-      "type": "applicability",
-      "claim": "The events policy governs user-level permission to schedule immersive events, the events in which templates are saved and used.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
-      "quote": "User-level policy for tenant admin to configure options for customizing Teams events experiences. ... This setting governs if a user can create Immersive Events using Teams Events.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[0].note; Governance controls: row 1",
-      "type": "applicability",
-      "claim": "The immersive events policy can be assigned to users and groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
-      "quote": "Navigate to Event Policies, create a new policy, specify the users and groups to apply the policy to",
+      "quote": "To prevent organizers with this policy from creating immersive, use the following script:\nSet-CsTeamsEventsPolicy -Identity <policy name> -ImmersiveEvents Disabled",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "controls[0].note; Governance controls: row 1; Governance guidance: Before rollout",
-      "type": "default",
-      "claim": "The Set-CsTeamsEventsPolicy ImmersiveEvents parameter defaults to Enabled.",
+      "where": "controls[0].note; Governance controls: row 1",
+      "type": "applicability",
+      "claim": "The immersive events policy can be applied to users and groups.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
-      "quote": "### -ImmersiveEvents ... | Default value: | Enabled |",
+      "source": "https://learn.microsoft.com/microsoftteams/immersive-events",
+      "quote": "specify the users and groups to apply the policy to, then toggle \"Immersive events\" on or off.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
+      "where": "controls[0].note; Governance guidance; Governance controls: row 1",
+      "type": "default",
+      "claim": "The -ImmersiveEvents parameter defaults to Enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
+      "quote": "### -ImmersiveEvents\nThis setting governs if a user can create Immersive Events using Teams Events.\n| Default value: | Enabled |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
       "where": "controls[0].note; Governance controls: row 1",
       "type": "behaviour",
-      "claim": "The cmdlet reference still describes the policy as preview.",
+      "claim": "The cmdlet reference still describes the events policy as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
       "quote": "This cmdlet allows you to configure options for customizing Teams events experiences. Note that this policy is currently still in preview.",
@@ -685,21 +696,21 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[1].ui; Governance controls: row 2 and closing paragraph",
+      "n": 62,
+      "where": "controls[1].ui; Governance controls: row 2",
       "type": "admin-path",
-      "claim": "Entra admin center has Microsoft Entra ID > All groups > Groups > General > Users can create Microsoft 365 groups in Azure portals, API or PowerShell.",
+      "claim": "The stated Entra route reaches Users can create Microsoft 365 groups in Azure portals, API or PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/users/groups-self-service-management",
-      "quote": "Select **Microsoft Entra ID**. ... Select **All groups** > **Groups**, and then select **General** settings. ... Set **Users can create Microsoft 365 groups in Azure portals, API or PowerShell** to **Yes** or **No**.",
+      "quote": "Select **Microsoft Entra ID**.\nSelect **All groups** > **Groups**, and then select **General** settings.\nSet **Users can create Microsoft 365 groups in Azure portals, API or PowerShell** to **Yes** or **No**.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 63,
       "where": "controls[1].api; Governance controls: row 2",
       "type": "command",
-      "claim": "Update-MgBetaDirectorySetting -DirectorySettingId $settingsObjectID -BodyParameter $params updates the group-creation settings.",
+      "claim": "Update-MgBetaDirectorySetting -DirectorySettingId $settingsObjectID -BodyParameter $params applies the group-creation settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/solutions/manage-creation-of-groups",
       "quote": "Update-MgBetaDirectorySetting -DirectorySettingId $settingsObjectID -BodyParameter $params",
@@ -707,107 +718,129 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[1].note; Governance controls: row 2",
-      "type": "behaviour",
-      "claim": "The creation toggle corresponds to EnableGroupCreation in the script body.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/users/groups-self-service-management",
-      "quote": "To configure the **Users can create Microsoft 365 groups in Azure portals, API or PowerShell** setting by using Microsoft Graph, configure the `EnableGroupCreation` object in the `groupSettings` object.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 64,
       "where": "controls[1].note; Governance controls: row 2",
-      "type": "behaviour",
-      "claim": "The restriction script also sets GroupCreationAllowedGroupId to identify the allowed creators group.",
+      "type": "command",
+      "claim": "The script body sets EnableGroupCreation in the Group.Unified directory setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/solutions/manage-creation-of-groups",
-      "quote": "name = \"GroupCreationAllowedGroupId\"\n            value = $groupId",
+      "quote": "$settingsObjectID = (Get-MgBetaDirectorySetting | Where-object -Property Displayname -Value \"Group.Unified\" -EQ).id\nname = \"EnableGroupCreation\"\nvalue = $AllowGroupCreation",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
-      "where": "controls[1].scope; controls[1].note; Governance controls: row 2",
-      "type": "applicability",
-      "claim": "The restriction is tenant-wide and updates the Group.Unified directory setting.",
+      "where": "controls[1].note; Governance controls: row 2",
+      "type": "command",
+      "claim": "The script body sets GroupCreationAllowedGroupId to identify the allowed creators group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/solutions/manage-creation-of-groups",
-      "quote": "$settingsObjectID = (Get-MgBetaDirectorySetting | Where-object -Property Displayname -Value \"Group.Unified\" -EQ).id",
+      "quote": "$groupId = (Get-MgBetaGroup -all | Where-object {$_.displayname -eq $GroupName}).Id\nname = \"GroupCreationAllowedGroupId\"\nvalue = $groupId",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
-      "where": "controls[1].note; Governance controls: row 2 and closing paragraph",
+      "where": "controls[1].note; Governance controls: group-service reach",
       "type": "applicability",
       "claim": "Restricting group creation affects all group-dependent services, including Teams, Outlook, SharePoint and Planner.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/solutions/manage-creation-of-groups",
-      "quote": "When you limit who can create a group, it affects all services that rely on groups for access, including: ... Outlook ... SharePoint ... Microsoft Teams ... Planner",
+      "quote": "When you limit who can create a group, it affects all services that rely on groups for access, including:\n- Outlook\n- SharePoint\n- Viva Engage\n- Microsoft Teams\n- Planner",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
-      "where": "Governance controls: closing paragraph",
-      "type": "role",
-      "claim": "The restriction cannot prevent certain administrator roles, including Teams Service Administrator, from creating groups through their permitted surfaces.",
+      "where": "controls[1].note; Governance controls: row 2 licensing",
+      "type": "licensing",
+      "claim": "The group-creation row note names Microsoft Entra ID P1 or P2 as the licensing requirement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/solutions/manage-creation-of-groups",
-      "quote": "The steps in this article can't prevent members of certain roles from creating Groups. ... Teams Service Administrator | Teams admin centerMicrosoft Entra ID",
-      "severity": null,
-      "fix": null
+      "quote": "To manage who creates groups, the following people need Microsoft Entra ID P1 or P2 licenses or Microsoft Entra Basic Education (EDU) licenses assigned to them:",
+      "severity": "minor",
+      "fix": "Replace 'Needs Microsoft Entra ID P1 or P2.' in both copies of the row note with 'The configuring admin and allowed creators need Microsoft Entra ID P1 or P2 or Microsoft Entra Basic Education licences.' The omitted Education alternative does not change the requirement for immersive events' commercial-only audience."
     },
     {
       "n": 68,
-      "where": "controls[2].ui; controls[2].api; Why it matters; Governance controls: row 3",
-      "type": "absence",
-      "claim": "No separate tenant switch for immersive templates and Collections is documented on either the UI or automation surface.",
+      "where": "Cost and licensing: Indirect costs",
+      "type": "licensing",
+      "claim": "The admin configuring restricted group creation needs Entra ID P1, P2 or Microsoft Entra Basic Education.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"immersive\" \"Collections\" admin policy disable templates licensing; \"Teams\" \"immersive collections\" disable PowerShell API. Read Collections, Plan for immersive events and Set-CsTeamsEventsPolicy; found the events scheduling policy, not a separate templates/Collections switch.",
+      "source": "https://learn.microsoft.com/microsoft-365/solutions/manage-creation-of-groups",
+      "quote": "need Microsoft Entra ID P1 or P2 licenses or Microsoft Entra Basic Education (EDU) licenses assigned to them:\n- The admin who configures these group creation settings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 69,
-      "where": "Governance controls: first paragraph after table; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not document whether disabling immersive events removes access to existing Collection memberships.",
+      "where": "Cost and licensing: Indirect costs",
+      "type": "licensing",
+      "claim": "The members allowed to create groups need Entra ID P1, P2 or Microsoft Entra Basic Education.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"ImmersiveEvents\" disabled access collections existing members. Read Plan for immersive events scheduling controls, Set-CsTeamsEventsPolicy and Collections membership documentation; none states the effect on opening or editing existing Collections.",
+      "source": "https://learn.microsoft.com/microsoft-365/solutions/manage-creation-of-groups",
+      "quote": "need Microsoft Entra ID P1 or P2 licenses or Microsoft Entra Basic Education (EDU) licenses assigned to them:\n- The members of the group who are allowed to create groups.",
       "severity": null,
       "fix": null
     },
     {
       "n": 70,
-      "where": "Governance controls: Collection membership route",
-      "type": "admin-path",
-      "claim": "Collection owners add people through Teams desktop > Events app > Manage > View Immersive Collections > collection > Members > Add people.",
+      "where": "Governance controls: role exemptions",
+      "type": "role",
+      "claim": "The group restriction cannot prevent certain admin roles, including Teams Service Administrator, from creating groups through their documented locations.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-collections",
-      "quote": "Open the Teams desktop app and go to the Events app. ... Select **Manage**, then scroll down and select **View Immersive Collections**. ... Open the Collection, and then select **Add people** under **Members**.",
+      "source": "https://learn.microsoft.com/microsoft-365/solutions/manage-creation-of-groups",
+      "quote": "The steps in this article can't prevent members of certain roles from creating Groups.\nTeams Service Administrator | Teams admin centerMicrosoft Entra ID",
       "severity": null,
       "fix": null
     },
     {
       "n": 71,
-      "where": "Governance controls: membership managed in app, not admin centre",
+      "where": "controls[2].ui; controls[2].api; Why it matters; Governance controls: row 3",
       "type": "absence",
-      "claim": "The documented Collection membership management surface is the Events app rather than an administrator-centre Collection control.",
+      "claim": "No separate admin UI or API switch for immersive templates and Collections is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"immersive\" \"Collections\" admin policy disable templates licensing; \"immersive collections\" storage group guests retirement export. Read Collections creation and Manage members, Entra self-service groups and group-creation restriction pages; no admin-centre Collection membership route found.",
+      "quote": "Searched: Teams immersive Collections templates separate admin switch policy disable license pricing; \"immersive\" \"Collections\" \"disable\". Read Learn teams-immersive-collections, immersive-events and Set-CsTeamsEventsPolicy; only the immersive events scheduling policy was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "front matter: defaultState; summary; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "default",
+      "claim": "Templates and Collections are user-opt-in: organisers choose to build and use them without a separate template-enablement action by an admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-collections",
+      "quote": "Collections let you save that work once and reuse it across events, so each event organizer starts from a ready-made experience rather than building from scratch. Searched: \"immersive\" \"Collections\" \"disable\"; no separate template switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls: Collection access and membership",
+      "type": "admin-path",
+      "claim": "Owners manage Collection members in Teams desktop > Events app > Manage > View Immersive Collections > collection > Members > Add people.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-immersive-collections",
+      "quote": "Open the Teams desktop app and go to the Events app.\nSelect **Manage**, then scroll down and select **View Immersive Collections**.\nOpen the Collection, and then select **Add people** under **Members**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls: existing Collection access; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not state whether disabling Immersive events removes a user's access to existing Collections.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams immersive collections access existing collections ImmersiveEvents Disabled policy guests members storage retirement export. Read Learn immersive-events, teams-immersive-collections and Set-CsTeamsEventsPolicy; scheduling is documented, existing Collection access is not.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-11T14:12:50.150Z",
+    "at": "2026-12-23T05:59:32.602Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -914,6 +947,12 @@
       "date": "2026-12-11",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-11",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

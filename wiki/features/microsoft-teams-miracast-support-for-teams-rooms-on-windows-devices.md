@@ -97,10 +97,12 @@ changes:
     note: "Corrected: the Automatic screen sharing row now gives the SkypeSettings.xml AutoScreenShare element; the Graph beta deprecation is dated November 2025; removed the beacon-name checklist step."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -211,8 +213,8 @@ cost: Low. Miracast needs a Teams Rooms Pro licence on the device. Rooms already
 impact: Low. Only people using rooms where an administrator has enabled Miracast notice it, and only on all-in-one touch boards; rooms with a console are not yet supported.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout and After rollout; controls / consistency: Every control the governance checklist tells readers to check has a controls-table row. | Found: Check the License Type column ... Review Settings Job History ... [The controls table contains only Miracast, Connection PIN requirement, Automatic Screen sharing and bulk settings jobs.] | Fix: Remove the checklist bullets beginning 'Check the License Type column' and 'Review Settings Job History': neither licensing inventory nor settings-job history has a controls-table row. Do not add rows as part of this correction.
+- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: Every control the governance checklist tells readers to check has a controls-table row. | Found: Check the License Type column ... Review Settings Job History ... The table contains only Miracast, Connection PIN requirement, Automatic Screen sharing and bulk settings jobs. | Fix: Remove the checklist bullets beginning 'Check the License Type column' and 'Review Settings Job History': neither licensing inventory nor settings-job history has a controls-table row. Do not add rows as part of this correction.
 -->

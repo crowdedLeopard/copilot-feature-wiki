@@ -111,18 +111,20 @@ changes:
     note: "Corrected the cost rating to medium: tenants in ten listed countries need an Agent 365 trial or valid licence to see Agent 365 Dashboard data, which can mean licence costs."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 87 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 87 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 6
 verification:
-  status: "verified"
-  date: "2026-12-11"
+  status: "held"
+  date: "2026-12-23"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 87
-  confirmed: 87
+  confirmed: 86
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "fa8236127f62619137596ff0d1083076"
 ---
 
@@ -216,4 +218,10 @@ The Viva Feature Access Management policies take effect within 24 hours unless a
 risk: Medium. Learn says the dashboard is on by default and shows agent names and usage by group to leaders and analysts; existing controls (policy, minimum group size) cover it but need setting.
 cost: Medium. Tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain and Taiwan also need an Agent 365 trial or valid licence, so tenants without that entitlement may incur licence costs. The dashboard page publishes no separate dashboard price.
 impact: Medium. Senior leaders, analysts and their delegates see it; Learn says the analysed population includes every employee who has had agent activity.
+-->
+
+<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[2].ui; Governance controls; Open questions / absence: Microsoft has not documented an admin-center surface for the non-public agent visibility policy and provides only a PowerShell example. | Found: These controls are managed in VFAM, and Business Analytics and the Viva Insights web app respect them alongside your access policies. | Fix: Replace controls[2].ui=null with surface 'Microsoft 365 admin center', path 'Settings > Viva > Feature access management > Viva Insights > Agent 365 Dashboard: non-public agents > Add policy', and docs 'https://learn.microsoft.com/microsoft-agent-365/business-analytics/manage/access#vfam-controls'. The page supplies the admin-center creation steps and lists Agent365DashboardNonPublicAgentsVisibility among these controls. Add that source and remove the Open questions bullet asking whether an admin-center path will be documented. | Source: https://learn.microsoft.com/microsoft-agent-365/business-analytics/manage/access#vfam-controls
 -->

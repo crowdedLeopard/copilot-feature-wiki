@@ -65,7 +65,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#user-access"
     kind: "learn"
 videos: []
-related: ["m365-admin-center-usage-reports-m365-copilot-connectors","m365-copilot-federated-copilot-connectors-in-m365-copilot"]
+related: ["copilot-connectors"]
 controls:
   - governs: "Which users and groups see a connector's data during a staged rollout"
     scope: "group"
@@ -96,7 +96,7 @@ controls:
     note: "Set when the connection is created; Microsoft says updating it afterwards isn't currently supported."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-12-04"
+updated: "2026-12-23"
 roadmapModified: "2026-11-06T23:04:41"
 changes:
   - date: "2026-11-18"
@@ -121,28 +121,32 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-23"
+    note: "Corrected after the independent check: GitHub Cloud Knowledge OAuth steps now include the confirmation checkbox before Authorize and say a GitHub organisation owner must sign in and authorise, with SSO sign-in beforehand where needed."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-23"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 74
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "e7039a785f7a6dab694f817ff3e32e81"
+  contradicted: 0
+  attempts: 0
+  hash: "dfff9dfcaab9edbeeb9fac9d3ec96a81"
 ---
 
 ## What's changing
 
 Microsoft 365 Copilot connector setup now offers a guided OAuth sign-in, so an admin signs in and grants the connector access to its source system. The roadmap description reads: "Effortless authentication, unified through OAuth — empowering Connector Admins to connect in just a few clicks." It names no connectors; Microsoft's Copilot release notes name Gong, GitHub and Monday.
 
-The release notes say "The connector setup flow now uses a streamlined OAuth process that replaces lengthy manual steps." Microsoft Learn deployment pages show what an admin does. For Gong: select OAuth 2.0, select Authorize, sign in with a Gong administrator account and complete the OAuth consent flow. For GitHub Cloud Knowledge: choose OAuth (Recommended), install the GitHub Knowledge GitHub app in the GitHub organisation, enter the organisation name and choose Authorize. For monday.com: choose OAuth (recommended), install the Microsoft 365 Copilot monday app in your monday workspaces and choose Authorize; a separate option, OAuth 2.0 with a customised monday.com app, remains for organisations that need their own app.
+The release notes say "The connector setup flow now uses a streamlined OAuth process that replaces lengthy manual steps." Microsoft Learn deployment pages show what an admin does. For Gong: select OAuth 2.0, select Authorize, sign in with a Gong administrator account and complete the OAuth consent flow. For GitHub Cloud Knowledge: choose OAuth (Recommended), enter the organisation name, have a GitHub organisation owner install the Copilot GitHub App or verify its existing repository access, then select the checkbox confirming installation and repository access before choosing Authorize. For GitHub Cloud Knowledge OAuth, a GitHub organisation owner must sign in and complete authorization even if the app was installed earlier. If that owner uses an enterprise-managed account with SSO, they must sign in to the target organisation through SSO before setup; the connector authorization flow does not support SSO sign-in during setup. For monday.com: choose OAuth (recommended), install the Microsoft 365 Copilot monday app in your monday workspaces and choose Authorize; a separate option, OAuth 2.0 with a customised monday.com app, remains for organisations that need their own app.
 
-The roadmap record lists the item as Launched, General Availability, Worldwide (Standard Multi-Tenant), Web, with a target of December CY2025. The release notes list the change under February 10, 2026 and March 24, 2026. The sources differ on maturity: the GitHub Cloud Knowledge page says of its OAuth method "This authentication method is currently in preview." Treat that connector's OAuth option as preview until that page says otherwise.
+The roadmap record lists the item as Launched, General Availability, Worldwide (Standard Multi-Tenant), Web, with a target of December CY2025. The release notes list the change under February 10, 2026 and March 24, 2026. The sources differ on maturity: the GitHub Cloud Knowledge page says "OAuth (Recommended) is currently in preview." Treat that connector's OAuth option as preview until that page says otherwise.
 
 ## Why it matters
 
@@ -156,7 +160,7 @@ Microsoft has not stated what happens on arrival, so this page does not claim th
 - Connector consent lets the connector index source content into Microsoft 365 for Search and Copilot. The access permissions choice on the connector's Custom setup Users tab (Only people with access to this data source, or Everyone) decides who sees indexed data; the Manage access permissions page says choosing Everyone can lead to oversharing, and that permissions cannot be updated after the connection is created (row 3 of the controls table).
 
 **Security & identity**
-- Gong's page asks for a Gong administrator account, and the GitHub page asks for the app to be installed in the GitHub organisation. Confirm who holds those roles on the source side as well as the AI administrator role in the Microsoft 365 admin center.
+- Gong's page asks for a Gong administrator account. For GitHub Cloud Knowledge OAuth, a GitHub organisation owner must sign in and complete authorization even if the app was installed earlier; if that owner uses an enterprise-managed account with SSO, they must sign in to the target organisation through SSO before setup. Confirm who holds those roles on the source side as well as the AI administrator role in the Microsoft 365 admin center.
 - The GitHub Cloud Knowledge OAuth option is described as in preview on its Learn page, while the roadmap lists General Availability.
 
 **Autonomy & actions**
@@ -181,12 +185,12 @@ To configure and deploy Copilot connectors you must be an AI administrator in th
 
 ### Before rollout
 - Confirm who holds the AI administrator role in the Microsoft 365 admin center, because that role is required to deploy connectors.
-- Name the source-system admins for Gong, GitHub and monday.com who will sign in or install the app during the OAuth step.
+- Name the source-system admins for Gong and monday.com, and the GitHub organisation owner, who will sign in or install the app during the OAuth step.
 - Read the deployment page for each connector you plan to set up and note any preview label, starting with GitHub Cloud Knowledge.
 - Check Agents > Settings > User access (row 2) so you know which users can use connectors at all.
 
 ### At rollout
-- Choose OAuth in the connector's authentication step and complete the consent flow with the source-system admin account.
+- Choose OAuth in the connector's authentication step and complete the consent flow with the source-system admin account; for GitHub Cloud Knowledge OAuth, a GitHub organisation owner must sign in and complete authorization even if the app was installed earlier.
 - Turn on Rollout to limited audience before choosing Create, so a pilot group sees connector data first (row 1).
 - Keep Access Permissions on Only people with access to this data source unless you have a documented reason to choose Everyone (row 3).
 
@@ -225,11 +229,4 @@ None of these controls governs the OAuth step itself; they govern who sees the c
 risk: Low. The change alters how an admin authorises a connector to its source system; Microsoft Learn shows the connector's access permissions still default to only people with access to the data source.
 cost: Low. The only cost the sources show is admin time; Microsoft Learn publishes no separate price or meter for the OAuth setup flow, and connector licensing is the existing Microsoft 365 and Copilot licensing.
 impact: Low. Admins who deploy Copilot connectors notice it at setup; end users see no new feature beyond the connector content itself.
--->
-
-<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: GitHub OAuth setup procedure / admin-path: After choosing GitHub OAuth, installing the app and entering the organization name, the admin can proceed directly to Authorize. | Found: Return to the Microsoft 365 admin center and select the checkbox confirming that the app is installed and has access to the intended repositories. You must select this checkbox before you can select **Authorize**. | Fix: Replace the GitHub setup sentence with: 'For GitHub Cloud Knowledge: choose OAuth (Recommended), enter the organisation name, have a GitHub organisation owner install the Copilot GitHub App or verify its existing repository access, then select the checkbox confirming installation and repository access before choosing Authorize.' Keep the owner sign-in and SSO qualification specified in the separate role finding. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/github-cloud-knowledge-deployment
-- [contradicted, blocker] Governance guidance: At rollout; Before rollout; What's changing; Risk assessment: Security & identity / role: The source-system admin account is sufficient to complete OAuth consent, including GitHub Cloud Knowledge. | Found: Before selecting **Authorize**, make sure the active GitHub account in this browser profile belongs to an owner of the target organization. | Fix: Qualify the GitHub setup sentence and the source-system-account checklist advice with: 'For GitHub Cloud Knowledge OAuth, a GitHub organisation owner must sign in and complete authorization even if the app was installed earlier. If that owner uses an enterprise-managed account with SSO, they must sign in to the target organisation through SSO before setup; the connector authorization flow does not support SSO sign-in during setup.' Replace the GitHub source-admin reference in Before rollout with 'GitHub organisation owner'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/github-cloud-knowledge-deployment
 -->

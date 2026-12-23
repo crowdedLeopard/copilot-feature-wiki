@@ -115,15 +115,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 81
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -230,8 +232,8 @@ cost: Medium. Queues app users need Teams Phone and a Teams Premium licence per 
 impact: Medium. The change concerns recorded call queue calls viewed in the Queues app; Microsoft has not documented which roles can see a recap.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Clouds and platforms / availability: The Queues app management page lists iOS and Android mobile client support. | Found: and iOS and Android mobile clients. | Fix: After the Queues app platform sentence, add: "Microsoft's Teams Premium overview platform table lists Mobile as No for the Queues app, conflicting with the management page." Cite https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#platform-support-for-queues-app; its Windows, Mac, Mobile and Web entries are Yes, Yes, No and No. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
+- [supported, minor] Scope: Clouds and platforms / availability: The Queues management page lists desktop, Mac, VDI, touch Teams phones, iOS and Android support for the app. | Found: The Queues app is currently supported on Teams desktop, Mac, and Virtualized Desktop Infrastructure (VDI) clients, Teams phones (touch devices only), and iOS and Android mobile clients. | Fix: After the Queues app platform sentence, add: "Microsoft's Teams Premium overview platform table lists Mobile as No for the Queues app, conflicting with the management page." Cite https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#platform-support-for-queues-app; its Windows, Mac, Mobile and Web entries are Yes, Yes, No and No. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
 -->

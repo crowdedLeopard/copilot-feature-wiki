@@ -113,10 +113,12 @@ changes:
     note: "Corrected policy precedence (group or user policies take priority over tenant-wide ones) and narrowed the Teams-only setting statements to what Microsoft Learn documents."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-11"
+  status: "verified-with-gaps"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -224,4 +226,10 @@ Skills Profile Visibility cannot be hard disabled; users can always opt themselv
 risk: Medium. Skills, including AI-inferred ones, are visible to colleagues by default on profile cards, and Teams adds a heavily used place to see them. Feature access management policies can hide or switch them off.
 cost: Low. Microsoft says People Skills comes with Microsoft Copilot or Viva licences and needs no separate licence. The cost is admin time to review visibility and inferencing policies and to brief staff.
 impact: High. Every Teams desktop and Mac user who opens a colleague's profile card can see that person's shared skills. Users with People Skills also see and manage their own skills there.
+-->
+
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance guidance: Before rollout / command: Get-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId SkillsUserExperienceControl reads the corresponding policies. | Found: Use the Get-VivaModuleFeaturePolicy cmdlet to view the access policies for a specified feature in a Viva module in Viva. | Fix: Add https://learn.microsoft.com/powershell/module/exchangepowershell/get-vivamodulefeaturepolicy to sources for the Get-VivaModuleFeaturePolicy command. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/get-vivamodulefeaturepolicy
 -->

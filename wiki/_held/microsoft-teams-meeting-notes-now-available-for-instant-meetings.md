@@ -83,18 +83,20 @@ changes:
     note: "Corrected: Why it matters now says the SharePoint controls are tenant-wide and Teams New Calendar uses group-scoped Cloud Policy; removed an unsupported identity comparison; added the Choose the scope step to the Cloud Policy path."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-11"
+  status: "held"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 58
+  claims: 60
+  confirmed: 57
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "570cdf804939396bfd93290ce722d902"
 ---
 
@@ -192,8 +194,14 @@ cost: Low. Loop's requirements page asks only for a OneDrive or SharePoint licen
 impact: Medium. People who start instant meetings with Meet now from the calendar get a Notes option they did not have there before; administrators see no new setting.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Open questions: whose OneDrive / absence: Whose OneDrive holds an instant meeting's notes remains an unanswered ownership question. | Found: Meeting notes are stored in the meeting organizer's OneDrive, even when another participant starts the notes. | Fix: Remove the open question asking whether notes are stored in the starter's or note-adder's OneDrive. Microsoft's general Teams meeting-notes guidance states that notes are stored in the meeting organiser's OneDrive even when another participant starts them; it also says notes already stored in an initiator's OneDrive are not migrated. Source: https://support.microsoft.com/office/3eadf032-0ef8-4d60-9e21-0691d317d103. | Source: https://support.microsoft.com/office/3eadf032-0ef8-4d60-9e21-0691d317d103
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] rationale: risk / consistency: The risk rationale presents the notes as governed by existing tenant-wide Loop switches without the New Calendar qualification given elsewhere. | Found: rationale: "the notes stay in OneDrive or SharePoint under the existing tenant-wide Loop switches." Why it matters: "The SharePoint controls are tenant-wide; Teams New Calendar uses Cloud Policy, which can be scoped to groups." | Fix: Replace the risk rationale's final clause with 'the notes stay in OneDrive or SharePoint, with creation governed by tenant-wide SharePoint controls or group-scoped Cloud Policy, depending on the calendar in use.' This preserves the distinction documented at https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration and already stated in the body.
+- [supported, minor] summary; What's changing; Why it matters; Governance guidance: At rollout / record: Meeting Notes can be co-authored and edited by everyone participating. | Found: meeting agenda, notes, and action items that can be co-authored and edited by everyone. | Fix: The roadmap supports this wording, but https://support.microsoft.com/office/3eadf032-0ef8-4d60-9e21-0691d317d103 says external attendees cannot access or edit meeting notes and other access depends on permissions. Replace the unqualified 'all participants', 'every participant' and 'everyone' descriptions with 'participants with access'; cite that Support page and add: 'Microsoft's general meeting-notes guidance excludes external attendees from access and editing.' Keep the roadmap's wording explicitly attributed where it is quoted.
+- [supported, minor] Risk assessment: Autonomy & actions; Governance guidance: After rollout / behaviour: Assigned tasks in collaborative meeting notes synchronise with Planner. | Found: the assigned tasks in Collaborative notes automatically sync with ToDo & Planner. | Fix: Add https://learn.microsoft.com/officeupdates/teams-admin#october-12,-2023 to sources for the explicit task-sync statement. The already cited Planner page explicitly documents the disabled-Loop case, rather than directly stating the positive sync behaviour. | Source: https://learn.microsoft.com/officeupdates/teams-admin#october-12,-2023
+- [supported, minor] Governance guidance: Before rollout / command: Get-SPOTenant can be run without arguments to inspect tenant-level SharePoint properties, including the Loop settings. | Found: Returns SharePoint Online organization properties. ```Syntax Get-SPOTenant ``` Currently, there are no parameters for this cmdlet. | Fix: Add the Get-SPOTenant reference, https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spotenant, to sources for the command used in Before rollout. The cited Loop admin page also explicitly instructs running Get-SPOTenant without arguments to inspect IsLoopEnabled. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spotenant
+- [contradicted, minor] rationale: risk / consistency: The risk rationale presents existing tenant-wide Loop switches as the controls governing the notes, without the New Calendar exception stated in the body. | Found: rationale: 'the notes stay in OneDrive or SharePoint under the existing tenant-wide Loop switches.' Why it matters: 'The SharePoint controls are tenant-wide; Teams New Calendar uses Cloud Policy, which can be scoped to groups.' | Fix: Replace the risk rationale's final clause with 'the notes stay in OneDrive or SharePoint, with creation governed by tenant-wide SharePoint controls or group-scoped Cloud Policy, depending on the calendar in use.' This matches the body and https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration. Leave the low risk judgement unchanged.
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks the administrator to review OneDrive storage usage, but the controls table contains no storage-monitoring control. | Found: 'Review OneDrive storage use for heavy Meet now users against your SharePoint storage quota.' The table contains only the two SharePoint creation properties and the Loop Cloud Policy creation setting. | Fix: Remove the After rollout bullet 'Review OneDrive storage use for heavy Meet now users against your SharePoint storage quota.' It asks the reader to check a monitoring control that has no row; do not add a control row as part of this correction.
 -->

@@ -55,10 +55,10 @@ controls:
       path: "Settings > Org settings > Organization profile > Release preferences > Targeted release for selected users"
       docs: "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365"
     api: null
-    note: "Steps given for government cloud customers. Commercial clouds cannot enrol more users from November 2026; retirement is planned for January 2027. Needs Office Apps Admin, Security Admin or AI Admin."
+    note: "Steps given for government clouds: enrolment changes stop January 2027, retirement February 2027. Commercial: enrolment changes stopped November 2026, retirement January 2027. Needs Office Apps Admin, Security Admin or AI Admin."
 confidence: "medium"
 created: "2026-12-09"
-updated: "2026-12-16"
+updated: "2026-12-23"
 roadmapModified: "2026-12-16T17:17:08"
 changes:
   - date: "2026-12-09"
@@ -73,19 +73,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 51 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 52 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-23"
+    note: "Corrected the Targeted release retirement dates (January 2027 for commercial clouds, February 2027 for government clouds) in Scope and the controls note, and reworded the Autonomy & actions risk bullet."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-23"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 52
-  confirmed: 50
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "f5b127d0ff1527d3211493fb11a4c72d"
+  confirmed: 52
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "e921a1f0258fd9e8711e615509b94b88"
 ---
 
 ## What's changing
@@ -114,7 +118,7 @@ Microsoft has not stated what happens on arrival, and no source says existing vi
 
 **Autonomy & actions**
 
-- No change described: the panel is navigation a person chooses to use, with no automated action.
+- No change described: the roadmap describes navigation a person chooses to use and names no automated action.
 
 **Change & support**
 
@@ -134,7 +138,7 @@ Microsoft has not stated what happens on arrival, and no source says existing vi
 - **Products and platform:** OneDrive and SharePoint, on the Web platform, as the roadmap record lists them.
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, per the record.
 - **Release phase:** General Availability, per the record.
-- **Targeted release:** Microsoft's release options page says that in November 2026 commercial clouds will no longer be able to enrol additional users or tenants in Targeted release, and that Targeted release will be retired in January 2027. The same page says Targeted release is available for customers with the Office 365 GCC plan or the Office 365 GCC High plan and DoD plan for services including OneDrive and SharePoint in Microsoft 365.
+- **Targeted release:** Microsoft's release options page says that in November 2026 commercial clouds will no longer be able to enrol additional users or tenants in Targeted release. Targeted release retires in January 2027 for commercial clouds and February 2027 for government clouds; government clouds cannot add, remove or modify enrolment from January 2027. The same page says Targeted release is available for customers with the Office 365 GCC plan or the Office 365 GCC High plan and DoD plan for services including OneDrive and SharePoint in Microsoft 365.
 - **Roles:** configuring Targeted release options needs the Office Apps Admin, Security Admin or AI Admin role in the Microsoft 365 admin center.
 - **Not covered:** the roadmap item describes the web viewer only, and does not mention the OneDrive mobile or desktop apps.
 
@@ -165,7 +169,7 @@ Microsoft has not stated what happens on arrival, and no source says existing vi
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant-wide switch for the PDF thumbnail panel in the web viewer</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting for this panel at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users get OneDrive and SharePoint updates early through Targeted release</strong><br><small>User</small><br><small class="controls__note">Steps given for government cloud customers. Commercial clouds cannot enrol more users from November 2026; retirement is planned for January 2027. Needs Office Apps Admin, Security Admin or AI Admin.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org settings › Organization profile › Release preferences › Targeted release for selected users <a href="https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users get OneDrive and SharePoint updates early through Targeted release</strong><br><small>User</small><br><small class="controls__note">Steps given for government clouds: enrolment changes stop January 2027, retirement February 2027. Commercial: enrolment changes stopped November 2026, retirement January 2027. Needs Office Apps Admin, Security Admin or AI Admin.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org settings › Organization profile › Release preferences › Targeted release for selected users <a href="https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -183,11 +187,8 @@ cost: Low. Users need a licence that includes SharePoint or OneDrive; no licence
 impact: Low. People who read PDFs in OneDrive or SharePoint on the web gain a panel they choose to open; the roadmap describes no change to existing viewer behaviour.
 -->
 
-<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The panel has no automated action. | Found: Searched: "PDF" "thumbnail" "web" "panel" OneDrive; OneDrive SharePoint PDF thumbnail panel web viewer admin setting default licensing Set-SPOTenant. Read roadmap and onedrive-pdf-features; neither explicitly rules out automated actions. | Fix: Replace the bullet with 'No change described: the roadmap describes navigation a person chooses to use and names no automated action.'
-- [contradicted, blocker] controls[1].note; Scope: Targeted release; Governance controls table / date: Targeted release retirement is planned for January 2027 without a different date for government clouds. | Found: Microsoft is retiring Targeted release for Microsoft 365 services in January 2027 for commercial clouds and February 2027 for government clouds. ... This enrollment restriction takes effect in government clouds in January 2027. | Fix: In Scope, replace the retirement clause with 'Targeted release retires in January 2027 for commercial clouds and February 2027 for government clouds; government clouds cannot add, remove or modify enrollment from January 2027.' Replace controls[1].note and its rendered note with 'Steps given for government cloud customers, whose enrollment changes stop in January 2027 and retirement follows in February 2027. Commercial enrollment changes stopped in November 2026; retirement is January 2027. Needs Office Apps Admin, Security Admin or AI Admin.' | Source: https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: Before rollout / admin-path: Government-cloud admins reach selected-user Targeted release through Settings > Org settings > Organization profile > Release preferences > Targeted release for selected users in the Microsoft 365 admin center. | Found: To enable Targeted release for some people in your organization, select Targeted release for selected users, then select Save. ... Choose Select users to add users one at a time, or Upload users to add them in bulk. | Fix: Extend controls[1].ui.path and the corresponding rendered path to 'Settings > Org settings > Organization profile > Release preferences > Targeted release for selected users > Select users'. This reaches the documented control for adding individual users. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Government admins reach selected-user Targeted release via Settings > Org settings > Organization profile > Release preferences > Targeted release for selected users. | Found: To enable Targeted release for some people in your organization, select Targeted release for selected users, then select Save. 6. Choose Select users to add users one at a time, or Upload users to add them in bulk. | Fix: Extend controls[1].ui.path and its table rendering to 'Settings > Org settings > Organization profile > Release preferences > Targeted release for selected users > Select users'. The cited page continues from enabling selected-user release to choosing the users. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365
 -->

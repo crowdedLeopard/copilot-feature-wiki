@@ -102,15 +102,17 @@ changes:
     note: "Corrected: the Microsoft Copilot location's sensitivity-label restriction now states its E5 licence prerequisite, in the control note, What's changing, Cost and licensing and the Before rollout checklist."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-11"
+  date: "2026-12-23"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 55
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0

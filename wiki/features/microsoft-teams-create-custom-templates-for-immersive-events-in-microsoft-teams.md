@@ -89,15 +89,17 @@ changes:
     note: "Corrected the group-creation row: it now gives the Microsoft Entra admin center path for the Microsoft 365 group creation setting; spelled out the Collection membership route and removed two checklist items with no matching control."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -198,8 +200,9 @@ cost: Low. Immersive events need a commercial Teams licence such as Teams Enterp
 impact: Low. Only event organisers who choose to build immersive templates, and the people they add to a Collection, notice the change.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance controls: row 2 note / licensing: The group-creation control note gives Entra ID P1 or P2 as the licensing requirement. | Found: To manage who creates groups, the following people need Microsoft Entra ID P1 or P2 licenses or Microsoft Entra Basic Education (EDU) licenses assigned to them: | Fix: Replace 'Needs Microsoft Entra ID P1 or P2.' in both copies of the row note with 'The configuring admin and allowed creators need Microsoft Entra ID P1 or P2 or Microsoft Entra Basic Education licences.' This matches the body and https://learn.microsoft.com/microsoft-365/solutions/manage-creation-of-groups; the omitted Education alternative does not change licensing for this feature's commercial-only audience. | Source: https://learn.microsoft.com/microsoft-365/solutions/manage-creation-of-groups
+- [supported, minor] What's changing; Scope: Platforms / behaviour: The Collections page says Collections are created and managed in the Events app on Teams desktop. | Found: **Teams desktop app**: Collections are created and managed in the Events app on Teams desktop. | Fix: After the Events-versus-Meet comparison, add: 'The custom environments page also still routes uploads through Teams desktop > Meet > Manage > Immersive Collections.' See https://learn.microsoft.com/microsoftteams/teams-immersive-custom-environments#upload-the-environment-to-teams. | Source: https://learn.microsoft.com/microsoftteams/teams-immersive-collections
+- [supported, minor] controls[1].note; Governance controls: row 2 licensing / licensing: The group-creation row note names Microsoft Entra ID P1 or P2 as the licensing requirement. | Found: To manage who creates groups, the following people need Microsoft Entra ID P1 or P2 licenses or Microsoft Entra Basic Education (EDU) licenses assigned to them: | Fix: Replace 'Needs Microsoft Entra ID P1 or P2.' in both copies of the row note with 'The configuring admin and allowed creators need Microsoft Entra ID P1 or P2 or Microsoft Entra Basic Education licences.' The omitted Education alternative does not change the requirement for immersive events' commercial-only audience. | Source: https://learn.microsoft.com/microsoft-365/solutions/manage-creation-of-groups
 -->
