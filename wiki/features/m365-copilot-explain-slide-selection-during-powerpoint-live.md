@@ -119,10 +119,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-23"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -228,8 +230,8 @@ cost: Medium. Budget for Copilot licensing for intended attendees who are not al
 impact: Medium. Attendees of PowerPoint Live meetings on Windows desktop see a new option, and presenters may field questions shaped by Copilot's explanations.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; rationale: cost / licensing: The licensing model is add-on, based on the service description's statement that Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: After the E7 sentence in licensing.notes and Cost and licensing, add: "The licensing-options page also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users still need licences for the Microsoft 365 apps and services where they use it." Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. The service description supports the existing add-on statement, but the licensing-options page and updated overview also describe this standalone purchase route. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] front matter: licensing.model and notes; Cost and licensing: Licence; rationale: cost / licensing: The licensing model is add-on, based on the service description's statement that Microsoft 365 Copilot is an add-on plan with licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: After the E7 sentence in licensing.notes and Cost and licensing, add: "The licensing-options page also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users still need licences for the Microsoft 365 apps and services where they use it." Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. This qualifies the service description's add-on statement with the standalone purchase route also described in the current overview. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

@@ -85,15 +85,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 43 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 47 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 44 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-23"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 45
+  claims: 44
+  confirmed: 42
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -189,11 +191,11 @@ cost: Low. Teams is licensed through qualifying Microsoft 365 offerings or a sta
 impact: Medium. Users who open a colleague's profile card and its org chart in Teams on desktop, Mac or web see the new design; managers' report counts become visible to anyone browsing.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The redesign makes no change to access. | Found: Searched: Teams profile card organization chart access permissions read only actions. Read roadmap, Introducing Org Explorer, Teams settings and Enriching and customizing your organization's profile cards; none states that this redesign leaves every access boundary unchanged. | Fix: Replace the bullet with: 'The roadmap item describes profile browsing and report counts; it does not describe changes to access permissions.'
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The chart only displays data and acts on nothing. | Found: Searched: Teams profile card organization chart access permissions read only actions. Read roadmap, Introducing Org Explorer and Enriching and customizing your organization's profile cards; none guarantees display-only behaviour or the absence of actions in this redesigned chart. | Fix: Replace the bullet with: 'The roadmap describes viewing profiles and report counts, and does not describe autonomous actions.'
+- [unsupported, major] Risk assessment: Security & identity / behaviour: The redesign makes no change to access permissions. | Found: Searched: Teams profile card organization chart access permissions read only actions. Read roadmap, Teams settings, Introducing Org Explorer and Enriching and customizing your organization's profile cards; none establishes that this redesign leaves every access permission unchanged. | Fix: Replace the bullet with: 'The roadmap item describes profile browsing and report counts; it does not describe changes to access permissions.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The chart only displays data and acts on nothing. | Found: Searched: Teams profile card organization chart access permissions read only actions. Read roadmap, Introducing Org Explorer and Enriching and customizing your organization's profile cards; none guarantees display-only behavior or the absence of actions in this redesigned chart. | Fix: Replace the bullet with: 'The roadmap describes viewing profiles and report counts, and does not describe autonomous actions.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance controls: first bullet; Open questions: first bullet / applicability: The references do not name the new profile-card redesign, so the briefing presents the chart control's reach as unconfirmed. | Found: When set to $true, users will be able to see the organizational chart icon other users' contact cards, and when clicked, this icon will display the detailed organizational chart. | Fix: Replace the final sentence of controls[0].note with: 'AllowOrganizationTab controls the organisational chart icon on other users' contact cards and the detailed chart it opens.' In the first Governance controls bullet, replace the sentence beginning 'Neither page names' with: 'AllowOrganizationTab controls the contact-card chart; test the effect with one account before relying on it to hide the new view.' | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration
+- [supported, minor] controls[0].note; Governance controls: first bullet; Open questions: first bullet / applicability: The existing control is documented for personal-chat organization views and contact-card charts, but the briefing treats its reach over the redesign as unconfirmed. | Found: When set to $true, users will be able to see the organizational chart icon other users' contact cards, and when clicked, this icon will display the detailed organizational chart. | Fix: Replace the last sentence of controls[0].note with: 'AllowOrganizationTab controls the organisational chart icon on other users' contact cards and the detailed chart it opens.' Replace the sentence beginning 'Neither page names' in the first Governance controls bullet with: 'AllowOrganizationTab controls the contact-card chart; test the effect with one account before relying on it to hide the new view.' | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration
 -->

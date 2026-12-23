@@ -119,18 +119,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-16"
+  status: "held"
+  date: "2026-12-23"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 76
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "e7039a785f7a6dab694f817ff3e32e81"
 ---
 
@@ -223,4 +225,11 @@ None of these controls governs the OAuth step itself; they govern who sees the c
 risk: Low. The change alters how an admin authorises a connector to its source system; Microsoft Learn shows the connector's access permissions still default to only people with access to the data source.
 cost: Low. The only cost the sources show is admin time; Microsoft Learn publishes no separate price or meter for the OAuth setup flow, and connector licensing is the existing Microsoft 365 and Copilot licensing.
 impact: Low. Admins who deploy Copilot connectors notice it at setup; end users see no new feature beyond the connector content itself.
+-->
+
+<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: GitHub OAuth setup procedure / admin-path: After choosing GitHub OAuth, installing the app and entering the organization name, the admin can proceed directly to Authorize. | Found: Return to the Microsoft 365 admin center and select the checkbox confirming that the app is installed and has access to the intended repositories. You must select this checkbox before you can select **Authorize**. | Fix: Replace the GitHub setup sentence with: 'For GitHub Cloud Knowledge: choose OAuth (Recommended), enter the organisation name, have a GitHub organisation owner install the Copilot GitHub App or verify its existing repository access, then select the checkbox confirming installation and repository access before choosing Authorize.' Keep the owner sign-in and SSO qualification specified in the separate role finding. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/github-cloud-knowledge-deployment
+- [contradicted, blocker] Governance guidance: At rollout; Before rollout; What's changing; Risk assessment: Security & identity / role: The source-system admin account is sufficient to complete OAuth consent, including GitHub Cloud Knowledge. | Found: Before selecting **Authorize**, make sure the active GitHub account in this browser profile belongs to an owner of the target organization. | Fix: Qualify the GitHub setup sentence and the source-system-account checklist advice with: 'For GitHub Cloud Knowledge OAuth, a GitHub organisation owner must sign in and complete authorization even if the app was installed earlier. If that owner uses an enterprise-managed account with SSO, they must sign in to the target organisation through SSO before setup; the connector authorization flow does not support SSO sign-in during setup.' Replace the GitHub source-admin reference in Before rollout with 'GitHub organisation owner'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/github-cloud-knowledge-deployment
 -->

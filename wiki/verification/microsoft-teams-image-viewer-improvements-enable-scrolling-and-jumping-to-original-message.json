@@ -3,7 +3,7 @@
   "roadmapId": 554924,
   "title": "Microsoft Teams: image viewer lets users scroll through a conversation's images and jump to the original message",
   "status": "verified-with-gaps",
-  "date": "2026-12-19",
+  "date": "2026-12-23",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 37,
-    "confirmed": 36,
+    "claims": 35,
+    "confirmed": 34,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 1,
     "minor": 1
   },
-  "summary": "The roadmap facts, product-level licensing and narrowly stated documentation gaps check out. The gesture that opens the native image viewer remains unsupported, and the general explanation of Targeted Release needs its Microsoft source cited; the changed release-options page does not contradict the phases attributed to the roadmap.",
+  "summary": "The roadmap facts match, and the searches confirm the documented gaps in default state and viewer-specific controls. One descriptive detail remains unsupported: selecting an image in a native Teams conversation opens this lightbox. The general Targeted Release explanation is supported but needs its Microsoft source cited; the changed release-options page does not contradict the feature's roadmap-attributed phases.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title",
+      "where": "title; front matter: products; What's changing",
       "type": "record",
-      "claim": "This roadmap change belongs to Microsoft Teams.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "What's changing; Why it matters",
-      "type": "record",
-      "claim": "The change improves the existing Teams image viewer or lightbox.",
+      "claim": "This item improves the existing Microsoft Teams image viewer.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Teams: Image viewer improvements enable scrolling and jumping to original message",
@@ -47,8 +36,8 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "title; summary; What's changing; governance guidance; rationale: risk",
+      "n": 2,
+      "where": "title; summary; What's changing; Governance guidance; rationale: impact",
       "type": "record",
       "claim": "The roadmap describes scrolling through all previously shared images in a conversation.",
       "status": "supported",
@@ -58,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes clearer visual focus on the image being viewed.",
+      "claim": "The image being viewed receives a clearer visual focus.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "provide a clearer visual focus on the image being viewed",
@@ -69,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "title; summary; What's changing; governance guidance",
+      "n": 4,
+      "where": "title; summary; What's changing; Governance guidance",
       "type": "record",
-      "claim": "The roadmap describes a header option that jumps directly to the image's original message.",
+      "claim": "A new header option jumps directly to the original message where the image was posted.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "add a header option that jumps directly to the original message where the image was posted.",
@@ -80,43 +69,54 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
       "claim": "Selecting an image in a native Teams chat or channel conversation opens the lightbox image viewer.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: '\"Teams\" \"select an image\" \"viewer\"'; 'Teams image viewer improvements'. Opened Designing lightbox for your Microsoft Teams app; read media capability search excerpts. These describe app media APIs and lightbox design, not this native conversation gesture.",
+      "quote": "Searched: '\"Teams\" \"select an image\" \"viewer\"'; 'site:learn.microsoft.com Microsoft Teams image viewer lightbox scrolling original message default policy license 554924'. Opened lightbox design guidance; read media API excerpts. Neither states the native conversation gesture.",
       "severity": "major",
       "fix": "Remove '(the lightbox that opens when someone selects an image in a conversation)' from What's changing. Replace the first sentence of Why it matters with 'This updates the existing Teams image viewer.'"
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "What's changing; front matter: confidence",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet document the particular image-viewer improvements described by this roadmap item.",
+      "claim": "Microsoft Learn does not yet describe this specific scrolling-and-jump-to-message improvement.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Teams image viewer improvements'; '\"Teams\" \"image viewer\" \"scroll\" \"original message\"'; '\"554924\"'. Opened Designing lightbox for your Microsoft Teams app; read media module excerpts. No result documented this specific change.",
+      "quote": "Searched: 'site:learn.microsoft.com Microsoft Teams image viewer lightbox scrolling original message default policy license 554924'. Opened lightbox design guidance; read media API excerpts. Found general app guidance, not this roadmap improvement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default state is unknown: Microsoft has not stated what happens on arrival or whether every user receives the viewer automatically.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"image viewer\" \"default\"'; 'site:learn.microsoft.com/microsoftteams image viewer scrolling original message automatically default prerequisites'. Read roadmap, messaging policies, service description and lightbox design; no feature default stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The default state is unknown: Microsoft has not stated what the new viewer does on arrival.",
+      "where": "controls[0]; summary; Risk assessment: Change & support; Governance controls",
+      "type": "absence",
+      "claim": "No tenant or per-user UI switch or automation control for this new image viewer is documented as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Teams image viewer automatically enabled default'; '\"Teams\" \"image viewer\" \"policy\" \"default\"'. Read roadmap description, Manage messaging policies in Teams and Set-CsTeamsMessagingPolicy. None states this viewer's arrival default.",
+      "quote": "Searched: '\"Teams\" \"image viewer\" \"policy\"'; 'site:learn.microsoft.com/microsoftteams image viewer lightbox scrolling original message admin enable disable policy PowerShell'. Read messaging policies; searched Set-CsTeamsMessagingPolicy for image/viewer/lightbox/original. No switch found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "front matter: status; What's changing; governance guidance",
+      "where": "front matter: status; What's changing; Governance guidance",
       "type": "record",
-      "claim": "The roadmap status is Rolling out.",
+      "claim": "The roadmap record still lists the feature as Rolling out.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
@@ -127,7 +127,7 @@
       "n": 10,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target is March CY2026, a month already past on the run date, not a confirmed completion date.",
+      "claim": "The roadmap target is March CY2026, a month already past on the run date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"March CY2026\"",
@@ -136,72 +136,6 @@
     },
     {
       "n": 11,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap publishes no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "General Availability is a release phase listed by the roadmap.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "Targeted Release is a release phase listed by the roadmap.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap lists Desktop, Mac and Web as the platforms.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "Scope: Users; Open questions",
-      "type": "record",
-      "claim": "Mobile is not listed on this roadmap item.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: clouds; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
       "claim": "The roadmap record was last modified on 13 March 2026.",
@@ -212,54 +146,120 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "Risk assessment: Data exposure; rationale: risk",
+      "n": 12,
+      "where": "front matter: releasePhase; What's changing; Scope: Release phase",
       "type": "record",
-      "claim": "The roadmap description names no new data source beyond images previously shared in a conversation.",
+      "claim": "The record lists General Availability and Targeted Release as release phases.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Lightbox enhancements let users scroll through all previously shared images in a conversation, provide a clearer visual focus on the image being viewed, and add a header option that jumps directly to the original message where the image was posted.",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: platforms; summary; What's changing; Scope: Users; Open questions",
+      "type": "record",
+      "claim": "The roadmap platforms are Desktop, Mac and Web; mobile is not listed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: clouds; Scope: Clouds",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.model; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included under the existing Teams product licence, with no feature-specific entitlement published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "The Teams service description marks Chat available in Teams Business plans, Teams Enterprise plans, GCC, GCC - High, DOD and Education.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "Microsoft has published no licence requirement specific to this image viewer improvement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"image viewer\" \"license\" \"meter\"'; 'site:learn.microsoft.com/office365/servicedescriptions Teams image viewer improvements licensing prerequisites metered'. Read Teams service description and Teams Premium comparison excerpts; no viewer-specific licence found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "Why it matters; Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The roadmap describes navigation improvements, not a new storage location.",
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is published for this feature.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Lightbox enhancements let users scroll through all previously shared images in a conversation, provide a clearer visual focus on the image being viewed, and add a header option that jumps directly to the original message where the image was posted.",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"image viewer\" \"license\" \"meter\"'; 'site:learn.microsoft.com/office365/servicedescriptions Teams image viewer improvements licensing prerequisites metered'. Read Teams service description and licensing search results; no viewer meter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "Why it matters; Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The roadmap description names no new export route.",
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "No additional prerequisites specific to this improvement beyond a Teams licence have been published.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Lightbox enhancements let users scroll through all previously shared images in a conversation, provide a clearer visual focus on the image being viewed, and add a header option that jumps directly to the original message where the image was posted.",
+      "source": null,
+      "quote": "Searched: 'site:learn.microsoft.com/microsoftteams image viewer scrolling original message automatically default prerequisites'. Read roadmap, Teams service description and prerequisite search excerpts; no prerequisites specific to this improvement found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap description mentions no new sign-in behaviour.",
+      "where": "Scope: Configuration roles",
+      "type": "absence",
+      "claim": "No configuration role is documented for the viewer because no viewer-specific admin setting is documented.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Lightbox enhancements let users scroll through all previously shared images in a conversation, provide a clearer visual focus on the image being viewed, and add a header option that jumps directly to the original message where the image was posted.",
+      "source": null,
+      "quote": "Searched: 'site:learn.microsoft.com/microsoftteams image viewer lightbox scrolling original message admin enable disable policy PowerShell'. Opened messaging policies and Set-CsTeamsMessagingPolicy; neither documents a viewer configuration role or setting.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "Risk assessment: Security & identity",
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The roadmap description mentions no new permission behaviour.",
+      "claim": "The roadmap describes images already shared in a conversation and names no new data source.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Lightbox enhancements let users scroll through all previously shared images in a conversation, provide a clearer visual focus on the image being viewed, and add a header option that jumps directly to the original message where the image was posted.",
@@ -268,9 +268,9 @@
     },
     {
       "n": 23,
-      "where": "Why it matters; Risk assessment: Security & identity; rationale: risk",
+      "where": "Why it matters; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The roadmap description mentions no new sharing behaviour.",
+      "claim": "The roadmap names no new storage location.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Lightbox enhancements let users scroll through all previously shared images in a conversation, provide a clearer visual focus on the image being viewed, and add a header option that jumps directly to the original message where the image was posted.",
@@ -279,6 +279,50 @@
     },
     {
       "n": 24,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap names no new export route.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Lightbox enhancements let users scroll through all previously shared images in a conversation, provide a clearer visual focus on the image being viewed, and add a header option that jumps directly to the original message where the image was posted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap mentions no new sign-in behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Lightbox enhancements let users scroll through all previously shared images in a conversation, provide a clearer visual focus on the image being viewed, and add a header option that jumps directly to the original message where the image was posted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap mentions no new permission behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Lightbox enhancements let users scroll through all previously shared images in a conversation, provide a clearer visual focus on the image being viewed, and add a header option that jumps directly to the original message where the image was posted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap mentions no new sharing behaviour or route.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Lightbox enhancements let users scroll through all previously shared images in a conversation, provide a clearer visual focus on the image being viewed, and add a header option that jumps directly to the original message where the image was posted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
       "claim": "The roadmap describes no autonomous action taken on the user's behalf.",
@@ -289,87 +333,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[0]; summary; Risk assessment: Change & support; Governance controls",
-      "type": "absence",
-      "claim": "No tenant or per-user UI switch or API control specific to the new image viewer is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams lightbox disable policy'; 'Set-CsTeamsMessagingPolicy image viewer lightbox'. Opened Manage messaging policies in Teams and Set-CsTeamsMessagingPolicy; inspected syntax and image-related parameters. Neither documents a viewer switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Scope: Configuration roles",
-      "type": "absence",
-      "claim": "No configuration role is documented for a viewer-specific admin setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams lightbox disable policy'; 'Set-CsTeamsMessagingPolicy image viewer lightbox'. Opened Manage messaging policies in Teams and Set-CsTeamsMessagingPolicy. No viewer-specific setting or role was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The licensing model is included under Teams' product-level entitlement through qualifying Microsoft 365 offerings or a standalone Teams SKU.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The Teams service description marks Chat available across Teams Business plans, Teams Enterprise plans, GCC, GCC - High, DOD and Education.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 29,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence requirement specific to these image-viewer improvements.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams image viewer licensing pricing'; '\"Teams\" \"lightbox\" \"license\" \"meter\"'. Opened Microsoft Teams service description and Designing lightbox for your Microsoft Teams app; read Teams Premium licensing excerpts. No viewer-specific licence was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "No meter is published for these image-viewer improvements.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams image viewer licensing pricing'; '\"Teams\" \"lightbox\" \"license\" \"meter\"'. Opened Microsoft Teams service description; read Teams Premium licensing and Teams interoperability pricing excerpts. No meter for the native viewer was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Scope: Prerequisites",
-      "type": "absence",
-      "claim": "Microsoft has published no feature-specific prerequisites beyond the product-level Teams licence.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams image viewer improvements'; 'Teams image viewer licensing pricing'. Read roadmap record; opened Microsoft Teams service description and Designing lightbox for your Microsoft Teams app. No prerequisites for these specific enhancements were stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
       "where": "Governance controls: closing paragraph",
       "type": "behaviour",
-      "claim": "Teams messaging policies govern automatic URL previews in messages.",
+      "claim": "Teams messaging policies govern URL previews.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
       "quote": "URL previews - Use this setting to turn automatic URL previewing on or off in messages.",
@@ -377,7 +344,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 30,
       "where": "Governance controls: closing paragraph",
       "type": "behaviour",
       "claim": "Teams messaging policies govern use of Giphy in conversations.",
@@ -388,7 +355,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 31,
       "where": "Governance controls: closing paragraph",
       "type": "behaviour",
       "claim": "Teams messaging policies govern use of memes in conversations.",
@@ -399,7 +366,7 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 32,
       "where": "Governance controls: closing paragraph",
       "type": "behaviour",
       "claim": "Teams messaging policies govern use of stickers in conversations.",
@@ -410,10 +377,21 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 33,
+      "where": "Risk assessment: Change & support; Governance guidance; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsMessagingPolicy exists in the MicrosoftTeams PowerShell module.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+      "quote": "# Set-CsTeamsMessagingPolicy\n\n- Module:\n    - MicrosoftTeams PowerShell module",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "Governance controls: closing paragraph",
       "type": "command",
-      "claim": "Set-CsTeamsMessagingPolicy has an AllowPasteInternetImage parameter governing pasting internet-based images in compose, rather than a documented viewer switch.",
+      "claim": "Set-CsTeamsMessagingPolicy has an AllowPasteInternetImage parameter governing pasting internet-based images in compose.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
       "quote": "### -AllowPasteInternetImage\n\nDetermines if a user is allowed to paste internet-based images in compose. Possible values: True, False",
@@ -421,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 35,
       "where": "Scope: Release phase",
       "type": "behaviour",
       "claim": "Targeted Release is an early-release mechanism.",
@@ -429,11 +407,11 @@
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
       "quote": "By opting-in to Targeted release, you and your users can be the first to see the latest updates and help shape the product by providing early feedback.",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365 to sources for the general early-release explanation. Keep the feature's release phases explicitly attributed to the roadmap; the briefing makes no claim that new commercial Targeted Release enrollment remains available."
+      "fix": "Add https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365 to sources for the general early-release explanation. Keep this feature's release phases attributed to the roadmap; do not imply that commercial Targeted Release enrollment can still be changed."
     }
   ],
   "precheck": {
-    "at": "2026-12-19T04:34:13.001Z",
+    "at": "2026-12-23T04:49:26.022Z",
     "summary": {
       "links": 4,
       "unreachable": 0,
@@ -477,6 +455,12 @@
     },
     {
       "date": "2026-12-15",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-19",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

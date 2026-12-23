@@ -79,17 +79,19 @@ changes:
     note: "Corrected: the Copilot fallback path for general availability preferences now links the retirement page that gives it; reworded the pilot and Message center statements to match Microsoft's text; completed the Frontier path and added the Frontier source."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 82 statements contradicted, 1 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified"
-  date: "2026-12-19"
+  status: "held"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  claims: 82
+  confirmed: 77
+  unconfirmed: 1
+  contradicted: 4
+  attempts: 1
   hash: "33d7e8f89f22444300fe7e03f302f1c7"
 ---
 
@@ -169,3 +171,13 @@ Microsoft's release options pages publish no licence requirement, price or meter
 - Will Microsoft publish a Graph or PowerShell interface for release preferences?
 - When will Deferred release and Frontier reach GCC, GCC High and DoD, which keep only Standard release after retirement?
 - Will the existing Targeted release user list stay visible in the admin centre after January 2027?
+
+<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] title; summary; What it is; What replaces it; controls[0].note / date: Targeted release retires in January 2027 without a government-cloud exception. | Found: Microsoft is retiring Targeted release for Microsoft 365 services in January 2027 for commercial clouds and February 2027 for government clouds. | Fix: Qualify the title's January 2027 reference with 'in commercial clouds'. In the summary, What it is and What replaces it, state: 'Targeted release retires in January 2027 for commercial clouds and February 2027 for government clouds.' Limit January assignment-delivery statements to commercial clouds. Correct controls[0].note and its rendered counterpart to give February 2027 as government retirement. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement
+- [contradicted, blocker] controls[0].note; What replaces it; Governance controls: first row note / date: Government clouds can change Targeted release assignments until retirement. | Found: This enrollment restriction takes effect in government clouds in January 2027. | Fix: Replace 'government clouds can change until retirement in January 2027' in controls[0].note and its rendered note with 'government-cloud enrollment changes close in January 2027, before retirement in February 2027'. Replace the matching What replaces it sentence with 'Government-cloud enrollment changes close in January 2027.' The explicit key-date table and restriction notice qualify the older 'Until retirement' wording still present in the release-options setup section. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement
+- [unsupported, blocker] controls[3].note; Governance controls: fourth row note / availability: The older general-availability Copilot release-preferences experience is retired in commercial clouds when the unified experience becomes available. | Found: Searched: '"Copilot Release preferences" "retired" "unified"' and '"Copilot Release preferences: General availability" "retire"'; read targeted-release-retirement, configure-release-options, release-options-faq and get-started-frontier; no GA-experience retirement statement found. | Fix: Remove 'Retired for commercial clouds when the unified release preferences experience becomes available.' from controls[3].note and its rendered counterpart. The retirement page still documents the older path but no longer states that this experience retires when the unified experience becomes available.
+- [contradicted, blocker] Open questions: government clouds / availability: GCC, GCC High and DoD keep only Standard release after Targeted release retirement. | Found: For customers in GCC, GCC High, and DoD environments, Standard release and Deferred release are the supported release options following the retirement of Targeted release. | Fix: Remove 'which keep only Standard release after retirement' from Open questions. In What replaces it, clarify the future state with: 'In GCC, GCC High and DoD, Standard release and Deferred release are supported after Targeted release retires in February 2027; Frontier is not currently available there.' | Source: https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement
+- [contradicted, blocker] Open questions: Deferred release government availability / absence: The date when Deferred release reaches government clouds is still unpublished. | Found: In February 2027, release preferences for Standard release and Deferred release can be managed by admins of goverment clouds through a similar unified release preferences experience. | Fix: Replace the combined government-cloud availability question with 'When will Frontier reach GCC, GCC High and DoD?' Deferred release government-cloud management is documented for February 2027 at https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options
+-->

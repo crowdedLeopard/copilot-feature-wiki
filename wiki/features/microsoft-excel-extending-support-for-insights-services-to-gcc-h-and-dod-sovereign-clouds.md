@@ -106,17 +106,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 53
-  confirmed: 52
+  confirmed: 53
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
   hash: "2c9234456db0d24cc1005f20b2bcfc07"
 ---
@@ -212,11 +214,9 @@ cost: Low. Microsoft's service descriptions treat Analyze Data as an Excel featu
 impact: Medium. Excel users in GCC High and DoD tenants who analyse tables gain a new option; helpdesks may field questions where policy greys it out.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: first paragraph / record: The roadmap description locates Analyze Data on the Data tab. | Found: including Analyze Data found on the Data tab. | Fix: Replace 'including **Analyze Data** on the Data tab' with 'including **Analyze Data**'. This preserves the roadmap scope without silently choosing between its Data-tab wording and the support page's instruction, 'on the Home tab, select the Analyze Data button', at https://support.microsoft.com/office/3223aab8-f543-4fda-85ed-76bb0295ffc4.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Cloud Policy route leads from Customization and Policy Management through a policy configuration to scope and policy settings. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Choose the scope page ... On the Configure Settings page, select the policies that you want to include in the policy configuration. | Fix: Set controls[1].ui.path and the corresponding rendered path to 'Customization > Policy Management > Policy configurations > policy configuration > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content'. This adds the documented page heading; the Mac page cited by the row documents the final policy. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [supported, minor] Governance controls: final paragraph / behaviour: Cloud Policy settings take precedence over Group Policy. | Found: policy settings implemented by using Cloud Policy take precedence over policy settings implemented by using Group Policy on Windows Server | Fix: Replace the precedence sentence with 'The Cloud Policy overview says Cloud Policy settings take precedence over Group Policy. Microsoft's separate Copilot configuration guidance for sensitive and regulated customers in Australia and New Zealand instead says Group Policy takes precedence for Win32 Office apps; the sources disagree.' Cite https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig#connected-experiences, which states 'with Group Policy taking precedence where both are in use'. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks readers to review Cloud Policy priority order, but the controls table has no corresponding priority-order control. | Found: Review Cloud Policy priority order where users sit in several groups with conflicting settings. The table instead lists the Windows analyze-content policy, Cloud Policy/Mac analyze-content setting, and label content-analysis setting. | Fix: Remove the After rollout bullet 'Review Cloud Policy priority order where users sit in several groups with conflicting settings.' It has no matching controls-table row; do not add a row as part of this correction.
+- [supported, minor] What's changing: first paragraph / record: The roadmap description locates Analyze Data on the Data tab. | Found: including Analyze Data found on the Data tab. | Fix: Replace 'including **Analyze Data** on the Data tab' with 'including **Analyze Data**'. The roadmap says Data tab, but https://support.microsoft.com/office/3223aab8-f543-4fda-85ed-76bb0295ffc4 says 'on the Home tab, select the Analyze Data button'; removing the location avoids silently choosing between them.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Microsoft 365 Apps admin center route is Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Choose the scope page ... On the Configure Settings page, select the policies that you want to include in the policy configuration. | Fix: Set controls[1].ui.path and the corresponding rendered path to 'Customization > Policy Management > Policy configurations > policy configuration > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content'. This restores the documented page heading; the cited Mac privacy page documents the final policy. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

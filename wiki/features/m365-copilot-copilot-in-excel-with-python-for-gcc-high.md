@@ -92,15 +92,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-17"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -194,9 +196,9 @@ cost: Low. The only cost the sources show is admin time; licensing details speci
 impact: Medium. Analysts and other Excel users on Mac in a GCC High tenant would notice; administrators of Mac fleets need to know which policy governs it.
 -->
 
-<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing / licensing: The service description says Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: After this sentence add: 'The license options page also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription, while users need licences for the Microsoft 365 apps and services they use; the pages differ on prerequisite subscriptions.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 - [supported, minor] Why it matters; Risk assessment: Autonomy & actions; rationale: risk / behaviour: Copilot writes and runs Python code to analyse workbook data. | Found: Speak plain English and let Copilot write and run Python for forecasting, machine learning, and rich visuals-results land right on the grid in Excel for Mac. | Fix: Add https://learn.microsoft.com/copilot/improve/previous-year-release-notes#may-13,-2025 to sources with the title '2025 Microsoft 365 Copilot release notes' to support the statement that Copilot writes and runs Python. | Source: https://learn.microsoft.com/copilot/improve/previous-year-release-notes#may-13,-2025
+- [supported, minor] Cost and licensing / licensing: The service description calls Microsoft 365 Copilot an add-on plan with specific licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: After this sentence add: 'The license options page also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription, while users need licences for the Microsoft 365 apps and services they use; the pages differ on prerequisite subscriptions.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

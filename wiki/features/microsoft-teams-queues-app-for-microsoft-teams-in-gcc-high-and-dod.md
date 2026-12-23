@@ -166,15 +166,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
   - date: "2026-12-18"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-18"
+  date: "2026-12-23"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 91
+  claims: 87
+  confirmed: 86
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -282,8 +284,9 @@ cost: Medium. Every Queues app user needs a Teams Premium licence, a per-user Te
 impact: Medium. Call queue agents and leads notice it: the app reaches users who hold both Teams Premium and Teams Phone, are voice enabled and belong to a call queue.
 -->
 
-<!-- verifier-findings (2026-12-18, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist's instruction to check voice enablement has a matching control in the controls table. | Found: Before rollout: "checking they also hold Teams Phone and are voice enabled". The table covers licence assignment, authorised users, voice applications policy settings and Microsoft apps, but not Enterprise Voice enablement. | Fix: In the first Before rollout bullet, remove "and are voice enabled" from the checklist instruction. That check has no controls-table row; leave the documented voice-enabled prerequisite elsewhere unchanged.
+- [supported, minor] Scope: Admin prerequisite / role: For a queue using an automatic recording template, the Teams administrator changing authorised users must also administer the template's SharePoint site. | Found: To assign an automatic recording template to a call queue or manage its authorized users list, the Teams administrator must also be a SharePoint site administrator for the site used by the template. | Fix: Add https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic to sources and cite it for the Scope admin prerequisite; it supplies the site-specific qualification. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: Every control the governance checklist asks the reader to check appears in the controls table. | Found: Before rollout asks administrators to check users "also hold Teams Phone and are voice enabled". The table covers licence assignment, authorised users, policy permissions and Microsoft apps, but contains no voice-enablement control. | Fix: In the first Before rollout bullet, remove "and are voice enabled" from the checklist instruction. Leave the documented voice-enabled prerequisite elsewhere unchanged.
 -->

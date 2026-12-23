@@ -56,10 +56,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 34 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 34 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 34 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-23"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -148,9 +150,9 @@ cost: Low. Catch Up is listed as a Word for the web feature in the Office for th
 impact: Medium. People who collaborate through comments in Word, Excel and PowerPoint for the web notice items staying in Catch Up between sessions, the blue dot and the option to dismiss items.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing; Risk assessment: Data exposure; rationale: risk / behaviour: Catch Up is specifically a pane in the web applications. | Found: Searched: '"Catch Up" Word "pane" "comments"', '"Catch up" "Word for the web"'; read both cited service descriptions and the roadmap. None identifies Catch Up as a pane; pane search results concern other interfaces. | Fix: In What's changing replace 'Catch Up, the pane in Word, Excel and PowerPoint for the web' with 'Catch Up, the feature in Word, Excel and PowerPoint for the web'. In Data exposure replace 'their Catch Up pane' with 'Catch Up'; in the risk rationale replace 'the pane' with 'Catch Up'.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Users choose which activity to open from Catch Up. | Found: Searched: '"Catch Up" Word web license pricing meter pane open', '"Catch up" "Word for the web"', '"Catch Up" Word "pane" "comments"'; read both service descriptions and the roadmap. They describe viewing summaries and dismissing items, not opening activity. | Fix: Replace 'No change: Catch Up lists activity and the user chooses what to open or dismiss.' with 'Catch Up lists activity, and users can dismiss items individually.'
+- [unsupported, major] What's changing; Risk assessment: Data exposure; rationale: risk / behaviour: Catch Up is a pane in Word, Excel and PowerPoint for the web. | Found: Searched: '"Catch Up" "pane" "dismiss"'; 'Catch up Word web pane open comments deleted resolved 28 days'. Read the roadmap and both cited Office for the web service descriptions; none identifies Catch Up as a pane. | Fix: In What's changing replace 'Catch Up, the pane in Word, Excel and PowerPoint for the web' with 'Catch Up, the feature in Word, Excel and PowerPoint for the web'. In Data exposure replace 'their Catch Up pane' with 'Catch Up'; in the risk rationale replace 'the pane' with 'Catch Up'.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Users choose which activity to open from Catch Up. | Found: Searched: '"Catch up" "Word" "open"'; 'Catch up Word web pane open comments deleted resolved 28 days'; '"Catch up" "Word for the web"'. Read the roadmap and both service descriptions; they state viewing summaries and dismissing items, not opening activity. | Fix: Replace 'No change: Catch Up lists activity and the user chooses what to open or dismiss.' with 'Catch Up lists activity, and users can dismiss items individually.'
 -->

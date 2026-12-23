@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Microsoft Frontier program: who in your tenant gets pre-release features?",
   "status": "verified-with-gaps",
-  "date": "2026-12-14",
+  "date": "2026-12-23",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,21 +15,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 87,
-    "confirmed": 87,
+    "claims": 86,
+    "confirmed": 86,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 4
+    "minor": 5
   },
-  "summary": "Pass: the enrolment and agent controls are supported by Microsoft documentation. Minor corrections concern release qualifications, phased navigation availability, differing licensing guidance and a government-cloud question answered elsewhere in Microsoft's documentation.",
+  "summary": "Pass with minor qualifications to correct. The documented controls and beta APIs are supported, but the page should clarify government-cloud availability, retirement timing, Deferred release eligibility, and the rollout and licensing caveats in Microsoft's guidance.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What it is",
+      "where": "summary; What it is: opening",
       "type": "behaviour",
-      "claim": "Frontier gives organisations preview access to Microsoft 365 capabilities before general availability.",
+      "claim": "Frontier is an opt-in audience providing Microsoft 365 capabilities before general availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "The Microsoft Frontier program gives organizations preview access to innovative and emerging capabilities in Microsoft 365 before those features reach general availability (GA).",
@@ -38,20 +38,9 @@
     },
     {
       "n": 2,
-      "where": "summary; What it is",
+      "where": "What it is: opening",
       "type": "behaviour",
-      "claim": "Frontier is an opt-in release audience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "Frontier (opt-in) is designed for users who want access before general availability to features to evaluate and prepare.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "Frontier covers new Copilot agents.",
+      "claim": "Frontier covers new Microsoft Copilot agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "By opting in to Frontier, IT administrators can evaluate new Microsoft Copilot agents",
@@ -59,10 +48,10 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "What it is",
+      "n": 3,
+      "where": "What it is: opening",
       "type": "behaviour",
-      "claim": "Frontier covers both AI and non-AI experiences.",
+      "claim": "Frontier covers AI and non-AI experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "review AI and non-AI powered experiences",
@@ -70,8 +59,8 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "What it is",
+      "n": 4,
+      "where": "What it is: opening; Risks and limits: Preview terms apply",
       "type": "behaviour",
       "claim": "Frontier features are preview and subject to change.",
       "status": "supported",
@@ -81,13 +70,24 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What it is: audience table",
+      "n": 5,
+      "where": "What it is: audience table introduction",
       "type": "behaviour",
-      "claim": "Microsoft's audience-based release model includes Frontier, Standard release and Deferred release.",
+      "claim": "Microsoft's audience-based model includes Frontier, Standard release and Deferred release.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "This release model includes: ... Frontier ... Standard release ... Deferred release",
+      "quote": "Frontier (opt-in) ... Standard release ... Deferred release",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What it is: Frontier audience row",
+      "type": "behaviour",
+      "claim": "Frontier is intended for users who want to evaluate and prepare before GA.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "Frontier (opt-in) is designed for users who want access before general availability to features to evaluate and prepare.",
       "severity": null,
       "fix": null
     },
@@ -115,20 +115,20 @@
     },
     {
       "n": 9,
-      "where": "What it is: Deferred release row",
+      "where": "What it is: Deferred release row; sources",
       "type": "behaviour",
       "claim": "Deferred release provides about 30 days after rollout to Standard release begins for validation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "approximately 30 days after rollout to the Standard release audience begins",
+      "quote": "Deferred release is for audiences in more complex environments that need additional time (approximately 30 days after rollout to the Standard release audience begins) to validate changes before deployment.",
       "severity": "minor",
-      "fix": "Narrow the row to 'Eligible major features about 30 days after rollout to Standard release begins, for environments that need time to validate.' Add that eligible features are tagged both Major update and Deferred feature in Message center, citing https://learn.microsoft.com/microsoft-365/admin/manage/release-options-faq, whose opening note supplies that qualification."
+      "fix": "Replace the Deferred release description with 'Eligible major features about 30 days after rollout to Standard release begins, for environments that need time to validate.' Add 'Eligible features are tagged both Major update and Deferred feature in Message center.' The FAQ states that qualification. Add the Microsoft pages used for these qualifications and the other source comparisons to sources together: https://learn.microsoft.com/microsoft-365/admin/manage/release-options-faq, https://learn.microsoft.com/microsoft-365/admin/manage/plan-for-change-management and https://learn.microsoft.com/microsoft-agent-365/frontier."
     },
     {
       "n": 10,
       "where": "What it is: paragraph after audience table",
       "type": "behaviour",
-      "claim": "A user can be enrolled in Frontier and assigned to Standard or Deferred release at the same time.",
+      "claim": "A user can be enrolled in Frontier and assigned to Standard or Deferred release simultaneously.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "You can opt in users to both Frontier preview and assign them to Standard release or Deferred release.",
@@ -137,9 +137,9 @@
     },
     {
       "n": 11,
-      "where": "What it is; Why it matters",
+      "where": "What it is: paragraph after audience table",
       "type": "behaviour",
-      "claim": "Frontier enrolment determines receipt of eligible pre-GA features.",
+      "claim": "Frontier-enrolled users receive eligible features before GA.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Users who are opted in to Frontier receive eligible Microsoft 365 features before general availability.",
@@ -150,7 +150,7 @@
       "n": 12,
       "where": "What it is: paragraph after audience table",
       "type": "behaviour",
-      "claim": "For features outside Frontier, Standard or Deferred release preferences determine delivery at GA.",
+      "claim": "For features outside Frontier, Standard or Deferred preferences determine delivery at GA.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "For features that aren't part of Frontier, the user's existing Standard release or Deferred release preference determines when they receive features at GA.",
@@ -161,7 +161,7 @@
       "n": 13,
       "where": "What it is: Targeted release comparison",
       "type": "behaviour",
-      "claim": "Frontier is distinct from Targeted release, which provides early access within general availability.",
+      "claim": "Targeted release provided early access within GA rather than Frontier's pre-GA access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Frontier is for access to pre-GA features and Targeted release is for access to features early within general availability.",
@@ -176,14 +176,14 @@
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "With the retirement of Targeted release in January 2027",
-      "severity": null,
-      "fix": null
+      "severity": "minor",
+      "fix": "Replace 'retires in January 2027' with 'retires in January 2027 for commercial clouds and February 2027 for government clouds'. The cited Frontier page gives January without qualification, but https://learn.microsoft.com/microsoft-365/admin/manage/plan-for-change-management explicitly distinguishes the two dates: 'January 2027 for commercial clouds and February 2027 for government clouds.'"
     },
     {
       "n": 15,
       "where": "What it is: Targeted release comparison",
       "type": "behaviour",
-      "claim": "Existing Frontier-enrolled users remain enrolled after Targeted release retires.",
+      "claim": "Existing Frontier enrolment survives Targeted release retirement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "If you already have users enrolled in Frontier, these users will stay enrolled in Frontier after the retirement of Targeted release.",
@@ -192,9 +192,9 @@
     },
     {
       "n": 16,
-      "where": "What it is: final paragraph; controls[0]",
+      "where": "What it is: final paragraph; controls[0].scope",
       "type": "behaviour",
-      "claim": "Frontier is managed at tenant level.",
+      "claim": "Frontier enrolment is managed at tenant level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Frontier is managed at the tenant level.",
@@ -203,9 +203,9 @@
     },
     {
       "n": 17,
-      "where": "What it is; Why it matters; Risks and limits: All users; What to check",
+      "where": "What it is: final paragraph; Why it matters; Risks and limits: All users",
       "type": "behaviour",
-      "claim": "Selecting All users automatically assigns Frontier features and agents to all eligible licensed users.",
+      "claim": "An administrator can choose All users to assign Frontier features and agents automatically.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "All users - All users automatically receive Frontier features and agents.",
@@ -214,9 +214,9 @@
     },
     {
       "n": 18,
-      "where": "What it is; controls[0]; What to check",
+      "where": "What it is: final paragraph; Why it matters; What to check",
       "type": "behaviour",
-      "claim": "Selecting Specific users and groups assigns Frontier access to the specified users and groups.",
+      "claim": "An administrator can restrict Frontier assignment to specific users and groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Specific users and groups - Only specified users and groups automatically receive Frontier features and agents.",
@@ -225,12 +225,12 @@
     },
     {
       "n": 19,
-      "where": "What it is; Cost and licensing; What to check",
-      "type": "licensing",
-      "claim": "Users need licences providing access to the products they will preview.",
+      "where": "What it is: final paragraph; Risks and limits: agent controls; Governance controls: first note",
+      "type": "applicability",
+      "claim": "Frontier enrolment does not override agent settings, so a disabled Frontier agent remains unavailable.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "Assign users licenses that provide access to the products you want them to preview.",
+      "quote": "If an admin turned off a Frontier agent in the Agent view, that agent isn't available to users, regardless of a user's Frontier enrollment.",
       "severity": null,
       "fix": null
     },
@@ -238,7 +238,7 @@
       "n": 20,
       "where": "What it is: final paragraph; Why it matters",
       "type": "availability",
-      "claim": "Frontier agents newly published from 29 March 2026 are available only to Frontier-enrolled users.",
+      "claim": "Frontier agents published from 29 March 2026 are available only to Frontier-enrolled users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Starting March 29, 2026, newly published Frontier agents are available only to Frontier-enrolled users.",
@@ -247,17 +247,6 @@
     },
     {
       "n": 21,
-      "where": "Why it matters: first paragraph",
-      "type": "availability",
-      "claim": "Frontier agents published before 29 March 2026 remain accessible to all users with a Microsoft Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "Frontier agents published before this date continue to be accessible to all users with a Microsoft Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
       "where": "What it is: final paragraph",
       "type": "behaviour",
       "claim": "Frontier agents appear in the Agent Store with (Frontier) in their names.",
@@ -268,10 +257,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 22,
       "where": "What it is: final paragraph",
       "type": "behaviour",
-      "claim": "Frontier features and agents can take three hours to become available to users.",
+      "claim": "Frontier features and agents can take up to three hours to reach users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "It might take three hours for Frontier features and agents to be available to users.",
@@ -279,10 +268,21 @@
       "fix": null
     },
     {
+      "n": 23,
+      "where": "Why it matters: first paragraph",
+      "type": "availability",
+      "claim": "Frontier agents published before 29 March 2026 remain available to users with a Microsoft Copilot licence regardless of enrolment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "Frontier agents published before this date continue to be accessible to all users with a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 24,
-      "where": "Why it matters; Risks and limits: Reduced compliance coverage; What to check",
+      "where": "Why it matters: compliance; Risks and limits: Reduced compliance coverage; What to check",
       "type": "behaviour",
-      "claim": "HIPAA Business Associate Agreement coverage is not included for Frontier experiences.",
+      "claim": "Frontier experiences do not include HIPAA Business Associate Agreement coverage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "HIPAA Business Associate Agreement coverage is not included for Frontier experiences.",
@@ -291,9 +291,9 @@
     },
     {
       "n": 25,
-      "where": "Why it matters; Risks and limits: Reduced compliance coverage; What to check",
+      "where": "Why it matters: compliance; Risks and limits: Reduced compliance coverage; What to check",
       "type": "behaviour",
-      "claim": "Frontier features do not comply with ISO 27001 requirements.",
+      "claim": "Frontier features do not comply with ISO 27001.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Frontier features do not comply with ISO 27001, ISO 27002, or ISO 27018 requirements.",
@@ -302,9 +302,9 @@
     },
     {
       "n": 26,
-      "where": "Why it matters; Risks and limits: Reduced compliance coverage; What to check",
+      "where": "Why it matters: compliance; Risks and limits: Reduced compliance coverage; What to check",
       "type": "behaviour",
-      "claim": "Frontier features do not comply with ISO 27002 requirements.",
+      "claim": "Frontier features do not comply with ISO 27002.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Frontier features do not comply with ISO 27001, ISO 27002, or ISO 27018 requirements.",
@@ -313,9 +313,9 @@
     },
     {
       "n": 27,
-      "where": "Why it matters; Risks and limits: Reduced compliance coverage; What to check",
+      "where": "Why it matters: compliance; Risks and limits: Reduced compliance coverage; What to check",
       "type": "behaviour",
-      "claim": "Frontier features do not comply with ISO 27018 requirements.",
+      "claim": "Frontier features do not comply with ISO 27018.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Frontier features do not comply with ISO 27001, ISO 27002, or ISO 27018 requirements.",
@@ -324,12 +324,12 @@
     },
     {
       "n": 28,
-      "where": "Why it matters: final paragraph; Open questions: first bullet",
+      "where": "Why it matters: default; Open questions: first bullet",
       "type": "absence",
-      "claim": "Microsoft does not state Frontier's initial on/off setting in an untouched tenant.",
+      "claim": "Microsoft does not explicitly state whether an untouched tenant's Frontier switch is on or off.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Frontier\" \"default\"; Frontier enrollment default enabled disabled PowerShell Graph enrolment API. Opened Get started with Frontier and modern release options FAQ; neither states the untouched tenant's Frontier toggle state.",
+      "quote": "Searched: Frontier default Turn on; Frontier default site:learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier. Read enrolment and prerequisites, Agent 365 Frontier FAQ and release FAQ; none states the untouched tenant switch value.",
       "severity": null,
       "fix": null
     },
@@ -337,18 +337,40 @@
       "n": 29,
       "where": "controls[0].note; Cost and licensing; What to check",
       "type": "role",
-      "claim": "Enrolling users requires AI Administrator, Security Administrator or Office Apps Administrator.",
+      "claim": "AI Administrator is an accepted role for Frontier enrolment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "You need an account that includes one of the following roles: ... AI Administrator ... Security Administrator ... Office Apps Administrator",
+      "quote": "You need an account that includes one of the following roles: ... AI Administrator",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
+      "where": "controls[0].note; Cost and licensing; What to check",
+      "type": "role",
+      "claim": "Security Administrator is an accepted role for Frontier enrolment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "You need an account that includes one of the following roles: ... Security Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].note; Cost and licensing; What to check",
+      "type": "role",
+      "claim": "Office Apps Administrator is an accepted role for Frontier enrolment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "You need an account that includes one of the following roles: ... Office Apps Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
       "where": "Cost and licensing: first paragraph",
       "type": "licensing",
-      "claim": "A Microsoft Copilot licence is not required to enrol users in Frontier.",
+      "claim": "A Microsoft Copilot licence is not required simply to enrol users in Frontier.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "a Microsoft Copilot license isn't required to enroll users in Frontier.",
@@ -356,10 +378,21 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 33,
+      "where": "What it is: final paragraph; Cost and licensing; What to check",
+      "type": "licensing",
+      "claim": "Users need licences providing access to the products they will preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "Assign users licenses that provide access to the products you want them to preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "Cost and licensing: first paragraph",
       "type": "licensing",
-      "claim": "Frontier-enrolled users without a Microsoft Copilot licence are not shown Copilot-related Frontier features.",
+      "claim": "Enrolled users without a Microsoft Copilot licence are not shown Copilot-related Frontier features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Users enrolled in Frontier without a Microsoft Copilot license aren't presented with Copilot-related Frontier features.",
@@ -367,7 +400,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 35,
       "where": "Cost and licensing: first paragraph",
       "type": "licensing",
       "claim": "Teams-related Frontier features require a licence that includes Teams.",
@@ -378,32 +411,32 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 36,
       "where": "Cost and licensing: first paragraph, final sentence",
       "type": "licensing",
-      "claim": "Once unified release preferences are available, admins no longer need a licence including Copilot to opt in.",
+      "claim": "Once unified release preferences are available, admins no longer need a Copilot-inclusive licence to opt in.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Once the unified release preferences experience is available, admins will no longer be required to have a license that includes Copilot to opt in to Frontier via the existing experience or the new unified release preferences experience.",
       "severity": "minor",
-      "fix": "Keep the sentence, then add: 'The Agent 365 Frontier FAQ still advises purchasing a Copilot or Microsoft E7 licence when Copilot Frontier is missing under Copilot Settings; that differs from the general enrolment guidance above.' Cite https://learn.microsoft.com/microsoft-agent-365/frontier#frontier-program-for-microsoft-agent-365-faq, which says 'Purchase a Microsoft 365 Copilot license or Microsoft E7 license if you don't already have one.'"
+      "fix": "Keep the conditional statement and add: 'The Agent 365 Frontier FAQ still advises purchasing a Microsoft 365 Copilot or Microsoft E7 licence if Copilot Frontier is missing under Copilot Settings; this differs from the general enrolment guidance above.' The differing guidance is at https://learn.microsoft.com/microsoft-agent-365/frontier#frontier-program-for-microsoft-agent-365-faq."
     },
     {
-      "n": 34,
+      "n": 37,
       "where": "Cost and licensing: second paragraph",
       "type": "absence",
-      "claim": "Microsoft names no separate fee for the Frontier program itself.",
+      "claim": "Microsoft names no separate fee for enrolling in the Frontier program itself.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Frontier\" \"program\" \"fee\". Read Get started with Frontier and the Agent 365 Frontier page; they describe paid experiences and product licences, not a separate program-enrolment fee. Marketplace's unrelated Frontier Accelerate fees were excluded.",
+      "quote": "Searched: Microsoft Frontier enrollment default enabled disabled tenant program fee price PowerShell API enrollment Cloud Policy frontier; Frontier program fee. Read Get started with Frontier and Agent 365 Frontier; neither publishes a separate program-enrolment fee.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 38,
       "where": "Cost and licensing: second paragraph",
       "type": "cost",
-      "claim": "Certain Frontier experiences may be paid experiences, so costs depend on the feature.",
+      "claim": "Individual Frontier experiences may be paid.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Certain Frontier experiences may only be available on a paid basis.",
@@ -411,7 +444,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 39,
       "where": "Cost and licensing: second paragraph",
       "type": "cost",
       "claim": "Microsoft points to its Copilot Credits Guide for credit consumption requirements.",
@@ -422,7 +455,7 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 40,
       "where": "Why it matters; Risks and limits: Preview terms apply",
       "type": "behaviour",
       "claim": "Frontier experiences may be modified.",
@@ -433,7 +466,7 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 41,
       "where": "Why it matters; Risks and limits: Preview terms apply",
       "type": "behaviour",
       "claim": "Frontier experiences may be suspended.",
@@ -444,7 +477,7 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 42,
       "where": "Why it matters; Risks and limits: Preview terms apply",
       "type": "behaviour",
       "claim": "Frontier experiences may be discontinued.",
@@ -455,7 +488,7 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 43,
       "where": "Risks and limits: Preview terms apply",
       "type": "behaviour",
       "claim": "Standard support commitments may not cover Frontier experiences.",
@@ -466,7 +499,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 44,
       "where": "Risks and limits: Preview terms apply",
       "type": "behaviour",
       "claim": "Standard SLAs may not cover Frontier experiences.",
@@ -477,7 +510,7 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 45,
       "where": "Risks and limits: Preview terms apply",
       "type": "behaviour",
       "claim": "Additional Frontier-specific preview terms may apply.",
@@ -488,21 +521,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "What it is; Risks and limits: agent controls; Governance controls: first paragraph",
-      "type": "applicability",
-      "claim": "Frontier enrolment does not override agent settings, and a disabled Frontier agent remains unavailable.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "If an admin turned off a Frontier agent in the Agent view, that agent isn't available to users, regardless of a user's Frontier enrollment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
+      "n": 46,
       "where": "Risks and limits: Frontier never enables AI providers",
       "type": "behaviour",
-      "claim": "Frontier never enables AI providers on the administrator's behalf.",
+      "claim": "Frontier never enables an AI provider on the administrator's behalf.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Frontier will never enable AI providers on your behalf.",
@@ -510,21 +532,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risks and limits: Frontier never enables AI providers",
-      "type": "behaviour",
-      "claim": "Some Frontier features require AI providers such as Anthropic.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "Some Frontier features and agents require access to large language models from AI providers, such as Anthropic.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
+      "n": 47,
       "where": "Risks and limits: Frontier never enables AI providers",
       "type": "applicability",
-      "claim": "A Frontier feature relying on an AI provider is unusable until that provider is enabled by the administrator.",
+      "claim": "A Frontier feature depending on an AI provider such as Anthropic is unusable until the administrator enables that provider.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "If the corresponding AI provider isn't enabled by you, the Frontier feature will not be usable for you or your users.",
@@ -532,10 +543,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 48,
       "where": "Risks and limits: Unlicensed admin accounts see less; What to check",
       "type": "licensing",
-      "claim": "Without corresponding product licences, an administrator might not see some Frontier settings and agents.",
+      "claim": "Without corresponding product licences, an admin may not see some Frontier settings and agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Verify that your own admin account has also has a corresponding license for products to ensure full access to Frontier AI settings and agents. Some Frontier settings and agents in the Microsoft 365 admin center might not appear.",
@@ -543,10 +554,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 49,
       "where": "Risks and limits: Automation is preview; controls[1].note; controls[3].note",
-      "type": "behaviour",
-      "claim": "The TCM automation shown is preview functionality exposed through Microsoft Graph beta.",
+      "type": "availability",
+      "claim": "TCM remediation and applyOnce automation is preview through Microsoft Graph beta.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
       "quote": "These capabilities are available in preview through Microsoft Graph beta.",
@@ -554,10 +565,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 50,
       "where": "Risks and limits: Automation is preview",
       "type": "availability",
-      "claim": "The remediation and applyOnce documentation says TCM is available only in the global service.",
+      "claim": "The TCM remediation and applyOnce resource documentation says TCM is global-service only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
       "quote": "TCM is available only in the global service, not in national clouds.",
@@ -565,7 +576,7 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 51,
       "where": "Risks and limits: Automation is preview",
       "type": "availability",
       "claim": "The general Create configurationMonitor reference also lists US Government L4 and L5 availability.",
@@ -576,32 +587,21 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[0].ui; Governance controls: first table row; What to check",
+      "n": 52,
+      "where": "controls[0].ui; Governance controls: first row; What to check",
       "type": "admin-path",
-      "claim": "The unified enrolment path is Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences > Turn on Frontier.",
+      "claim": "Frontier enrolment is at Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences > Turn on Frontier.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "go to Settings > Org settings. ... Under the Organization profile tab, select Release preferences. ... toggle Turn on Frontier to On.",
       "severity": "minor",
-      "fix": "Keep the path and existing alternative, and add to controls[0].note: 'The unified release preferences experience is rolling out gradually from mid-November 2026 and might not yet be available in your organisation; use the existing Copilot Frontier experience if it is absent.' The cited enrolment page states this rollout qualification."
-    },
-    {
-      "n": 52,
-      "where": "controls[0].api; Governance controls: first table row; Open questions",
-      "type": "absence",
-      "claim": "A supported API or PowerShell operation specifically for Frontier enrolment is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Frontier\" \"enrollment\" \"API\"; \"Frontier\" \"Graph\" \"enroll\"; \"Frontier\" \"PowerShell\" Copilot. Read Frontier enrolment and Copilot TCM resource docs; no enrolment operation or documented mapping to the Cloud Policy resource was found.",
-      "severity": null,
-      "fix": null
+      "fix": "Keep the path and add to controls[0].note: 'The unified release preferences experience is rolling out gradually from mid-November 2026 and might not yet be available in your organisation; use the existing Copilot Frontier experience if it is absent.' The cited page explicitly supplies that rollout qualification."
     },
     {
       "n": 53,
-      "where": "controls[0].note; Governance controls: first table row; What to check",
+      "where": "controls[0].note; Governance controls: first row; What to check",
       "type": "admin-path",
-      "claim": "The existing Copilot > Settings > View all > Copilot Frontier > Turn on Frontier path remains available.",
+      "claim": "The existing Copilot > Settings > View all > Copilot Frontier > Turn on Frontier route remains available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "go to Copilot > Settings. ... Select the View all tab. ... Select Copilot Frontier. ... toggle Turn on Frontier to On.",
@@ -610,9 +610,20 @@
     },
     {
       "n": 54,
-      "where": "controls[1].ui; Governance controls: second table row and first paragraph; What to check",
+      "where": "controls[0].api; Governance controls: first row; Open questions: enrolment API",
+      "type": "absence",
+      "claim": "A supported API or PowerShell operation for Frontier enrolment is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Frontier enrollment PowerShell; Frontier enroll Graph; Frontier enrollment site:learn.microsoft.com/graph. Read enrolment guidance, Agent 365 Frontier and TCM frontier schema; none documents setting enrolment or its assignments by API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1].ui; Governance controls: second row and first note; What to check",
       "type": "admin-path",
-      "claim": "Agent > Settings > Agent and plugin access > Allow agents and plugins built by Microsoft controls access to Microsoft Frontier agents.",
+      "claim": "Microsoft-built Frontier agents are allowed at Microsoft 365 admin center > Agent > Settings > Agent and plugin access > Allow agents and plugins built by Microsoft.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "go to Agent > Settings > Agent and plugin access. ... Verify that Allow agents and plugins built by Microsoft is checked. This setting allows the use of Microsoft Frontier agents.",
@@ -620,21 +631,21 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[1].api; Governance controls: second table row",
+      "n": 56,
+      "where": "controls[1].api; Governance controls: second row",
       "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors in applyOnce mode applies the Microsoft-built agent access setting.",
+      "claim": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors can apply the Microsoft-built agent access setting in applyOnce mode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive.",
+      "quote": "applies a desired-state baseline once in applyOnce mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[1].note; Governance controls: second table row",
+      "n": 57,
+      "where": "controls[1].note; Governance controls: second row",
       "type": "command",
-      "claim": "The resource used for Microsoft-built agent access is microsoft.agent.allowedagenttypes.",
+      "claim": "The TCM resource for allowed agent types is microsoft.agent.allowedagenttypes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
       "quote": "\"resourceType\": \"microsoft.agent.allowedagenttypes\"",
@@ -642,32 +653,43 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[1].note; Governance controls: second table row",
+      "n": 58,
+      "where": "controls[1].note; Governance controls: second row",
       "type": "command",
       "claim": "The areMicrosoftAppsAllowed property controls whether Microsoft-built apps, agents and plugins are allowed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "| areMicrosoftAppsAllowed | Write | Boolean | Indicates whether apps, agents, and plugins built by Microsoft are allowed. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[1].note; Governance controls: final paragraph",
-      "type": "role",
-      "claim": "AI Administrator is the least-privileged signed-in user role for applyOnce on the Agent resource.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "For remediation and applyOnce, AI Administrator is the least-privileged Microsoft Entra role for the signed-in user.",
+      "quote": "areMicrosoftAppsAllowed | Write | Boolean | Indicates whether apps, agents, and plugins built by Microsoft are allowed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "controls[2].ui; Governance controls: third table row; What to check",
+      "where": "controls[1].note; Governance controls: final paragraph",
+      "type": "role",
+      "claim": "AI Administrator is the least-privileged signed-in user role for these Agent and Copilot applyOnce resources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "| microsoft.copilot.frontier ... | CopilotPolicySettings.ReadWrite | AI Administrator |\n... | microsoft.agent.allowedagenttypes ... | CopilotPolicySettings.ReadWrite | AI Administrator |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls: final paragraph",
+      "type": "command",
+      "claim": "Creating applyOnce monitors requires delegated permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "Creating an applyOnce monitor supports delegated permissions only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[2].ui; Governance controls: third row; What to check",
       "type": "admin-path",
-      "claim": "An administrator blocks an agent through Agents > All agents > agent > Block > Block agent.",
+      "claim": "An agent can be blocked organisation-wide at Microsoft 365 admin center > Agents > All agents > agent > Block > Block agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "Select Agents > All agents. ... select an agent from the list of agents. ... select Block or Unblock. ... select either Block agent or Unblock agent",
@@ -675,10 +697,10 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[2].api; Governance controls: third table row",
+      "n": 62,
+      "where": "controls[2].api; Governance controls: third row",
       "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package.",
+      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block prevents a Copilot package's usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
@@ -686,32 +708,10 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[2].governs; summary; Governance controls",
-      "type": "applicability",
-      "claim": "The per-agent Block action restricts access across the organisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Block and unblock | Restrict access to an agent across the organization, preventing any user from using it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[2].note; Governance controls: third table row",
-      "type": "behaviour",
-      "claim": "The package block API shown is beta.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "APIs under the /beta version are subject to change.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 63,
-      "where": "controls[2].note; Governance controls: third table row",
+      "where": "controls[2].note; Governance controls: third row",
       "type": "licensing",
-      "claim": "Access to the Package Management API requires a Microsoft Agent 365 licence.",
+      "claim": "The Package Management API requires a Microsoft Agent 365 licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
@@ -720,18 +720,18 @@
     },
     {
       "n": 64,
-      "where": "controls[2].note; Governance controls: third table row",
+      "where": "controls[2].note; Governance controls: third row",
       "type": "command",
-      "claim": "The package block API requires delegated CopilotPackages.ReadWrite.All permission.",
+      "claim": "The package block operation requires CopilotPackages.ReadWrite.All delegated permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Delegated (work or school account) | CopilotPackages.ReadWrite.All ... Application | Not available.",
+      "quote": "| Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available. |",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
-      "where": "controls[2].note; Governance controls: third table row",
+      "where": "controls[2].note; Governance controls: third row",
       "type": "availability",
       "claim": "The package block API is available only in the global service.",
       "status": "supported",
@@ -742,20 +742,31 @@
     },
     {
       "n": 66,
-      "where": "controls[3].ui; Governance controls: fourth table row",
-      "type": "absence",
-      "claim": "Microsoft does not document the specific admin UI route for the experimental web-app Frontier Cloud Policy setting.",
+      "where": "controls[2].note; Governance controls: third row",
+      "type": "availability",
+      "claim": "The package block API is beta.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Frontier\" \"Cloud Policy\" \"policy\"; \"Frontier\" \"policy\" \"Microsoft 365 Apps admin center\". Read Copilot TCM resources and Cloud Policy overview: the latter gives generic policy navigation, not this setting's specific UI label or route.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
-      "where": "controls[3].api; Governance controls: fourth table row",
+      "where": "controls[3].ui; Governance controls: fourth row",
+      "type": "absence",
+      "claim": "An exact admin UI route for the experimental web-app Frontier Cloud Policy setting is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Frontier Cloud Policy policy; Copilot Frontier Policy Management. Read TCM Copilot frontier schema and Cloud Policy creation steps. The schema names the tenant-policy setting, but no read passage gives its own UI label and route.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[3].api; Governance controls: fourth row",
       "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors with applyOnce can apply the Frontier Cloud Policy baseline.",
+      "claim": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors can apply the Frontier web-app Cloud Policy setting in applyOnce mode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
       "quote": "applies a desired-state baseline once in applyOnce mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
@@ -763,32 +774,21 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "controls[3].governs; Governance controls: fourth table row",
-      "type": "applicability",
-      "claim": "The Frontier Cloud Policy resource controls access to experimental Frontier features in Microsoft 365 web apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "Controls whether users can access experimental Frontier features in Microsoft 365 web apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 69,
-      "where": "controls[3].note; Governance controls: fourth table row and final paragraph",
+      "where": "controls[3].governs and note; Governance controls: fourth row",
       "type": "command",
-      "claim": "The baseline resource identifier is microsoft.copilot.frontier.",
+      "claim": "The microsoft.copilot.frontier resource controls experimental Frontier feature access in Microsoft 365 web apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "\"resourceType\": \"microsoft.copilot.frontier\"",
+      "quote": "Controls whether users can access experimental Frontier features in Microsoft 365 web apps. ... \"resourceType\": \"microsoft.copilot.frontier\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 70,
-      "where": "controls[3].note; Governance controls: fourth table row",
+      "where": "controls[3].note; Governance controls: fourth row",
       "type": "command",
-      "claim": "The Frontier resource uses a writable String property named value.",
+      "claim": "The Frontier resource uses a writable string property named value.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "| value | Write | String | Allows or prevents access to experimental, unsupported Frontier features in Microsoft 365 web apps.",
@@ -797,9 +797,9 @@
     },
     {
       "n": 71,
-      "where": "controls[3].note; Governance controls: fourth table row",
+      "where": "controls[3].note; Governance controls: fourth row",
       "type": "command",
-      "claim": "The Frontier Cloud Policy value string 0 disables the setting.",
+      "claim": "Setting the Frontier resource's value to string 0 disables the setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "0 disables the setting; 1 enables the setting.",
@@ -808,9 +808,9 @@
     },
     {
       "n": 72,
-      "where": "controls[3].note; Governance controls: fourth table row",
+      "where": "controls[3].note; Governance controls: fourth row",
       "type": "command",
-      "claim": "The Frontier Cloud Policy value string 1 enables the setting.",
+      "claim": "Setting the Frontier resource's value to string 1 enables the setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "0 disables the setting; 1 enables the setting.",
@@ -819,9 +819,9 @@
     },
     {
       "n": 73,
-      "where": "controls[3].note; Governance controls: final paragraph",
+      "where": "controls[3].scope and note; Governance controls: fourth row and final paragraph",
       "type": "applicability",
-      "claim": "TCM supports the Copilot Cloud Policy settings only in tenant-level policies in the Microsoft 365 Apps admin center.",
+      "claim": "TCM supports this Copilot setting only in tenant-level policies in the Microsoft 365 Apps admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center.",
@@ -830,9 +830,9 @@
     },
     {
       "n": 74,
-      "where": "controls[3].note; Governance controls: fourth table row",
-      "type": "applicability",
-      "claim": "The target setting must not also be configured in a group-level policy when using TCM.",
+      "where": "controls[3].note; Governance controls: fourth row",
+      "type": "command",
+      "claim": "The target Copilot setting must not also be configured in a group-level policy when using TCM.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "Before using TCM, ensure that the target setting isn't configured in any group-level policy in that admin center. If it is, monitoring, snapshots, remediation, and applyOnce fail for that resource.",
@@ -841,20 +841,9 @@
     },
     {
       "n": 75,
-      "where": "Governance controls: final paragraph",
-      "type": "role",
-      "claim": "AI Administrator is the least-privileged signed-in user role for applyOnce on the Copilot Frontier resource.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "For remediation and applyOnce, AI Administrator is the least-privileged Microsoft Entra role for the signed-in user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
       "where": "Governance controls: direct deployment paragraph",
       "type": "admin-path",
-      "claim": "Direct deployment uses Agents > All agents > agent > Users to add users or Microsoft Entra security groups, followed by Install.",
+      "claim": "Admins can deploy a Frontier agent directly through Agents > All agents > agent > Users, add users or groups and select Install.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Go to Agents > All agents. ... Select the agent you want to install. ... In the Users tab, add the specific users or security groups ... In the agent flyout, select Install.",
@@ -862,10 +851,21 @@
       "fix": null
     },
     {
+      "n": 76,
+      "where": "Governance controls: direct deployment paragraph; What to check: pilot",
+      "type": "behaviour",
+      "claim": "A Microsoft Entra ID security group can target a small Frontier agent pilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "Use a Microsoft Entra ID security group to target specific users who can access Frontier agents. This approach helps you validate experiences with a small group before broad rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 77,
       "where": "Governance controls: direct deployment paragraph",
       "type": "applicability",
-      "claim": "Users receiving a Frontier agent through direct deployment must also be assigned in Frontier admin control.",
+      "claim": "Users receiving Frontier agents through direct deployment must also be assigned in Frontier admin control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "You must assign these users in Frontier Admin Control",
@@ -874,7 +874,7 @@
     },
     {
       "n": 78,
-      "where": "Governance controls: blocked-agent request paragraph",
+      "where": "Governance controls: blocked-agent requests paragraph",
       "type": "behaviour",
       "claim": "Users can request a Microsoft-built agent even when it is blocked.",
       "status": "supported",
@@ -885,9 +885,9 @@
     },
     {
       "n": 79,
-      "where": "Governance controls: blocked-agent request paragraph",
+      "where": "Governance controls: blocked-agent requests paragraph",
       "type": "admin-path",
-      "claim": "Blocked Microsoft-built agent requests appear under Agents > All agents > Requests.",
+      "claim": "Blocked Microsoft-built agent requests appear at Agents > All agents > Requests.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-requests",
       "quote": "The request is submitted to your administrators and appears in the Microsoft 365 admin center under Agents > All agents > Requests.",
@@ -896,7 +896,7 @@
     },
     {
       "n": 80,
-      "where": "Governance controls: blocked-agent request paragraph",
+      "where": "Governance controls: blocked-agent requests paragraph",
       "type": "behaviour",
       "claim": "A blocked agent must be unblocked before a request to install it can be accepted.",
       "status": "supported",
@@ -907,7 +907,7 @@
     },
     {
       "n": 81,
-      "where": "Governance controls: blocked-agent request paragraph",
+      "where": "Governance controls: blocked-agent requests paragraph",
       "type": "applicability",
       "claim": "This request-and-approval workflow supports only Microsoft-built agents.",
       "status": "supported",
@@ -919,19 +919,8 @@
     {
       "n": 82,
       "where": "Governance controls: final paragraph",
-      "type": "command",
-      "claim": "Creating TCM applyOnce monitors supports delegated permissions only.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "Creating an applyOnce monitor supports delegated permissions only.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
-      "where": "Governance controls: final paragraph",
       "type": "behaviour",
-      "claim": "The microsoft.copilot.frontier resource represents an Office Cloud Policy Service setting.",
+      "claim": "The microsoft.copilot.frontier resource is an Office Cloud Policy Service setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "The 20 Copilot resources are Office Cloud Policy Service (OCPS) settings.",
@@ -939,21 +928,21 @@
       "fix": null
     },
     {
-      "n": 84,
-      "where": "Governance controls: final paragraph; Open questions: second bullet",
+      "n": 83,
+      "where": "Governance controls: final paragraph; Open questions: enrolment API",
       "type": "absence",
-      "claim": "Microsoft does not document whether microsoft.copilot.frontier controls the program's enrolment setting.",
+      "claim": "Microsoft does not document whether microsoft.copilot.frontier controls the program's enrolment switch.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"microsoft.copilot.frontier\" enrollment; \"Frontier\" \"Graph\" \"enroll\". Read Copilot TCM resources, remediation/applyOnce resources and Frontier enrolment guidance; none maps the OCPS boolean setting to program enrolment or user/group assignment.",
+      "quote": "Searched: Frontier Cloud Policy enrollment; Frontier enrollment site:learn.microsoft.com/graph. Read TCM frontier resource, applyOnce resource support and enrolment guidance. The resource describes web-app experimental access, not program enrolment or its assignments.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 85,
-      "where": "Governance controls: final paragraph",
+      "n": 84,
+      "where": "Governance controls: final sentence",
       "type": "behaviour",
-      "claim": "Copilot setting changes are audited as UpdateTenantSettings, with friendly name Updated a Copilot setting.",
+      "claim": "Microsoft lists UpdateTenantSettings, Updated a Copilot setting, for changes to Copilot settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-activities",
       "quote": "| Updated a Copilot setting | UpdateTenantSettings | An admin (or system on behalf of an admin) updated a Copilot setting. |",
@@ -961,30 +950,30 @@
       "fix": null
     },
     {
-      "n": 86,
-      "where": "Governance controls: final paragraph",
+      "n": 85,
+      "where": "Governance controls: final sentence",
       "type": "absence",
-      "claim": "No Frontier-specific audit operation is listed.",
+      "claim": "The audit activities reference lists no Frontier-specific operation.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Frontier\" \"audit\" \"operation\". Opened https://learn.microsoft.com/purview/audit-log-activities and searched its full fetched text for Frontier and UpdateTenantSettings; no Frontier match, while the general Copilot setting operation is listed.",
+      "quote": "Searched: site:learn.microsoft.com/purview/audit-log-activities Frontier UpdateTenantSettings. Fetched Audit log activities and searched its full text for Frontier and UpdateTenantSettings; no Frontier match, and the Copilot admin table lists UpdateTenantSettings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 87,
+      "n": 86,
       "where": "Open questions: government-cloud availability",
       "type": "absence",
-      "claim": "The Frontier enrolment page does not state whether the program is available in GCC, GCC High and DoD.",
+      "claim": "The enrolment page does not state whether Frontier is available in GCC, GCC High and DoD.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Frontier\" \"government\" \"GCC\" program availability. The enrolment page is silent, but Modern change management for Microsoft 365 explicitly says Frontier is not currently available in government cloud environments.",
+      "quote": "Searched: Frontier government GCC program availability. Read Get started with Frontier (silent) and Modern change management: 'Currently, Frontier isn't available in government cloud environments.'",
       "severity": "minor",
-      "fix": "The statement about the enrolment page is narrowly true, but the availability question has a published answer. Replace the bullet with 'Microsoft states that Frontier is not currently available in government cloud environments.' Cite and add to sources https://learn.microsoft.com/microsoft-365/admin/manage/plan-for-change-management, which states 'Currently, Deferred release and Frontier aren't available in government cloud environments.'"
+      "fix": "The enrolment-page absence is narrowly true, but the broader availability question has a published answer. Replace the bullet with 'Microsoft states that Frontier is not currently available in government cloud environments.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/plan-for-change-management. Its updated guidance explicitly identifies GCC, GCC High and DoD and states that Frontier is unavailable."
     }
   ],
   "precheck": {
-    "at": "2026-12-14T13:45:38.795Z",
+    "at": "2026-12-23T04:49:23.323Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -1143,6 +1132,12 @@
       "date": "2026-12-14",
       "status": "held",
       "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
+      "status": "verified-with-gaps",
+      "version": 4,
       "model": "gpt-6.1-sol"
     }
   ]

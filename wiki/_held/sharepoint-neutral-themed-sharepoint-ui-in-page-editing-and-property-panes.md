@@ -85,18 +85,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 60 statements not yet confirmed"
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 59 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 59 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-19"
+  status: "held"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 59
-  confirmed: 58
+  confirmed: 56
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "7afa3aa1c6048155c92b99455ad118aa"
 ---
 
@@ -194,8 +196,12 @@ cost: Low. It sits inside the SharePoint licence users already need; the only co
 impact: Medium. Everyone who edits SharePoint pages on the web notices the changed editing toolbars and property panes; readers of published pages are not the target.
 -->
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; rationale: impact / behaviour: This item specifically changes the appearance of editing toolbars. | Found: Searched: SharePoint neutral toolbars page editing property panes 566698 Deferred feature; SharePoint neutral-themed page editing. Read roadmap record, New SharePoint Experience, property pane theming guidance and authoring-pages excerpts; none identifies toolbar changes for this update. | Fix: In Why it matters, replace 'authors who open edit mode will find toolbars and property panes that look different' with 'the roadmap describes changed page editing surfaces and property panes'. In the impact rationale, replace 'changed editing toolbars and property panes' with 'changed editing surfaces and property panes'.
+- [contradicted, blocker] controls[2].note; Scope; Governance guidance: After rollout; Governance controls / date: Targeted release retires in January 2027 in government clouds as well as commercial clouds. | Found: Microsoft is retiring Targeted release for Microsoft 365 services in January 2027 for commercial clouds and February 2027 for government clouds. | Fix: Replace the unqualified retirement date in Scope and both copies of controls[2].note with 'Targeted release retires in January 2027 for commercial clouds and February 2027 for government clouds.' Change the After rollout bullet to 'Review Release preferences assignments again after Targeted release retires in the applicable cloud.' | Source: https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365
+- [contradicted, blocker] controls[2].note; Scope; Governance controls / date: Government clouds can continue modifying Targeted release enrollment until retirement. | Found: This enrollment restriction takes effect in government clouds in January 2027. Existing Targeted release enrollments remain in effect until retirement. | Fix: Replace 'Government clouds can modify Targeted release assignments until it is retired' and 'Government clouds can continue to modify assignments until then' with 'Government-cloud enrollment changes freeze in January 2027; existing enrollments remain effective until retirement in February 2027.' Apply this to front matter, Scope and the rendered table. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365
+- [unsupported, major] Why it matters; rationale: impact / behaviour: This specific update changes the appearance of editing toolbars. | Found: Searched: SharePoint neutral-themed page editing property panes licensing price meter add-on prerequisites deferred eligible toolbar. Read roadmap, New SharePoint Experience, property pane theming and authoring-pages excerpts; none identifies toolbar changes for this update. | Fix: In Why it matters, replace 'authors who open edit mode will find toolbars and property panes that look different' with 'the roadmap describes changed page editing surfaces and property panes'. In the impact rationale, replace 'changed editing toolbars and property panes' with 'changed editing surfaces and property panes'.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].note; Scope; Governance guidance: Before rollout; Governance controls / availability: Deferred release is not available in GCC, GCC High or DoD. | Found: In February 2027, release preferences for Standard release and Deferred release can be managed by admins of goverment clouds through a similar unified release preferences experience. | Fix: Time-bound the currently true exclusion everywhere it appears: 'Deferred release is not yet configurable in GCC, GCC High or DoD as of December 2026; Microsoft documents government-cloud configuration beginning in February 2027.' Keep Frontier's exclusion separate. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options
 -->

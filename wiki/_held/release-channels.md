@@ -132,17 +132,19 @@ changes:
     note: "Corrected: Microsoft 365 release preferences now note that Deferred release and Frontier are not available in government cloud environments; source added for the mid-November 2026 rollout."
   - date: "2026-12-19"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 114 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 113 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-19"
+  status: "held"
+  date: "2026-12-23"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 114
-  confirmed: 114
+  claims: 113
+  confirmed: 112
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "46571f57cbf004c4ec4c26811bd3cc4e"
 ---
 
@@ -231,8 +233,10 @@ The cost to plan for is staff time. On the Monthly channel, Microsoft says each 
 - Which setting definition unique name identifies App channel in this environment?
 - Why do the Organization and UserSettings tables number the channels differently, and which values does each update accept?
 
-<!-- verifier-findings (2026-12-19, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[4].note; What it is, Other uses of the term; Governance controls, row 5 / availability: Deferred release is not available in government cloud environments. | Found: For customers in GCC, GCC High, and DoD environments, Standard release and Deferred release are the supported release options following the retirement of Targeted release. | Fix: In controls[4].note, its rendered table note and What it is, replace 'Deferred release and Frontier are not available in government cloud environments.' with 'For GCC, GCC High and DoD, Standard release and Deferred release are supported following Targeted release retirement; government-cloud admins can configure them through the unified release preferences experience in February 2027. Frontier is currently unavailable in government clouds.' The availability and February 2027 qualification are documented at https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: The environment channel is under Power Platform admin center > Manage > Environments > environment > Settings > Product > Behavior > Model-driven app release channel. | Found: In the command bar, select Settings. 6. Expand Product, and then select Behavior. ## Release channel | Settings | Description | Default value | | --- | --- | --- | | Model-driven app release channel | Fix: In controls[0].ui.path and the corresponding rendered table cell, include the non-selectable section heading: 'Manage > Environments > environment > Settings > Product > Behavior > Release channel > Model-driven app release channel'. | Source: https://learn.microsoft.com/power-platform/admin/settings-behavior
+- [supported, minor] controls[0].ui / admin-path: The environment channel is at Power Platform admin center > Manage > Environments > environment > Settings > Product > Behavior > Model-driven app release channel. | Found: In the command bar, select **Settings**. 6. Expand **Product**, and then select **Behavior**. | Fix: In controls[0].ui.path and the corresponding rendered table cell, include the Release channel section heading: 'Manage > Environments > environment > Settings > Product > Behavior > Release channel > Model-driven app release channel'. The cited page places the setting under that heading; no selectable intermediate step is wrong or missing. | Source: https://learn.microsoft.com/power-platform/admin/settings-behavior
 -->
