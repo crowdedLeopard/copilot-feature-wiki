@@ -78,15 +78,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 66 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 65
+  claims: 64
+  confirmed: 63
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -194,8 +196,8 @@ cost: None. Microsoft documents the capability for rooms with a Teams Rooms Pro 
 impact: Low. Room administrators see new incidents and automatic remediation in the Pro Management portal; meeting room users only notice rooms that are fixed before the working day.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Meeting-room users only notice rooms that are fixed before the working day. | Found: Searched: "Teams Rooms" "enhanced" "diagnostics" "users" "nightly". Read rooms-release-note, signals and update-management; they describe attempted overnight remediation, not guaranteed repair before work or this exclusive user experience. | Fix: Remove 'meeting room users only notice rooms that are fixed before the working day' from the impact rationale. Retain: 'Low. Room administrators see new incidents and automatic remediation in the Pro Management portal.'
+- [unsupported, minor] rationale: impact / behaviour: Meeting-room users only notice rooms that are fixed before the working day. | Found: Searched: 'Teams Rooms enhanced diagnostics users nightly'. Read rooms-release-note, signals and update-management; they describe overnight checks and attempted remediation, not guaranteed repair before work or this exclusive user experience. | Fix: Remove 'meeting room users only notice rooms that are fixed before the working day'. Retain: 'Low. Room administrators see new incidents and automatic remediation in the Pro Management portal.'
 -->

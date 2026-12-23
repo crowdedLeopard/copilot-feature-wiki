@@ -89,10 +89,12 @@ changes:
     note: "Corrected: Microsoft's support page documents the presenter toolbar Chat control and says the audience won't see the chat window in a shared screen; removed that open question, reworded the autonomy line and added -LobbyChat Disabled to the meeting chat cmdlet."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-12"
+  date: "2026-12-23"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"

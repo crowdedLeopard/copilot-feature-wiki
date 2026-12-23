@@ -52,7 +52,7 @@ controls:
     scope: "app"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Apps > Windows > Microsoft 365 companion apps Win32 app > Manage > Properties > Assignments"
+      path: "Apps > Windows > Microsoft 365 companion apps Win32 app > Manage > Properties > Assignments > Edit"
       docs: "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement"
     api:
       kind: "graph"
@@ -63,7 +63,7 @@ controls:
     scope: "other"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Devices > Scripts and remediations > Platform scripts > Add > Windows 10 and later"
+      path: "Devices > Scripts and remediations > Platform scripts > Add > Windows 10 and later > Basics > Script settings > Script location"
       docs: "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement"
     api:
       kind: "powershell"
@@ -72,7 +72,7 @@ controls:
     note: "Part of Microsoft's uninstall script; run in the system context (Run this script using the logged on credentials: No) and in 64-bit PowerShell."
 confidence: "high"
 created: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-23"
 roadmapModified: "2026-03-04T00:15:19"
 changes:
   - date: "2026-12-12"
@@ -81,19 +81,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 72 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 77 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-23"
+    note: "Corrected: removed the claim that the apps act only when opened (the overview recommends them as start-up apps), dropped the open question on locally stored data, and completed three admin and user paths."
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-23"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
+  claims: 75
   confirmed: 75
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "b2b7595e809e503a058e0e7d8b7564d9"
+  contradicted: 0
+  attempts: 0
+  hash: "c4ef8d606b1f9a3408772a76bea9f81c"
 ---
 
 ## What's changing
@@ -119,7 +123,7 @@ Nothing is lost in data terms: Learn states that removing the apps doesn't delet
 - The apps receive no further updates or security fixes. Learn's answer to any issue during the retirement period is to uninstall them, using the uninstall script deployed through Intune platform scripts (controls row 3).
 
 **Autonomy & actions**
-- No change: the apps act only when a user opens them.
+- The overview page recommends setting the apps as **start-up apps**, so they deliver results the moment users open them; this can be managed per app through policy in the Microsoft 365 Apps admin center. The uninstall script (row 3) removes them whatever their start-up setting.
 
 **Change & support**
 - Intune **Required** assignments reinstall the apps after removal, and **Available for enrolled devices** assignments let users reinstall them from Company Portal (row 2).
@@ -137,7 +141,7 @@ The cost of the retirement is admin time: clearing the setting, deleting Intune 
 - **Users:** those with a commercial licence including Exchange Online and SharePoint (OneDrive) Online. Without Teams, calling and instant messaging in People, files shared through chats and meetings in Files, and Teams meetings and chats in Calendar were unavailable.
 - **Roles:** the Microsoft 365 Apps admin center lists Office Apps Administrator as the recommended role, alongside Security Administrator and Global Administrator; Global Reader does not support the Modern App Settings page.
 - **Clouds:** Worldwide (Standard Multi-Tenant), per the roadmap record. **Platform:** Desktop.
-- **Unmanaged devices:** users must remove the apps themselves through Windows Settings > Apps > Installed apps.
+- **Unmanaged devices:** users must remove the apps themselves through Windows Settings > Apps > Installed apps > Microsoft 365 companions > Uninstall.
 
 ## Governance guidance
 
@@ -149,7 +153,7 @@ The cost of the retirement is admin time: clearing the setting, deleting Intune 
 
 ### At rollout
 - Deploy Microsoft's uninstall script as an Intune platform script for Windows 10 and later, in the system context and 64-bit PowerShell host, to the groups holding affected devices (row 3).
-- Tell users of unmanaged devices to uninstall Microsoft 365 companions from Windows Settings > Apps > Installed apps.
+- Tell users of unmanaged devices to uninstall Microsoft 365 companions from Windows Settings > Apps > Installed apps > Microsoft 365 companions > Uninstall.
 - Remove the apps with another software-management tool where Intune is not used, running the script with administrator permissions.
 
 ### After rollout
@@ -164,8 +168,8 @@ The cost of the retirement is admin time: clearing the setting, deleting Intune 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Automatic installation of the companion apps through Microsoft 365 Apps updates</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft has stopped automatic installation but does not clear this setting. Office Apps Administrator is the recommended role; Global Reader does not support the Modern App Settings page.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Device Configuration › Modern App settings › Microsoft 365 companion apps › Enable automatic installation of Microsoft 365 companion apps <a href="https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Intune assignments that install or offer the companion apps</strong><br><small>App</small><br><small class="controls__note">Delete the Required and Available for enrolled devices assignments. The Graph call needs DeviceManagementApps.ReadWrite.All or DeviceManagementConfiguration.ReadWrite.All and an active Intune licence.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Windows › Microsoft 365 companion apps Win32 app › Manage › Properties › Assignments <a href="https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>DELETE /v1.0/deviceAppManagement/mobileApps/{mobileAppId}/assignments/{mobileAppAssignmentId}</code> <a href="https://learn.microsoft.com/graph/api/intune-apps-mobileappassignment-delete?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Removal of installed companion apps from managed Windows devices</strong><br><small class="controls__note">Part of Microsoft's uninstall script; run in the system context (Run this script using the logged on credentials: No) and in 64-bit PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Scripts and remediations › Platform scripts › Add › Windows 10 and later <a href="https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Remove-AppxPackage -Package $package.PackageFullName -AllUsers</code> <a href="https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Intune assignments that install or offer the companion apps</strong><br><small>App</small><br><small class="controls__note">Delete the Required and Available for enrolled devices assignments. The Graph call needs DeviceManagementApps.ReadWrite.All or DeviceManagementConfiguration.ReadWrite.All and an active Intune licence.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Windows › Microsoft 365 companion apps Win32 app › Manage › Properties › Assignments › Edit <a href="https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>DELETE /v1.0/deviceAppManagement/mobileApps/{mobileAppId}/assignments/{mobileAppAssignmentId}</code> <a href="https://learn.microsoft.com/graph/api/intune-apps-mobileappassignment-delete?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Removal of installed companion apps from managed Windows devices</strong><br><small class="controls__note">Part of Microsoft's uninstall script; run in the system context (Run this script using the logged on credentials: No) and in 64-bit PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Scripts and remediations › Platform scripts › Add › Windows 10 and later › Basics › Script settings › Script location <a href="https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Remove-AppxPackage -Package $package.PackageFullName -AllUsers</code> <a href="https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -175,7 +179,6 @@ The Microsoft 365 Apps admin center setting only governs automatic installation 
 
 - What happens on 16 December 2026 to copies still installed on devices that were never cleaned up: are they removed by Microsoft, or do they stay as non-functional apps? Watch the retirement page on Microsoft Learn.
 - Will the roadmap item be updated to show the retirement, or a Message center post be sent to tenants? Watch Message center.
-- Does uninstalling remove any data the apps stored locally on the device? The retirement page points to the Data Storage Notice in the Get started with Microsoft 365 companions support article.
 
 <!-- rationale
 risk: Medium. Microsoft no longer provides updates or security fixes for the companion apps, and they stay on devices until an administrator or user removes them; the data they show stays in Microsoft 365.
@@ -183,14 +186,10 @@ cost: Low. Microsoft provided the apps at no extra cost with eligible Microsoft 
 impact: Medium. The apps were installed automatically on Windows 11 devices with Microsoft 365 Apps, so users who adopted them lose them from the taskbar and need to move to Outlook, Teams and File Explorer.
 -->
 
-<!-- verifier-findings (2026-12-23, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Autonomy & actions / behaviour: The apps act only when a user opens them. | Found: These tools are designed to launch automatically when you start your device—so your tools are ready the moment you are. | Fix: Remove 'the apps act only when a user opens them' from Risk assessment: Autonomy & actions. Microsoft's Get started article documents automatic startup; the overview also recommends configuring them as start-up apps. | Source: https://support.microsoft.com/office/get-started-with-microsoft-365-companions-a27df74a-cc41-4e74-8216-51091dc30194
-- [contradicted, blocker] Open questions: local data / absence: Whether uninstalling removes data the apps stored locally is still an open question. | Found: Uninstalling the M365 companion apps will remove the related stored files. | Fix: Replace the final Open questions bullet with 'Microsoft states that uninstalling the M365 companion apps removes the related stored files; see Removing stored files in Get started with Microsoft 365 companions.' Link that sentence and add https://support.microsoft.com/office/get-started-with-microsoft-365-companions-a27df74a-cc41-4e74-8216-51091dc30194 to sources. | Source: https://support.microsoft.com/office/get-started-with-microsoft-365-companions-a27df74a-cc41-4e74-8216-51091dc30194
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; Why it matters; Risk assessment: Security & identity; rationale: risk / behaviour: Microsoft no longer provides updates or fixes, including security fixes, for the companion apps. | Found: Microsoft no longer provides updates and fixes, including security fixes, for the companion apps. | Fix: After this statement in Why it matters, add: 'The overview still describes frequent updates and bug fixes, whereas the retirement guidance says updates and fixes have ended.' The conflicting text is under Updates and support at https://learn.microsoft.com/microsoft-365-apps/companions/overview. | Source: https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Companion-app assignments are under Intune admin center > Apps > Windows > Microsoft 365 companion apps Win32 app > Manage > Properties > Assignments. | Found: Select the Microsoft 365 companion apps Win32 app entry, and then select Manage > Properties. [...] Scroll down to Assignments, and select Edit to change the assignments. | Fix: Complete controls[1].ui.path and its rendered table path as 'Apps > Windows > Microsoft 365 companion apps Win32 app > Manage > Properties > Assignments > Edit'. The existing path reaches the right page but stops before editing the assignments. | Source: https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement
-- [supported, minor] controls[2].ui; Governance controls table; Governance guidance: At rollout / admin-path: The Intune script-deployment route is Devices > Scripts and remediations > Platform scripts > Add > Windows 10 and later. | Found: In the Intune admin center, go to Devices > Scripts and remediations > Platform scripts > Add > Windows 10 and later. [...] In Script settings, enter the following properties [...] Script location | Fix: Extend controls[2].ui.path and its rendered table path to 'Devices > Scripts and remediations > Platform scripts > Add > Windows 10 and later > Basics > Script settings > Script location', reaching the script-selection control. Keep the existing system-context and 64-bit note. | Source: https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement
-- [supported, minor] Scope: Unmanaged devices; Governance guidance: At rollout / admin-path: Users can remove the apps through Windows Settings > Apps > Installed apps. | Found: To uninstall, go to Windows Settings > Apps > Installed apps, search for Microsoft 365 companions, and select the … menu next to it. Select Uninstall, and then confirm. | Fix: Complete both occurrences of this path as 'Windows Settings > Apps > Installed apps > Microsoft 365 companions > Uninstall'. The current path reaches the list but omits the app and uninstall control. | Source: https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement
+- [supported, minor] summary; Why it matters; Risk assessment; rationale: risk / behaviour: Microsoft no longer provides updates or fixes, including security fixes, for the companion apps. | Found: Microsoft no longer provides updates and fixes, including security fixes, for the companion apps. | Fix: After the no-further-updates statement, add: 'The overview still describes frequent updates and bug fixes, whereas the retirement page explicitly says Microsoft no longer provides them.' The differing overview text is at https://learn.microsoft.com/microsoft-365-apps/companions/overview#updates-and-support. | Source: https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement
+- [supported, minor] Scope: Unmanaged devices; Governance guidance: At rollout / admin-path: Users uninstall through Windows Settings > Apps > Installed apps > Microsoft 365 companions > Uninstall. | Found: To uninstall, go to Windows Settings > Apps > Installed apps, search for Microsoft 365 companions, and select the … menu next to it. Select Uninstall, and then confirm. | Fix: In Scope and At rollout, use 'Windows Settings > Apps > Installed apps > Microsoft 365 companions > ... menu > Uninstall'. The omitted more-options menu is documented at https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement. | Source: https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement
+- [supported, minor] Governance guidance: After rollout / admin-path: Device status for the uninstall script is reached through Intune Devices > Scripts and remediations > Platform scripts. | Found: Monitor the run status of the script by going to Devices > Scripts and remediations > Platform scripts. Select the platform script you created, such as "Uninstall Microsoft 365 Companion apps," and then review Device status. | Fix: Replace the monitoring instruction with 'Review Microsoft Intune admin center > Devices > Scripts and remediations > Platform scripts > uninstall platform script > Device status until no reporting device still has the apps.' This supplies the omitted target-selection step documented at https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement. | Source: https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement
 -->

@@ -115,15 +115,17 @@ changes:
     note: "Corrected the cost rating to Medium, since rooms still on Basic need Pro licences and extra cameras are direct costs; removed the Settings Job History checklist step, which had no controls row."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-12"
+  date: "2026-12-23"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0

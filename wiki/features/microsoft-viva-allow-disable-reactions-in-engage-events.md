@@ -59,15 +59,17 @@ changes:
     note: "Corrected: removed claims that admins cannot enforce a reactions rule and that the option adds no new role or identity, narrowed the risk rationale, and dropped the untabled test-event checklist step."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 36 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-12"
+  date: "2026-12-23"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
-  confirmed: 36
+  claims: 40
+  confirmed: 40
   unconfirmed: 0
   contradicted: 0
   attempts: 0

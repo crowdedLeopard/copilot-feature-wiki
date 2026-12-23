@@ -110,15 +110,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-12"
+  status: "verified-with-gaps"
+  date: "2026-12-23"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 55
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -217,4 +219,10 @@ Microsoft has not stated what happens on arrival. Plan as though Pro rooms may s
 risk: Low. The room shows content that presenters already chose to share in the meeting; Microsoft describes no new data access, and who may share stays under the meeting policy's Screen sharing mode setting.
 cost: Low. The roadmap item says the feature is available with Teams Rooms Pro, so rooms already on Pro need no new licence; the cost is support and user communication, plus Pro licences for any Basic rooms that should get it.
 impact: Medium. People meeting in Teams Rooms on Windows rooms with a Pro licence notice the new layouts, along with the room support team; people in other rooms do not.
+-->
+
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Scope: Rollout / behaviour: The version 5.7.112.0 release notes say app updates will be distributed exclusively through the Pro Management portal. | Found: App update delivery via Pro management portal: Teams Rooms app updates will be distributed exclusively through Pro Management Portal (PMP) and will no longer be available through the Microsoft Store. | Fix: After the version-specific update statement, add: "The maintenance and operations page still says the app connects to Windows Store for updates, which differs from this newer release-note guidance." Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-operations#teams-rooms-on-windows-software-updates, whose text says: "For the Teams Rooms application, your device connects to the Windows Store to get the latest version of the Microsoft Teams Rooms software." | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note
 -->

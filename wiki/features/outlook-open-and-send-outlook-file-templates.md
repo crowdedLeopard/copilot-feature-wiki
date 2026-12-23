@@ -62,15 +62,17 @@ changes:
     note: "New briefing: .oft templates open as drafts in Outlook for iOS and Android; licensing from the Outlook mobile FAQ and the app-wide Outlook mobile access control."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 36 statements confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
 version: 1
 verification:
   status: "verified"
-  date: "2026-12-12"
+  date: "2026-12-23"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
-  confirmed: 36
+  claims: 42
+  confirmed: 42
   unconfirmed: 0
   contradicted: 0
   attempts: 0

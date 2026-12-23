@@ -51,15 +51,17 @@ changes:
     note: "New briefing: launched update to the Outlook for iOS multi-select toolbar, with licensing from the Outlook mobile FAQ and no documented admin setting."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 33 statements not yet confirmed"
+  - date: "2026-12-23"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 39 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-23"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 33
-  confirmed: 32
+  claims: 39
+  confirmed: 38
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -153,8 +155,8 @@ cost: Low. The toolbar comes with the Outlook for iOS app under the subscription
 impact: Medium. Outlook for iOS users who select several emails at once see a changed toolbar; Android, desktop and web users are not named in the roadmap item.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: opening sentence / behaviour: The existing iOS batch-selection experience supports the stated set of operations: delete, move, archive and mark. | Found: Searched: 'Outlook iOS select multiple messages delete move archive mark read' and '"Outlook for iOS" "multiple" "archive" "move"'; read release-note selection passages. Delete is documented, but no product documentation found supports the full illustrative set. | Fix: Replace the opening sentence of Why it matters with: 'This changes the toolbar users see when selecting several emails at once.'
+- [unsupported, major] Why it matters: opening sentence / behaviour: The existing iOS batch-selection experience supports the stated set of operations: delete, move, archive and mark. | Found: Searched: 'Outlook iOS select multiple messages delete move archive mark read'; 'Outlook iOS "select multiple" "move" "archive" "mark" -site:learn.microsoft.com/answers'. Read FAQ and release-note selection passages; Delete is documented, but the complete set was not established. | Fix: Replace the opening sentence of Why it matters with: 'This changes the toolbar users see when selecting several emails at once.'
 -->
